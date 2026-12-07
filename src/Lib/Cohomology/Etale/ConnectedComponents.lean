@@ -1,5 +1,6 @@
 import Lib.General.Algebra.TensorCohomology
 import Lib.Cohomology.Etale.ContinuityAtlas
+noncomputable section
 open PrimeSpectrum ULift CommRingCat Ideal Quotient CategoryTheory Functor ConcreteCategory
 lemma IsTest.isRadical_span_idempotent {A} [CommRing A] (h : IsTest A) {e : A} (he :
   IsIdempotentElem e) : (span {e}).IsRadical := he.ker_toSpanSingleton_one_sub_eq_span ▸ fun x ⟨n,
@@ -20,23 +21,23 @@ lemma Comparison.coeffCompBij_id_iff_restrict {C C' D S} [Category C] [Category 
 variable {C k S} [Category C] [CommRing k] [CommRing S] [Algebra k S]
 def algBaseChangeAdj : algBaseChange S ⊣ restrictAlg k S := .mkOfHomEquiv (.mk (homEquiv.trans <|
   .symm <| homEquiv.trans <| @AlgHom.liftEquiv k S · · _ _ _ _ _ _ _ (_) (.of_compHom ..)) fun _ _ ↦
-  ConcreteCategory.ext tmul_ext)
+  ext tmul_ext)
 abbrev baseChangeTranspose := ((@algBaseChangeAdj k S _ _ _).whiskerRight C).homEquiv
 lemma pointMap_algBaseChange_unit_bijective B :
   AllBijective (pointMap (Y := restrictAlg k S ⋙ reprBy B) ⟨algBaseChangeAdj.unit B⟩ ·) := fun _ ↦
-  ULift.map_bijective.2 (algBaseChangeAdj.homEquiv ..).bijective
+  map_bijective.2 (algBaseChangeAdj.homEquiv ..).bijective
 open Function Perfection RingHom WittVector Subfunctor Abelian.Ext LongExactSeq
 variable {p} [ThePrime p] (c : PadicTest)
-noncomputable def cellPoint B {I} [n : Nonempty I] {W : I → _} [∀ i, CommRing (W i)]
+def cellPoint B {I} [n : Nonempty I] {W : I → _} [∀ i, CommRing (W i)]
     [∀ i, IsCell p (W i)] (y : ∀ i, B.1 →+* W i) : Sigma (PadicTest.algFunctor ⋙ reprBy B) :=
-  ⟨⟨I, W, .comp (.pi y) _⟩, ⟨ConcreteCategory.ofHom ⟨.pi y, by tauto⟩⟩⟩
+  ⟨⟨I, W, .comp (.pi y) _⟩, ⟨ofHom ⟨.pi y, by tauto⟩⟩⟩
 lemma PadicTest.isTest : IsTest c.ProdRing := .pi
 instance PadicTest.instIsAICR : IsAIC c.ProdRing := c.isTest.1
 lemma PadicTest.isLeftRegular_p :
   IsLeftRegular (p : c.ProdRing) := by
     refine Pi.isLeftRegular_iff.2 fun i ↦ ?_
     simp [isRegular_iff_ne_zero, IsCell.p_ne_zero]
-noncomputable def PadicTest.tiltPiEquiv := RingEquiv.ofBijective
+def PadicTest.tiltPiEquiv := RingEquiv.ofBijective
   (RingHom.pi (tiltMap (p := p) <| Pi.evalRingHom c.Cell ·)) (((quotientMulEquiv ..).bijective_comp
   _).1 ((((Equiv.piComm fun _ ↦ c.Cell).subtypeEquiv (by simp [funext_iff]; tauto)).trans
   .subtypePiEquivPi).trans (.piCongrRight fun _ ↦ (quotientMulEquiv ..).1)).bijective)
@@ -54,7 +55,7 @@ lemma PadicTest.isPerfectTorsionFree_tilt : IsPerfectTorsionFree (tilt c) := (�
   le_antisymm (mem_span_singleton.2 <| Witt.dvd_of_mem_of_constantCoeff_dvd h
     (by simp [c.isLeftRegular_p.mul_left_eq_zero_iff]) (fun _ _ ↦
     c.dvd_of_untilt_dvd ((untilt_tiltMap ..).dvd.trans ((map_dvd _ untilt_constantCoeff_xi_dvd_p
-    ).trans (by simp_all [← Quotient.eq_zero_iff_dvd, ← mk_fontaineTheta])))) · ·) (by simpa)
+    ).trans (by simp_all [← eq_zero_iff_dvd, ← mk_fontaineTheta])))) · ·) (by simpa)
 lemma PadicTest.exists_isIdemQuotient (e : c.ProdRing) (he : IsIdempotentElem e) (h : e ≠ 1) :
   ∃ d f, IsIdemQuotient (B := d) ringFunctor e f := let f :=
     (cellPoint (.of ..) (n := nonempty_subtype.2 (ne_iff.1 h)) (Pi.evalRingHom c.Cell ·)).2.1.1
@@ -63,8 +64,8 @@ lemma PadicTest.exists_isIdemQuotient (e : c.ProdRing) (he : IsIdempotentElem e)
     simpa [funext_iff, mul_right_eq_self₀, or_iff_not_imp_left, cellPoint] using! congrFun h⟩
   ⟨_, f, funext (eq_zero_of_mul_eq_self_left ·.2 congr($he _)), fun d g h ↦
     f.liftOfSurjective_comp s g (.trans k (by simpa)) ▸ ⟨_, rfl, (·.cancel_right s |>.1)⟩, s, k⟩
-noncomputable def PadicTest.thetaIso : tilt ⋙ wittFunctor ⋙ algBaseChange _ ≅ algFunctor :=
-  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).2 ⟨(ConcreteCategory.ofHom ⟨_,
+def PadicTest.thetaIso : tilt ⋙ wittFunctor ⋙ algBaseChange _ ≅ algFunctor :=
+  isoOfAppBijective ((baseChangeTranspose (_ ⋙ wittFunctor) _).2 ⟨(ofHom ⟨_,
   fontaineTheta_map_tiltMap ·.structureMap⟩), fun _ _ f ↦ ext_apply (fontaineTheta_map_tiltMap
   f.1)⟩) fun c ↦ ⟨.of_ker _ ((TensorProduct.mk_surjective _ _ _ theta_surjective).forall.2 fun _ ↦
   (c.ker_theta.trans_le ((ker Algebra.TensorProduct.includeRight).span_singleton_le_iff_mem.2

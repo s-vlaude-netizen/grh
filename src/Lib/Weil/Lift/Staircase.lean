@@ -1,12 +1,13 @@
 import Lib.Weil.Lift.Edge
 import Lib.ClassField.HeckeCharacter.LevelModulus
+noncomputable section
 open Ideal Int Finset Function MeasureTheory Modulus NumberField FockDualPair Space
 variable {E n n' : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ}
   [Fintype n'] (s' : n' → _) {o : n → ℤ} {u : NumberField.InfinitePlace E → n → ℤ} {V : Space E n s}
   {γ e : InfinitePlace E → ℤ} {a : 𝓞 E} {F : G E s → ℂ} {ι : Type _} {_ : Fintype ι} {f c : ι → _}
   (o' : n → ℤ) (u' : NumberField.InfinitePlace E → n → ℤ) (F' : G E s → ℂ) (V' : Space E n s)
   (a' : 𝓞 E)
-noncomputable def traceChar [WeilData E] {𝔪 : Modulus E} (u : Matrix n _ 𝔪.ResRing) (y :
+def traceChar [WeilData E] {𝔪 : Modulus E} (u : Matrix n _ 𝔪.ResRing) (y :
   Matrix n' n 𝔪.ResRing) := 𝔪.primAddChar (y * u).trace
 section
 variable {E n n' : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {s : n → ℤˣ}
@@ -18,7 +19,7 @@ def holomorphicData : Set (PairFock E s s') := {v | ∀ ℓ : _ →L[ℂ] ℂ,
   IsHolOfWeight s o u (ℓ <| realPairWeil γ e ⟨·, 1⟩ v)}
 def IsAdelicHol := ∀ g, IsHolOfWeight s o' u' (F' <| g * ⟨·, 1⟩)
 end
-noncomputable def rapidOfLevel := V'.rapidFunctions.1 ⊓ Representation.invariants
+def rapidOfLevel := V'.rapidFunctions.1 ⊓ Representation.invariants
   ((finRightRep ..).comp (principalLevel n a').subtype)
 lemma prod_mem_holomorphicData (ho : IsPosFirstOrder s o) {P l' ν : _ → _} {l : _ → HCParam s} (hl :
   ∀ w a b, s a = s b → o a < o b → l w a < l w b) (h : ∀ w, (std (R := n') 1 s (γ w)
@@ -44,7 +45,7 @@ lemma isAdelicHol_pairTheta {s' : n' → _} [WeilData E] {S T a b φ ψ v f k} [
   simpa [← pairWeil_integrated S T a b, rep_apply_apply] using! h <|
     θ _ ∘L pairWeil _ _ a b ⟨·, k⟩ ∘L (integrated _).flip f)
 open Matrix.Norms.L2Operator in
-noncomputable abbrev maxOpNorm {E n : Type} [Field E] [NumberField E] [Fintype n] {s : n → ℤˣ}
+abbrev maxOpNorm {E n : Type} [Field E] [NumberField E] [Fintype n] {s : n → ℤˣ}
     (u : GInf E s) := ‖(u · |>.1.1)‖
 lemma star_mem_rapidOfLevel (h : F ∈ rapidOfLevel V a) :
     star F ∈ rapidOfLevel V a := h.imp (.imp .conj (by simp [IsRapid])) (congr(star $(· ·)))
@@ -69,7 +70,7 @@ lemma residueDatum_congr (h : ∀ i p, Valued.v ((y - x) p (w i)) < 1) : residue
   (modulusResidue _ h) = (Kf.reduceAt w k).1 := by ext; apply_rules [modulusResidue_reduction]
 lemma liftFn_eq_residueDatum (hS : places 𝔪 = Set.range w) f :
   𝔪.liftFn ((f fun i ↦ .map · (modulusResidue _ (hS.ge ⟨i, rfl⟩))) ∘ @vecToMat n n' _) =
-  residueDatum w f := by ext; simp_all [residueDatum, Modulus.liftFn, idem_mul_mem_Ô,
+  residueDatum w f := by ext; simp_all [residueDatum, liftFn, idem_mul_mem_Ô,
   @forall_comm ι, Matrix.map, vecToMat, reduceAt, ← residueOrZero_coe, RingHom.codRestrict]; congr
 lemma exists_modulus_places_eq (hw : ∀ i j, star (w i) ≠ w j) : ∃ 𝔪, places 𝔪 = Set.range w ∧
   univ.inf (w · |>.1) ≤ 𝔪.ideal := have h (u : FinPlace E) := u.2.inf_le'.trans

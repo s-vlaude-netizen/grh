@@ -54,7 +54,7 @@ lemma exists_isChar_descendsTo_labelChar [Finite L] (hP : Irreducible P) (hL : I
   let F := frobeniusAlgEquivOfAlgebraic k k'; let n (i : _ × Fin r) := a i.1 + P.natDegree * i.2
   let Φ := frobeniusAlgEquivOfAlgebraic k N
   let χ a := AlgHom.liftEquiv k k' L N (.comp ↑(Φ ^ a)⁻¹ ψ)
-  have I i t : χ 0 (Algebra.TensorProduct.map (F ^ n i).toAlgHom (.id ..) t) = (Φ ^ n i) (χ (a i.1)
+  have I i t : χ 0 (map (F ^ n i).toAlgHom (.id ..) t) = (Φ ^ n i) (χ (a i.1)
     t) := by induction t <;> simp [*]; simp +zetaDelta [smul_def', mul_pow, ← map_pow, ← hn]
   have b := Surjective.bijective_of_nat_card_le (f := (F ^ n ·))
     ((bijective_frobeniusAlgEquivOfAlgebraic_pow ..).2.forall.2 fun u ↦ (c (x ^ .card k ^ u.1) (by

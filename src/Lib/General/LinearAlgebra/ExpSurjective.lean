@@ -152,7 +152,7 @@ lemma exists_expU_eq_maxCompactU {n} [Fintype n] {ε : n → _} (k : maxCompactU
       (mem_maxCompactU.1 k.2 _ rfl).symm
     have c := Commute.cfc m ((isStarNormal_of_mem_unitary u).commute_star_left m) (arg · * I)
     ⟨⟨_, by simp [unitaryLie, ← star_eq_conjTranspose, ← cfc_star, cfc_neg, c.eq]⟩, by
-      ext; rw [val_expU_coe, ← CFC.complex_exp_eq_normedSpace_exp,
+      ext; rw [val_expU_coe, ← complex_exp_eq_normedSpace_exp,
         ← cfc_comp' (hf := (finite_spectrum _).continuousOn _) _, cfc_congr, cfc_id ..]
       exact (congr($(Circle.exp_arg ⟨·, subset_circle_of_unitary u ·⟩))), forall_eq.2 c.symm⟩
 lemma exists_eq_expU_mul_expU {n} [Fintype n] {ε : n → _} (g : USign ε) :

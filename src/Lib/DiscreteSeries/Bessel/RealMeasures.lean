@@ -153,5 +153,5 @@ lemma measurePreserving_freeEntries_besselHaar : MeasurePreserving (freeEntries 
 instance : IsUnimodularHaar 𝔰.besselHaar :=
   .of_freeEntries mem_besselU (by simp; lia) besselS_le_normalizer_besselU le_rfl
   injective_freeEntries_besselU measurePreserving_freeEntries_besselHaar
-instance sigmaFinite_G₁ {𝔰 : Shape} {μ : MeasureTheory.Measure 𝔰.G₁} [μ.IsHaarMeasure] :
-    MeasureTheory.SigmaFinite μ := inferInstance
+instance sigmaFinite_G₁ {𝔰 : Shape} {μ : Measure 𝔰.G₁} [μ.IsHaarMeasure] :
+    SigmaFinite μ := inferInstance

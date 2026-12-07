@@ -38,7 +38,7 @@ abbrev untwistedAuxPair := D.auxPair .one j
 abbrev DetIndex τ :=
   (Σ h : Fin (D.posRank j), Fin ((untwistedAuxPair j).colsPlus τ h)) ⊕ Fin D.reducedHalfGap
 def linePoly := ∏ τ, letterMinor τ (negIndex j) inr ^
-  (Fintype.card (DetIndex j τ) + Fintype.card (BigIndex j) + D.m) * ∏ h :
+  (card (DetIndex j τ) + card (BigIndex j) + D.m) * ∏ h :
   Fin (D.posRank j), letterMinor τ (posRowIndex j h) inl ^ (untwistedAuxPair j).colsPlus τ h
 abbrev bigCharExp := j + (D.t + D.k - 1) / 2
 def carrierChar := D.muFlat * upsilonU1 ^ (↑(D.m + bigCharExp j) - j * D.h : ℤ)
@@ -52,14 +52,14 @@ def fNatural (i : MemberIndex j) g := ∫ x, carrierForm _ _ x * modKernel (sign
   (carrierChar j) _ (traceChar i.1) (renameRowsCols inl id (linePoly j) * renameRowsCols inr id
   (pairedDetProd (.X ⟨·, ·, inl ·⟩) fun w k ↦ ((D.shortRows i.2).map (Φ w)).submatrix (i.2.2 w k)
   id)) x (.sum (.sum (g, 1), i.2.1.out)) ∂(signedSpace ..).quotMeasure
-lemma card_detIndex_add_bigCharExp τ : Fintype.card (DetIndex j τ) + bigCharExp j = D.w j τ := by
+lemma card_detIndex_add_bigCharExp τ : card (DetIndex j τ) + bigCharExp j = D.w j τ := by
     open Finset in simp [← sum_range]; zify; rw [Finset.sum_congr rfl, sum_range_sub'
   fun l ↦ D.rowParameter τ (l - 1) + l ⊔ 1] <;> grind [rowParameter, reducedHalfGap, auxPair]
 abbrev LPlusIndex := Fin (2 * D.m + (D.m - j)) ⊕ D.FlatIndex ⊕ D.CarrierIndex
 def regroupEquiv : D.RowIndex ⊕ Fin j ⊕ LPlusIndex j ≃ D.CarrierIndex ⊕ BigIndex j := ((sumComm
   ..).trans ((sumAssoc ..).trans ((sumAssoc ..).trans (sumCongr (.refl _) (sumAssoc ..))))).symm
 def posEquiv : Fin (2 * D.m) ⊕ BigIndex j ≃ Fin (D.posRank j) ⊕ LPlusIndex j :=
-  Fintype.equivOfCardEq (by simp [↓card_rowIndex]; grind)
+  equivOfCardEq (by simp [↓card_rowIndex]; grind)
 def detRows i (Y : _ := D.shortRows i) τ : DetIndex j τ →
   Matrix (Fin (2 * D.m)) (Fin (D.posRank j) ⊕ LPlusIndex j) ℂ := (fun h ↦
   (inclMatrix ℂ fun a ↦ dite _ (inl ⟨h.1 + a, ·⟩) fun _ ↦ inr (inl (a.castAdd _)))ᵀ) ⊕ᵥ fun k ↦
@@ -104,7 +104,7 @@ lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords
     .symm (.trans (by
     simp [stackedDet, AlgHom.map_det, RingHom.map_det]
     refine det_eq_of_eq_det_one_mul (fromBlocks 1 0 (of fun u a ↦
-      ite (h + a < D.posRank j) (x (⟨τ, u⟩, h + a)) 0) 1) (by simp) (Matrix.ext fun a ↦
+      ite (h + a < D.posRank j) (x (⟨τ, u⟩, h + a)) 0) 1) (by simp) (ext fun a ↦
       (reindex_equiv ((posEquiv j).trans E).symm).1.2 ?_)
     cases l <;> cases a <;> simp [Z] at e ⊢ <;> simp +contextual [E, inFirstCols, e, Fin.cast]
     all_goals first | lia | intro b; rw [univ.sum_eq_single ⟨b, by grind⟩] <;> clear * - <;> grind)

@@ -1,4 +1,5 @@
 import Lib.General.Geometry.EtaleCharts
+noncomputable section
 open Function Pi AddCommGrpCat CategoryTheory ExteriorAlgebra IsLocalization LinearMap TotalH Limits
   ShortComplex
 set_option backward.isDefEq.respectTransparency false
@@ -44,7 +45,7 @@ structure Cocycle (F G : AbFunctor C) where
   aesop (add simp [cocycle_comp, add_assoc])⟩) {app _ := ofHom (.inl ..)} {app _ := ofHom (.snd ..)}
 lemma Cocycle.shortExact_extension (D : Cocycle F G) :
   D.extension.ShortExact := by apply (shortExact_of_app ..).2 <;> aesop_cat
-noncomputable abbrev Cocycle.cohomClass (D : Cocycle F G) : TotalH F G :=
+abbrev Cocycle.cohomClass (D : Cocycle F G) : TotalH F G :=
   Abelian.Ext.toTotalH D.shortExact_extension.extClass
 lemma Cocycle.cohomClass_comp_eq_extClass (D : Cocycle F G) {S} (hS : ShortExact S) (α :
   F ⟶ S.X₃) β (σ : ∀ _, _) (h : ∀ c, σ c ≫ S.g c = α c) (h' : ∀ c d f, σ c ≫ S.X₂.map f =
@@ -60,7 +61,7 @@ lemma Cocycle.cohomClass_naturality α β (h : ∀ c d f, α c ≫ D'.component 
 lemma Cocycle.map_cohomClass_restrict {φ : C ⥤ C} : D.cohomClass.map (restrictAlong φ) = cohomClass
   ⟨(by exact D.component <| φ.map ·), by simp [cocycle_comp]⟩ := map_extClass D.shortExact_extension
 def exteriorMap := letI := Algebra.compHom (ExteriorAlgebra T' M') a
-       (ExteriorAlgebra.lift T ⟨⟨_, (ι _ ∘ₛₗ m).2⟩, by simp⟩).1
+       (lift T ⟨⟨_, (ι _ ∘ₛₗ m).2⟩, by simp⟩).1
 @[simp] lemma exteriorMap_iota x : exteriorMap m (ι T x) = ι _ (m x) := @lift_ι_apply ..
 @[simp] lemma exteriorMap_smul r x : exteriorMap m (r • x) =
   a r • exteriorMap m x := by simp [exteriorMap]; rfl
@@ -79,7 +80,7 @@ abbrev HodgeTest.withIndex [LinearOrder ι] : CommAlg k ⥤ HodgeTest k := .mk (
 variable (a) {ι} (v : ι → M') {C : Type _} [Category C] {A B : CommAlg k} (f : A ⟶ B)
 def semilinearOfBasis : (ι → T) →ₛₗ[a] M' := ∑ i,
   .toSpanSingleton _ _ (v i) ∘ₛₗ a.toSemilinearMap ∘ₛₗ .proj i
-@[simp] lemma semilinearOfBasis_single i : semilinearOfBasis a v (Pi.single i 1) =
+@[simp] lemma semilinearOfBasis_single i : semilinearOfBasis a v (single i 1) =
   v i := by simp [semilinearOfBasis]
 def HodgeTest.sqZeroExt : HodgeTest k ⥤ CommAlg k :=
   .mk (.of k <| TrivSqZeroExt _ <| _ → ·.baseAlg) fun f ↦ CommAlgCat.ofHom (by
@@ -92,11 +93,11 @@ abbrev hodgeCoeff := moduleCoeff (@exteriorAlg k _ ⋙ forget₂ _ (ModuleCat k)
 def CategoryTheory.Functor.mulPairing (Φ : C ⥤ AlgCat k) : let F := moduleCoeff (Φ ⋙ forget₂ _
     (ModuleCat k)); abTensor F F ⟶ F := ⟨fun c ↦ ofHom (mul' ℤ (ULift (Φ c))).toAddMonoidHom,
   fun _ _ f ↦ addCommGrp_tensor_hom_ext fun _ _ ↦ congrArg _ (map_mul (Φ.map f).1 ..).symm⟩
-noncomputable abbrev HodgeTest.formBasis {c : HodgeTest k} :=
+abbrev HodgeTest.formBasis {c : HodgeTest k} :=
   (basisFun c.baseAlg c.Index).ExteriorAlgebra
 variable [LinearOrder ι] {P Q : HodgeTest k} {N : AbFunctor (CommAlg k)} {q : ℕ} {N' :
   AbFunctor (CommAlg k)} {q : ℕ} (α : N' ⟶ N) (t : k) {E : Type}
-lemma exteriorMap_formBasis (f : P ⟶ Q) (j : _ ↪o _) (h : ∀ i, f.2 (Pi.single i 1) = Pi.single (j i)
+lemma exteriorMap_formBasis (f : P ⟶ Q) (j : _ ↪o _) (h : ∀ i, f.2 (single i 1) = single (j i)
   1) s : exteriorMap f.2 (P.formBasis s) = Q.formBasis (s.map j.1) := by simp [basis_apply_ofCard,
   h, comp_def, ← Finset.orderEmbOfFin_unique' (f := (s.orderEmbOfFin _).trans j)]
 lemma HodgeTest.repr_withIndex_map x s : formBasis.repr (exteriorMap ((withIndex ι).map f).2 x) s =
@@ -104,15 +105,15 @@ lemma HodgeTest.repr_withIndex_map x s : formBasis.repr (exteriorMap ((withIndex
   exteriorMap_formBasis ((withIndex _).map f) (.refl _), funext_iff]
 abbrev HodgeTest.baseProj C : @sqZeroExt k _ C ⟶ C.baseAlg :=
   CommAlgCat.ofHom (TrivSqZeroExt.fstHom ..)
-lemma HodgeTest.hom_ext : ∀ {f g : P ⟶ Q}, f.1 = g.1 → (∀ i, f.2 (Pi.single i 1) =
-  g.2 (Pi.single i 1)) → f = g := by rintro ⟨⟩ _ ⟨⟩ _; congrm ⟨_, $((basisFun ..).ext (by simpa))⟩
+lemma HodgeTest.hom_ext : ∀ {f g : P ⟶ Q}, f.1 = g.1 → (∀ i, f.2 (single i 1) =
+  g.2 (single i 1)) → f = g := by rintro ⟨⟩ _ ⟨⟩ _; congrm ⟨_, $((basisFun ..).ext (by simpa))⟩
 abbrev HodgeH N q := H (@HodgeTest.sqZeroExt k _ ⋙ N) hodgeCoeff q
-noncomputable abbrev HodgeH.map : HodgeH N q →ₗ[k] HodgeH N' q :=
+abbrev HodgeH.map : HodgeH N q →ₗ[k] HodgeH N' q :=
   H.mapₗ _ _ (Functor.whiskerLeft _ α) q
 def HodgeTest.scaleModule {C} [Category C] (F : HodgeTest k ⥤ C) : F ⟶ F :=
   Functor.whiskerRight (⟨fun _ ↦ ⟨𝟙 _, t • .id⟩, fun _ _ f ↦ hom_ext rfl fun _ ↦ by simpa using!
   (f.2.2 (t • 1) _).symm⟩ : 𝟭 (HodgeTest k) ⟶ 𝟭 (HodgeTest k)) F
-noncomputable abbrev HodgeH.scale : HodgeH N q →+ HodgeH N q :=
+abbrev HodgeH.scale : HodgeH N q →+ HodgeH N q :=
   H.map _ (HodgeTest.scaleModule t _) _
 lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizationMap f) Z φ (u :
   IsUnit (φ.1 g)) :
@@ -124,7 +125,7 @@ lemma HodgeTest.existsUnique_lift_away g (h : (Submonoid.powers g).IsLocalizatio
       hom_ext (by ext; apply lift_eq) (s · ▸ semilinearOfBasis_single ..)⟩
 def HodgeTest.baseComparison [CommRing E] [Algebra E k] : Comparison (@hodgeCoeff E _)
   (@hodgeCoeff k _) := ⟨.mk (⟨_, ·.Index⟩) fun f ↦ ⟨(restrictAlg ..).map f.1, f.2⟩, by apply 𝟙⟩
-noncomputable def HodgeH.baseChange [CommRing E] [Algebra E k] {N : AbFunctor (CommAlg E)} :
+def HodgeH.baseChange [CommRing E] [Algebra E k] {N : AbFunctor (CommAlg E)} :
   HodgeH N q →+ HodgeH (restrictAlg E k ⋙ N) q := HodgeTest.baseComparison.pull
   (Functor.whiskerRight (𝟙 (HodgeTest.sqZeroExt ⋙ restrictAlg E k)) N) q
 @[simp] lemma HodgeH.baseChange_map [Algebra k' k] {N N' : AbFunctor (CommAlg k')} (α : N' ⟶ N) (x :

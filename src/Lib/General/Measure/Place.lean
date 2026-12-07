@@ -1,5 +1,6 @@
 import Lib.General.Measure.HaarModulus
 import Lib.DiscreteSeries.Bruhat.EichlerMaps
+noncomputable section
 class TraceOne A [CommRing A] [StarRing A] where (τ : A) (tau_add_star : τ + star τ = 1)
 instance {A} [Field A] [CharZero A] [StarRing A] : TraceOne A := ⟨2⁻¹, by norm_num⟩
 open Matrix MeasureTheory Measure ENNReal Sum Ring Units Function Set TraceOne
@@ -64,9 +65,9 @@ attribute [simp] norm_psi md_star_and_neg
 attribute [fun_prop] continuous_psi measurable_md
 attribute [simp, grind! .] tau_add_star
 attribute [local grind! .] inverse_mul_cancel star_form inv_mul
-noncomputable def flatChart : (A × (ι → A)) × skewAdjoint A → Fin 2 ⊕ ι → A
+def flatChart : (A × (ι → A)) × skewAdjoint A → Fin 2 ⊕ ι → A
   | ((t, w), a) => ![(star t)⁻¹ʳ * τ * (skewUnit⁻¹.1 * b - star w ⬝ᵥ T *ᵥ w) + t * a, t] ⊕ᵥ w
-noncomputable abbrev quadricMeasure := (volume.prod skewMeasure).map (flatChart T b)
+abbrev quadricMeasure := (volume.prod skewMeasure).map (flatChart T b)
 structure IsDisintegration J (l : skewAdjoint A → Measure (ι → A)) where
   continuousOn_lintegral {f : _ → NNReal} : Continuous f → HasCompactSupport f →
     Continuous (∫⁻ x, f x ∂l ·) ∧ ∀ b, ∫⁻ x, f x ∂l b < ∞

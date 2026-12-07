@@ -106,7 +106,7 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     eval (1 : EllAdicIntegers) _ = 1) _ θ).elim fun s h ↦ ?_
   let' E s := B.diagOp (L := Q.w) s ∘ₗ toSmoothForm
   have key s {y v} m a : (E s ∘ₗ tupleProj O c) v = _ := congr(E
-    s $(IsApt.tupleProj_eq_self_of_mem_range m)).trans (B.diagOp_apply s (@ξ _ _ y v m a) a.1)
+    s $(tupleProj_eq_self_of_mem_range m)).trans (B.diagOp_apply s (@ξ _ _ y v m a) a.1)
   refine ⟨_, fun v m ↦ (z m).elim (⟨0, by simp [·]⟩) fun k ↦ ⟨_, key _ k.1 k.2.choose_spec⟩,
     fun l e ↦ smul_left_injective ℂ m₂.2 (key s m₁ m₂ ▸ e) ▸ ?_, fun a b w m e ↦ ?_⟩
   convert ellVal_le_iff.1 h.1 using 1 <;> simp [rpow_def_of_pos, pos] <;> ring
@@ -120,7 +120,7 @@ theorem denominatorLe_rowBudget {P} {D : Data P} {ℓ} [ThePrime ℓ] (ι : Padi
     refine le_of_isotypic_mem (Z :=
       (tupleProj O c).range ⊓ Zᗮ ⊓ (_ ⊓ (O.heckePolyOnForms hv hS (O.testValue w)).ker)ᗮ) (by
       iterate 2 intros; apply_rules only [Sublattice.inf_mem, orthogonal_mem_invtSubmodule_hecke,
-        IsApt.range_tupleProj_mem_invtSubmodule, hT]
+        range_tupleProj_mem_invtSubmodule, hT]
       intro; simp +contextual [O.heckePolyOnForms_comm hv]) (fun x v r a ↦ by_contra fun H ↦
       inner_self_ne_zero.2 (ne_zero_of_map a.2) (r.2 v ⟨r.1, ?_⟩)) ⟨⟨⟨_, rfl⟩,
       isSymmetric_tupleProj.orthogonalComplement_mem_invtSubmodule (hw.trans (sInf_le fun v m ↦

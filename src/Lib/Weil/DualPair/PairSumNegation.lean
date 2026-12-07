@@ -1,4 +1,5 @@
 import Lib.Weil.DualPair.PairSplitting
+noncomputable section
 section
 open Fintype G Gf Kronecker Matrix NumberField Space Unitary
 section
@@ -18,7 +19,7 @@ lemma detOn_star : detOn (star ⁻¹' A) g.1 = star (detOn A g.1)⁻¹ := by
   (onHom p).2 ∈ supportedOn _ A := by aesop
 @[simp] lemma G.onHom_atPlace_mem : p.1.2.atPlace w ∈ Kw .. → p.2.2.atPlace w ∈ Kw .. →
   (onHom p).2.atPlace w ∈ Kw .. := by simp_all [mem_intGL, ← map_inv, ← Prod.snd_inv, mul_mem]
-noncomputable def scalarFin (n : Type) [Fintype n] : unitary (𝔸f E) →* Gf E n := .codRestrict
+def scalarFin (n : Type) [Fintype n] : unitary (𝔸f E) →* Gf E n := .codRestrict
     (.comp (GeneralLinearGroup.scalar n) toUnits) _ (by simp [star_mul_self_of_mem, U])
 lemma commute_scalarFin {ν} : Commute (scalarFin n ν) g :=
   Subtype.ext (GeneralLinearGroup.scalar_commute ..)
@@ -66,11 +67,11 @@ lemma Std.exists_theta_omega_map [RingHomInvPair σ σ] V g (hΓ : ∀ x, D.φ x
   g • x ∈ Space.ratVectors V) : ∃ c, ‖c‖ = 1 ∧ ∀ f, V₁.θ f = c * σ (V.θ (V.ω g (D.map f))) := by
   obtain ⟨h, k⟩ := V.isThetaFunctional_rawTheta.comp _ (_ ∘SL _) (D.φ.symm.trans (.mk' (.smul g) _))
     (by aesop) (by simp_intro ..; erw [← Space.ω_ϱ, ← D.map_ϱ]; aesop)
-    (D.map_vacElem ▸ (Space.dataInner_omega ..).trans
+    (D.map_vacElem ▸ (dataInner_omega ..).trans
     V.dataInner_vacElem_vacElem), congr(√‖$(V₁.isThetaFunctional_rawTheta.2)‖)
-  peel h.eq_smul V₁.isThetaFunctional_rawTheta.1; simp_all [Space.theta_eq_rawTheta,
+  peel h.eq_smul V₁.isThetaFunctional_rawTheta.1; simp_all [theta_eq_rawTheta,
     mul_mul_mul_comm ‹ℂ›, h.2, -ContinuousLinearMap.comp_apply]; tauto
-attribute [local simp] Function.comp_def blockEmb diagonal Space.vecAtPoint dotProduct funext_iff
+attribute [local simp] Function.comp_def blockEmb diagonal vecAtPoint dotProduct funext_iff
   mem_ratVectors
 lemma Space.exists_mapsTo_ratVectors : ∃ g : G E s, ∀ γ ∈ V.ratVectors, g • γ ∈ W.ratVectors :=
   (W.exists_eq_move V).elim
@@ -116,7 +117,7 @@ omit [Fintype n'] [Fintype n₁] [Fintype n₂] in
 lemma homSigns_sum_source : homSigns (s₁ ⊕ᵥ s₂) s' ∘ (prodSumDistrib ..).symm =
   homSigns s₁ s' ⊕ᵥ homSigns s₂ s' := by simp
 lemma normNegOne_inv : normNegOne⁻¹.1.1 = -star (normNegOne.1.1 : 𝔸f E) := rfl
-noncomputable def negSource : Std E conj (homSigns s s') (homSigns (-s) s') := by
+def negSource : Std E conj (homSigns s s') (homSigns (-s) s') := by
   use .mk' (.smul (normNegOneIdele E)⁻¹) ?_, .refl _, .mk' (.smul (normNegOne (E := E))⁻¹)
     (by simp) <;> simp [adelicSum, dotProduct, ↓Heisenberg.conj_β, neg_add_eq_sub, Units.smul_def,
     intVectors, mem_Ô, isUnit_Ô.1, Subring.smul_def, normNegOneIdele, mul_left_comm, realHeis,
@@ -137,13 +138,13 @@ lemma exists_theta_negSource : ∃ c : ℂ, ‖c‖ = 1 ∧ ∀ f, (S.neg.hom T)
   simp_intro .. [Space.neg]; rwa [← smul_mul, ← T.x.1.mul_smul]))
 lemma theta_boxProd_target (h : V.x.1.submatrix e e = fromBlocks V₁.x 0 0 V₂.x) f f' :
   (T.hom V).θ (boxProd (homSigns_sum_target hs)
-  f f') = (T.hom V₁).θ f * (T.hom V₂).θ f' := theta_boxProd _ (by simp_all [Space.hom]) ..
+  f f') = (T.hom V₁).θ f * (T.hom V₂).θ f' := theta_boxProd _ (by simp_all [hom]) ..
 lemma theta_boxProd_source f f' : ((V₁.sum V₂).hom T).θ (boxProd homSigns_sum_source f f') =
     (V₁.hom T).θ f * (V₂.hom T).θ f' := theta_boxProd _ (by simp [Space.hom, Space.sum, blockGL]) ..
 lemma pairWeil_boxProd_source h f f' : pairWeil (V₁.sum V₂) T (b * b') a (.sum (g₁, g₂),
   h) (boxProd homSigns_sum_source f f') = boxProd homSigns_sum_source (pairWeil V₁ T
   b a (g₁, h) f) (pairWeil V₂ T b' a (g₂, h) f') := by
-  simp [show (G.sum (g₁, g₂)).det = g₁.det * g₂.det by simp]; rw [omega_boxProd]; module; simp
+  simp [show (sum (g₁, g₂)).det = g₁.det * g₂.det by simp]; rw [omega_boxProd]; module; simp
 lemma pairWeil_boxProd_target (H : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat) h f f' :
   pairWeil T V a (b * b') (h, g) (boxProd (homSigns_sum_target hs) f f') = boxProd
   (homSigns_sum_target hs) (pairWeil T V₁ a b (h, g₁) f) (pairWeil T V₂ a b' (h, g₂) f') := by

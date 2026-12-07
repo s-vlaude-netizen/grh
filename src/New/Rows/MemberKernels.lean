@@ -1,6 +1,7 @@
 import New.Seesaw.MovedVacuumComb
 import New.Forms.AuxiliaryPair
 import New.Exchange.CrudeModularData
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open NumberField.InfinitePlace RingHom ComplexConjugate Finset Fintype MatMul Matrix MeasureTheory
   MvPolynomial NeZero Parameters Real Space
@@ -24,7 +25,7 @@ lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n
     (pairWeil (stdSpace (P.E s) n) (stdSpace _ n') a b ((1, g), 1, h) f)
   (∀ Q (L : ℕ) w {A}, 0 ≤ A → (∀ z R, ∑ i, ‖σ (z i)‖ ^ 2 ≤ exp u * (2 * L + 2) * R → ‖σ (eval z Q)‖
     ≤ A * exp (w + L * R)) → ‖σ (jet ℂ Q F)‖ ≤ M L w * A) ∧ ∀ (L : ℕ+) {κ e}, IsLiftWeight n n' κ eb
-    e → ∀ ξ, √(weylNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ Finset.range (card n),
+    e → ∀ ξ, √(weylNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ range (card n),
     (diagramWeight (rankAt n') κ (τ, i) / L + log (diagramWeight (rankAt n') κ (τ, i)).factorial +
     diagramWeight (rankAt n') κ (τ, i) * u)) / 2) * √(weylNormSq (σ ∘ ξ)) := by
   obtain ⟨⟨r, hr, ⟨⟩⟩, υ, hA⟩ := H, P.exists_algEquiv_norm_eq σ
@@ -127,7 +128,7 @@ lemma exists_reduceAt_mul_incl_eq : ∃ k, ↑k ∈ Gf.supportedOn n O.places �
     ResField <| O.twistPlace ·)
   peel exists_reduceFamily_eq (Sum.rec A (transposeGL <| B ·))
   simp_all [_root_.funext_iff, Kf.reduceFamily]; tauto
-noncomputable def pointForm : (WeylIndex n O.κ → ℂ) →ₗ[ℂ] O.FormV :=
+def pointForm : (WeylIndex n O.κ → ℂ) →ₗ[ℂ] O.FormV :=
   deltaForm _ _ _ (h * (exists_reduceAt_mul_incl_eq hY e).choose)
 lemma inner_pointForm φ v : inner ℂ (pointForm h hY e v) φ =
   gramForm v (φ (h * (exists_reduceAt_mul_incl_eq hY e).choose)) := by
@@ -146,12 +147,12 @@ lemma theta_pointForm [WeilData E]
   set A := Exists.choose _; simp [← map_inv]
   simp [AuxPair.resDetDatum, s, ← inclMatrix_transpose_mul, ← t,
     inv_mul_eq_iff_eq_mul_of_invertible]))
-noncomputable def kernelVector 𝔪 Ψ κ g h (i : WeylIndex m κ) := star
+def kernelVector 𝔪 Ψ κ g h (i : WeylIndex m κ) := star
     (modKernelI O'.W O'.a b 𝔪 Ψ (fockLetters O'.signs O'.ord (-1) (nablaBasis ℂ _ κ i)) g h)
-noncomputable abbrev rowFixingLevel {E r m} [Field E] [CMType E] [Fintype r] [Fintype m] {c} (S :
+abbrev rowFixingLevel {E r m} [Field E] [CMType E] [Fintype r] [Fintype m] {c} (S :
   LevelPlaces E) (w : Matrix c m _) (e : r ↪ m) :=
   (S.levelModulus 2).levelOfSubgroup (rowStabilizer reduceToR₀ w e)
-noncomputable def cosetKernelSum {c} (w : Matrix c m O'.chosenModulusSq.ResRing) e (y : _ →
+def cosetKernelSum {c} (w : Matrix c m O'.chosenModulusSq.ResRing) e (y : _ →
   WeylIndex m O'.colsPlus → ℂ) g := stdClassSum (rowFixingLevel _ w
   e) fun h ↦ modKernelI O'.W O'.a b _ (columnDatum (Modulus.charOfTamePart _ O'.ψ) reduceToR₀ w e)
   (letterPoly O'.signs O'.ord 1 _ (y h)) g h

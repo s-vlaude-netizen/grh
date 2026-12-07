@@ -1,5 +1,6 @@
 import Lib.General.LinearAlgebra.CommonEigenvectors
 import Lib.Weil.Unramified.HeckeGL
+noncomputable section
 section
 open Matrix NumberField Gf Set RingHom Polynomial
 variable {n A W W' E : Type*} [Fintype n] [Field E] [NumberField E] [IsCMField E] [CommRing A]
@@ -7,9 +8,9 @@ variable {n A W W' E : Type*} [Fintype n] [Field E] [NumberField E] [IsCMField E
   (π : Representation A (Gf E n) W) {π' : Representation A (Gf E n) W'} {v : W} (hw : w.IsSplit)
   (hu : _ ≠ u) (i : ℕ) (j : ℕ)
 variable (n w) in
-noncomputable abbrev maxCompactAt := Kf .. ⊓ supportedOn n {w}
-noncomputable def heckeSplit := heckeGL (π.comp (atSplit hw)) j
-noncomputable abbrev sphericalAt w := levelSpace π (maxCompactAt n w)
+abbrev maxCompactAt := Kf .. ⊓ supportedOn n {w}
+def heckeSplit := heckeGL (π.comp (atSplit hw)) j
+abbrev sphericalAt w := levelSpace π (maxCompactAt n w)
 variable {π} {σ : A →+* A} {Z : Type _} [AddCommMonoid Z] [Module A Z] (B : W →ₛₗ[σ] W' →ₗ[A] Z)
   {v' : W'} (hv : v ∈ sphericalAt π w)
 lemma FinPlace.IsSplit.star : w.IsSplit → (Star.star w).IsSplit := star_injective.ne
@@ -66,7 +67,7 @@ lemma IsUnitary.le_span_hecke_eigenvectors [Module ℂ W] {π B} (hB : IsUnitary
   |>.1.ne).mtr (by simp [heckeSplit_adjoint _ i B _ (hU w o _) hB.2, heckeSplit_comm, ↓hU _ _ _,
   hp w o, *, by simpa [sub_eq_iff_eq_add] using r _ s]; ring))) x)⟩)
 abbrev Weight (E : Type) [Field E] := (InfinitePlace E → ℕ → ℕ) × (InfinitePlace E → ℤ)
-noncomputable def heckePoly {R : Type} [CommRing R] (q N : ℕ) (t : ℕ → R) := ∑ j ∈ .range (N + 1), C
+def heckePoly {R : Type} [CommRing R] (q N : ℕ) (t : ℕ → R) := ∑ j ∈ .range (N + 1), C
     ((-1) ^ j * q ^ j.choose 2 * t j) * X ^ (N - j)
 variable {E n M : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] (f : Gf E n → M → ℂ)
 def HasHeckePolyAt w (hw : _ ≠ w) (P : ℂ[X]) :=
@@ -74,21 +75,21 @@ def HasHeckePolyAt w (hw : _ ≠ w) (P : ℂ[X]) :=
   (Fintype.card n) t ∧ ∀ j, heckeSplit (rightRegular ℂ ..) hw j f = t j • f
 def IsEigenform (P : _ → _) := f ≠ 0 ∧ ∀ᶠ w in .cofinite, w.q.Prime → ∃ hw,
   HasHeckePolyAt f w hw (P w)
-def IsSphericalOff (S : Finset _) f (P : FinPlace E → _) := f ≠ 0 ∧ (∀ k ∈ Kf .. ⊓ Gf.trivialOn n S,
+def IsSphericalOff (S : Finset _) f (P : FinPlace E → _) := f ≠ 0 ∧ (∀ k ∈ Kf .. ⊓ trivialOn n S,
   rightRegular ℂ _ (M → ℂ) k f = f) ∧ ∀ w hw, w ∉ S → star w ∉ S → HasHeckePolyAt f w hw (P w)
 def HasLabel {w} (hw : _ ≠ w) (Ξ : _ → ℂ) :=
   (∀ k, reduceGL k = 1 → rightRegular ℂ _ _ (atSplit hw k.1) f = f) ∧ ∑ᶠ x,
   star (Ξ x) • rightRegular ℂ _ _ (atSplit hw (Function.surjInv reduceGL_surjective x).1) f ≠ 0
-noncomputable def jumps {E : Type} [Field E] [CMType E] (κ : Weight E) N σ :=
+def jumps {E : Type} [Field E] [CMType E] (κ : Weight E) N σ :=
   (Multiset.range N).map fun j ↦ let u := κ.2 (.mk σ) + ∑ h ∈ .Ioo j N, κ.1 (.mk σ) h + (N - 1 - j)
   ite (σ = Φ (.mk σ)) (N - 1 - u) u
 variable (n : Type _) {W E : Type _} [Fintype n] [AddCommGroup W] [Module ℂ W] [Field E]
   [NumberField E] (w : FinPlace E) (t : ℕ → W) (X : ℂ)
-noncomputable def heckePolyEval := ∑ i ∈ .range (Fintype.card n + 1),
+def heckePolyEval := ∑ i ∈ .range (Fintype.card n + 1),
   ((-X) ^ i * w.q ^ i.choose 2) • t i
 variable {n} [NumberField.IsCMField E] (π : Representation ℂ (Gf E n) W) {w : FinPlace E} (hw :
   _ ≠ w)
-noncomputable def heckePolyOp := heckePolyEval n w (heckeSplit π hw)
+def heckePolyOp := heckePolyEval n w (heckeSplit π hw)
 def IsSphericalWith (p : _ → ℂ) y := y ∈ sphericalAt π w ∧ ∀ T, heckePolyOp π hw T y = p T • y
 end
 variable {n ι A W E : Type*} [Fintype n] [Field E] [NumberField E] [NumberField.IsCMField E]
@@ -97,14 +98,14 @@ variable {n ι A W E : Type*} [Fintype n] [Field E] [NumberField E] [NumberField
 lemma levelSpace_levelOf_apply {v} (hv : v ∈ levelSpace π _ (χ.comp (levelOf.reduction ..))) k (x :
   H) (e : Kf.reduceFamily w k = x.1) : π k v = χ x • v := by cases x; aesop (add simp mem_levelOf)
 variable [Finite ι] [IsConjApart w] (s : ∀ i, GL n (ResField (w i)))
-@[local grind] noncomputable def liftResidue := (exists_reduceFamily_eq s).choose
+@[local grind] def liftResidue := (exists_reduceFamily_eq s).choose
 lemma liftResidue_mem_supportedOn : (liftResidue s).1 ∈ Gf.supportedOn n (.range w) := by grind
 @[local simp] lemma reduceFamily_liftResidue : Kf.reduceFamily w (liftResidue s) = s := by grind
 lemma apply_liftResidue_eq (v : levelSpace π _ (χ.comp (levelOf.reduction ..))) k {s} (e :
   Kf.reduceFamily w k = s) : π (liftResidue s).1 v =
   π k v := by simpa using congr(π k $(levelSpace_levelOf_apply v.2 (k⁻¹ * _) 1 (by aesop)))
 variable (π χ) in
-noncomputable def levelRep {S} [Group S] (φ : S →* _) (h : ∀ s (x : H), ∃ hx, χ ⟨(φ s)⁻¹ * x * φ s,
+def levelRep {S} [Group S] (φ : S →* _) (h : ∀ s (x : H), ∃ hx, χ ⟨(φ s)⁻¹ * x * φ s,
     hx⟩ = χ x) : Representation A S (levelSpace π _ (χ.comp (levelOf.reduction ..))) :=
   ⟨⟨fun s ↦ (π (liftResidue (φ s))).restrict fun v hv g ↦ by erw [← map_smul, ← (h ..).2,
   ← levelSpace_levelOf_apply hv ((liftResidue (φ s))⁻¹ * ⟨_,

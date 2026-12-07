@@ -71,9 +71,9 @@ lemma exists_rat_near_of_mem_differentIdeal {E} [Field.{0} E] [CMType E] {d} (hd
     - Φ w a‖ ≤ (2 * numInfPlaces E) ^ 2 * ‖Φ w d‖ := (exists_sub_mem_Ô y).elim fun r o ↦
     ((stdSpace E Unit).exists_norm_sub_archCoords_le hd hN' (.toLp _ fun (w, _) ↦
   (z w - Φ w r) / Φ w d)).elim fun a ⟨e, h⟩ ↦
-  ⟨r + 2 * _, by simpa [Space.vecAtPoint, sub_sub] using sub_mem o (nsmul_mem e 2 ()), fun w ↦ by
+  ⟨r + 2 * _, by simpa [vecAtPoint, sub_sub] using sub_mem o (nsmul_mem e 2 ()), fun w ↦ by
   grw [← one_le_firstMinimum, ← norm_apply_le _ (w, ())] at h
-  simpa [archCoords, Space.vecAtPoint, div_mul_eq_mul_div, ← sub_div, hd, div_le_iff₀,
+  simpa [archCoords, vecAtPoint, div_mul_eq_mul_div, ← sub_div, hd, div_le_iff₀,
     sub_sub] using h⟩
 lemma Space.exists_short_basis_matrix : ∃ c : ℕ, ∀ g, ∃ Y : GL n E, ∀ j, Y.1.col j ∈
   (V.move g).latticeBall (c * V.height g) := ⟨_, fun _ ↦ exists_short_basis _ (Ideal.absNorm_mem _)⟩
@@ -111,9 +111,9 @@ instance Space.hasFiniteType_of_isLevel {K} [l : IsLevel K] : HasFiniteType V.Γ
 lemma mem_stdRatPoints_iff {g} : g ∈ (stdSpace E' n).Γf ↔ ∀ i j,
   g.1 i j ∈ (algebraMap E' _).range := ⟨(·.choose_spec
   ▸ by simp), fun h ↦ (mem_range_map (by simp) (algebraMap E' _).injective isUnit_one (by simp)
-  (Matrix.ext (h · · |>.choose_spec))).imp fun | γ, ⟨_, rfl⟩ => Subtype.ext (stdSpace_embFin γ)⟩
+  (ext (h · · |>.choose_spec))).imp fun | γ, ⟨_, rfl⟩ => Subtype.ext (stdSpace_embFin γ)⟩
 lemma classSum_stdRatPoints_eq_mass κ [Fintype κ] : classSum stdRatPoints (Kf E₁ κ) 1 =
-  mass E₁ (card κ) := by apply classSum_card_orbit (Gf ..) (Gf ..) () (U.reindex
+  mass E₁ (card κ) := by apply classSum_card_orbit (Gf ..) (Gf ..) () (reindex
   (equivFin κ).symm).toMonoidHom ⊤ <;> simp [mem_Kf, ↓mem_stdRatPoints_iff, SetLike.ext_iff,
   Injective, reindex_equiv (equivFin κ)] <;> tauto
 lemma mass_pos E [Field E] [CMType E] l : 0 < mass E l := classSum_one_pos

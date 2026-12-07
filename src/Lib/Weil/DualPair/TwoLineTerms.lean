@@ -55,7 +55,7 @@ lemma exists_modKernel_neg_left : ∃ c, ‖c‖ = 1 ∧ ∀ a b 𝔪 Ψ P g h, 
   peel exists_theta_negSource S T
   simp_intro ..
   rw [← this, map_smul, ← pairWeil_negSource, map_integrated, map_name]; congr!; ext
-  all_goals simp [Std.realMap, isVacuum_realVac (ε := 1).4, map_eval, comp_def, negSource,
+  all_goals simp [realMap, isVacuum_realVac (ε := 1).4, map_eval, comp_def, negSource,
     ContinuousAddEquiv.mk',
     smul_comm (idem _), mul_smul_comm, apply_dite conj, apply_ite, holCoord_eq, neg_eq_iff_eq_neg,
     ← Int.units_ne_iff_eq_neg, ↓← mem_integralBox, integralBox, stdLattice, Submodule.smul_mem_iff']
@@ -119,7 +119,7 @@ lemma tsum_lineTerm [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] : ∀ β,
   (X.lAdelic ⊗ₖ A.lCoordᵀ) (X.kAdelic ⊗ₖ A.kCoordᵀ)))).fromCols (X.iAdelic ⊗ₖ A.iCoordᵀ) := by
   refine' let k := A.kᴴ * W'.J; let l := A.lᴴ * W'.J; let m := W.J⁻¹ * A.iᴴ * W'.J
         let S := removePlanes ..; let T β := cond β S S.symm
-          let D := Splitting.mk (fromCols (X.k ⊗ₖ (fromRows (W.J * m) k)ᵀ) ((X.i * V.J⁻¹) ⊗ₖ kᵀ))
+          let D := mk (fromCols (X.k ⊗ₖ (fromRows (W.J * m) k)ᵀ) ((X.i * V.J⁻¹) ⊗ₖ kᵀ))
             (fromCols (X.l ⊗ₖ (fromRows m l)ᵀ) (X.i ⊗ₖ lᵀ))
             (fromCols (fromCols (X.k ⊗ₖ lᵀ) (X.l ⊗ₖ kᵀ)) (X.i ⊗ₖ mᵀ)) ..
           have h β a : lineTerm A X β a =
@@ -135,7 +135,7 @@ lemma tsum_lineTerm [hA : IsBaseAdapted A] [hX : IsBaseAdapted X] : ∀ β,
             (((s ⊕ᵥ 1) ·.2) ⊕ᵥ 1 ⊕ᵥ 1 ⊕ᵥ (1 ⊕ᵥ (t ·.1) ⊕ᵥ 1) ⊕ᵥ (s ·.2))) (.trans ?c ?e) ?f, ?c⟩⟩
   case e | f => revert β; simp [-kAdelic, -lAdelic, Injective, ← ext_iff,
     stdForm] <;> ac_nf <;> grind
-  case' c => cases β <;> simp +zetaDelta [adaptedHomBasis, Splitting.frameAt, kroneckerGL,
+  case' c => cases β <;> simp +zetaDelta [adaptedHomBasis, frameAt, kroneckerGL,
     map_J_inv, -coe_units_inv, star, Space.ratMap]
   case' a | b => ext1; cases β <;> simp +zetaDelta [← zeroTerm_rho_iAdelic,
     ← zeroTerm_comp, -coe_units_inv, kronecker_mulVec_eq_matToVec,

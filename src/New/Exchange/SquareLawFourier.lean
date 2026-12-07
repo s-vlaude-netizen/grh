@@ -6,10 +6,10 @@ open Matrix MeasureTheory Space G MatMul Finset BigOperators Equiv Fintype Funct
 section
 variable {E} [Field E] [CMType E] {n a} [Fintype n] [Fintype a] {s t}
   (W W₁ : Space E n s) (V V₁ : Space E a t)
-attribute [mk_iff] IsForm Space.IsAutomorphic
-lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g ∈ S.Γ ↔ g ∈ W.Γ := by
-  simp [Space.neg, flipSpace, Space.mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
-    ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| G.neg ·) ↔ S.IsForm (typeKernel l (-s))
+attribute [mk_iff] IsForm IsAutomorphic
+lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, neg g ∈ S.Γ ↔ g ∈ W.Γ := by
+  simp [neg, flipSpace, mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
+    ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| neg ·) ↔ S.IsForm (typeKernel l (-s))
   F) ∧ ∀ F : _ → ℂ, integral S.quotMeasure F = ∫ g, F g.neg ∂W.quotMeasure := by
   have m h :=
     measurePreserving_haarU 1 1 (-1) (.subtypeEquivRight h : USign s ≃ USign (-s)) (by simp)
@@ -75,8 +75,8 @@ lemma SquareLaw.sum_eq_nextDatum {χ c L L'} (h : SquareLaw χ (@swapFirstTwo a 
   obtain ⟨t, l, r⟩ := h.partners _ _ (partner_block σ χ (Pi.single w 1)),
     (submatrix_mul_equiv _ (w.fromCols 1) id (.refl _) σ.symm ▸ h.left_mul · _),
     ((fromRows 1 (-w)).submatrix_mul_equiv _ σ.symm (.refl _) id ▸ h.right_mul · _)
-  simp_all [reindex_equiv (Matrix.reindex σ (.refl _)),
-    sum_eq_sum_fromRows (N := a), ↓reindex_equiv (Matrix.reindex (.refl _) σ),
+  simp_all [reindex_equiv (reindex σ (.refl _)),
+    sum_eq_sum_fromRows (N := a), ↓reindex_equiv (reindex (.refl _) σ),
     ← fun m [Fintype m] (f : Matrix m m R → ℂ) ↦ sum_of_injective _ Units.val_injective _ (fun u ↦
     (χ u.det)⁻¹ * f u) (by simp [mt ·.isUnit_iff_isUnit_det.2 ·]) (by tauto), ← mul_sum, -mul_ite]
   erw [congr(L $(?_)).trans (l (.mk'' (fromBlocks 1 s 0 1) _)), congr(L' $(?_)).trans (r 1)] <;>
@@ -86,7 +86,7 @@ def graphKernel x y :=
   Function.extend (Function.prod (invLastRows e) (firstCols e)) (χ ·.1.det / card (GL b R)) 0 (x, y)
 @[local simp] lemma graphKernel_invLastRows_firstCols k : graphKernel χ e (invLastRows e k)
   (firstCols e k) = χ k.1.det / card (GL b R) := FactorsThrough.extend_apply (fun k ↦ by grind
-  [congr(Matrix.det $(invFirstRows_mul_firstCols e k))]) ..
+  [congr(det $(invFirstRows_mul_firstCols e k))]) ..
 omit [Fintype a] in
 lemma exists_eq_of_graphKernel_ne_zero x y : graphKernel χ e x y ≠ 0 → ∃ k,
   (invLastRows e k, firstCols e k) = (x, y) := by simp [graphKernel, Function.extend]

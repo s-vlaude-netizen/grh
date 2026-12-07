@@ -1,5 +1,6 @@
 import Lib.DiscreteSeries.Rigidity.CasimirBound
 import Lib.DiscreteSeries.Holomorphic.MinorEquivariance
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Matrix Finset Complex Topology Circle Filter MeasureTheory Metric ComplexConjugate
   Norms.L2Operator ContinuousLinearMap U
@@ -7,8 +8,8 @@ variable {n Φ} [Fintype n] [Fintype Φ] (ε ε' : n → ℤˣ) (o : n → ℤ)
 attribute [local simp] norm_coe prod_eq_zero_iff mul_mem Pi.mul_def IsBorelMatrix.mul mul_zpow
   diagonal_mem_blockDiagAlg IsBorelMatrix
 attribute [local simp low] diagChar diagTorus mem_blockDiagAlg BlockTriangular.eq_1
-@[simp] noncomputable abbrev lowerMask := entryMask fun i j ↦ o j < o i ∧ ε i = ε j
-noncomputable def lowerLiePart (c : ℂ := 2⁻¹) := (1 - mulLeftRight ℝ _ (signMatrix ε) (signMatrix
+@[simp] abbrev lowerMask := entryMask fun i j ↦ o j < o i ∧ ε i = ε j
+def lowerLiePart (c : ℂ := 2⁻¹) := (1 - mulLeftRight ℝ _ (signMatrix ε) (signMatrix
   ε) * starL' (A := Matrix n n ℂ) ℝ) * (lowerMask ε' o + c • entryMask Eq).restrictScalars ℝ
 lemma lowerLiePart_mem_unitaryLie c Z : lowerLiePart ε ε' o c Z ∈ unitaryLie (signMatrix ε) :=
   ext (by simp [lowerLiePart, signMatrix]; ring; norm_cast; simp)

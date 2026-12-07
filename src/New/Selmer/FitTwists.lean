@@ -1,6 +1,7 @@
 import New.Heights.Heights
 import Lib.LocalGL.TraceFormula.ChangingSigns
 import New.Exchange.AlgebraicPartDefs
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 lemma LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n} [Field E] [CMType E] [WeilData E]
   [Fintype r] [Fintype n] {O : AuxPair E r n} σ φ φ' {w} (hw : _ ≠ w) hS hS' X :
@@ -14,7 +15,7 @@ variable {E r n} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] {ℓ 
   (ι : ℂ ≃+* PadicAlgCl ℓ) (O : AuxPair E r n) {w} (hw : _ ≠ w) (hS :
   w ∉ O.places.conjClosure) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV) {e₀' :
   MonoidAlgebra ℂ (O.ChosenGL r)} {Z' : Submodule ℂ O.FormV}
-noncomputable abbrev AuxPair.groupAlgAction := O.formAction.asAlgebraHom e₀
+abbrev AuxPair.groupAlgAction := O.formAction.asAlgebraHom e₀
 def AuxPair.IsTested y := ∀ w hw hS,
   y ∈ ((O.groupAlgAction e₀).range ⊓ (O.heckePolyOnForms (w := w) hw hS (O.testValue w)).ker ⊓ Z)ᗮ
 def AuxPair.IsTestForm l [Fact (Nat.Prime l)] Ξ := (∀ j : PadicPlace l, Ξ ∈ integralForms j) ∧
@@ -70,13 +71,13 @@ def Data.heckeAlgebra : Subalgebra ℂ (∀ {s} (V : Space _ _ s), End ℂ (D.pr
   mul_mem' | ⟨a, _⟩, ⟨b, _⟩ => ⟨a * b, by simp [*]⟩
   add_mem' | ⟨a, _⟩, ⟨b, _⟩ => ⟨a + b, by simp [*]⟩
   algebraMap_mem' := (⟨· • 1, by simp⟩)
-noncomputable def Data.heckeOperator (x : FinPlace D.E × ℕ) : D.heckeAlgebra := if h :
+def Data.heckeOperator (x : FinPlace D.E × ℕ) : D.heckeAlgebra := if h :
   D.IsSplitOffLevel x.1 then ⟨fun _ ↦ .restrict _ fun _ m ↦ heckeSplit_mem_levelSpace h.1 x.2
   (levelSpace_anti (maxCompactAt_le_levelOf h.2) m) levelOf_le_Kf m, heckeGL ((leftRegular ℂ
   _).comp ((atSplit h.1).codRestrict _ (by grind [mem_trivialOn, atPlace_atSplit_of_ne, star_star,
   IsSplitOffLevel])))
   x.2 1, by simp [heckeSplit, heckeGL, heckeFun_sum, MonoidAlgebra.one_def]⟩ else 0
-noncomputable def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.heckeOperator x).1 V).eigenspace (p x)
+def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.heckeOperator x).1 V).eigenspace (p x)
 lemma Data.isSphericalWith_of_mem_eigenPart (hy : y ∈ D.eigenPart V p) (h : D.IsSplitOffLevel w) :
   IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1 :=
   isSphericalWith_of_heckeSplit (levelSpace_anti (maxCompactAt_le_levelOf h.2) y.2)
@@ -98,7 +99,7 @@ lemma Data.commute_heckeAlgebra_principalRep (p : D.heckeAlgebra) x :
   ext; simp [← h, asAlgebraHom_eq_sum_support, principalRep, levelRep]
   simp [← End.mul_apply,
     ((commute_supportedOn_trivialOn (liftResidue_mem_supportedOn _) _).map _).eq]
-noncomputable def Data.heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V) :=
+def Data.heckeOnGood : D.heckeAlgebra →* End ℂ (D.goodForms V) :=
   ⟨⟨fun p ↦ (p.1 V).restrict fun
   | _, ⟨y, rfl⟩ => ⟨_, congr($(commute_heckeAlgebra_principalRep ..) y).symm⟩, rfl⟩, fun _ _ ↦ rfl⟩
 lemma Data.principalRep_mem_eigenPart (hy : y ∈ D.eigenPart V p) x :
@@ -131,16 +132,16 @@ lemma Data.exists_theta_to_principalForms : ∃ L : _ →ₗ[ℂ] D.principalFor
   (isForm_ofAlgForm (isHCParam_paramV _) _).conj⟩).2.conj))) fun Ξ ↦ mem_levelSpace_formRep_iff.2
   fun | _, ⟨k, _, rfl⟩ => by simpa using!
   theta_mul_eq_theta_formAction (s := 1) _ k ‹_› Ξ, by tauto⟩) (by simp [·])
-noncomputable def Data.auxLift : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.auxPair ϑ j).FormV :=
+def Data.auxLift : D.principalForms (D.spaceW j) →ₗ[ℂ] (D.auxPair ϑ j).FormV :=
   (exists_theta_to_principalForms ..).choose.adjoint
 abbrev Data.RankOneIndex z := (Fin 12 ⊕ Fin 4 ⊕ Fin 4) ⊕ Fin (2 * z - 20)
 variable {P : _} (D : Data P)
-noncomputable abbrev Data.goodLift ϑ j := D.auxLift ϑ j ∘ₗ (D.goodForms _).subtype
+abbrev Data.goodLift ϑ j := D.auxLift ϑ j ∘ₗ (D.goodForms _).subtype
 def Data.Pair.IsRamified {D} (p : @Pair P D) := ∀ w, p.ψ w ≠ 1 ↔ D.IsChosen w
 def Data.Pair.IsRankOne {D} (p : @Pair P D) j := p.HasLiftRank (RankOneIndex p.z) ∧
-  p.z ∈ Set.Ioc D.m D.r ∧
+  p.z ∈ Ioc D.m D.r ∧
   (j ∈ D.LiftIndex ∧ p.ψ = D.ω ^ (j : ℤ)) ∧ ∀ v, p.c v ≤ D.w j v ∧ D.w j v + D.r ≤ p.c v + D.t
-noncomputable abbrev Data.B₀ := D.budget / (D.m * D.k)
+abbrev Data.B₀ := D.budget / (D.m * D.k)
 structure Data.IsFitFamily (θ : PrimePadicIso → D.MFoldTwist) where
   coprime ι : Nat.Coprime ι.1.1 (θ ι).levelNorm
   denominator_le j : ∃ γ, (∀ T : Finset ℕ, (∀ l ∈ T, l.Prime) → T.sum γ ≤ D.B₀) ∧ ∀ ι, DenominatorLe

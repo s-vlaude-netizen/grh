@@ -1,12 +1,13 @@
 import Lib.SiegelWeil.StrongApproximation.EqualRankConstant
 import Lib.Weil.DualPair.ThetaIntegralLaws
+noncomputable section
 open ENNReal Fintype IntegralFrame G stdLattice MatMul Matrix MeasureTheory SemilocalField Space
   Splitting
 variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
   [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
   {V' : Space E r' t'} (A : W'.Splitting W Unit) (X :
   V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] (μ : NumberField.InfinitePlace E → ℤ)
-noncomputable def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) :=
+def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) :=
     ((∏ x, (p.2.1 x / ‖p.2.1 x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) • lineTermReal
   A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
 open Real in
@@ -39,7 +40,7 @@ variable {F : Type} [V : SemilocalField F] {S : Set (FinPlace E)} {π : 𝔸f E 
   Space E r t}
 section
 attribute [-simp] Prod.smul_snd
-noncomputable def ReadsAt.ψ (h : ReadsAt S π) := (psi₀ E).compAddMonoidHom h.3.2.choose
+def ReadsAt.ψ (h : ReadsAt S π) := (psi₀ E).compAddMonoidHom h.3.2.choose
 lemma ReadsAt.psi_apply (h : ReadsAt S π) z : h.ψ (π z) =
   psi₀ E (idem S * z) := congr(psi₀ E $(by grind))
 lemma ReadsAt.hasIntegralConductor_psi (h : ReadsAt S π) :
@@ -62,7 +63,7 @@ lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Split
   split <;> simp_all [vacuumFn, finVec, ← conjTranspose_mul, vacuumFactor]
   simp [← integral_indicator isCompact_O.measurableSet, Set.indicator, ← mul_ite_zero, -mul_ite,
     ← H, ← integral_mul_const, ← integral_fintype_prod_volume_eq_prod, sliceDatum, finFrameVector,
-    mul_assoc, ← h.psi_apply, ↓dotProduct_smul, vecToMat, Matrix.map, entrywise]
+    mul_assoc, ← h.psi_apply, ↓dotProduct_smul, vecToMat, map, entrywise]
   obtain ⟨⟨_, σ, _, e, f⟩, _⟩ := h.3, k.1.continuous, h.hasIntegralConductor_psi.1; refine .trans
     (by rcongr; erw [← map_prod h.ψ.toMonoidHom]; rfl') ((MeasurePreserving.mk ?z (by
     simpa [volume_O, volume_pi] using! (map_restrict_addHaar_eq (latticeMeasure ..) volume
@@ -70,7 +71,7 @@ lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Split
       (⟨σ ∘ ·, by simp [mem_integralBox, idem_compl, sub_mul, ← f, e, funext_iff]⟩)
     (.univ_pi fun _ ↦ isCompact_O.measurableSet) (.trans (by simp [Set.ext_iff, h.2]; tauto)
     integralBox_compl_inter)).1)).hasLaw.integral_comp ?_) <;> fun_prop
-noncomputable def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W r') [k : IsBaseAdapted A] :
+def adaptedFrame (h : ReadsAt S π) (A : W'.Splitting W r') [k : IsBaseAdapted A] :
   IntegralFrame F n' n r' := by
   constructor
   simp +arith [↓mul_eq_one_comm_of_card_eq _ n', A.card_eq, ← add_assoc]

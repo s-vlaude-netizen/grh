@@ -1,5 +1,6 @@
 import New.Forms.AuxiliaryPair
 import New.Trace.GoodIdempotent
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset PolyRep Matrix MvPolynomial Space
 attribute [-grind] Data.m_even
@@ -53,7 +54,7 @@ lemma LevelPlaces.LevelForm.inner_eq_petersson {s} (V : Space E n s) {κ e l} [i
   erw [petersson,
     integral_mul_eq_classIntegral h (Kf ..) (isForm_ofAlgForm h _).conj.1 _ (star_ofAlgForm i.1)]
   simp [mul_assoc, -Fintype.card_pi, gramForm_apply, ← toLinearMap₂'_apply']; rfl'
-noncomputable def chosenIndexEmb [h : Nonempty n] : Unit ↪ n := (h.map .punit).some
+def chosenIndexEmb [h : Nonempty n] : Unit ↪ n := (h.map .punit).some
 structure LValueData (E n : Type) [Field E] [CMType E] [Fintype n] extends LevelPlaces E where
   jetDeg : _ → ℕ
   μ : AutChar E
@@ -61,12 +62,12 @@ structure LValueData (E n : Type) [Field E] [CMType E] [Fintype n] extends Level
   one_lt_card : 1 < Fintype.card n
   unramified : ∀ w ∉ toLevelPlaces.places, ψ w = 1
 unseal Finset.univ in
-noncomputable abbrev LValueData.auxPair (X : LValueData E n) := AuxPair.mk _ 1 (stdSpace ..)
+abbrev LValueData.auxPair (X : LValueData E n) := AuxPair.mk _ 1 (stdSpace ..)
     (@chosenIndexEmb n (Fintype.card_pos_iff.1 X.one_lt_card.le)) 0 (Pi.single 1 <|
   X.jetDeg ·) 0 _ _ _ X.hasWeight X.unramified X.one_lt_card
 variable [WeilData E] (X : LValueData E n) (x : GInf E X.auxPair.signs) {D : Data P} (p :
   @Data.Pair P D)
-noncomputable def LValueData.kernelValue c f g h :=
+def LValueData.kernelValue c f g h :=
   schurJet X.auxPair.κ (jetSeries _ c (X.auxPair.pairThetaKernel.ω ((1, g), 1, h) f)) *ᵥ 1
 attribute [local simp] Kernel.ω_ω LValueData.kernelValue AuxPair.κ detPow mixedWeight weylRep
   rep_apply_apply
@@ -77,19 +78,19 @@ instance LValueData.a_hasWeight : X.auxPair.a.HasWeight X.auxPair.detExp 1 :=
   (WeilData.hasWeight_upsilonU1_pow _).of_weight_eq (by simp [funext_iff])
 instance LValueData.b_hasWeight : X.auxPair.b.HasWeight (-X.jetDeg ·) X.ψ :=
   X.hasWeight.hasWeight_rankTwist.of_weight_eq (by simp)
-noncomputable abbrev LValueData.liftKernel :=
+abbrev LValueData.liftKernel :=
   thetaKernel X.isLiftWeight 1 X.a_hasWeight X.b_hasWeight ⊤
 omit [WeilData E] in
 @[simp] lemma LValueData.conjWeylRep_eq_one :
   conjWeylRep X.auxPair.κ 0 x = 1 := by simp_all [conjWeylRep, schur_eq_one]
-noncomputable def LValueData.kernelForm (g : Gf E Unit) : X.auxPair.FormV :=
+def LValueData.kernelForm (g : Gf E Unit) : X.auxPair.FormV :=
   have t k := by ext1; simpa using! congr(X.kernelValue 1 $(X.auxPair.pairWeil_upsilon 1 ⟨k, _⟩ _
                    (by aesop)) g _);
   ⟨⟨X.kernelValue 1 X.auxPair.auxDatum g, mem_smoothFunctions_of_eigen _ isOpen_levelOf t,
     fun γ h ↦ by simpa using! X.liftKernel.3 1 γ (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1⟩,
     (Subtype.ext <| t ·)⟩
-noncomputable abbrev LValueData.chosenLevel := levelOf (n := Unit) X.chosenPlace ⊥
-noncomputable def LValueData.trivialLift := stdClassSum X.chosenLevel X.kernelForm
+abbrev LValueData.chosenLevel := levelOf (n := Unit) X.chosenPlace ⊥
+def LValueData.trivialLift := stdClassSum X.chosenLevel X.kernelForm
 lemma LValueData.kernelForm_invariant : stdRatPoints.FixesLeft X.kernelForm ∧ X.chosenLevel ≤
   rightStab X.kernelForm := by
   constructor <;> rintro _ ⟨k, e⟩ g <;> simp only [kernelForm] <;> congr 2 with h : 1
@@ -142,13 +143,13 @@ lemma LValueData.hookNumber_eq_prod_factorial : hookNumber X.auxPair.κ (rankAt 
 namespace Data.Pair
 abbrev HasLiftRank {D} (p : @Pair P D) n [Fintype.{0} n] := Fintype.card n = 2 * p.z ∧ 2 ≤ p.z
 abbrev IsFlat n [Fintype n] := (∀ τ, p.c τ = p.z) ∧ p.HasLiftRank n
-noncomputable def denomBound := D.gProd ^ (2 * D.f * (2 * p.z)) * (D.gProd * P.d) ^ ∑ τ,
+def denomBound := D.gProd ^ (2 * D.f * (2 * p.z)) * (D.gProd * P.d) ^ ∑ τ,
   (p.c τ - p.z)
 variable {p} {n : Type} [Fintype n] (H : p.HasLiftRank n) (ϑ)
-noncomputable abbrev lValueData := (⟨D.levelPlaces ϑ, (p.c · - p.z), _,
+abbrev lValueData := (⟨D.levelPlaces ϑ, (p.c · - p.z), _,
   _, by simpa [H, le_c] using p.hasWeight.mul ϑ.hasWeight, by lia, by
     simp_all [levelPlaces, ϑ.5, ψ_eq_one, range_chosen]⟩ : LValueData _ n)
-noncomputable def trivialLift := (P.vacuumScale D.s ^ Fintype.card n *
+def trivialLift := (P.vacuumScale D.s ^ Fintype.card n *
   (star ↑D.piG * P.jetScale D.s) ^ ∑ τ, (p.c τ - p.z)) • (lValueData H ϑ).trivialLift
-noncomputable def intAlgPart : ℂ := ↑(D.chosenGroupOrder * p.denomBound ^ 2) * ‖trivialLift H
+def intAlgPart : ℂ := ↑(D.chosenGroupOrder * p.denomBound ^ 2) * ‖trivialLift H
   ϑ‖ ^ 2 / ϑ.levelNorm ^ (Fintype.card n - 1)

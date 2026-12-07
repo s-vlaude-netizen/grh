@@ -8,7 +8,7 @@ lemma exists_functional_extend (f : _ →ₗ[ℤ_[p]] BdR) : ∃ μ :
     L.Functional, ∀ t, μ (.mk 1 t) = f t := (exists_extend_of_notMem (p := ⊥) 0 (@NeZero.one _ _ (by
   apply_rules [nontrivial_of_algebraMap_injective_of_isDomain, algebraMap_injective])).1 f).rec
   fun Ψ h ↦ ⟨AlgebraTensorModule.lift ((liftBaseChangeEquiv BdR).2 Ψ), by bound⟩
-attribute [-simp] LinearMap.map_smul_of_tower map_one map_smul
+attribute [-simp] map_smul_of_tower map_one map_smul
 attribute [local simp ←] IsScalarTower.algebraMap_apply
 attribute [local simp] Fintype.linearCombination_apply Function.comp_def S_smul basisValues
   frobGroup_smul_smul phiInvToBdR mulVec

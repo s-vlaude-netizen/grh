@@ -1,4 +1,5 @@
 import New.Exchange.CrudeModularData
+noncomputable section
 open Nat Finset Parameters Real
 variable {P} {D : Data P} {p : ℕ} (D' : Data P) {e : ℕ}
 instance Data.instUbCastRealRrLogLx₁ [hq : Fact p.Prime] :
@@ -59,11 +60,11 @@ lemma Data.IsMarked.maxCompactAt_le_columnLevel (h : D.IsMarked Λ) (a : l ∈ �
     maxCompactAt _ l ≤ D.columnLevel 0 := (inf_supportedOn_le_principalLevel
   (by grind [not_dvd_gProd_mul_N, =_ l.natCast_mem_iff_dvd, piGBar_mul_star, π_mul_star,
   l.2.mul_mem_iff_mem_or_mem, mem_star_place, star_mul])).trans (principalLevel_le_columnLevel ..)
-noncomputable def Data.IsMarked.markOperator (h : D.IsMarked Λ) (l : Λ) :
+def Data.IsMarked.markOperator (h : D.IsMarked Λ) (l : Λ) :
   Module.End embValRing D.Column := .restrictScalars _
   <| (p : ℂ) ^ markExponent l.1 • (heckeSplit _ (h.star_ne l.2) (D.ceilLogM p)).restrict fun _ a ↦
   heckeSplit_mem_levelSpace _ _ (levelSpace_anti (h.maxCompactAt_le_columnLevel l.2) a) IsLevel.le a
-noncomputable def Data.jetExponent p j ev := let n := D.n (j + 1); let N := boxes D.κ n
+def Data.jetExponent p j ev := let n := D.n (j + 1); let N := boxes D.κ n
     (1 / (p - 1) - nonsplitWeight P.d p) * N + (chiK P.d p - 1) / 2 * ∑ e ≤ p.log N with Odd e ∨ p =
       P.d,
       ∑ σ, couplingCount p D.κ n ev σ (D.placeOfInt (-p ^ e) * σ) e - D.f * n ^ 3 * (p.log N + 1)

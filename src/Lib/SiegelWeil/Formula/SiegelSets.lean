@@ -5,8 +5,8 @@ open Finset Matrix Real Fintype ComplexOrder WeilData Space Splitting AutChar He
 lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData E] [Fintype n]
   [Fintype m] {S : Space E n s} {T : Space E m t} [Fintype p] [Nonempty n] (D : CompleteSplitting S
   p) (hm : 2 * card p < card m) {ℓ : _ →L[ℂ] ℂ} (hℓ : ∀ h f, ℓ (splitWeil S T (1, h) f) = ℓ f) (hs :
-  ∀ f, Summable (‖Lagrangian.zeroTerm (S := S) T · f‖)) (hB : ∀ f,
-  BddAbove (.range fun g ↦ ‖ℓ (splitWeil S T (g, 1) f)‖ - ∑' L, ‖Lagrangian.zeroTerm T L (splitWeil
+  ∀ f, Summable (‖zeroTerm (S := S) T · f‖)) (hB : ∀ f,
+  BddAbove (.range fun g ↦ ‖ℓ (splitWeil S T (g, 1) f)‖ - ∑' L, ‖zeroTerm T L (splitWeil
   S T (g, 1) (vacElem _))‖)) {f} : ℓ f = 0 := ext_integrated _ (projOn_empty ..) fun P z _ ↦ by
   obtain ⟨⟨k, k0, hk⟩, hs, w, hw, hf⟩ := lt_iff_exists_add.1 hm, (hs · |>.hasSum.mul_left),
     ((frequently_prime_q.mono fun _ ↦ isSplit_of_q_prime).and_eventually (.all fun i ↦
@@ -105,7 +105,7 @@ lemma exists_siegel_set : ∃ Ω, IsCompact Ω ∧ ∀ g, ∃ γ, ∃ x : p → 
   exact ⟨δ, t, _, ⟨(_, _), ⟨dyadicDiag_inv_mem t, hκ⟩, rfl⟩, by
     simp [← inl_apply, ← ht, ← Pi.mul_def]⟩
 lemma exists_summable_zeroTerm_bound (hm : 2 * card p < card m) :
-    ∃ c, Summable c ∧ ∀ x L, ‖Lagrangian.zeroTerm T L ∘L normalisedTorus T P x‖ ≤ c L := by
+    ∃ c, Summable c ∧ ∀ x L, ‖zeroTerm T L ∘L normalisedTorus T P x‖ ≤ c L := by
   obtain ⟨⟨Ω, hΩ, h⟩, N, hN, H⟩ := exists_compact_parabolic_normal_form P,
     IsCovolOneLattice.exists_compact_cover (ratMatrices E p p)
   choose γ hγ using fun L : Lagrangian S ↦

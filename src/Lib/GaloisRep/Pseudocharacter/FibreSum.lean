@@ -1,7 +1,8 @@
 import Lib.GaloisRep.Pseudocharacter.SemisimpleReps
+noncomputable section
 section
 variable {k G m : Type} [Field k] [Group G] [Fintype m] (μ : G →* kˣ) (R : G →* GL m k)
-noncomputable abbrev twistByChar := MonoidHom.mk' (fun g ↦ μ g • R g) (by aesop (add simp
+abbrev twistByChar := MonoidHom.mk' (fun g ↦ μ g • R g) (by aesop (add simp
         smul_mul_smul))
 lemma IsTraceNondeg.twist {R : G →* GL m k} (h : IsTraceNondeg R) μ :
   IsTraceNondeg (twistByChar μ R) := by simp_all [IsTraceNondeg, Submodule.mem_span, Units.smul_def]
@@ -69,7 +70,7 @@ lemma IsApproximatingMonoid.tendstoUniformly_eval {P s c N} (h : IsApproximating
   (f p · |>.1.2 ⟨η, i⟩)) (fun p ↦ B.eval (f p · |>.1.1)) atBot := B.induction_on' (fun m a ↦ by
     simpa [mul_left_comm] using (uniformContinuous_mul_left' a).comp_tendstoUniformly (h.2.comp
     fun p ↦ m.prod (f p · ^ ·))) fun _ _ ↦ by simpa [mul_add] using .add
-noncomputable def newtonPoly : ℕ → ℕ → MvPolynomial ℕ k := Nat.rec 1 fun j b m ↦
+def newtonPoly : ℕ → ℕ → MvPolynomial ℕ k := Nat.rec 1 fun j b m ↦
   X m * b 1 - j • b (m + 1)
 lemma eval_newtonPoly (s : Multiset k) : ∀ j, eval (fun m ↦ (s.map (· ^ m)).sum) (newtonPoly j 1) =
   j.factorial * s.esymm
@@ -130,4 +131,4 @@ lemma finsum_image_eq_zero_of_fibers {T C S} (hS : S.Finite) ψ {G : T → ℂ} 
   0) (hN : ∀ t ∈ S, F (ψ t) / Nat.card {s ∈ S | ψ s = ψ t} = G t / D) : ∑ᶠ c ∈ ψ '' S, F c = 0 := by
   lift S to Finset T using hS; rw_mod_cast [finsum_mem_finset_eq_sum] at *
   rw [S.sum_image', ← S.sum_div, h₀, zero_div D]
-  intros; rw [Finset.sum_eq_card_nsmul, nsmul_eq_mul, mul_div_cancel₀] <;> simp_all [← hN]; tauto
+  intros; rw [sum_eq_card_nsmul, nsmul_eq_mul, mul_div_cancel₀] <;> simp_all [← hN]; tauto

@@ -1,13 +1,14 @@
 import Lib.SiegelWeil.Tower.LineGaussSum
 import Lib.SiegelWeil.Tower.ConstantTerm
+noncomputable section
 open Complex Fintype MatMul MeasureTheory ProbabilityTheory Real SemilocalField Set Space WeilData
   MeasureTheory.Measure
 attribute [-instance] DiscreteUniformity.instDiscreteTopology
 attribute [-simp] card_punit card_unique Nat.cast_add θ_apply map_smul
 variable {E} [Field E] [CMType E] {μ} (𝔠 : SplitTameChar E μ) (e : ℤ)
-noncomputable def lValueProd S (ν : AutChar E) (e : ℕ) :=
+def lValueProd S (ν : AutChar E) (e : ℕ) :=
   (∏ᶠ w ∈ S, FinPlace.q w : ℕ) ^ e ^ 2 * ∏ z ∈ .Icc 1 e, ‖ν.L S z‖ ^ 2
-noncomputable def lValueProdInt := lValueProd 𝔠.S 𝔠.ν e.toNat / lValueProd 𝔠.S 𝔠.ν (-e).toNat
+def lValueProdInt := lValueProd 𝔠.S 𝔠.ν e.toNat / lValueProd 𝔠.S 𝔠.ν (-e).toNat
 lemma lValueProdInt_pos : 0 < lValueProdInt 𝔠
   e := by apply_rules [div_pos, mul_pos] <;> simp +contextual [sq_pos_iff,
   ↓finprod_mem_coe_finset, (𝔠.weight_pos _).ne', 𝔠.hasWeight.L_ne_zero, funext_iff, Finset.prod_pos]

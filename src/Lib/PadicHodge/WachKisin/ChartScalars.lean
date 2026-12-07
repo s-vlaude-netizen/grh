@@ -40,13 +40,13 @@ lemma eventually_exists_coeff_eq_of_fixed {y : OFlat} (h : ∀ g : Gp p, (∀ s 
     hx ⟨g, fun s ↦ sub_eq_zero.1 (zero_dvd_iff.1 (dvd_of_mem_of_constantCoeff_dvd (⨅ n,
     ker (thetaPhiInv n)).zero_mem (by simp [ne]) (fun a h ↦ ⟨0, Perfection.ext
     (mk_thetaPhiInv_eq_coeff · a ▸ by aesop)⟩) _ (by simpa [Subtype.ext_iff] using (G · _
-    ⟨_, rfl⟩ (subset_adjoin (Algebra.mem_iSup_of_mem _ ⟨_, rfl⟩))))))⟩)).elim fun ⟨a, _⟩ h ↦
+    ⟨_, rfl⟩ (subset_adjoin (mem_iSup_of_mem _ ⟨_, rfl⟩))))))⟩)).elim fun ⟨a, _⟩ h ↦
   Filter.mem_atTop_sets.2 ((mem_iUnion.1 ((Subalgebra.coe_iSup_of_directed m.directed_le).le
   (adjoin_le le_rfl h))).imp fun _ w n l ↦ (m l w).elim fun s u ↦ ((c.thetaPhiInvS n).range.smul_mem
     (one_mem _) a).elim fun α v ↦ (c.exists_frobE_dvd_sub_of_dvd n c.coord₀ α s ⟨thetaPhiInv N t -
     ⟨_, mem_OC.2 (e.trans norm_p_lt_one).le⟩, by aesop⟩).imp fun s d ↦ mk_thetaPhiInv_eq_coeff N
     t ▸ by simp_all [↓← mk_thetaPhiInv_eq_coeff, coord₀_coe, dvd_iff_coe_dvd, frobE_dvd_iff,
-    mk_span_eq_iff_dvd_sub, e.le, ne_zero, OC.dvd_iff_norm_le, ← algebraMap_smul ℚ_[p] a])
+    mk_span_eq_iff_dvd_sub, e.le, ne_zero, dvd_iff_norm_le, ← algebraMap_smul ℚ_[p] a])
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule Subalgebra.isScalarTower_left
 attribute [-simp] IsEmpty.forall_iff LinearMap.map_smul_of_tower isUnit_map_iff
 lemma _root_.Lift.eq_zero_of_p_pow_amaxImage (h : ∀ n, ∃ w ∈ amaxImage, y = p ^ n * w) :
@@ -70,7 +70,7 @@ lemma exists_extendToBPlus (f : _ →ₗ[c.S] _) : ∃ G :
   have K {n a} := p_pow_dvd_of_mem_pow ∘
     (by simpa [span_singleton_eq_span_singleton.2 c.associated_E_xi, span_insert,
     Ideal.map_pow, Ideal.map_sup] using ((span {↑p, c.E} ^ n).smul_top_le_comap_smul_top f ·)) ∘
-    @Amax.mem_span_pow_of_p_pow_dvd _ _ a n
+    @mem_span_pow_of_p_pow_dvd _ _ a n
   let F := ((primaryComponent _ (span {↑p})).comap (i.prod (i ∘ₗ f)).range.mkQ).subtype
   choose G₀ h₀ using (by simpa [span_singleton_pow, F, i, LE.le, primaryComponent_mem,
     ← Submodule.Quotient.mk_smul, @smul_def _ Amax, Function.Surjective,
@@ -139,10 +139,10 @@ lemma z_dvd_sub {g} (h : FixesLambda c.f g) (hy : y ∈ c.bicommutant) :
   ainfToBPlus c.z ∣ g • y - y := by
   obtain ⟨⟨_, _, _, _, f⟩, _, e⟩ := (c.eventually_exists_pow_mul_eq_add_z_mul
     hy).exists, show c.z.1 ∣ g • c.z by erw [z_eq_teichmuller, smul_teichmuller]; simp [map_dvd,
-    untilt_dvd_iff.1, OC.dvd_iff_norm_le, untilt_frobGal_smul]
+    untilt_dvd_iff.1, dvd_iff_norm_le, untilt_frobGal_smul]
   simpa [← mul_sub, h, e] using congr(ainfToBPlus c.z ∣ g • $f - $f)
 lemma eq_zero_of_z_pow_dvd (h : ∀ n, ainfToBPlus c.z ^ n ∣ y) : y = 0 := c.7.rec fun a e ↦
-  BPlus.eq_zero_of_forall_pow_dvd a (by
+  eq_zero_of_forall_pow_dvd a (by
   simp_all (maxDischargeDepth := 4) [← e, add_mul, ← pow_mul, mul_pow, IsUnit.map, z])
 lemma z_dvd_of_dvd_E_pow_mul {k a} (h : ainfToBPlus c.z ∣ ainfToBPlus (c.E ^ k * a)) : ↑c.z ∣ a :=
   dvd_of_mem_of_constantCoeff_dvd

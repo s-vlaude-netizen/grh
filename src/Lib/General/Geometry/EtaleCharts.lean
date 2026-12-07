@@ -21,7 +21,7 @@ lemma EtaleChart.isOpenSub_of_le_locus {V} (h : V ≤ a.locus) (o : IsOpenSub (V
                  k (by aesop) |>.imp' ((f * ·.1) ∘ sec f) (by simp [← A.exists_toAway_comp_iff f, ← sec_spec]; aesop)), by aesop⟩⟩
 abbrev polyEval := (aeval (R := k) x).1
 abbrev EtaleChart.polyAlgebra := (polyEval a.coordinate).toAlgebra
-attribute [local instance] EtaleChart.polyAlgebra
+attribute [local instance] polyAlgebra
 instance : Smooth k a.R := @.comp k _ _ _ _ _ _ _ _ _ {} a.etale.instSmooth
 variable {x} [IsNoetherianRing k]
 lemma etale_polyEval_iff [FiniteType k R] : (polyEval x).Etale ↔ ∀ ⦃A B⦄ (π : B ⟶ A),
@@ -124,11 +124,11 @@ lemma HasAtlas.exists_isCharting : HasAtlas d X → ∃ V, @IsCharting k _ X V
   := fun ⟨_, a, ha⟩ ↦ let x i j := (a i.1).coordinate j + ite (j ∈ i.2) 1 0
   let u i := away {a _ with coordinate := x i, etale := etale_polyEval_iff.2 fun _ _ π h _ _ _ ↦ by
                               simpa [x, eq_sub_iff_add_eq] using (etale_polyEval_iff.1
-                                (EtaleChart.etale _) π h _ (_ - _) (by aesop))} (∏ j, x i j)
+                                (etale _) π h _ (_ - _) (by aesop))} (∏ j, x i j)
   ⟨_, isLocallyEverything_of_open_cover (Θ := 𝟭 _) (ha · · · |>.rec fun i ⟨⟨φ⟩, l⟩ ↦
     ⟨_, isOpenSub _, l ▸ (mem_locus_away ..).2 (by simp; let := IsField.toField ‹_›; aesop),
     le_iSup (locus ∘ u) (i, φ.hom ∘ (a i).coordinate ⁻¹' {0})⟩), fun _ p h ↦ p.freeAb_iSup (locus ''
     {b | ∃ i, b.locus ≤ (u i).locus}) (fun | _, ⟨b, ⟨_, e⟩, rfl⟩ => ((e _ b.point_mem_locus).rec
-    fun ⟨φ⟩ l ↦ ⟨(p.iff_of_isIso (freeAb.map (Subfunctor.toRange _))).1 (h (EtaleChart.restrict _ l
+    fun ⟨φ⟩ l ↦ ⟨(p.iff_of_isIso (freeAb.map (Subfunctor.toRange _))).1 (h (restrict _ l
     b.injective b.isOpenSub) (by simpa using! (CommAlg.exists_toAway_comp_iff ..).1 ⟨φ, rfl⟩)),
     fun _ ⟨c, _⟩ ↦ by grind [b.exists_locus_eq_inf c, inf_le_left]⟩)) (⟨_, ⟨·, le_rfl⟩, rfl⟩)⟩

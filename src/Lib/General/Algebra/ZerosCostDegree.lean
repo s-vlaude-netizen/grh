@@ -83,8 +83,8 @@ attribute [local simp ←] ext_iff toMvPolynomial_mul C_mul' degree_eq_sum
 @[simp] lemma linSubst_one : linSubst 1 f = f := by simp [linSubst_eq_bind₁]
 lemma linSubst_mul : linSubst (A * B) f =
   linSubst A (linSubst B f) := by simp [linSubst_eq_bind₁, bind₁_bind₁]
-lemma map_linSubst : MvPolynomial.map ψ (linSubst A f) =
-  linSubst (A.map ψ) (MvPolynomial.map ψ f) := by simp [linSubst, map_bind₁]
+lemma map_linSubst : map ψ (linSubst A f) =
+  linSubst (A.map ψ) (map ψ f) := by simp [linSubst, map_bind₁]
 variable {a f} {S} [Fintype S] (α : Monomials σ a)
 lemma Monomials.degree_eq : α.1.degree = a := by aesop
 lemma Monomials.isHomogeneous_linSubst : (linSubst A (monomial α 1)).IsHomogeneous a := by
@@ -103,9 +103,9 @@ def polyOfCoeffs := ∑ β : S → Monomials σ a, monomial (R := R) (exponentOf
 lemma symPowMatrix_map : symPowMatrix a (A.map ψ) = (symPowMatrix a A).map ψ := by
   simp [symPowMatrix, ← coeff_map, map_linSubst]
 lemma exists_le_cost_of_vanishing {K ι S : Type} [Field K] [Fintype ι] [Fintype S] (κ : ι → ℕ)
-    (κ0 : ∀ u, 0 < κ u) (z : S → _) (inj : z.Injective) (card : ∏ u, κ u ≤ Fintype.card S)
+    (κ0 : ∀ u, 0 < κ u) (z : S → _) (inj : z.Injective) (card : ∏ u, κ u ≤ card S)
     (hz : ∀ u, ∃ g : MvPolynomial ι K, (∀ α ∈ g.support, weight (κ · : ι → ℝ)⁻¹ α < 1) ∧
-      ∀ t, MvPolynomial.eval (z t) g = z t u ^ κ u) (d : ℕ) f (f0 : f ≠ 0) (hf : ∀ t,
+      ∀ t, eval (z t) g = z t u ^ κ u) (d : ℕ) f (f0 : f ≠ 0) (hf : ∀ t,
     f ∈ vanishingIdeal K {z t} ^ d) : ∃ α ∈ f.support, d ≤ weight (κ · : ι → ℝ)⁻¹ α := by
   choose g hg h0 using hz
   have ⟨Γ, hΓ⟩ := (@finite_of_degree_lt ι _ d).exists_finset_coe

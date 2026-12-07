@@ -10,7 +10,7 @@ variable {C C' D} [Category C] [Category C'] [Category D] {ℓ A} [CommRing A] [
   {g : C ⥤ TestOver A} {M : TorsionCoeff g} {S F : AbFunctor C} (φ : C' ⥤ C) (ψ : D ⥤ C') (x :
   TotalH S F)
 lemma map_restrictAlong_restrictAlong : map (restrictAlong ψ) (map (restrictAlong φ) x) =
-  map (restrictAlong (ψ ⋙ φ)) x := TotalH.map_map ..
+  map (restrictAlong (ψ ⋙ φ)) x := map_map ..
 variable (h : M.HasLineFormula) {φ} {M' : TorsionCoeff (φ ⋙ g)} (β : φ ⋙ M.F ⟶ M'.F)
 lemma lineBasis_naturality T i (x : TotalH S _) : mapThenComp _ (M'.lineBasis i).toTotalH
   (mapThenComp (restrictAlong φ) T x) = mapThenComp (restrictAlong (precomp φ

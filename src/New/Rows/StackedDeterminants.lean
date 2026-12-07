@@ -90,16 +90,16 @@ lemma map_block_eq_blockGL {R} [CommRing R] f ε (k : Kf E N) (l : Kf E m) : ∃
 lemma levelModulus_ideal_le : (S.levelModulus 2).ideal ≤ S.chosenModulusSq.ideal :=
   mul_mono_right (by simp)
 lemma places_levelModulus_false {c} [NeZero c] : (S.levelModulus c false).places =
-  Set.range S.chosenPlace := Set.ext (by simp [Modulus.places, levelModulus,
+  Set.range S.chosenPlace := ext (by simp [Modulus.places, levelModulus,
   IsPrime.pow_le_iff NeZero.out, _root_.prod_places_le_iff])
 abbrev reduceToR₀ : (S.levelModulus 2).ResRing →+* S.chosenModulusSq.ResRing :=
   factor levelModulus_ideal_le
 lemma liftMod_mem_supportedOn (B : GL n S.chosenModulusSq.ResRing) : ↑(liftMod B) ∈ supportedOn n
-  (Set.range S.chosenPlace) := by grind [places_levelModulus_false, liftMod]
+  (range S.chosenPlace) := by grind [places_levelModulus_false, liftMod]
 end
 variable {E r n : Type} (N m a : Type) [Field E] [CMType E] [Fintype r] [Fintype n] [Fintype N]
   [Fintype m] {S : LevelPlaces E} (O : AuxPair E r n)
-lemma atPlace_twistPlace_eq_one {k} (h : k ∈ supportedOn n (Set.range S.chosenPlace)) i :
+lemma atPlace_twistPlace_eq_one {k} (h : k ∈ supportedOn n (range S.chosenPlace)) i :
   k.atPlace (S.twistPlace i) = 1 := S.7.rec (by simp_all [eq_comm])
 structure DividedSplitting (z : r ↪ m) extends ε : N ⊕ m ≃ n where
   ε_ι i : ε (inr (z i)) = O.incl i
@@ -108,7 +108,7 @@ structure DividedSplitting (z : r ↪ m) extends ε : N ⊕ m ≃ n where
 def AuxPair.genIdele := (O.levelModulus 1 false).generator
 abbrev AuxPair.genIntAdele : Ô E := ⟨O.genIdele, (generator_spec _).1⟩
 variable {N} {m} {a} {O} {z : r ↪ m} (V : DividedSplitting N m a O z)
-lemma genIdele_apply_of_notMem {w} : w ∉ Set.range O.chosenPlace →
+lemma genIdele_apply_of_notMem {w} : w ∉ range O.chosenPlace →
   O.genIdele.1 w = 1 := by simp_all [generator_spec, AuxPair.genIdele, places_levelModulus_false]
 lemma reduction_levelModulus_eq_zero_iff {c x} : (O.levelModulus c false).reduction x = 0 ↔
   O.genIdele⁻¹.1 ^ c * x ∈ Ô E := by have := (O.levelModulus 1).2; simp_all [↓generator_spec, mem_Ô,
@@ -134,7 +134,7 @@ abbrev unitModulus : Modulus E := ⟨⊤, top_ne_bot, (by simp [·.2.1])⟩
 end
 variable {Φ l n n' : Type} [Fintype l] [Fintype n'] (τ : Φ) (j : l ⊕ n' → n) (E : Type) [Field E]
   [CMType E] [WeilData E] (m : ℕ)
-def carrierForm := Space.lift (pairThetaKer (stdSpace ..).neg (signedSpace E (1 ⊕ᵥ -1 :
+def carrierForm := lift (pairThetaKer (stdSpace ..).neg (signedSpace E (1 ⊕ᵥ -1 :
   Fin (2 * m) ⊕ Fin m → _)) (upsilonU1 ^ m) 1)
   (modDatum _ _ (unitModulus E) 1 (polyVector _ (∏ τ, letterMinor τ .inr id ^ (2 * m)))) fun _ ↦ 1
 variable {E}
@@ -171,7 +171,7 @@ lemma twoSidedSubst_firstColsCoord {F F'} {s : ℂ} (H : twoSidedSubst c (fromBl
   s • firstColsCoord (p := p) κ F l := by
   obtain ⟨_, H⟩ :=
     map_fockPairing (twoSidedSubst c g).1 (inFirstCols F'), congr(firstColsCoord κ $H l)
-  rw [firstColsCoord, comp_aeval_apply, (MvPolynomial.algHom_ext (by simp [inFirstCols, rowSubst,
+  rw [firstColsCoord, comp_aeval_apply, (algHom_ext (by simp [inFirstCols, rowSubst,
     ← C_mul']) : aeval _ = ((rowSubst fun τ ↦ ((c τ).map C)ᵀ).restrictScalars ℂ).comp
     ((mapAlgHom (twoSidedSubst c g)).comp inFirstCols))] at H
   simp_all [fockPairing_rowSubst, schur_map, C_mul', firstColsCoord, smul_comm _ _⁻¹, smul_sum]
