@@ -32,7 +32,7 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
     (d w (q - 1)).toNat) (by grind -linarith) nofun (by grind -linarith [card_pos_iff])
   use A * b, ⟨_, by introv _; rw [map_intCast_mul_mulVec, mulVec_mulVec v, b1 _ (g.1.map <|
     f ·) (f · |> u.1.map |>.det)] <;> simp [map_intCast_mul_mulVec, ← mulVec_mulVec, Units.smul_def,
-    ← ext_iff, PolyRep.blockScalar, reindex_equiv σ]; tauto, fun τ ↦ ?_, fun M m _ _ ↦ ?_⟩, fun g ↦
+    ← ext_iff, blockScalar, reindex_equiv σ]; tauto, fun τ ↦ ?_, fun M m _ _ ↦ ?_⟩, fun g ↦
     (integral_algFormCoeff_blockEmb (stdSpace ..) (by simp) b3 (_ ∘ₗ conjWeylRep κ e g⁻¹) _).imp
     fun _ H V _ η φ _ _ _ ↦ by simpa [algFormCoeff, map_intCast_mul_mulVec,
     IsStd.eq_stdSpace] using! H φ _ _ _ _ (isAutomorphic_algFormCoeff η) (hv _ _)
@@ -54,9 +54,9 @@ def gridSpace : ∀ o z i j, Space D.E _ (D.gridSigns z o i j)
 def gridKernel z i j := kernelPair (D.gridParam z 0 i j) (D.gridSigns z 0 i j)
 abbrev GridForm z a b := (gridSpace ..).Form (D.gridKernel z a b true)
 def gridChar := D.liftChar (bif c then ϑ.pow (l + 1) else .one) (l + 1) *
-  WeilData.upsilonU1 ^ ((Fintype.card n + (!c).toNat) / 2)
+  WeilData.upsilonU1 ^ ((card n + (!c).toNat) / 2)
 abbrev gridTamePart := D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
-abbrev triangleOrder z ϑ n := Fintype.card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResRing)
+abbrev triangleOrder z ϑ n := card (GL (D.GridIndex z 0 n) (D.triangleModulus z ϑ).ResRing)
 abbrev Node := Bool × ℕ × ℕ
 abbrev NodeIndex (p : Node) := D.GridIndex p.1 p.2.1 p.2.2
 def nodeLevel p := if !p.1 ∧
@@ -100,7 +100,7 @@ lemma gridChar_det {n'} [Fintype n'] s (k : Kf D.E n') : (gridChar ϑ c l n).1 (
   cases c <;> simp +contextual [places_modulus_eq_union, liftTamePart, TameChar.pow, ϑ.1.1.5]
   tauto) _
 lemma levelIndex_eq_untwisted (h : z ∨ a ≠ 0) : levelIndex ϑ z a b =
-  Fintype.card (GL (D.GridIndex z a b) (D.gridModulus 1).ResRing) := by
+  card (GL (D.GridIndex z a b) (D.gridModulus 1).ResRing) := by
   rw [levelIndex, nodeLevel, ite_eq_right (by lia), Subgroup.index_ker, MonoidHom.range_eq_top.2
     (reductionK₀_surjective.forall.2 fun _ ↦ ⟨_, Units.ext Modulus.factor_reductionK₀⟩)]; simp; rfl
 variable {P : _} (D : Data P) (ϑ : D.TameChar)

@@ -118,7 +118,7 @@ lemma posSemidef_pairingMatrix {σ} : (pairingMatrix y σ).PosSemidef := Eq.subs
     simp [pairingMatrix, classSum, Matrix.mul_assoc, Matrix.sum_apply, entrywise]) (finsum_nonneg
   fun _ ↦
   ((weylGram_posDef.posSemidef.conjTranspose_mul_mul_same _).smul (by simp)).nonneg).posSemidef
-lemma norm_map_det_gram_le (h : ∀ σ, covolumeSq y σ ≤ exp V) : ‖σ (Matrix.gram ℂ y).det‖ ≤
+lemma norm_map_det_gram_le (h : ∀ σ, covolumeSq y σ ≤ exp V) : ‖σ (gram ℂ y).det‖ ≤
   exp V := by simpa [σ.map_det, pairingMatrix, inner, toBlocks₁₂, Matrix.map] using
   le_of_sq_le_sq ((norm_det_sq_le_of_posSemidef ((fromBlocks_toBlocks
   (pairingMatrix (y ⊕ᵥ y) (cond ·.isLeft ((starRingAut.trans σ).trans starRingAut)

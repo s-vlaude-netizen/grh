@@ -44,7 +44,7 @@ lemma reduction_finiteEquiv_iff k s : (∃ h, S.reduction ⟨X.finiteEquiv k, h�
   Kf.reduceFamily _ ⟨k, h⟩ = Sigma.uncurry s := by
   have ⟨l, a, u, e⟩ := X.point_eq
   have e : (X.finiteEquiv k).1 =
-    l * k * l⁻¹ := by simp [finiteEquiv, inclHFin, Filling.toLatBasis, U.conj, e, Units.ext_iff]
+    l * k * l⁻¹ := by simp [finiteEquiv, inclHFin, toLatBasis, U.conj, e, Units.ext_iff]
   simp_rw [funext_iff, Sigma.forall]; congr! 1; exact (e ▸ le_normalizer l.2 _).symm
   congr! 1; congr!
   exact congr(intGL.map _ $((Subtype.ext e : _ = l * ⟨_, _⟩ * _))).trans (by simp [a]; rfl)

@@ -77,8 +77,8 @@ def testPoints {R : CommRingCat} [Algebra R OC] :=
 lemma exists_compatible_roots [h : IsAIC S] x : ∃ χ : ℚ →+ Additive Sˣ, χ 1 = x :=
   have := @AddGroup.divisibleByIntOfDivisibleByNat _ _ (divisibleByOfSMulRightSurj (Additive _) _
     fun k y ↦ (@h.exists_pow_eq _ _ _ ⟨k⟩ _).rec (⟨.ofPow _ · k ·, Units.ext ‹_›⟩))
-  ((Module.Baer.of_divisible _).extension_property_addMonoidHom (castAddHom ℚ)
-    Int.cast_injective (zmultiplesHom _ x)).imp (by simp [AddMonoidHom.ext_int_iff])
+  ((Baer.of_divisible _).extension_property_addMonoidHom (castAddHom ℚ)
+    cast_injective (zmultiplesHom _ x)).imp (by simp [AddMonoidHom.ext_int_iff])
 variable (M S : _) {S' Λ} [CommRing M] [CommRing S] [CommRing S'] [Algebra M S] [AddCommGroup Λ] {f
   : S →+* S'} {p : _} [ThePrime p]
 lemma exists_ringHom_of_locallyConstant : ∃ f : LocallyConstant (PrimeSpectrum S) M →+* S, ∀ x q,
@@ -112,7 +112,7 @@ variable {S M M' L : Type} [CommRing S] [AddCommGroup M] [Module S M] [AddCommGr
   [Module S M'] [AddCommGroup L] [Module S L] (f : M →ₗ[S] M') {m : ℕ}
 lemma pFlat_ne_zero : pFlat ≠ 0 := not_p_dvd_xi ∘ Witt.p_dvd_iff.2
 lemma not_isUnit_pFlat : ¬IsUnit pFlat :=
-  prime_xi.not_isUnit ∘ Ainf.isUnit_iff_isUnit_constantCoeff.2
+  prime_xi.not_isUnit ∘ isUnit_iff_isUnit_constantCoeff.2
 lemma IsReductionMod.lTensor (h : IsReductionMod m f) : IsReductionMod m (f.lTensor L) :=
   ⟨lTensor_surjective _ h.1,
   congr(Exact $(map_natCast (End.lTensorAlgHom ..) m) _).mp (lTensor_exact L h.2 h.1)⟩

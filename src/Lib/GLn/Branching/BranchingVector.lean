@@ -1,10 +1,11 @@
 import Lib.General.LinearAlgebra.SubmersionZero
 import Lib.Adelic.Witt.FrameAction
 import Lib.GLn.SchurModule.Gram
+noncomputable section
 open MvPolynomial Matrix Complex ComplexOrder Norms.L2Operator NormedSpace ComplexStarModule Finset
 section
 variable {Φ R} [CommRing R] [Fintype Φ] {n} [∀ τ : Φ, Fintype (n τ)] {κ} (ξ : WeylIndexFam n κ → ℂ)
-noncomputable def weylNormSq := (star ξ ⬝ᵥ (weylGram n κ).map (↑) *ᵥ ξ).re
+def weylNormSq := (star ξ ⬝ᵥ (weylGram n κ).map (↑) *ᵥ ξ).re
 @[simp] lemma weylNormSq_nonneg : 0 ≤ weylNormSq ξ :=
   weylGram_posDef.posSemidef.re_dotProduct_nonneg ξ
 lemma weylNormSq_smul (t : ℂ) :
@@ -26,7 +27,7 @@ lemma posDef_cauchy_schwarz {ι} [Fintype ι] {M} (h : PosDef M) (x :
   (star y ⬝ᵥ M *ᵥ y).re * (star x ⬝ᵥ M *ᵥ x).re := by simpa only [dotProduct_comm, norm_inner_symm,
   sq] using! (@inner_mul_inner_self_le _ _ _ (_) (M.toInnerProductSpace h.posSemidef) y x)
 lemma coe_weylNormSq : weylNormSq ξ = star ξ ⬝ᵥ weylGramOver *ᵥ ξ :=
-  Complex.ext rfl (weylGram_posDef.posSemidef.dotProduct_mulVec_nonneg ξ).2
+  ext rfl (weylGram_posDef.posSemidef.dotProduct_mulVec_nonneg ξ).2
 lemma star_weylEval y : star (weylEval n κ y) =
   weylEval n κ (star y : _ → ℂ) := by ext; simp [weylEval, map_eval]; rfl
 lemma weylNormSq_weylEval_permArray (e : ∀ τ, n τ ≃ Fin (rankAt n τ)) : weylNormSq (weylEval n κ
@@ -78,10 +79,10 @@ namespace PolyRep
 attribute [-simp] zsmul_eq_mul
 variable {Φ : Type} (R : Type) [CommRing R] [Fintype Φ] {n N : Φ → _} [∀ τ, Fintype (n τ)]
   [∀ τ, Fintype (N τ)] (ι : ∀ τ, n τ ⊕ Unit ≃ N τ) {γ κ' : Φ → ℕ → ℕ}
-noncomputable def newRowOrder (i : ∀ _, _) τ :=
+def newRowOrder (i : ∀ _, _) τ :=
   (((((finCongr (rankAt_eq_succ ι τ)).trans (finSuccEquiv'
   (i τ))).trans (rowPos ..).symm.optionCongr).trans (.optionEquivSumPUnit _)).trans (ι τ)).symm
-noncomputable def branchVector γ κ := weylKernel N γ (permArray (newRowOrder ι 0)) * weylKernel
+def branchVector γ κ := weylKernel N γ (permArray (newRowOrder ι 0)) * weylKernel
   (R := R) N κ (permArray (newRowOrder ι ⊤))
 lemma rowSubst_branchVector s : rowSubst (blockScalar ι 1 s) (branchVector R ι γ κ') =
   (∏ τ, s τ ^ diagramWeight (rankAt N) γ (τ, 0)) • branchVector R ι γ κ' := by rw [branchVector,

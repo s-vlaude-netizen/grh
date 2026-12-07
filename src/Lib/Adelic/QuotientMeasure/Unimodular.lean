@@ -69,7 +69,7 @@ lemma weak_transference (hρ : 0 < ρ) (h : ∀ y ∈ dualSubmodule (innerₗ E)
     (minkowski_pow_le_abs_det _ hm (e.symm ▸ H)) ..).not_gt
   rw [← det_transpose, ← abs_mul, ← det_mul, mul_eq_one_symm]
   simp [field, one_lt_pow₀, hm.ne', ← mul_pow]
-  exact Matrix.ext fun _ _ ↦ ((stdOrthonormalBasis ..).1.inner_map_map ..).trans
+  exact ext fun _ _ ↦ ((stdOrthonormalBasis ..).1.inner_map_map ..).trans
     (apply_dualBasis_left (B := innerₗ E) ..)
   repeat bound
 lemma weak_transference_covering_radius (hρ : 0 < ρ) (h : ∀ y ∈ dualSubmodule (innerₗ E) Λ, y ≠ 0 →
@@ -87,7 +87,7 @@ variable {Γ : Subgroup G} [DiscreteTopology Γ] {H X : Type*} {H' Y Z} [Measura
   [MeasurableSpace X] [MeasurableSpace H'] [MeasurableSpace Y] [MeasurableSpace Z] [Group H]
 @[to_additive identDistrib_addOrbitMeasure_comp] lemma identDistrib_orbitMeasure_comp [MulAction H
   X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν : Measure H} [@SFinite H _ ν] [ν.IsInvInvariant]
-  {μ : MeasureTheory.Measure X} [SFinite μ] [SMulInvariantMeasure H X μ] [HasCutoff ν X]
+  {μ : Measure X} [SFinite μ] [SMulInvariantMeasure H X μ] [HasCutoff ν X]
   [SMul H' Y] [MeasurableSMul₂ H' Y] {ν' μ'} [HasCutoff ν' Y] {σ} (hσ : MeasurePreserving σ ν ν')
   {T} (hT : MeasurePreserving T μ μ') (h : ∀ h x, T (h • x) = (σ h : H') • T x) {F : Y → Z}
   (hi : ∀ (h : H') y, F (h • y) = F y) (hF : Measurable F := by fun_prop) : IdentDistrib (F <|

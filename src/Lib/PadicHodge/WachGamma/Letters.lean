@@ -1,11 +1,12 @@
 import Lib.PadicHodge.WachGamma.KisinModuleDefs
+noncomputable section
 open Finset Algebra Module Set Submodule WittVector Lift.FrobGroup
 variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {L L' :
   Lift.KummerChart.JumpLattice O} {l a b : ℕ} {i i' : Lift.KummerChart.Letter} {n : ℤ} {x :
   L.Ambient} (g : k.galMonoid) (F : L.Hom L') (m : Lift.FrobGroup Γ) {μ : L.Functional}
 namespace Lift.KummerChart.JumpLattice
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule
-attribute [-simp] Algebra.toRingHom_ofId map_one pow_eq_one_iff smul_right_inj
+attribute [-simp] toRingHom_ofId map_one pow_eq_one_iff smul_right_inj
 attribute [local simp] frobGroup_smul_smul Nat.cast_smul_eq_nsmul invOf_smul_eq_iff smul_pow
 @[simp] lemma Hom.wittMap_smul : ∀ x, F.wittMap (m • x) = m • F.wittMap x :=
   diagTensor_induction (by simp [F.isIntertwining])
@@ -45,7 +46,7 @@ lemma gal_smul_mem_letterPart : g • x ∈ letterPart i ↔ x ∈ letterPart i 
 lemma phi_pow_smul_mem_letterPart_iff : φ ^ a • x ∈ letterPart i ↔
   x ∈ letterPart (i.stepBack a) := by simp [mem_letterPart_iff_letterProj,
   ← Equiv.apply_symm_apply .. ▸ smul_letterProj phi_pow_smul_letterTeich, smul_left_cancel_iff]
-lemma frobKisinAinf_zero : L.frobKisinAinf 0 = kisinAinf := Submodule.ext (by simp [frobKisinAinf])
+lemma frobKisinAinf_zero : L.frobKisinAinf 0 = kisinAinf := ext (by simp [frobKisinAinf])
 lemma frobEUnit_pow_smul n : k.frobEUnit a ^ n • x =
   (k.frobE a).1 ^ n • x := by simp [Units.smul_def, frobEUnit, ← map_pow]
 lemma finrank_wittFq [ThePrime b] {f} : finrank ℤ_[b] (WittFq f) = f := by
@@ -53,7 +54,7 @@ lemma finrank_wittFq [ThePrime b] {f} : finrank ℤ_[b] (WittFq f) = f := by
     (WittFq f) 1) (by simp [mem_span_singleton, mul_comm]))).trans (Nat.card_congr quotientPEquiv.1)
 lemma zTauUnit_smul : k.zTauUnit • x = k.zTau • x := (rfl)
 @[simp] lemma frobEUnit_smul : k.frobEUnit a • x = (k.frobE a).1 • x := (rfl)
-noncomputable def basisValues : L.Functional →ₗ[BdR] Fin (finrank ℤ_[p] L.Carrier) → BdR :=
+def basisValues : L.Functional →ₗ[BdR] Fin (finrank ℤ_[p] L.Carrier) → BdR :=
   .pi fun l ↦ .applyₗ' _ (.mk 1 (finBasis _ _ l))
 lemma ainfLattice_eq_span_basis : L.ainfLattice = span _ (.range (DiagTensor.mk 1 ∘ finBasis ℤ_[p]
   _)) := .trans (by simp [range_comp]; rfl) (span_span_of_tower ℤ_[p] ..)
@@ -62,7 +63,7 @@ lemma apply_eq_of_mem_fracSpan (f f' : L.Functional) (h : basisValues f = basisV
   simpa [smul_right_inj, by simpa using a] using
     f.eqOn_span (by simpa) (ainfLattice_eq_span_basis.le e)
 @[simp] lemma inr_smul {r : Ainf} (g : Γ) : inr g • r = toGp g • r := rfl
-@[simps] noncomputable def conjForm (μ : L.Functional) (g : Γ) :
+@[simps] def conjForm (μ : L.Functional) (g : Γ) :
     L.Functional := ⟨⟨fun x ↦ (toGp g)⁻¹ • μ (inr g • x), by simp⟩, by simp [smul_distrib_smul]⟩
 lemma form_gal_smul (hμ : μ ∈ L.forms) (hx : x ∈ fracSpan) : μ (g • x) =
   g • μ x := have ⟨_, _, rfl⟩ := g

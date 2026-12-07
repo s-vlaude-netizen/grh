@@ -1,12 +1,13 @@
 import Lib.ClassField.GaloisCohomology.CupProduct
 import Lib.ClassField.Places.UnramifiedCharacters
+noncomputable section
 open DFunLike DiscreteModule DistribSMul Fintype Function MulAction NeZero QZ QuotientGroup Set
   Subgroup DiscreteUnits
 variable {R Γ H} [CommRing R] [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] [Group H]
   {M : DiscreteModule R Γ} [CompactSpace Γ] (U : OpenSubgroup Γ) [TopologicalSpace H] (φ : H →ₜ* Γ)
   {U' : Subgroup Γ} {Γ' K Ω} [Group Γ'] [TopologicalSpace Γ'] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ' Ω] [IsProGalois Γ' K Ω] {Γ₁ : Type} [Group Γ₁] [TopologicalSpace Γ₁]
-noncomputable def QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ .id
+def QZChar.comap : QZChar Γ →+ QZChar H := pairMapZ1 φ .id
 lemma QZChar.exists_ker_eq_of_isCyclic [U.Normal] (h : IsCyclic (Γ ⧸ U.1)) : ∃ χ, ker χ = U.1 :=
   ⟨ofZModCocycle _ ⟨((zmodCyclicMulEquiv h).symm · |>.toAdd), by fun_prop, by simp⟩, by
   ext; exact (map_eq_zero_iff _ ofZMod_injective).trans (by simp [MulEquiv.symm_apply_eq])⟩
@@ -17,11 +18,11 @@ abbrev shapiroZ1 :=
   pairMapZ1 (ρ := (M.funModule U).ρ) (subgroupIncl _) (.proj _) (M.funModule_apply_one U)
 abbrev shapiroH2 :=
   pairMapH2 (ρ := (M.funModule U).ρ) (subgroupIncl _) (.proj _) (M.funModule_apply_one U)
-noncomputable abbrev corestrictH0 (y : (M.restrictTo U).H0) := M.sum U (M.ρ ·.out y)
+abbrev corestrictH0 (y : (M.restrictTo U).H0) := M.sum U (M.ρ ·.out y)
 omit [IsTopologicalGroup Γ] [CompactSpace Γ] in
 lemma exists_coset_section : ∃ s : Γ ⧸ U.1 → Γ, (∀ g ∈ U.1, s g = 1) ∧ (∀ x, (s x)⁻¹ • x = ⟦1⟧) ∧
   ∀ x g,
-  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.1 := ⟨(·.out * (@QuotientGroup.mk _ _ U 1).out⁻¹), by simp_all [←
+  (s x)⁻¹ * g * s (g⁻¹ • x) ∈ U.1 := ⟨(·.out * (@mk _ _ U 1).out⁻¹), by simp_all [←
   eq_inv_smul_iff, ← SetLike.ext_iff.1 (stabilizer_quotient U.1), mul_smul, -stabilizer_quotient]⟩
 lemma shapiro_H0 (F : (M.funModule U).H0) : ∃ y : (M.restrictTo U).H0, (M.ρ ·.out y) = F.1 :=
   ⟨⟨_, (by rw [← funModule_apply_one,
@@ -44,7 +45,7 @@ lemma mapH2_sum_eq_index_smul β α : M.resH2 _ α = M.shapiroH2 U β → (M.sum
   (const ..).mapH2 ⟦x⟧) h ▸ .symm congr(⟦$(by ext; apply index_smul_eq_sum_const)⟧)
 lemma cyclicClass_corestrictH0 χ w {v : M.H0} (e : M.corestrictH0 U w = v) α (a : M.resH2 _ α =
   cyclicClass _ (QZChar.comap (subgroupIncl U) χ) w) : cyclicClass _ χ v =
-  U.index • α := have h g : M.ρ (@QuotientGroup.mk _ _ U g).out w = M.ρ g
+  U.index • α := have h g : M.ρ (@mk _ _ U g).out w = M.ρ g
                                                w := by cases mk_out_eq_mul U g; simp [*]; erw [w.2]
   mapH2_sum_eq_index_smul U (cyclicClass _ χ ⟨(M.ρ ·.out w), by simp [funext_iff, forall_mk, h]⟩) _
     (a.trans congr(⟦$(by ext; simpa using! congrArg _ (h 1).symm)⟧)) ▸ congr(⟦$(by aesop)⟧)
@@ -63,7 +64,7 @@ lemma _root_.kummer_cup_eq_neg_cyclicClass {n} [NeZero n] {w a} (ha : n • a = 
   (QZChar.ofZModCocycle n ξ) w :=
   (Submodule.Quotient.eq _).2 ⟨(·.val • a) ∘ _, continuous_bot.comp ξ.2.1, by
   simp_all [ξ.2.2, ← ha]; intros
-  match_scalars <;> qify [← map_add]; grind [ofZMod_apply, QZ.fracRep_mk,
+  match_scalars <;> qify [← map_add]; grind [ofZMod_apply, fracRep_mk,
     natCast_ne, Int.fract_div_natCast_eq_div_natCast_mod, Nat.mod_eq_of_lt]⟩
 include K in
 lemma _root_.hilbert90_unitsRep (f : SubmoduleElem (M := Γ' → DiscreteUnits Ω) (Z1 unitsRep))

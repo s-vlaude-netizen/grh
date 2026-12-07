@@ -1,10 +1,11 @@
 import Lib.PadicHodge.WachKisin.HodgeFrame
+noncomputable section
 open Module Filter Finset LinearMap Matrix Multiplicative Submodule TensorProduct
 variable {p : ℕ} [ThePrime p] {T T' T'' A A' : Type} [AddCommGroup T] [Module ℤ_[p] T]
   [AddCommGroup T'] [Module ℤ_[p] T'] [AddCommGroup T''] [Module ℤ_[p] T''] [CommRing A]
   [CommRing A'] [Algebra ℤ_[p] A] [Algebra ℤ_[p] A'] (b : T →ₗ[ℤ_[p]] T' →ₗ[ℤ_[p]] T'')
-noncomputable instance Lift.instLinearOrderIdealOb : LinearOrder (Ideal OFlat) := by infer_instance
-noncomputable def Lift.baseChangePairing := (baseChangeHom _ A .. ∘ₗ b).liftBaseChange A
+instance Lift.instLinearOrderIdealOb : LinearOrder (Ideal OFlat) := by infer_instance
+def Lift.baseChangePairing := (baseChangeHom _ A .. ∘ₗ b).liftBaseChange A
 lemma Lift.baseChangePairing_map {ψ : A →ₗ[ℤ_[p]] A'} {f f' f''} (h : ∀ t t', b (f t) (f' t') =
   f'' (b t t')) x y (hψ : ∀ a b, ψ (a * b) = ψ a * ψ b := by simp) : baseChangePairing b
   (TensorProduct.map ψ f x) (TensorProduct.map ψ f' y) = TensorProduct.map ψ f'' (baseChangePairing
@@ -18,11 +19,11 @@ variable {Γ : Type*} {R} {T : Type*} {R'} {T' : Type*} [Group Γ] [CommRing R] 
   [Algebra B B'] [IsScalarTower ℤ_[p] B B'] [SMulDistribClass M B B'] (h : IsAdmissible ρ F)
   {f : T →ₗ[ℤ_[p]] T'} (hf : ∀ᶠ g in F, ∀ x, f (ρ g x) = ρ' g (f x)) (c : ℤ) {Γ'} [Group Γ']
   (φ : Γ' →* Γ) (e : ∀ g x, σ g x = (χ g ^ c).1 • ρ g x) (m n : M) (g k : End R T)
-noncomputable abbrev overZp (ρ : Representation R Γ T) := actionRep ℤ_[p] T ρ
+abbrev overZp (ρ : Representation R Γ T) := actionRep ℤ_[p] T ρ
 instance : IsTorsionFree Bcris (Bcris ⊗[ℤ_[p]] T) :=
     (Free.of_equiv (AlgebraTensorModule.cancelBaseChange _ ℚ_[p] ..)).instIsTorsionFree
 variable (B f) in
-noncomputable def periodTensorMap := AlgebraTensorModule.map (Algebra.linearMap B B') f
+def periodTensorMap := AlgebraTensorModule.map (Algebra.linearMap B B') f
 lemma baseChange_eq_periodTensorMap : f.baseChange B = periodTensorMap B B f := rfl
 attribute [-simp] map_smul smul_assoc
 attribute [local simp] mul_smul smul_tmul' tensorAction periodTensorMap

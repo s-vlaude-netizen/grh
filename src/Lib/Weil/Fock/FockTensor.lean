@@ -55,7 +55,7 @@ def polyVector ε : MvPolynomial ι ℂ →ₗ[ℂ] @fockSpace ι _ ε := .codRe
   split <;> simp_all [units_ne_iff_eq_neg, raiseOp, lowerOp] <;> grind [I_sq])
 instance : Coe (MvPolynomial ι ℂ) (fockSpace ε) := ⟨polyVector ε⟩
 @[simp] lemma polyVector_apply P x : polyVector ε P x =
-  MvPolynomial.eval (holCoord ε x) P * realVac x := rfl
+  eval (holCoord ε x) P * realVac x := rfl
 @[simp] lemma polyVector_one : polyVector ε 1 = vacVector := by aesop
 lemma hasDerivAt_realHeisOp v P : HasDerivAt (fun t : ℝ ↦
   realHeisOp (t • v) (polyVector ε P)) (heisDeriv ε v P) 0 := (exists_hasDerivAt_realHeisOp ..).2
@@ -99,7 +99,7 @@ attribute [local simp ←] exp_sum sum_div integral_fintype_prod_eq_prod volume_
 def realBoxProd : fockSpace ε₁ →L[ℂ] fockSpace ε₂ →L[ℂ] fockSpace ε := (realCoordSum he).tmul
 @[local simp] lemma pi_realMeasure : .pi (fun _ ↦ realMeasure ι) =
   (realMeasure _).map (MeasurableEquiv.curry T ..) :=
-  Measure.pi_eq (by simp [realMeasure, pow_mul', -inv_pow, Measure.map_smul,
+  pi_eq (by simp [realMeasure, pow_mul', -inv_pow, map_smul,
     measurePreserving_curry.2, (MeasurableEquiv.measurable _).aemeasurable])
 def piTensor :
   ContinuousMultilinearMap ℂ (fun _ : T ↦ fockSpace ε) (fockSpace (ε <| @Prod.snd T _ ·)) :=

@@ -12,7 +12,7 @@ lemma lifting_the_exponent {R} [CommRing R] {f : Ainf →+* R} (hf : Surjective 
   have ⟨y, H⟩ := hf.exists.1 (ZMod.exists_one_add_mul_pow_prime_pow_eq out
     (by gcongr) H (f s) (padicValNat p n))
   have := (@isUnit_of_dvd_sub _ _ _ (s + v * y) (n.divMaxPow p) (isAdicComplete_span_singleton hv)
-    (by simp [Ainf.isUnit_iff_isUnit_constantCoeff, CharP.isUnit_natCast_iff out,
+    (by simp [isUnit_iff_isUnit_constantCoeff, CharP.isUnit_natCast_iff out,
     p.not_dvd_divMaxPow out hn]) (by simp_all [s, ← Quotient.eq_zero_iff_dvd])).map f
   simp_all [s, mul_geom_sum, ← pow_mul]
 namespace Chart

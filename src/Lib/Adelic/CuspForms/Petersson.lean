@@ -37,7 +37,7 @@ lemma exists_rat_norm_le_height g₀ : ∀ᶠ a in .atTop, ∀ g,
   grw [c] <;> simp [*]
   let W := V.move g
   choose y hy K _ using fun w ↦ exists_conj_mem_dilationGroup (A := fun i (ξ :
-    {ξ ∈ W.baseLattice | ‖W.archCoords ξ‖ < 1}) ↦ W.archCoords ξ (w, i)) (Matrix.ext fun ⟨_, a,
+    {ξ ∈ W.baseLattice | ‖W.archCoords ξ‖ < 1}) ↦ W.archCoords ξ (w, i)) (ext fun ⟨_, a,
     h⟩ ⟨_, b, k⟩ ↦ (stdForm_dotProduct_fst ..).symm.trans (by rw [stdForm_vecAtPoint,
     form_eq_zero_of_norm_mul_lt_one a b (by grw [k.le, mul_one, h])]; simp)) 1 one_pos
   apply_rw [norm_le_norm_add_const_of_dist_le] at hy
@@ -61,7 +61,7 @@ lemma Space.IsForm.norm_le_of_dist_le {E n s} [Field E] [CMType E] [Fintype n] [
   intro N hK'
   have p γ i x := by simpa [mul_assoc] using k.rat_mul _ (V.mem_move_Γ g (g := γ).1 i) (g * x)
   have : IsClosed N.carrier := by repeat' first | (intro) | fun_prop | apply_rules only [
-      IsClosed.and, isClosed_eq, isClosed_iInter] | simp [← G.mat.eq_1, ofPred_forall]
+      IsClosed.and, isClosed_eq, isClosed_iInter] | simp [← mat.eq_1, ofPred_forall]
   obtain ⟨c, m, C, b⟩ := k.1.1,
     isFiniteMeasure_quotMeasure_of_cocompact (G := N) .haar ⟨_, hK.preimage_val, hK'⟩, k.2
   have := isMulRightInvariant_of_finite_covolume m
@@ -101,7 +101,7 @@ lemma IsAutomorphic.petersson_comp_mul_right : V.IsAutomorphic F → V.IsAutomor
   | {..}, {..}, x =>
     .trans (by simp [petersson]) (integral_comp_mul_right x (by grind [mul_assoc])).1
 lemma inner_formRep k y y' : ⟪V.formRep e k y, V.formRep e k y'⟫_ℂ = ⟪y, y'⟫_ℂ :=
-  by simpa [-Prod.inv_mk] using! y.2.petersson_comp_mul_right (y'.2.comp_mul_right k).1 k
+  by simpa [-inv_mk] using! y.2.petersson_comp_mul_right (y'.2.comp_mul_right k).1 k
 @[simp] lemma conj_petersson : conj (V.petersson F F') = V.petersson F' F := by simp [petersson,
   mul_comm]
 include h

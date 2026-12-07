@@ -49,9 +49,9 @@ variable {E E' n : Type} [Field E] [NumberField E] [Field E'] [NumberField E']
   [Fact (finrank E E').Prime]
 @[simp] lemma aeval_radical_charpoly [IsCMField E]
     {M : Matrix n n E} [IsStarNormal M] : aeval M (radical
-  M.charpoly) = 0 := have := Matrix.isNilpotent_trace_of_isNilpotent ((commute_conjTranspose_aeval M
+  M.charpoly) = 0 := have := isNilpotent_trace_of_isNilpotent ((commute_conjTranspose_aeval M
     (w := radical M.charpoly).isNilpotent_mul_left
-    ⟨_, by simpa [aeval_self_charpoly] using aeval_dvd M (Classical.choose_spec
+    ⟨_, by simpa [aeval_self_charpoly] using aeval_dvd M (choose_spec
     (exists_dvd_radical_self_pow M.charpoly_monic.ne_zero))⟩).map (Φ ofNonempty).mapMatrix)
   by simpa [conjTranspose_map _ (map_star_complex _), ← ext_iff,
     trace_conjTranspose_mul_self_eq_zero_iff]

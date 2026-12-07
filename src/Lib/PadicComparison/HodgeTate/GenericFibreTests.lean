@@ -84,7 +84,7 @@ def thickeningOver : PadicTest ⥤ CommAlg k := by
 lemma hasZariskiDescent_genericOver {C} [Category C] Θ {F} (h : @HasPartitions C _ (Θ ⋙ ringFunctor)
   F) : HasZariskiDescent (Θ ⋙ genericOver ⋙ forget₂ ..) F := h.hasZariskiDescent
   ⟨_, by intros; ext; symm; apply mapGeneric_algebraMap⟩ (eq_zero_of_algebraMap_genericRing <|
-  Θ ·) fun _ ↦ (PadicTest.isTest _).isComparableRing_of_associated exists_associated_localization
+  Θ ·) fun _ ↦ (isTest _).isComparableRing_of_associated exists_associated_localization
 namespace thickeningOver
 def proj : thickeningOver ⟶ genericOver := ⟨(CommAlg.homOfRingHom _ <| ·.uniqueLift.1.1.2 ∘'
   _), by intros; ext; apply thickeningProj_mapThickening⟩

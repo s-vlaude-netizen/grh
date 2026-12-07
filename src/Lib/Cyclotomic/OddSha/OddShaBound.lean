@@ -71,7 +71,7 @@ lemma exists_length_shaOdd_le N t [NeZero N] E [Field E] [NumberField E] [IsCMFi
     let T ψ u g := (cycPowDirichlet (N := N) l e ψ u).1 • x (b u g) ()
     let z ψ := ∑ t, T ψ (s t)
     have hZ ψ : z ψ ∈ component l e ψ _ := ⟨_root_.sum_mem fun _ _ ↦ .comp (m.2.2.comp_continuous
-      (by simp [j.continuous_iff, Function.comp_def, *]; fun_prop)) (_ • · _), fun g k ↦ by
+      (by simp [j.continuous_iff, comp_def, *]; fun_prop)) (_ • · _), fun g k ↦ by
       have hT {v} w (h : w / v ∈ cycloGalGroup N) : T ψ w k = T ψ v k := by
         obtain ⟨u, rfl⟩ := by simpa [eq_div_iff_mul_eq'] using hN _ h
         simp_all [T, cycPowDirichlet, hA v k u⁻¹ (u⁻¹ * b (ι u * v) k)]; ring_nf

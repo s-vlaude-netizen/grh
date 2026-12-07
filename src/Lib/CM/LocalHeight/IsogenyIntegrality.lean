@@ -1,8 +1,9 @@
 import Lib.CM.LocalHeight.IntegralParameter
+noncomputable section
 open CMLattice ComplexConjugate Finset IsAIC IsLocalRing MvPolynomial NormedField PeriodPair
   PowerSeries Submodule Valued.integer
 variable {d d'} {C : CMLattice d} (σ : ℂ ≃+* ℂ) {C' : CMLattice d'}
-noncomputable def thetaQuotient (C : CMLattice d) (σ : ℂ ≃+* ℂ) (C' : CMLattice d') :=
+def thetaQuotient (C : CMLattice d) (σ : ℂ ≃+* ℂ) (C' : CMLattice d') :=
   taylorAtZero C'.θ * (taylorVia σ C.θ)⁻¹
 lemma taylorAtZero_monomialSection (h : C'.a₁ = σ C.a₁) x : taylorAtZero (C'.monomialSection x) =
   thetaQuotient C σ C' ^ monomialDeg x * taylorVia σ (C.monomialSection x) := by
@@ -82,7 +83,7 @@ lemma CMLattice.exists_eq_theta_pow_mul_of_norm_le {f m} (hf : f ∈ C.sections 
     (A 1 q)), by simp (disch := fun_prop) [C.taylorAtZero_congr
     h, F, taylorVia], fun e ↦ ⟨_, (H 0 · |>.trans k), by simp_all [e.eq, F], j⟩⟩
 end
-noncomputable def congruencePart m r (f : ℂ_[p]⟦X⟧) := PowerSeries.mk fun n ↦ ite (n ≡ r [MOD m])
+def congruencePart m r (f : ℂ_[p]⟦X⟧) := PowerSeries.mk fun n ↦ ite (n ≡ r [MOD m])
     (f.coeff n) 0
 lemma congruencePart_eq_sum {m} [M : NeZero m] {ζ : ℂ_[d']} (hζ : IsPrimitiveRoot ζ m) r f :
     congruencePart m r f = (m : ℂ_[d'])⁻¹ • ∑ i ∈ range m, (ζ ^ i)⁻¹ ^ r • rescale (ζ ^ i) f := by

@@ -45,7 +45,7 @@ lemma artin_reciprocity_cyclotomic {q : ℕ} [P : Fact q.Prime] (hq : Fact (2 < 
     principalIdele, by simpa [neg_one_ne_one]
     using (@T (-1) 1 (-1))] using congrArg (F · = 1) (show y * .mk0 y.1.den (by simp) = ite (0 <
     y.1) 1 (-1) * .mk0 y.1.num.natAbs (by simp) by ext; split <;> simp_all [abs, le_of_lt])
-  use QZChar.comap ⟨toAlgAut .., continuous_of_equivariant_emb 1⟩ ξ, congrArg (Subgroup.comap _) h,
+  use comap ⟨toAlgAut .., continuous_of_equivariant_emb 1⟩ ξ, congrArg (Subgroup.comap _) h,
     fun x ↦ (artinMap Γ _).out_eq' ▸ congr(abelianLift ξ $((artinMap_adeleNorm (Quot.out_eq
     _).symm).symm.trans (congrArg _ (map_adeleNorm_principalIdele x)))).congr_left.trans (M _)
 lemma artin_reciprocity {ξ x} (U : OpenSubgroup Γ) (c : ∀ c, IsComplexConj c → c ∈ U)

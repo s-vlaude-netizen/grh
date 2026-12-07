@@ -1,18 +1,19 @@
 import Lib.Shimura.ThetaModuli.FlatClosure
 import Lib.Shimura.ThetaModuli.ThetaTorus
+noncomputable section
 open Complex Finite LatticeForm Finset Fint Function Module MvPolynomial NNReal NumberField
   PeriodMap Submodule thetaSpace
 variable {V E k K : Type} [FinComplexSpace V] {v} [Field E] [CMBase E] {D : PEL E} {g ℓ} (x :
   ThetaTorus D g ℓ V) [Fintype K] (a : K → 𝓞 E) {μ μ' : K → D.T} {w t} (p : K → 𝓞 E × 𝓞 E)
 namespace ThetaTorus
 attribute [-simp] iInf_neg map_eq_zero map_smul nsmul_eq_mul
-noncomputable instance : Module (𝓞 E) D.T := module ⟨_, by
+instance : Module (𝓞 E) D.T := module ⟨_, by
   rintro a ⟨y⟩ h; exact (D.mem_T _).2 fun z k ↦ by simpa [xiForm, ↓star_smul] using
     ((D.mem_T y).1 h (algebraMap E (𝔸f E) (star a) • z) (torsionClass.ker.smul_mem (star a) k))⟩
 def IsRiemannTuple (D : PEL E) := ∑ l, star (p l).1 * (p l).1 = D.r ∧ ∑ l,
   star (p l).1 * (p l).2 = 0
 def doubledCoeffs (k : K → 𝓞 E × _) := Sum.elim (0, k · |>.2) p
-noncomputable def thetaProduct (μ : K → _) w z := ∏ k,
+def thetaProduct (μ : K → _) w z := ∏ k,
   x.thetaCoord (μ k) (x.intAction (p k).1 z + x.intAction (p k).2 w)
 attribute [local simp] thetaShift_apply exp_add exp_neg Ideal.Quotient.eq_zero_iff_mem map_eval
   PeriodMap.torsionLift bicharacter thetaCoord_ne_zero periodPoint
@@ -97,7 +98,7 @@ lemma isCutOutAt_reduction [Field k] {φ : v.valuationSubring →+* k} (hφ : Su
   simp [*, G.hasMultiplicativeNorm (.of_mem_thetaSpace (f :=
     aeval _ (Subtype.val _)) (R _).1 ((U _).le ⟨_, rfl⟩).1) ⟨G.nsmul _,
     _⟩, -Subtype.forall, add_smul, ↓thetaNorm_pow, pow_add, G.thetaNorm_pos
-    (x.thetaCoord_mem_thetaSpace c) (x.thetaCoord_ne_zero c), LatticeForm.thetaNorm, ne_of_gt,
+    (x.thetaCoord_mem_thetaSpace c) (x.thetaCoord_ne_zero c), thetaNorm, ne_of_gt,
     or_iff_not_imp_right, ↓← v.mem_maximalIdeal_iff, ← IsLocalRing.ker_eq_maximalIdeal φ hφ] at P Q
   have L d : Surjective fun f : homogeneousSubmodule D.T _ d ↦ (⟨_, f.2.map φ⟩ :
       homogeneousSubmodule ..) | ⟨g, h⟩ => ⟨⟨_, sum_mem fun m a ↦ isHomogeneous_monomial
@@ -110,5 +111,5 @@ lemma isCutOutAt_reduction [Field k] {φ : v.valuationSubring →+* k} (hφ : Su
     simp [Algebra.smul_def]; tauto⟩) fun f ↦ by simp +contextual [Q, H f.2], ← (finrank
     ..).sqrt_eq', (R _).finrank_sq_eq_relIndex (hp := (R _).isPosRiemann).2.1, W,
     relIndex_latticeOver]; simp
-noncomputable def _root_.paddingTuple bicharacter := @Sum.elim Bool _ _ (fun _ ↦ (1, 0))
+def _root_.paddingTuple bicharacter := @Sum.elim Bool _ _ (fun _ ↦ (1, 0))
     (Sum.elim (cond · (bicharacter, 1) (1, -star bicharacter)) (a ·, 0))

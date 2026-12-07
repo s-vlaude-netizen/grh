@@ -1,14 +1,15 @@
 import Lib.GaloisRep.Hilbert90.TameDescent
+noncomputable section
 open Algebra Ideal Finset Fint IsTopologicalAddGroup Module NumberField Submodule mixedEmbedding
   fundamentalCone
 variable {K L M} [Field K] [NumberField K] [Field L] [Field M] [NumberField M] (g :
   L →+* M) (f : K →+* L) {Φ l n n'} [Fintype l] (τ : Φ) (i : l → n') (j : l → n) {u v : FinPlace M}
-noncomputable def letterMinor := (Matrix.of fun a b ↦ @MvPolynomial.X ℂ _ _ (τ, i a, j b)).det
+def letterMinor := (Matrix.of fun a b ↦ @MvPolynomial.X ℂ _ _ (τ, i a, j b)).det
 @[simp↓] lemma letterMinor_ne_zero (hi : i.Injective) (hc : j.Injective) : letterMinor τ i j ≠
   0 := by simpa [Matrix.det_apply, letterMinor] using (MvPolynomial.rename_injective (τ, ·.map i j)
   (by aesop_cat)).ne (Matrix.det_mvPolynomialX_ne_zero l ℂ)
-@[simp] noncomputable abbrev trivialHecke (q m : ℕ) (X : ℂ) := ∏ l ∈ range m, (1 - q ^ l * X)
-noncomputable abbrev heckePolyCoeff {n k} [Field k] (X : ℂ) (U : Submodule k (n → k)) :=
+@[simp] abbrev trivialHecke (q m : ℕ) (X : ℂ) := ∏ l ∈ range m, (1 - q ^ l * X)
+abbrev heckePolyCoeff {n k} [Field k] (X : ℂ) (U : Submodule k (n → k)) :=
   (-X) ^ finrank k U * Nat.card k ^ (finrank k U).choose 2
 lemma q_binomial_submodule n k [Finite n] [Field k] [Finite k] (W : Submodule k (n → k)) X :
     ∑ U with U ≤ W, heckePolyCoeff X U = trivialHecke (.card k) (finrank k W) X :=
@@ -29,7 +30,7 @@ lemma exists_ideal_pow_eq_span_singleton {F} [Field F] [NumberField F] (I : Idea
   ∃ y, I ^ n = .span {y} := ⟨_, by simp, by_cases (fun h ↦ ((ClassGroup.mk0_eq_one_iff _).1
   ((map_pow _ ⟨I, h⟩ _).trans pow_card_eq_one)).1) fun _ ↦ ⟨0, by simp_all⟩⟩
 lemma exists_pow_eq_span_inv_lt {w r} (h : 1 < absNorm w) (r0 : 0 < r) : ∃ a :
-    𝓞 K, (∃ k, w ^ k = Ideal.span {a}) ∧ ¬IsUnit a ∧ ∀ σ : K →+* ℂ, ‖σ a‖⁻¹ < r := by
+    𝓞 K, (∃ k, w ^ k = span {a}) ∧ ¬IsUnit a ∧ ∀ σ : K →+* ℂ, ‖σ a‖⁻¹ < r := by
   have ⟨R, R0, hR⟩ := (isBounded_normLeOne K).exists_pos_norm_lt
   simp [norm_eq_sup'_normAtPlace, -Prod.forall] at hR
   have ⟨_, c, a, ha⟩ := exists_ideal_pow_eq_span_singleton (w ^ ⌈|R / r| ^ finrank ℚ K⌉₊)
@@ -63,10 +64,10 @@ lemma adeleMap_star [IsCMField M] [IsCMField L] : ∀ x, adeleMap f (star x) = s
   denseRange_algebraMap_finAdele.eq (by simp [map_star_CM])
 lemma adeleMap_injective : (⇑(adeleMap f)).Injective := .of_ker _
     (by simp [DFunLike.ext_iff, adeleMap_apply, (FinPlace.comap_surjective f).forall])
-noncomputable instance (priority := low) adeleAlgebra : Algebra (𝔸f K) (𝔸f L) :=
+instance (priority := low) adeleAlgebra : Algebra (𝔸f K) (𝔸f L) :=
   (finAdeleIncl ..).toAlgebra
 @[local simp] lemma algebraMap_eq_finAdeleIncl : algebraMap .. = finAdeleIncl K L := rfl
-noncomputable abbrev adeleCombination := Fintype.linearCombination (𝔸f K) ((↑) ∘ b : _ → 𝔸f L)
+abbrev adeleCombination := Fintype.linearCombination (𝔸f K) ((↑) ∘ b : _ → 𝔸f L)
 lemma adeleCombination_repr x : adeleCombination b (Pi.map (fun _ ↦ (↑)) (b.repr x)) = x := .trans
     (by simp [Algebra.smul_def, Fintype.linearCombination]) congr($(b.sum_repr x))
 attribute [local instance] IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace
@@ -86,7 +87,7 @@ lemma isHomeomorph_adeleCombination : IsHomeomorph (adeleCombination b) :=
   isHomeomorph_iff_isEmbedding_surjective.2 ⟨h.isEmbedding,
     isClosed_property denseRange_algebraMap_finAdele (AddMonoidHom.isUniformInducing_of_isInducing
     h).isComplete_range.isClosed (⟨_, adeleCombination_repr b ·⟩)⟩
-noncomputable def adeleBasis :=
+def adeleBasis :=
   Basis.ofEquivFun (.symm (.ofBijective _ (isHomeomorph_adeleCombination b).3))
 lemma mem_range_finAdeleIncl_iff [IsGalois K L] {y} : y ∈ (finAdeleIncl K L).range ↔ ∀ σ : Gal(L/K),
   adeleMap σ y = y := by
@@ -104,7 +105,7 @@ lemma hilbert90_finite_idele {u : 𝔸f L} [NumberField K] (hu : ∏ i ∈ .rang
   choose r _ k using (isTameAtLevel_gal σ).exists_smul_mem_span_fixedPoints
     ⟨⟨(u * adeleMap σ ·), by grind⟩, by simp [Algebra.smul_def, mul_left_comm]⟩
     (by simp_all [iterate_mul_apply, adeleMap_gal_pow, AlgEquiv.aut_one]) ⊥ one_ne_zero
-  refine (Submodule.mem_span.1 (k (r⁻¹ • 1)) ⟨⟨⟨{x | ∃ c, c ∣ x ∧ _ = c}, fun ⟨a, h, A⟩ ⟨b, g, B⟩ ↦
+  refine (mem_span.1 (k (r⁻¹ • 1)) ⟨⟨⟨{x | ∃ c, c ∣ x ∧ _ = c}, fun ⟨a, h, A⟩ ⟨b, g, B⟩ ↦
     ⟨b + idem {w | Valued.v (b w) ≤ Valued.v (a w)} * (a - b), .add (.trans ?_ h) (.trans ?_ g),
     DFunLike.ext _ _ ?_⟩⟩, 0, by simp⟩, fun r _ ⟨c, h, A⟩ ↦ ⟨c, dvd_smul_of_dvd r h, A⟩⟩
     (⟨·, dvd_rfl, ·⟩)).imp (by simp_all [isUnit_of_dvd_one])

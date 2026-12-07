@@ -1,14 +1,15 @@
 import Lib.Cohomology.ProjectiveLine.NormalizationPullback
 import Lib.PadicComparison.HodgeTate.GaloisTwist
 import Lib.Cohomology.Hodge.PointClass
+noncomputable section
 open thickeningOver CategoryTheory CommAlgCat MvPolynomial NNRat TotalH PadicTest WittVector freeAb
   CategoryTheory.Functor
 set_option backward.isDefEq.respectTransparency false
 variable {p k} [Field k] [EmbeddedInQpBar p k]
-noncomputable def Gm.ofCoord : freeAb (@unimodular k _ 1).toFunctor ⟶ forget₂ .. ⋙ Gm :=
+def Gm.ofCoord : freeAb (@unimodular k _ 1).toFunctor ⟶ forget₂ .. ⋙ Gm :=
   desc (fun _ v ↦ ⟨(by
   simpa [unimodular, Set.range_unique] using v.2 : IsUnit (v.1.1 0)).unit⟩) (by simp [ext]; tauto)
-noncomputable def thickeningOver.oneSubMu : genericCoeff ⟶ thickeningOver ⋙ forget₂ .. ⋙ Gm :=
+def thickeningOver.oneSubMu : genericCoeff ⟶ thickeningOver ⋙ forget₂ .. ⋙ Gm :=
   ⟨fun c ↦ AddCommGrpCat.uliftFunctor.map
   (AddCommGrpCat.ofHom (MonoidHom.toAdditiveRight (.toHomUnits ⟨⟨(1 - mulMu c ·.toAdd), by simp⟩, by
     simp [mul_sub, ← mulMu_proj_mul, proj_mulMu, sub_sub]⟩))), fun _ _ _ ↦ AddCommGrpCat.ext fun _ ↦
@@ -37,7 +38,7 @@ lemma hodgeTateMap_symbolClass : hodgeTateMap 1 symbolClass =
       unimodular.map (X.toSqZero) u⟩).elim fun m ⟨h, e⟩ ↦ ?_) <;> simp [← Functor.map_comp]
     congr with ⟨⟩; tauto
     erw [e, ← sub_eq_iff_eq_add', desc_of, Gm.ext]
-    show _ * (1 - (thickeningOver.mulMu ..) (-(contraction f.2 (.ι _ m)).algebraMapInv)) = _ + _
+    show _ * (1 - (mulMu ..) (-(contraction f.2 (.ι _ m)).algebraMapInv)) = _ + _
     erw [mul_one_sub, ← mulMu_proj_mul, proj.naturality_apply, (v 0).2, ← h, map_smulₛₗ]
     simp [contraction]; rfl
     simp [Cocycle.cocycle_comp, ↓NatTrans.naturality_assoc])).trans

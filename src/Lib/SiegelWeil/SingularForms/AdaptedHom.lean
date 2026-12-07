@@ -102,7 +102,7 @@ attribute [local simp] adaptedHomBasis kroneckerGL star_eq_conjTranspose stdForm
 attribute [local simp ←] conjTranspose_mul
 lemma frameAt_homSource : (A.homSource T).frameAt 1 (adaptedHomBasis p T) =
   ((1 ⊗ₖ A.kCoordᵀ).fromCols (stdForm E t ⊗ₖ A.lCoordᵀ)).fromCols
-  (1 ⊗ₖ A.iCoordᵀ) := by simp [Splitting.frameAt, homSource_iAdelic, mul_assoc, dualFrame]
+  (1 ⊗ₖ A.iCoordᵀ) := by simp [frameAt, homSource_iAdelic, mul_assoc, dualFrame]
 lemma sourceTerm_eq_adapted_mixedTerm [WeilData E] x : A.sourceTerm T x =
   (A.homSource T).mixedTerm ((adaptedHomBasis p T)⁻¹.1ᴴ *ᵥ matToVec x) := by
   simp [mixedTerm, sourceTerm, kronecker_mulVec_eq_matToVec]
@@ -113,4 +113,4 @@ lemma IsOrthoIntegral.kronecker {B : Matrix r p _} : IsOrthoIntegral M → IsOrt
 lemma isAdapted_homSource [h : IsBaseAdapted A] : (A.homSource T).IsAdapted 1
   (adaptedHomBasis p T) := .of_eq_submatrix_mul (.mul (.of_stdForm (s' ·.2)) (.kronecker .one h.1))
   ((prodSumDistrib ..).2 ∘ .map (prodSumDistrib ..).2 id) (.of_stdForm (1 ⊕ᵥ (t ·.1) ⊕ᵥ (s ·.2)))
-  (Matrix.ext (by simp [↓frameAt_homSource, kCoord, lCoord, iCoord, ← Pi.one_def]; grind))
+  (ext (by simp [↓frameAt_homSource, kCoord, lCoord, iCoord, ← Pi.one_def]; grind))

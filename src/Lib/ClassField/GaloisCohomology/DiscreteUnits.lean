@@ -1,5 +1,6 @@
 import Lib.General.Groups.RatModInt
 import Lib.ClassField.Places.ProfiniteGalois
+noncomputable section
 open Quotient AddMonoidHom AddSubgroup Classical Function MulAction QZ ZMod
 variable {ℓ r k : ℕ} (R Γ : Type) [CommRing R] [Group Γ] [TopologicalSpace Γ]
 lemma exists_primitive_relation {Y ι} [Fact ℓ.Prime] [AddCommGroup Y] [Fintype ι] (p : Y →+ ι →
@@ -39,7 +40,7 @@ namespace DiscreteModule
 instance : CoeSort (DiscreteModule R Γ) Type := ⟨V⟩
 abbrev Hom := M.ρ.IntertwiningMap A.ρ
 abbrev coboundary := (d0 A.ρ).codRestrict (Z1 A.ρ) (by simp [Z1, LinearMap.pi]; fun_prop)
-noncomputable abbrev H0 := A.ρ.invariants
+abbrev H0 := A.ρ.invariants
 abbrev H2 := _root_.H2 A.ρ
 abbrev restrictAlong {G} [Group G] [TopologicalSpace G] (A : DiscreteModule R Γ) (φ : G →ₜ* Γ) :=
   of (A.ρ.comp φ.1)
@@ -61,7 +62,7 @@ abbrev funModule := of ⟨⟨fun g ↦ .pi fun x : Γ ⧸ U ↦
   A.ρ g ∘ₗ .proj (g⁻¹ • x), by aesop⟩, by aesop (add simp mul_smul)⟩
 def const : A.Hom (A.funModule U) := ⟨.const, by tauto⟩
 open Fint in
-noncomputable def sum : (A.funModule U).Hom A :=
+def sum : (A.funModule U).Hom A :=
     ⟨∑ x, .proj x, by simp [DFunLike.ext_iff, ← map_sum, (MulAction.bijective _).sum_comp]⟩
 abbrev Hom.mapZ1 (ι : M.Hom N) := pairMapZ1 (.id Γ) _ ι.isIntertwining
 lemma card_eq_mul_of_exact {A B C} [AddGroup A] [AddGroup B] [AddGroup C] (f : A →+ B) (g : B →+ C)

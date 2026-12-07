@@ -1,14 +1,15 @@
 import Lib.Adelic.Unitary.SpaceDefs
 import Lib.General.Analysis.FundamentalDomain
+noncomputable section
 open NumberField InfinitePlace Algebra Classical Finset MeasureTheory Metric IsCMField
   IsTotallyComplex IsTotallyReal
 variable {E : Type*} [Field E] [PlaceEmbedding E]
 lemma Φ_eq_or (φ : E →+* ℂ) : Φ (.mk φ) = φ ∨ star (Φ (.mk φ)) = φ := mk_eq_iff.1 (mk_Φ _)
 variable (E) [NumberField E] (m n : Type*) {B I} [AddCommGroup B] [AddCommGroup I]
   [TopologicalSpace B] (f : I →+ B) (C : Set B) [MeasureSpace B]
-noncomputable def ratAdeles := toAdele (E := E).toAddMonoidHom.range
-noncomputable def ratVectors (n : Type*) := (toAdele (E := E).toAddMonoidHom.compLeft n).range
-noncomputable def ratMatrices := toAdele (E := E).toAddMonoidHom.mapMatrix (m := m) (n := n).range
+def ratAdeles := toAdele (E := E).toAddMonoidHom.range
+def ratVectors (n : Type*) := (toAdele (E := E).toAddMonoidHom.compLeft n).range
+def ratMatrices := toAdele (E := E).toAddMonoidHom.mapMatrix (m := m) (n := n).range
 def HasFundDomain := IsCompact C ∧ ∃ D ⊆ C, MeasurableSet D ∧ volume D = 1 ∧ ∀ x, ∃! a, f a + x ∈ D
 class IsCovolOneLattice (Λ : AddSubgroup B) extends DiscreteTopology Λ, CompactSpace (B ⧸ Λ),
     IsProbabilityMeasure Λ.qms where exists_compact_cover (Λ) : Λ.Cocpt
@@ -106,7 +107,7 @@ variable [BorelSpace B]
 variable [StarAddMonoid B] [ContinuousStar B] {E : Type*} [Field E] [CMType E] {n : Type*}
   [Fintype n] {s} (V : Space E n s)
 lemma Space.mat_ratEmbed γ : (V.ratEmbed γ).mat = V.x⁻¹ * γ.1.1.map toAdele * V.x := rfl
-@[local simp] noncomputable def Space.xFin := V.x.map (.snd ..)
+@[local simp] def Space.xFin := V.x.map (.snd ..)
 lemma Space.coe_embFin γ :
     V.embFin γ = V.xFin⁻¹ * .map (algebraMap ..) γ.1 * V.xFin := by erw [Subtype.coe_mk]; aesop
 @[simp] lemma stdSpace_embFin γ : ((stdSpace E n).embFin γ).1 =

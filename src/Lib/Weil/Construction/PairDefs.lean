@@ -29,7 +29,7 @@ def lineTheta c a :=
 lemma exists_isThetaFunctional_signedSpace : ∃ θ, (signedSpace E s).IsThetaFunctional θ ∧ ∀ x,
   θ (heisOp x IsVacuum.vacElem) = ∏ i,
   lineTheta (s i) (x i) := have ⟨θ, h, m⟩ := (signedSpace E s).exists_isThetaFunctional
-  let a x := θ (heisOp x IsVacuum.vacElem)
+  let a x := θ (heisOp x vacElem)
   have k x y : ∏ i, lineTheta _ (x i) * star (lineTheta _ (y i)) = a x * star (a y) :=
     tendsto_nhds_unique (tendsto_finsetProd _ fun i _ ↦ (piUnique _).symm.hasSum_iff.2
     (exists_isThetaFunctional.choose_spec.elim (fun p ↦ p.hasSum_modelInner p) _ _))
@@ -39,12 +39,12 @@ lemma exists_isThetaFunctional_signedSpace : ∃ θ, (signedSpace E s).IsThetaFu
     (Filter.tendsto_atTop_finset_of_monotone (by aesop_cat) (⟨Finset.univ.image ·, by simp⟩))))
   have ⟨y, _⟩ : ∃ y, a y ≠ 0 := by_contra (by aesop)
   ⟨((∏ i, lineTheta (s i) (y i)) / a y) •
-    θ, by simp_all [IsThetaFunctional, Space.IsRatInvariant]; grind [map_ne_zero]⟩
+    θ, by simp_all [IsThetaFunctional, IsRatInvariant]; grind [map_ne_zero]⟩
 namespace Space
 lemma IsThetaFunctional.comp {V₁ : Space E _ s'} {θ σ} [RingHomIsometric σ] [RingHomInvPair σ σ]
   (h : V.IsThetaFunctional θ) (T : _ →SL[σ] _) (φ : _ ≃ₜ+ _) (hφ : ∀ x ∈ V₁.ratVectors,
   φ x ∈ V.ratVectors) (hρ : ∀ x v, T (heisOp x v) = heisOp (φ x) (T v)) (h1 :
-  modelInner (T IsVacuum.vacElem) (T IsVacuum.vacElem) = 1) : V₁.IsThetaFunctional
+  modelInner (T vacElem) (T vacElem) = 1) : V₁.IsThetaFunctional
   (σ.toSemilinearMap.mkContinuous 1 (by simp) ∘SL θ ∘SL T) := ⟨by simp_all [IsRatInvariant,
   IsThetaFunctional], by rw [← (one_mul _).trans h1, ← h.1.quotMean_eq _ h.2, ← quotMean_comp _
   (.mk' φ _) _ hφ φ.surjective] <;> simp [*, mul_conj', ↓IsRatInvariant.isContPeriodic, h.1]⟩
