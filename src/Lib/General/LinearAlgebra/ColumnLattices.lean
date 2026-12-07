@@ -1,5 +1,6 @@
 import Lib.General.LinearAlgebra.AdelicRingDefs
 import Lib.Adelic.Hecke.HeckeBasic
+noncomputable section
 open Matrix Submodule Fintype GeneralLinearGroup
 lemma IsValuationPair.smith_normal_form {A n} [CommRing A] {R} [Fintype n] (val : @IsValuationPair A
   _ R) y : ∃ᵉ (k ∈ intGL n R) (k' ∈ intGL n R) (d), y = k.1 * diagonal d * k'.1 := by
@@ -58,7 +59,7 @@ lemma IsUnimodular.splitGram : IsUnimodular R T → IsUnimodular R T.splitGram :
 end
 section
 variable {n} [Fintype n] {R} [CommRing R] {O : Subring R}
-noncomputable def invTransposeGL :=
+def invTransposeGL :=
   (⟨.mk (transposeGL ·⁻¹) (transposeGL ·⁻¹), by simp [← val_inj]⟩ : GL n R ≃* _)
 @[simp] lemma invTransposeGL_mem_intGL k : invTransposeGL k ∈ intGL n O ↔
   k ∈ intGL n O := by simp_rw [mem_intGL]; tauto
@@ -92,7 +93,7 @@ lemma IsBiInvariant.heckeFun_comm : letI T := heckeFun π (intGL n O.1); T f (T 
     ← mul_assoc] <;> simp_all [mul_assoc] <;> grind [=_ invTransposeGL_mem_intGL]
 end
 variable {A} [CommRing A] {R : Subring A} {m n} [Fintype n] {M : Matrix m n A}
-noncomputable def liftIntegralFn {B} (π : R → B) [Fintype m] :=
+def liftIntegralFn {B} (π : R → B) [Fintype m] :=
   IsLinearMap.mk' (R := ℂ) (fun (f : _ → ℂ) (S
   : Matrix m n A) ↦ if h : ∀ i j, S i j ∈ R then f (of (π ⟨_, h · ·⟩)) else 0) ⟨by aesop, by aesop⟩
 lemma isOpen_intVectors [TopologicalSpace A] (h : @IsOpen A _ R := by tauto) :

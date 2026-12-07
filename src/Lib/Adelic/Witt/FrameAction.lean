@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.ColumnLattices
+noncomputable section
 section
 open IsLocalRing Matrix Finset ValuationRing MatMul
 section
@@ -7,11 +8,11 @@ variable {R n k} [CommRing R] [Fintype n] (O : Subring R) (X : Matrix n k R) [St
 abbrev HasLeftInv := ∃ L : Matrix k n R, L * X = 1
 abbrev colSpan [Fintype k] := X.mulVecLin.range
 def IsPrimitiveMatrix := IsIntMatrix O X ∧ ∃ L : Matrix k n R, IsIntMatrix O L ∧ L * X = 1
-noncomputable instance [IsLocalRing R] : StarRing (ResidueField R) := by refine' { star :=
+instance [IsLocalRing R] : StarRing (ResidueField R) := by refine' { star :=
   (.mapEquiv starRingAut), .. } <;> simp [Function.Involutive, residue_surjective.forall, mul_comm]
 lemma star_form (hJ : Jᴴ = J) u v : star (star u ⬝ᵥ J *ᵥ v) = star v ⬝ᵥ J *ᵥ u := by
   grind [star_dotProduct, star_mulVec_dotProduct]
-noncomputable def quasiReflection (hJ' : IsUnit J) v (σ : Rˣ) (h : σ + star ↑σ =
+def quasiReflection (hJ' : IsUnit J) v (σ : Rˣ) (h : σ + star ↑σ =
   star v ⬝ᵥ J *ᵥ v) := U.of hJ' (1 - σ⁻¹.1 • vecMulVec v (star v ᵥ* J)) (by
   simp [sub_mul, mul_sub, vecMulVec_mul, mul_vecMulVec, star_vecMul, vecMulVec_mulVec, ← ext_iff]
   grind [Units.mul_inv, star_mul, star_one, dotProduct_mulVec])

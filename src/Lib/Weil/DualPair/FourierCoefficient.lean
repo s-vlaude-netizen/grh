@@ -1,12 +1,13 @@
 import Lib.SiegelWeil.SingularForms.AdaptedHom
 import Lib.Weil.DualPair.KernelDecay
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 section
 open Matrix NumberField WeilData Space Splitting Prod MatMul Heisenberg IsVacuum
 variable {E} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p]
   {s s₀} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t} (h : D.IsAdapted 1 t)
 @[simp] lemma scaleIdele_ne_zero v : (scaleIdele E).1.1 v ≠ 0 := Units.ne_zero _
-noncomputable def vacuumFactor := Units.mk0 _ h.mixedTerm_omega_vacElem.choose_spec.1
+def vacuumFactor := Units.mk0 _ h.mixedTerm_omega_vacElem.choose_spec.1
 include h
 lemma eq_of_integrated_zeroTerm_eq {v u} (e : ∀ f, V₀.integrated v (D.zeroTerm (V.projReal f)) =
   V₀.integrated u (D.zeroTerm (V.projReal f))) :
@@ -16,7 +17,7 @@ lemma eq_of_integrated_zeroTerm_eq {v u} (e : ∀ f, V₀.integrated v (D.zeroTe
   simp_all [-sub_eq_zero, ← mixedTerm_zero, vacuumFn]))
 attribute [local simp↓] realVec_realMatrix_mulVec integrated_realHeisOp mixedTerm fst_sum
   conjTranspose_nonsing_inv adelicHeis star_mulVec_dotProduct
-@[local simp] noncomputable def Space.Splitting.IsAdapted.mixedModel :
+@[local simp] def Space.Splitting.IsAdapted.mixedModel :
     MixedModel (realSigns E s) (realSigns E s₀) (InfinitePlace E × p) := by
   choose T e using by simpa using h.exists_real_zeroTerm isMixedLaw_mixedTerm
   use realMatrix (D.lAdelic * t⁻¹.1ᴴ), realMatrix (D.kAdelic * t.1), realMatrix D.iAdelic,
@@ -35,14 +36,14 @@ lemma zeroTerm_integrated : ∀ v f, D.zeroTerm (V.integrated v f) =
 lemma mixedTerm_integrated x v f : D.mixedTerm (t⁻¹.1ᴴ *ᵥ x) (V.integrated v f) =
   V₀.integrated (h.mixedModel.slice (realCoord x) v) (D.mixedTerm (t⁻¹.1ᴴ *ᵥ (0, x · |>.2))
   (V.projReal f)) := by simp (disch := simp [mulVec_eq_sum]) [← rho_integrated _ v, rho_integrated _
-  IsVacuum.vacElem, ← by simpa using zeroTerm_integrated h, ← mulVec_add, realVec_realCoord_add]
+  vacElem, ← by simpa using zeroTerm_integrated h, ← mulVec_add, realVec_realCoord_add]
 end
 namespace Space.Splitting
 open Complex Matrix ENNReal ContinuousLinearMap MeasureTheory MatMul
 variable {E : Type} [Field E] [CMType E] [WeilData E]
   {n n' n₀ p} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s s' s₀} {S : Space E n s} {S₀ :
   Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b f g γ) (x : Matrix n' p E) (h)
-noncomputable def thetaTerm :=
+def thetaTerm :=
   θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) (pairWeil S T a b (g, h) f))
 abbrev HasIntegrableTerms (y : _ → ℂ :=
   fun _ ↦ 1) := ∫⁻ h, ∑' x, ‖(delta% D.thetaTerm T a b f g x h) * y h‖ₑ ∂T.quotMeasure < ⊤

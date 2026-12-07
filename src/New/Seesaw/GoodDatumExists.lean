@@ -20,7 +20,7 @@ lemma isAdmissibleEval_pairEvalY i (hi : i ≤ D.ϱ) :
       star_mul']) <;> subst_vars <;> [apply inv_xFin_mulVec_mem_of_spansLattice (L (D.ϱ -
     i).succ) (x ∘ .inl) a; apply inv_xFin_mulVec_mem_of_spansLattice (L (D.ϱ - i)) (x ∘ .inr)
     b; apply inv_xFin_mulVec_mem_of_spansLattice (L 1) (x ∘
-    .inl) (add_mem a (mul_mem Weil.normNegOne.1.2 b)); revert j] <;> (try simp [univ_eq_empty, xFin,
+    .inl) (add_mem a (mul_mem normNegOne.1.2 b)); revert j] <;> (try simp [univ_eq_empty, xFin,
     reindex_equiv (D.lastGrading D.m_eq_two_mul_varrho_add_two).indexEquiv,
     (D.m_eq_two_mul_varrho_add_two ▸ D.isStd_spaceY).point_eq_one]) <;> grind
     [star_normNegOne_mul_self, show D.piIdele⁻¹.1 = (_⁻¹ : D.E) by rfl]
@@ -53,10 +53,10 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
     ϑ.7.coprime_mul_left) ?_) 1 1 (fun t h ↦ (congrArg _ (pure_smul _ _ _ fun i _ ↦ ?_)).mpr
     (.single t h)) (by rw [m_eq_two_mul_varrho_add_two]; ring_nf; rfl)
   exact ⟨_, invMonoidHom.isOfFinOrder (isOfFinOrder_ψf _).pow, fun r ↦
-    r.1.elim (fun i ↦ -Weil.normNegOne.1.1 * star (y.1 (r.2, i))) (y.2 ⟨·, r.2⟩), Prod.rec (Sum.rec
-    (fun i l ↦ star_star (_ : 𝔸f D.E) ▸ star_mem_weightedTranslations (neg_mem Weil.normNegOne.1.2)
+    r.1.elim (fun i ↦ -normNegOne.1.1 * star (y.1 (r.2, i))) (y.2 ⟨·, r.2⟩), Prod.rec (Sum.rec
+    (fun i l ↦ star_star (_ : 𝔸f D.E) ▸ star_mem_weightedTranslations (neg_mem normNegOne.1.2)
     hy.1 id (l, i)) fun _ _ ↦ hy.2 _), by simp [eq_inv_smul_iff₀, ← arrowProduct_vacElem,
-    finHeisOp_arrowProduct, mul_left_comm Weil.normNegOne.1.1, ← mul_assoc]; rfl⟩
+    finHeisOp_arrowProduct, mul_left_comm normNegOne.1.1, ← mul_assoc]; rfl⟩
   simp [↓absNorm_piGBar, ↓card_Ohat_quot_span D.piGBar_ne_zero, Nat.card_fun, ← pow_mul,
     ← pow_add, ↓card_X, n, m_eq_two_mul_varrho_add_two, Shape.MiddleIndex]
   gcongr; grw [Nat.le_of_lt_succ hi]; lia
@@ -65,7 +65,7 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
   congr! 1; rw [← div_mul_cancel₀ (C i)]; simp
   simp [D.hasWeight_liftChar.hasWeight_rankTwist.norm_map_eq_one, funext_iff]
 lemma projOnFinPart_pairTranslates (ϑ : D.TameChar) {t} (ht : t ∈ D.admissibleTranslations
-  ϑ.levelNorm) i : TensorProduct.map (projOnFinPart _ D.piPlaces) (projOnFinPart _ D.piPlaces)
+  ϑ.levelNorm) i : map (projOnFinPart _ D.piPlaces) (projOnFinPart _ D.piPlaces)
   (D.pairTranslates (D.translateDatum t) i) = D.translateDatum t _ ⊗ₜ D.translateDatum t _ := by
   have {j y} : projOnFinPart _ D.piPlaces (heisFinPart _ y (D.translateDatum t j)) =
     boxIndicator .. • heisFinPart _ y _ := Subtype.ext (projOn_finHeisOp _
@@ -95,8 +95,8 @@ attribute [local simp] Finsupp.sum liftInPairs_pure
 lemma exists_isGoodDatum_of_invariant {w} (hw :
   IsAdmissibleComb D.reducedVacuum (D.admissibleTranslations ϑ.levelNorm) ϑ.levelNorm 1 (ϑ.Q = ∅)
   (↑(D.cutBound ^ (2 * D.m)) * D.cutBound ^ (2 * D.ϱ + 2)) w) (hi : ∀ b : ∀ k, D.columnLevel k,
-  b (2 * D.ϱ + 2) = 1 → TensorChain.map (twoKernelAction (D.liftKernel ϑ) (b ·)) _ w = w) : ∃ Ψ,
-  IsGoodDatum ϑ Ψ ∧ ∀ φ, TensorChain.lift (TensorChain.liftInPairs (D.liftKernel ϑ · |>.lift)) φ _
+  b (2 * D.ϱ + 2) = 1 → map (twoKernelAction (D.liftKernel ϑ) (b ·)) _ w = w) : ∃ Ψ,
+  IsGoodDatum ϑ Ψ ∧ ∀ φ, lift (liftInPairs (D.liftKernel ϑ · |>.lift)) φ _
   w = chainComb ϑ Ψ D.translateDatum _ φ := let T := TensorChain.lift (TensorChain.liftInPairs (M :=
     (TensorChain _ ·)) fun _ ↦ TensorProduct.mk ..) _ _
   hw.bind _ _ D.isAdmissibleComb_reducedVacuum

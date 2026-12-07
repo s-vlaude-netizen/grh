@@ -1,5 +1,6 @@
 import Lib.Adelic.Adeles.CoprimeValuation
 import Lib.General.Analysis.OstrowskiTaussky
+noncomputable section
 open Nat Set Fact IsIntegralClosure IsLocalRing NumberField RestrictedProduct Valued WithZero
   WithZeroTopology IsDedekindDomain.HeightOneSpectrum integer
 attribute [-simp] multiplicity_eq_one_of_not_finiteMultiplicity
@@ -36,9 +37,9 @@ instance : Countable (FinPlace E) := .of_preimage_singleton
 instance : Fact (∀ w : FinPlace E, IsOpen (LocInt w).carrier) := ⟨(isOpen_integer <| LocField ·)⟩
 deriving instance T0Space, LocallyCompactSpace for 𝔸f E
 lemma isCompact_Ô :
-    IsCompact (Ô E : Set (𝔸f E)) := (Set.ext fun _ ↦ mem_Ô).substr ((range_structureMap ..).subst
+    IsCompact (Ô E : Set (𝔸f E)) := (ext fun _ ↦ mem_Ô).substr ((range_structureMap ..).subst
     (isCompact_range (X := ∀ w, LocInt w) isEmbedding_structureMap.continuous))
-lemma isOpen_Ô : IsOpen (Ô E : Set (𝔸f E)) := (Set.ext fun _ ↦ mem_Ô).substr (isOpen_forall_mem out)
+lemma isOpen_Ô : IsOpen (Ô E : Set (𝔸f E)) := (ext fun _ ↦ mem_Ô).substr (isOpen_forall_mem out)
 @[fun_prop] lemma continuous_evalAt : Continuous (evalAt w) := continuous_eval w
 @[fun_prop] lemma continuous_singleAdele : Continuous (singleAdele w) := by
   exact (continuous_dom.1 (@continuous_id (𝔸f E) _) {w}ᶜ (by simp)).comp (f := (⟨singleAdele w ·,
@@ -63,8 +64,8 @@ lemma exists_forall_mul_mem_Ô {ι} [Finite ι] (x : ι → _) : ∃ N ≠ 0, �
 lemma exists_eq_mul_iff_v_le {x c} : (∃ y ∈ Ô E, x = c * y) ↔ ∀ w, v (x w) ≤ v (c w) :=
     ⟨by simp_all [mul_le_of_le_one_right, mem_Ô], fun h ↦ by
     choose a e using (v.isEquiv_valuation_valuationSubring .. |>.1 <| h ·)
-    use structureMap _ _ _ a, mem_Ô.2 (a · |>.2), RestrictedProduct.ext _ _ (e · ▸ mul_comm ..)⟩
-noncomputable instance : Algebra (𝓞 E) (Ô E) := ((algebraMap ..).codRestrict _ coe_mem_Ô).toAlgebra
+    use structureMap _ _ _ a, mem_Ô.2 (a · |>.2), ext _ _ (e · ▸ mul_comm ..)⟩
+instance : Algebra (𝓞 E) (Ô E) := ((algebraMap ..).codRestrict _ coe_mem_Ô).toAlgebra
 @[simp] lemma coe_algebraMap_Ô x : (algebraMap (𝓞 E) (Ô E) x).1 = x := rfl
 lemma exists_dvd_sub_algebraMap (h : a ≠ 0) x : ∃ b,
   algebraMap _ (Ô E) a ∣ algebraMap (𝓞 E) _ b - x := by
@@ -91,7 +92,7 @@ variable [IsCMField E] (x : E)
 instance : PolishSpace (𝔸f E) := have := (@denseRange_algebraMap_finAdele E _ _).separableSpace'
   have := @IsUniformAddGroup.uniformity_countably_generated (𝔸f E) _ _ _
     ((nhds_zero_eq_map_structureMap _ out).substr (Filter.map.isCountablyGenerated ..)); {}
-noncomputable instance : StarRing (𝔸f E) :=
+instance : StarRing (𝔸f E) :=
   starRingOfInvolution (adeleMap (starRingEnd E)) denseRange_algebraMap_finAdele.eq
 @[simp] lemma finAdele_star_apply (x : 𝔸f E) : star x w = conjLoc (star_star w) (x (star w)) := rfl
 instance : ContinuousStar (𝔸f E) := ⟨continuous_adeleMap _⟩

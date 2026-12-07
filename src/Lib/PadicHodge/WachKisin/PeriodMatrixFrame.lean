@@ -3,7 +3,7 @@ namespace Lift.Chart
 open BPlus Algebra Matrix MulSemiringAction Function Witt RingHom Ideal Quotient PreTilt
 open WittVector renaming constantCoeff → π
 variable {p} [ThePrime p] {d} {c : Chart} [Fintype d]
-attribute [-simp] map_smul smul_right_inj Matrix.mul_smul
+attribute [-simp] map_smul smul_right_inj mul_smul
 lemma exists_det_ne_zero {S D} [CommRing S] [Semiring D] [Nontrivial D] (R : S →+* D) (X : Set (d →
   S)) (h : ∀ t, (∀ x ∈ X, R (t ⬝ᵥ x) = 0) → ∀ i, R (t i) = 0) : ∃ N, R (det N) ≠ 0 ∧ ∀ k, N k ∈ X :=
   (exists_maximalFor_of_wellFoundedGT _ (· · ∈ X) ⟨1, by simp⟩).imp fun N m ↦

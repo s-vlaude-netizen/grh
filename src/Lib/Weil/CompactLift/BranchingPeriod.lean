@@ -87,7 +87,7 @@ omit hκ
 open MeasureTheory
 variable {E ι'' X : Type} [Field E] [CMType E] [Fintype ι''] [Fintype X]
 lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i : V.IsStd] {σ} hσ {A}
-  (hA : SpansBranchingMaps (fun _ ↦ σ) e₀ e A) t c : let j := G.blockEmb (s₂ := 1) (e := σ) hσ; ∃ C,
+  (hA : SpansBranchingMaps (fun _ ↦ σ) e₀ e A) t c : let j := blockEmb (s₂ := 1) (e := σ) hσ; ∃ C,
     ∀ (ψ : AlgForm X κ e) Φ u (L : _ → _ →ₗ[ℂ] ℂ) K [IsLevel K], V.IsAutomorphic Φ → (∀ x g, Φ (x,
     g) = L g (conjWeylRep κ₀ e₀ x c)) → ∫ h, Φ h * algFormCoeff 1 t ψ (j (h, 1, u)) ∂V.quotMeasure =
     C / K.relIndex (Kf ..) * classIntegral (stdSpace ..).embFin.range K fun h ↦
@@ -96,7 +96,7 @@ lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i
   have ⟨B, hB, hI⟩ := exists_intertwining_mean volume (conjWeylMatrix κ₀ e₀)
     ((conjWeylMatrix κ e).comp (.comp (.fst ..)
     (j.comp (.prod (.inl ..) 1)))) (t.smulRight c).toMatrix' (by simp [weylRep]; fun_prop)
-  peel hA B fun g hg ↦ ⟨_, by simp [← Matrix.ext_iff, ← G.mat_fst, j, G.blockEmb,
+  peel hA B fun g hg ↦ ⟨_, by simp [← ext_iff, ← mat_fst, j, blockEmb,
     PolyRep.blockScalar, reindex_equiv σ]; simp, (hB fun w ↦ ⟨(g
     w).map (starRingEnd _), by simpa [U] using! congr($(hg w)ᵀᴴ)⟩).trans (by simp; congr; bound)⟩
   introv h0 hΦ H
@@ -107,4 +107,4 @@ lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i
       fun k hk g ↦ .trans (by erw [← (Prod.mk.inj j.map_one).1, ← j.map_mul _ (k, 1)]; simp)
       (l _ hk _)⟩) (· * ·)) h0, eq_comm, div_eq_inv_mul, mul_assoc, ← classIntegral_const_mul]
   congr!
-  simpa [*, mul_comm] using! (hI (L _ ∘ₗ Matrix.toLin'.1.flip _)).symm
+  simpa [*, mul_comm] using! (hI (L _ ∘ₗ toLin'.1.flip _)).symm

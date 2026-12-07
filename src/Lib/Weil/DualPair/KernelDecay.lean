@@ -66,7 +66,7 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
       gram_at_point_eq_map, *] <;> simp
   have hp f : IsContPeriodic (_root_.ratVectors ..) fun d ↦ L (ϱ _ (K *ᵥ d) f) := ⟨by fun_prop, by
     rintro _ ⟨ξ, ⟨⟩⟩ _; simpa [↓← mul, K, L, ↓kronecker_mulVec_eq_matToVec, pairWeil, ω_ϱ, -Rep.mul,
-      coordMatrix, Space.ratMap, ← h.mat.mul_assoc, ← mat_mul, S.map_J,
+      coordMatrix, ratMap, ← h.mat.mul_assoc, ← mat_mul, S.map_J,
       g⁻¹.mat_preserves_stdForm] using! h₃ (d * vecToMat ξ) _⟩
   clear_value L
   have e := by simpa using strongIntegral_apply _ (fun _ ↦ L ∘L _) (hp · |>.integrable_out)

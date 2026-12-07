@@ -3,6 +3,7 @@ import New.RealPlace.BesselCut
 import New.Exchange.SteepParameters
 import New.Filling.ColumnCoords
 import New.Rows.LineCoordinates
+noncomputable section
 open Matrix MvPolynomial Finset Filling MatrixOrder MeasureTheory Norms.L2Operator
 lemma Data.stdClassSum_carrierXi_eq_lineMultiplier {P} {D : Data P} j i {n} (f g : _ → n) :
   renameRowsCols id (f ∘ D.basisVec ∘ (↑) ⊕ᵥ g) (stackedDetProd (posEquiv j) (detRows j i)) = ∑ l,
@@ -18,7 +19,7 @@ lemma Data.stdClassSum_carrierXi_eq_lineMultiplier {P} {D : Data P} j i {n} (f g
 attribute [local simp] ConjAct.units_smul_def
 variable {P} (D : Data P)
 lemma Data.card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
-noncomputable instance Data.unitarySignFrameY : Frame _ (D.signsY 0 ·) := Nonempty.some <|
+instance Data.unitarySignFrameY : Frame _ (D.signsY 0 ·) := Nonempty.some <|
   have ⟨_, a, b⟩ := exists_frame_gradedGram D.shape.besselIndexEquiv (.id ℂ) one_pos
     ((D.card_neg_gridSigns false 0 0).trans (by grind)); ⟨@.mk _ _
     ⟨(.mkOfMulEqOne _ _ (b rfl))⁻¹, by convert! a; simp [← ext_iff, gradedGram,
@@ -88,7 +89,7 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
 variable {P : _} (D : Data P)
 instance Data.instLbHPowRealNatOfNatϱHMulLb : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) := ⟨by
   simp [← Real.le_log_iff_exp_le]; grw [← Real.log_two_gt_d9]; norm_num; use D.le_of_hasLogBound⟩
-noncomputable def Data.filling := by refine' (Filling.mk (fintypeChosen := _) _ _ D.piIdele _ _ _ _
+def Data.filling := by refine' (Filling.mk (fintypeChosen := _) _ _ D.piIdele _ _ _ _
   D.classAut_columnLevel_eq_bot (D.exists_besselSystem · |>.choose) (mod_cast D.piIdele_spec.1.symm)
   D.N_prime (by grind [D.piIdele_spec.2, D.isSplitLevel_piPlaces.q_eq]) (coe_mem_Ô _) (⟨D.g_prime ·,
   D.nat_lt_of_hasLogBound.ne⟩) (D.g_mem · |>.1) (D.g_mem · |>.2)

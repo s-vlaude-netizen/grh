@@ -1,13 +1,14 @@
 import Lib.Weil.Lift.Staircase
 import New.Rows.StackedDeterminants
+noncomputable section
 open Finset Kf MatMul Matrix MulChar Fintype PolyRep
 abbrev LevelPlaces.TwistGL {E} [Field E] [CMType E] (S : LevelPlaces E) n [Fintype n] :=
   ∀ i, GL n (ResField (S.placeAt (.inr i)))
 variable {E n n'} [Field E] [CMType E] [Fintype n] [Fintype n'] [WeilData E] (O : AuxPair E n n')
-noncomputable instance (S : LevelPlaces E) : Fintype (S.TwistGL n) := .ofFinite _
-noncomputable def LevelPlaces.twistLift (S : LevelPlaces E) (A : TwistGL S n) :=
+instance (S : LevelPlaces E) : Fintype (S.TwistGL n) := .ofFinite _
+def LevelPlaces.twistLift (S : LevelPlaces E) (A : TwistGL S n) :=
   liftResidue (Sum.rec 1 A⁻¹)
-noncomputable def AuxPair.levelIndicator
+def AuxPair.levelIndicator
   y := let X i := map y (levelResidueAt (S := O.1) (c := 1) i)
   (ite ((∀ i, X (.inl i) = inclMatrix _ O.incl) ∧ ∀ i,
     (X (.inr i)).submatrix O.incl id = 1) 1 0 : ℂ)
@@ -39,7 +40,7 @@ lemma AuxPair.pairWeil_upsilon k k' j (h : reduceFamily _ k' = firstBlockHom _ O
   simp [field, prod_eq_zero_iff, apply_eq_zero_iff]; tauto
 variable {E : _} {r} {n : _} [Field E] [CMType E] [Fintype r] [Fintype n] (O :
   AuxPair E r n)
-noncomputable def AuxPair.paramV w i := hcParameter O.κ O.detExp (card n) w (equivFin n i)
+def AuxPair.paramV w i := hcParameter O.κ O.detExp (card n) w (equivFin n i)
 lemma AuxPair.isHCParam_paramV : IsHCParam O.κ O.detExp O.paramV := isHCParam_hcParameter _ _ _
 structure AuxPair.FitsParams l where
   paramsCorrespond :

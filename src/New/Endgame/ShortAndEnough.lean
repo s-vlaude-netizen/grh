@@ -1,6 +1,7 @@
 import New.Columns.LocalStatement
 import New.Rows.RowVolume
 import New.Seesaw.SeesawTheorem
+noncomputable section
 open Finset Module Parameters Real Stirling Submodule LevelPlaces.LevelForm
 lemma exists_rat_log_eq_and_padic_norm_eq T (g : ℕ → ℤ) (hT : ∀ l ∈ T, l.Prime) (h : ∀ l ∉ T,
   g l = 0) : ∃ q : ℚ, 0 < q ∧ log q = ∑ l ∈ T, g l * log l ∧
@@ -9,10 +10,10 @@ lemma exists_rat_log_eq_and_padic_norm_eq T (g : ℕ → ℤ) (hT : ∀ l ∈ T,
   grind [prod_eq_single, Nat.coprime_primes, _root_.Nat.Coprime.norm_natCast_eq_one, one_zpow,
     zpow_zero, Fact]⟩
 variable {P} (D : Data P)
-noncomputable def Data.mainHeight := D.m * D.k * D.dirCost
-noncomputable def Data.mainAsk :=
+def Data.mainHeight := D.m * D.k * D.dirCost
+def Data.mainAsk :=
   D.a * (log D.a - 1 - chowlaSelbergConst P.d - (∑ τ, (D.nominalWeight τ).log) / D.f)
-noncomputable def Data.remainder := ∑ τ ∈ D.tops, (D.primeSum D.a τ - D.mainAsk)
+def Data.remainder := ∑ τ ∈ D.tops, (D.primeSum D.a τ - D.mainAsk)
 lemma Data.heightPerRow_le : D.heightPerRow ≤ D.mainHeight - D.m * D.remainder + D.budget := by
   set w := (∑ τ, (D.nominalWeight τ).log) / D.f
   set G := (D.gProd * D.rootDisc / (2 * π)).log with hG
@@ -64,8 +65,8 @@ lemma Data.remainder_eq : D.remainder = D.a * (#D.thick *
     field [(HasLogBound.pos D).ne']
   simp [*, remainder]
   ring
-noncomputable def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
-noncomputable abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ[ℂ] D.rows :=
+def Data.scaledInclusion := D.seesaw.choose.1 • D.ramifiedColumns.subtype
+abbrev Data.projectedPoincare (s : D.G) : D.ramifiedColumns →ₗ[ℂ] D.rows :=
   D.goodProjTranslate s ∘ₗ D.poincare ∘ₗ D.scaledInclusion
 abbrev Data.integralRamified :=
   {φ : D.ramifiedColumns | ∀ l [Fact l.Prime] [PadicPlace l], φ.1.1 ∈ integralFormsAt D.Column 1}

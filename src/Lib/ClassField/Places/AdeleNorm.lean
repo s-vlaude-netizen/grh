@@ -1,12 +1,13 @@
 import Lib.General.Groups.ArtinDefs
 import Lib.Adelic.Adeles.IdeleHilbert90
 import Lib.Adelic.Adeles.RationalPoints
+noncomputable section
 open Algebra FractionalIdeal Function Module NumberField Subgroup Valued WithZero
   IsDedekindDomain.FiniteAdeleRing IsDedekindDomain.HeightOneSpectrum NumberField.Units
 variable {K} [Field K] [NumberField K] {R S : Set (FinPlace K)} (K' L) [Field K'] [NumberField K']
   [Field L] [NumberField L] [Algebra K' L] [Algebra K L] (w : FinPlace L)
-attribute [-simp] WithZero.inv_exp
-attribute [local simp] WithZero.exp_neg
+attribute [-simp] inv_exp
+attribute [local simp] exp_neg
 @[ext] lemma fractionalIdeal_count_ext {I J : _ˣ} (h : ∀ v : FinPlace K, count K v I.1 = count K v
   J) : I = J := Units.ext ((· K I.ne_zero ▸ by aesop) finprod_heightOneSpectrum_factorization')
 lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 ↔ 0 ≤ count K w (d a)) ∧
@@ -15,7 +16,7 @@ lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 �
   choose d hd using fun a : (𝔸f K)ˣ ↦ (⟨.mk0 _ (by simp [finprod_ne_zero, zpow_ne_zero, ne_bot]),
     (count_finprod K · _ (.mono (finite_idele_val_ne_one a) (by aesop)))⟩ :
     ∃ I, ∀ w, count K w (Units.val I) = -log (v (a.1 w)))
-  refine ⟨.mk' d ?_, ?_, Subgroup.ext ?_, .symm ⟨?_, ?_⟩⟩ <;> simp_all [count_mul, count_one,
+  refine ⟨.mk' d ?_, ?_, ext ?_, .symm ⟨?_, ?_⟩⟩ <;> simp_all [count_mul, count_one,
     mul_comm, isUnit_iff.1, count_maximal, fractionalIdeal_count_ext_iff, ← @exp_inj ℤ,
     ← @exp_le_exp ℤ]
   rintro ⟨x⟩ _; obtain ⟨a, b, hb, ⟨⟩⟩ := IsFractionRing.div_surjective (𝓞 K) x
@@ -27,7 +28,7 @@ lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 �
   · aesop (add simp [ne_comm])
 lemma exists_idele_classGroup_hom : ∃ c : (𝔸f K)ˣ →* ClassGroup (𝓞 K), c.ker = principalIdele.range
   ⊔ idelesUnitOff ∅ := exists_idele_divisor_hom.imp' (ClassGroup.mk K).comp fun d h ↦
-  h.2.1 ▸ Subgroup.ext (by simp [← (ClassGroup.equiv K).map_eq_one_iff, ↓← comap_map_eq, h])
+  h.2.1 ▸ ext (by simp [← (ClassGroup.equiv K).map_eq_one_iff, ↓← comap_map_eq, h])
 lemma pow_classNumber_mem_principal_sup a : a ^ classNumber K ∈ (@principalIdele K ..).range ⊔
   idelesUnitOff ∅ := exists_idele_classGroup_hom.choose_spec.le (by simp [classNumber])
 lemma exists_valuation_eq_of_mem_sup {a} : a ∈ principalIdele.range ⊔ idelesUnitOff S → ∃ x,
@@ -76,7 +77,7 @@ lemma SUnit.dirichlet_unit_theorem (hS : S.Finite) : Module.Finite ℤ (Additive
     (mt g.range.exists_of_finrank_lt fun ⟨z, h⟩ ↦ h c (by lia) ((k z).imp' .ofMul (by aesop)))]
 instance : Free (𝔸f K') (𝔸f L) := .of_basis (adeleBasis (finBasis ..))
 instance : Module.Finite (𝔸f K') (𝔸f L) := .of_basis (adeleBasis (finBasis ..))
-noncomputable abbrev adeleNorm := norm (S := 𝔸f L) (𝔸f K')
+abbrev adeleNorm := norm (S := 𝔸f L) (𝔸f K')
 @[fun_prop] lemma continuous_adeleNorm : Continuous (adeleNorm K' L) := by
   simp [(isHomeomorph_adeleCombination (finBasis K' L)).isQuotientMap.continuous_iff, comp_def,
     norm_eq_matrix_det (Free.chooseBasis ..), Fintype.linearCombination]; fun_prop
@@ -90,7 +91,7 @@ lemma finAdeleIncl_adeleNorm [IsGalois K' L] : ∀ y, finAdeleIncl K' L (adeleNo
     Gal(L/K'), adeleMap σ y :=
   denseRange_algebraMap_finAdele.eq (by simp [norm_eq_prod_automorphisms])
 variable {L}
-noncomputable def localNorm :=
+def localNorm :=
   ((ideleAt (w.below K')).comp (Units.map (adeleNorm ..))).comp (locIdele w)
 lemma adeleNorm_mem_Ohat {y} (h : y ∈ Ô L) : adeleNorm K L y ∈ Ô K :=
   Set.MapsTo.closure_left (by simpa using

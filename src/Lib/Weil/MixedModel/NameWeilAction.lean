@@ -1,5 +1,6 @@
 import Lib.Weil.MixedModel.Names
 import Lib.Weil.Construction.FinitePart
+noncomputable section
 open Heisenberg stdLattice Matrix IsVacuum NumberField Finset Submodule Space
 section
 variable {E} [Field E] [CMType E] [WeilData E] {n : Type*}
@@ -31,19 +32,19 @@ lemma Std.vacuumFn_apply : ∀ x, vacuumFn (D.φ x) = vacuumFn x := by
 lemma Std.apply_finVec x : D.φ (finVec x) =
   finVec (D.finEquiv x) := by convert D.apply_adelicSum (0, x) <;> aesop (add simp adelicSum)
 end
-noncomputable def Std.map : 𝒮 V₁ →SL[σ] 𝒮 V := transport D.beta_phi D.vacuumFn_apply
+def Std.map : 𝒮 V₁ →SL[σ] 𝒮 V := transport D.beta_phi D.vacuumFn_apply
 lemma Std.map_ϱ x f : D.map (V₁.ϱ (D.φ x) f) = V.ϱ x (D.map f) := IsVacuum.ext fun _ ↦ by
   repeat erw [heisOp_apply, transport_apply]
   simp [beta_phi]
 @[simp] lemma Std.map_vacElem : D.map V₁.vacElem = V.vacElem :=
-  IsVacuum.ext (map_integral_and_map_vacuum D.beta_phi D.vacuumFn_apply).2
+  ext (map_integral_and_map_vacuum D.beta_phi D.vacuumFn_apply).2
 lemma Std.ω_map {g g₁} (h : ∀ x, D.φ (g.mat *ᵥ x) = g₁.mat *ᵥ D.φ x) {c} (hc : σ (weilMultiplier
   g₁) = c * weilMultiplier g) f : D.map (V₁.ω g₁ f) = c • V.ω g (D.map f) := IsVacuum.ext fun _ ↦ by
   erw [transport_apply]; show _ =
     c * _; repeat erw [Space.ω, weilRep, IsVacuum.smul_apply, integrated_apply_eq_integral]
   simp [hc, ← h, ← map_sub, beta_phi,
     map_integral_and_map_vacuum D.beta_phi D.vacuumFn_apply]; ring!
-noncomputable def Std.realMap := transport D.beta_realEquiv D.vac_realEquiv
+def Std.realMap := transport D.beta_realEquiv D.vac_realEquiv
 lemma Std.map_integrated v f : D.map (V₁.integrated v f) = V.integrated (D.realMap v) (D.map f) :=
   IsVacuum.ext fun _ ↦ by
   erw [transport_apply, ← valueAt_apply, Rep.map_integrated_eq_integral,
@@ -87,7 +88,7 @@ lemma Space.boxProd_name {Θ} (hS : S.IsConjDisjoint) [hΨ : IsSchwartzBruhat S 
     mul_add]; grind
 end
 attribute [local simp ↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
-  Space.name_projOn idem_apply
+  name_projOn idem_apply
 variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
   [Fintype n] {s} {S : Set (FinPlace E)} (hS : S.IsConjDisjoint) (V : Space E n s) {Ψ} [hΨ :
   IsSchwartzBruhat (n := n) S Ψ]

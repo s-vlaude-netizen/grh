@@ -31,11 +31,11 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
     (.mk (𝟙 _)) (𝟙 _)) =≫ _), by simp [absFrobenius_comm, OverMorphism.ext_iff]⟩
   choose g Hg lg G using fun B ↦
     b₀.isGroupBaseChange.exists_hom_baseChange (hp B).isGroupBaseChange (F B) (ψ B)
-  have cg B : pull (g B).1 (ThetaObject.lineBundle _).picClass = μ • _ := (by
+  have cg B : pull (g B).1 (lineBundle _).picClass = μ • _ := (by
     rw [← hM, mul_nsmul, picClass_pull_absFrobenius _ _ x₀.isProjEmbedding.1,
       (hp B).lineBundle_eq_pull, b₀.lineBundle_eq_pull]
     simpa [← pull_picClass, pull_comp,
-      p] using! congr(pull $(Hg B (𝟙 _)).1 (ThetaObject.lineBundle _).picClass))
+      p] using! congr(pull $(Hg B (𝟙 _)).1 (lineBundle _).picClass))
   have _ B := finite_flat_of_quasiFinite _ (locallyQuasiFinite_of_pull_picClass (isProjEmbedding _)
     NeZero.out (cg B)) ⟨fun z ↦ ((ψ B).1.surjective _).elim fun a e ↦
     (Scheme.exists_preimage_of_isPullback b₀.isGroupBaseChange.1 a _

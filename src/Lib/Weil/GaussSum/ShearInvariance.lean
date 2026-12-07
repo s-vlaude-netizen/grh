@@ -103,7 +103,7 @@ lemma shear_invariant {F b n} [V : SemilocalField F] [Fintype b] [Fintype n] {χ
   let τ (t : S) (y : Matrix n b F) := y + u * (r * t.1 * (s * y))
   have : CompactSpace S := isCompact_O.matrix.compactSpace
   have K {Ψ} a : _ = Λ Ψ := (integral_mem_of_isLocallyConstant _
-    ((schwartzBruhat.isLocallyConstant_curry (hM a) τ (τ <| -·) (by simp [τ, *,
+    ((isLocallyConstant_curry (hM a) τ (τ <| -·) (by simp [τ, *,
     ← s.mul_assoc])).comp (Option.elim' _)) (P := (Λ ∘ₗ .funLeft _ _ some).eqLocus
     (.proj none)) (by bound)).trans (average_const .addHaar _)
   use K q ▸ K p ▸ congr(Λ fun y ↦ $((em' (∃ ρ : Matrix Unit b F,

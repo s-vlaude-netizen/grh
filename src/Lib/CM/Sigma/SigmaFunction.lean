@@ -1,5 +1,6 @@
 import Lib.Shimura.ComplexTheta.ThetaDimension
 import Lib.General.LinearAlgebra.HuaIntegral
+noncomputable section
 open AddSubgroup Complex ComplexConjugate IsAppellHumbert Module PeriodPair Set thetaSpace
 variable {V : Type} [FinComplexSpace V] (L : PeriodPair) {f g : ℂ → ℂ}
 lemma eq_zero_of_entire_mul_eq_zero {f g : V → ℂ} (a : Differentiable ℂ f) (b :
@@ -20,13 +21,13 @@ lemma PeriodPair.eq_of_eq_off_lattice t (h : ∀ z, z + t ∉ L.lattice → f z 
   ℂ fun z ↦ (f z, g z) := by fun_prop) : ∀ z, f z = g z := ((countable_range (L.lattice.subtype · -
   t)).dense_compl ℝ).induction (by aesop) (isClosed_diagonal.preimage k.continuous)
 def PeriodPair.area := |(conj L.ω₁ * L.ω₂).im|
-noncomputable def PeriodPair.hermitianForm :
+def PeriodPair.hermitianForm :
     LatticeForm L.lattice := (.pi / L.area) • .restrictScalars ℝ (.mul ℂ ℂ) ∘L conjCLE
 @[simp] def PeriodPair.IsIsogeny M a (N : ℕ) := (∀ x ∈ L.lattice, a * x ∈ lattice M) ∧ a * conj a *
     L.area = N * M.area
 @[simp] lemma area_pos : 0 < L.area := by        simpa [area, Basis.det, Basis.toMatrix,
   det_succ_column_zero'] using basisOneI.isUnit_det L.basis
-noncomputable def sigmaSign w := ite (w / 2 ∈ L.lattice) (1 : ℂ) (-1)
+def sigmaSign w := ite (w / 2 ∈ L.lattice) (1 : ℂ) (-1)
 @[simp] lemma hermitianForm_apply l z : L.hermitianForm l z =
   Real.pi / L.area * (z * conj l) := by simp [hermitianForm, field]
 lemma riemannForm_hermitianForm u v : L.hermitianForm.riemannForm u v =
@@ -92,7 +93,7 @@ lemma exists_sigma : ∃ f ∈ L.hermitianForm.thetaSpace (sigmaSign L), f.Odd �
     (thetaShift_mem hf (L.ω₂ / 2)) (by simpa using
     (add_right_surjective _).injective_comp_right.ne hf0) ?_).1 _).1 ?_)) ?_).2.1 0 ?_))⟩ <;>
     simp_all [-sub_eq_zero, ↓half_mem_lattice_iff_even, Function.Odd] <;> grind [e 0, e 1, exp_zero]
-noncomputable def PeriodPair.σ L := (@exists_sigma L).choose
+def PeriodPair.σ L := (@exists_sigma L).choose
 lemma sigma_mem_thetaSpace : L.σ ∈ L.hermitianForm.thetaSpace (sigmaSign L) := by grind [σ]
 @[fun_prop] lemma differentiable_sigma : Differentiable ℂ L.σ := sigma_mem_thetaSpace.1
 @[simp] lemma sigma_neg z : L.σ (-z) = -L.σ z := exists_sigma.choose_spec.2.1 z

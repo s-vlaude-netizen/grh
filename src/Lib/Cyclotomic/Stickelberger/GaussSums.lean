@@ -2,16 +2,16 @@ import Lib.ClassField.Places.LocalBasics
 open AddChar Int MulChar NeZero NumberField QZ QuotientAddGroup ValuationSubring ZMod
   ComplexEmbedding Embeddings
 attribute [local simp ←] map_nsmul_eq_pow Finset.mul_sum cast_sum self_sub_fract pow_apply_coe
-  QZ.fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul
+  fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul
   mul_assoc
 attribute [local simp] map_add_eq_mul ne add_div div_sub_one map_eq_zero_iff
 variable {r m p : ℕ} [NeZero r] [hp : Fact p.Prime] {B : ClosurePlace} (hB :
   B.valuation p < 1) {v} (c : ℕ) {ψ : AddChar (ZMod p) (𝓞 Ω)} {χ :
   AddChar (ZMod r) (MulChar (ZMod p) (𝓞 Ω))} (g : ZMod r → DiscreteUnits Ω)
-noncomputable def floorDiff x := ⌊c * QZ.fracRep x⌋ - ⌊c * (-x).fracRep⌋
+noncomputable def floorDiff x := ⌊c * fracRep x⌋ - ⌊c * (-x).fracRep⌋
 lemma sum_floorDiff : m.Coprime r → ∀ x, IsUnit v → ∑ b, floorDiff m (x + ofZMod r (v * b)) =
   floorDiff m (r • x) := by
-  have (x) v (h : IsUnit v) := Fintype.sum_equiv (h.unit.mulLeft.trans (.addLeft ↑⌊r * QZ.fracRep
+  have (x) v (h : IsUnit v) := Fintype.sum_equiv (h.unit.mulLeft.trans (.addLeft ↑⌊r * fracRep
     x⌋)) (fun b ↦ (x + ofZMod r (v * b)).fracRep) (fun b ↦ (b.val + fract (r * x.fracRep)) / r)
     fun _ ↦ .trans (by simp [← ofZMod_apply, -natCast_val, ofZMod, ← map_zsmul, add_assoc,
     ← division_def, sub_div, ↓floor_div_natCast, ↓floor_natCast_add, ↓floor_fract,

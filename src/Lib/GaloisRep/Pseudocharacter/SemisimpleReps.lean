@@ -1,14 +1,15 @@
 import Lib.General.LinearAlgebra.CommonEigenvectors
+noncomputable section
 open Algebra ConjAct Fintype IsArtinianRing LinearMap Matrix Pi Submodule Units
 attribute [local simp ←] single_mul_left
 attribute [local simp] sum_sigma Matrix.mul_assoc Matrix.mul_sum Matrix.sum_mul
 variable {k G H n N B : Type} [Field k] [Group G] [Fintype n] [Fintype N] {m} {d : Fin m → ℕ}
   {r : G →* GL n k} [∀ i, NeZero (d i)]
 abbrev PiMat k (d : Fin m → ℕ) := ∀ i, Matrix (Fin (d i)) (Fin (d i)) k
-@[simps!] noncomputable def blockDiagonalAlgHom {R o} {m : o → Type} [CommRing R] [DecidableEq o]
+@[simps!] def blockDiagonalAlgHom {R o} {m : o → Type} [CommRing R] [DecidableEq o]
   [Fintype o] [∀ i, Fintype (m i)] : (∀ i, Matrix (m i) (m i) R) →ₐ[R] Matrix (Σ i, m i) (Σ i,
   m i) R := .mk' (by use! blockDiagonal' <;> simp [Pi.mul_def]) (by simp)
-noncomputable abbrev piMatrixUnit i (a b : Fin (d i) := 0) : PiMat k d := single i (single a b 1)
+abbrev piMatrixUnit i (a b : Fin (d i) := 0) : PiMat k d := single i (single a b 1)
 lemma sum_piMatrixUnit : ∑ i, ∑ a, (piMatrixUnit i a a : PiMat k d) = 1 :=
   funext (by simp_all [sum_eq_single ·, sum_single_one])
 variable {p : Matrix n n k} (f : PiMat k d →ₐ[k] Matrix N N k) (f' : PiMat k d →ₐ[k] Matrix n n k)
@@ -36,7 +37,7 @@ lemma exists_rep_of_trace {s : G →* PiMat k d} (u : span k (.range s) = ⊤) (
     (equivOfCardEq (by simp_all [← @Nat.cast_inj k]))).toAlgHom.comp (.comp
     blockDiagonalAlgHom (.pi (evalAlgHom k _ <| @Sigma.fst _ (Fin <| m ·) ·))))
     (by simp +instances [-coe_reindexAlgEquiv, trace_blockDiagonal'])
-noncomputable def intertwiner (U : _ → Matrix N n k) := ∑ i, ∑ a,
+def intertwiner (U : _ → Matrix N n k) := ∑ i, ∑ a,
   f (piMatrixUnit i a) * U i * f' (piMatrixUnit i 0 a)
 section
 omit [CharZero k] [IsAlgClosed k]

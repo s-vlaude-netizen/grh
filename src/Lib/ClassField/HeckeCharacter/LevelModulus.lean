@@ -2,6 +2,7 @@ import Lib.Adelic.CuspForms.LevelForms
 import Lib.Weil.CompactLift.BranchingPeriod
 import Lib.Weil.DualPair.ModularDataDecay
 import Lib.Weil.DualPair.ThetaIntegralLaws
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset Ideal Set AutChar Fint MatMul Matrix Modulus MulChar MvPolynomial NumberField Subgroup
   Ideal.IsPrime
@@ -15,12 +16,12 @@ lemma exists_reductionK₀_eq (g : GL n 𝔪.ResRing) : ∃ k, ↑k ∈ Gf.suppo
   exact hM .. ▸ reduction_congr _ fun w
     h ↦ by set_option synthInstance.maxHeartbeats 200000 in
       simpa using! congr($(atPlace_atSplits _ _ ⟨w, by simpa⟩) _ _)
-noncomputable def liftMod (g : GL n 𝔪.ResRing) := (exists_reductionK₀_eq g).choose
+def liftMod (g : GL n 𝔪.ResRing) := (exists_reductionK₀_eq g).choose
 @[simp] lemma reductionK₀_liftMod (g : GL n 𝔪.ResRing) : 𝔪.reductionK₀ (liftMod g) =
   g := by grind [liftMod]
 @[simp] lemma reductionK₀_surjective : Function.Surjective (𝔪.reductionK₀ (n := n)) :=
   (⟨_, reductionK₀_liftMod ·⟩)
-noncomputable abbrev Modulus.levelOfSubgroup 𝔪 H :=
+abbrev Modulus.levelOfSubgroup 𝔪 H :=
   (Subgroup.comap (reductionK₀ 𝔪) H).map (Kf E n).subtype
 lemma Modulus.principalLevel_le_levelOfSubgroup {a} {H : Subgroup (GL n 𝔪.ResRing)} (h :
   a ∈ 𝔪.ideal) : principalLevel n a ≤ 𝔪.levelOfSubgroup H := fun _ k ↦
@@ -36,7 +37,7 @@ variable {a : NumberField.RingOfIntegers E} in
 lemma Modulus.mem_principalLevel_iff (e : 𝔪.ideal = span {a}) k : k.1 ∈ principalLevel n a ↔
   𝔪.reductionK₀ k = 1 := by simpa [principalLevel, *, Kf.map_eq_one, ↓reduction_eq_zero_iff,
   mem_span_singleton, dvd_def, Subtype.ext_iff] using .rfl
-@[simps -isSimp] noncomputable def Modulus.charOfTamePart 𝔪 (ψ : ∀ w : FinPlace E, MulChar (ResField
+@[simps -isSimp] def Modulus.charOfTamePart 𝔪 (ψ : ∀ w : FinPlace E, MulChar (ResField
   w) ℂ) := MulChar.mk ⟨⟨fun x ↦ ∏ᶠ w : places 𝔪, ψ _ (modulusResidue _ w.2 x), by simp⟩, by simp⟩
   (Quot.ind fun _ ↦ (fun ⟨M, _, c⟩ ↦ by simpa [prod_eq_zero_iff, apply_eq_zero_iff] using
   ⟨⟨_, .under .., NeZero.out⟩, le_comap_of_map_le (by simp), algebraMap_ResField_eq_zero.2 c⟩) ∘
@@ -61,15 +62,15 @@ lemma IsTameFor.apply_det {E : Type} [Field E] [CMType E] {𝔪 : Modulus E}
   χ (𝔪.reductionK₀ k).1.det := by grind [IsTameFor, HasWeight.apply_det_eq_charOfTamePart]
 variable {Φ n a S : Type} [Fintype Φ] [Fintype n] [CommRing S] [Algebra ℂ S] [Fintype a]
   {ι : Φ → Type} [∀ τ, Fintype (ι τ)] (Y : Φ → n → a → S) (η : ∀ τ, ι τ → Matrix a n ℂ)
-noncomputable def pairedDetProd := ∏ τ, ∏ k, ((η τ k).map (algebraMap ℂ S) * of (Y τ)).det
+def pairedDetProd := ∏ τ, ∏ k, ((η τ k).map (algebraMap ℂ S) * of (Y τ)).det
 lemma fockPairing_polarisation (M : S →ₗ[ℂ] ℂ) {r} q K (h : ∀ u : Φ → USign 1, M (aeval (fun (τ, j,
   k) ↦ ∑ i, (u τ).1.1 i j • Y τ i k) q) = eval (fun (τ, i, j) ↦ (u τ).1.1 i j) K) : fockPairing ℂ q
   (∏ τ, letterMinor τ r id ^ Fintype.card (ι τ)) * M (pairedDetProd Y η) =
   fockPairing ℂ K (pairedDetProd (X ⟨·, ·, r ·⟩) η) := by
   choose t e using (algebraTensorAlgEquiv ℂ S).surjective (linSubst (of fun (σ, j, k)
-    (τ, c, i) ↦ ite (σ = τ ∧ j = i) (Y τ c k) 0)ᵀ (MvPolynomial.map (algebraMap ..) q))
+    (τ, c, i) ↦ ite (σ = τ ∧ j = i) (Y τ c k) 0)ᵀ (map (algebraMap ..) q))
   obtain ⟨s, rfl⟩ := t.exists_finset
-  have e P x := congr((M (fockPairing S $e (MvPolynomial.map (algebraMap ℂ S) P)),
+  have e P x := congr((M (fockPairing S $e (map (algebraMap ℂ S) P)),
     M (aeval (algebraMap ℂ S ∘ x) $e)))
   simp [← eval₂_comp, ← map_fockPairing, ↓← fockPairing_linSubst, linSubst, Fintype.sum_prod_type,
     ite_and, aeval_bind₁, Algebra.algebraMap_eq_smul_one, forall_and] at *
@@ -85,18 +86,18 @@ lemma fockPairing_polarisation (M : S →ₗ[ℂ] ℂ) {r} q K (h : ∀ u : Φ �
 omit [IsCMField E]
 lemma prod_places_le_iff {ι} [Fintype ι] {u : ι → FinPlace E} {w} : ∏ i, (u i).1 ≤ w.1 ↔ ∃ i, u i =
   w := by simp [prod_le, IsMaximal.eq_iff_le, ne_top, (u _).ext_iff]
-noncomputable def LevelPlaces.levelModulus (S : LevelPlaces E) c (b : _ := true) := Modulus.mk
+def LevelPlaces.levelModulus (S : LevelPlaces E) c (b : _ := true) := Modulus.mk
     ((∏ i, (S.chosenPlace i).1) ^ c * ite b (∏ i, (S.twistPlace i).1) 1)
   (by simp [← absNorm_eq_zero_iff, prod_eq_zero_iff, ite_eq_iff]) (by rcases S.apart, c, b with ⟨⟨⟩,
   ⟨⟩, ⟨⟩⟩ <;> simp_all [IsPrime.mul_le, pow_le_iff, _root_.prod_places_le_iff, ne_top] <;> grind)
 lemma places_levelModulus [IsCMField E] {S : LevelPlaces E} {c : ℕ} [NeZero c] :
   (S.levelModulus c).places = range (S.chosenPlace ⊕ᵥ S.twistPlace) :=
-  Set.ext (·.2.mul_le.trans (by simp [pow_le_iff NeZero.out, _root_.prod_places_le_iff]))
-noncomputable abbrev levelResidueAt {S : LevelPlaces E} {c : ℕ} [NeZero c] i :=
+  ext (·.2.mul_le.trans (by simp [pow_le_iff NeZero.out, _root_.prod_places_le_iff]))
+abbrev levelResidueAt {S : LevelPlaces E} {c : ℕ} [NeZero c] i :=
   modulusResidue (S.levelModulus c) (places_levelModulus.ge ⟨i, rfl⟩)
 lemma Modulus.matrix_ext_modulusResidue {ι} [Fintype ι] {u : ι → FinPlace E} [IsCMField E] {𝔪 :
   Modulus E} (hu : u.Injective) {a b} {x y : Matrix a b _} (e : 𝔪.ideal = ∏ i, (u i).1 := by
   simp [LevelPlaces.levelModulus]) : x = y ↔ ∀ i, let r := modulusResidue 𝔪 (w := u i) (by simp_all
-    [Modulus.places, _root_.prod_places_le_iff]); x.map r = y.map r := by
+    [places, _root_.prod_places_le_iff]); x.map r = y.map r := by
   simp [← ext_iff, @forall_comm ι]; congr!; obtain ⟨⟨⟩, ⟨⟩⟩ := x .., y ..
   erw [Ideal.Quotient.eq]; simp [*, mem_prod_finPlace_iff, ← algebraMap_ResField_eq_zero]; rfl

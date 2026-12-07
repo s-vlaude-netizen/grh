@@ -1,5 +1,6 @@
 import Lib.Weil.DualPair.Flip
 import Lib.Weil.Periods.BesselIntegral
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 lemma x_inv_mulVec_matToVec {E ι ι'} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε ε'} {V :
   Space E ι ε} {V' : Space E ι' ε'} w : (V.hom V').x⁻¹.1.mulVec (matToVec w) = V.homAtPoint V' w :=
@@ -41,7 +42,7 @@ lemma zeroTerm_omega_of_inclMatrix [WeilData E]
   rcases kAdelic_mul_submatrix D hD _ e ▸ D.coord_mul_frame_mul.1 _, D.coord_mul_frame_mul (m := n₀)
   rw [D.zeroTerm_omega g₀ (V₀.x⁻¹.mul_left_inj.1 _) (actsOnFrame_submatrix_ratCoordMatrix D hD _)
     (Unitary.toUnits u)]
-  all_goals simp_all [Space.ratMap, submatrix] <;> grind
+  all_goals simp_all [ratMap, submatrix] <;> grind
 end
 open Fintype LinearMap MatMul Matrix Space Submodule TensorProduct Weil WeilData
 attribute [local simp ←] smul_eq_diagonal_mul smul_eq_mul_diagonal mul_smul Std.map_ϱ map_inv
@@ -49,15 +50,15 @@ variable {E ι ι' ι'' : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [
   ι''] {ε ε' ε''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} (f : 𝒮 (V.hom V'))
   (f' : 𝒮 (V'.hom V'')) (a b : AutChar E) (g) (t :
   (V.hom V').finitePart ⊗[ℂ] (V'.hom V'').finitePart)
-noncomputable abbrev flipSum (V : Space E ι ε) (V'' : Space E _ ε'') := (flipSpace V).sum V''
-noncomputable def arrowProduct := (V'.hom (flipSum V V'')).boxProd homSigns_sum_target (V₂ := V'.hom
+abbrev flipSum (V : Space E ι ε) (V'' : Space E _ ε'') := (flipSpace V).sum V''
+def arrowProduct := (V'.hom (flipSum V V'')).boxProd homSigns_sum_target (V₂ := V'.hom
   V'') ∘L (flipCoords star_normNegOne_mul_self rfl).map (V₁ := V.hom V') (V := V'.hom (flipSpace V))
-noncomputable def tripleWeil := (pairChar (rankTwist a ι) (rankTwist a ι') (.fst g, g.2.1) *
+def tripleWeil := (pairChar (rankTwist a ι) (rankTwist a ι') (.fst g, g.2.1) *
   pairChar (rankTwist b ι') (rankTwist b ι'') g.2 * pairChar (upsilonU1 ^ card ι') (upsilonU1 ^ card
   ι) (g.2.1, g.1)) • (V'.hom (flipSum V V'')).ω (.onHom (g.2.1, .sum (g.1.neg, g.2.2)))
-noncomputable def arrowTensor :=
+def arrowTensor :=
   lift arrowProduct.toLinearMap₁₂ ∘ₗ mapIncl (V.hom V').finitePart (V'.hom V'').finitePart
-noncomputable abbrev liftWeilFin := pairWeilFinite V V' (rankTwist a ι) (rankTwist a ι')
+abbrev liftWeilFin := pairWeilFinite V V' (rankTwist a ι) (rankTwist a ι')
 attribute [local simp] rho_boxProd flipSpace_x arrowTensor arrowProduct tripleWeil
 @[simp] lemma ratCoordMatrix_flipSpace g : (flipSpace V).ratCoordMatrix g.neg =
   V.ratCoordMatrix g := by simp [ratCoordMatrix_eq, ← star_mul]

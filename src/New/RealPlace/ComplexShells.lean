@@ -12,7 +12,7 @@ lemma isCut_complexLevel : hF.complexLevel.IsCut F := have h := hF.isBesselFunct
   ⟨⟨h.1, by simpa using h.2⟩,
     (_root_.exists_norm_le_of_besselSize_le <| hF.rho_eq ▸ hF.inCut_of_ne_zero _ ·)⟩
 lemma volumeExponent_eq : hF.complexLevel.volumeExponent =
-  s := by simp [Level.volumeExponent, hF.k_eq]
+  s := by simp [volumeExponent, hF.k_eq]
 lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead j p ∧ (hF.gauge h).IsHead
   j q ∧ ∀ R ≥ ρ, (∀ l ≤ j, ‖(∏ a ∈ range l, p a).1‖ ≤ R ∧ ‖(∏ a ∈ range l, q a).1‖ ≤ R) →
   L ^ K ≤ R ^ ((K + 6) * (2 * j + 1)) * (headWeight K j p * headWeight K j q) := by
@@ -52,7 +52,7 @@ lemma formConst_mul_lintegral_le [Nonempty I] (hW : Place.IsBessel W 1)
     *, T, formConst, bandConst, volU, field,
     mul_pow, ← pow_mul, abs_of_nonneg, ENNReal.zpow_sub, ENNReal.zpow_neg]
   nth_grw 1 [tsub_le_self, l, l, hL, ← hF.mul_cube_lt_s]; ring_nf; gcongr <;> omega
-  repeat grw [Level.pairingNorm, (ofReal_norm _).ge, norm_inner_le_norm]
+  repeat grw [pairingNorm, (ofReal_norm _).ge, norm_inner_le_norm]
   simp +contextual [mul_pow, lintegral_mul_const, N, hW.2, c.law, -upperMeasure, enorm_smul,
     ← ofReal_norm (wave _), hW.stronglyMeasurable.enorm.pow, c.stronglyMeasurable.enorm.pow]
   grw [hε, hF.lintegral_sq_cut_le]; ring_nf; rfl

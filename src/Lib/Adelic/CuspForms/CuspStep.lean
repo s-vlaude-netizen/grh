@@ -1,10 +1,11 @@
 import Lib.Adelic.CuspForms.Petersson
 import Lib.Weil.MixedModel.AdaptedSplitting
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset Fintype G Matrix NumberField RightActions Submodule Norms.L2Operator
 namespace Reduction
 variable {n R} [Fintype n] [CommRing R] [StarRing R] {J a y e : Matrix n n R} (J' T : Matrix n n R)
-noncomputable def radicalElem := 1 + 2 * ((T - Tᴴ - Tᴴ * J' * T) * J')
+def radicalElem := 1 + 2 * ((T - Tᴴ - Tᴴ * J' * T) * J')
 attribute [scoped simp] radicalElem two_mul mul_sub mul_add sub_mul add_mul mul_assoc
 lemma radicalElem_spec {u : U J} (hu : (u, 1) ∈ dilationGroup a) (hJ : Jᴴ = J) (hJ' : IsUnit J) b s
   (r : _ → _) (ha : aᴴ * (J * a) = 0) (hy : aᴴ * (J * y) = 0) (h : y * e + 2 * b * s * aᴴ * J = 1) :
@@ -31,7 +32,7 @@ lemma IsIntBounded.mul_and_sub {b t} (h : IsIntBounded r a) : IsIntBounded t b �
   grind [IsIntBounded, mul_mem, sub_mem, norm_mul_le_of_le, norm_sub_le]
 variable (E n : Type) [Field E] [CMType E] [Fintype n] (N : ℕ) {s} {V : Space E n s} {F B}
   {e : GInf E s → ℂ}
-noncomputable def _root_.cuspConst := 8 * (numInfPlaces E * card n) * rootDiscr E +
+def _root_.cuspConst := 8 * (numInfPlaces E * card n) * rootDiscr E +
     (48 * card n ^ 6 * numInfPlaces E ^ 2 * N + 1)
 lemma _root_.one_le_cuspConst : 1 ≤
   cuspConst E n N := by rw [cuspConst, rootDiscr, ← add_assoc]; bound

@@ -59,7 +59,7 @@ lemma IsSampleTotal.mul_eq_of_double_count {P Q A B c d a b M N F} F' (H :
   congr! 4
   by_cases ‹P› ∈ S <;> simp [*] <;>
     grind [→ nonempty_of_ncard_ne_zero, nonempty_def, Nat.cast_eq_zero]
-lemma mem_rename_range_mul {ι κ κ'} (p : κ → ι) (q : κ' → ι) (h : ∀ i, i ∈ Set.range p ∪ Set.range
+lemma mem_rename_range_mul {ι κ κ'} (p : κ → ι) (q : κ' → ι) (h : ∀ i, i ∈ range p ∪ range
   q) P : P ∈ (rename p).range.toSubmodule * (rename (R := ℂ) q).range.toSubmodule := by
   simp_rw [rename_eq_aeval, aeval_range]
   simp [← Algebra.adjoin_union_coe_submodule, Set.range_comp, ← image_union, eq_univ_of_forall h]
@@ -102,6 +102,6 @@ lemma exists_contDiff_eventuallyEq {Y} [FiniteDimensional ℝ X] [NormedAddCommG
     ↦ p.1 * p.2 := by unfold_projs; fun_prop [dotProduct]
 @[fun_prop] lemma contDiff_conjTranspose : ContDiff ℝ N (@conjTranspose l m ℂ _) :=
   contDiff_pi' (by simp [contDiff_pi]; fun_prop)
-@[fun_prop] lemma contDiff_matrix_exp : ContDiff ℝ N (NormedSpace.exp (𝔸 := Matrix m m ℂ)) :=
+@[fun_prop] lemma contDiff_matrix_exp : ContDiff ℝ N (exp (𝔸 := Matrix m m ℂ)) :=
   open Norms.Operator in let e : (m → m → ℂ) ≃L[ℝ] Matrix m m ℂ := .refl ..
   (e.comp_contDiff_iff.1 ((AnalyticOnNhd.contDiff fun _ _ ↦ exp_analytic _).comp e.contDiff) :)

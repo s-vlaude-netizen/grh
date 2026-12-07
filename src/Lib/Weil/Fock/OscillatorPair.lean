@@ -1,6 +1,7 @@
 import Lib.Weil.Fock.FockHarmonicCoeff
 import Lib.Weil.DualPair.Kronecker
 import Lib.DiscreteSeries.Rigidity.AnalyticVectors
+noncomputable section
 open Finset Matrix Heisenberg.IsVacuum Norms.L2Operator
 lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ → _} {Y} (h0 : γ 0 = 1) (h :
     HasDerivAt (γ · |>.1.1) Y 0) P :
@@ -42,7 +43,7 @@ lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ →
 open MvPolynomial ComplexOrder Kronecker MatrixOrder Fintype Algebra.TensorProduct
   NonUnitalStarAlgHom
 variable {R C : Type} [Fintype R] [Fintype C] (ε : R → _) (ε' : C → _)
-noncomputable def pairHom : USign ε' × USign ε →* USign (pairSign 1 ε ε') :=
+def pairHom : USign ε' × USign ε →* USign (pairSign 1 ε ε') :=
   U.kron IsHermInvolution.mul_self (by simp [signMatrix, pairSign, diagonal]; aesop)
 attribute [local simp] pairHom pairSign smul_smul kroneckerBilinear canonical_commutation
 lemma norm_pairHom_le g h : ‖(pairHom ε ε' (g, h)).1.1‖ ≤ ‖g.1.1‖ * ‖h.1.1‖ := by
@@ -51,11 +52,11 @@ lemma norm_pairHom_le g h : ‖(pairHom ε ε' (g, h)).1.1‖ ≤ ‖g.1.1‖ * 
     ..).symm.toAlgHom, ?_⟩) _).trans_eq (U.norm_inv g)) (norm_apply_le (k.comp ⟨includeLeft, ?_⟩) _)
   erw [← mul_kronecker_mul]; repeat aesop
 variable {ε ε'} (f : USign ε →* USign ε') (γ : ℤ)
-@[simps] noncomputable def detTwist := MonoidHom.mk ⟨fun g ↦
+@[simps] def detTwist := MonoidHom.mk ⟨fun g ↦
   g.1.1.det ^ γ • realWeil (f g), by simp⟩ (by simp [mul_zpow, mul_comm])
 variable {f γ}
 lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1‖) (hf : Continuous f := by
-  rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (Fintype.card C) (detTwist f
+  rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (card C) (detTwist f
   γ) realInner := ⟨by simp; fun_prop (disch := simp), by simp [field, ← mul_zpow, RCLike.mul_conj],
   conj_modelInner, fun _ ↦ by simp_intro _ [modelInner_self]; positivity ∘ mt
   eq_zero_of_modelInner_self, _, fun _ ↦ by simp [norm_smul, weilRep]; grw [norm_integrated_flip_le,
@@ -80,7 +81,7 @@ lemma realInner_detTwist_pos {κ} (d : C → κ) {P z} : P ≠ 0 ∧ z.1.1.PosDe
 variable {ι} [Fintype ι] {η : ι → _} (T : FockDualPair ε ε' ι) (π :
   USign ε →* fockSpace η →L[ℂ] fockSpace η)
 structure OscillatorRep where
-  unitary_rep : IsUnitaryRep (Fintype.card ι) π realInner
+  unitary_rep : IsUnitaryRep (card ι) π realInner
   derives : IsDerivedAction π (polyVector η) T.oscRows
   inner_pos P z : P ≠ 0 → T.IsHarmonic P → z.1.1.PosDef → 0 < realInner P (π z P)
 structure OscillatorPair π' extends OscillatorRep T π where

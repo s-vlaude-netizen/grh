@@ -1,6 +1,7 @@
 import Lib.Cohomology.Etale.TestRings
 import Lib.General.Geometry.ConstantFunctions
 import Lib.Shimura.IntegralModel.GroupBaseChange
+noncomputable section
 open CategoryTheory Over AlgebraicGeometry MonoidalCategory CartesianMonoidalCategory AffineSpace
   LineBundle Pic IsFinite MorphismProperty
 variable {S : Scheme} {A B T : Over S}
@@ -36,7 +37,7 @@ lemma pairing_comm : c.pairing x y = c.pairing y x := by grind [pairing]
 lemma pairing_comp [AddObj B] (f : B ⟶ A) [IsAdditive f] (x y : T ⟶ _) : (c.pull f.left).pairing x
   y = c.pairing (x ≫ f) (y ≫ f) := by simp [pairing, Pic.atPoint, ← c.pull_comp, ← comp_left]
 instance [IsProper A.hom] [IsProper B.hom] : IsProper (A ⊗ B).hom := by simp; tauto
-noncomputable instance [i : IsAbelianScheme B] :
+instance [i : IsAbelianScheme B] :
   IsAbelianScheme (pullback b B) := have h := isGroupBaseChange_counit b
   @.mk _ _ _ (of_isPullback h.1 i.2) (of_isPullback h.1 i.3) (of_isPullback
                           (.of_bot (by simp_rw [w, h.1]) (h.nsmul_id_comp _).symm h.1) <| i.4 · ·)
@@ -68,7 +69,7 @@ lemma H0_ext {r s : L.H0 R} (h : ∀ {i}, (r.1 i).IsRegularOn (L.opens i) →
     (a • s).1 i B t = (preimage (t ≫ X.hom)).hom a * s.1 i B t := rfl
 lemma IsSectionLift.picClass_eq : IsSectionLift _ L f Φ → L'.picClass = L.picClass.pull f :=
   (picClass_eq_iff.2 ⟨_, ·.choose_spec.1⟩)
-@[simps! apply_coe] noncomputable def pullSections : L.H0 R →ₛₗ[φ] M.H0 R' := by
+@[simps! apply_coe] def pullSections : L.H0 R →ₛₗ[φ] M.H0 R' := by
   use! (⟨_, ·.2.imp (e ▸ ·.pull f) (e ▸ by tauto)⟩) <;> intros <;> ext <;>
     simp_all; simp [← Category.assoc]
 lemma exists_isPullbackVia u (h : (N.mul (L.pull F.1).inv).IsFrame u) : ∃ Φ : _ →ₗ[R] _,
@@ -106,7 +107,7 @@ lemma IsSectionLift.comp {X'' μ L'' g Θ} : @IsSectionLift _ R'' _ _ _ X'' _ μ
   simp; grind [L'.6]
 lemma IsSectionLift.exists_eq_smul {Ψ} [AddObj X'] (hX : HasConstFunctions X'.hom) : IsSectionLift _
   L f Φ → IsSectionLift _ L f Ψ → ∃ c : R', ∀ s, Φ s = c • Ψ s := fun ⟨_, u, _⟩ ⟨_, v, _⟩ ↦
-  (v.exists_eq_mul u.1).imp' (PointFn.ofSection · _ ζ[X'].1) fun c _ s ↦ H0_ext (·.ext_of_dominant
+  (v.exists_eq_mul u.1).imp' (ofSection · _ ζ[X'].1) fun c _ s ↦ H0_ext (·.ext_of_dominant
   (𝟙 _) · (L.pull f) fun _ _ t ↦ by simp_all [← isRegularOn_ofSection _ _, hX c _ _ t]; grind)
 lemma IsSectionLift.injective [IsSchemeTheoreticallyDominant f] [QuasiCompact f] :
   IsSectionLift _ L f Φ → Φ.Injective

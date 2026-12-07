@@ -85,7 +85,7 @@ lemma Tate.index_formula {B C} [AddCommGroup B] [AddCommGroup C] (s : B →ₗ[�
     ext ⟨_, x, ⟨⟩⟩; simpa [cyclotomic_prime, pow_restrict _, ← z.toInteger.minpoly_coe ▸
     cyclotomic_eq_minpoly z Fin.pos', hσ] using congr($(geom_sum_mul σ l) x)))
   simp [← IsPrimitiveRoot.integralPowerBasis_gen] at hu
-  have H m : cokerKerIndex (t ^ m * (LinearMap.GeneralLinearGroup.toLinearEquiv u).1) =
+  have H m : cokerKerIndex (t ^ m * (GeneralLinearGroup.toLinearEquiv u).1) =
     cokerKerIndex t ^ m := by induction m; simp [cokerKerIndex]; erw [_root_.pow_succ', mul_assoc,
     (cokerKerIndex_comp ..).2] <;> grind
   rw [cokerKerIndex_mul_of_exact _ _ hj (by simp_all [exact_iff]) (σ - 1).surjective_rangeRestrict
