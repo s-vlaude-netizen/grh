@@ -37,7 +37,7 @@ lemma chiOneInv_spec {O : AuxPair D.E r n} {w : FinPlace _} {A : ClosurePlace} (
   IsFrob A (w.q ^ k) s⁻¹) : chiOneInv O s = ιℓ (O.a.frobValue r w)⁻¹ ^ k := by
   choose z _ e using a.exists_localArtin_eq h k
   simp [avatar_localArtin _ a _ e, ↓CharUnramifiedAt.apply_locIdele_eq_zpow _ z, *, frobValue,
-    AutChar.spaceChar, HasWeight.toAlgebraic,
+    spaceChar, HasWeight.toAlgebraic,
     HeckeChar.atUnif, ↓HasWeight.charUnramifiedAt_toAlgebraic]; ring
 abbrev normalisedRep := twistByChar (m := n) (chiOneInv O) R
 def twistedLabel i :=

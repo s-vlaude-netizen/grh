@@ -23,7 +23,7 @@ lemma exists_divStar (u : unitary (𝔸 E)) : ∃ y, (u / divStar (finIdeleIncl 
   have ⟨_, a, h⟩ := hilbert90_finite_idele (σ := complexConj E) (u := u.1.2) (by
     simpa [orderOf_complexConj, Finset.range, AlgEquiv.aut_one] using! congr($(u.2.1).2))
   ⟨a.unit, by erw [Prod.snd_mul, Prod.snd_star, star_mul', ← mul_assoc, h]; simp⟩
-def reduceU1 {E : Type _} [Field E] [NumberField E] [NumberField.IsCMField E] (w : FinPlace E) :=
+def reduceU1 {E : Type _} [Field E] [NumberField E] [IsCMField E] (w : FinPlace E) :=
   ((reduceAt w).1.comp ⟨⟨fun u : integralU1 ∅ ↦ ⟨_, u.2.1⟩, rfl⟩, by simp⟩).toHomUnits
 instance finite_u1_classGroup :
   Finite (_ ⧸ rationalU1 ⊔ integralU1 S) := let f := divStar.1.comp finIdeleIncl

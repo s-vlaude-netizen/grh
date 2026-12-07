@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.HuaIntegral
+noncomputable section
 class IsHermInvolution {n} [Fintype n] (J :
   Matrix n n ℂ) where (isHermitian : J.IsHermitian) (mul_self : J * J = 1)
 variable {n} [Fintype n] {J : Matrix n n ℂ} [IsHermInvolution J] (g : U J)
@@ -7,10 +8,10 @@ instance (ε : n → _) : IsHermInvolution (signMatrix ε) :=
 instance : @IsHermInvolution n _ 1 := ⟨by simp, by simp⟩
 lemma IsHermInvolution.det_ne_zero (J : Matrix n n ℂ) [IsHermInvolution J] : J.det ≠ 0 :=
   Matrix.det_ne_zero_of_left_inverse mul_self
-noncomputable def skewOfReal :
+def skewOfReal :
   Matrix n n ℝ →ₗ[ℝ] Matrix n n ℂ := by use! (fun y ↦ Matrix.of fun a b ↦ ((1 +
   Complex.I) * y a b - (1 - Complex.I) * y b a) / ite (a = b) 2 √2) <;> simp [funext_iff] <;> grind
-noncomputable def skewCoords : Matrix n n ℂ →ₗ[ℝ] Matrix n n ℝ := by use! (fun x ↦
+def skewCoords : Matrix n n ℂ →ₗ[ℝ] Matrix n n ℝ := by use! (fun x ↦
   Matrix.of fun a b ↦ ((x a b).re + (x a b).im) / ite (a = b) 1 √2) <;> simp [funext_iff] <;> grind
 lemma IsHermInvolution.isUnit : IsUnit J := .of_mul_eq_one _ mul_self
 lemma IsHermInvolution.mem_unitary :

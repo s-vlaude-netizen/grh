@@ -1,4 +1,5 @@
 import Lib.Cohomology.Etale.Functoriality
+noncomputable section
 open AlgebraicGeometry CategoryTheory Polynomial LaurentPolynomial CommAlgCat TrivSqZeroExt Module
 variable {k} [CommRing.{0} k] {C} [Category.{0,1} C] (F : C ⥤ ModuleCat k)
 def moduleCoeff := liftCoeff (F ⋙ forget₂ ..)
@@ -9,10 +10,10 @@ abbrev CommAlg.homOfRingHom {A T : CommAlg k} f e := (ConcreteCategory.ofHom ⟨
 variable (k k') [CommRing.{0} k'] [Algebra k k'] (R : CommRingCat.{0}) [Algebra R k]
 def restrictAlg : CommAlg k' ⥤ CommAlg k := .mk (id (@.of _ _ · _ {Algebra.restrictScalars .. with
   smul := (algebraMap k k' · • ·)})) (@id _ fun f ↦ CommAlg.homOfRingHom _ fun _ ↦ f.1.2 _)
-noncomputable def specAlg : CommAlg k ⥤ (Over (Spec R))ᵒᵖ := { restrictAlg .. ⋙
+def specAlg : CommAlg k ⥤ (Over (Spec R))ᵒᵖ := { restrictAlg .. ⋙
   (algSpec R).rightOp with obj A := ⟨.mk (Spec.map (CommRingCat.ofHom ((algebraMap k A).comp _)))⟩ }
-noncomputable def algPoints := uliftYoneda.{1} ⋙ restrictAlong (specAlg k R)
-noncomputable abbrev algPointsOf := (algPoints k R).obj
+def algPoints := uliftYoneda.{1} ⋙ restrictAlong (specAlg k R)
+abbrev algPointsOf := (algPoints k R).obj
 lemma eq_C_of_toLaurent_eq {k : Type} [CommRing k] (P Q : k[X]) (h : toLaurent P =
     invert Q.toLaurent) : ∃ c, (P, Q) = (.C c, .C c) := have := congr(trunc $(Q.as_sum_range ▸ h))
   by simp_all [← invert.symm_apply_eq, ← Q.toLaurent_inj]
@@ -22,7 +23,7 @@ lemma fst_surjective_and_kerIdeal_sq : (@fst k M).Surjective ∧ kerIdeal k M ^ 
   ⟨fst_surjective, by simp⟩
 def SqZeroExt.fst := ofHom (fstHom k k M)
 abbrev PointsIn X A := algPointsOf k R X A
-noncomputable abbrev PointsIn.map (φ : A ⟶ B) : PointsIn W A → PointsIn W B :=
+abbrev PointsIn.map (φ : A ⟶ B) : PointsIn W A → PointsIn W B :=
   (algPointsOf ..).map φ
 def IsTangentPoly {W Z : CommAlg k ⥤ Type 1} d (c u : W ⟶ Z) y P := ∃ᵉ (T : FGModuleCat k) (v)
   (A : End k T), let f x := W.map (ofHom (TrivSqZeroExt.map (Dual.eval k T x))) v

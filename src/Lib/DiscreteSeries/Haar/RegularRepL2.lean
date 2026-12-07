@@ -1,10 +1,11 @@
 import Lib.DiscreteSeries.Haar.HaarMass
+noncomputable section
 open ENNReal Fintype MatMul MeasureTheory Matrix.Norms.L2Operator ContinuousLinearMap LinearIsometry
 variable {n} [Fintype.{0} n] {J} [@IsHermInvolution n _ J] {S} [Group.{0} S] [MeasurableSpace S]
   (ν : Measure S)
 omit [@IsHermInvolution n _ J] in
 lemma IsProperMap.monoidHom_id : IsProperMap (MonoidHom.id (U J)) := by simp
-noncomputable instance : MetricSpace (U J) := isClosedEmbedding_U.1.comapMetricSpace _
+instance : MetricSpace (U J) := isClosedEmbedding_U.1.comapMetricSpace _
 instance :
     ProperSpace (U J) := ⟨(isClosedEmbedding_U.isCompact_preimage <| isCompact_closedBall ·.1.1 ·)⟩
 lemma isCompact_U_norm_le T : IsCompact {y : U J | ‖y.1.1‖ ≤ T} := by simpa only [←
@@ -45,10 +46,10 @@ lemma lintegral_decay_le y : ∫⁻ s, .ofReal ((2 / ‖(j s * y).1.1‖) ^ c) �
  ofReal_integral_eq_lintegral_ofReal · (.of_forall
   _), ·] <;> simp [measure_ball_ne_top_of_isProperMap, *, field])
 omit hj hc
-noncomputable def rightRegularL2 {n} [Fintype n] {ε : n → _} :
+def rightRegularL2 {n} [Fintype n] {ε : n → _} :
   USign ε →* (USign ε →₂[volume] ℂ) →L[ℂ] USign ε
   →₂[volume] ℂ := ⟨⟨((DomMulAct.mk ∘ MulOpposite.op) · • 1), by simp⟩, fun x y ↦
-    ContinuousLinearMap.ext fun f ↦
+    ext fun f ↦
     (inferInstance : MulAction (USign ε)ᵐᵒᵖᵈᵐᵃ _).mul_smul ⟨⟨x⟩⟩ ⟨⟨y⟩⟩ f⟩
 lemma isUnitaryRep_rightRegularL2 {n} [Fintype n] {ε : n → _} : IsUnitaryRep 0 (rightRegularL2 (ε :=
   ε)) (innerSL ℂ) := by use fun _ ↦ continuous_const.compMeasurePreservingLp (Mul.mul

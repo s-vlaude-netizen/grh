@@ -56,7 +56,7 @@ lemma New.grh : DirichletLNonvanishingRightOfHalf := fun q _ χ ρ hρ pole zero
     eventually_primeError_le_rpow P (by grind)⟩
 lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine :=
   fun N _ ↦ by grind [h N, Complex.one_re, Complex.sub_re, → LFunction_one_sub_eq_zero,
-  Complex.ext_iff, DirichletCharacter.gammaFactor, Complex.Gammaℝ_ne_zero_of_re_pos]
+  Complex.ext_iff, gammaFactor, Complex.Gammaℝ_ne_zero_of_re_pos]
 lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) :
     RiemannZetaZerosOnLine := fun s ↦ by
   obtain _ := h 1 1 s, h 1 1 (1 - s), @Nat.or_exists_add_one, riemannZeta_zero

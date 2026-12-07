@@ -1,8 +1,9 @@
 import New.Selmer.LevelPlacesChosen
+noncomputable section
 variable {P} {D : Data P} {n} [Fintype n] (Y : LValueData D.E n) (z)
-noncomputable def LValueData.centralRep : Representation ℂ (Gf D.E Unit) Y.auxPair.FormV :=
+def LValueData.centralRep : Representation ℂ (Gf D.E Unit) Y.auxPair.FormV :=
   algFormCentralRep.comp (U.det (by simp))
-noncomputable def LValueData.twistedCentralOp := (Y.auxPair.b.1 (detFin 1 z)).1 • Y.centralRep z
+def LValueData.twistedCentralOp := (Y.auxPair.b.1 (detFin 1 z)).1 • Y.centralRep z
 lemma LValueData.inner_twistedCentralOp x y : inner ℂ x (Y.twistedCentralOp z y) =
   inner ℂ (Y.twistedCentralOp z⁻¹ x) y := by with_unfolding_all simpa [twistedCentralOp,
   ← Circle.coe_inv_eq_conj, ← MonoidHom.inr_apply, field] using!

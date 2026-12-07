@@ -1,10 +1,11 @@
 import Lib.ClassField.Places.SelmerDefs
 import Lib.ClassField.Global.Avatars
+noncomputable section
 variable {ℓ} [ThePrime ℓ] {E : Type} [Field E] [EmbeddedNumberField E] [NumberField.IsCMField E]
   {A : ClosurePlace} {v : FinPlace E} (b : Bool) (g : Gal(Ω/E))
 @[simp, grind =] lemma star_mem_placesDividing {T} : star v ∈ placesDividing E T ↔
   v ∈ placesDividing E T := by simp [placesDividing]
-noncomputable def idOrConjInv := cond b g (conjGal g)⁻¹
+def idOrConjInv := cond b g (conjGal g)⁻¹
 @[simp] lemma conjGal_conjGal : conjGal (conjGal g) = g := by ext; simp [conjGal]
 lemma cmConj_conjGal_smul x : cmConj.toRingHom (conjGal g • x) = g • cmConj.toRingHom x :=
   cmConj_cmConj _
@@ -17,7 +18,7 @@ lemma artinMap_star {x} (h : artinMap Gal(Ω/E) x = g) : artinMap Gal(Ω/E) (sta
   convert ← artinMap_adeleNorm (star_star x ▸ h) _ cmConj_algebraMap (cmConj_conjGal_smul g)
   ext1; erw [Units.coe_map, adeleNorm_finAdeleIncl,
     Module.finrank_of_bijective_algebraMap starMulAut.bijective, pow_one]
-noncomputable def conjPlace (A : ClosurePlace) := A.comap cmConj.toRingHom
+def conjPlace (A : ClosurePlace) := A.comap cmConj.toRingHom
 variable {g}
 @[simp] lemma conjPlace_conjPlace : conjPlace (conjPlace A) = A := by ext; simp [conjPlace]
 lemma IsPlaceOver.conjPlace_star (h : IsPlaceOver A v) : IsPlaceOver (conjPlace A) (star v) :=

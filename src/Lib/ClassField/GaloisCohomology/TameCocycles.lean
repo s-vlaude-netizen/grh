@@ -1,4 +1,5 @@
 import Lib.ClassField.GreenbergWiles.SelmerMembership
+noncomputable section
 open Equiv.Perm Matrix Module MulAction LinearMap
 variable {ℓ E O n} [Field E] [EmbeddedNumberField E] [CommRing O] [Fintype n] {ρ : Gal(Ω/E) →*
   Matrix n n O} {L} {A : ClosurePlace} {B} [AddCommGroup B] [Module O B] {M} (hB : ∀ b : B,
@@ -6,10 +7,10 @@ variable {ℓ E O n} [Field E] [EmbeddedNumberField E] [CommRing O] [Fintype n] 
   c g + ρ g • c h) {m} (hm : ∀ i ∈ inertiaGroup _ A, ρ (i ^ m) = 1) (ho : ∀ᶠ g in nhds 1, g ∈
   inertiaGroup _ A → ρ g = 1) (γ : inertiaGroup Gal(Ω/E) A) (hq : A.valuation (m * ℓ ^ M : ℕ) = 1)
 variable (ρ L A B) in
-noncomputable def localCocycles :=
+def localCocycles :=
   (selmerModule ρ .univ L B).map (funLeft O _ (decompGroup _ A).subtype)
 attribute [local simp] Equiv.ext_iff Units.smul_def coe_pow
-noncomputable def affineAction := MonoidHom.mk' (fun g ↦
+def affineAction := MonoidHom.mk' (fun g ↦
   .addLeft (c g) * toPerm (ρ.toHomUnits g)) (by simp [*, mul_smul, add_assoc])
 include hc in
 lemma cocycle_apply_inv g :

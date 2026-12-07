@@ -1,4 +1,5 @@
 import Lib.PadicHodge.TateSen.NearOne
+noncomputable section
 variable {p} [ThePrime p] (Γ) [Group Γ] [𝒥 : OverGp Γ p] {m n x} {y : BdRPlus}
 lemma forall_smul_eq_iff_mem_localFieldOf {x : ℂ_[p]} : (∀ g, 𝒥.toGp g • x = x) ↔
   ∃ a ∈ localFieldOf Γ, x = a := by
@@ -6,8 +7,8 @@ lemma forall_smul_eq_iff_mem_localFieldOf {x : ℂ_[p]} : (∀ g, 𝒥.toGp g �
   aesop
 open BdRPlus Algebra IsDiscreteValuationRing IsFractionRing Submodule algebraMap
 lemma prime_tPeriod : Prime tPeriod := associated_xi_tPeriod.prime prime_xi
-noncomputable def tUnit : BdRˣ := .mk0 tPeriod (mod_cast prime_tPeriod.1)
-noncomputable def hodgeFil (n : ℤ) := BdRPlus ∙ (tUnit ^ n).1
+def tUnit : BdRˣ := .mk0 tPeriod (mod_cast prime_tPeriod.1)
+def hodgeFil (n : ℤ) := BdRPlus ∙ (tUnit ^ n).1
 attribute [local simp] smul_def' Units.smul_def tUnit hodgeFil mem_span_singleton
 lemma mem_hodgeFil : x ∈ hodgeFil n ↔ ∃ y : BdRPlus, y * (tUnit ^ n).1 = x := by simp
 @[simp] lemma algebraMap_mem_hodgeFil_zero : algebraMap _ _ y ∈ hodgeFil 0 := by simp

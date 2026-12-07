@@ -1,14 +1,15 @@
 import Lib.GaloisRep.Main.AvatarCompatibility
 import New.Exchange.TriangleLevelExponent
+noncomputable section
 open Matrix.GeneralLinearGroup Polynomial Units AlgHeckeChar WeilData AutChar.HasWeight
 variable {P} (D : Data P) (ℓ) [ThePrime ℓ]
-noncomputable instance : UnramCMField D.E :=
+instance : UnramCMField D.E :=
   {((cycloField _).val.comp P.toCycloField).toAlgebra with}
 lemma Data.algebraMap_mem_cycloField x : algebraMap D.E Ω x ∈ cycloField D.cycloConductor :=
   Subtype.prop _
 abbrev AbsGal := Gal(Ω/D.E)
 def placesAboveG := {v : FinPlace D.E | ∃ i, ↑(D.g i) ∈ v.1}
-noncomputable def badPlaces := (finite_natCast_mem (K := D.E) (ℓ * (D.gProd * D.N))).toFinset
+def badPlaces := (finite_natCast_mem (K := D.E) (ℓ * (D.gProd * D.N))).toFinset
 @[grind .] lemma placesDividing_union_subset_badPlaces w : w ∈ placesDividing _ ℓ ∪ placesAboveG D →
   w ∈ badPlaces D ℓ := by
   simp_all [badPlaces, placesAboveG, placesDividing, Data.gProd, w.2.mul_mem_iff_mem_or_mem, or_imp]
@@ -24,7 +25,7 @@ lemma cycInv_eq_of_isFrob (x : FrobeniusDatum D.E) (h : ↑ℓ ∉ x.w.1) :
   cycInv ℓ _ (PadicAlgCl ℓ) x.frob = x.w.q := by
   simp_all [cycInv, ← map_inv, x.isFrob.cycChar_eq ℓ, x.isPlaceOver.valuation_natCast_eq_one_iff]
 variable [PadicIso ℓ] {a : AutChar D.E} {e ψ} (h : a.HasWeight e ψ) (k j : ℤ)
-noncomputable def Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ :=
+def Data.TameChar.invAvatar (ϑ : D.TameChar) : AbsGal D →* PadicAlgCl ℓ :=
   (coeHom _).comp (ϑ.hasWeight.inv.toAlgebraic 0 0).avatar
 lemma avatar_conjGal_mul : ∀ g, let μ := (h.toAlgebraic k j).avatar
   μ (conjGal g) * μ g = cycCharIn _ Ω ℓ g ^ (2 * j - k) := (dense_of_mostFrobenii

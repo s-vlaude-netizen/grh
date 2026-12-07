@@ -1,4 +1,5 @@
 import New.Trace.GoodFormTransfer
+noncomputable section
 open Finset Fint LinearMap Module
 variable {U V} [NormedAddCommGroup U] [InnerProductSpace ℂ U]
   [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Module.Finite ℂ V] {P} (D : Data P)
@@ -7,9 +8,9 @@ lemma normDet_sq_eq_pow_mul_det [Module.Finite ℂ U]
   a * inner ℂ x (S y)) : u.normDet ^ 2 = a ^ finrank ℂ U * S.det := by
   rw [← det_smul]; convert u.normDet_sq; simp
   ext; simp [ext_iff_inner_left ℂ, adjoint_inner_right, inner_smul_right, h]
-noncomputable def Data.liftVolume (ϑ : D.MFoldTwist) j := ((D.goodLift (ϑ.pow j) j).normDet : ℂ) ^ 2
-noncomputable abbrev Data.Θ (ϑ : D.MFoldTwist) := D.iotaAtLevel ϑ ∘ₗ D.rows.subtype
-noncomputable def Data.𝔷 ϑ := ((D.Θ ϑ).normDet : ℂ) ^ 2
+def Data.liftVolume (ϑ : D.MFoldTwist) j := ((D.goodLift (ϑ.pow j) j).normDet : ℂ) ^ 2
+abbrev Data.Θ (ϑ : D.MFoldTwist) := D.iotaAtLevel ϑ ∘ₗ D.rows.subtype
+def Data.𝔷 ϑ := ((D.Θ ϑ).normDet : ℂ) ^ 2
 lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c ∧ ∀ ϑ, D.𝔷 ϑ ≠ 0 ∧
   D.𝔷 ϑ = ‖c ϑ‖ ^ D.rowDim * ∏ j ∈ Icc 1 D.m, D.liftVolume ϑ j := by
   choose! A n H using (@auxLift_injective_and_hasSum_inner _ D ⟨·, ·⟩)

@@ -18,4 +18,3 @@ omit [Fintype n]
   ext (by simp [skewOfReal]; grind)
 @[simp] lemma skewOfReal_skewCoords : xᴴ = -x → skewOfReal (skewCoords x) =
   x := by simp [skewCoords, skewOfReal, Complex.ext_iff, ← ext_iff]; grind
-end

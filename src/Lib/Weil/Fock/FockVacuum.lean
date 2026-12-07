@@ -11,7 +11,7 @@ lemma principalMinor_sign_eq_det u : principalMinor u (ε · = -1) = (posProj ε
   u).det := by rw [principalMinor_eq_det, sub_mul, congrArg det]; aesop
 attribute [simp] signMatrix_mul_self
 noncomputable def realMultiplier := starRingEnd _ (principalMinor u (ε · = -1))
-lemma norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.1.1‖ ^ Fintype.card
+lemma norm_realMultiplier_le : ‖realMultiplier u‖ ≤ ‖u.1.1‖ ^ card
   ι := by cases isEmpty_or_nonempty ι <;> simp [realMultiplier, norm_principalMinor_le_pow.trans,
   pow_le_pow_right₀, U.one_le_norm, card_subtype_le]
 end

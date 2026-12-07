@@ -36,4 +36,3 @@ omit [Fintype n] in
 lemma IsOrthoIntegral.of_eq_submatrix_mul {C : Matrix p q (𝔸 E)} (e : p → n) (hC :
   IsOrthoIntegral C) {B} (h : B = A.submatrix id e * C)
   (he : e.Injective := by simp [Function.Injective]) : IsOrthoIntegral B := h ▸ mul (by aesop) hC
-end

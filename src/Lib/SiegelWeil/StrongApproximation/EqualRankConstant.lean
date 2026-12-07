@@ -5,7 +5,7 @@ attribute [-simp] Algebra.smul_mul_assoc
 lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
   [Fintype m] {s s₀} {W : Space E n s} {W₀ : Space E m s₀} (H : W.Splitting W₀ Unit) {S D} (hD :
   IsAutFunction W D) (hS : S.Nonempty) (on : HasLevel D (supportedOn n S)) (hK :
-  HasLevel D (Kf E n ⊓ Gf.trivialOn n S)) (h : (∀ c z g,
+  HasLevel D (Kf E n ⊓ trivialOn n S)) (h : (∀ c z g,
   D (H.radicalElt c z * g) = D g) → ∃ F : _ → ℂ, ∀ t g, D (H.levi (t, g)) = F g) : ∀ g, D g = D 1 :=
   have o a b e := (congrArg D (ext_mat (by simpa [-map_mul, ← mul_assoc, ← mat_mul b]) :
     a = b * closurePart S (b⁻¹ * a))).trans (on _ componentOn_mem_supportedOn b)

@@ -1,8 +1,9 @@
 import Lib.DiscreteSeries.Bruhat.FloorGroups
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 variable {R : Type} [CommRing R] [StarRing R] {𝔰 : Shape} {T : 𝔰.Form R} {h u : T.G}
-noncomputable abbrev Shape.Form.besselH := T.GT 𝔰.n
-noncomputable abbrev Shape.Form.besselS := T.unitriGroup 𝔰.n
+abbrev Shape.Form.besselH := T.GT 𝔰.n
+abbrev Shape.Form.besselS := T.unitriGroup 𝔰.n
 export Shape.Form (besselH besselS)
 instance [h : IsHermUnit T] : IsHermUnit T.splitGram :=
   ⟨by simp [splitGram, h.1], .of_mul_eq_one _ (splitGram_mul h.2.mul_val_inv)⟩

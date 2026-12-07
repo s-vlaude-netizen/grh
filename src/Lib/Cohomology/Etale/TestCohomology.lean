@@ -1,5 +1,6 @@
 import Lib.Cohomology.Etale.Defs
 import Lib.General.Algebra.AdicRingHomExt
+noncomputable section
 open PrimeSpectrum AlgebraicGeometry CategoryTheory
 variable (A) [CommRing A]
 class IsAICLocal extends IsDomain A, IsLocalRing A, IsAIC A
@@ -14,10 +15,10 @@ def locConstSpec : CommRingCat.{0} ⥤ Ab := .mk _
     (AddCommGrpCat.ofHom <| LocallyConstant.comapAddMonoidHom (Z := Λ) ⟨_, continuous_comap ·.hom⟩)
 def locConstCoeff := liftCoeff (testIncl ⋙ locConstSpec Λ)
 abbrev mapOnTests := testIncl.whiskerLeft u
-noncomputable abbrev HV.map := H.map (locConstCoeff Λ) (freeAb.map (mapOnTests u))
+abbrev HV.map := H.map (locConstCoeff Λ) (freeAb.map (mapOnTests u))
 abbrev Components := IsCohomEquiv (locConstCoeff Λ) (freeAb.map (mapOnTests u))
 abbrev HasCohomDenseImage := IsCohomDense (locConstCoeff Λ) (.range (mapOnTests u))
-noncomputable def pointsToBase {X R} (s : X ⟶ Spec R) : Scheme.Spec.rightOp ⋙ uliftYoneda X ⟶ reprBy
+def pointsToBase {X R} (s : X ⟶ Spec R) : Scheme.Spec.rightOp ⋙ uliftYoneda X ⟶ reprBy
   R := ⟨fun _ ↦ ↾(⟨Spec.preimage <| ·.1 ≫ s⟩), by delta reprBy reprFunctor; aesop⟩
 def baseRingMap (x : X B) : R ⟶ B := (s B x).1
 @[simp] lemma baseRingMap_map {B'} f x : baseRingMap s (@X.map B B' f x) =

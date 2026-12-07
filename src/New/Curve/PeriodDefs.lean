@@ -2,7 +2,8 @@ import New.Data.WeilDataOfE
 import Lib.ClassField.HeckeL.AutCharLFunction
 import Lib.CM.FormalGroup.FormalHeight
 import Lib.Weil.Construction.FockThetaFunctions
-noncomputable def Parameters.vacuumRoot P s := (chiFin (α P s))⁻¹ ^ (numInfPlaces (P.E s) : ℂ)⁻¹
+noncomputable section
+def Parameters.vacuumRoot P s := (chiFin (α P s))⁻¹ ^ (numInfPlaces (P.E s) : ℂ)⁻¹
 open NumberField Real
 lemma Parameters.norm_gal_vacuumRoot P s (σ : Gal(ℂ/K P)) : ‖σ (vacuumRoot P s)‖ ^ 2 =
   rootDiscr (P.E s) / √P.d := by
@@ -16,12 +17,12 @@ lemma Parameters.norm_gal_vacuumRoot P s (σ : Gal(ℂ/K P)) : ‖σ (vacuumRoot
     (ideleAbs_eq_prod_of_v_eq_one (x := finIdeleIncl _ * star (finIdeleIncl _) * .map toAdele.1
     (.mk0 _ (P.relDifferentGen_ne_zero s))) (by simpa using v_alpha_mul_relDifferentGen) :)
   repeat positivity
-noncomputable def Parameters.cmCurve (P : Parameters) :=
+def Parameters.cmCurve (P : Parameters) :=
   (@QuadField.exists_latticeModule_eq_scaledIdeal P.d _ 1).choose
-noncomputable def Parameters.Ω₀ (P : Parameters) :=
+def Parameters.Ω₀ (P : Parameters) :=
   (@QuadField.exists_latticeModule_eq_scaledIdeal P.d _ 1).choose_spec.choose
-noncomputable def Parameters.areaScale (P : Parameters) : ℂˣ :=
+def Parameters.areaScale (P : Parameters) : ℂˣ :=
   .mk0 √(2 * π / √P.d) (by simp [pi_nonneg, NeZero.ne])
-noncomputable def Parameters.periodFactor (P : Parameters) s :=
+def Parameters.periodFactor (P : Parameters) s :=
   P.vacuumRoot s / P.cmCurve.chowla_selberg.choose
-noncomputable def Parameters.jetScale (P : Parameters) s := P.periodFactor s * P.areaScale / P.Ω₀
+def Parameters.jetScale (P : Parameters) s := P.periodFactor s * P.areaScale / P.Ω₀

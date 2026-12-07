@@ -1,5 +1,6 @@
 import Lib.Shimura.ComplexTheta.CanonicalMultiplier
 import Lib.Shimura.Uniformisation.Frames
+noncomputable section
 open Matrix NumberField QuotientAddGroup
 section
 variable {E n : Type} [Field E] [NumberField E] {x y : n → 𝔸f E} [Fintype n] (g : GL n (𝔸f E))
@@ -28,21 +29,21 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] in
 abbrev realVecAction (β : Matrix n n E) := (β.map cmEmbedding).mulVecLin
 variable {E n : Type} [Field E] [CMType E] [Fintype n] in
 @[simps!] def toRealVectors := (@cmEmbedding E _ _).toAddMonoidHom.compLeft n
-noncomputable def frameCoords :=
+def frameCoords :=
   g⁻¹.1.mulVecLin.restrictScalars E ∘ₗ (Algebra.linearMap ..).compLeft n
-@[simps! -isSimp apply] noncomputable def frameTorsionClass :=
+@[simps! -isSimp apply] def frameTorsionClass :=
   torsionClass ∘ₗ (frameCoords g).restrictScalars _
 variable {E n : Type} [Field E] [CMType E] [Fintype n] in
-noncomputable def classLattice {V} [FinComplexSpace.{0} V] (g : GL n (𝔸f E)) (S :
+def classLattice {V} [FinComplexSpace.{0} V] (g : GL n (𝔸f E)) (S :
   AddSubgroup (AdelicTorsion E n)) (Q : RealVectors E n ≃L[ℝ] V) := ((S.comap
   (frameTorsionClass g)).map ((Q : RealVectors E n →+ V).comp toRealVectors)).toIntSubmodule
 variable {E n : Type} [Field E] [CMType E] [Fintype n] (g : GL n (𝔸f E)) in
-noncomputable def frameLattice := (classLattice g ⊥ (.refl ..)).toAddSubgroup
+def frameLattice := (classLattice g ⊥ (.refl ..)).toAddSubgroup
 end
 variable {E n : Type} [Field E] [CMBase E] {x : n → 𝔸f E} [Fintype n] (g : GL n (𝔸f E)) {V}
   [FinComplexSpace.{0} V] (ℓ : Matrix n n ℂ) (Q : RealVectors E n ≃L[ℝ] V) {ν : ℕ}
 def IsPeriodMap := ∀ w, Q (Complex.I • fun i v ↦ (ite (v = v₀) ℓ 1 *ᵥ (w · v)) i) = Complex.I • Q w
-noncomputable def ModuliPoint.act (a : ModuliPoint E n ν) (g : GUPlus E n) (α : Fin ν → 𝓞 E := 1) :
+def ModuliPoint.act (a : ModuliPoint E n ν) (g : GUPlus E n) (α : Fin ν → 𝓞 E := 1) :
   ModuliPoint E n ν := { a with x := _ * g, P i := cmEmbedding (α i).val • a.P
                                   i, isSignedFrame := by simpa [ratConj] using a.4.mul 1 g.2.1 }
 @[mk_iff] structure ModuliPoint.IsLevelIso (K : Subgroup (GL n (𝔸f E))) (z : GL n E) (a b :

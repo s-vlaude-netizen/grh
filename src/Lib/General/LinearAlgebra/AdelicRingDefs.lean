@@ -1,5 +1,6 @@
 import Lib.General.LinearAlgebra.ExtendColumns
 import Lib.General.Analysis.ZpowSum
+noncomputable section
 open Matrix Pi Submodule
 variable {k l m n} [Field k] [Fintype l] [Fintype m] [Fintype n] {x : Matrix m n k}
 lemma exists_generalized_inverse {M N} [AddCommGroup M] [AddCommGroup N] [Module k M] [Module k N]
@@ -25,7 +26,7 @@ variable {A} [CommRing A] {R : Subring A} {l : _} {m n : Type*} {M N : Matrix m 
 def intVectors n : Submodule R' (n → A) :=
     ⟨⟨⟨{v | ∀ i, v i ∈ R'}, by aesop⟩, by simp⟩, by simp_all [mul_mem, R'.smul_def]⟩
 def IsIntMatrix (R : Subring A) {m n} (M : Matrix m n A) := ∀ i j, M i j ∈ R
-noncomputable abbrev submoduleIndex (M M' : Submodule R (m → A)) :=
+abbrev submoduleIndex (M M' : Submodule R (m → A)) :=
   M.toAddSubgroup.relIndex M'.toAddSubgroup
 attribute [local simp] IsIntMatrix mulVec_eq_sum Matrix.mul_apply mul_mem intVectors sum_mem
 lemma IsIntMatrix.add : IsIntMatrix R M → IsIntMatrix R N → IsIntMatrix R (M + N) := by aesop
@@ -45,10 +46,10 @@ class IsAdelic [TopologicalSpace A] (R : outParam (Subring A)) extends IsStarSta
   isValuationPair : IsValuationPair R
   exists_skew_unit : ∃ i ∈ R, ∃ τ ∈ R, -i * i = 1 ∧ star i = -i ∧ τ + star τ = 1
   exists_norm_neg_one : ∃ c ∈ R, star c * c = -1
-noncomputable def denomIndex a := (R'.toAddSubgroup.comap (.mulLeft a)).relIndex R'.toAddSubgroup
+def denomIndex a := (R'.toAddSubgroup.comap (.mulLeft a)).relIndex R'.toAddSubgroup
 def colLattice := (intVectors ..).map (M.mulVecLin.restrictScalars R')
 def preimageLattice := (intVectors ..).comap (M.mulVecLin.restrictScalars R')
-noncomputable def unitaryLevel (g : Aˣ) J :=
+def unitaryLevel (g : Aˣ) J :=
   ((congruenceGL (R' ∙ ↑g) id).subgroupOf (U J)).copy {k | k.1 ∈ intGL n R' ∧
   IsIntMatrix R' (g⁻¹ • (k.1.1 - 1))} (by simp [congruenceGL, ↓Filling.mem_span_unit_iff]; rfl)
 def IsUnimodular T := Tᴴ = T ∧ ∃ u ∈ intGL n R', u.1 = T

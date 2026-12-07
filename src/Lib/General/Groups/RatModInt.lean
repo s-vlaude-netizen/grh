@@ -1,4 +1,5 @@
 import Lib.ClassField.Places.LocalDefs
+noncomputable section
 open Nat AddCircle AddMonoidHom Function NeZero QuotientAddGroup ZMod
 variable {n : ℕ} {G H A B W} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Monoid H]
   [TopologicalSpace H] [ContinuousMul H] [AddCommGroup A] [AddCommGroup B] [AddCommGroup W]
@@ -8,17 +9,17 @@ lemma QZ.isAddTorsion : IsAddTorsion QZ :=
   Quot.ind (isOfFinAddOrder_iff_exists_rat_eq_div.2 ⟨·, by simp⟩)
 lemma QZ.addOrderOf_mk_inv : 0 < n → addOrderOf (mk n⁻¹) = n :=
   one_div (n : ℚ) ▸ addOrderOf_period_div
-noncomputable def QZ.expUnit : Multiplicative QZ →* ℂˣ := Circle.toUnits.comp
+def QZ.expUnit : Multiplicative QZ →* ℂˣ := Circle.toUnits.comp
   (toCircle_addChar.compAddMonoidHom (map _ (.zmultiples 1) (Rat.castHom ℝ) (by simp))).toMonoidHom
 lemma QZ.expUnit_eq_one_iff {a} : expUnit a = 1 ↔ a = 1 := a.ind' fun _ ↦ by
   erw [Units.ext_iff, Complex.exp_eq_one_iff, coe_eq_zero_iff]; simp [field, @eq_comm ℂ]; norm_cast
 variable [DivisibleBy W ℤ] {a : A} [NeZero n]
 lemma QZ.exists_extend f (u : A →+ W) (h : ker f ≤ u.ker) : ∃ v :
     B →+ W, ∀ a, v (f a) = u a := ((Module.Baer.of_divisible W).extension_property_addMonoidHom _
-    (kerLift_injective f) (QuotientAddGroup.lift _ u h)).imp fun _ e _ ↦ DFunLike.congr_fun e ⟦_⟧
+    (kerLift_injective f) (lift _ u h)).imp fun _ e _ ↦ DFunLike.congr_fun e ⟦_⟧
 lemma QZ.eq_zero_of_forall_hom_eq_zero : (∀ u : A →+ QZ, u a = 0) → a = 0 :=
   CharacterModule.eq_zero_of_character_apply
-noncomputable def QZ.ofZMod (n : ℕ) [NeZero n] := ZMod.lift n
+def QZ.ofZMod (n : ℕ) [NeZero n] := lift n
     ⟨zmultiplesHom _ (mk _), CharacterModule.int.divByNat_self n⟩
 lemma QZ.ofZMod_apply b : ofZMod n b = mk (b.val / n) := congr(mk $(by aesop))
 @[simp] lemma QZ.ofZMod_injective : Injective (ofZMod n) := by simp [ofZMod, lift_injective, pos,

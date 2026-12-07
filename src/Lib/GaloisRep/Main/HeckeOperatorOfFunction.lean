@@ -10,7 +10,7 @@ lemma HasHeckePolyAt.isMonicOfDegree {f : Gf E n → M → ℂ} (hf : f ≠ 0) {
   not_le.2, ← smul_left_inj hf, ← ht, heckeGL_zero, mem_sphericalAt_iff hw]
 lemma Weight.nodup_jumps {E : Type} [Field E] [CMType E] (κ : Weight E) N σ : (jumps κ N σ).Nodup :=
   .map (.of_lt_imp_ne fun i j
-  h ↦ by grind [sum_mono_set (κ.1 (.mk σ)) (Finset.Ioo_subset_Ioo h.le N.le_refl)]) List.nodup_range
+  h ↦ by grind [sum_mono_set (κ.1 (.mk σ)) (Ioo_subset_Ioo h.le N.le_refl)]) List.nodup_range
 variable {G G' W : Type _} [Group G] [Group G'] [AddCommGroup W] [Module ℂ W]
   (π : Representation ℂ G W) (K : Subgroup G) {J : Subgroup G'} {f : G → ℂ} {F : G' → ℂ}
   (T : Module.End ℂ (levelSpace π K))

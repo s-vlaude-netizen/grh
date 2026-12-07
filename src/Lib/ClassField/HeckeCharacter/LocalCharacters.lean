@@ -7,7 +7,7 @@ variable {E} [Field E] [CMType E] {n} [Fintype n] {s} {P : Finset _} {μ}
 lemma spaceChar_rankTwist [WeilData E]
     {ν : AutChar E} : 2 ∣ card n → (rankTwist ν n).spaceChar (card n) =
   ν.baseChange := by simp_all [dvd_def, AutChar.spaceChar, rankTwist, pow_mul]
-lemma atPlaces_of_mem_trivialOn : k ∈ Gf.trivialOn n P → atPlaces P k = 1 := by
+lemma atPlaces_of_mem_trivialOn : k ∈ trivialOn n P → atPlaces P k = 1 := by
   simp [GeneralLinearGroup.ext_iff, atPlace, atPlaces]; aesop
 @[simp] lemma localChar_det ξ k (g : Gf E n) :
     localChar P ξ k (atPlaces P g).1.det = ξ.1 (detOn P g.1) * √(ideleAbs (detOn P g.1)) ^ k := by

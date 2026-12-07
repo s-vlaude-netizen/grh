@@ -1,4 +1,5 @@
 import New.Filling.PoincareSeries
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Equiv Grading Matrix
 namespace Filling.Fits
@@ -19,7 +20,7 @@ lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesse
   ext _ (_ | (_ | _) | _) (_ | (_ | _) | _) <;>
     simp [h.index_eq, adelicToInf_apply, one_apply, apply_ite Prod.fst, ite_apply] <;>
     first | rfl | lia | (split_ifs <;> simp_all; lia)
-noncomputable def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.besselFn
+def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.besselFn
   ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (g · |>.1.1ᵀ) *ᵥ v) ⬝ᵥ S.besselFn y} := by
   choose A A' _ _ t using (h.1 · |>.2)
   let e := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
@@ -28,6 +29,6 @@ noncomputable def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y 
   intros; rw [← vecMul_transpose]; repeat erw [← dotProduct_mulVec]
   congr 1; ext; simpa [mulVec_eq_sum, Fintype.prod_sum, reindex_equiv e,
     schur_apply_eq_prod (κ := kw)] using! congr(∏ v, $(t v ..) _)
-noncomputable def columnCoords : levelSpace (algFormRep kw 0) S.columnLevel ≃ₗ[ℂ] EuclideanSpace ℂ
+def columnCoords : levelSpace (algFormRep kw 0) S.columnLevel ≃ₗ[ℂ] EuclideanSpace ℂ
   (S.Classes × S.BesselCoord) := freeLevelEquiv _ _ 1 S.aut_columnLevel ≪≫ₗ .piCongrRight (fun _ ↦
   h.weylBesselEquiv.1) ≪≫ₗ .symm (WithLp.linearEquiv .. ≪≫ₗ .curry ..)

@@ -1,4 +1,5 @@
 import Lib.Adelic.Adeles.AdeleTopology
+noncomputable section
 open NumberField RestrictedProduct Valued StarSubsemiring Ideal
 variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : 𝔸f E) (w : FinPlace E)
 @[simp] lemma finAdele_add_apply : (x + y) w = x w + y w := rfl
@@ -10,7 +11,7 @@ variable {E : Type*} [Field E] [NumberField E] (S : Set (FinPlace E)) (x y : �
 @[simp] lemma finAdele_zero_apply : (0 : 𝔸f E) w = 0 := rfl
 lemma v_inv (x : (𝔸f E)ˣ) : x⁻¹.1 w = (x.1 w)⁻¹ ∧ x.1 w ≠ 0 := by
     simp [← evalAt_apply, x.isUnit.map _ |>.ne_zero]
-noncomputable def idem : 𝔸f E := ⟨(if · ∈ S then 1 else 0), by simp [ite_mem]⟩
+def idem : 𝔸f E := ⟨(if · ∈ S then 1 else 0), by simp [ite_mem]⟩
 @[simp] lemma reduceAt_algebraMap x : reduceAt w (algebraMap (𝓞 E) _ x) = algebraMap _ _ x := rfl
 @[local simp] lemma idem_apply : idem S w = ite (w ∈ S) 1 0 := rfl
 @[simp] lemma idem_mem_Ô : idem S ∈ Ô E := by aesop_cat
@@ -29,7 +30,7 @@ lemma idem_mul_mem_Ô : idem S * x ∈ Ô E ↔ ∀ w ∈ S, v (x w) ≤ 1 := by
 @[simp] lemma isUnit_Ô {x : Ô E} : IsUnit x ↔ ∀ w, v (x.1 w) = 1 := by simp [isUnit_iff_dvd_one,
   dvd_def, Subtype.ext_iff, exists_eq_mul_iff_v_le, le_antisymm_iff, mem_Ô.1]
 variable [IsCMField E] (x : 𝔸f E) (w : FinPlace E)
-noncomputable instance : StarRing (Ô E) := starRing ⟨_, star_mem_Ô⟩
+instance : StarRing (Ô E) := starRing ⟨_, star_mem_Ô⟩
 @[simp, norm_cast] lemma coe_star_Ô x : (star x : Ô E) = star x.1 := rfl
 @[simp] lemma v_star_apply : v (star x w) = v (x (star w)) := by simp
 @[simp] lemma q_star : (star w).q = w.q :=

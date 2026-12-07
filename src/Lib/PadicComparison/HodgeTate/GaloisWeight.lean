@@ -12,10 +12,10 @@ theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : Hodge
     ξ) = restrictToPairs (t ^ h • ξ) := by
   intro τ
   let φ := (@HodgeTest.baseComparison k _ E _ _).φ
-  let σ : _ ⟶ HodgeTatePair.galTwist g ⋙ toHodgeTest ⋙ φ :=
+  let σ : _ ⟶ galTwist g ⋙ toHodgeTest ⋙ φ :=
     toHodgeTest.whiskerLeft (HodgeTest.scaleModule t φ) ≫ .mk (⟨τ ·.test, .id⟩)
   let S := whiskerRight σ HodgeTest.sqZeroExt
-  obtain ⟨T, hT⟩ : ∃ T : pairAlg ⋙ restrictAlg E k ⟶ HodgeTatePair.galTwist g ⋙ pairAlg ⋙
+  obtain ⟨T, hT⟩ : ∃ T : pairAlg ⋙ restrictAlg E k ⟶ galTwist g ⋙ pairAlg ⋙
     restrictAlg .., ∀ X x, (T X x).1.2 = S X x.1.2 := ⟨⟨fun X ↦ CommAlg.homOfRingHom
     ((RingHom.prodMap (.id _) (S X).1.1).restrict _ _ (by tauto)) fun z ↦ Subtype.ext
     (Prod.ext ((congrArg _ (hg z).symm).trans congr($((PadicTest.twist g X.test).uniqueLift.2

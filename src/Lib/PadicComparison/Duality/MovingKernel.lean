@@ -1,4 +1,5 @@
 import Lib.Cohomology.ProjectiveLine.LineChernClass
+noncomputable section
 open CategoryTheory Fin TotalH
 seal TorsionCoeff.mulClass
 variable {C} [Category C] {ℓ A} [CommRing A] [InvertsPrime A ℓ] {g : C ⥤ TestOver A} {d} (Θ :
@@ -10,9 +11,9 @@ def topPoints : Subfunctor X :=
   ⟨fun c ↦ {x | I.I (X.elementsMk c x) = ⊤}, fun f _ ↦ I.topLocus.2 ⟨f, rfl⟩ (a := ⟨⟩)⟩
 def atSection : relFreeAb (I.whisker (sectionLift g q)).topLocus ⟶ g ⋙ relFreeAb I.topPoints :=
   relFreeAb.map (U := I.topPoints.whisker g) (sectionMap q) le_rfl
-noncomputable def zerosEquiv := AddEquiv.ofBijective _ (I.isCohomEquiv_constToZeros
+def zerosEquiv := AddEquiv.ofBijective _ (I.isCohomEquiv_constToZeros
   (sectionLift g q) Theory.locallyConstant.onElements rfl Θ.zariski_descent).bijective_totalH
-noncomputable def extendToZeros := (I.zerosEquiv Θ q).symm.toAddMonoidHom.comp
+def extendToZeros := (I.zerosEquiv Θ q).symm.toAddMonoidHom.comp
     (pullbackAlong (abCoker.desc (I.atSection q ≫ abCoker.π _) (by simpa using
   _ ≫= shortExact_nsmul_abCoker.1) : abCoker (ℓ • 𝟙 _) ⟶ _))
 lemma exists_move_kernel (K : TorsionCoeff g) (hQ : ∀ c m, m.IsMaximal → ∃ d f, RingHom.ker ((ringOf

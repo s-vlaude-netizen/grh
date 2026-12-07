@@ -1,5 +1,6 @@
 import Lib.General.NumberTheory.QuadField
 import Lib.ClassField.Places.SelmerDefs
+noncomputable section
 open ENNReal IsDiscreteValuationRing NeZero Real ZMod
 variable {p} [ThePrime p] {f ℓ : ℕ} [ThePrime ℓ] {x y : PadicAlgCl ℓ} {c : NNReal}
 lemma apply_eq_self_of_mem_inertiaGroup [NeZero f] {g : Gp p} (h : ¬p ∣ f) (m :
@@ -26,7 +27,7 @@ lemma ellVal_natCast (h : f ≠ 0) : @ellVal ℓ _ f =
 namespace CoeffRing
 lemma isUnit_iff_norm_eq_one :
   IsUnit x ↔ ‖x.1‖ = 1 := by simp [isUnit_iff_dvd_one, dvd_iff_norm_le, le_antisymm_iff]
-noncomputable def normLength : ℕ∞ →+ ℝ≥0∞ := .ENatMap
+def normLength : ℕ∞ →+ ℝ≥0∞ := .ENatMap
     ⟨⟨(· * (-logb ℓ ‖(exists_irreducible O).choose.1‖).toNNReal), by simp⟩, by simp [add_mul]⟩
 @[simp] lemma normLength_addVal : O.normLength (addVal O x) = ellVal x.1 := by
   have i := (exists_irreducible O).choose_spec
@@ -38,5 +39,5 @@ noncomputable def normLength : ℕ∞ →+ ℝ≥0∞ := .ENatMap
 lemma eventually_primitiveRoot [NeZero k] : ∀ᶠ O : CoeffRing ℓ in .atTop, ∃ ζ :
     ↑O, IsPrimitiveRoot ζ k := HasEnoughRootsOfUnity.prim.elim fun _ h ↦ (eventually_mem
     (h.isOfFinOrder out).norm_eq_one.le).mono fun _ ↦ (⟨⟨_, ·⟩, .coe_submonoidClass_iff.1 h⟩)
-noncomputable instance : PadicIntegerRing O ℓ where
+instance : PadicIntegerRing O ℓ where
   finiteQuotient _ := AddSubgroup.quotient_finite_of_isOpen _ (isOpen_iff.2 ‹_›)

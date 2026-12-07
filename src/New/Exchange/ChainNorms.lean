@@ -18,7 +18,7 @@ lemma stdLevelIndex_lastResLevel_eq : ∃ C, ∃ k : ℤ, ∀ ϑ :
     (by simp! [lt_iff_le_and_ne]) : parabolic (R := R) (· ∉ Set.range (.inl : D.RowIndex ↪ D.Y 1)) =
     parabolic (blockNumber 1)), AuxPair.gramFactor, auxPair, AuxPair.rankDiff, triangleOrder,
     triangleModulus, lastResLevel, ← f 1, ← f D.m, auxLevel, index_rangeParabolic,
-    card_levelModulus_resRing, LevelPlaces.card_GL_levelModulus, field, card_ResField,
+    card_levelModulus_resRing, card_GL_levelModulus, field, card_ResField,
     relIndex_levelOf, Nat.card_pi, index_pi_univ, div_pow,
     prod_eq_zero_iff, zpow_sub₀, zpow_add₀, zpow_mul, prod_pow,
     -Nat.card_eq_fintype_card, Bool.cond_false, -Bool.cond_eq_ite,

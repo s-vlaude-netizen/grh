@@ -1,14 +1,15 @@
 import Lib.Weil.DualPair.PairSumNegation
+noncomputable section
 open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn Std WeilData
 attribute [-simp] matToVec_smul
 variable {E : Type} [Field E] [CMType E] [WeilData E] {n a : Type}
   [Fintype n] [Fintype a] {s t t'} {c : (Ô E)ˣ} (hc : star c.1.1 * c = -1) (ht : t' = -t)
   (V : Space E a t) (W : Space E n s)
-@[simps! -isSimp val] noncomputable def flipIdele (c : (Ô E)ˣ) (t : ℤˣ) :
+@[simps! -isSimp val] def flipIdele (c : (Ô E)ˣ) (t : ℤˣ) :
     (𝔸 E)ˣ := MulEquiv.prodUnits.symm (t.map (castRingHom _).1, c.map (Ô E).subtype * α * star α⁻¹)
 attribute [local simp] sum_prod_type Matrix.mul_assoc Prod.ext_iff starCoordEquiv _root_.funext_iff
   pairSign realVac val_flipIdele pairWeil
-noncomputable def flipCoords : Std E (.id ℂ) (homSigns t s) (homSigns s t') := by
+def flipCoords : Std E (.id ℂ) (homSigns t s) (homSigns s t') := by
   use starCoordEquiv (.prodComm ..) (flipIdele c ∘ homSigns t s),
     starCoordEquiv (.prodCongr 1 (.prodComm ..)) (.map (castRingHom ℂ) <| homSigns t s ·.2),
     starCoordEquiv (.prodComm ..) fun _ ↦ c.map (Ô E).subtype
@@ -31,7 +32,7 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
   rw [realMultiplier, ← principalMinor_submatrix (.prodComm ..), ← principalMinor_transpose]; congr
   any_goals (try ext); apply_rules [mul_comm, det_reindex_self]
   simp [mul_comm]
-@[simps -isSimp] noncomputable def flipSpace : Space E _ (-t) := ⟨-V.J, .scalar _
+@[simps -isSimp] def flipSpace : Space E _ (-t) := ⟨-V.J, .scalar _
   (star (flipIdele Weil.normNegOne 1)) * V.x, by simp [Matrix.map_neg, V.gram_point, stdForm,
             ← smul_eq_diagonal_mul, ← diagonal_smul]; grind [star_normNegOne_mul_self, star_mul,
   star_one, α.mul_inv]⟩
@@ -47,7 +48,7 @@ lemma exists_pairTheta_flip V' (l : G E t') (hl : V'.x.1 * l.mat = star (flipIde
     cases ht; intros; have : z ≠ 0 := by grind [norm_zero]
     simp [ext_mat (g' := l * .neg _) (by simpa), *, pairTheta, field, flipCoords_map_omega,
     rep_apply_apply, ← onHom.map_mul, mul_pow]⟩
-noncomputable def flipPoly t s := bind₁ fun p :
+def flipPoly t s := bind₁ fun p :
     InfinitePlace E × n × a ↦ (homSigns (-t) s p.2 : ℂ) • X (R := ℂ) (p.1, p.2.swap)
 lemma realMap_flipCoords_polyVector P : (flipCoords (s := s) hc ht).realMap (polyVector _ P) =
   polyVector _ (flipPoly t' s P) := by

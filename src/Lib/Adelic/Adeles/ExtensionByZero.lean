@@ -1,9 +1,10 @@
 import Lib.Weil.MixedModel.AdelicSum
 import Lib.General.NumberTheory.LocalProduct
+noncomputable section
 open RestrictedProduct
 variable {E : Type} [Field E] [NumberField E] (P : Finset (FinPlace E))
-@[simps!] noncomputable def evalPlaces : 𝔸f E →+* LocProd P := .pi (evalAt ·.1)
-noncomputable def adeleOfLocal :
+@[simps!] def evalPlaces : 𝔸f E →+* LocProd P := .pi (evalAt ·.1)
+def adeleOfLocal :
   LocProd P →ₙ+* 𝔸f E := by use! fun y ↦ inclusion _ _ (𝓖 := .principal Pᶜ) ?_ (.mk
   (fun w ↦ if h : w ∈ P then y ⟨w, h⟩ else 0) ?_) <;> aesop (add safe (by congrm ⟨?_, _⟩))
 @[fun_prop] lemma continuous_adeleOfLocal : Continuous (adeleOfLocal P) :=

@@ -7,7 +7,7 @@ def _root_.stdLattice (E ι : Type _) [Field E] [NumberField E] :
     AddSubgroup (ι → 𝔸f E) := (intVectors (Ô E) ι).toAddSubgroup
 def psi₀ := coeHom.compAddChar ((ψf E).mulShift (algebraMap E _ j * α.1 * star α.1))
 variable {E ι}
-def traceOneAdele : 𝔸f E := (WeilData.traceOne : E)
+def traceOneAdele : 𝔸f E := (traceOne : E)
 def half {E : Type _} [Field E] [NumberField E] : 𝔸f E := (2⁻¹ : E)
 lemma psi₀_apply z : psi₀ E z = ψf E (algebraMap E _ j * α.1 * star α.1 * z) := rfl
 @[simp] lemma norm_psi₀ z : ‖psi₀ E z‖ = 1 := norm_coe _
@@ -21,7 +21,7 @@ lemma forall_psi₀_mul_eq_one_iff z : (∀ u ∈ Ô E, psi₀ E (z * u) = 1) �
     by simpa using ‹WeilData E›.self_dual]))
 lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.2 isIntegral_traceOne
 @[simp] lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 :
-  𝔸f E) := by simp [traceOneAdele, WeilData.traceOne, ← map_add, ← add_div]
+  𝔸f E) := by simp [traceOneAdele, traceOne, ← map_add, ← add_div]
 omit [WeilData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
 omit [WeilData E] in

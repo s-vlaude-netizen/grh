@@ -1,10 +1,11 @@
 import Lib.DiscreteSeries.Haar.SkewCoordinates
+noncomputable section
 open Matrix MeasureTheory Module Real Complex LinearMap Fintype Norms.L2Operator IsHermInvolution
   MatMul
 variable {n} [Fintype.{0} n] {J : Matrix n n ℂ} {V W} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W] (Φ : V → U J) (p)
 abbrev DifferentiableAtU := DifferentiableAt ℝ (Φ · |>.1.1) p
-noncomputable def logDerivU := mulLeft ℝ ((Φ p).1.1ᴴ * J) ∘ₗ (fderiv ℝ (Φ · |>.1.1) p).1
+def logDerivU := mulLeft ℝ ((Φ p).1.1ᴴ * J) ∘ₗ (fderiv ℝ (Φ · |>.1.1) p).1
 variable {Φ p} [FiniteDimensional ℝ W]
 lemma conjTranspose_logDerivU [IsHermInvolution J] (h : DifferentiableAtU Φ p) v :
   (logDerivU Φ p v)ᴴ = -logDerivU Φ p v := by
@@ -32,7 +33,7 @@ variable [MeasureSpace V] [BorelSpace V] [(@volume V _).IsAddHaarMeasure] [Measu
 instance : (@volume (V × W) _).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure ..
 instance {m} [Fintype m] : @HasGaussianIntegral (Matrix m n V) _ (a * card n * card m)
     fun x ↦ ∑ a, ∑ b, q (x a b) := h.pi.pi
-noncomputable def circleScalar (t : ℝ) : U J :=
+def circleScalar (t : ℝ) : U J :=
   U.of isUnit ((t * I).exp • 1) (by simp [smul_smul, mul_conj'])
 include h
 omit [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [BorelSpace V]

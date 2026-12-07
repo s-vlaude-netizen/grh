@@ -1,5 +1,6 @@
 import Lib.Weil.Unramified.SphericalHecke
 import Lib.Weil.Construction.PairDefs
+noncomputable section
 open MatMul Matrix Set
 attribute [local simp] BlockTriangular Matrix.mul_apply invTransposeGL inclMatrix lt_iff_le_not_ge
   parabolic
@@ -11,9 +12,9 @@ omit [Fintype r] in
 lemma inclMatrix_transpose_mul : (inclMatrix R u)ᵀ * T = T.submatrix u id := by aesop
 omit [Fintype r] in
 @[simp] lemma inclMatrix_transpose_mul_self : (inclMatrix R u)ᵀ * inclMatrix R u = 1 := by aesop
-noncomputable def residueDatum (w : ι → FinPlace E) (f : _ → ℂ) x := ite (∀ i p,
+def residueDatum (w : ι → FinPlace E) (f : _ → ℂ) x := ite (∀ i p,
   x p (w i) ∈ LocInt _) (f fun i ↦ (@vecToMat n n' _ x).map (residueOrZero ∘ evalAt (w i))) 0
-@[local simp] noncomputable def extendGL : GL r R →* GL n R := Units.map ⟨⟨fun g ↦ 1 + inclMatrix R
+@[local simp] def extendGL : GL r R →* GL n R := Units.map ⟨⟨fun g ↦ 1 + inclMatrix R
   u * (g - 1) * (inclMatrix R u)ᵀ, by simp⟩, by simp [-inclMatrix, add_assoc, ← _ᵀ.mul_assoc]⟩
 @[simp] lemma extendGL_mul_inclMatrix : (extendGL u g).1 * inclMatrix R u =
   inclMatrix R u * g.1 := by aesop
@@ -24,7 +25,7 @@ omit [Fintype n] in
 lemma eq_inclMatrix_mul_iff : T = inclMatrix R u * T.submatrix u id ↔ ∀ i ∉ range u, ∀ j,
   T i j = 0 := ext_iff.symm.trans (forall_congr' (by by_cases ∃ x, · = u x <;> aesop))
 attribute [local instance] Prop.linearOrder
-noncomputable def rangeParabolic : Subgroup (GL n R) :=
+def rangeParabolic : Subgroup (GL n R) :=
   (parabolic (· ∉ range u)).map invTransposeGL.toMonoidHom
 omit [Fintype r] in
 lemma mem_rangeParabolic_iff : x ∈ rangeParabolic u ↔ ∀ i, ∀ j ∉ range u, x (u i) j = 0 := by

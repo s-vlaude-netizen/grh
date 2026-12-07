@@ -1,11 +1,12 @@
 import Lib.Shimura.Transfer.MarkedPairs
+noncomputable section
 variable {E : Type} [Field E] [CMBase E] {n : Type} [Fintype n] (𝔑) {W} [AddCommGroup.{0} W]
   [Module ℂ W] (ξ : Representation ℂ (GL n E) W)
-noncomputable abbrev definiteForms :=
+abbrev definiteForms :=
   ξ.coindV toFinGL ⊓ .pi {x | ¬IsSignedFrame x 1} ⊥ ⊓ levelSpace (rightRegular ..) (levelGU n 𝔑)
 open Set Submodule
 attribute [local simp] eigenReflection subset_def countTerm_mk ratConj mul_assoc
-noncomputable def definiteForms.rep := Representation.subrepresentation
+def definiteForms.rep := Representation.subrepresentation
   ((rightRegular ..).asAlgebraHom.comp (heckeAlgebra n ℂ 𝔑).val).toMonoidHom (definiteForms 𝔑 ξ)
   fun a φ h ↦ ⟨(comap ((rightRegular ..).asAlgebraHom.toLinearMap.flip φ) (_ ⊓ _)).span_le.2
   (by simp_all [↓image_subset_iff, isSignedFrame_mul_iff 1, GUPlus]) a.2.1, a.2.2 h.2⟩

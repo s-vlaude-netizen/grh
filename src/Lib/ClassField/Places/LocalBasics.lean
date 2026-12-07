@@ -1,8 +1,9 @@
 import Lib.Cyclotomic.Voronoi.StickelbergerInteger
 import Lib.Cyclotomic.Kolyvagin.Components
+noncomputable section
 variable {q m : ℕ} [NeZero m] {B : ClosurePlace} [Fact q.Prime]
-noncomputable abbrev galUnitsRep := @unitsRep Gal(Ω/ℚ) Ω _ _ _
-noncomputable def principalUnits (B : ClosurePlace) : AddSubgroup (DiscreteUnits Ω) :=
+abbrev galUnitsRep := @unitsRep Gal(Ω/ℚ) Ω _ _ _
+def principalUnits (B : ClosurePlace) : AddSubgroup (DiscreteUnits Ω) :=
   B.principalUnitGroup.toAddSubgroup
 lemma exists_isPlaceOver_prime (h : B.valuation q < 1) : ∃ v : FinPlace ℚ, IsPlaceOver B v ∧ v.q =
   q ∧ ordRat ℚ B (.ofNeZero q NeZero.out) = 1 := (exists_rat_place_of_prime Fact.out).imp fun _ ⟨e,

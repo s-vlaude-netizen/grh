@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.PartialDerivComm
+noncomputable section
 open AddSubgroup MeasureTheory Set
 attribute [simp] lintegral_count withDensity_smul_measure ENNReal.tsum_prod' ENNReal.tsum_mul_left
   ENNReal.tsum_mul_right
@@ -7,13 +8,13 @@ variable {H X G} [MeasurableSpace H] [MeasurableSpace X] [SMul H X] (ν : Measur
 @[to_additive] abbrev Subgroup.Cocpt := ∃ C, IsCompact C ∧ ∀ g, ∃ γ ∈ N, γ * g ∈ C
 @[simp] abbrev Subgroup.FixesLeft {W} (F : G → W) := ∀ γ ∈ N, ∀ g, F (γ * g) = F g
 @[to_additive IsAddCutoff] def IsCutoff β := Measurable β ∧ ∀ x : X, ∫⁻ h, β (h • x) ∂ν = 1
-@[to_additive addOrbitMeasure] noncomputable abbrev orbitMeasure :=
+@[to_additive addOrbitMeasure] abbrev orbitMeasure :=
   μ.withDensity (Classical.epsilon (IsCutoff ν))
 @[to_additive HasAddCutoff] abbrev HasCutoff X [MeasurableSpace X] [SMul H X] := Fact
     (∃ β, IsCutoff (X := X) ν β)
 @[to_additive] instance (priority := high) mulActionSubgroupSelf : MulAction N G := inferInstance
 @[to_additive] instance (priority := high) smulSubgroupSelf : SMul N G := inferInstance
-@[to_additive] noncomputable abbrev Subgroup.qms [MeasurableSpace G]
+@[to_additive] abbrev Subgroup.qms [MeasurableSpace G]
     (μ : Measure G := by volume_tac) := orbitMeasure (@Measure.count N _) μ
 variable {V} {X : Type*} [AddCommGroup V] [MeasurableSpace V] {ν : Measure V} [ν.IsAddLeftInvariant]
   {M L : AddSubgroup V} [NormedAddCommGroup X] [NormedSpace ℝ X] [TopologicalSpace V]

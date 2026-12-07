@@ -1,4 +1,5 @@
 import Lib.Adelic.CuspForms.BaseLevel
+noncomputable section
 open Gf LinearMap Module Submodule
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [CMType E]
   {n} [Fintype n] {V κ c} {D : BaseLevel (n := n) V κ c} {J} [Finite J] {L : J →
@@ -9,7 +10,7 @@ instance : FiniteDimensional ℂ (D.formsOfLevel L) := have ⟨_, χ, o, H⟩ :=
     (χ.comp (Subgroup.inclusion (inf_le_left (b := levelOf L ⊥)))))).of_le fun f h ⟨k,
     a⟩ ↦ congr(V.formTranslation κ $(k.ext (k := componentOn n D.S k
     * componentOn n (.conjClosure D.S)ᶜ k) (by simp; grind)) f).trans (.trans (by aesop) (H h.1 _)))
-noncomputable instance : Fintype (D.Eigensystem L) := Set.Finite.fintype
+instance : Fintype (D.Eigensystem L) := Set.Finite.fintype
     (LinearIndependent.of_comp (formsOfLevel L).subtype (v := (⟨_, ·.2.choose_spec.1.2⟩))
     (Isotypic.iSupIndep_val.linearIndependent _ (·.2.choose_spec.1.1) (·.2.choose_spec.2))).finite
 omit [PadicIso ℓ] in
@@ -21,7 +22,7 @@ lemma eventually_isOffLevel : ∀ᶠ w in .cofinite, D.IsOffLevel L w := by
 lemma formsOfLevel_le_levelSpace : D.formsOfLevel L ≤ levelSpace (V.formTranslation κ)
   (Kf .. ⊓ trivialOn n ↑((Set.finite_range L).toFinset ∪ D.S)) := fun _ h ⟨k, _⟩ ↦
   D.repOff_eq_of_mem_trivialOn k (by aesop) ▸ h.2 ⟨k, inf_trivialOn_le_levelOf (by aesop)⟩
-@[irreducible] noncomputable def diagOp : End ℂ (V.forms κ) := DFinsupp.lsum ℕ
+@[irreducible] def diagOp : End ℂ (V.forms κ) := DFinsupp.lsum ℕ
     (fun x ↦ ιℓ.symm (t x) • x.1.1.subtype) ∘ₗ (DFinsupp.lsum ℕ (·.1.1.subtype)).leftInverse
 omit [Finite J] in
 lemma diagOp_apply x {f} (m : f ∈ x.1.1) : diagOp t f =
@@ -36,12 +37,12 @@ lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.1.1 ⊓
 lemma formEnd_ext {a b : D.FormEnd L} (H : ∀ (x : D.Eigensystem L) y, ↑y ∈ x.1.1 → a y = b y) : a =
   b := a.ext fun y ↦ by simpa using formsOfLevel_le_of_eigensystem (N :=
   (eqLocus ..).map (formsOfLevel L).subtype) (fun x _ ⟨p, q⟩ ↦ ⟨_, H x ⟨_, q⟩ p, rfl⟩) y.2
-noncomputable def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd
+def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] D.FormEnd
   L := by use! fun t ↦ (diagOp t).restrict (formsOfLevel_le_of_eigensystem fun x f ⟨p, q⟩ ↦
   mem_comap.2 (diagOp_apply t x p ▸ smul_mem _ _ q)) <;> intros <;> exact formEnd_ext fun x f m ↦ by
             ext; simp [diagOp_apply _ x m, ← iota_ell_algebraMap] <;> ring
-noncomputable def heckeAlgebra L := (D.integralEnd (J := J) L).comap systemAction
-noncomputable def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
+def heckeAlgebra L := (D.integralEnd (J := J) L).comap systemAction
+def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
   (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.2)
 lemma isClosed_heckeAlgebra :
   IsClosed (SetLike.coe (D.heckeAlgebra L)) := show IsClosed {t | ∀ f _ g _ i, (_ : NNReal) ≤ _} by

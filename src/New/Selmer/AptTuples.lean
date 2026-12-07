@@ -36,7 +36,7 @@ variable {r} {n : Type} [Fintype r] [Fintype n] {O : AuxPair D.E r n} {c : (i : 
   Polynomial (ResField (O.chosenPlace i))} {ϑ y w} (hw : _ ≠ w) (hS : w ∉ O.places.conjClosure)
 namespace IsApt
 lemma card_le : IsApt O c ϑ → Fintype.card n ≤ 2 * D.n D.m := by
-  grind [IsApt, Data.n, mul_le_mul_left D.le_m D.t]
+  grind [IsApt, n, mul_le_mul_left D.le_m D.t]
 lemma isSymmetric_tupleProj : (tupleProj O c).IsSymmetric :=
   O.innerAt_groupAlgAction (isCentralProj_tupleIdem _) _
 lemma tupleProj_eq_self_of_mem_range : y ∈ (tupleProj O c).range → tupleProj O c y = y :=

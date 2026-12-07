@@ -17,7 +17,7 @@ lemma exists_hom_of_rel {S} {A B W : Over S} [AddObj A] [AddObj B] [AddObj W] (f
   [IsAdditive f] (R : ∀ {T}, (T ⟶ W) → (T ⟶ A) → _) (nat : ∀ {T' T x y} a, @R T x y →
   @R T' (a ≫ x) (a ≫
   y)) (sub : ∀ {T x y x' y'}, @R T x y → R x' y' → R (x - x') (y - y')) (ker : ∀ {T} x, @R T x 0 → x
-  ≫ f = 0) P (hP : P ∈ AlgebraicGeometry.Scheme.fpqcPrecoverage A.left) (h : ∀ Z g, @P Z g → ∃ x,
+  ≫ f = 0) P (hP : P ∈ Scheme.fpqcPrecoverage A.left) (h : ∀ Z g, @P Z g → ∃ x,
   R x ((Over.mk (g ≫ _)).homMk g)) : ∃ F, IsAdditive F ∧ ∀ T x y, @R T x y → y ≫ F = x ≫ f := by
   have hP := le_canonical _ _ ((mem_over_iff _ ⟨(∃ x, @R · x ·), by tauto⟩).2 (
   mem_toGrothendieck_iff_of_isStableUnderComposition.2 ⟨_, hP, (⟨_, _, 𝟙 _, h · · ·, rfl⟩)⟩))

@@ -1,6 +1,7 @@
 import New.Curve.LiveSum
 import New.Seesaw.AdmissibleComb
 import New.Rows.StackedDeterminants
+noncomputable section
 open Ideal Fintype Int Modulus NumberField
 lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (V :
   Space E n s) (𝔪 : Modulus E) {Ψ p B u v} {g : 𝓞 E} {q : ℕ} (hg : g * q ∈ 𝔪.ideal) (hΨ : ∀ x,
@@ -23,14 +24,14 @@ lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [WeilData E] [Fint
   simp [idem_apply]; ac_nf at *; aesop
   ext; simp [← Finset.mul_sum, ← AddChar.map_add_eq_mul, neg_add_eq_sub, ← sub_dotProduct,
     sum_addChar_dotProduct, isPrimitive_primAddChar]
-noncomputable def Parameters.vacuumScale P s :=
+def Parameters.vacuumScale P s :=
   (((exists_isJetConjugate_generator P).choose_spec s).choose_spec (stdSpace _ Unit)).1.choose
 variable {P s n} [Fintype n] {ε} (V : Space (Parameters.E P s) n ε)
-noncomputable def Parameters.intVacuum := P.vacuumScale s ^ card n • V.vacElem
+def Parameters.intVacuum := P.vacuumScale s ^ card n • V.vacElem
 def Parameters.integralAfter (δ : 𝓞 P.K) (S : FinPlace (P.E s) → Prop) : AddSubgroup (n → 𝔸f (P.E
   s)) := by use! {x | ∀ i w, S w → Valued.v (evalAt w (algebraMap P.K (P.E s) δ * x i)) ≤ 1} <;>
   simp_all [-map_mul, mul_add, Valued.v.map_add_le]
-noncomputable def Parameters.standardData {p} [Fact p.Prime] [PadicPlace p] δ :=
+def Parameters.standardData {p} [Fact p.Prime] [PadicPlace p] δ :=
   Submodule.span embValRing {V.finHeisOp x (intVacuum V) | x ∈ integralAfter δ (↑p ∈ ·.1)}
 @[simp] lemma Parameters.kappa₀_ne_zero P s : vacuumScale P s ≠ 0 := by grind [vacuumScale]
 variable {n : Type} [Fintype n] {ε : n → ℤˣ} {V : Space (Parameters.E P s) n ε} [V.IsStd]

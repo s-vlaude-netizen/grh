@@ -24,7 +24,7 @@ lemma Space.semilinear_intertwines_weil {σ} {L : _ →ₛₗ[σ] V.finitePart} 
     obtain ⟨⟨a, a', i⟩, e⟩ := exists_norm_eq_Ô (star_mul_star b b) fun w ↦ by
       have k x := forall_psi₀_mul_eq_one_iff (singleAdele w x)
       simp_rw [← σ.injective.eq_iff (b := 1), hψ, map_one, ← mul_assoc,
-        stdLattice.forall_psi₀_mul_eq_one_iff] at k
+        forall_psi₀_mul_eq_one_iff] at k
       simp_all [mem_Ô, ← and_forall_ne w, mul_comm, -map_mul]
       grind [v_uniformizer_inv_mul_le_one_iff, k (uniformizer w).1⁻¹,
         v_uniformizer_inv_mul_le_one_iff (y := 1)]

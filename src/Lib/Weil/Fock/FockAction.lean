@@ -1,16 +1,17 @@
 import Lib.General.Measure.HaarModulus
 import Lib.Weil.Construction.OrthogonalSum
 import Lib.Weil.Fock.FockVacuum
+noncomputable section
 open Complex ComplexOrder Matrix U
 attribute [local simp] fromBlocks_add fromBlocks_smul mul_assoc realHeis realVac realMultiplier
 variable {ι : Type*} [Fintype ι]
-noncomputable def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {ε ε₁ ε₂} {e :
+def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {ε ε₁ ε₂} {e :
   ι₁ ⊕ ι₂ ≃ ι} (he : ε ∘ e = ε₁ ⊕ᵥ ε₂) : (realHeis ε).OrthogonalSum (realHeis ε₁) (realHeis ε₂)
   realVac := by use { (.funCongrLeft ℂ ℂ e ≪≫ₗ
   .sumArrowLequivProdArrow ..).symm.toContinuousLinearEquiv with toFun x := (x.1 ⊕ᵥ x.2) ∘
   e.symm } <;> simp_all [← exp_add, ← e.sum_comp, funext_iff, dotProduct, signMatrix] <;> grind
 @[simp] lemma unitary_smul_eq_mulVec {ε} (g : USign ε) (x : ι → ℂ) : g • x = g.1.1 *ᵥ x := rfl
-noncomputable def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
+def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
   ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.1.det_ne_zero]⟩),
   realMultiplier, by fun_prop [realMultiplier], by simp, by simp [↓principalMinor_coe_inv],
   fun g h ↦ by

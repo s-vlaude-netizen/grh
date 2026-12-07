@@ -21,7 +21,7 @@ lemma Data.exists_last_stage_map {P} (D : Data P) {M} e : ∃ R : D.Stage M →�
 open Nat Finset Real
 namespace Data
 variable {P} (D : Data P)
-lemma card_besselCoord_mul_factorial_le : Fintype.card D.filling.BesselCoord * (D.k - 1)! ^ D.f ≤
+lemma card_besselCoord_mul_factorial_le : card D.filling.BesselCoord * (D.k - 1)! ^ D.f ≤
   ((√√D.b ^ 5) ^ D.k) ^ D.f := by
   grw [Fintype.card_pi, prod_le_pow_card _ _ ((D.k + D.a) ^ D.k) fun v _ ↦ ?_, sub_le,
     factorial_le_pow]; simp [← mul_pow]; gcongr; use D.le_of_hasLogBound

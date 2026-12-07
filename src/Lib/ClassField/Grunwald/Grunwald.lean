@@ -1,5 +1,6 @@
 import Lib.GaloisRep.WeightCongruence.WeightCongruence
 import Lib.ClassField.Places.Conjugation
+noncomputable section
 open Subgroup
 variable {E : Type} [Field E] [NumberField E] [Algebra E Ω]
 lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.Finite S)
@@ -35,8 +36,8 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
     pow_mem ·]⟩) (g.ge ⟨⟩))))), fun w x _ ↦ .trans (by rcases _ : artinMap _ _; tauto) (hB ⟨locIdele
     w x, by simpa +contextual [← and_forall_ne w, R, show ∀ q, v q ≠ w by grind] using by tauto⟩)
 variable [NumberField.IsCMField E] (χ : QZChar Gal(Ω/E))
-noncomputable abbrev QZChar.symmetrise := χ + comap ⟨_, continuous_conjGal⟩ χ
-noncomputable abbrev QZChar.ideleChar := QZ.expUnit.comp ((abelianLift χ).comp (artinMap _))
+abbrev QZChar.symmetrise := χ + comap ⟨_, continuous_conjGal⟩ χ
+abbrev QZChar.ideleChar := QZ.expUnit.comp ((abelianLift χ).comp (artinMap _))
 lemma QZChar.abelianLift_symmetrise a : abelianLift (symmetrise χ) (artinMap _ a) =
   abelianLift χ (artinMap _ a) * abelianLift χ (artinMap _ (star a)) := by
   rcases h : artinMap _ a; exact artinMap_star _ h ▸ rfl
