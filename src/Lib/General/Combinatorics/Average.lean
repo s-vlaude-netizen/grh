@@ -1,4 +1,5 @@
 import Lib.General.Analysis.OstrowskiTaussky
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open NumberField Matrix Submodule Polynomial Finset Lagrange Multiset Set SetLike Fintype
 variable {a ι S K R} [Fintype ι] [Fintype S] [Field K] [CommRing R] [Algebra K R]
@@ -47,9 +48,9 @@ lemma map_prod_rootCoeffEval_eq_zero {A} {q : S → MvPolynomial (Fin a) ℤ} (h
     (.range (e σ)) ^ · :) 1 (e σ ·.castSucc.rev) d (by simp [mem_span_of_mem])
 attribute [simp↓ low] finsum_eq_sum_of_fintype
 variable {G} [Group G] [Finite G] (f h : G → ℂ)
-noncomputable def finMean := finsum f / Nat.card G
-noncomputable def classInner := finMean fun g ↦ starRingEnd ℂ (f g) * h g
-@[simps] noncomputable def groupAlgElem : MonoidAlgebra ℂ G := ⟨Finsupp.equivFunOnFinite.symm f⟩
+def finMean := finsum f / Nat.card G
+def classInner := finMean fun g ↦ starRingEnd ℂ (f g) * h g
+@[simps] def groupAlgElem : MonoidAlgebra ℂ G := ⟨equivFunOnFinite.symm f⟩
 def IsChar := ∃ V : FDRep ℂ G, V.character = f
 @[simp] abbrev IsClassFunction := ∀ g x, f (x * g * x⁻¹) = f g
 def IsIrrChar := IsChar f ∧ classInner f f = 1 ∧ ∀ h, IsClassFunction h → ∀ y, f 1 * finMean
@@ -57,7 +58,7 @@ def IsIrrChar := IsChar f ∧ classInner f f = 1 ∧ ∀ h, IsClassFunction h �
 variable {α β} {ι : _} [Finite α] [Finite β] {f : α → ℂ} {g}
 attribute [local simp] finMean Finset.mul_sum sum_prod_type sum_div Equiv.sum_comp
 omit [Finite α] in
-lemma finMean_eq [Fintype α] : finMean f = (∑ x, f x) / Fintype.card α := by simp
+lemma finMean_eq [Fintype α] : finMean f = (∑ x, f x) / card α := by simp
 @[simp] lemma finMean_const_mul c : finMean (c * f ·) = c * finMean f := by simp [mul_div]
 lemma finMean_sum s (f : ι → α → ℂ) : finMean (∑ i ∈ s, f i ·) = ∑ i ∈ s,
   finMean (f i) := by simp [s.sum_comm]

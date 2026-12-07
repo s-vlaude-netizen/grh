@@ -52,7 +52,7 @@ lemma FP.isClosedClass : @IsClosedClass C _ FP := by simp_all [IsClosedClass, FP
   devissage.isClosedClass.1, devissage.isClosedClass.2]
 omit [ι.Full] in
 lemma isAffinelyCovered_reprBy B : IsAffinelyCovered ι (reprBy B) :=
-  ⟨⟨fun _ x y ↦ ⟨⨆ a, Ideal.span {x.1.hom a - y.1.hom a}, fun _ _ ↦
+  ⟨⟨fun _ x y ↦ ⟨⨆ a, span {x.1.hom a - y.1.hom a}, fun _ _ ↦
   ULift.up_inj.trans (by simp [ConcreteCategory.hom_ext_iff])⟩⟩, B, ⟨𝟙 _⟩, by tauto⟩
 variable [ι.Faithful] [HasCoveringPoints ι] {Y}
 lemma IsAffinelyCovered.devissage_bijective {M N f} (h : @Devissage C _ M N f) (rp : ∀ c,

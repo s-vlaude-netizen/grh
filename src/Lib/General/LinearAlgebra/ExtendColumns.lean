@@ -9,9 +9,9 @@ def kroneckerPi := of fun β α : ∀ _, _ ↦ ∏ s, A s (β s) (α s)
 lemma kroneckerPi_mul [∀ s, Fintype (b s)] (B : ∀ s, Matrix (b s) (c s) R) : kroneckerPi (fun s ↦
   A s * B s) = kroneckerPi A * kroneckerPi B := (by simp [kroneckerPi, entrywise, prod_univ_sum])
 @[simp] lemma kroneckerPi_one : @kroneckerPi R _ S _ a a (fun _ ↦ 1) = 1 :=
-  Matrix.ext (by simp [kroneckerPi, prod_boole, funext_iff])
+  ext (by simp [kroneckerPi, prod_boole, funext_iff])
 lemma kroneckerPi_map : kroneckerPi (A · |>.map φ) = (kroneckerPi A).map φ :=
-  Matrix.ext (by simp [kroneckerPi])
+  ext (by simp [kroneckerPi])
 def wave c := (c - starRingEnd ℂ c).exp
 @[simp] lemma norm_wave c : ‖wave c‖ = 1 := by simp [wave]
 abbrev SplitIndex ϱ (μ : Type) := Fin ϱ ⊕ μ ⊕ Fin ϱ
@@ -36,7 +36,7 @@ def Shape.Form.splitGram {𝔰 : Shape} (T : 𝔰.Form R) : Matrix 𝔰.BesselIn
 def parabolic : Subgroup (GL n R) := ⟨⟨⟨{g | g.1.BlockTriangular lev}, .mul⟩,
   blockTriangular_one⟩, by simp_all [blockTriangular_inv_of_blockTriangular]⟩
 def blockHom a : parabolic (R := R) lev →* GL {i // lev i = a} R := .toHomUnits
-    ⟨⟨(·.1.1.toSquareBlock _ a), (toBlock_one_self _).trans one_classical⟩, fun g h ↦ Matrix.ext
+    ⟨⟨(·.1.1.toSquareBlock _ a), (toBlock_one_self _).trans one_classical⟩, fun g h ↦ ext
     fun i j ↦ sum_congr_set {x | _} _ _ (by tauto) (by grind [@g.2 i, @h.2 ·, not_lt])⟩
 variable {lev : n → α} {𝔰 : Shape} {Z : Matrix n n R} (T : 𝔰.Form R) {T' : 𝔰.Form R'} [StarRing R']
   {k} (W : Type) [CommRing W] [IsLocalRing W] (τ : Fin k → ℕ) (ι : S ↪ n)

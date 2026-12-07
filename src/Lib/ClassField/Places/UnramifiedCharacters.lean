@@ -1,5 +1,6 @@
 import Lib.General.Algebra.AdicRingHomExt
 import Lib.ClassField.Places.LocalExtension
+noncomputable section
 open ComplexConjugate IntermediateField IsDenseInducing Module NNReal NormedField NumberField
   Valuation Valued
 variable {E : Type*} [Field E] [NumberField E] {p : ℕ} [Fact p.Prime] {F : Type _} [NormedField F]
@@ -10,15 +11,15 @@ lemma norm_le_one_of_isIntegral {R} [CommRing R] (ι : R →+* F) {x} : IsIntegr
     ((integer.integers (valuation.comap ι)).mem_of_integral ·.tower_top)
 omit [NumberField E] in
 lemma norm_ringOfIntegers_le (x : 𝓞 E) : ‖σ x‖ ≤ 1 := norm_le_one_of_isIntegral _ x.2
-noncomputable def placeOfEmb : FinPlace E := ⟨centrePrime E (valuation.comap σ).valuationSubring,
+def placeOfEmb : FinPlace E := ⟨centrePrime E (valuation.comap σ).valuationSubring,
   .comap _, (NeZero.ne ↑p <| ·.le ((mem_maximalIdeal_iff ..).2 (by simpa using! norm_p_lt_one)))⟩
 lemma isEquiv_placeOfEmb : (valuation.comap σ).IsEquiv ((placeOfEmb σ).valuation E) :=
     (isEquiv_valuation_valuationSubring _).trans (IsPlaceOver.of_le_centrePrime le_rfl).isEquiv
 @[simp] lemma mem_placeOfEmb x : x ∈ (placeOfEmb σ).1 ↔ ‖σ x‖ < 1 := mem_maximalIdeal_iff ..
 end
 attribute [irreducible] placeOfEmb
-noncomputable abbrev complexToCp (ι : ℂ ≃+* PadicAlgCl p) := (algebraMap _ ℂ_[p]).comp ι.toRingHom
-noncomputable abbrev inducedPrime [PadicIso p] (σ : E →+* ℂ) := placeOfEmb (ιℓ.toRingHom.comp σ)
+abbrev complexToCp (ι : ℂ ≃+* PadicAlgCl p) := (algebraMap _ ℂ_[p]).comp ι.toRingHom
+abbrev inducedPrime [PadicIso p] (σ : E →+* ℂ) := placeOfEmb (ιℓ.toRingHom.comp σ)
 omit [CharZero F] in
 @[simp high] lemma natCast_mem_placeOfEmb : ↑p ∈ (placeOfEmb σ).1 := by simp [norm_p_lt_one]
 instance instFiniteDimensionalPadicSubtypeMemIntermediateFieldAdjoinRangeCoeRingHom_new
@@ -38,7 +39,7 @@ lemma exists_placeOfEmb_extension : ∃ φ : LocField (placeOfEmb σ) →+* F, C
   ⟨(algebraMap ..).comp (extendRingHom ⟨rfl⟩ D u), by have := D.eq ?_ this.norm (.rpow_const
     (p := c) continuous_norm (by grind)) <;> simp_all [extendRingHom, extend_eq, u.continuous,
     funext_iff, Valuation.IsEquiv, ← coe_le_coe, Real.rpow_le_rpow_iff]; fun_prop⟩
-noncomputable def adeleExtension := (exists_placeOfEmb_extension σ).choose.comp (evalAt _)
+def adeleExtension := (exists_placeOfEmb_extension σ).choose.comp (evalAt _)
 @[simp] lemma adeleExtension_algebraMap (x : E) : adeleExtension σ x = σ x :=
   (exists_placeOfEmb_extension σ).choose_spec.2.1 x
 @[fun_prop] lemma continuous_adeleExtension :
@@ -56,7 +57,7 @@ lemma adeleExtension_star : ∀ x, adeleExtension σ (star x) = adeleExtension (
   denseRange_algebraMap_finAdele.eq
 variable {E : Type*} [Field E] [CMType E] {F : Type _} [NormedField F] [IsUltrametricDist F]
   [CharZero F] in
-noncomputable abbrev weightEmbedding (ι : ℂ →+* F) v :=
+abbrev weightEmbedding (ι : ℂ →+* F) v :=
   (ι.comp (Φ v)).comp (starRingEnd E)
 lemma exists_openNormalSubgroup_apply_eq {Y X} [IsProGalois Γ k Ω] [TopologicalSpace Y]
   [CompactSpace Y]

@@ -1,17 +1,18 @@
 import Lib.PadicComparison.HodgeTate.HodgeTatePairs
+noncomputable section
 open AddCommGrpCat CategoryTheory HodgeTatePair Finset TotalH TensorProduct
 attribute [local simp] Functor.curryObj contractionPow H.smul_eq_push H.map H.push comp_assoc
   cup_comp_homClass_left
 variable {p k} [Field k] [EmbeddedInQpBar p k] {N N' : AbFunctor (CommAlg k)} {q h} (α :
   N' ⟶ N) (x : HodgeH N q) {n}
 abbrev PairH N := TotalH (pairAlg ⋙ N) scalarCoeff
-noncomputable def hodgeTateMap (h : ℕ) : HodgeH N q →ₗ[k] PairH N :=
+def hodgeTateMap (h : ℕ) : HodgeH N q →ₗ[k] PairH N :=
   ⟨⟨((Comparison.restrict toHodgeTest _).pull (Functor.whiskerRight
   toSqZero N) q · |>.toTotalH.comp (contractionPow h)), by simp⟩, by simp [← comp_smul,
   ← act_comp_contractionPow, comp_assoc_of_eq, of_comp_homClass, Comparison.pull]⟩
-noncomputable def PairH.map : PairH N →ₗ[k] PairH N' :=
+def PairH.map : PairH N →ₗ[k] PairH N' :=
   ⟨(pullbackAlong (pairAlg.whiskerLeft α)).toAddHom, comp_smul⟩
-noncomputable def restrictToPairs : H (genericOver ⋙ N) genericCoeff n →ₗ[k] PairH N :=
+def restrictToPairs : H (genericOver ⋙ N) genericCoeff n →ₗ[k] PairH N :=
   ⟨⟨Abelian.Ext.toTotalH ∘ (Comparison.restrict toTest _).pull (Functor.whiskerRight toGeneric N)
   n, by simp⟩, by simp [smul_eq_comp, of_comp_homClass, Comparison.pull]; bound⟩
 lemma restrictToPairs_map x : restrictToPairs (.map _ (genericOver.whiskerLeft α) n x) = .map α
@@ -28,7 +29,7 @@ lemma hodgeTateMap_scale t (x : HodgeH N q) : hodgeTateMap h (.scale t x) =
   simp [hodgeTateMap, comp_assoc_of_eq, of_comp_homClass, Comparison.pull]; rfl
 variable {a b} [HasFlatValues N] {M L : AbFunctor HodgeTatePair} [HasFlatValues M] (x :
   HodgeH N a) (y : HodgeH N' b) (e : b + a = n)
-noncomputable def HodgeTatePair.cross (y : TotalH L scalarCoeff) :
+def HodgeTatePair.cross (y : TotalH L scalarCoeff) :
   TotalH M scalarCoeff →ₗ[k] TotalH (abTensor M L) scalarCoeff := ⟨⟨(·.cup y |>.comp (.homClass
   (toTest.whiskerLeft (PadicTest.genericAlg ⋙ forget₂ ..).mulPairing))), by simp [TotalH.cup]⟩,
   by simp [smul_eq_comp]; intros; repeat erw [← homClass_comp]

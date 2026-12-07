@@ -2,6 +2,7 @@ import New.Exchange.ExchangeTheorem
 import New.Exchange.CharacterLiftNorm
 import New.Rows.LineArithmetic
 import New.Seesaw.PairTensorData
+noncomputable section
 open Circle Complex Finset Fintype LValueData Parameters LevelPlaces
 variable {P D} (ϑ : D.TameChar) {p : @Data.Pair P D}
 def Data.TameChar.IsIntegralMeasure (F : D.TameChar → ℂ) :=
@@ -19,9 +20,9 @@ lemma Data.TameChar.IsIntegralMeasure.norm_apply_one_le {F l} [Fact l.Prime]
 namespace Data.Pair
 instance {l} [D.HasLogUpper D.t l] : D.HasLogUpper p.z l := D.hasLogUpper_of_le p.7.2
 variable {n} [Fintype n] (H : p.HasLiftRank n) (ϑ : D.TameChar) (s : ℤˣ)
-noncomputable def pointDatum := P.vacuumScale D.s ^ card (n × Unit) • vacuumDatum (stdSpace ..)
+def pointDatum := P.vacuumScale D.s ^ card (n × Unit) • vacuumDatum (stdSpace ..)
   (stdSpace ..) _ (lValueData H ϑ).auxPair.levelIndicator
-noncomputable abbrev pointKernel :=
+abbrev pointKernel :=
   (lValueData H ϑ).kernelValue (star ↑D.piG * P.jetScale D.s) (pointDatum H ϑ)
 lemma trivialLift_apply h : trivialLift H ϑ h = ∑ c : StdClasses (n :=
   Unit) D.chosenLevel × TwistGL _ Unit, pointKernel H ϑ (c.1.out * (D.levelPlaces ϑ).twistLift c.2)
@@ -52,7 +53,7 @@ lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let 
     ← mul_classSum, trivialLift_apply, TameChar.pow, kernelValue, pairWeil_apply,
     rankTwist, ↓map_div]
   congr with; congr with; ring!⟩
-attribute [local simp] intAlgPart denomBound finite_isChosen twist_one_spec Finset.prod_eq_zero_iff
+attribute [local simp] intAlgPart denomBound finite_isChosen twist_one_spec prod_eq_zero_iff
   NeZero.ne mul_div_mul_left
 lemma intAlgPart_eq_mul_L : ∃ A ≠ 0, ∀ ϑ, intAlgPart H ϑ =
   A * (p.ν * ϑ.toAutChar)⁻¹.L ({w | D.IsChosen w} ∪ ϑ.Q) p.z := by

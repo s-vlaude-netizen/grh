@@ -55,7 +55,7 @@ lemma eventually_exists_isLatticeIn {r :
   [CompactSpace G] (hr : Continuous r) : ∀ᶠ O in atTop, ∃ u, IsLatticeIn (O := O) r u := by
   choose c z e hm using exists_auerbach (Pi.basisFun ..) (fun x : Σ _, G ↦ .proj x.1 ∘ₗ
     (r x.2).1.toLin') (fun _ h ↦ funext (by simpa using h ⟨·, 1⟩)) (.id _) (by simp; fun_prop)
-  let s := (MulAut.conj (mkOfMulEqOne _ (of z)ᵀ (.trans (Matrix.ext (congr($(e ·) <| z ·).symm))
+  let s := (MulAut.conj (mkOfMulEqOne _ (of z)ᵀ (.trans (ext (congr($(e ·) <| z ·).symm))
     z.toMatrix_self))).toMonoidHom.comp r
   have hn g p : ‖s g (fst p) p.2‖ ≤ 1 := by simpa using! hm ⟨_, _ * g⟩ _
   have hs p : Continuous (s · (fst p) p.2) := by simp [s]; fun_prop

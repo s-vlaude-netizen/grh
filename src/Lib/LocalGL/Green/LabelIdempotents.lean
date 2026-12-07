@@ -1,6 +1,7 @@
 import Lib.LocalGL.Shintani.LabelCharacters
+noncomputable section
 open Nat Finite Function Hall Matrix Polynomial
-noncomputable def scaleRootsEquiv {k} [Field k] (a : kˣ) : k[X] ≃* k[X] := by
+def scaleRootsEquiv {k} [Field k] (a : kˣ) : k[X] ≃* k[X] := by
   use! (·.scaleRoots a), (·.scaleRoots a⁻¹) <;>
     simp_intro _ [← scaleRoots_mul, mul_scaleRoots_of_noZeroDivisors]
 variable {k K : Type _} {r : ℕ} [Field k] [Finite k] [Field K] {c : k[X]}
@@ -10,7 +11,7 @@ lemma IsLabel.scaleRoots (a : kˣ) (hc : IsLabel r c) :
     (hc.2.1 x ((map_dvd_iff (scaleRootsEquiv a)).1 (by simpa))).map _
 lemma frobenius_conj_pow_injOn {ξ : K} {e l} a (h3 : 9 ∣ .card k - 1) (h :
   IsPrimitiveRoot ξ (.card k ^ 3 ^ (e +
-  1) - 1)) (hl : Nat.Prime l) : (Set.Iio (3 ^ (e + 1))).InjOn ((ξ ^ l ^ a) ^ .card k ^ ·) := by
+  1) - 1)) (hl : Prime l) : (Set.Iio (3 ^ (e + 1))).InjOn ((ξ ^ l ^ a) ^ .card k ^ ·) := by
   obtain ⟨o, u, s, hy⟩ := @one_lt_card k _ _, h.1, h3.trans (sub_one_dvd_pow_sub_one _ (3 ^ e))
   convert @minimalPeriod_eq_prime_pow _ (· ^ Nat.card k) (ξ ^ l ^ a) 3 e _ ?_ ?_ ▸
     iterate_injOn_Iio_minimalPeriod <;> simp_all [IsPeriodicPt, IsFixedPt, succ_le_iff,
@@ -24,7 +25,7 @@ lemma labelChar_mul_det [Algebra k K] {n} [Fintype n] {T} [IsFaithfulMulChar K T
   erw [← thetaChar_charName T, RingHom.map_det, det_eq_prod_roots_charpoly, charpoly_map,
     ← charpoly_toLin', ← charpoly_simClassOf]
   exact ((hc.induction_irreducible_mul K (by simp_all [simClassOf_eq_of_dim_zero]) fun P _ _ _ _ i o
-    h _ ↦ congrFun (Hall.ext fun _ _ ↦ by
+    h _ ↦ congrFun (ext fun _ _ ↦ by
     have := i.map (scaleRootsEquiv (charName T χ))
     simp_all [map_mul, scaleRootsEquiv, Monic.def, mul_simClassOf, Finset.sum_mul]; congr with W
     simp [*, greenTau_eq _ _ (scaleRoots_aeval_eq_zero h), greenTau_eq i _ h,
@@ -68,7 +69,7 @@ lemma reflectionSum_mul_labelIdem {c : Polynomial k} {χ} (hχ : ¬c.IsRoot
   ext; simp_all [sum_ite, ← sum_subtype_eq_sum_filter, ← (h.isIrrChar_labelChar _).1.apply_inv,
     mul_assoc, ← mul_sum]
   convert! Or.inr (this _)
-  simpa [classInner, mul_comm (labelChar _ c _), hd, ← χ.star_apply', Hall.evalGL,
+  simpa [classInner, mul_comm (labelChar _ c _), hd, ← χ.star_apply', evalGL,
     ← blockAverage_simClassOf, ↓rankInner_eq_classInner_simClassOf,
     ↓LinearMap.det_eq_sign_charpoly_coeff, finMean_equiv (.ofBijective (uncurry fun g x ↦ (⟨.mk'' _
     ((hd _).1 ▸ .map _ (by simp)), E.symm (Units.val g - 1, x), rfl⟩ : N)) ⟨by simp_all [Injective,
@@ -77,7 +78,7 @@ lemma reflectionSum_mul_labelIdem {c : Polynomial k} {χ} (hχ : ¬c.IsRoot
     congrFun (Module.finrank_self k ▸ skew_detChar_labelChar_eq_zero _ h hχ :) _
 variable {k : ι → _} [∀ w, Field (k w)] [∀ w, Finite (k w)] (c : ∀ w, Polynomial (k w))
 variable (n) in
-noncomputable def tupleIdem := piTensorElem (labelIdem n <| c ·)
+def tupleIdem := piTensorElem (labelIdem n <| c ·)
 lemma isCentralProj_tupleIdem : IsCentralProj (tupleIdem n c) :=
   .piTensorElem (⟨labelIdem_orthogonal.1 <| c ·, by aesop⟩)
 lemma tupleIdem_orthogonal : OrthogonalIdempotents (tupleIdem (k := k) n) :=

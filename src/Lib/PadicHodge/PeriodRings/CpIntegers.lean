@@ -1,17 +1,18 @@
 import Lib.General.Algebra.AdicRingHomExt
 import Lib.General.Algebra.RingActions
 import Lib.ClassField.Places.ProfiniteGalois
+noncomputable section
 open Ideal Metric NeZero PadicComplex Perfection ValuationRing Valued UniformSpace.Completion
 attribute [-simp] IsUnit.dvd RCLike.norm_natCast
 variable {p : ℕ} [Fact p.Prime] {R R' : Type} [CommRing R] [CommRing R'] [Fact ¬IsUnit (p : R)]
   [Fact ¬IsUnit (p : R')] (f : R →+* R') (x : PreTilt R p)
-def tiltMap : PreTilt R p →+* PreTilt R' p := Perfection.map p (quotientMap _ f (by simp))
+def tiltMap : PreTilt R p →+* PreTilt R' p := map p (quotientMap _ f (by simp))
 lemma coeff_tiltMap {x : PreTilt R p} {n} {y : R} (h : y = coeff _ p n x) :
     f y = coeff _ p n (tiltMap f x) := .symm (congrArg _ h.symm)
 lemma tiltMap_id : tiltMap (.id R) x = x := congrArg (x.map p ·) Quotient.factor_eq
 lemma tiltMap_comp {R''} [CommRing R''] [Fact ¬IsUnit (p : R'')] f
     (g : R' →+* R'') (x : PreTilt R p) : tiltMap (g.comp f) x = tiltMap g (tiltMap f x) :=
-    Perfection.ext (by (repeat erw [coeff_map]); rcases coeff _ _ · x; rfl)
+    ext (by (repeat erw [coeff_map]); rcases coeff _ _ · x; rfl)
 lemma witt_hom_ext {b R} [CommRing b] [CharP b p] [PerfectRing b p] [CommRing R]
     [IsHausdorff (span {(p : R)}) R] {f g : _ →+* R} (h : ∀ x : b, f (WittVector.teichmuller p x) =
     g (.teichmuller p x)) : f = g := ringHom_ext_of_approx (⟨_, by simp [h], .trans
@@ -41,7 +42,7 @@ instance : IsDomain (PreTilt R p) := @NoZeroDivisors.to_isDomain _ _ (coeff _ p 
 instance : ValuationRing (PreTilt R p) := iff_dvd_total.2 ⟨by simp [← untilt_dvd_iff, dvd_total]⟩
 abbrev Gp (p : ℕ) [Fact p.Prime] := Gal(PadicAlgCl p/ℚ_[p])
 abbrev OC {p} [ThePrime p] := ↥𝓞_ℂ_[p]
-noncomputable abbrev intQpBar (p : ℕ) [Fact p.Prime] := (PadicAlgCl.valued p).v.valuationSubring
+abbrev intQpBar (p : ℕ) [Fact p.Prime] := (PadicAlgCl.valued p).v.valuationSubring
 @[simp] lemma mem_OC {x} : x ∈ 𝓞_ℂ_[p] ↔ ‖x‖ ≤ 1 := by simp [norm_eq_norm, Valuation.norm_def]; rfl
 lemma valuation_intQpBar_le_iff x y : intQpBar p x ≤ intQpBar p y ↔ ‖x‖ ≤ ‖y‖ :=
   v.isEquiv_valuation_valuationSubring.symm ..
@@ -56,7 +57,7 @@ instance : IsIsometricSMul (Gp p) ℂ_[p] := ⟨(isometry_smul _ · |>.completio
 instance : ContinuousSMul (Gp p) ℂ_[p] := ⟨continuous_prod_of_dense_continuous_lipschitzWith' _ 1
     denseRange_coe (isometry_smul _ · |>.lipschitz) (by
   simpa using! (isLocallyConstant_smul · |>.comp coe' |>.continuous))⟩
-noncomputable instance completionAction : MulSemiringAction (Gp p) ℂ_[p] :=
+instance completionAction : MulSemiringAction (Gp p) ℂ_[p] :=
   let f g := mapRingHom (MulSemiringAction.toRingHom ..) (continuous_const_smul g)
   ⟨(f · |>.map_one), (f · |>.map_mul)⟩
 @[simp] lemma norm_smul_Cp (g : Gp p) (x : ℂ_[p]) : ‖g • x‖ = ‖x‖ := by simpa using dist_smul g x 0
@@ -64,10 +65,10 @@ instance : UniformContinuousConstSMul ℤ_[p] (PadicAlgCl p) := ⟨(uniformConti
 variable {p : ℕ} [ThePrime p] (x y : OC)
 @[local simp] lemma OC.dvd_iff_norm_le : x ∣ y ↔ ‖y.1‖ ≤ ‖x.1‖ := by
   simp [norm_eq_norm, Valuation.norm_def, (PadicComplexInt.integers p).dvd_iff_le]
-noncomputable instance :
+instance :
     MulSemiringAction (Gp p) OC := (IsInvariantSubring.mk (by simp)).toMulSemiringAction
 @[simp] lemma OC.coe_smul (g : Gp p) (x : OC) : (g • x).1 = g • x := rfl
-noncomputable abbrev cyclotomicGp := cycChar (Γ := Gp p) (PadicAlgCl p) p
+abbrev cyclotomicGp := cycChar (Γ := Gp p) (PadicAlgCl p) p
 instance : Fact ¬IsUnit (p : OC) := ⟨by simp [isUnit_iff_dvd_one, norm_p_lt_one]⟩
 lemma OC.exists_dvd_pow {s t : OC} : ¬IsUnit s → t ≠ 0 → ∃ n, t ∣ s ^ n := by
   simp_all [isUnit_iff_dvd_one, exists_pow_lt_of_lt_one, le_iff_lt_or_eq, exists_or, or_imp]

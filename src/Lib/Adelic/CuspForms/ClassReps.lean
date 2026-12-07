@@ -1,5 +1,6 @@
 import Lib.GLn.SchurModule.WeightRepBasic
 import Lib.Adelic.Landherr.WeakApprox
+noncomputable section
 open NormedField Space IsUltrametricDist Matrix Function PolyRep
 variable {E n} [Field E] [CMType E] [Fintype n] {κ e p} [Fact p.Prime] (g d : Gf E n)
   (σ : E →+* ℂ_[p]) {k}
@@ -30,8 +31,8 @@ lemma weylGauge_sum_le : 0 ≤ C → (∀ a ∈ s, weylGauge κ e g (f a) ≤ C)
   weylGauge κ e g (∑ a ∈ s, f a) ≤ C := by
   simp_all [weylGauge, comp_def, ← s.sum_fn, mulVec_sum, norm_sum_le_of_forall_le_of_nonneg]
 def GaugeLe := ∀ g, weylGauge κ e (g * d) (φ.1 g) ≤ c
-noncomputable abbrev embValRing := (valuation.comap ιₚ).valuationSubring
-noncomputable def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) d := S.restrictScalars
+abbrev embValRing := (valuation.comap ιₚ).valuationSubring
+def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) d := S.restrictScalars
   embValRing ⊓ by use! .ofPred (GaugeLe d 1), ?_, ?_, fun a ↦ (weylGauge_smul .. |>.trans_le <|
   mul_le_one₀ a.2 ?_ <| · ·) <;> simp_all [GaugeLe, weylGauge, (norm_add_le_max ..).trans]
 lemma Kf_le_localLevel {S} : Kf E n ≤ localLevel n S := fun _ h w _ ↦ mem_Kf_iff.1 h w
@@ -57,17 +58,17 @@ lemma exists_reps_integralAbove (p : ℕ) [Fact p.Prime] : ∃ r : StdClasses K 
   (r c) = c) ∧ ∀ c, r c ∈ integralAbove n p := ⟨_, (·.eq_mk_iff_out.2 (DoubleCoset.rel_iff.2
   ⟨_, ⟨_, rfl⟩, 1, by aesop⟩) |>.symm), (exists_mul_mem_integralAbove p ·.out 1 |>.choose_spec.1)⟩
 variable [HasFiniteType stdRatPoints K] {κ e : _} {χ : K →* ℂ} [Fact (χ =ᶠ[nhds 1] 1)]
-noncomputable instance : Fintype (StdClasses K) := @.ofFinite _ HasFiniteType.finite_classes
+instance : Fintype (StdClasses K) := @.ofFinite _ HasFiniteType.finite_classes
 lemma weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
   IsOfFinOrder (χ k)) {p} [Fact p.Prime] [PadicPlace p] {x v g} : weylGauge κ e g
-  ((deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).1.1 g) ≤ weylGauge κ e x v := by
+  ((deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤ weylGauge κ e x v := by
   simp [deltaForm]; apply weylGauge_sum_le <;> intros; swap; split
   simp [weylGauge_smul, ← weylGauge_embFin x ‹_›⁻¹,
     ← weylGauge_mul (_ * x) (Kf_le_localLevel (hK.1 ‹_›)), mul_assoc]
   erw [(ιₚ.isOfFinOrder (hχ _)).norm_eq_one]
   repeat simp [weylGauge]
 lemma weylNormSq_deltaForm_le (hχ : ∀ k, IsOfFinOrder (χ k)) (σ : ℂ ≃+* ℂ) x v g :
-  weylNormSq (σ ∘ (deltaForm stdEmbFin (Space.weightRep κ e _) χ x v).1.1 g) ≤
+  weylNormSq (σ ∘ (deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤
   Nat.card (classAut stdEmbFin.range K x) ^ 2 * weylNormSq (σ ∘ v) := by
   rw [← Real.sqrt_le_sqrt_iff (by bound)]; simp [deltaForm]
   grw [sqrt_weylNormSq_sum_le, Finset.sum_le_card_nsmul]; simp; gcongr

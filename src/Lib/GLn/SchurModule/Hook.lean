@@ -24,7 +24,7 @@ lemma PolyRep.eval_rowSubst z y f : eval y (@rowSubst Φ R _ n n' _ z f) = eval 
     z _ x.1.2 a * y (⟨_, a⟩, x.2)) f := (aeval_bind₁ ..).trans (by simp)
 lemma schur_mulVec_weylEval (h : FitsRanks n n' κ) z y :
   (detPow R n (schurDetExp n n' κ)).eval y • schur κ z *ᵥ weylEval n κ y = weylEval n' κ fun x ↦
-  ∑ a, z _ x.1.2 a * y (⟨_, a⟩, x.2) := funext (by simpa [↓PolyRep.eval_rowSubst,
+  ∑ a, z _ x.1.2 a * y (⟨_, a⟩, x.2) := funext (by simpa [↓eval_rowSubst,
   mulVec_apply_eq_sum, mul_sum, mul_rotate'] using congr(eval y $(sum_schur_smul_nablaBasis h _ ·)))
 lemma schur_mulVec_weylEval_of_detExp_zero (h : FitsRanks n n' κ) (d :
   schurDetExp n n' κ = 0) z (y : _ → R) : schur κ z *ᵥ weylEval n κ y = weylEval n'

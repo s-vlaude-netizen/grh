@@ -31,7 +31,7 @@ lemma semichar_finiteImage : semichar (finiteImage γ) =
   (canonicalMultiplier B b (-realImage γ))⁻¹ := by refine eq_inv_of_mul_eq_one_right (.trans
   congr(exp ($(?_)) * psi₀ E $(?_)) (by simpa only [vecAtPoint_eq_adelicSum,
   OrthogonalSum.beta_equiv] using! (beta_vecAtPoint_eq_one (stdSpace ..) ((traceOne : E) • γ)
-  γ))) <;> simp [*, stdLattice.traceOneAdele, ↓riemannForm_def, ↓im_eq_sub_conj, -sub_im] <;> grind
+  γ))) <;> simp [*, traceOneAdele, ↓riemannForm_def, ↓im_eq_sub_conj, -sub_im] <;> grind
 lemma Space.exists_entireTheta_eq {d : E} (hd : ↑d ∈ Ô E) {N : ℕ} (h0 : N ≠ 0) (hN : d * star d =
   N) {S} (hS : Differentiable ℂ S) (h : ∀ γ, finiteImage γ ∈ stdLattice .. →
   normalizedShift B b (-realImage (star d • γ)) S = S) :

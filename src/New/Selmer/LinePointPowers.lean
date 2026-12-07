@@ -42,7 +42,7 @@ attribute [local simp] MulAction.compHom_smul_def mapRel linearCombination_apply
 lemma exists_sharp_fitting_poly {ℓ M q E n σ O₀ O} [NeZero ℓ] [Field E] [EmbeddedNumberField E]
   [Fintype n] [Fintype σ] [CommRing O₀] [CommRing O] [DVR O] [CharZero O] {ρ : Gal(Ω/E) →* Matrix n
   n O₀} e₀ (S : Finset (FinPlace E)) {h} (hh : ∀ j : σ, IsLocallyConstant (h j)) (hρ :
-  IsLocallyConstant (reduceModPow ℓ M ρ)) L y₀ : ∃ F, addVal O (MvPolynomial.eval y₀ F) ≤ length O
+  IsLocallyConstant (reduceModPow ℓ M ρ)) L y₀ : ∃ F, addVal O (eval y₀ F) ≤ length O
   (selmerModule (twistAtPoint (q := q) h y₀ e₀ ρ) S (mapRel e₀ '' L) (QuotSpan (ℓ ^ M : O))) ∧
   ∀ O' [CommRing O'] [DVR O'] e y, length O' (selmerModule (twistAtPoint h y (e.comp e₀) ρ) S
   (mapRel (e.comp e₀) '' L) (QuotSpan (ℓ ^ M : O'))) ≤ addVal O' (eval₂Hom e y F) := by

@@ -62,7 +62,7 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
   obtain ⟨t : GL _ (LocInt _), ht⟩ := mem_Kf_iff.1 (liftResidue g * b).2 (D.chosen i)
   erw [← mul_one g, ← hb, ← reduceFamily_liftResidue g, ← map_mul, show reduceFamily _ _ i =
     _ from reduceAt_eq_of_atPlace ht.symm, charpoly_map] at hi
-  constructor; erw [← ht.trans (c := Gf.atPlace _ _) (by simp [mem_trivialOn.1 k.2]), charpoly_map]
+  constructor; erw [← ht.trans (c := atPlace _ _) (by simp [mem_trivialOn.1 k.2]), charpoly_map]
   exact t.1.charpoly_monic |> fun m ↦
     m.irreducible_iff_irreducible_map_fraction_map.1 (m.irreducible_of_irreducible_map _ _ hi)
 lemma det_heckeOnGood_eq p : (D.heckeOnGood V p).det = (D.heckeOnGood V' p).det := by

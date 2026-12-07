@@ -31,7 +31,7 @@ def HodgeTatePair.toTest : HodgeTatePair ⥤ PadicTest := .mk test (·.1)
 def HodgeTatePair.toHodgeTest : HodgeTatePair ⥤ HodgeTest k := by refine ⟨(⟨·.GenericRing, _⟩),
   (⟨_, .snd .. ∘ₛₗ ·.2⟩), ?_, ?_⟩ <;> intros <;> apply HodgeTest.hom_ext <;> aesop
 abbrev HodgeTatePair.PairRing :=
-  (thickeningOver.proj X.test).1.pullback (TrivSqZeroExt.fstHom k _ (Fin X.rank → X.GenericRing))
+  (proj X.test).1.pullback (TrivSqZeroExt.fstHom k _ (Fin X.rank → X.GenericRing))
 def HodgeTatePair.pairAlg :
   HodgeTatePair ⥤ CommAlg k := by refine ⟨(.of k ·.PairRing), @fun X _ f ↦ CommAlgCat.ofHom (by
   have e (x : X.PairRing) := x.2 ▸ thickeningOver.proj.naturality_apply f.1 x.1.1
@@ -51,13 +51,13 @@ instance HodgeTatePair.instActF : CoeffAction k scalarCoeff :=
   ⟨.comp ⟨(restrictAlong _).mapEnd _, rfl, by tauto⟩ CoeffAction.act⟩
 attribute [local simp] Algebra.algebraMap_eq_smul_one mul_add
 def HodgeTatePair.contractionCocycle : Cocycle formCoeff formCoeff :=
-  ⟨(AddCommGrpCat.uliftFunctor.map <| ofHom <| contraction ·.2 |>.toAddMonoidHom), fun f
+  ⟨(uliftFunctor.map <| ofHom <| contraction ·.2 |>.toAddMonoidHom), fun f
   g ↦ have h x : contraction _ x = exteriorMapSnd g.2 (contraction _ x) +
     contraction _ (exteriorMapSnd f.2 x) ∧ exteriorMapSnd (f ≫ g).2 x = exteriorMapSnd g.2
         (exteriorMapSnd f.2 x) := by induction x using left_induction <;> simp_all <;> module
   ext (congrArg _ <| h ·.1 |>.1)⟩
 def HodgeTatePair.contractionPow : ℕ → TotalH formCoeff scalarCoeff
-  | 0 => .homClass ⟨fun X ↦ AddCommGrpCat.uliftFunctor.map (ofHom (@algebraMapInv _ _ (_ →
+  | 0 => .homClass ⟨fun X ↦ uliftFunctor.map (ofHom (@algebraMapInv _ _ (_ →
     X.GenericRing) ..).toAddMonoidHom), fun _ _ f ↦ ext (congr(⟨$(algebraMapInv_exteriorMap
     (toHodgeTest.map f).2 ·.1)⟩))⟩ | h + 1 => .comp contractionCocycle.cohomClass (contractionPow h)
 abbrev HodgeTatePair.wedgePairing : abTensor formCoeff formCoeff ⟶ formCoeff :=

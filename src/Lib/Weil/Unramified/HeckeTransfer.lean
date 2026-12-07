@@ -39,7 +39,7 @@ lemma sum_heckePolyCoeff_smul_pairWeil X : let N d c :=
     b ((1, atSplit hw (basicCosetRep U)⁻¹), 1, 1) f = N (card n) (b.frobValue m w) := by
   nth_rw 2 3 [← hf]
   simp (disch := simp [*]) only [← name_boxIndicator, pairWeil_name_on, smul_name,
-    ← _root_.sum_apply, ← map_sum, ← coe_singleton, detOn_eq_prod, frobValue, AutChar.spaceChar]
+    ← _root_.sum_apply, ← map_sum, ← coe_singleton, detOn_eq_prod, frobValue, spaceChar]
   constructor <;> congr with <;> simp [*, apply_locFullIdele, atUnif, ideleAbs_locFullIdele,
     charUnramifiedAt_upsilon, norm_locField_eq_q_zpow, basicCosetRep_spec, (basicCosetRep_spec
     _).1.2, -coe_units_inv, Real.sqrt_eq_rpow, ← Real.rpow_pow_comm, mem_integralBox,

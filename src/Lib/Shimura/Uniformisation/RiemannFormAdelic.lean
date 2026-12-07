@@ -1,9 +1,10 @@
 import Lib.General.Geometry.LocalTerms
 import Lib.Shimura.AbelianScheme.ThetaFamily
 import Lib.Shimura.IntegralModel.NeatLevel
+noncomputable section
 open Matrix NumberField Module Fintype CategoryTheory AlgebraicGeometry Finset FourierTransform
 variable (E n) [Field E] [CMBase E] [Fintype.{0} n]
-abbrev BallBase := Fin (Fintype.card n - 1) → ℂ
+abbrev BallBase := Fin (card n - 1) → ℂ
 abbrev BallFibre := (ℂ × BallBase n) × ({v : InfinitePlace E // v ≠ v₀} → n → ℂ)
 variable {E n V V'} [FinComplexSpace V] [FinComplexSpace V'] {ℓ} {Q : RealVectors E n ≃L[ℝ] V} (h :
   IsPeriodMap ℓ Q)
@@ -16,10 +17,10 @@ lemma IsPeriodMap.ratConj_eq {J R} (p : IsPeriodMap J R) {z : GL n E} (F : V →
   F (Q w) = R (realVecAction z w)) : ratConj z ℓ = J :=
   (z.map _).mul_inv_eq_iff_eq_mul.2 (ext_iff_mulVec.2 fun u
   ↦ by simpa [k, ← p _, funext_iff] using congr((R.symm (F $(h (u · • 1))) · v₀)))
-@[simps! apply_apply] noncomputable def IsPeriodMap.complexMul : (InfinitePlace E → ℂ) →+* V →L[ℂ]
+@[simps! apply_apply] def IsPeriodMap.complexMul : (InfinitePlace E → ℂ) →+* V →L[ℂ]
   V := by use! fun c ↦ {Q.arrowCongr Q (c • 1) with map_smul' a := by simp [↓reindex_equiv Q, ← h _,
   ← Q.symm.injective.eq_iff, smul_re_im a, funext_iff, entrywise,
-  Finset.mul_sum, mul_left_comm]} <;> simp [mul_smul, DFunLike.ext_iff, add_smul]
+  mul_sum, mul_left_comm]} <;> simp [mul_smul, DFunLike.ext_iff, add_smul]
 omit h
 structure Model {E} [Field E] [CMBase E] n [Fintype n]
   d₀ [HasQuadSubfield d₀ E] 𝔑 ν (R : Subalgebra (𝓞 E) E) where
@@ -50,9 +51,9 @@ structure Model {E} [Field E] [CMBase E] n [Fintype n]
   congruence w : IsSafe 𝔑 w.1 → ∀ i (𝔭 : Set R), (∀ c ∈ w.1.1, algebraMap _ _ c ∈ 𝔭) →
     (∀ A, heckeIsogeny w A ∈ s i) → let r (A : Submodule _ (n → _)) := finrank (ResField w.1) A
     ∀ ⦃p f⦄ [Fact p.Prime], w.1.q = p ^ f → CongruenceRelation (fun A ↦ (-1) ^ r A * w.1.q ^
-      (r A).choose 2) 𝔭 p (fun A ↦ (Fintype.card n - r A) * f) (leg i <| heckeIsogeny w ·)
+      (r A).choose 2) 𝔭 p (fun A ↦ (card n - r A) * f) (leg i <| heckeIsogeny w ·)
 variable {E : _} [Field E] [CMBase E] (D : PEL E) {D' : PEL E} {β' : Matrix D'.Index D'.Index E}
-noncomputable def polarisationForm β := by apply LinearMap.mk₂ ℝ fun y z : RealVectors E D.Index ↦
+def polarisationForm β := by apply LinearMap.mk₂ ℝ fun y z : RealVectors E D.Index ↦
   ∑ v, 2 * (Φ v D.ξ * star (z · v) ⬝ᵥ .map β (Φ v) *ᵥ (y · v)).re <;> simp [entrywise, mul_sum,
   -sum_sub_distrib, ← sum_add_distrib] <;> grind
 structure PeriodMap (g : GL D.Index (𝔸f E)) ℓ V [FinComplexSpace V] where

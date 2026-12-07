@@ -66,13 +66,13 @@ lemma thickeningOver.mulMu_twist (t : c.GenericRing) : mulMu c t = mulMu (.twist
   simp [Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
   rw [(ker_thickeningProj_sq _).le (Ideal.pow_mem_pow (thetaGeneric_mu _) 2)]; simp; apply mul_assoc
 def twistGenericCoeff {p} [ThePrime p] (g : Gp p) :
-  PadicTest.twist g ⋙ genericCoeff ⟶ genericCoeff := .mk (ofHom <| .id <| ULift ·.GenericRing)
+  twist g ⋙ genericCoeff ⟶ genericCoeff := .mk (ofHom <| .id <| ULift ·.GenericRing)
 def HodgeTatePair.galTwist : HodgeTatePair ⥤ HodgeTatePair := .mk (⟨_, ·.rank⟩) fun f ↦
-  ⟨(PadicTest.twist g).map f.1, f.2⟩
+  ⟨(twist g).map f.1, f.2⟩
 def HodgeTatePair.twistForms : formCoeff ⟶ galTwist g ⋙ formCoeff := .mk fun X ↦
   ofHom (.id (ULift (ExteriorAlgebra X.test.GenericRing (_ → X.test.GenericRing))))
 lemma HodgeTatePair.contractionPow_galTwist h :
-  pullbackAlong (twistForms g) (TotalH.comp (.map (restrictAlong (galTwist g)) (contractionPow h))
+  pullbackAlong (twistForms g) (comp (.map (restrictAlong (galTwist g)) (contractionPow h))
   (.homClass (toTest.whiskerLeft (twistGenericCoeff g)))) = contractionPow h := by
   induction' h with _ H; erw [map_homClass, homClass_comp_homClass_comp, ← homClass_comp]; rfl
   rw [contractionPow, map_comp_assoc, Cocycle.map_cohomClass_restrict,

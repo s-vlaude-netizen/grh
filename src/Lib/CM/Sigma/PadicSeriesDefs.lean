@@ -1,8 +1,9 @@
 import Lib.CM.Sigma.CurveTheta
+noncomputable section
 open Complex Nat AnalyticAt ComplexConjugate Finset Function IsAppellHumbert PowerSeries Submodule
 variable {d} (C : CMLattice d) (x : ℕ × ℕ × ℕ) {f g : ℂ → ℂ} {p : ℕ} [Fact p.Prime] {σ : Type}
 @[simp] abbrev CMLattice.monomialDeg := x.1 + x.2.1 * 2 + x.2.2 * 3
-@[local simp] noncomputable def CMLattice.monomialSection :=
+@[local simp] def CMLattice.monomialSection :=
   C.θ ^ x.1 * ((C.σ ^ 2) ^ x.2.1 * C.phiThetaCube ^ x.2.2)
 @[fun_prop] lemma CMLattice.differentiable_monomialSection :
   Differentiable ℂ (C.monomialSection x) := by fun_prop [monomialSection, phiThetaCube]
@@ -53,16 +54,16 @@ attribute [fun_prop] Differentiable.analyticAt
 @[simp] lemma taylorAtZero_const c :
     (taylorAtZero fun _ ↦ c) = PowerSeries.C c := by ext ⟨⟩ <;> simp [iteratedDeriv_const]
 @[simp] lemma taylorAtZero_comp_mul a f : taylorAtZero (f <| a * ·) = rescale a (taylorAtZero f) :=
-  PowerSeries.ext fun n ↦ by induction n generalizing f <;> simp_all [iteratedDeriv_succ',
+  ext fun n ↦ by induction n generalizing f <;> simp_all [iteratedDeriv_succ',
   funext (deriv_comp_mul_left _ f), field, pow_add]
 lemma eq_of_taylorAtZero_eq : Differentiable ℂ f → Differentiable ℂ g → taylorAtZero f =
   taylorAtZero g → f = g := by
   simp_all [funext_iff, ← taylorSeries_eq_of_entire' 0, inv_mul_eq_div, ← coeff_taylorAtZero]
 @[simp] lemma taylorAtZero_add (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
   taylorAtZero (fun z ↦ f z + g z) = taylorAtZero f + taylorAtZero g :=
-  PowerSeries.ext (by simp [*, field, iteratedDeriv_fun_add, contDiffAt])
+  ext (by simp [*, field, iteratedDeriv_fun_add, contDiffAt])
 @[simp] lemma taylorAtZero_mul (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0) :
-    taylorAtZero (fun z ↦ f z * g z) = taylorAtZero f * taylorAtZero g := PowerSeries.ext (by
+    taylorAtZero (fun z ↦ f z * g z) = taylorAtZero f * taylorAtZero g := ext (by
   simp [*, coeff_mul, iteratedDeriv_fun_mul, contDiffAt, sum_div, Nat.antidiagonal_eq_image]
   grind [sum_congr, cast_choose, cast_ne_zero])
 @[simp] lemma taylorAtZero_eval (hf : AnalyticAt ℂ f 0) P : taylorAtZero (P.eval <| f ·) =
@@ -70,7 +71,7 @@ lemma eq_of_taylorAtZero_eq : Differentiable ℂ f → Differentiable ℂ g → 
   P := by apply @P.recOnHorner <;> simp +contextual (disch := fun_prop)
 @[simp] lemma taylorAtZero_pow (hf : AnalyticAt ℂ f 0) n :
     taylorAtZero (f · ^ n) = taylorAtZero f ^ n := by simpa using taylorAtZero_eval hf (.X ^ n)
-noncomputable abbrev valRingCp (p : ℕ) [Fact p.Prime] := NormedField.valuation (K := ℂ_[p]).integer
-noncomputable abbrev seriesToCp := MvPowerSeries.map (σ := σ) (valRingCp p).subtype
+abbrev valRingCp (p : ℕ) [Fact p.Prime] := NormedField.valuation (K := ℂ_[p]).integer
+abbrev seriesToCp := MvPowerSeries.map (σ := σ) (valRingCp p).subtype
 @[simp] lemma seriesToCp_smul (k : valRingCp p) f : @seriesToCp p _ σ (k • f) =
   k.1 • seriesToCp f := rfl

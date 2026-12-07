@@ -1,10 +1,11 @@
 import Lib.PadicHodge.WachKisin.KummerChart
+noncomputable section
 open Algebra Finset Submodule IntermediateField.algebraAdjoinAdjoin Lift.FrobGroup
 variable {p} [ThePrime p] [Γ : GroupOverGp p]
-noncomputable def Lift.phiInvToBdR a := (algebraMap _ BdR).comp
+def Lift.phiInvToBdR a := (algebraMap _ BdR).comp
     (MulSemiringAction.toRingHom _ Ainf (φ ^ a)⁻¹)
 variable [k : Lift.KummerChart Γ] {a : ℕ} {r : Ainf} {n : ℤ} (g : k.galMonoid) {x : BdR}
-noncomputable def Lift.KummerChart.valueField a := IntermediateField.adjoin (localFieldOf Γ')
+def Lift.KummerChart.valueField a := IntermediateField.adjoin (localFieldOf Γ')
     (.range fun x : k.bicommutant × k.S ↦ algebraMap _ _ x.1 * phiInvToBdR a x.2)
 attribute [-simp] LinearMap.map_smul_of_tower map_smul
 omit [Lift.KummerChart Γ] in
@@ -14,7 +15,7 @@ lemma Lift.smul_mem_hodgeFil [ThePrime a] {x} (g : Gp a) (h : x ∈ hodgeFil n) 
   g • x ∈ hodgeFil n := (mem_hodgeFil.1 h).choose_spec ▸ by simp [↓smul_mul', ↓smul_tUnit_zpow,
   smul_of_tower_mem, mem_hodgeFil]
 namespace Lift.KummerChart
-noncomputable instance : MulSemiringAction k.galMonoid BdR :=
+instance : MulSemiringAction k.galMonoid BdR :=
   .compHom _ ((toGp.comp snd).domRestrict _)
 instance : SMulDistribClass k.galMonoid Ainf BdR := ⟨fun ⟨_, γ, rfl⟩ ↦ smul_distrib_smul (toGp γ)⟩
 @[simp] lemma smul_phiInvToBdR : g • phiInvToBdR a r =

@@ -1,5 +1,6 @@
 import New.Selmer.FitTwists
 import New.Rows.LineCoordinates
+noncomputable section
 variable {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] {O : AuxPair E r n} {w}
   (hw : _ ≠ w) (hS : w ∉ O.places.conjClosure) {P} (D : Data P) (j :
   D.LiftIndex) {c : ℕ} [NeZero c] (ϑ : D.MFoldTwist)
@@ -14,14 +15,14 @@ lemma AuxPair.heckePolyOnForms_testValue_eq_zero [WeilData E] {y z} (h : O.Lifts
   simp [O.heckePolyOnForms_eq_smul _ _ (h w hw hS), testValue, rankDiff, *, Finset.prod_range_succ,
     add_assoc, field, AutChar.frobValue, HeckeChar.atUnif]
 namespace Data
-noncomputable abbrev nStar := D.f * (2 * D.t ^ 3)
+abbrev nStar := D.f * (2 * D.t ^ 3)
 lemma nStar_bounds : 2 * D.r ≤ D.b ∧ 300 * nStar D + D.t ≤ D.h₂ ∧ 0 < nStar D :=
   ⟨D.le_of_hasLogBound, D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound⟩
 variable {D}
-noncomputable def orderW c :=
+def orderW c :=
   ite (D.signsW j c = 1) (-1 - (untwistedAuxPair j).ord c : ℤ) ((untwistedAuxPair j).ord c)
-noncomputable abbrev conjHolWeight τ := (toHCParam (D.signsW j) (-D.paramW τ)).lowestKType
-noncomputable def kernelWeight τ := staircaseWeight D.SmallIndex (D.signsW j)
+abbrev conjHolWeight τ := (toHCParam (D.signsW j) (-D.paramW τ)).lowestKType
+def kernelWeight τ := staircaseWeight D.SmallIndex (D.signsW j)
   (untwistedAuxPair j).ord (Pi.single (-1) ((untwistedAuxPair j).colsMinus τ)) (-(D.m / 2 - j))
 attribute [local grind .] card_rowIndex auxPair orderW signsW rowParameter Fintype.card_fin
   Fintype.card_sum units_ne_neg_self
@@ -65,12 +66,12 @@ lemma isTameFor_twistedChi j (ϑ : D.Twist) :
     IsTameFor (D.𝔪 ϑ c) (twistedChi ϑ j) 0 (Modulus.charOfTamePart _ (D.liftTamePart ϑ j)) :=
   isTameFor_of_hasWeight _ (twistedChi_hasWeight ..) (omega_zpow_ne_one j (by grind))
 instance instNeZeroNatB₁ : NeZero D.b₁ := .of_pos D.nat_le_of_hasLogBound
-noncomputable abbrev gridLevelGen := D.piGBar ^ D.b₁
-noncomputable abbrev gridModulus := D.𝔪 ϑ D.b₁
+abbrev gridLevelGen := D.piGBar ^ D.b₁
+abbrev gridModulus := D.𝔪 ϑ D.b₁
 lemma gridModulus_one_ideal : (gridModulus 1).ideal = .span {D.gridLevelGen} :=
   D.ideal_untwistedModulus_eq_span ▸ by rfl'
-noncomputable abbrev triangleModulus z (ϑ : D.MFoldTwist) := D.𝔪 (cond z 1 ϑ :) (cond z D.b₁ 1)
-noncomputable abbrev reduceToTriangle z := Ideal.Quotient.factor
+abbrev triangleModulus z (ϑ : D.MFoldTwist) := D.𝔪 (cond z 1 ϑ :) (cond z D.b₁ 1)
+abbrev reduceToTriangle z := Ideal.Quotient.factor
     (z.rec (Ideal.mul_mono_left (Ideal.pow_le_pow_right NeZero.one_le)) (Ideal.mul_mono_right
     (by with_unfolding_all use Ideal.le_of_dvd (one_dvd _))) : (gridModulus ϑ).ideal ≤
   (triangleModulus z ϑ).ideal)

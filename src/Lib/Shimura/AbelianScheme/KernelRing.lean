@@ -15,9 +15,9 @@ class IsAbelianScheme extends AddObj A, Smooth A.hom, IsProper A.hom where
 variable {A B T X Y : Over S} [AddObj A] [AddObj B] {R : outParam _} [CommRing R] [ModuleObj R A]
   [ModuleObj R B] (c : R) (f : A ⟶ B)
 structure IsGroupBaseChange {B} [AddObj B] [ModuleObj R B] (p :
-  (CategoryTheory.Over.map b).obj B ⟶ A) where
+  (Over.map b).obj B ⟶ A) where
   isPullback : IsPullback p.left B.hom A.hom b
-  linear {U} : IsLinearMap R (@(CategoryTheory.Over.map b).map U _ · ≫ p)
+  linear {U} : IsLinearMap R (@(Over.map b).map U _ · ≫ p)
 abbrev IsAdditive := IsAddMonHom f
 class abbrev IsIsogeny := IsAddMonHom f, IsFinite f.left, Flat f.left, Surjective f.left
 class IsLinear extends IsAddMonHom f where smul_id_comp (c : R) : (c • 𝟙 A) ≫ f = c • f
@@ -44,7 +44,7 @@ instance {X Y S d} f g [@SmoothOfRelativeDimension d X S f] :
     @SmoothOfRelativeDimension d _ Y (Limits.pullback.snd f g) :=
   (smoothOfRelativeDimension_isStableUnderBaseChange d).1 (.of_hasPullback ..) ‹_›
 abbrev specOver R B [CommRing.{0} R] [CommRing B] [Algebra R B] :=
-  CategoryTheory.Over.mk (Spec.map (ofHom (algebraMap R B)))
+  Over.mk (Spec.map (ofHom (algebraMap R B)))
 @[simp] abbrev translation := 𝟙 A + toUnit A ≫ z
 instance : IsIso (translation z) := ⟨translation (-z), by simp⟩
 namespace Pic
@@ -71,7 +71,7 @@ lemma exists_isPullback_SpecMap {X Y} f [@IsAffineHom.{0} X Y f] {C} i :
     ∃ P φ j, IsPullback j (@Spec.map C P φ) f i := ⟨_, _, _, .of_iso_pullback
   ⟨by simp [Limits.pullback.condition]⟩ (Scheme.isoSpec _).symm rfl (Spec.map_preimage _).symm⟩
 lemma eq_zero_iff_factors_zero_section [AddObj B] : f = 0 ↔ ∃ l, l ≫ ζ[B].left = f.left :=
-  ⟨by aesop, fun ⟨l, e⟩ ↦ by ext; simp [CategoryTheory.Hom.zero_def, ← f.w, ← e]⟩
+  ⟨by aesop, fun ⟨l, e⟩ ↦ by ext; simp [Hom.zero_def, ← f.w, ← e]⟩
 variable [AddObj B] [IsSeparated B.hom]
 instance : IsClosedImmersion ζ[B].left := of_postcomp _ _ _ ‹_› (by simp; infer_instance)
 lemma exists_finite_kernel_ring (F : IsFinite f.left) : ∃ (S : CommAlgCat R) (ι : specOver R S ⟶ A),

@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.Base
+noncomputable section
 open IsLocalization Polynomial Ideal Padic
 @[simps! -fullyApplied] def frobPow {p B} [Fact (Nat.Prime p)] [CommRing B] (h : (p : B) = 0)
     (f : ℕ) : B →+* B := .mk' (powMonoidHom (p ^ f)) (by simp [add_pow_prime_pow_eq Fact.out, *])
@@ -43,8 +44,8 @@ class PadicPlace (p : outParam ℕ) [Fact p.Prime] where ιₚ : ℂ →+* ℂ_[
 export PadicPlace (ιₚ)
 variable {R} (N) [CommRing R] [AddCommGroup N] [Module R N] {π x y : R} {p n : ℕ} [Fact p.Prime] {F}
   [NormedField F] [PadicField F p] {S} [CommRing S]
-noncomputable instance : PadicField ℂ_[p] p where
-noncomputable instance : PadicField (PadicAlgCl p) p where
+instance : PadicField ℂ_[p] p where
+instance : PadicField (PadicAlgCl p) p where
 lemma norm_p_eq_inv : ‖(p : F)‖ = (↑p)⁻¹ := mod_cast (norm_algebraMap' ..).trans norm_p
 lemma norm_p_lt_one : ‖(p : F)‖ < 1 := by simp [norm_p_eq_inv, ← norm_p]
 lemma Nat.Coprime.norm_natCast_eq_one (h : p.Coprime n) F [NormedField F] [PadicField F p] :

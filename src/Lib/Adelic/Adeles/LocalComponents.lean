@@ -1,5 +1,6 @@
 import Lib.Adelic.Unitary.SpaceDefs
 import Lib.Adelic.Adeles.AdeleIdempotent
+noncomputable section
 open Filter Gf Matrix MonoidHom
 variable {E : Type*} [Field E] [NumberField E] {n : Type*} [Fintype n] (w : FinPlace E)
 lemma exists_congruenceGL_subset {s} (h : s ∈ nhds 1) : ∃ M ≠ 0, ∀ g ∈ congruenceGL (Ô E ∙ M.cast)
@@ -49,7 +50,7 @@ lemma Gf.mem_Kf_iff_of_supportedOn : g ∈ supportedOn n S →
 @[simp] lemma star_idem_conjClosure : star (idem S.conjClosure) =
   idem S.conjClosure := by simp [star_idem, S.union_comm]
 variable (n S) in
-noncomputable def Gf.componentOn : Gf E n →* Gf E n :=
+def Gf.componentOn : Gf E n →* Gf E n :=
   U.cutAt (idem_mul_self S.conjClosure) star_idem_conjClosure
 @[simp] lemma Gf.atPlace_componentOn : (componentOn n S g).atPlace w' =
   ite (w' ∈ S.conjClosure) (g.atPlace w') 1 := map_evalAt_cutGL ..
@@ -77,7 +78,7 @@ lemma range_atSplit : (atSplit hw).range = supportedOn n {w} := le_antisymm (by 
 @[fun_prop] lemma continuous_atSplit : Continuous (atSplit (n := n) hw) := .subtype_mk (by
   simp [Units.continuous_iff, locGL, Function.comp_def, -coe_units_inv]
   use ?_ <;> fun_prop) _
-noncomputable def atSplits := noncommPiCoprod (fun w : S ↦ atSplit (n := n) (w := w.1) (by grind))
+def atSplits := noncommPiCoprod (fun w : S ↦ atSplit (n := n) (w := w.1) (by grind))
     fun _ _ _ _ _ ↦
   commute_supportedOn_trivialOn (atSplit_mem_supportedOn _ _) (by simp (disch := grind))
 @[simp] lemma atPlace_atSplits g (w : S) : (atSplits (n := n) hS g).atPlace w = g w := by
