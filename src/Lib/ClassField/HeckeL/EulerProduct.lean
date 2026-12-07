@@ -72,7 +72,7 @@ lemma sum_inv_minFac_sq_le_finrank (u : Finset (FinPlace K)) : ∑ v ∈ u, (v.q
     exact sum_le_sum fun q _ ↦ mul_pos (ramificationIdx_pos ..) (inertiaDeg_pos ..)
   grw [sum_comp fun n ↦ (_ ^ 2)⁻¹, sum_le_sum fun n h ↦ nsmul_le_nsmul_left _ ((mem_image.1 h).rec
     fun v e ↦ by grw [card_le_card_of_injOn _ (fun w _ ↦ (IsDedekindDomain.coe_primesOverFinset
-    (v.under ℤ).3 _).ge ⟨w.2, ⟨Ideal.ext (by
+    (v.under ℤ).3 _).ge ⟨w.2, ⟨ext (by
     simp_all [Int.cast_mem_ideal_iff, ← fun v : FinPlace K ↦ (v.1.under
     ℤ).absNorm_pow_inertiaDeg v.1, (Nat.absNorm_under_prime _).pow_minFac (inertiaDeg_pos ..).ne'])
     ⟩⟩) asIdeal_injective.injOn, c (ne_bot _)]), ← smul_sum,

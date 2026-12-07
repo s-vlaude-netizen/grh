@@ -32,9 +32,9 @@ lemma section_eq_zero_of_torsion {R K g} [CommRing R] [IsLocalRing R] {B : Over 
     I.eq_bot_of_le_smul_of_le_jacobson_bot _ (hf (locallyOfFinitePresentation_left (h := by
     simp; infer_instance))) (((hI _).2 (eq_zero_iff_factors_zero_section.1
     (((by simpa [IsInfinitesimal, eq_zero_iff_factors_zero_section,
-    ← Spec.map_comp] using! (hI (Ideal.Quotient.mk I)) : IsInfinitesimal (CommRingCat.ofHom
+    ← Spec.map_comp] using! (hI (mk I)) : IsInfinitesimal (CommRingCat.ofHom
     (factor mul_le_left)) (toUnit (specOver ..) ≫ x)).nsmul_injective_and_eq_zero (h := ⟨by simp_all
-    [factor_surjective, eq_zero_iff_mem, ← map_mul, Ideal.Quotient.mk_surjective.forall,
+    [factor_surjective, eq_zero_iff_mem, ← map_mul, mk_surjective.forall,
     Ideal.mul_mem_mul]⟩) hd (toUnit _) m).1 (u.map (algebraMap ..)) (by simpa using _ ≫=
     e)))).trans_eq mk_ker) (by simp_all [eq_zero_iff_factors_zero_section, jacobson_eq_maximalIdeal,
     (le_maximalIdeal (RingHom.ker_ne_top (Spec.preimage s).hom)).trans'])] using hI (.id R)
@@ -104,7 +104,7 @@ lemma exists_holomorphic_chart (hd : SmoothOfRelativeDimension d A.hom) x :
   let c p := (G p - G (a x)).2
   have hc {p} := (by fun_prop : ContDiffAt ℂ ⊤ c p).analyticAt
   have hΦ : HasStrictFDerivAt (fun p ↦ (F p, c p)) (G : _ →L[ℂ] _) _ := .prodMk
-    (AnalyticAt.pi fun _ ↦ hE).hasStrictFDerivAt (G.hasStrictFDerivAt.sub_const _).snd
+    (pi fun _ ↦ hE).hasStrictFDerivAt (G.hasStrictFDerivAt.sub_const _).snd
   obtain ⟨H, I, S⟩ := hΦ.eventually_right_inverse.curry_nhds.self_of_nhds, landsIn_fromSpec hU,
     @P.aeval_val_surjective.forall
   choose! ψ hψ using fun p (h : F p = 0) ↦ ((fun h ↦
@@ -118,11 +118,11 @@ lemma exists_holomorphic_chart (hd : SmoothOfRelativeDimension d A.hom) x :
   exact sub_self (G _).2 ▸ ⟨c ∘ a, ψ ∘ hΦ.localInverse _ _ _ ∘ (0, ·), rfl, (hf _ 0 hx).1.mp (.mono
     (ha hx hΦ.eventually_left_inverse) fun y _ h ↦ ⟨by ext; apply point_eq_of_ofSection_eq hU <;>
     simp_all [h3 h], by fun_prop⟩), H.mono (by simp_all), .of_affine hU (H.mono (by simp_all)) (S.2
-    fun _ ↦ (hE.comp (((AnalyticAt.pi fun _ ↦ hE).prod hc).contDiffAt.to_localInverse hΦ.hasFDerivAt
+    fun _ ↦ (hE.comp (((pi fun _ ↦ hE).prod hc).contDiffAt.to_localInverse hΦ.hasFDerivAt
     (by simp)).analyticAt.curry_right).congr (H.mono (by simp_all [F]; tauto))),
     fun h H ↦ have t i := (H (isRegularOn_ofSection _) (by simp [*])).2
-    ⟨hc.comp (AnalyticAt.pi t), fun v k ↦
-      fderiv_comp _ hc.differentiableAt (AnalyticAt.pi t).differentiableAt ▸ by simp
+    ⟨hc.comp (pi t), fun v k ↦
+      fderiv_comp _ hc.differentiableAt (pi t).differentiableAt ▸ by simp
       [isFirstOrderConst_iff.1, ← Pi.zero_def, fderiv_pi, differentiableAt, *]⟩⟩
 lemma LineBundle.IsProjEmbedding.compactSpace_complexPoint (hN : N.IsProjEmbedding A.hom) :
   CompactSpace (ComplexPoint A) := by

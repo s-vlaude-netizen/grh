@@ -65,16 +65,16 @@ lemma IsShortSum.bind {n k w w' X} [Fintype X] {κ : _ → X → ℂ} {t} {Λ : 
 lemma card_matrix_le_tupleBound {p q} (h : p.2 ≤ (D.m, D.m)) (h' : q.2 ≤ (D.m, D.m)) :
     card (Matrix (D.NodeIndex p) (D.NodeIndex q) (gridModulus ϑ).ResRing) ≤ tupleBound ϑ := by
   erw [card_fun, card_fun, ← pow_mul, tupleBound, sq]
-  gcongr <;> apply_rules [Fintype.card_pos, card_gridIndex_le]
+  gcongr <;> apply_rules [card_pos, card_gridIndex_le]
 abbrev EndIndex := D.GridIndex z a D.m
 def endWeightData : let ι := D.EndIndex z; Σ' κ, Σ' e : ℕ → _, (∀ j,
     IsLiftWeight (ι j) (ι (j + 1)) κ (D.gridWeight z j (ι (j + 1))) (e j) ∧ D.gridWeight z j (ι j) =
     e (j + 1)) ∧ ∀ j ≤ D.m, IsHCParam κ (e j) (-D.gridParam z 0 j D.m) := by
   intro ι; have hp j h := D.paramsCorrespond_grid true z 0 j _ rfl h .refl
   have s :=
-    @strictMono_nat_of_lt_succ _ _ (Fintype.card <| ι ·) (by simp [ι, card_gridIndex, D.t_odd.pos])
+    @strictMono_nat_of_lt_succ _ _ (card <| ι ·) (by simp [ι, card_gridIndex, D.t_odd.pos])
   choose κ H using exists_isHCParam_of_le (e := D.gridWeight z 0 (ι 1)) (fun _ ↦
-    (Set.range (Fintype.card <| ι ·)).indicator fun _ ↦ D.h - D.t - z.toNat)
+    (Set.range (card <| ι ·)).indicator fun _ ↦ D.h - D.t - z.toNat)
     (D.hasGap_gridParam · z 0 D.m |>.neg) (hp 0 D.nat_le_of_hasLogBound · |>.rec (by
     simp [IsMatchedPair, pairSign, gridSigns_eq_one]; grind-ring -linarith -ac -order))
   refine ⟨κ, _, (⟨·, Nat.rec (fun _ ↦ H.1) (by grind [IsHCParam.paramsCorrespond_iff,
@@ -90,8 +90,8 @@ lemma endLevel_le_principalLevel : endLevel ϑ₁ z b' ≤ principalLevel _ grid
   (((ite_le_sup ..).trans_eq (bot_sup_eq _) : nodeLevel .. ≤ _) k))
 def endKernel := have h := (endWeightData z).2.2.1 b'; thetaKernel h.1 (1 * P.jetScale D.s)
        (h.2 ▸ gridChar_hasWeight ϑ₁ ..) (gridChar_hasWeight ϑ₁ ..) (endLevel ϑ₁ z b')
-lemma boxes_endWeightData_le (h : j ≤ D.m) : Fintype.card (D.EndIndex z j) ≤ 2 * D.n D.m ∧
-  boxes (D.endWeightData z).1 (Fintype.card (D.EndIndex z j)) ≤ D.b₁ * D.r ^ 4 ∧ ∀ τ,
+lemma boxes_endWeightData_le (h : j ≤ D.m) : card (D.EndIndex z j) ≤ 2 * D.n D.m ∧
+  boxes (D.endWeightData z).1 (card (D.EndIndex z j)) ≤ D.b₁ * D.r ^ 4 ∧ ∀ τ,
   (D.endDetExp z j τ).natAbs ≤ ⌈20 * D.b⌉₊ := by
   have := boxes_le_of_isHCParam ((D.endWeightData z).2.2.2 j h) (by simpa using
     (D.abs_gridParam_le · h le_rfl))
@@ -107,7 +107,7 @@ instance isStd_gridSpace {z i} : (D.gridSpace 0 z i D.m).IsStd := by cases z <;>
 def endToAlgForm := (D.gridSpace 0 z 0 _).toAlgForm ((D.endWeightData z).2.2.2 0 zero_le)
 abbrev FixedByEndLevels (y : ∀ _, _) := ∀ z,
   D.endToAlgForm z (y z) ∈ levelSpace (algFormRep ..) (endLevel ϑ₁ ..)
-def endDatum j := P.vacuumScale D.s ^ Fintype.card (D.EndIndex z j.succ × D.EndIndex z j) •
+def endDatum j := P.vacuumScale D.s ^ card (D.EndIndex z j.succ × D.EndIndex z j) •
   vacuumDatum (stdSpace ..) (stdSpace ..) _ (Pi.single (S (rowEdge z j D.m)) 1)
 abbrev endChain j F := chain (endKernel ϑ z) (endDatum S z) j (D.endToAlgForm z F)
 def endPeriod (Λ : GridDatum ϑ) (y : ∀ _, _) := Λ fun S ↦ let c z := (endChain S z _ (y z)).1

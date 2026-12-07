@@ -1,18 +1,19 @@
 import Lib.Adelic.Adeles.FinitePlaceDensity
 import New.Filling.NearTerms
 import Lib.Adelic.CuspForms.RealConvolution
+noncomputable section
 namespace Filling
 open NumberField ENNReal Finset Fintype MeasureTheory Measure Real AddSubgroup Matrix ComplexOrder
   SemilocalField Complex
 variable {E} [Field E] [CMType E] {𝔰} (S : Filling E 𝔰) (T : Finset (FinPlace E))
-noncomputable def charOnPlaces : AddChar (LocProd T) ℂ :=
+def charOnPlaces : AddChar (LocProd T) ℂ :=
   S.selfDualChar.compAddMonoidHom (adeleOfLocal T)
 lemma charOnPlaces_evalPlaces {x} (h : x ∈ integralOff T) : S.charOnPlaces T (evalPlaces T x) =
   S.selfDualChar x := .symm (eq_of_div_eq_one (S.selfDualChar.map_sub_eq_div .. ▸
   S.selfDualChar_eq_one_of_mem _ ((sub_adeleOfLocal_mem_iff T).2 h)))
-noncomputable def frequencyGain (ξ : LocProd T) := √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O
+def frequencyGain (ξ : LocProd T) := √(genIndex ξ) ^ (𝔰.k - 𝔰.n ^ 7) / denomIndex O
   ξ ^ 6 * S.b ^ (𝔰.n ^ 9 * numInfPlaces E)
-noncomputable def ratPoint (l : _ → ℂ) t := (fun v ↦ l v * Φ v t, ratToPlaces T t)
+def ratPoint (l : _ → ℂ) t := (fun v ↦ l v * Φ v t, ratToPlaces T t)
 attribute [local simp] frameScaleSq ratPoint unitOrOne intVectors funext_iff wave IsUnit.map
   prod_eq_zero_iff entrywise pi_pos Prod.isUnit_iff Pi.isUnit_iff toAdele Units.val_inj padTuple
   selfDualChar stdAddChar mul_mem mul_sum

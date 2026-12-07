@@ -1,4 +1,5 @@
 import New.RealPlace.FloorKernels
+noncomputable section
 open ENNReal FI Fintype Level Matrix MeasureTheory Place ProbabilityTheory Set Size U
 attribute [-simp] conjTranspose_fromRows_eq_fromCols_conjTranspose
 attribute [local simp] AddChar.map_add_eq_mul IsHermUnit.conjTranspose_eq mulVec_neg
@@ -33,7 +34,7 @@ lemma Gauge.floorMassLe_one b {M} (e : Γ.HasFibreBound b (F.floorQuadric b) 7 M
   F.FloorMassLe b (M * ℙ (Γ.ofSize 11) ^ card ι) 1 := Γ.floorMassLe_of_chart (by simp) fun _ _ ↦
   ⟨1, by simpa [vecsOfSize, measurable_one, ← mem_univ_pi, volume_pi_pi, -mem_pi] using
   (setLIntegral_orthonormalPart_le e le_rfl measurable_one)⟩
-noncomputable abbrev Gauge.floorConst l := F.floorModulus l * P.c ^ card ι * Γ.Λ ^ (4600 * 𝔰.n)
+abbrev Gauge.floorConst l := F.floorModulus l * P.c ^ card ι * Γ.Λ ^ (4600 * 𝔰.n)
 attribute [-simp] InvMemClass.coe_inv Subgroup.coe_inv in
 lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g → ∫⁻ ν,
   Γ.positionsOfSize.indicator (F.floorWeight j g) (g⁻¹ * (ν * y))
@@ -64,7 +65,7 @@ lemma Gauge.lintegral_floorWeight_le (hj : j ≤ 𝔰.ϱ) g y : F.IsNear j g →
     star_g, -star_mulVec_dotProduct]
   simp [dotProduct, unipotentBelow_mulVec_apply (inv_mem a) o, j.2.le.trans]; ring
   repeat fun_prop
-noncomputable abbrev Gauge.globalConst := Γ.Λ ^ (10 ^ 6 * 𝔰.n ^ 3)
+abbrev Gauge.globalConst := Γ.Λ ^ (10 ^ 6 * 𝔰.n ^ 3)
 lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) (o :
   x ∈ F.positions) (n : j ≤ b) (k : (unitriGroup b).FixesLeft Φ ∧ ∀ g, ¬F.IsNear b g → Φ g = 0) (l :
   Measurable Φ) : ∫⁻ g, Φ g * F.invWeight j x (weylElem j p * g) ∂ascConv heisenbergMeasure j ∗ₘ ρ ≤

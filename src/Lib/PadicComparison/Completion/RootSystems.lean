@@ -81,7 +81,7 @@ omit [ThePrime p]
 lemma IsBijOnCompletion.of_dvd_sub_of_pow_dvd {C} [CommRing C] [Algebra S C] (κ : B →ₐ[S] C) (h :
   ∀ y, ∃ x, ↑p ∣ y - κ x) (k : ∀
   n x, (p : C) ^ n ∣ κ x → (p : B) ^ n ∣ x) : IsBijOnCompletion p κ.toLinearMap := by
-  use fun _ _ e ↦ AdicCompletion.ext fun n ↦ Injective.of_ker
+  use fun _ _ e ↦ ext fun n ↦ Injective.of_ker
     (κ.toLinearMap.reduceModIdeal (span {(p : S)} ^ n)) ?_ (congrArg (·.1 n) e),
     map_surjective_of_mkQ_comp_surjective ?_ <;> rintro ⟨⟩ <;> simp_all [quot_mk_eq_mk,
     Submodule.Quotient.eq, span_singleton_pow, mem_span_singleton, dvd_sub_comm]

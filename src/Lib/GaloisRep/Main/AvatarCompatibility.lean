@@ -81,7 +81,7 @@ lemma sphericalCompat_of_odd {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [
   let n T := ℓ * (T + w.q + S.sup FinPlace.q).factorial
   choose χ _ _ hμ G H L using fun {T} ↦ exists_quadratic_step E (n T) NeZero.out
   have hp {T} {v : FinPlace E} (h := by omega) : ↑(n T) ∈ v.1 :=
-    mem_of_dvd _ ((Nat.dvd_factorial v.one_lt_q.le h).mul_left ℓ).natCast (absNorm_mem _)
+    mem_of_dvd _ ((dvd_factorial v.one_lt_q.le h).mul_left ℓ).natCast (absNorm_mem _)
   choose F _ Z hs _ using fun {T} ↦
     exists_isWeakBaseChange_of_matching (hμ := @hμ T) ⟨_, hf⟩ isLocalMatching_empty ![] 0 _ rfl (by
     simp) nofun fun _ a _ ↦ trace_restrict_ne_zero one_ne_zero (he.1 congr($(·.le ⟨by simp, a⟩)))
@@ -131,7 +131,7 @@ lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Fie
       isOpenEmbedding_galois_restrict j (by tauto), hA.exists_above (L := QZChar.stepField χ)
     have k := (hA.split_completely a u rfl).1
     refine have T :=
-        local_clauses_of_retract 1 _ (by simp) (by tauto) c Filter.univ_mem ?_ (one_mul 1)
+        local_clauses_of_retract 1 _ (by simp) (by tauto) c univ_mem ?_ (one_mul 1)
       (this θ.baseChange hu (S u (k ▸ u.1.absNorm_mem)).star_ne).imp T.1 (.imp (T.2.1 (by simp))
         fun c s m l t ↦ (c (.ofRingEquiv (·.2 ⟨_, a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
         ⟨o, e, p⟩ ↦ ⟨_, by simp [v_localNorm (f := 1), *], (hu.localArtin_adeleNorm j).1 e,
@@ -157,16 +157,16 @@ lemma avatarCompatAt_of_stablyUnram {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Fie
     (eventually_notMem_star_notMem 1 {v}).mono (by grind [IsSphericalOff, isSplit_of_q_prime])⟩
   obtain ⟨hP, ⟨r, hr⟩, hS⟩ := hP.2.2 w hw (by aesop) (by aesop),
     sphericalCompat_of_odd odd_one w f.2 he
-  obtain ⟨⟨t, e⟩, ⟨a₁, b₁, c₁⟩, θ₁, h₁, H, D⟩ := by simpa [Polynomial.isMonicOfDegree_one_iff] using
+  obtain ⟨⟨t, e⟩, ⟨a₁, b₁, c₁⟩, θ₁, h₁, H, D⟩ := by simpa [isMonicOfDegree_one_iff] using
     (hP.isMonicOfDegree he.1), (hS hr hP.1 A hA).imp_left isGoodAt_iff.1,
     hr.exists_det_eq_avatar f.2 he
-  refine (local_clauses_twist A (by simp [← Matrix.ext_iff, by simpa using D])).elim fun T U ↦
+  refine (local_clauses_twist A (by simp [← ext_iff, by simpa using D])).elim fun T U ↦
     (avatarCompatAt_of_type_eq_zero (θ / θ₁) (fun σ h ↦ ?_) hA).imp (T a₁.1) (.imp (by
     convert U.2.1 b₁ ·; simp [jumps, Multiset.range, *]; lia) fun c ↦ ?_)
-  simp [h₁]; grind [Φ_eq_or σ, congr(inducedPrime $(NumberField.IsCMField.isConj_complexConj E
+  simp [h₁]; grind [Φ_eq_or σ, congr(inducedPrime $(IsCMField.isConj_complexConj E
     _)).trans (placeOfEmb_comp_star (ιℓ.toRingHom.comp _))]
   peel c with s m hm hs x v _ k
-  refine U.2.2 (.of_dvd ?_ (Polynomial.dvd_iff_isRoot (a :=
+  refine U.2.2 (.of_dvd ?_ (dvd_iff_isRoot (a :=
     ιℓ (θ₁.1.1 (locIdele w x))).2 (by simp))) k
   interval_cases m
   simpa [(H w hw x).1 v (hP.1 ⟨_, by simp [mem_intGL, mem_LocInt, v]⟩)] using a₁.2 _ (inv_mem hs)

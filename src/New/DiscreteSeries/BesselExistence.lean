@@ -1,6 +1,7 @@
 import Lib.General.Algebra.ZerosCostDegree
 import New.RealPlace.BesselOrthonormal
 import New.DiscreteSeries.TwoFactorSetup
+noncomputable section
 open Matrix
 class Frame (𝔰 : Shape) (ε :
   outParam _) extends SignFrame 𝔰.J₁ ε where mem_unitary : p.1 ∈ unitary _
@@ -13,17 +14,17 @@ structure Filling.IsBessel {𝔰 ε b f} [Frame 𝔰 ε] (B : BesselSystem 𝔰 
 open Fin Subgroup Complex ComplexConjugate Filling Finset IsHermInvolution MatMul MeasureTheory
   Norms.L2Operator
 variable (𝔰 : Shape)
-noncomputable def Shape.besselGraph : Subgroup (𝔰.G₁ × U (1 : Matrix 𝔰.κ _ ℂ)) := .ofDiv
+def Shape.besselGraph : Subgroup (𝔰.G₁ × U (1 : Matrix 𝔰.κ _ ℂ)) := .ofDiv
     {s | (embedH s.2)⁻¹ * s.1 ∈ besselU} ⟨1, by simp⟩ fun _ a t b ↦ by
   simpa [mul_assoc] using (besselS_le_normalizer_besselU
     (mem_unitriGroup_of_mem_floorGroup (toBesselH_mem t.2)) _).1 (mul_mem a (inv_mem b))
 instance : IsClosed (SetLike.coe 𝔰.besselGraph) :=
   (isClosed_of_entries_eq_one mem_besselU).preimage_of_continuous
 attribute [simp] ofDiv
-@[simps!] noncomputable def Shape.besselGraphChart :=
+@[simps!] def Shape.besselGraphChart :=
   (.mk ⟨fun q ↦ ⟨(embedH q.2 * q.1.1, q.2), by simp [besselGraph]⟩,
   fun s ↦ (⟨_, s.2⟩, s.1.2), by simp_intro _, by simp_intro _⟩ : besselU × _ ≃ₜ 𝔰.besselGraph)
-noncomputable def Shape.besselGraphMeasure := (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
+def Shape.besselGraphMeasure := (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
 instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure :=
   𝔰.besselGraphChart.2.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
 instance Shape.besselGraphMeasure_finiteOnCompacts :
@@ -47,7 +48,7 @@ lemma besselGraph_trace_mul_sub_eq_zero {M : Matrix _ _ ℂ} (h : M.BlockTriangu
   erw [← mul_inv_cancel_left _ s.1.1, ← mul_sub_one, ← mul_assoc]
   exact sum_eq_zero fun i _ ↦ sum_eq_zero fun j _ ↦ mul_eq_zero.2 ((lt_or_ge ..).imp (h.mul (by
     simp; lia) ·) (sub_eq_zero.2 ∘ mem_besselU.1 s.2 j i))
-noncomputable def besselPairHom (x : 𝔰.G₁) : 𝔰.besselGraph →* USign ε × @USign 𝔰.κ _ 1 :=
+def besselPairHom (x : 𝔰.G₁) : 𝔰.besselGraph →* USign ε × @USign 𝔰.κ _ 1 :=
   .domRestrict (.prodMap (.comp (frameEquiv (ε := ε)) (MulAut.conj x⁻¹).toMonoidHom)
   (inclusion (by simp [USign]))) _
 structure HasPeakAt {I} [Fintype I] (l : HCParam ε) rep W x P extends IsBesselFunction (I :=
@@ -146,7 +147,7 @@ lemma exists_isBesselFunction {𝔰 I ε} [Fintype I] [Frame 𝔰 ε] {x v A b l
     (by simp [gapThreshold]; norm_cast; lia), ofReal_norm, ← psiInFrame, ← nf])
   have iF y : Integrable _ _ := ⟨by fun_prop, (hb y).trans_lt (by finiteness)⟩
   have E s y := (integral_mul_right_eq_self (f (s.1.1 * y)) s⁻¹).symm.trans (.trans
-    (by simp [f, wave, simpleRootSum_mul, Filling.simpleRootSum_inv, mul_assoc, smul_smul,
+    (by simp [f, wave, simpleRootSum_mul, simpleRootSum_inv, mul_assoc, smul_smul,
     ← exp_add]; congr! 5; ring) ((wave _ • (besselValueRep rep s.1.2).1).integral_comp_comm (iF y)))
   erw [← le_ofReal_iff_toReal_le C0 (by bound), (congrArg _ (by simp [← hc, besselPairHom,
     laplaceIntegrand, f, wave, inner_smul_right, ← Unitary.star_eq_inv, star, adjoint_inner_right,

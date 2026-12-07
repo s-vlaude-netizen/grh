@@ -1,5 +1,6 @@
 import Lib.GaloisRep.Main.HeckeOperatorOfFunction
 import Lib.PadicHodge.Characters.LocalCharacters
+noncomputable section
 section
 attribute [-simp] Matrix.map_mul LaurentPolynomial.single_eq_C_mul_T LaurentPolynomial.T_pow
   det_classical
@@ -11,7 +12,7 @@ variable {k K N R S A : Type} [NormedField k] [Fintype N] [CommRing R] [CommRing
 attribute [local simp high] mvPolynomialX_mapMatrix_aeval Matrix.sum_apply coeff_X_mul' comp_def sq
   units_smul_def mul_assoc LaurentPolynomial.algebraMap_apply map_mul ofId
   Finsupp.weight_single isHomogeneous_C_mul_X IsHomogeneous.sum IsHomogeneous.mul
-noncomputable abbrev powMinor m a := (of (flip (uncurry <| y ^ @Fin.val m ·) ∘ a)).det
+abbrev powMinor m a := (of (flip (uncurry <| y ^ @Fin.val m ·) ∘ a)).det
 @[simp] lemma map_powMinor a (φ : R →ₐ[A] S) : φ (powMinor y m a) = powMinor (φ.mapMatrix y) m a :=
   by simp [powMinor, ↓← map_pow, φ.map_det]; rfl
 lemma FreeInts.inv_scalar_on_blocks {c} (he : FreeInts e) (hc : Surjective c) {x : GL N k} (hm : m ≤
@@ -90,7 +91,7 @@ lemma rank_eq_and_charpoly_eq [NeZero n] {E} [Field E] [NumberField E] [Algebra 
 end
 variable {E K₀ ℓ} [Field E] [EmbeddedNumberField E] [Field K₀] [NumberField K₀] [ThePrime ℓ]
 open Polynomial Units Fintype Matrix Metric Filter Submodule
-noncomputable def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E :=
+def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E :=
   ⟨(ω.1.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.1.2.toAdd <| ·.comp (algebraMap ..))),
   ω.2.1.preimage_of_continuous, fun x ↦ by
   simp [map_adeleNorm_principalIdele, ω.2.2]
@@ -121,7 +122,7 @@ lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) 
     (b t _))) fun h s hs ↦ V (c := ιℓ c) ((h s hs).of_dvd ⟨C _,
     by simp +contextual [Polynomial.ext_iff, c, apply_ite, pow_sub₀, field]⟩) (.of_dvd ⟨fun l ↦ by
     obtain := congr(algebraMap _ (PadicAlgCl ℓ) $(hs.cycChar_eq ℓ l)).symm, (p s hs).1
-    simp_all [Matrix.algebraMap_eq_diagonal, ν, Matrix.diagonal_pow, funext_iff],
+    simp_all [algebraMap_eq_diagonal, ν, diagonal_pow, funext_iff],
     @fun l h k hk ↦ ((p s hs).2 hk).elim fun o q ↦ (And.intro · ?_) (o.tate_twist d ?_)⟩
     ((C_mul_dvd (a := ↑w.q ^ d) (by simp)).2 dvd_rfl)))
   rotate_right 2
@@ -143,7 +144,7 @@ lemma exists_rep_span_diagonal {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
   let f' :=
     (reindexAlgEquiv _ (PadicAlgCl ℓ) (@finSigmaFinEquiv _ d)).toAlgHom.comp blockDiagonalAlgHom
   have ht i : (f' (piMatrixUnit i)).trace = 1 := by
-    simp_all [f', -coe_reindexAlgEquiv, Fintype.sum_eq_single i]
+    simp_all [f', -coe_reindexAlgEquiv, sum_eq_single i]
   choose B C e hB using exists_piMat_retract f f'
     (by simp_all [trace_of_idempotent, isIdempotentElem_map_piMatrixUnit]; grind)
   simp [trace] at ht a

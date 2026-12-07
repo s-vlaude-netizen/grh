@@ -144,7 +144,7 @@ lemma IsLabelledColumn.twist_avatar {J a e ψ b} (h : IsLabelledColumn O k J c S
     w ((h.labelled hy).of_dvd ?_) (by simpa using isLabelledAt_avatar hμ _ _ (hH _
     (isChosen_chosenPlace hc.1 i).1.not_star) (O.isConjApart_chosenPlace.2 i i) hy)
   by_cases c i = 0 <;> simp_all [aroots, map_scaleRoots, roots_scaleRoots, multiset_prod_comp,
-    Multiset.prod_dvd_prod_of_dvd, dvd_iff_isRoot]
+    prod_dvd_prod_of_dvd, dvd_iff_isRoot]
 lemma isLabelledColumn_of_hasProductLabel {d} (hc : IsApt O d ϑ) {κ f s H} (hf :
   f ∈ (stdSpace _ m).forms κ) (he : IsEigenform f H) (hR : Attached H R) (hK : ∀ v ∉ S \
   (placesDividing _ ℓ ∪ placesAboveG D), v ∉ (Set.range O.chosenPlace).conjClosure → f ∈ sphericalAt

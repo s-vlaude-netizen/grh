@@ -84,7 +84,7 @@ lemma Parameters.card_placeClass_eq d : #{v | @placeClass P s P.N₀ d v = 1} = 
   s := by simpa [card_infinitePlace_E, ne, placeClass, Subgroup.index_ker, Fintype.card_subtype,
   unitsMap_surjective, ↓MonoidHom.mem_ker] using! (P.placeClass d).ker.card_mul_index
 lemma Parameters.isPrimitiveRoot_zeta : IsPrimitiveRoot (P.ζ s) (P.N₁ s) :=
-  IsCyclotomicExtension.zeta_spec ..
+  zeta_spec ..
 lemma Parameters.phi_mul v v' x : Φ (v * v') x = Φ v (P.galOfPlace s v' x) := by simp [Φ]
 @[simp] lemma Parameters.star_ζ : star (P.ζ s) = (P.ζ s)⁻¹ := (Φ 1).injective (by
   simp [Complex.inv_eq_conj, (isPrimitiveRoot_zeta.map_of_injective (Φ _).injective).norm'_eq_one,

@@ -16,7 +16,7 @@ lemma eval₂_eq_zero_of_pos_pow {K A n} [Field K] [Ring A] {g : K →+* A} {α 
     _)).map (tprodMonoidHom K)).mem_nonZeroDivisors, (monic_prod_X_sub_C a univ).finite_quotient
   let ⟨p, m, z⟩ := (IsAlgebraic.of_finite K _).exists_nonzero_coeff_and_aeval_eq_zero y
   simp_rw [aeval_eq_sum_range, ← map_pow] at z
-  apply_fun lift (.mkPiAlgebraFin ..) ∘ₗ PiTensorProduct.map fun i ↦ .coprod .id (Algebra.linearMap
+  apply_fun lift (.mkPiAlgebraFin ..) ∘ₗ map fun i ↦ .coprod .id (Algebra.linearMap
     K Z) ∘ₗ .mulLeft K (S, -α i) ∘ₗ AlgHom.toLinearMap ⟨lift _ (aeval (T, a i)).1 (by simp [*, q,
     mem_span_singleton', aeval_prod_apply, eval_prod, Finset.prod_eq_zero (mem_univ i)]),
     aeval_C _⟩ at z

@@ -2,6 +2,7 @@ import New.RealPlace.LevelGauge
 import Lib.DiscreteSeries.Bruhat.ComplexFloorMeasure
 import New.Filling.StableCells
 import New.RealPlace.SobolevCell
+noncomputable section
 open Fin Sum Complex ComplexOrder ENNReal EuclideanSpace Filling Fintype Level Matrix MeasureTheory
   Metric ProbabilityTheory Real Set Shape Size WithLp Fin.NatCast MeasureTheory.Measure
   Norms.L2Operator
@@ -25,7 +26,7 @@ variable {𝔰 ρ s b} (hF : RealPlaceSizes 𝔰 ρ s b) {L : ℝ}
     [↓ae_map_iff, cellChart_mem, embedH_mem_floorGroup, prob_le_one, hF.k_eq]
   intro _ _ h; erw [(exists_toBesselH_eq h).choose_spec, ← map_dirac,
     ← map_mconv_monoidHom (toBesselH 𝔰 1), mconv_dirac, map_mul_right_eq_self]; fun_prop
-noncomputable def RealPlaceSizes.haarRatio :=
+def RealPlaceSizes.haarRatio :=
   (exists_eq_smul_haar volume hF.complexLevel.isMulRightInvariant_groupMeasure).choose
 lemma RealPlaceSizes.haarRatio_spec : (hF.haarRatio ≠ 0 ∧ hF.haarRatio ≠ ∞) ∧
   hF.complexLevel.groupMeasure = hF.haarRatio • ℙ ∧ (∀ f, Measurable f → besselU.FixesLeft f → ∫⁻ g,
@@ -68,7 +69,7 @@ lemma RealPlaceSizes.haarRatio_spec : (hF.haarRatio ≠ 0 ∧ hF.haarRatio ≠ �
     (unipotentOf_mem_besselU0 b)⟩).comp (measurePreserving_inv _)).lintegral_comp
   have e := by simpa using eg (.mk0 _ <| z ·)
   have Z γ (v : realFrameGram γ = realFrameGram (g c)) x y :
-    realFrameGram ((liftUnitri x)⁻¹ * γ * liftUnitri y) = (unitriMatrix x)ᴴ * Matrix.diagonal
+    realFrameGram ((liftUnitri x)⁻¹ * γ * liftUnitri y) = (unitriMatrix x)ᴴ * diagonal
     c * unitriMatrix y := by simp [↓frameGram_inv_mul_mul, ↓frameGram_weylElem_mul,
     realFrameGram_cellChart, cellChart_mem, liftUnitri_mem_besselU, ← init_def, *]
   have B x y := congr($((frameDisc_frameGram_besselU_mul (liftUnitri_mem_besselU x)
@@ -123,7 +124,7 @@ lemma exists_orthonormal_ker_lintegral_le {m ι : Type} [Fintype m] [Fintype ι]
   grw [k, ← c, ← D.card_le_univ]; simp
 lemma RealPlaceSizes.ten_le (hF : RealPlaceSizes 𝔰 ρ s b) : 4 ≤ ρ :=
   hF.eight_mul_r_le_rho.trans' (by simp; bound)
-noncomputable def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L := by rfl) :
+def RealPlaceSizes.gauge (hF : RealPlaceSizes 𝔰 ρ s b) (hρ : ρ ≤ L := by rfl) :
   Gauge hF.complexLevel := by
   obtain ⟨hk, _, h4⟩ := hF.k_eq, hF.eight_mul_r_le_rho, hF.ten_le.trans hρ
   refine ⟨⟨fun j ↦ {x | ‖x‖ ≤ L ^ j}, ?_, fun c k ↦ by

@@ -132,7 +132,7 @@ lemma IsFrameFor.unique w : IsFrameFor β x → IsFrameFor β' x → (β.map (Φ
     have ⟨s, q⟩ : ∃ s : ℚ, u.1.1 = s := ⟨_ * _, by
       simpa [← adeleCombination_repr b, adeleBasis, algebraMap_eq_smul_one, ← map_trace,
       ← smul_toAlgebra, ← eq_inv_smul_iff₀ a] using congr((adeleBasis b).repr (trace $e) k)⟩
-    cases (Matrix.map_injective (RingHom.injective _) (.trans (by aesop) e) : (s : E) • β = β')
+    cases (map_injective (RingHom.injective _) (.trans (by aesop) e) : (s : E) • β = β')
     simp [IsScalarFrame.eq_one_of_mem_levelGU (levelGU n (0 : 𝓞 E)).one_mem
       ⟨by simpa [← Complex.ofReal_ratCast, P.trace_pos] using P'.trace_pos, u, by aesop⟩]
 lemma IsSignedFrameFor.conj_eq_smul (h : IsSignedFrameFor x ℓ β) (h' :
@@ -183,7 +183,7 @@ lemma classAut_eq_bot {E : Type} [Field.{0} E] [CMType E] {w : ι → FinPlace E
   (2 * card n) ^ finrank ℚ E < ∏ i, (w i).q) {K} (hK : K ≤ levelOf w ⊥) g :
   classAut (stdSpace E n).Γf K g = ⊥ := bot_unique (by
   rintro _ ⟨⟨γ, rfl⟩, k⟩; obtain ⟨⟨hk, h⟩, _ : CMBase E⟩ := mem_levelOf.1 (hK k),
-    ⟨Classical.ofNonempty⟩
+    ⟨ofNonempty⟩
   simp [((isEmpty_or_nonempty n).rec (by subsingleton) fun _ ↦ Subtype.ext ((isSignedFrameFor_one
     g).eq_one_of_congr_large_norm (⨅ i, ker (reduceAt (w i))) (by simpa [← stdSpace_embFin]
     using mod_cast (isSignedFrameFor_one _).1) (stdSpace_embFin γ ▸ ⟨hk, (⟨_,

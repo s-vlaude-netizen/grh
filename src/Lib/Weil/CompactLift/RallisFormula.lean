@@ -8,8 +8,8 @@ seal Finset.univ Finset.sum Finset.prod
 open Set Fintype Matrix MeasureTheory NumberField Space Submodule
 variable {E n n' : Type} [Field E]
 lemma IsHCParam.paramsCorrespond_iff [NumberField E] [Fintype n] [Fintype n'] {κ : InfinitePlace E →
-  _} {l : NumberField.InfinitePlace E → n → ℤ} {l' : NumberField.InfinitePlace E → n' → ℤ} {ea eb
-  ec : NumberField.InfinitePlace E → ℤ} (h : IsHCParam κ ec l) (F : IsLiftWeight n n' κ eb ec) :
+  _} {l : InfinitePlace E → n → ℤ} {l' : InfinitePlace E → n' → ℤ} {ea eb
+  ec : InfinitePlace E → ℤ} (h : IsHCParam κ ec l) (F : IsLiftWeight n n' κ eb ec) :
   ParamsCorrespond (n := n) (n' := n') ea eb l l' 1 1 ↔ IsHCParam κ ea l' := by
   have z w p := (Finset.sum_subset (f :=
     κ w) (Finset.Ioc_subset_Ioo_right (a := p) F.2.1) (by grind [IsLiftWeight])).symm

@@ -1,4 +1,5 @@
 import Lib.CM.Sigma.SigmaFunction
+noncomputable section
 open Complex Filter Module NNReal QuotientAddGroup Set Submodule thetaSpace ZSpan
 variable {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {v : Valuation ℂ ℝ≥0} {B B' :
   LatticeForm L} (B : LatticeForm L)
@@ -7,8 +8,8 @@ def torsionPoints (L : Submodule ℤ V) := ((torsion' ℤ _ (nonZeroDivisors ℕ
 structure IsAmpleType (χ) extends isAppellHumbert : IsAppellHumbert B χ, isPosRiemann :
   IsPosRiemann B where finite_order : ∃ n ≠ 0, ∀ l ∈ L, χ l ^ n = 1
 variable (v)
-noncomputable def LatticeForm.sizeAt f (x : torsionPoints L) := v (B.thetaShift x f 0)
-noncomputable abbrev LatticeForm.thetaNorm (B : LatticeForm L) v f := iSup (B.sizeAt v f)
+def LatticeForm.sizeAt f (x : torsionPoints L) := v (B.thetaShift x f 0)
+abbrev LatticeForm.thetaNorm (B : LatticeForm L) v f := iSup (B.sizeAt v f)
 inductive LatticeForm.sizes : Set (torsionPoints L → ℝ≥0) | of_mem_thetaSpace {χ f} :
   IsAmpleType B χ → f ∈ B.thetaSpace χ → sizes (B.sizeAt v f)
 def HasMultiplicativeNorm L := ∀ ⦃B C : @LatticeForm V _ L⦄ ⦃φ ψ⦄, φ ∈ B.sizes v → ψ ∈ C.sizes v →

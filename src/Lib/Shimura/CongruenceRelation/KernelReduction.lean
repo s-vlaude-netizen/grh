@@ -1,4 +1,5 @@
 import Lib.Shimura.ThetaGroup.ComplexComparison
+noncomputable section
 open CategoryTheory AlgebraicGeometry TrivSqZeroExt DualNumber Algebra TensorProduct specOver Over
   Module
 attribute [-simp] TensorProduct.algebraMap_apply
@@ -15,7 +16,7 @@ lemma cartier K [Field.{0} K] [IsAlgClosed K] [CharZero K] [Algebra V K] [Faithf
   choose ρ hz using (reindex_equiv t).2.1.1 (h (t (inlAlgHom ..)) (t ((ofId ..).comp c))
     (t ((lift ⟨(ofId .., ε), by simp⟩).comp v)))
   obtain ⟨⟨n, y, e⟩, H, G⟩ := (IsArtinianRing.of_finite K _).exists_pow_succ_smul_dvd g 1,
-    map (fstHom ..) ≫= hz.trans (sub_add ..), specOver.map (μ.restrictScalars V) ≫= hz
+    map (fstHom ..) ≫= hz.trans (sub_add ..), map (μ.restrictScalars V) ≫= hz
   simp [t, μ, sub_eq_zero_of_eq, cancel_mono, map_bijective.1.eq_iff, AlgHom.ext_iff, *] at H G e
   simpa +zetaDelta [(by aesop : v = μ.comp ρ)] using (n.rec (by simp)
     fun n h s e ↦ by simpa [-nsmul_eq_mul] using h (n.succ •
@@ -28,14 +29,14 @@ lemma ker_factors_of_points [ValuativeArc V] [IsSeparated B.hom] (ψ : A ⟶ B) 
   l ≫ j = z.1 ≫ r := (exists_finite_kernel_ring ‹_›).elim fun _ ⟨ι, _, _, _, _, h⟩ ↦
   (h z o).elim fun z _ ↦ (exists_ideal_le_ker_iff_factors j (ι.1 ≫ r)).elim fun _ ⟨_, H⟩ ↦
   ((H (.id _)).1 fun _ s ↦ by_contra (cartier ℂ (mono_of_mono_left ι) (by aesop) · |>.choose_spec
-  ((H _).2 (hr (specOver.map _ ≫ ι) (finite_multiples.1 ((Set.finite_range _).subset fun _
+  ((H _).2 (hr (map _ ≫ ι) (finite_multiples.1 ((Set.finite_range _).subset fun _
   ⟨_, e⟩ ↦ map_bijective.2.exists.1 (h _ (by aesop)))) (by simp [*])) s))).imp' (z.1 ≫ ·) (by aesop)
 open Ideal CharP RingHom Pointwise CartesianMonoidalCategory NumberField Category Submodule
   CommRingCat Finset AddMonObj Fint Matrix
 lemma isGoodAt_ker_spec {E} [Field E] [CMBase E] {D : PEL E} {k} [Field k] {ρ : _ →+* k} (h :
   D.IsGoodAt (ker ρ)) : Fact (ringChar k).Prime ∧ (ker ρ ≠ ⊥ ∧ ∃ c, ρ c = 0 ∧ c ≠ 0 ∧ ∃ t,
-  t - 1 ∈ ker ρ ∧ t • ker ρ ≤ Ideal.span {c}) ∧ ∃ b : ℤ, ρ (D.β - b) = 0 ∧
-  IsCoprime (D.β - b) (Star.star D.β - b) ∧ Ideal.span {D.𝔑} ⊔ ker ρ * Ideal.span {↑(ringChar k),
+  t - 1 ∈ ker ρ ∧ t • ker ρ ≤ span {c}) ∧ ∃ b : ℤ, ρ (D.β - b) = 0 ∧
+  IsCoprime (D.β - b) (Star.star D.β - b) ∧ span {D.𝔑} ⊔ ker ρ * span {↑(ringChar k),
   Star.star D.β - b} = ⊤ := .imp_right (.imp_left fun h ↦ ⟨h, (IsDedekindDomain.exists_sup_span_eq
   (ker ρ).smul_le_right (mul_ne_zero h h)).imp fun _ e ↦ ⟨e.le (Ideal.mem_sup_right (by simp)),
   fun _ ↦ by simp_all [ker_ne_top], Submodule.exists_sub_one_mem_and_smul_le_of_fg_of_le_sup
@@ -46,9 +47,9 @@ variable {E} [Field E] [CMBase E] {D : PEL E} {V : ValuationSubring ℂ} {k} [Fi
   ThetaObject X _} (e : y.FullStructure) (ho : x.IsPullbackAlong (specMap φ) y) {C C'} [CommRing C]
   [Algebra k C] [CommRing C'] [Algebra k C'] (G : C →ₐ[k] C')
 variable (x C) in
-noncomputable abbrev placeTorsion :=
+abbrev placeTorsion :=
   torsionBySet (𝓞 E) (specOver k C ⟶ x.groupScheme) (ker x.baseHom)
-noncomputable def placeTorsionMap : placeTorsion x C →ₗ[𝓞 E] placeTorsion x C' :=
+def placeTorsionMap : placeTorsion x C →ₗ[𝓞 E] placeTorsion x C' :=
   ⟨⟨fun ⟨y, _⟩ ↦ ⟨specOver.map G ≫ y, by simp_all [← ModuleObj.comp_smul]⟩, by simp⟩, by simp⟩
 @[simp] lemma placeTorsionMap_comp {C''} [CommRing C''] [Algebra k C''] ψ (y : placeTorsion x C'') :
     placeTorsionMap (G.comp ψ) y = placeTorsionMap G (placeTorsionMap ψ y) :=
@@ -88,7 +89,7 @@ lemma exists_lie_line {R} [CommRing R] [IsLocalRing R] [Algebra R k] (x : ThetaO
     apply Q; simp [*]
     simpa [*, -Q, ↓T, smul_smul, sum_smul, map_smul, mul_comm (Y _)] using! (congr($(E₁
       c) · • a)), fun a ↦ Q _ _ ((map_comp_assoc ..).trans (by convert N 1 <;> ext <;> simp))
-    (by erw [J.tangentCoords_comp i (T.2 (N 1)) ((Over.map x).map (specOver.map _)) rfl]; simp [e]),
+    (by erw [J.tangentCoords_comp i (T.2 (N 1)) ((map x).map (specOver.map _)) rfl]; simp [e]),
     fun v h ↦ ⟨∑ j, ξ j • snd (tangentCoords z (p v) j), by apply Q <;> simp [M, h, ↓T, map_smul,
     apply_ite, smul_sum, by simpa using J.map_tangentCoords_eq_zero i (T.2 h),
     eq_add_of_sub_eq E₂, by simpa [hρ, ThetaObject.baseHom] using hb]⟩

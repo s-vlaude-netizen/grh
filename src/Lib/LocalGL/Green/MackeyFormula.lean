@@ -59,7 +59,7 @@ lemma simClassOf_endOnQuot (hp : ∀ x, p (g x) = g' (p x)) (W : StableSubspace 
   simClassOf_eq_of_equiv (quotEquivOfEq _ _ h ≪≫ₗ p.quotKerEquivOfSurjective s) (ind hp)
 lemma simClassOf_endOnSub (hp : ∀ x, p (g x) = g' (p x)) {U : StableSubspace g'} (i :
   Injective p) (h : p.range = U) : simClassOf U.endOnSub = simClassOf g :=
-  (simClassOf_eq_of_equiv (LinearEquiv.ofInjective p i ≪≫ₗ ofEq ..)).symm
+  (simClassOf_eq_of_equiv (ofInjective p i ≪≫ₗ ofEq ..)).symm
 def StableSubspace.comap (U : StableSubspace g') : StableSubspace g := ⟨.comap p U, by aesop⟩
 variable {f h : Hall k} (n) (F : Hall k) (H : Hall k)
 @[simp] lemma simClassOf_endOnSub_comap (i : p.ker = ⊥) (U : StableSubspace g') (h : U ≤ p.range) :
@@ -87,7 +87,7 @@ lemma simClassOf_eq_dualMap : simClassOf g = simClassOf g.dualMap := let ⟨_, _
     (E ≪≫ₗ piCongrRight (fun _ ↦ have L := (@exists_ker_toSpanSingleton_eq_annihilator
       _ _ _ _ _ (compHom _ (R := _ᵈᵐᵃ) (.toOpposite (.id k[X]) .all)) _ _)
     toDual ((mul k _).compr₂ L.choose) (.ofSeparatingLeft (ind fun q h ↦ mul_one q ▸
-      (forall_dual_apply_eq_zero_iff ..).1 (congr($(L.choose_spec.le (LinearMap.ext h)) · 1))))) ≪≫ₗ
+      (forall_dual_apply_eq_zero_iff ..).1 (congr($(L.choose_spec.le (ext h)) · 1))))) ≪≫ₗ
     lsum ..
     ≪≫ₗ E.dualMap) (by simp [toDual, DFunLike.ext_iff, E, ← AEval'.X_smul_of, -map_smul_of_tower])
 instance : CommRing (Hall k) := by

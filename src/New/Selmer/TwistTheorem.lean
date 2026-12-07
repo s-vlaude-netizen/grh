@@ -18,7 +18,7 @@ lemma exists_isPencil {O W} [CommRing O] [PadicIntegerRing O ℓ] {ρ : ∀ i, _
     ⟨1, (exists_isAnticyclotomicAt · ∅ S₀.finite_toSet (Subgroup.subset_normalClosure (by simpa))
     hW |>.imp fun P₀ ⟨_, _, A, _⟩ ↦ ⟨{P₀}, fun _ ↦ (A, 0), by constructor <;> simp_all [IsAuxiliary,
     isSplit_of_q_prime], by simp [(length_mono le_top).trans, u]⟩)⟩) fun a ϖ z hϖ ih ha ↦ ?_
-  obtain _ := NeZero.mk z, NeZero.mk hϖ.ne_zero, dvd_of_mul_left_dvd ha
+  obtain _ := mk z, mk hϖ.ne_zero, dvd_of_mul_left_dvd ha
   have F i J R : Finite (selmerModule ..) := let := IsTorsionBy.module (smul_quot_eq_zero_of_dvd ha)
     have ⟨_, _, _, _, _, H⟩ :=
       exists_corepresenting_coords _ (ρ i) ((h i).1.eventually_eq 1) (finite_toSet J) R

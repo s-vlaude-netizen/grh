@@ -1,6 +1,7 @@
 import Lib.Weil.CompactLift.RallisFormula
 import New.Seesaw.GradingsOfY
 import New.Selmer.FitTwists
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Fin AutChar Finset Fint Fintype Function Matrix AuxPair LevelPlaces Space Sum
 seal algFormCoeff
@@ -39,9 +40,9 @@ lemma AuxPair.levelIndicator_support_and_normSq : let F :=
     prod_pow, apply_ite, ← card_ResField, card_compl, -mem_compl, -mem_piFinset]; ring!
   repeat simp_all [levelIndicator, (O.levelModulus 1).matrix_ext_modulusResidue O.apart.1, e,
     mem_ite, ← ext_iff, funext_iff, mul_apply, inclMatrix, -elim_inl, -elim_inr]
-noncomputable def AuxPair.gramFactor : ℂ := stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) ^ 2
+def AuxPair.gramFactor : ℂ := stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) ^ 2
   * (∏ w, (O.twistPlace w).q) ^ (O.rankDiff * card r) / card (GL r (O.levelModulus 1).ResRing)
-noncomputable abbrev Data.rallisTerm j (V : Space _ _ s) (y' y : D.principalForms V) γ :=
+abbrev Data.rallisTerm j (V : Space _ _ s) (y' y : D.principalForms V) γ :=
   cosetTerm (card (D.Y 1)) (D.auxPair ϑ j).b (D.𝔪 ϑ 1).places.conjClosureᶜ y'.1 y γ / card
   (D.Y 1 × D.RowIndex → (D.𝔪 ϑ 1).ResRing)
 lemma Data.exists_isSphericalWith_iota p : ∃ F : _ → _, ∀ y ∈ D.eigenPart _ p,
@@ -97,7 +98,7 @@ open ComplexConjugate MeasureTheory Complex MulAction Subgroup
 attribute [-simp] Nat.card_eq_fintype_card mem_classAut
 variable {E n : _} [Field E] [CMType E] [WeilData E] [Fintype n] (X : LValueData E n)
 attribute [local simp] prod_eq_zero_iff card_ResField places_levelModulus classSum apply_eq_evalForm
-  AuxPair.rankDiff
+  rankDiff
 unseal univ in
 lemma LValueData.auxPair_lifts_trivialLift : X.auxPair.Lifts X.trivialLift 1 := fun _ hw h ↦ by
   have := hecke_transfer_of_equivariant (k :=

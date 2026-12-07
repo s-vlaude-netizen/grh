@@ -3,6 +3,7 @@ import New.Exchange.AlgebraicPartConjugates
 import New.Filling.DegreeBounds
 import New.Rows.MonomialCoefficientVector
 import New.Selmer.HeckeStableSubspaces
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open NumberField Multiset Data Int Fintype Real WeilData Data.Pair Additive Function Matrix Sum
 variable {P} {D : Data P}
@@ -17,22 +18,22 @@ lemma isRowType_auxPair {j} (hj : j ∈ D.LiftIndex) : IsRowType D D.r D.t fun �
     [rowParameter, units_natAbs, !(D.nat_lt_of_hasLogBound : 2 * D.h₂ ^ 2 + D.h₂ < D.w _ _)]
 def Data.eSign {P} (D : Data P) (s : ℤˣ) := ite (s = 1) D.m (D.m / 2)
 def Data.heckeCount {P} (D : Data P) := 7 * (D.m / 2) + D.k / 2
-noncomputable def Data.linePair {P : Parameters} {D : Data P} (j : D.LiftIndex) : Option ℤˣ →
+def Data.linePair {P : Parameters} {D : Data P} (j : D.LiftIndex) : Option ℤˣ →
   D.Pair := by
   let n := j + (D.t - 11 * D.m - 1) / 2
   refine' Option.rec (.mk _ (D.w j · - n) _ D.heckeCount (((D.mu₀_hasWeight j).mul_upsilonU1_pow
     n).of_weight_eq _) ..) fun s ↦ ⟨_ * _ ^ (s.1 * j), fun _ ↦ D.eSign s, _, D.eSign s, by
-    simpa using! (WeilData.hasWeight_upsilonU1_pow _).inv.mul (D.chi_hasWeight.zpow _), _, _, _, _⟩
+    simpa using! (hasWeight_upsilonU1_pow _).inv.mul (D.chi_hasWeight.zpow _), _, _, _, _⟩
   any_goals refine' fun v ↦ .trans (b := (D.w j v : ℝ)) (Nat.mono_cast _) _
   all_goals grind [heckeCount, eSign, omega_eq_one_of_not_isChosen, _root_.one_zpow, Pi.pow_apply,
     w_le_two_mul_b]
-noncomputable def Data.heckeValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏ i,
+def Data.heckeValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏ i,
     (lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) ((linePair j i).ν * ϑ.toAutChar ^ (i.getD 1).1)⁻¹
   (linePair j i).z : ℂ)
 namespace Data
 variable {P : _} {D : Data P}
-lemma exists_isFlat n [Fintype n] (hn : 4 ≤ Fintype.card n ∧ Fintype.card n ≤
-  D.t ∧ 2 ∣ Fintype.card n := by simp; grind) (χ : AutChar.tameChars D.finite_isChosen.toFinset) :
+lemma exists_isFlat n [Fintype n] (hn : 4 ≤ card n ∧ card n ≤
+  D.t ∧ 2 ∣ card n := by simp; grind) (χ : AutChar.tameChars D.finite_isChosen.toFinset) :
   ∃ p : D.Pair, (rankTwist p.ν n = χ.1.1 ∧ p.ψ = χ.1.2) ∧ p.IsFlat n := ⟨⟨_, _, _, Fintype.card
   n / 2, by simpa using! χ.2.1.mul (hasWeight_upsilonU1_pow _).inv, by simp_all [χ.2.2], by
     grind, fun _ ↦ le_rfl, fun _ ↦
@@ -49,16 +50,16 @@ lemma heightLe_norm_trivialLift_sq {j p} (H : @IsRankOne P D p j) :
   simp [h, Pair.intAlgPart, twist_one_spec, denomBound, log_mul, log_div, NeZero.ne, jetSize] at *
   rename_i a b _; obtain ⟨⟨_, _, _, _⟩, _, _, -, _⟩ := And.intro a b; simp only [e]
   linarith [(D.le_of_hasLogBound :
-    Real.log D.chosenGroupOrder + D.f * (8 * q.z * Real.log D.gProd + 8) ≤ D.B₀)]
+    log D.chosenGroupOrder + D.f * (8 * q.z * log D.gProd + 8) ≤ D.B₀)]
 end Data
-attribute [local simp] Data.regroupEquiv Data.negIndex Data.detRows
+attribute [local simp] regroupEquiv negIndex detRows
 lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C, ∃ c : D.Twist → ℂ,
   ∀ ϑ, ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧ ∀ (u : Matrix _ a (D.untwistedModulus 2).ResRing) i g
   (w : Matrix a _ (D.untwistedModulus 2).ResRing), u * w = i.1 → fNatural j i g = c ϑ *
   cosetKernelSum (D.auxPair ϑ j) (bigChar ϑ j) w (.trans .inl .inl) (lineMultiplier ϑ j i) g := by
   have' hs : _ = blockSigns (.ofBijective (regroupEquiv j ∘ Sum.map (D.basisVec ∘ Fin.val (n :=
     D.posRank j)) inr ⊕ᵥ inr ∘ inl ∘ negIndex j) _) := _
-  have e ϑ : bigChar ϑ j * WeilData.upsilonU1 ^ D.m = twistedChi ϑ j * carrierChar j := ?_
+  have e ϑ : bigChar ϑ j * upsilonU1 ^ D.m = twistedChi ϑ j * carrierChar j := ?_
   have' := (explicit_matching _ (.refl _) · 1 (posEquiv j) _ hs _ _ (DetIndex j))
   choose _ _ _ hK using this
   choose _ _ _ hM using stdClassSum_carrierXi_eq_carrierForm D.E D.m_even
@@ -123,7 +124,7 @@ lemma mul_fNatural_mem_rapidOfLevel_and_hol i : F * fNatural j i ∈ rapidOfLeve
       (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsPlus_eq_zero).2) ·)⟩
 end Data
 open ComplexConjugate AuxPair Parameters
-noncomputable def Data.tableTheta {P} {D : Data P} (j : D.LiftIndex) (ζ : D.SmallClasses → _) g :=
+def Data.tableTheta {P} {D : Data P} (j : D.LiftIndex) (ζ : D.SmallClasses → _) g :=
   ∑ c, conj (modKernelI (D.spaceW j) (untwistedAuxPair j).a (upsilonU1 ^ (D.m / 2 - j : ℤ))
   (D.untwistedModulus 2) (Pi.single (inclMatrix _ .inl) 1) (letterPoly (D.signsW j)
   (untwistedAuxPair j).ord (-1) (untwistedAuxPair j).colsMinus (star (ζ c))) g c.out)
@@ -137,7 +138,7 @@ lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftI
       ((LinearMap.self_comp_adjoint_injective_iff _).2 (D.auxLift_injective .one)) F.1,
       G.exists_isJointHarmonic
     erw [← e', (exists_theta_to_principalForms ..).choose_spec j.2]
-    simpa [θ, AuxPair.conjKernel, classSum, Rat.smul_def] using! (.sum _ fun _ ↦
+    simpa [θ, conjKernel, classSum, Rat.smul_def] using! (.sum _ fun _ ↦
       isAdelicHol_pairTheta (mem_holomorphicData_of_highestVector (_ ∘ₗ _) (J · |>.gap.1)
       (realPairWeil_harmonicPoly _) (congr(polyVector _
       $k).substr (prod_mem_holomorphicData o paramW_lt_of_orderW_lt (J · |>.2) rfl).2)) ·)
@@ -157,11 +158,11 @@ lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftI
     (untwistedAuxPair j).ord (-1) ∘ nablaBasis ℂ _ (untwistedAuxPair j).colsMinus)
     (by intros; erw [realPairWeil_fockLetters]; clear * -; aesop (add safe sum_mem,
     simp [toPoly, linearCombination_apply])) z).choose_spec _ (star_star F.1.1.1 ▸
-    mul_sum_mem_rapidOfLevel lG :)).trans (Fintype.sum_eq_zero _ fun c ↦ ?_)⟩)))
+    mul_sum_mem_rapidOfLevel lG :)).trans (sum_eq_zero _ fun c ↦ ?_)⟩)))
   simp [mul_assoc, Finset.sum_mul]
   refine .inr ((integral_mul_sum_const_mul fun i ↦ (mul_assoc ..).subst
     (mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (lG i) ..)).trans
-    (Fintype.sum_eq_zero _ fun i ↦ mul_eq_zero_of_right _ ?_))
+    (sum_eq_zero _ fun i ↦ mul_eq_zero_of_right _ ?_))
   let ⟨v, e'⟩ := range_toPoly.ge (prod_tableauPoly_mem_nabla : nablaBasis ℂ _ _ c.2 ∈ _)
   simpa [tableTheta, ← integral_conj, ← modKernelBilin_apply, apply_ite, letterPoly, e', mul_assoc,
     nablaBasis] using! congr(conj $(h i (Pi.single c.1 (star v))))

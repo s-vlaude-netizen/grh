@@ -1,8 +1,9 @@
 import Lib.PadicHodge.WachKisin.HodgeFrame
+noncomputable section
 open Algebra _root_.RingHom Amax BPlus Ideal NeZero OC RingEquiv Set Witt WittVector nonZeroDivisors
 attribute [-simp] map_smul
 variable {p : ℕ} [ThePrime p] (c : Lift.Chart) {m : FrobGal} {y : BPlus} (n : ℕ)
-noncomputable def Lift.thetaPhiInv := theta.comp ((ofBijective _ frobEnd_bijective)⁻¹ ^ n).toRingHom
+def Lift.thetaPhiInv := theta.comp ((ofBijective _ frobEnd_bijective)⁻¹ ^ n).toRingHom
 @[simp] lemma Lift.thetaPhiInv_succ a :
     thetaPhiInv (n + 1) (frobEnd a) = thetaPhiInv n a := congr(thetaPhiInv n $(symm_apply_apply ..))
 lemma Lift.mk_thetaPhiInv_eq_coeff : ∀ a, thetaPhiInv n a = PreTilt.coeff n a.constantCoeff := n.rec
@@ -17,7 +18,7 @@ lemma exists_frobE_dvd_sub_of_dvd (f : _ →ₗ[c.S] _) α r (h : thetaPhiInv n 
   ∃ x, c.frobE n ∣ f r - α * x :=
   ((theta_surjective.comp (Equiv.surjective _)).exists.1 h).imp' f fun a _ ↦ .imp' f (fun b (k :
   r - α • a = c.frobE n • b) ↦ by simpa using congr(f $k)) (frobE_dvd_iff.2 (by simpa [smul_def]))
-noncomputable abbrev thetaPhiInvS : c.S →ₐ[ℤ_[p]] ℂ_[p] :=
+abbrev thetaPhiInvS : c.S →ₐ[ℤ_[p]] ℂ_[p] :=
   toPadicIntAlgHom ((thetaPhiInv n).comp c.S.val)
 lemma mem_of_fixed_thetaPhiInvS {K : Subalgebra ℚ_[p] _} {y} (h : ∀ g : Gp p,
   (∀ n, ∀ x ∈ (c.thetaPhiInvS n).range, x ∈ K → g • x = x) → g y = y) : ↑y ∈ K :=
@@ -56,10 +57,10 @@ lemma _root_.Lift.eq_zero_of_p_pow_amaxImage (h : ∀ n, ∃ w ∈ amaxImage, y 
 lemma _root_.Lift.map_p_pow_mul {F} [FunLike F BPlus BPlus] [AddMonoidHomClass F _ _] (G : F) n y :
     G (p ^ n * y) = p ^ n * G y := by grind [map_nsmul G (p ^ n)]
 lemma _root_.Lift.smul_mem_amaxImage : ∀ y ∈ amaxImage, m • y ∈ amaxImage := by simp [amaxImage]
-noncomputable abbrev ainfToBPlus := algebraMap Ainf BPlus
+abbrev ainfToBPlus := algebraMap Ainf BPlus
 lemma theta_z_dvd_p : theta c.z ∣ p := by grw [c.dvd_iff_coe_dvd.1 c.z_dvd_E_sub_p]; simp [theta_E]
 lemma theta_z_ne_zero : theta c.z ≠ 0 := ne_zero_of_dvd_ne_zero out c.theta_z_dvd_p
-noncomputable def bicommutant :=
+def bicommutant :=
   Subalgebra.comap (lmul c.S _) (.centralizer _ {G | ∀ y ∈ amaxImage, G y ∈ amaxImage})
 @[simp] lemma ainfToBPlus_mem_bicommutant {c : Chart} (s : c.S) : ainfToBPlus s ∈ c.bicommutant :=
   c.bicommutant.2 s
@@ -82,14 +83,14 @@ lemma exists_extendToBPlus (f : _ →ₗ[c.S] _) : ∃ G :
   let j := (IsScalarTower.toAlgHom c.S Amax BPlus).toLinearMap
   have H := IsLocalizedModule.map_apply (.powers ↑p) j j G₀
   exact ⟨_, (by erw [H, h₀ _ _ 0 ·] <;> bound), by simp_all [amaxImage, j]⟩
-noncomputable def extendToBPlus f := (c.exists_extendToBPlus f).choose
+def extendToBPlus f := (c.exists_extendToBPlus f).choose
 lemma extendToBPlus_ainfToBPlus f a : c.extendToBPlus f (ainfToBPlus a) =
   ainfToBPlus (f a) := by grind [extendToBPlus]
 lemma extendToBPlus_mem_amaxImage f : ∀ y ∈ amaxImage,
   c.extendToBPlus f y ∈ amaxImage := by grind [extendToBPlus]
 lemma extendToBPlus_mul f (h : y ∈ c.bicommutant) x : c.extendToBPlus f (y * x) =
   y * c.extendToBPlus f x := congr($(h _ (c.extendToBPlus_mem_amaxImage f)) x)
-noncomputable abbrev extendedCoord i :=
+abbrev extendedCoord i :=
   c.extendToBPlus (Algebra.linearMap .. ∘ₗ c.adicBasis.coord i)
 attribute [local simp] smul_def extendToBPlus_mem_amaxImage extendToBPlus_ainfToBPlus
   extendToBPlus_mul smul_mem_amaxImage mul_assoc pow_add

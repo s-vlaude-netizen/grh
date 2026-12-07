@@ -1,12 +1,13 @@
 import Lib.SiegelWeil.Tower.LargeSideConstantTerm
 import New.Exchange.StandardCoefficients
 import New.Exchange.NonnegativeVanishing
+noncomputable section
 open Fintype MatMul Matrix MeasureTheory Prod SemilocalField Space WeilData Splitting
 variable {E : Type} [Field E] [CMType E] [WeilData E] {n} {a : Type} {b m} [Fintype n] [Fintype a]
   [Fintype b] [Fintype m] {s t r} {X : Space E m r} (W₁ : Space E n s) (D : X.Splitting W₁ b)
   (V : Space E a t) [IsBaseAdapted D] {W : Space E a t} (D₁ : X.Splitting W Unit) {μ} (𝔠 :
   SplitTameChar E μ)
-noncomputable def thetaOnRealData α γ F x p :=
+def thetaOnRealData α γ F x p :=
   θ _ ∘L ϱ _ (matToVec x) ∘L pairWeil W₁ V α γ p ∘L (integrated _).flip F
 lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : ReadsAt A π) {Φ U v β β'}
   γ χ ε (N : Matrix (b ⊕ n) a (LocProd P)) (hΦ : Φ ∈ schwartzBruhat U) (e : Φ =
@@ -38,7 +39,7 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
                  congr($(mul_nonsing_inv _ i.2.2.choose_spec.2.2.2)ᵀ)⟩
   erw [Matrix.mul_assoc, G.mat, map_inv, coe_units_inv, inv_mul_eq_iff_eq_mul_of_invertible]
   simp [p, G.ofMat, radicalElt, Splitting.levi, ↓mul_fromCols]
-  simp [kAdelic, iAdelic, Space.ratMap]; ac_rfl
+  simp [kAdelic, iAdelic, ratMap]; ac_rfl
   rw [hβ, ← one_mul k, ← mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt, gram_at_point_eq_map,
     hx, sourceTerm_levi, k⁻¹.mat.mul_assoc, hY,
     Matrix.mul_smul, h.sourceTerm_localDatum D V hΦ _ _ (imp_intro congr($e ·))]
@@ -62,7 +63,7 @@ lemma thetaLarge_eq_apply_one_of_even_rank [IsBaseAdapted D₁] {v} (hn : 2 ∣ 
     O · · |>.2) <;> simp [← ext_iff, MulChar.inv_apply_eq_inv']) (R.law_off _ O) fun N ↦
     ⟨_, fun t g ↦ by simpa [← e, N,
     (by ext <;> simp : .scalar _ t.det = t)] using (L 𝔠).choose_spec.2.2 v hv 0 nofun t.det g⟩]
-noncomputable def equalRankThetaRatio v := ‖thetaLarge V V 𝔠 v (stdColDatum 𝔠.χ 1) 1‖ ^ 2 /
+def equalRankThetaRatio v := ‖thetaLarge V V 𝔠 v (stdColDatum 𝔠.χ 1) 1‖ ^ 2 /
   lValueProdInt 𝔠 (card a / 2)
 def StdExchange {t' r} (X : Space E m r) (V : Space E n s) (V' : Space E b t') μ σ v y (ℓ :
   _ → ℝ) := IsRapidDatum v ∧ IsRapidDatum y ∧ ∃ C, ∀ 𝔠 : SplitTameChar E μ, ∃ c : ℂ, C * ‖c‖ ^ 2 =
