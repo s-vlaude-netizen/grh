@@ -15,7 +15,7 @@ attribute [local simp] IsOpen.measurableSet isOpen_stdLattice fst_sum snd_sum Me
 lemma heisRep_right_rho : (V.heisRep.right (adelicSum E s)).ρ y =
   V.ϱ (finVec y) := congr(V.ϱ ($(mul_zero _), _ * y ·))
 lemma rho_finVec : V.ϱ (finVec x) (V.ϱ (finVec y) f) = psi₀ E (half * star y ⬝ᵥ x) • V.ϱ
-  (finVec (x + y)) f := by simp [← heisRep_right_rho, stdLattice.finHeis]
+  (finVec (x + y)) f := by simp [← heisRep_right_rho, finHeis]
 lemma finHeisOp_finHeisOp : V.finHeisOp x (V.finHeisOp y f) = psi₀ E (star traceOneAdele * star y ⬝ᵥ
   x) • V.finHeisOp (x + y) f := by simp [↓rho_finVec, ← semichar_add]; ac_rfl
 lemma dataInner_finHeisOp : V.dataInner (V.finHeisOp x f) (V.finHeisOp x f') =
@@ -133,7 +133,7 @@ include hg
   erw [projOn, (by grind : conjClosure _ = conjClosure (S ∪ S.conjClosureᶜ)), projOn_union] at e
   simp_all [← ω_projOn, omega_integrated, ← integrated_finHeisOp]
   simp_all [finHeisOp, realVac, show g *ᵥ y = y by ext _ w; by_cases w ∈ S.conjClosure <;> simp_all
-              [Gf.atPlace, mulVec_eq_sum, ← evalAt_apply, GeneralLinearGroup.ext_iff]])
+              [atPlace, mulVec_eq_sum, ← evalAt_apply, GeneralLinearGroup.ext_iff]])
 lemma ω_of_mem_Kf (hk : g ∈ Kf ..) : V.ω g f = f :=
   h ▸ by simp_all [↓ω_projOn, finMultiplier_eq_one_of_mem, mem_Kf_iff]
 omit h hg

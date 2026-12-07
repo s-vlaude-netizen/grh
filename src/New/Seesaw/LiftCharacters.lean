@@ -1,8 +1,9 @@
 import New.Curve.JetDivisibility
 import New.Columns.ChainValuation
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset Fintype Gf IsSplitLevel Matrix NeZero Valued WithZero Equiv
-attribute [-simp] WithZero.inv_exp
+attribute [-simp] inv_exp
 variable {P} (D : Data P) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExtension (weightEmbedding
   ιₚ τ)) d.1 = diagGL (ite ·.isLeft 1 (ite (star (inducedPlace τ) ∈ D.piPlaces) (.mk0 ↑D.N out) 1)))
@@ -32,16 +33,16 @@ lemma Data.weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : weylNormSq (σ 
     sum_mul, mul_sum, mul_left_comm (2 : ℝ), card_congr D.lastIndexEquiv, prod_eq_zero_iff, -not_or]
   exacts [D.le_of_hasLogBound, by intros; gcongr <;> grind [columnsY, κ, keptColumns,
     reducedHalfGap], by lia]
-noncomputable def Data.nonInducedPlaces := univ.image fun τ ↦ star (D.inducedPlace τ)
+def Data.nonInducedPlaces := univ.image fun τ ↦ star (D.inducedPlace τ)
 lemma Data.isSplitLevel_nonInducedPlaces [PadicPlace D.N] : IsSplitLevel D.nonInducedPlaces
   D.N := by use (by simpa [nonInducedPlaces, ← inducedPlace_mul] using fun τ ↦ (P.smul_ne_star
   D.N_modEq_one (D.p_mem_inducedPlace τ) (v := · / τ))) <;> grind [P.q_eq_of_modEq_one
   D.N_modEq_one, v_N_eq_exp_neg_one, p_mem_inducedPlace, mem_star_place, star_natCast, star_star, =_
   inducedPlace_mul, nonInducedPlaces, P.exists_smul_eq_or_star (D.p_mem_inducedPlace 1)]
 variable [PadicPlace D.N] [l : IsSplitLevel D.nonInducedPlaces D.N]
-noncomputable abbrev Data.diagPointN j := l.embedGL (diagN (D.InitIndex j) D.piPlaces)
-noncomputable def Data.conjEmbedGL j := (MulAut.conj (D.diagPointN j)).toMonoidHom.comp l.embedGL
-noncomputable abbrev Data.nonInducedRep j :=
+abbrev Data.diagPointN j := l.embedGL (diagN (D.InitIndex j) D.piPlaces)
+def Data.conjEmbedGL j := (MulAut.conj (D.diagPointN j)).toMonoidHom.comp l.embedGL
+abbrev Data.nonInducedRep j :=
   Rep.of (X := D.Stage j) ((smoothFormRep ..).comp (D.conjEmbedGL j))
 lemma Data.adeleExtension_map_diagN j S τ : .map (adeleExtension (weightEmbedding ιₚ τ))
   (l.embedGL (diagN (D.InitIndex j) S)).1 = diagGL (ite ·.isLeft 1

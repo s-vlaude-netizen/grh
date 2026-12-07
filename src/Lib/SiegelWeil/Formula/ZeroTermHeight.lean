@@ -1,11 +1,12 @@
 import Lib.Weil.DualPair.ThetaIntegralLaws
+noncomputable section
 open ContinuousLinearMap ENNReal Filling Fintype Matrix Real Space Subsingleton Splitting
 attribute [-simp] map_zero
 variable {E n m n₁ r : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] [Fintype n₁]
   [Fintype r] {s t s₁} {S : Space E n s} {S₁ : Space E n₁ s₁} (T : Space E m t) {p : Type}
   [Fintype p] (D₁ : S.Splitting S₁ r) {A : Matrix n r E} (S' : Space E n s) (T' : Space E m t)
 abbrev CompleteSplitting (p : Type) [Fintype p] := T.Splitting (stdSpace E Empty) p
-noncomputable abbrev splitWeil := pairWeil S' T' (1 * WeilData.upsilonU1 ^ (card n / 2)) 1
+abbrev splitWeil := pairWeil S' T' (1 * WeilData.upsilonU1 ^ (card n / 2)) 1
 abbrev Lagrangian := {L : Submodule E _ // ∀ y, y ∈ L ↔ ∀ x ∈ L, star x ⬝ᵥ S'.J *ᵥ y = 0}
 lemma sourceTerm_zero : D₁.sourceTerm T 0 = (D₁.homSource T).zeroTerm := by ext; simp [sourceTerm]
 variable (P : CompleteSplitting S p) (L : Lagrangian S) (γ : U S.J)
@@ -20,13 +21,13 @@ lemma exists_decomp_of_orth : ∀ y, D₁.kᴴ *ᵥ S.J *ᵥ y = 0 → ∃ a w, 
   simp_all [(mulVec_surjective_iff_exists_right_inverse.2 ⟨_, (mul_eq_one_comm_of_card_eq _ _ _ (by
                       simp +arith [D₁.card_eq])).1
     (HasLeftInv.of_isUnit_gram (D₁.gram_eq_hypSum ▸ isUnit_J _)).choose_spec⟩).forall]
-noncomputable def mixedValue x := θ _ ∘L P.sourceTerm T x
+def mixedValue x := θ _ ∘L P.sourceTerm T x
 def CompleteSplitting.lagrangian : Lagrangian S :=
   ⟨colSpan P.k, by simpa [iff_def, forall_and, eq_zero P.i] using exists_decomp_of_orth P⟩
 omit [WeilData E] in
 lemma Lagrangian.eq_of_le {L L' : Lagrangian S} : L.1 ≤ L' → L =
   L' := by grind +extAll [IsConcreteLE.le_iff]
-noncomputable def Lagrangian.completeSplitting :
+def Lagrangian.completeSplitting :
   {P : Σ r, CompleteSplitting S (Fin r) // P.2.lagrangian = L} := Nonempty.some (by
   have ⟨k, i, h⟩ := exists_basis_matrix L.1
   have o {y} := h ▸ L.2 y; simp at o
@@ -34,13 +35,13 @@ noncomputable def Lagrangian.completeSplitting :
   use ⟨_, by use P.k, P.l, 0 <;> simp [P.card_eq]⟩, eq_of_le h.le
   simpa [IsUnit.ne_zero] using congr(P.iᴴ *
     S.J * $((exists_mul_eq_of_col_mem_range (o.2 congr(col $P.gram_ki ·))).choose_spec.symm)))
-noncomputable def Lagrangian.zeroTerm := mixedValue T L.completeSplitting.1.2 0
+def Lagrangian.zeroTerm := mixedValue T L.completeSplitting.1.2 0
 lemma zeroTerm_lagrangian_eq_theta f : P.lagrangian.zeroTerm T f = θ _ ((P.homSource T).zeroTerm
   f) := (exists_mul_eq_of_col_mem_range (P.lagrangian.completeSplitting.2.ge ⟨_, mulVec_single_one
   _ ·⟩)).elim fun _ h ↦ by simp [Lagrangian.zeroTerm, mixedValue, P.zeroTerm_homSource_congr, ← h]
 def isometrySplitting : S.Splitting S Empty := by use 0, 0, γ <;> simp [↓← mem_U]
 lemma zeroTerm_isometrySplitting f : ((isometrySplitting γ).homSource T).zeroTerm f = splitWeil S T
-  (S.ratEmbed γ⁻¹, 1) f := by ext; erw [Splitting.zeroTerm_apply, pairWeil_of_mem_Gamma,
+  (S.ratEmbed γ⁻¹, 1) f := by ext; erw [zeroTerm_apply, pairWeil_of_mem_Gamma,
   homSource_iAdelic, iCoord, eq_zero (kAdelic _), ← (S.ratEmbed γ).mat_inv] <;> simp [Γ]
 lemma exists_isometry_orthogonal (l : HasLeftInv A) (h : Aᴴ * S.J * A = 0) : ∃ γ : U S.J,
   Aᴴ * S.J * (γ.1.1 * P.k) = 0 := (Function.Embedding.nonempty_of_card_le (by grind [Splitting,
@@ -63,7 +64,7 @@ lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // c
 lemma mixedValue_splitWeil h x f : mixedValue T P x (splitWeil S T (1, h) f) =
   mixedValue T P (h⁻¹.mat * x) f := by
   simpa [P.card_eq, pairWeil, eq_one (G.onHom _)] using! congr($(P.sourceTerm_levi T 1 1 1 1 ..) 0)
-noncomputable def normalisedTorus (x : p → ℕ) := (((2 ^ numInfPlaces E) ^ ∑ i,
+def normalisedTorus (x : p → ℕ) := (((2 ^ numInfPlaces E) ^ ∑ i,
   x i) ^ card m : ℂ)⁻¹ • splitWeil S T (P.levi (dyadicDiag (x ·), 1), 1)
 @[simp] lemma normalisedTorus_zero : normalisedTorus T P 0 = 1 := by simp [normalisedTorus,
   dyadicDiag, ← Pi.one_def]
@@ -102,7 +103,7 @@ lemma norm_zeroTerm_vacElem_pos g : 0 < ‖P.lagrangian.zeroTerm T
   choose κ H b _ e _ using P.iwasawa
   have ⟨_, _, h⟩ := IsAdapted.mixedTerm_omega_vacElem (.of_eq_submatrix_mul (A :=
     G.mat _) (.imp (by simpa [maxCompactU, U] using! · ·) mem_Kf.1 (div_mem (H g) (H g₀))) id h
-    (by simp [Splitting.frameAt, division_def]) : P.IsAdapted (g₀ * κ g₀ * (κ g)⁻¹) 1)
+    (by simp [frameAt, division_def]) : P.IsAdapted (g₀ * κ g₀ * (κ g)⁻¹) 1)
   rw [← mul_inv_cancel_right g (κ g), ← rep_apply_apply] at *
   simpa [prod_empty, *, mixedTerm, chiAdelic, vacElem_apply_eq_prod_lineTheta, funext_iff, vacuumFn,
     P.zeroTerm_omega 1 _ (e _) (b _).det rfl] using congr($(h 0) 0 = 0)

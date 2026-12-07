@@ -12,7 +12,7 @@ def realVec : (InfinitePlace E × n → ℂ) →+ n → 𝔸 E :=
 def realCoord (p : _ × _) := (y p.2).1 p.1 / (scaleIdele E).1.1 p.1
 abbrev finCoord i := α⁻¹.1 * (y i).2
 def finVec (x : n → _) i := ((0, α.1 * x i) : 𝔸 E)
-attribute [local simp] Finset.mul_sum Space.vecAtPoint adelicSum dotProduct realCoord realVec
+attribute [local simp] Finset.mul_sum vecAtPoint adelicSum dotProduct realCoord realVec
 omit [Fintype n] in
 lemma realVec_realCoord_add : realVec (realCoord y) + (0, y · |>.2) =
   y := by ext <;> simp; grind [conj_scaleIdele_mul]
@@ -25,7 +25,7 @@ lemma vacuumFn_eq_prod : vacuumFn x = ∏ i, vacuumFn fun _ : Unit ↦ x i := by
   simp [vacuumFn, Finset.prod_ite_zero, ← exp_sum]
   congr; erw [← map_prod (coeHom.comp (ψf E).toMonoidHom)]; rfl'
 def lineTheta c a :=
-  (signedSpace E fun _ ↦ c).exists_isThetaFunctional.choose (heisOp (fun () ↦ a) IsVacuum.vacElem)
+  (signedSpace E fun _ ↦ c).exists_isThetaFunctional.choose (heisOp (fun () ↦ a) vacElem)
 lemma exists_isThetaFunctional_signedSpace : ∃ θ, (signedSpace E s).IsThetaFunctional θ ∧ ∀ x,
   θ (heisOp x IsVacuum.vacElem) = ∏ i,
   lineTheta (s i) (x i) := have ⟨θ, h, m⟩ := (signedSpace E s).exists_isThetaFunctional
@@ -100,7 +100,7 @@ lemma dataInner_omega_of_vacElem : V.dataInner V.vacElem (V.ω g V.vacElem) =
   eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem ..), adelicAction]
 attribute [simp] ϱ_apply θ_apply add_apply smul_apply zero_apply dataInner_rho dataInner_omega
   dataInner_vacElem_vacElem dataInner_rho_of_vacElem dataInner_omega_of_vacElem Prod.mk_one_one
-  Circle.norm_coe WeilData.j_ne_zero v_uniformizer U.norm_det
+  norm_coe j_ne_zero v_uniformizer U.norm_det
 lemma θ_ϱ : V.θ (V.ϱ y f) = f y := by simp
 lemma norm_apply_le : ‖f x‖ ≤ ‖V.θ‖ * ‖f‖ := by simpa using V.θ.le_opNorm (V.ϱ x f)
 lemma hasSum_dataInner : HasSum (fun γ ↦ V.dataInner f' (V.ϱ (V.vecAtPoint γ) f)) (V.θ f * conj
@@ -131,9 +131,9 @@ end
 def WeilData.upsilonU1 :
     AutChar E := ⟨υ.1.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩, fun _ ↦ (υ.2 _ ·)⟩
 def AutChar.spaceChar (k : ℕ) := a.baseChange * SplittingChar.υ⁻¹ ^ k
-def rankTwist n [Fintype n] := a * WeilData.upsilonU1 ^ (Fintype.card n / 2)
+def rankTwist n [Fintype n] := a * upsilonU1 ^ (Fintype.card n / 2)
 def pairChar : G E s × G E s' →* ℂ :=
-  Circle.coeHom.comp ((b⁻¹.1.1.comp G.det).coprod (a.1.1.comp G.det))
+  coeHom.comp ((b⁻¹.1.1.comp G.det).coprod (a.1.1.comp G.det))
 def pairWeil := MonoidHom.mk ⟨fun p ↦ pairChar a b p • (S.hom T).ω (.onHom p), by simp⟩
     (by simp [← smul_mul_smul])
 def pairTheta f p := Space.θ _ (pairWeil S T a b p f)

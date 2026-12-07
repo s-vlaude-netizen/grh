@@ -10,7 +10,7 @@ abbrev radicalMeasure := (ratMatrices E n Unit).qms.prod (ratMatrices E Unit Uni
 def constTermAt x f := if xᴴ * V.J * x = 0 then ⨍ y,
   A.thetaTerm V 1 1 f (lineRadical A (y, 0)) x 1 ∂(ratMatrices ..).qms else 0
 attribute [-instance] locallyCompact_of_proper DiscreteUniformity.instDiscreteTopology
-attribute [local simp] Splitting.thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi
+attribute [local simp] thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi
   radicalElt_mul_kAdelic radicalElt_inv
 lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
   A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by
@@ -20,7 +20,7 @@ lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
   simp [trace, entrywise, mul_comm]
 lemma hasSum_constTermAt {f} : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f)
     (∫ q, pairTheta _ V a b f (lineRadical A q, 1) ∂radicalMeasure) := by
-  simp_rw [constTermAt_eq_integral A a b, Splitting.thetaTerm]
+  simp_rw [constTermAt_eq_integral A a b, thetaTerm]
   exact (piCongrRight fun _ ↦ funUnique ..).hasSum_iff.1 (hasSum_integral_of_dominated_convergence _
     (by fun_prop)
     (by simpa [↓sourceTerm_radicalElt, ↓sourceTerm_eq_mixedTerm] using fun _ ↦ .of_forall fun _ ↦
@@ -32,7 +32,7 @@ lemma constTermAt_smul_k {ξ} (h : ξ ≠ 0) {f} : constTermAt A (ξ • X.k) f 
   θ _ (lineTerm A X true (toAdele ξ) f) := by
   let φ : Matrix n Unit (𝔸 E) →+ _ := .mk' (toAdele ξ • matToVec ·ᴴ) (by simp)
   have h₀ y : y ∈ ratMatrices .. → φ y ∈ _root_.ratVectors .. := .imp' (ξ • matToVec ·ᴴ) (by aesop)
-  erw [Splitting.zeroTerm_apply, ← quotMean_comp _ φ (isContPeriodic_along_k ..) h₀
+  erw [zeroTerm_apply, ← quotMean_comp _ φ (isContPeriodic_along_k ..) h₀
     (⟨conjTranspose <| toAdele ξ⁻¹ • vecToMat ·, _⟩) _, ← average_quotMeasure_eq_quotMean _ volume
     ⟨_, by grind -ring -linarith [(isContPeriodic_along_k ..).2]⟩, constTermAt] <;>
   simp [X.k.map_smulₛₗ _ toAdele, φ, kAdelic, ↓homTarget_kAdelic, smul_smul, ← map_mul, h,
@@ -91,7 +91,7 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
     (.scalar _ ξ⁻¹) h), ξ⁻¹, by exact levi_mul_kAdelic ..⟩) (m · |>.2 · |>.elim fun ⟨M, e⟩ ⟨ξ, h⟩ ↦
     (X.exists_eq_radicalElt_mul_levi h).elim fun c ⟨b, t, p, o, u, v⟩ ↦ ⟨(⟨_, ξ, rfl⟩,
     ⟨p, V.mem_Γ_iff_range.2 (mem_ratMatrices.1 ⟨V.J⁻¹ * X.iᴴ * V'.J * M.1.1 * X.i, by simp [← e,
-    iCoord, v, iAdelic, mat_ratEmbed, V'.map_J, map_J_inv, Space.ratMap]⟩)⟩⁻¹), by
+    iCoord, v, iAdelic, mat_ratEmbed, V'.map_J, map_J_inv, ratMap]⟩)⟩⁻¹), by
     simp [← Prod.inv_mk, (ext u : t = .scalar _ (ξ.map _)), o]; apply ρ⟩) ⟨_, κ.preimage_val h.2,
     fun ⟨_, _, rfl⟩ ↦ (K ..).elim fun _ ⟨_, a, b⟩ ↦ ⟨⟨_, ρ ..⟩,
     (m (radicalElt ..)).1 ⟨a, 1, by simp⟩, b⟩⟩).imp fun c ↦ .imp_right fun H a b f g o i ↦ ?_

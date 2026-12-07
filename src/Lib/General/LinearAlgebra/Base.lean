@@ -122,9 +122,9 @@ lemma twoBlockTriangular_det₀ p [DecidablePred p] (h : ∀ i, ¬p i → ∀ j,
   convert A.twoBlockTriangular_det p h
 variable {A D}
 @[simp] lemma isUnit_fromBlocks_zero₂₁' {B} : IsUnit (fromBlocks A B 0 D) ↔ IsUnit A ∧ IsUnit D :=
-  by convert Matrix.isUnit_fromBlocks_zero₂₁
+  by convert isUnit_fromBlocks_zero₂₁
 @[simp] lemma isUnit_fromBlocks_zero₁₂' {C} : IsUnit (fromBlocks A 0 C D) ↔ IsUnit A ∧ IsUnit D :=
-  by convert Matrix.isUnit_fromBlocks_zero₁₂
+  by convert isUnit_fromBlocks_zero₁₂
 variable {k : ℕ} (A : Matrix (Fin k.succ) (Fin k.succ) R)
 lemma det_succ_row' i : A.det = ∑ j, (-1) ^ (i.1 + j.1) * A i j *
   (A.submatrix i.succAbove j.succAbove).det := by convert A.det_succ_row i
@@ -137,4 +137,4 @@ lemma det_succ_column_zero' : A.det = ∑ i, (-1) ^ i.1 * A i 0 *
 lemma adjugate_fin_succ_eq_det_submatrix' i j : A.adjugate i j = (-1) ^ (j.1 + i) * (A.submatrix
   j.succAbove i.succAbove).det := by convert A.adjugate_fin_succ_eq_det_submatrix ..
 lemma det_vandermonde_ne_zero_iff' [IsDomain R] {v : Fin k → R} : (vandermonde v).det ≠ 0 ↔
-  v.Injective := by convert Matrix.det_vandermonde_ne_zero_iff (v := v)
+  v.Injective := by convert det_vandermonde_ne_zero_iff (v := v)

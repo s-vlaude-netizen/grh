@@ -1,4 +1,5 @@
 import Lib.LocalGL.Iwahori.IwahoriInjective
+noncomputable section
 open Fin Module Nat Pi DoubleCoset Finset Matrix Valued WithZero Function.HasFiniteSupport
   Ideal.Quotient
 attribute [-simp] coe_units_inv
@@ -6,9 +7,9 @@ attribute [local simp] mulSingle_apply Set.indicator transposeGL ite_apply
 variable {E V} [Field E] [NumberField E] {w : FinPlace E} [AddCommGroup V] [Module ℂ V] {N j}
   {ρ : Representation ℂ (GL (Fin N) (LocField w)) V} {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
   exp (-1)) {g k m x} (hx : x ∈ levelSpace ρ (Kw ..)) (r : Fin N) (t : Fin N → (LocField w)ˣ)
-attribute [-simp] WithZero.inv_exp
+attribute [-simp] inv_exp
 attribute [local simp] WithZero.exp_neg
-@[simp] noncomputable def iwahoriDegree : ℂ := ∏ p with Prod.fst p < p.2, ‖(t p.2 / t p.1).1‖
+@[simp] def iwahoriDegree : ℂ := ∏ p with Prod.fst p < p.2, ‖(t p.2 / t p.1).1‖
 @[simp↓] lemma hecke_dominant_eq_iwahoriDegree_smul [IsSmoothRep ρ] {t} (ht :
   t ∈ dominantTorus) (hx : x ∈ levelSpace ρ proIwahori) : heckeFun ρ proIwahori ((iwahoriDoubleCoset
   t).indicator 1) x = iwahoriDegree t • compactMean ρ proIwahori (ρ (diagGL t) x) := by
@@ -49,7 +50,7 @@ lemma heckeCoset_mulSingle_zero_eq (hϖ : v ϖ.1 = exp (-1)) [IsSmoothRep ρ] [N
     prod_filter, forall_fin_succ, Fintype.prod_prod_type, prod_univ_succ, univ_eq_empty]
 def partialCosets r j := {g ∈ basicDoubleCoset (Fin N) w j | ∀ b a, b.1 < r → v (g⁻¹ a b) ≤ 1}
 variable (ρ) in
-noncomputable def partialHecke r j := heckeFun ρ (Kw ..) ((partialCosets r j).indicator 1)
+def partialHecke r j := heckeFun ρ (Kw ..) ((partialCosets r j).indicator 1)
 @[simp] lemma mul_mem_partialCosets_iff : (k ∈ blockParahoric (· + 1 - m) →
   (k * g ∈ partialCosets m j ↔ g ∈ partialCosets m j)) ∧
   (k ∈ Kw (Fin N) w → (g * k ∈ partialCosets m j ↔ g ∈ partialCosets m j)) := by

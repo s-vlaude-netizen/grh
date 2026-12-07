@@ -38,7 +38,7 @@ variable {C : _} {C' C''} [Category C] [Category C'] [Category C''] {F G N :
   C ⥤ Type 1} {Y' E' r φ} (c : Comparison F F') {A B} (u : Y' ⟶ c.φ ⋙ reprBy A)
 def Comparison.IsBijective {N N'} α := ∀ n, Bijective (c.pull (N := N) (N' := N') α n)
 lemma isCohomEquiv_iff_isBijective {α : N ⟶ G} : IsCohomEquiv F α ↔
-  (Comparison.id F).IsBijective α := by simp [IsCohomEquiv, Comparison.IsBijective]
+  (Comparison.id F).IsBijective α := by simp [IsCohomEquiv, IsBijective]
 alias ⟨IsCohomEquiv.bij, Comparison.IsBijective.eqv⟩ := isCohomEquiv_iff_isBijective
 lemma H.push_bijective_of_isIso {γ : F ⟶ G} (_ : IsIso γ) n : Bijective (push N γ n) :=
   bijective_of_isIso ((extFunctorObj ..).map γ)

@@ -1,5 +1,6 @@
 import New.Data.Different
 import Lib.ClassField.HeckeCharacter.SplittingCharExists
+noncomputable section
 open Algebra Ideal CharP FiniteField QuadField NeZero NumberField Polynomial ZMod
   IsDedekindDomain.HeightOneSpectrum NumberField.RingOfIntegers
 namespace Parameters
@@ -9,11 +10,11 @@ variable {P : Parameters} {s} {p : ℕ} [hp : Fact p.Prime] {R} [CommRing R] [Ch
   RingEquiv.refl (𝓞 (P.E s))
   ∧ e = 1 ∨ c = starRingAut ∧ e = -1) (g : p ≡ 1 [MOD P.N₁ s * P.d]) (hw : ↑p ∈ w.1) (hc : ¬p ∣ P.N₁
   s * P.d) (hL : chiK P.d p = -1) {a : 𝓞 (P.E s)} (ha : ∃ c : ℕ, a * star a = p * c ∧ p.Coprime c)
-noncomputable def galOfPlaceInt v := MulSemiringAction.toRingHom _ (𝓞 (P.E s)) (P.galOfPlace s v)
+def galOfPlaceInt v := MulSemiringAction.toRingHom _ (𝓞 (P.E s)) (P.galOfPlace s v)
 @[simp] lemma coe_galOfPlaceInt x : galOfPlaceInt v x = P.galOfPlace s v x := rfl
-noncomputable instance : SMul (P.Φ s) (FinPlace (P.E s)) := ⟨(.comap <| P.galOfPlace s ·)⟩
+instance : SMul (P.Φ s) (FinPlace (P.E s)) := ⟨(.comap <| P.galOfPlace s ·)⟩
 @[simp] lemma mem_smul {x} : x ∈ (v • w).1 ↔ galOfPlaceInt v x ∈ w.1 := .rfl
-@[simp] noncomputable def frobElem (p : ℕ) := (P.placeOfInt n (chiK P.d p * p), chiK P.d p)
+@[simp] def frobElem (p : ℕ) := (P.placeOfInt n (chiK P.d p * p), chiK P.d p)
 include h in
 lemma isCoprime_N₀_of_not_dvd :
   IsCoprime (p : ℤ) P.N₀ := mod_cast by grind [hp.1.coprime_iff_not_dvd]
@@ -112,7 +113,7 @@ lemma Parameters.valuation_map_relDifferentGen (f : _ →+* 𝓞 (P.E s)) (h : (
   w.valuation _ (P.relDifferentGen s).val := by simp [↓valuation_of_algebraMap, intValuation_def,
   ← span_singleton_eq_bot, ← eval_map_apply, ← derivative_map, relDifferent_spec,
   isPrimitiveRoot_zetaInt.map_of_injective h, isPrimitiveRoot_zetaInt]
-noncomputable def Parameters.α P s := let e := idem {w | c₀InE P s ∈ w.1}
+def Parameters.α P s := let e := idem {w | c₀InE P s ∈ w.1}
   (Units.mk0 _ (P.relDifferentGen_ne_zero s))⁻¹.map
     ⟨⟨(e * algebraMap _ _ · + (1 - e)), by simp⟩, by grind [idem_mul_self]⟩
 attribute [local simp] valuation_le_one Parameters.star_c₀InE Parameters.α idem_apply mem_Ô
@@ -127,10 +128,10 @@ lemma Parameters.v_alpha_mul_relDifferentGen w :
     (mod_cast .natCast (by grind [(N₁ ..).dvd_pow_self_iff out, dvd_norm_c₀, lt_d]))))]
 lemma Parameters.N₁_mul_α_mem : P.N₁ s * (P.α s).1 ∈ Ô _ := by simp_all [field, apply_ite,
   ite_apply, by simpa using congr(($((@relDifferentGen_dvd_N₁ P s).choose_spec).val : 𝔸f (P.E s)))]
-noncomputable instance Parameters.instWeilDataE : WeilData (P.E s) := by
+instance Parameters.instWeilDataE : WeilData (P.E s) := by
   have := (nonempty_splittingChar fun (y : P.E s) h ↦
     (exists_zeta_pow_eq h).choose_spec.2 ▸ let m := P.N₁ s / 4
-    have N : Algebra.norm P.K (P.zetaInt s ^ m * (P.zetaInt s - 1)).val = 1 := by erw [map_mul,
+    have N : norm P.K (P.zetaInt s ^ m * (P.zetaInt s - 1)).val = 1 := by erw [map_mul,
                 isPrimitiveRoot_zeta.sub_one_norm_eq_eval_cyclotomic, map_pow,
       isPrimitiveRoot_zeta.norm_eq_one, one_pow,
       eval_one_cyclotomic_not_prime_pow fun _ _ _ ↦ ?_] <;> grind [Parameters, ne (P.N₁ s),

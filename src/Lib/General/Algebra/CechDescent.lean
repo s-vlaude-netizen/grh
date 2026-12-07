@@ -1,5 +1,6 @@
 import Lib.General.Algebra.TangentNakayama
 import Lib.Cohomology.Hodge.WitnessCocycles
+noncomputable section
 structure LongExactSeq.{u} where
   {A B C : ℕ → Ab.{u}} f n : A n →+ B n
   g n : B n →+ C n
@@ -35,12 +36,12 @@ lemma Comparison.bijective_iff_of_comm_sq {A B A' B' f f' g g'} (w : ∀ x, f' (
   simp [← h'.of_comp_iff', ← h.of_comp_iff, comp_def, w]
 lemma LongExactSeq.exact_of_shortComplex_exact {S} : @ShortComplex.Exact Ab _ _ S → Exact S.f S.g :=
   S.ab_exact_iff_function_exact.1
-noncomputable def LongExactSeq.contravariant F :=
+def LongExactSeq.contravariant F :=
   {mk _ _ _ (precomp_mk₀_injective_of_epi F (hg := hS.3)) (exact_of_shortComplex_exact ∘'
   contravariant_sequence_exact₂' hS F) (exact_of_shortComplex_exact <|
   contravariant_sequence_exact₁' hS F · _ (by lia)) fun _ ↦ exact_of_shortComplex_exact
   (contravariant_sequence_exact₃' ..) with f := H.map F _, g := H.map F _}
-noncomputable def LongExactSeq.covariant N := mk _ _ _ (postcomp_mk₀_injective_of_mono N (hf :=
+def LongExactSeq.covariant N := mk _ _ _ (postcomp_mk₀_injective_of_mono N (hf :=
   hS.2)) (exact_of_shortComplex_exact ∘' covariant_sequence_exact₂' N hS)
   (exact_of_shortComplex_exact <| covariant_sequence_exact₃' _ hS · _ rfl) fun _ ↦
   exact_of_shortComplex_exact (covariant_sequence_exact₁' ..)
@@ -73,7 +74,7 @@ lemma LongExactSeq.Hom.five_lemma (h : Hom L _ a b c) (k : AllBijective (c ·)) 
   (fun _ ↦ by apply_rules [h.rotate.rotate.four_lemma,
   forall_bijective_iff_bijectiveUpTo.1]; rintro ⟨⟩ <;> aesop) n.succ⟩
 set_option backward.isDefEq.respectTransparency false
-attribute [local simp] Comparison.pull Surjective H.map H.push LongExactSeq.covariant contravariant
+attribute [local simp] Comparison.pull Surjective H.map H.push covariant contravariant
 lemma LongExactSeq.f_injective_of_g_surjective (L : LongExactSeq) : (∀ m < n, Surjective (L.g m)) →
   Injective (L.f n) := by cases n <;> simp_all [L.injective_f, injective_iff_map_eq_zero,
   exact_delta_f .., exact_g_delta ..]

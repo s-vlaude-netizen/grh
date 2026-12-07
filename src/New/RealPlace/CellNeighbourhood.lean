@@ -1,8 +1,9 @@
 import Lib.DiscreteSeries.Bessel.BesselNormInvariance
 import New.RealPlace.GramSection
+noncomputable section
 open Fin Module Complex Finset HasGaussianIntegral Haar MatMul Matrix MeasureTheory Sum
   Norms.L2Operator
-noncomputable def openCellChart {𝔰 : Shape} := fun (Z, θ, q, η, r) ↦ unipotentOf q * embedH
+def openCellChart {𝔰 : Shape} := fun (Z, θ, q, η, r) ↦ unipotentOf q * embedH
     (cayleyChart 1 (skewColumnEquiv 𝔰.k₀ (θ, 0))) * gramSection Z *
   (unipotentOf r * embedH (cayleyChart 1 η))⁻¹
 set_option synthInstance.maxSize 999
@@ -10,12 +11,12 @@ attribute [-simp] Prod.forall map_mul _root_.mul_inv_rev
 attribute [local simp] forall_fin_succ' coe_embedH inclMatrix_gram_eq_zero
   inclMatrix_gram_mul_eq_zero inclMatrix_gram_eq_one inclMatrix_gram_mul_eq_self actOnCols
   sectionFrame sectionMatrix val_unipotentOf_coe
-noncomputable def chartCoords {𝔰 : Shape} := let r i := inr (inl (ite (i = 𝔰.k₀) (inr ()) (inl i)))
+def chartCoords {𝔰 : Shape} := let r i := inr (inl (ite (i = 𝔰.k₀) (inr ()) (inl i)))
   let R S w d := ((skewCoords S).submatrix w w, S.submatrix d w, (skewCoords S).submatrix d d)
   (⟨⟨fun S ↦ (𝔰.dualFrameColsᴴ * S * 𝔰.frameCols, ((skewColumnEquiv 𝔰.k₀).symm (R S r inl).1).1,
     (R S r inl).2, -R S 𝔰.indexX₀ eStar), by simp [R, submatrix_add, ↓neg_add,
          -skewColumnEquiv_spec]⟩, by simp [R, submatrix_smul, -skewColumnEquiv_spec]⟩ : _ →ₗ[ℝ] _)
-noncomputable def besselTangent {𝔰 : Shape} :=
+def besselTangent {𝔰 : Shape} :=
     (.mk ⟨⟨fun (η, b, c) ↦ (𝔰.definiteCols * η + 𝔰.dualCols * b) * 𝔰.definiteColsᴴ +
   (𝔰.dualCols * skewOfReal c - 𝔰.definiteCols * bᴴ) * 𝔰.dualColsᴴ, by
     simp; grind⟩, by simp [star_trivial, smul_sub]⟩ : Matrix 𝔰.κ _ ℂ × 𝔰.UnipotentParams →L[ℝ] _)
@@ -115,7 +116,7 @@ lemma mem_openCell_and_bounds_of_near {𝔰 M P Z Z'} (hg : M⁻¹ ≤
     (by tauto), ← sq, Fintype.card_fin, mul_pow, ← pow_mul, ← pow_mul, p, l.is_le, r, p] <;> lia⟩)
     _ k).trans (c := M⁻¹ / 4) (by grw [mem_ball_iff_norm.1 h]; field; nlinarith))
   have ⟨g, a⟩ : gramDiscReal Z ≤ 2 * gramDiscReal Z' ∧ 0 < gramDiscReal Z' := by
-    simp_all [Fin.forall_fin_succ', gramDiscReal, leadingMinor, frameDisc, mul_conj',
+    simp_all [forall_fin_succ', gramDiscReal, leadingMinor, frameDisc, mul_conj',
       ← ofReal_pow]; grind [inv_pos]
   have ⟨n, _⟩ := mem_openCell_iff.2 a
   grw [g, m, ← inv_mul_le_iff₀, ← sq, ← le_sqrt', gramDiscReal_eq n, sqrt_mul, sqrt_sq,

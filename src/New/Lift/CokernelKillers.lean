@@ -1,12 +1,13 @@
 import New.Lift.CupProductBound
 import New.Lift.HodgeExpansion
+noncomputable section
 open Finset Int Ideal Submodule Lift.KummerChart.JumpLattice
 namespace Lift
 abbrev IsInJumpWindow (η : ℕ) (ε : ℤˣ) (b W : ℕ) (U : Finset ℤ) := ∀ u ∈ U, -η ≤ u ∧ u ≤ η ∨
   ε.1 = 1 ∧ b ≤ u ∧ u ≤ b + W ∨ ε.1 = -1 ∧ b ≤ -u ∧ -u ≤ b + W
 attribute [scoped grind =] Units.val_neg
 @[grind] def raisedAtE (t : ℤ) a u := ite (a = 0) t 0 - u
-noncomputable abbrev twoWindows (n : ℕ) (i : ℤ) := Icc (-↑n) ↑n ∪ Icc (i - n) (i + n)
+abbrev twoWindows (n : ℕ) (i : ℤ) := Icc (-↑n) ↑n ∪ Icc (i - n) (i + n)
 def NoMultipleNear (p n : ℕ) b := ∀ y ∈ twoWindows n b ∪ twoWindows n (-b), ↑p ∣ y → y = 0
 lemma sum_twoWindows_le {n p d} {c : ℤ} (m H : ℕ) (e : n ≤ p * m) (hH : |c| + n ≤ H) :
     (twoWindows n c).sum (padicValInt p · + d) ≤ (4 * m + 2) * p.log H + (4 * n + 2) * d := by
@@ -27,9 +28,9 @@ lemma Lift.KummerChart.JumpLattice.tau_pow_smul_mem_ainfLattice_of_chi (c : ℕ)
   simp [hasJumps_of_cyclotomicGp_zpow c _ _, *, Units.smul_def, Multiset.mem_replicate]))
 namespace Lift.KummerChart.PairingSide
 variable (S i) in
-noncomputable def constantAt : S.C →ₗ[ℤ_[p]] S.trivLattice.Ambient :=
+def constantAt : S.C →ₗ[ℤ_[p]] S.trivLattice.Ambient :=
   (S.trivLattice.letterProj i).restrictScalars _ ∘ₗ DiagTensor.mk (ρ := .of _) 1
-noncomputable def liftIdeal (S : PairingSide O) (r l : ℕ) i :=
+def liftIdeal (S : PairingSide O) (r l : ℕ) i :=
   span {↑r} ⊔ ((withExponents i (stdExponent l)).map (S.projTriv.wittMap.restrictScalars _)).colon
   (S.trivLattice.ainfLattice.map ((letterProj i).restrictScalars _))
 def KillsCokernel (S : PairingSide O) i (κ s : ℕ) := ↑(p ^ κ * k.E ^ s) ∈ S.liftIdeal 0 0 i
@@ -70,7 +71,7 @@ lemma exists_lift_of_mem_liftIdeal (H : ↑f ∈ S.liftIdeal r l i) : ∃ t, ∀
   (f - r • t).1 • y := (mem_span_singleton_sup.1 H).imp' k.coord₀ fun t ⟨s, H, e⟩ y ⟨m, hy⟩ ↦
   (H ⟨y, ⟨_, tau_pow_smul_mem_ainfLattice_of_chi 0 (mem_withExponents_of_le
   hy), by simp [mem_letterPart_iff_letterProj.1 hy.1.2]⟩, rfl⟩).rec fun x ⟨hx, q⟩ ↦ ⟨_,
-  ⟨Submodule.coe_mem _, coordRetract_mem_withExponents ⟨_, hx.1.1⟩ hx⟩, by
+  ⟨coe_mem _, coordRetract_mem_withExponents ⟨_, hx.1.1⟩ hx⟩, by
   simp [↓S.projTriv.map_coordRetract ⟨x, _⟩ ⟨_, smul_mem _ s m.1⟩ q, coordRetract, eq_sub_of_add_eq'
     e, k.coord₀_coe, exists_coordRetract.choose_spec _ _ m, ↓← map_nsmul, mul_comm]; rfl⟩
 lemma mem_liftIdeal_of_derivation α β (g : k.galMonoid) (H : ↑f ∈ S.liftIdeal r 1 i) (e : k.zTau *
@@ -122,7 +123,7 @@ lemma exists_z_pow_mem_liftIdeal (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) κ : ∃
 lemma killsCokernel_of_isUnramified (s t : ℕ) (hn : ∀ i, ∀ u ∈ S.U i, u ≤
   ↑((p - 3) * (s + t))) (hk : IsUnramified) (hp : 5 ≤ p) :
   S.KillsCokernel i s t := (exists_z_pow_mem_liftIdeal hn (s + t).succ).rec fun b ⟨H, e⟩ ↦ by
-  simp_all [IsUnramified, KillsCokernel, add_pow, Finset.mul_sum]
+  simp_all [IsUnramified, KillsCokernel, add_pow, mul_sum]
   have K m := mem_liftIdeal_zero_of_mem_one 0 (s + t - m) (mul_le_mul_right (b.le_max_right m) p)
     (p_pow_mul_z_pow_mem_liftIdeal_iff.2 (mem_of_dvd _ (by simp) (H i)))
     (by grind [padicValNat_factorial_mul,

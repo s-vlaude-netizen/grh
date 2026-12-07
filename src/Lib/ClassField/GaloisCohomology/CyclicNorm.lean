@@ -8,7 +8,7 @@ attribute [local simp] NeZero.ne pos_iff div_sub_one cokerKerIndex valuationVia
 lemma cokerKerIndex_local_units {Γ L Ω : Type} [Group Γ] [TopologicalSpace Γ] [Field L] [Field Ω]
   [Algebra L Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} (h : IsLocalGalois Γ L A) (l : ℕ)
   [NeZero l] {Y} [AddCommGroup Y] (y : Y ≃+ Additive Lˣ) : cokerKerIndex (l : End ℤ Y) ≠ 0 ∧
-  cokerKerIndex (l : End ℤ Y) = l * Nat.card (_ ⧸ Ideal.span {(l : valRingBelow L A)}) := by
+  cokerKerIndex (l : End ℤ Y) = l * Nat.card (_ ⧸ span {(l : valRingBelow L A)}) := by
   obtain ⟨⟨π, hπ⟩, ⟨⟩⟩ := h.5.exists_irreducible, _root_.id h, (algebraMap L Ω).charZero
   have F x e := finite_quotient_iff.2 ((exists_maximalIdeal_pow_eq_of_principal (valRingBelow L A)
     inferInstance (Ideal.span {x}) (by simpa)).imp fun _ ↦ Eq.ge)
@@ -57,7 +57,7 @@ lemma tate_index_formula_norm {K L} [Field K] [Field L] [Algebra K L] [FiniteDim
   [IsGalois K L] l (hL : finrank K L = l) [Fact l.Prime] (U : Subgroup Lˣ) (V : Subgroup Kˣ)
   (hV : V = U.comap (Units.map (algebraMap K L))) (hU : ∀ g : Gal(L/K), ∀ y ∈ U, g • y ∈ U)
   (h : ∀ z, (∀ g : Gal(L/K), g • z / z ∈ U) → ∃ x : Kˣ, x.map (algebraMap K L) / z ∈ U) (iV :
-  cokerKerIndex (l : End ℤ (Additive V)) ≠ 0) : (U.map (Units.map (Algebra.norm K))).relIndex V ^ (l
+  cokerKerIndex (l : End ℤ (Additive V)) ≠ 0) : (U.map (Units.map (norm K))).relIndex V ^ (l
   - 1) * cokerKerIndex (l : End ℤ (Additive U)) = cokerKerIndex (l : End ℤ (Additive V)) ^ l := by
   subst_vars; have i@⟨g, hg⟩ := isCyclic_of_prime_card (card_aut_eq_finrank K L)
   let σ : _ →* End ℤ (Additive U) := unitsRep.subrepresentation U.toAddSubgroup.toIntSubmodule hU
@@ -118,7 +118,7 @@ lemma QZChar.cyclicClass_spec χ : let U := OpenSubgroup.mk _ (isOpen_ker χ); (
 variable [IsScalarTower K L Ω] [IsAlgClosed Ω] [Module.Finite K L] [Algebra.IsSeparable K L]
 lemma corestrictH0_ofBase_eq_norm U [J : IsProGalois U.1 L Ω] (y : Lˣ) :
     (unitsModule Γ).corestrictH0 U (ofBase _ Ω (.ofMul y)) =
-  ofBase Γ Ω (.ofMul (y.map (Algebra.norm K))) := DiscreteUnits.ext (by
+  ofBase Γ Ω (.ofMul (y.map (norm K))) := DiscreteUnits.ext (by
   simp [corestrictH0, norm_eq_prod_embeddings]; apply Finset.prod_bijective (toAlgHom K Ω ·.out
     |>.domRestrict L) (Function.Injective.bijective_of_nat_card_le (fun _ _ H ↦ out_equiv_out.1
     (leftRel_apply.2 (eq_fixingSubgroup_of_isProGalois.1.ge (by simpa [mem_fixingSubgroup_iff,

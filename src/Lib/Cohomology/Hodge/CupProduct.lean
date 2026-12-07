@@ -73,8 +73,8 @@ lemma comp_assoc_of_eq {z} (e : comp x y = z) u : comp x (comp y u) =
 lemma homClass_comp_homClass_comp g (u : TotalH G G') : pullbackAlong f (pullbackAlong g u) =
   pullbackAlong (f ≫ g) u := by simp [comp_assoc_of_eq]
 variable (Φ) in
-lemma map_comp_assoc {K} (u : TotalH _ K) : TotalH.comp (TotalH.map Φ (TotalH.comp x y)) u =
-    TotalH.comp (TotalH.map Φ x) (TotalH.comp (TotalH.map Φ y) u) := by simp [↓TotalH.map_comp,
+lemma map_comp_assoc {K} (u : TotalH _ K) : comp (map Φ (comp x y)) u =
+    comp (map Φ x) (comp (map Φ y) u) := by simp [↓TotalH.map_comp,
   comp_assoc_of_eq]
 lemma mapThenComp_comp {K z} {u : TotalH _ K} (e : map Φ x = z) : mapThenComp Φ u (comp x y) =
   comp z (mapThenComp Φ u y) := e ▸ map_comp_assoc ..

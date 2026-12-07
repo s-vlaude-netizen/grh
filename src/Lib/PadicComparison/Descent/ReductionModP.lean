@@ -92,7 +92,7 @@ lemma locConst_comap_surjective (h : IsComparableRing f) : Surjective (comapAddM
   y i ↦ (h y (1 - y)).elim fun e ⟨j, k⟩ ↦ ⟨indicator (LocallyConstant.const _ a) (isClopen_iff.2 ⟨e,
   j, rfl⟩), (by grind [dvd_def, i.eq] : f e = y) ▸ rfl⟩
 def locConstAlg : CommRingCat ⥤ CommAlg (ZMod p) :=
-  .mk _ (CommAlgCat.ofHom <| comapₐ (Z := ZMod p) _ ⟨_, continuous_comap ·.hom⟩)
+  .mk _ (ofHom <| comapₐ (Z := ZMod p) _ ⟨_, continuous_comap ·.hom⟩)
 instance : Algebra (ZMod p) OFlat := ZMod.algebra ..
 deriving instance Algebra (ZMod p), IsScalarTower (ZMod p) OFlat for @CFlat p _
 instance perfectRing_locConstAlg A : PerfectRing (locConstAlg A) p :=

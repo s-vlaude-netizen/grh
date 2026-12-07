@@ -1,5 +1,6 @@
 import Lib.GaloisRep.BaseChange.OrbitClassSum
 import Lib.Adelic.Witt.SpaceOperations
+noncomputable section
 lemma eq_zero_of_norm_Φ {E} [Field E] [NumberField E] [PlaceEmbedding E] {x : E} (h : IsIntegral ℤ
   x) : (∀ v, ‖Φ v x‖ < 1) → x = 0 := Not.imp_symm (NumberField.one_le_house_of_isIntegral h) ∘ by
   simp_all [NumberField.house, pi_norm_lt_iff, ← NumberField.InfinitePlace.apply]
@@ -27,18 +28,18 @@ lemma exists_ne_zero_inv_mulVec_mem (h :
   (mod_cast one_lt_of_lt_mul_right (α := ℝ≥0∞) ((minkowski_first y).trans_lt' (by simpa))) 0
 variable {n : Type _} [Fintype n] {E : Type _} [Field E] [CMType E]
   {s : n → ℤˣ} (V : Space E n s) (F : _ → ℂ)
-noncomputable def dilationGroup {R : Type*} [CommRing R] [StarRing R] {m : Type*} (A : Matrix n m R)
+def dilationGroup {R : Type*} [CommRing R] [StarRing R] {m : Type*} (A : Matrix n m R)
   {J} := Subgroup.ofDiv {g : U J × Rˣ | g.1.1.1 * A = g.2 • A ∧ ∀ v w : Matrix n n R, Aᴴ * (J *
   v) = 0 → Aᴴ * (J * w) = 0 → wᴴ * (J * (g.1.1.1 * v)) = wᴴ * (J * v)} ⟨1, by simp⟩ fun _ g k h ↦ by
     constructor <;> intros <;> [rw [← smul_left_cancel_iff k.2, ← Matrix.mul_smul, ← h.1];
       erw [mul_assoc, g.2, ← h.2]] <;> simp_all [↓← Matrix.mul_assoc, smul_smul,
       ← U.gram_invariant k.1 _ _⁻¹]
-noncomputable def Space.archCoords := AddMonoidHom.mk' (G := EuclideanSpace ℂ (_ × n))
+def Space.archCoords := AddMonoidHom.mk' (G := EuclideanSpace ℂ (_ × n))
     (.toLp 2 fun p ↦ V.vecAtPoint · p.2 |>.1 p.1) (by aesop)
 abbrev Space.latticeBall r := {y ∈ V.baseLattice | ‖V.archCoords y‖ ≤ r}
-noncomputable def Space.firstMinimum :=
+def Space.firstMinimum :=
   sInf (insert 1 ((‖V.archCoords ·‖) '' {y ∈ V.baseLattice | y ≠ 0}))
-noncomputable def Space.height g := (V.move g).firstMinimum⁻¹
+def Space.height g := (V.move g).firstMinimum⁻¹
 def Space.IsModerate := ∃ C B, ∀ g, ‖F g‖ ≤ C * V.height g ^ B
 def Space.IsRapid := ∀ B, ∃ C, ∀ g, ‖F g‖ * V.height g ^ B ≤ C
 variable {E : Type _} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type _} [Fintype n]
@@ -55,12 +56,12 @@ instance {E : Type _} [Field E] [CMType E] (W : Space E n 1) : DiscreteTopology 
     continuous_subtype_val.discrete_of_tendsto_cofinite_cocompact (.mono_left (by
   simpa [← Filter.coprod_cocompact] using!
     W.ratEmbed.tendsto_coe_cofinite_of_isDiscrete W.ratEmbed_injective
-    ⟨W.discreteTopology_Gamma⟩) Set.rangeFactorization_surjective.le_map_cofinite)
+    ⟨W.discreteTopology_Gamma⟩) rangeFactorization_surjective.le_map_cofinite)
 open Complex Int _root_.Matrix Finset Function
 variable {E : Type _} [Field E] [CMType E] {n : Type _} [Fintype n] (x : n → ℤ)
 variable {E : Type _} [Field E] [NumberField E] in
 variable (E) in
-noncomputable def twoAtInfinity : (𝔸 E)ˣ :=
+def twoAtInfinity : (𝔸 E)ˣ :=
   .map ⟨⟨(fun _ ↦ ·, 1), rfl⟩, by aesop⟩ (.mk0 2 (by simp))
 attribute [local simp low] diagonal_apply mulVec_apply Prod.fst_prod Prod.fst_sum Prod.snd_prod
   Prod.snd_sum Units.smul_def dotProduct mul_assoc twoAtInfinity zpow_nonneg
@@ -70,7 +71,7 @@ lemma sum_norm_sq_mulVec_of_isometry {m} [Fintype m] {Q : Matrix m n ℂ} (h : Q
   simpa [← ofReal_inj, ← conj_mul', star_mulVec, h] using Q.dotProduct_mulVec (star (Q *ᵥ v)) v
 lemma ideleAbs_det_mkAdelicGL a (b : GL n (𝔸f E)) : ideleAbs (mkAdelicGL (a, b)).det =
   (∏ w, ‖(a w).1.det‖ ^ 2) * finIdeleAbs b.det := by simp [finIdeleAbs, ideleAbs, det_apply]
-noncomputable def dyadicDiag {E : Type _} [Field E] [NumberField E] {n : Type _} [Fintype n]
+def dyadicDiag {E : Type _} [Field E] [NumberField E] {n : Type _} [Fintype n]
     (x : n → ℤ) := diagGL (twoAtInfinity E ^ x ·)
 def profileBases (M : Set _) x y := {Y : GL n E | y⁻¹ * Y.map toAdele * (dyadicDiag x)⁻¹ ∈ M}
 lemma isCompact_closedBall_prod_integral (r := 1) :
@@ -79,7 +80,7 @@ lemma ideleAbs_det_dyadicDiag : @ideleAbs E _ _ (dyadicDiag x).det = (2 ^ (2 * n
   ∑ i, x i := by simp [dyadicDiag, ideleAbs, ← zpow_sum_of_ne_zero]; group
 lemma ideleAbs_det_dyadicDiag_natCast (x : n → ℕ) : @ideleAbs E _ _ (dyadicDiag (x ·)).det =
   ((2 ^ numInfPlaces E) ^ ∑ i, x i) ^ 2 := (ideleAbs_det_dyadicDiag _).trans (mod_cast by ring)
-lemma dyadicDiag_inv_mem (x : n → ℕ) : (dyadicDiag (x ·))⁻¹.1 ∈ Set.matrix
+lemma dyadicDiag_inv_mem (x : n → ℕ) : (dyadicDiag (x ·))⁻¹.1 ∈ matrix
   (closedBall 0 1 ×ˢ Ô E) := by simp [dyadicDiag, diagonal_mem_matrix_iff, Pi.pow_def]; bound
 @[simp↓] lemma ideleAbs_det_map_toAdele (Y : GL n E) : ideleAbs (Y.map toAdele).det = 1 :=
   Y.map_det toAdele ▸ ideleAbs_toAdele _
@@ -87,7 +88,7 @@ lemma minkowski_second (y : GL n _) : ∃ᵉ (Y) (x : n → ℤ), (det Y ≠ 0 �
   let v := y⁻¹.1 *ᵥ toAdele ∘ Y j
   (∀ i, (v i).2 ∈ Ô E) ∧ ‖WithLp.toLp 2 fun p : _ × _ ↦ (v p.2).1 p.1‖ ≤ 2 ^ x j) ∧ ideleAbs y.det *
   (2 ^ (2 * numInfPlaces E)) ^ ∑ i, x i ≤
-  (8 * (numInfPlaces E * card n) * NumberField.rootDiscr E) ^ (numInfPlaces E * card n) := by
+  (8 * (numInfPlaces E * card n) * rootDiscr E) ^ (numInfPlaces E * card n) := by
   cases isEmpty_or_nonempty n; simp [univ_eq_empty, ideleAbs]; by_contra! H
   choose N o h using exists_forall_mul_mem_Ô (Prod.snd ∘ y.2.uncurry)
   obtain ⟨_, ⟨Y, x, hY, ⟨⟩⟩, hm⟩ :=
@@ -128,7 +129,7 @@ lemma encard_le_of_dyadic_box {α B} (hB : IsCompact B) : ∃ C ≠ ∞, ∀ (x 
   exists volume _, hS.measure_ne_top; introv u k
   grw [← ideleAbs_det_dyadicDiag_natCast, mul_comm, lintegral_encard_rat_points _ hS.measurableSet,
     ← iInf_le_lintegral]
-  use le_iInf fun v ↦ mod_cast Set.encard_le_encard_of_injOn (fun ξ h ↦ ⟨_, ⟨(twoAtInfinity E ^
+  use le_iInf fun v ↦ mod_cast encard_le_encard_of_injOn (fun ξ h ↦ ⟨_, ⟨(twoAtInfinity E ^
     (-x⁺ + x) · |>.1), ?_, _, k ξ h, rfl⟩, _, ⟨_, ?_, _, (a v).choose_spec ▸ s v, rfl⟩, by
     ext1; simp [dyadicDiag, -map_zpow, _root_.zpow_add]; ring!⟩)
     ((add_left_injective _).comp_injOn u) <;> simp [field, posPart]

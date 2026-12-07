@@ -68,7 +68,7 @@ attribute [local simp] EuclideanSpace.norm_eq Modulus.liftFn_apply Set.indicator
 variable {E n n' : Type} [Field E] [CMType E] [Fintype n] {s : _} [Fintype n'] {s'} [Nonempty n]
   [Nonempty n'] {S : Space E n s} (T : Space E n' s')
 lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (𝓞 E)) :
-    S.firstMinimum * T.firstMinimum / (shortBasisConst E n N * Fintype.card n' * Fintype.card n) ≤
+    S.firstMinimum * T.firstMinimum / (shortBasisConst E n N * card n' * card n) ≤
   (S.hom T).firstMinimum := by
   rw [le_firstMinimum_iff]
   use by grw [firstMinimum_le_one, firstMinimum_le_one] <;> simp [Nat.cast_inv_le_one,
@@ -89,9 +89,9 @@ lemma dataInner_traceChar [WeilData E] {𝔪} t v w z : dataInner _ (modDatum S 
   erw [rho_integrated_realCoord, dataInner_integrated, (_ : _ ∘ vecToMat = _),
     𝔪.name_char_eq_translate_projOn _ (matToVec u ∘ swap), ϱ_swap,
     map_smul] <;> simp +contextual [-Heisenberg.Rep.mul, funext_iff, finVec, ↓← rho_integrated,
-    matToVec, finCoord, trace, adelicHeis, Matrix.mul_apply, ← map_mul, ← map_sum, stdForm,
-    stdAddChar, dotProduct, fst_sum, snd_sum, ← Circle.coe_pow, ← AddChar.map_nsmul_eq_pow, two_mul,
-    ← add_mul, ← map_add, mul_mem] <;> simp [stdLattice.psi₀_apply, Finset.mul_sum, sum_prod_type,
+    matToVec, finCoord, trace, adelicHeis, mul_apply, ← map_mul, ← map_sum, stdForm,
+    stdAddChar, dotProduct, fst_sum, snd_sum, ← coe_pow, ← AddChar.map_nsmul_eq_pow, two_mul,
+    ← add_mul, ← map_add, mul_mem] <;> simp [stdLattice.psi₀_apply, mul_sum, sum_prod_type,
     mul_assoc, mul_left_comm, mul_comm (u ..).1]
 lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeight γ ψ) (hb :
   b.HasWeight γ' ψ') {c : E} (c0 : c ≠ 0) (hc : ∀ z, 𝔪.reduction z = 0 → ↑c * (α.1 * ↑z) ∈ Ô E) h m
@@ -112,8 +112,8 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
   have h4 :=
     (hasSum_sum (s := ⊤) fun t _ ↦ let φ := ω _ (G.onHom (g, h)) ∘ modDatum S T 𝔪 (traceChar t)
     hasSum_dataInner _ (φ (realPairWeil γ γ' (u, u') v)) (φ v)).mul_left
-    (Fintype.card (Matrix n n' 𝔪.ResRing) : ℂ)⁻¹
-  simp [dataInner_omega_left, ω_ϱ, rep_apply_apply, dataInner_traceChar, finCoord, ← Finset.sum_mul,
+    (card (Matrix n n' 𝔪.ResRing) : ℂ)⁻¹
+  simp [dataInner_omega_left, ω_ϱ, rep_apply_apply, dataInner_traceChar, finCoord, ← sum_mul,
     sum_addChar_trace_mul, Modulus.isPrimitive_primAddChar, ← ext_iff] at h4
   refine ((((hasSum_subtype_iff_of_support_subset ?_).2 (hasSum_ite_sub_hasSum h4
     0)).norm_le_of_bounded (p.hasSum.mul_left _) fun y ↦ .trans ?_ (norm_realInner_realHeisOp_le
@@ -124,7 +124,7 @@ lemma norm_modKernel_sub_realInner_le [WeilData E] {a b γ γ' ψ ψ' 𝔪 g} (h
   simp; split_ifs <;> simp [L, realPairWeil]
   rw [← modKernelBilin_apply]; simp [modKernel, pairTheta, ← mk_mul_mk, mul_comm (conj _),
     modDatum, *, pairWeil_integrated,
-    Finset.expect, NNRat.smul_def, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]
+    expect, NNRat.smul_def, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]
   simp [pairWeil, mul_mul_mul_comm _ _ (_ * _), ← coe_inv_eq_conj, mul_mul_mul_comm _ _⁻¹]
   nth_grw 1 [Complex.re_le_norm, r, hq, hq, pow_mul, mul_assoc,
     ← mul_pow, show ‖(pairHomInf _).1.1‖ ≤ maxOpNorm u * _ from

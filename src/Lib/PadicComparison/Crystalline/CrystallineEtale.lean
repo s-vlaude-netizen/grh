@@ -61,7 +61,7 @@ open CategoryTheory ConcreteCategory Ideal ObjectProperty CommAlgCat ULift Padic
 open WittVector hiding map_surjective
 variable {p : _} [ThePrime p] [h : CrysPeriodAlgebra]
 def crysThickening : PadicTest ⥤ CrysTest Amax :=
-  ObjectProperty.lift _ (_ ⋙ periodAlg ..) (isCompleteTorsionFree_completion <|
+  lift _ (_ ⋙ periodAlg ..) (isCompleteTorsionFree_completion <|
   isSMulRegular_tensor_witt h.regular ·.isPerfectTorsionFree_tilt)
 def toPdReduction : ι _ ⋙ restrictAlg Ainf _ ⟶ pdReduction ocToAmaxModPd ⋙ restrictAlg _ _ :=
   .mk fun E ↦ CommAlg.homOfRingHom (pdQuotientMk _)
@@ -100,7 +100,7 @@ lemma hasCrysComparison_of_witt (b : FullSubcategory IsPerfectTorsionFree) {T} (
     (.of_bijective fun c ↦ ((ULift.map_bijective.2 (hk.comp_bijective _
     c.isAdicComplete_prodRing)).comp (pointMap_algBaseChange_unit_bijective ..)).comp
     (homTiltIso.app _).toEquiv.bijective)) (.transfer (CoeffCompBij.periodAlg_of_almostCoeff
-    (β := 𝟙 (ObjectProperty.lift _ _ isPerfectTorsionFree_tilt ⋙ ι _)) (α :=
+    (β := 𝟙 (lift _ _ isPerfectTorsionFree_tilt ⋙ ι _)) (α :=
     freeAbMap (.mk fun _ ↦ by exact ↾(⟨⟨·.1⟩⟩))) (hasFlatBaseChange_reprFunctor _) h.2 (fun _ _ ↦
     hasFlatBaseChange_of_iso_reprBy homTiltIso.symm ..) (·.2) isPerfectTorsionFree_tilt
     ((isAcyclicAt_almostCoeff h.pFlat_smul_eq_zero _).transfer bijective_id)) bijective_id)
@@ -114,7 +114,7 @@ lemma hasCrysComparison_of_etale G [AddCommMonoid.{0} G] [Module ℚ≥0 G] (B :
   let b := CommAlgCat.of OFlat (OFlat[G] ⊗[W] T)
   have := perfectRing_of_etale _ b (k := perfectRing_monoidAlgebra G) p_eq_zero_of_algebra_oFlat
   have ⟨c, w, z, _⟩ := witt_reduction_spec OFlat b
-  let := (liftNCRingHom (WittVector.map b.3.2) ((teichmuller p).comp
+  let := (liftNCRingHom (map b.3.2) ((teichmuller p).comp
     (includeLeftRingHom.1.comp (of ..))) fun _ _ ↦ .all ..).toAlgebra
   let e := quotientKerAlgEquivOfSurjective (f := ⟨constantCoeff, (constantCoeff.comp (algebraMap W
     _)).congr_fun (by ext <;> simp [*, b, W, algebraMap_toAlgebra, map_one])⟩) c.1

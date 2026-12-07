@@ -1,8 +1,7 @@
 import New.Exchange.OneSquare
 import New.Exchange.CostOfSquares
 noncomputable section
-open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap
-open WeilData Space Modulus ComplexInnerProductSpace
+open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap WeilData Space Modulus ComplexInnerProductSpace
 variable {E N N'} [Field E] [CMType E] [WeilData E] [Fintype N] [Fintype N'] {s s'}
   (S : Space E N s) (T : Space E N' s') {I} {a : I → _} {P} (D : Data P) (z ϑ i n)
 def formNegEquiv l : S.Form (typeKernel l s) ≃ₗᵢ[ℂ] S.neg.Form (typeKernel l _) := .symm

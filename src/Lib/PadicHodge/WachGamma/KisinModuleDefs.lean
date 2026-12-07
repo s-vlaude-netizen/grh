@@ -13,7 +13,7 @@ instance : Module R (DiagTensor ρ) := leftModule
 deriving instance IsScalarTower R R' for DiagTensor ρ
 instance : DistribMulAction (FrobGroup Γ) (DiagTensor ρ) :=
   .compHom (_ ⊗ ρ) ((actionRep _ WittCFlat (.id _)).tprod (ρ.ρ.comp FrobGroup.snd))
-instance : SMulCommClass (FrobGroup Γ) ℤ_[p] (DiagTensor ρ) := ⟨fun _ ↦ (TensorProduct.map ..).2⟩
+instance : SMulCommClass (FrobGroup Γ) ℤ_[p] (DiagTensor ρ) := ⟨fun _ ↦ (map ..).2⟩
 def map : DiagTensor ρ →ₗ[WittCFlat] DiagTensor ρ' := f.baseChange _
 def pair : DiagTensor ρ →ₗ[WittCFlat] DiagTensor ρ' →ₗ[WittCFlat] DiagTensor ρ'' :=
   baseChangePairing b

@@ -1,4 +1,5 @@
 import Lib.PadicComparison.ToricTower.CrystallineLines
+noncomputable section
 open Algebra.TensorProduct ULift TimesBNat CategoryTheory Comparison CommRingCat Envelope Fin
   IsDiscreteValuationRing LinearEquiv MvPolynomial RingHom Submodule TensorProduct
   CategoryTheory.Functor ObjectProperty Ideal.Quotient Module.Flat
@@ -72,10 +73,10 @@ lemma FP.pdReduction_reprBy [CommRing S] G :
 variable {R} [CommRing S] [CommRing R] {r : R →+* _ ⧸ pdIdeal S} {X : CommAlg R ⥤ Type 1} (V :
   Subfunctor X) [h : CrysPeriodAlgebra] [Algebra R OC] [Algebra S Amax] (i :
   pdReduction ocToAmaxModPd ⋙ restrictAlg R OC ⟶ CrysTest.restrictScalars S ⋙ pdReduction r)
-noncomputable abbrev crysComparison :=
-  Comparison.of (F := moduleCoeff (asModules (ι _))) (crysThickening ⋙ CrysTest.restrictScalars S :)
+abbrev crysComparison :=
+  of (F := moduleCoeff (asModules (ι _))) (crysThickening ⋙ CrysTest.restrictScalars S :)
   (tensorWith.mk Bcris (1 : Bcris) (asModules (crysThickening ⋙ ι _)))
-noncomputable def toCrysPoints : PadicTest.algFunctor ⋙ restrictAlg R _ ⋙ V.toFunctor ⟶
+def toCrysPoints : PadicTest.algFunctor ⋙ restrictAlg R _ ⋙ V.toFunctor ⟶
   (crysThickening ⋙ CrysTest.restrictScalars _) ⋙ pdReduction r ⋙ V.toFunctor := whiskerRight
   (whiskerRight testToThickening (restrictAlg ..) ≫ crysThickening.whiskerLeft i) V.toFunctor
 attribute [-instance] addCommGroupH
