@@ -26,7 +26,7 @@ lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP 
   rw [← fockMatrixCoeff, fockMatrixCoeff_eq_realInner (d := const _ 0),
     ← congrArg (linSubst _) ((inv_smul_eq_iff₀ _).2 (h u⁻¹))]
   any_goals grind [_root_.pderiv_comm,
-    pderiv_eq_zero_of_notMem_vars ∘ Set.notMem_subset (MvPolynomial.mem_supported.1 hP)]
+    pderiv_eq_zero_of_notMem_vars ∘ Set.notMem_subset (mem_supported.1 hP)]
   all_goals simp [← linSubst_mul, ← U.principalMinor_coe_inv, ← inv_eq_conj, holMinors_ite_sign,
     one_kronecker, jacobi_complementary_minor, ← fun w ↦ prod_fiberwise' s' fun σ ↦
     principalMinor (u w) (σ * s · = 1) / (u w).1.1.det, zpow_add₀, field,

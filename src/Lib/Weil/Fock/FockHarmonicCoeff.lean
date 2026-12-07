@@ -2,6 +2,7 @@ import Lib.GLn.SchurModule.Nabla
 import Lib.DiscreteSeries.CuspKernel.CircleMean
 import Lib.DiscreteSeries.Theta.OscillatorDefs
 import Lib.Weil.Fock.MixedFockModel
+noncomputable section
 open Complex ComplexConjugate Finset Matrix MvPolynomial Sgn Heisenberg.IsVacuum
 variable {ι} [Fintype ι] {ε : ι → _} (u : USign ε) (P Q : MvPolynomial ι ℂ) {κ : Sort*}
 lemma exists_enorm_le_mul_weightedNorm_of_sub N : ∃ C : NNReal, ∀ t (ℓ : @fockSpace ι _ ε →L[ℂ] ℂ)
@@ -27,7 +28,7 @@ lemma exists_enorm_le_mul_weightedNorm_of_sub N : ∃ C : NNReal, ∀ t (ℓ : @
   intro; simp [u, -neg_smul, sq]; nth_grw 1 [enorm_add_le]; simp [← ofReal_norm]; ring; rfl
 @[simp] lemma realWeil_vacVector_zero : realWeil u vacVector 0 = (principalMinor u (ε · =
   -1))⁻¹ := by erw [eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem ..), conj_conj]
-@[simp] noncomputable abbrev fockMatrixCoeff := realInner P (realWeil u Q)
+@[simp] abbrev fockMatrixCoeff := realInner P (realWeil u Q)
 lemma fockMatrixCoeff_raiseOp_lowerOp j : fockMatrixCoeff u Q (raiseOp ε j P) = ∑ i,
   u.1 i j * ε i * fockMatrixCoeff u (lowerOp ε i Q) P ∧ ε j * fockMatrixCoeff u Q
   (lowerOp ε j P) = ∑ i, conj (u.1 i j) * fockMatrixCoeff u (raiseOp ε i Q) P := by
@@ -50,11 +51,11 @@ lemma denseRange_polyVector : DenseRange (polyVector ε) := let V := (polyVector
     (isRapidDatum_vacVector _) ∘ eq_top_mono (weightedNorm_realHeisOp_le ..)).elim fun _ h ↦
   mem_closure_of_tendsto (by simpa [weightedNorm_zero, enorm_sub_rev,
     tendsto_iff_enorm_sub_tendsto_zero] using h 0) (by simp)) : V.mkQL = 0)) ·))
-noncomputable def complexLinearPart :=
+def complexLinearPart :=
   posProj ε * u * posProj ε + posProj (-ε) * u.1.1ᴴᵀ * posProj (-ε)
 attribute [local simp] mul_sum sum_mul C_eq_smul_one coeff_homogeneousComponent coeff_pderiv
   complexLinearPart realInner_X_mul linSubst neg_eq_iff_eq_neg raiseOp lowerOp posProj realVac
-noncomputable instance : Invertible (complexLinearPart u) :=
+instance : Invertible (complexLinearPart u) :=
   invertibleOfIsUnitDet _ <| have := (realAction ε).7 u u
   by rw [twoBlockTriangular_det₀ _ (ε · = -1), (_ : _ * _ = realMultiplier u * principalMinor u
     (¬ε · = -1)), U.principalMinor_compl] <;> aesop (add simp [toSquareBlockProp, principalMinor,

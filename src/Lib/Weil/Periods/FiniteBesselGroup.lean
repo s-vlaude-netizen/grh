@@ -1,18 +1,19 @@
 import Lib.General.NumberTheory.UpsilonValues
 import Lib.Weil.Periods.DegreeAndUnipotent
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Fintype Matrix
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {s s' ε ε' N} {V :
   Space E ι ε} {V' : Space E ι' ε'} (Y : Grading V N X s) (Y' : Grading V' N X' s') (d : ι' → ℤ)
 def Grading.stringReversal i := Y.indexEquiv ((Y.indexEquiv.symm i).map id .rev)
-noncomputable def Grading.stringMap := (gradedBlocks Y'.indexEquiv Y.indexEquiv 0 (.of fun b a ↦
+def Grading.stringMap := (gradedBlocks Y'.indexEquiv Y.indexEquiv 0 (.of fun b a ↦
   ite (b.1 = a) (ite (Odd s ↔ 2 * a + 1 < s) 1 ↑Y.c * ite (2 * a + 1 = s) (-N) 1) 0)).map toAdele
 abbrev Grading.AgreesWithT (w : Matrix ..) := ∀ b a, 0 < Y.gradeOf a → Y'.gradeOf b < Y.gradeOf a →
   w b a = Y.stringMap Y' b a
 abbrev Grading.mapDegree (r : _ × _) := d r.1 - Y.gradeOf r.2
 def Grading.nonnegMaps : AddSubgroup
   (ratMatrices E ι' ι) := by use! {w | HasDegreeGe d Y.gradeOf 0 w.1} <;> simp_all [HasDegreeGe]
-noncomputable def Grading.shift := (gradedBlocks Y.indexEquiv Y.indexEquiv 0 (.of fun a b ↦
+def Grading.shift := (gradedBlocks Y.indexEquiv Y.indexEquiv 0 (.of fun a b ↦
   ite (a.1 = b + 1) (Y.c * ite (2 * b + 1 = s) (-N) (ite (2 * a = s) (-N * Y.c) 1)) 0)).map toAdele
 structure Grading.IsGeneric [WeilData E] (P : G E ε → ℂ) where
   continuous : Continuous P
@@ -23,7 +24,7 @@ section
 open MatMul
 variable [Fintype X] [Fintype X'] (V₁ : Space E ι ε) (V'' : Space E ι' ε') (Y₁ :
   Grading V N X s) {g}
-noncomputable def Space.formAdjoint (y : Matrix ι' ι (𝔸 E)) :=
+def Space.formAdjoint (y : Matrix ι' ι (𝔸 E)) :=
   V₁.J⁻¹.map toAdele * yᴴ * V''.J.map toAdele
 attribute [local simp] HasDegreeGe Grading.stringReversal Space.formAdjoint
   Space.map_J_inv_mul_map_J mul_sub sub_mul
@@ -71,7 +72,7 @@ lemma Grading.exists_besselGroup_proj : ∃ p : Y.besselGroup →* _, Continuous
 lemma Grading.exists_unipotent_mul_inclX : g ∈ Y.besselGroup → ∃ n ∈ Y.unipotent, ∃ a, g =
   n * Y.inclX a := (⟨_, Y.exists_besselGroup_proj.choose_spec.2.1 ⟨g, ·⟩, _, eq_mul_of_div_eq rfl⟩)
 end
-noncomputable def Space.ratCoordMatrixFin (g : Gf E ι) := V.xFin.1 * g * V.xFin⁻¹
+def Space.ratCoordMatrixFin (g : Gf E ι) := V.xFin.1 * g * V.xFin⁻¹
 lemma Space.ratCoordMatrix_eq g : V.ratCoordMatrix g = V.x * g.mat * V.x⁻¹ := rfl
 lemma Space.ratCoordMatrixFin_snd g : V.ratCoordMatrixFin g.2 =
   (V.ratCoordMatrix g).map (RingHom.snd ..) := by simp_rw [ratCoordMatrix_eq, Matrix.map_mul]; rfl
@@ -83,9 +84,9 @@ lemma Space.gram_xFin : V.xFin.1ᴴ * V.J.map (↑) * V.xFin.1 = 1 := by
 variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E}
   {V : Space E ι ε} (Y : Grading V N X s) (Y₁ : Grading V N ι' s) (h)
 namespace Grading
-noncomputable def besselFin := Y.besselGroup.comap (.inr ..)
+def besselFin := Y.besselGroup.comap (.inr ..)
 variable [Fintype X] {ε : ι → ℤˣ} {s : ℕ} {N : E} {V : Space E ι ε} (Y : Grading V N X s) in
-noncomputable def inclXFin := (MonoidHom.snd ..).comp (Y.inclX.comp (.inr ..))
+def inclXFin := (MonoidHom.snd ..).comp (Y.inclX.comp (.inr ..))
 attribute [local simp] besselFin inclXFin ratCoordMatrix_inclX mem_besselGroup_iff
   Space.ratCoordMatrix_inr Space.ratCoordMatrixFin_snd
 lemma ratCoordMatrixFin_inclXFin : V.ratCoordMatrixFin (Y₁.inclXFin h) = gradedBlocks Y₁.indexEquiv

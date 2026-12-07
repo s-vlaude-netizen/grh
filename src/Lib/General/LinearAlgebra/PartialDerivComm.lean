@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.Base
+noncomputable section
 open Polynomial AdjoinRoot ComplexOrder DoubleCoset Fintype Function IsLocallyConstant Matrix
   MeasureTheory Submodule
 variable {B A n Λ} [CommRing B] [CommRing A] [Fintype n] [Algebra B A] [Ring Λ] [Algebra B Λ]
@@ -51,8 +52,8 @@ instance : CoeFun (Rep A G) (G → Module.End A ·) := ⟨(·.ρ)⟩
 variable {A G W} (π : Representation A G W) (K Γ K' : Subgroup G)
 def levelSpace (χ : K →* A := 1) : Submodule A W := by
   use! {v | ∀ k, π k.1 v = χ k • v} <;> simp_all [smul_comm (χ _)]
-noncomputable def heckeFun (f : G → A) : Module.End A W := ∑ᶠ q : G ⧸ K, f q.out • π q.out
-noncomputable def heckeCoset g := heckeFun π K ((doubleCoset g K K).indicator 1)
+def heckeFun (f : G → A) : Module.End A W := ∑ᶠ q : G ⧸ K, f q.out • π q.out
+def heckeCoset g := heckeFun π K ((doubleCoset g K K).indicator 1)
 def classAut g := Γ ⊓ K'.comap (MulAut.conj g⁻¹).toMonoidHom
 abbrev DoubleCosets := @Quotient G _ Γ K'
 variable {K H : Subgroup G} {Δ} [Group Δ] {π : Representation A G W}
@@ -61,13 +62,13 @@ lemma map_mem_levelSpace_of_commute {χ v a} : v ∈ levelSpace π K χ → (∀
   a v ∈ levelSpace π K χ := by simp_all [commute_iff_eq, DFunLike.ext_iff]
 @[simp] lemma mem_classAut {g γ} : γ ∈ classAut H K g ↔ γ ∈ H ∧
   g⁻¹ * γ * g ∈ K := by simp [classAut]
-lemma exists_eq_map_mul_rep_mul (e : Δ →* G) K {r : _ → G} (hr : ∀ c, DoubleCoset.mk e.range K
+lemma exists_eq_map_mul_rep_mul (e : Δ →* G) K {r : _ → G} (hr : ∀ c, mk e.range K
   (r c) = c) g : ∃ c γ, ∃ k : K, g = e γ * r c * k := ⟨_, by simpa using (eq ..).1 (hr _)⟩
 lemma eq_and_eq_one_of_doubleCoset_rep {e : Δ →* G} {r : _ → G} (hr : ∀ c, DoubleCoset.mk e.range K
   (r c) = c) {c d} (h : ∀ γ, (r d)⁻¹ * e γ * r d ∈ K → γ = 1) γ (H : (r c)⁻¹ * e γ * r d ∈ K) : c =
   d ∧ γ = 1 := by grind [
-    (@DoubleCoset.eq _ _ e.range K (r d) (r c)).2 ⟨_, ⟨γ, rfl⟩, _, inv_mem H, by group⟩]
-noncomputable def classSum [Module ℚ W] Γ K (f : G → W) := ∑ᶠ c,
+    (@eq _ _ e.range K (r d) (r c)).2 ⟨_, ⟨γ, rfl⟩, _, inv_mem H, by group⟩]
+def classSum [Module ℚ W] Γ K (f : G → W) := ∑ᶠ c,
     (Nat.card (classAut Γ K (c : Quotient Γ K).out) : ℚ)⁻¹ • f c.out
 variable [TopologicalSpace G] [IsTopologicalGroup G] (hK : @IsCompact G _ K) (hH : @IsOpen G _ H)
 @[to_additive] lemma isLocallyConstant_of_eventually_mul {X}

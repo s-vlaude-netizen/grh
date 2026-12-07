@@ -38,7 +38,7 @@ lemma BPlus.dvd_of_thetaBPlus_frobEnd_eq_zero y {ν} {s : ℕ → ℕ} (H : ∀ 
   ⟨by simpa using @y.dvd_of_thetaBPlus_frobEnd_eq_zero p _ xi 0, by simp_all [dvd_def]⟩
 lemma BPlus.eq_zero_of_forall_pow_dvd a (h : ∀ n, algebraMap _ _ (xi - p * a) ^ n ∣ y) : y = 0 := by
   by_contra
-  obtain ⟨⟨n, b, hb⟩, F, H⟩ := y.exists_p_pow_mul_eq_amax, Amax.exists_reduction_mod_p
+  obtain ⟨⟨n, b, hb⟩, F, H⟩ := y.exists_p_pow_mul_eq_amax, exists_reduction_mod_p
   obtain ⟨k, c, rfl, hc⟩ := exists_eq_pow_mul_of_not_forall_dvd ↑p b
     (mt _root_.eq_zero_of_forall_pow_dvd (by aesop : b ≠ 0))
   grw [algebraMap_apply _ Amax, Dvd.intro_left _ hb] at h; simp_all
@@ -75,7 +75,7 @@ lemma BdRPlus.exists_associated_xi_pow (h : x ≠ 0) : ∃ n, Associated (xi ^ n
   (exists_eq_pow_mul_of_not_forall_dvd
   ↑xi x (h <| _root_.eq_zero_of_forall_pow_dvd ·)).imp (by simp_all [associated_mul_unit_right])
 instance [FaithfulSMul R BPlus] : FaithfulSMul R BdRPlus := .of_injective (toAlgHom _ BPlus _)
-  (.of_ker _ fun _ ↦ BPlus.eq_zero_of_forall_pow_dvd 0 ∘ by simp_all [← xi_pow_dvd_iff])
+  (.of_ker _ fun _ ↦ eq_zero_of_forall_pow_dvd 0 ∘ by simp_all [← xi_pow_dvd_iff])
 lemma BdRPlus.prime_xi : Prime (xi : BdRPlus) := by simp [Prime, Ainf.prime_xi.1]
 instance : IsDomain BdRPlus := @NoZeroDivisors.to_isDomain _ _ ⟨_, _, prime_xi.1⟩ ⟨by
   by_contra! ⟨_, _, e, h, k⟩; simpa [e, ← map_pow, ← map_mul, Ainf.prime_xi.1] using

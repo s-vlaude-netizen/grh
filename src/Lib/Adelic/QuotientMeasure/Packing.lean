@@ -15,7 +15,7 @@ variable {H X W Y} [MeasurableSpace H] [MeasurableSpace X] [MeasurableSpace W] [
 variable [Group H] [MulAction H X] [MeasurableInv H] [MeasurableSMul₂ H X] {ν} [@SFinite H _ ν]
   {μ : Measure X} [SFinite μ] [SMulInvariantMeasure H X μ] {β} [IsInvInvariant ν] {S : Subgroup H}
 @[to_additive] instance : MeasurableSMul₂ S X := ⟨.smul (by fun_prop) measurable_snd⟩
-@[to_additive] lemma measurePreserving_smul_prod {ν : MeasureTheory.Measure H} [@SFinite H _ ν]
+@[to_additive] lemma measurePreserving_smul_prod {ν : Measure H} [@SFinite H _ ν]
     {μ : Measure X} [SFinite μ] [SMulInvariantMeasure H X μ] {β : X → ENNReal} (m : Measurable β) :
     MeasurePreserving (fun p ↦ p.2 • p.1) ((μ.withDensity β).prod ν)
     (μ.withDensity fun x ↦ ∫⁻ h, β (h • x) ∂ν.inv) := ⟨by fun_prop,

@@ -14,7 +14,7 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
   let t h := h⁻¹ * blockEmb hs (h₁, 1)
   have j := isClosedEmbedding_blockEmb (E := E) hs
   have : Continuous i := j.continuous.comp (.prodMk_right 1)
-  have iΓ : (stdSpace ..).Γ = V.Γ.comap i := Subgroup.ext (by simp [i, V])
+  have iΓ : (stdSpace ..).Γ = V.Γ.comap i := ext (by simp [i, V])
   let y := (inclMatrix E (o ∘ .inl)).map toAdele
   have hm g : mat (E := E) (blockEmb hs g) * y =
     y * g.1.mat := by simp [reindex_equiv o, blockEmb, y]
@@ -61,7 +61,7 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
     simp +contextual [Φ, e, η, t, ← map_inv, i, hm, hY, V]
   simp [B, t, i, p0]
   rintro ⟨d, ⟨⟨-, hd⟩, h : ¬0 < (B d / _).re⟩, a⟩
-  simp [p0, t, i, ↓← fx (b := (1, _)) (show η d = η (closurePart T d) from Matrix.ext fun p q ↦
+  simp [p0, t, i, ↓← fx (b := (1, _)) (show η d = η (closurePart T d) from ext fun p q ↦
     (invDifferentIdele E).mul_right_inj.1
     (sub_eq_zero.1 (eq_zero_of_forall_stdAddChar_eq_one fun u ↦ by
     erw [← div_eq_one.2 (congrFun a (Pi.single (p, q) u)), ← map_sub_eq_div]; simp [η, y]
@@ -74,8 +74,8 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
   simpa [-mulVec_smul, ↓sourceTerm_levi, sourceTerm_eq_adapted_mixedTerm, by simpa [V] using hc, η,
     t, hm, e, Φ, V, c0, centreCoeff, invDifferentIdele, star_mulVec, dotProduct_mulVec,
     pairWeil_apply, integrable_const_mul_iff, mul_left_comm _ c',
-    adelicHeis, vacElem_apply_eq_prod_lineTheta, Finset.univ_eq_empty, Splitting.thetaTerm,
-    Subsingleton.eq_one (G.onHom (1, _)), funext_iff] using!
+    adelicHeis, vacElem_apply_eq_prod_lineTheta, Finset.univ_eq_empty, thetaTerm,
+    Subsingleton.eq_one (onHom (1, _)), funext_iff] using!
     A.centreCoeff_eq_integral_stabilizer (IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal
     _ ⟨_, fun h ↦ by simp_rw [enorm_mul, ENNReal.tsum_mul_right]; grw [(exists_tsum_thetaTerm_le
     ..).choose_spec.choose_spec, ← ofReal_norm, ← ENNReal.ofReal_mul' (by simp), mul_right_comm,

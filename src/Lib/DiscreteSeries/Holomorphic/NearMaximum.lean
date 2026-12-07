@@ -24,12 +24,12 @@ lemma exists_near_max {E n} [Field E] [CMType E] [Fintype n] {s : n → _} [None
   by_contra! H
   have iso := form_eq_zero_of_norm_mul_lt_one hy hy (by simp [← sq, H.trans_le, field, ?l]) ▸
     stdForm_vecAtPoint ..
-  simp [lt_sqrt, Space.archCoords, PiLp.norm_sq_eq_of_L2, Fintype.sum_prod_type, field] at H hy hc
+  simp [lt_sqrt, archCoords, PiLp.norm_sq_eq_of_L2, Fintype.sum_prod_type, field] at H hy hc
   set Y := vecAtPoint _ y
   let t : G E s :=
     ofMat (1 - toAdele ς.val • vecMulVec Y (star Y) * stdForm _ s) (by simp [add_mul, *])
   have hp h := by simpa [↓mul_assoc, t.mul_def] using ((hF.1.1.2 (g * t * g⁻¹) (by
-    simp [← V.mem_move_Γ, mem_Γ_iff_range, t, Y, Space.vecAtPoint, star_mulVec, -coe_units_inv,
+    simp [← V.mem_move_Γ, mem_Γ_iff_range, t, Y, vecAtPoint, star_mulVec, -coe_units_inv,
       -mul_assoc, vecMul_apply_eq_sum, ← map_mul]) _).trans (congrFun (hF.2 ⟨t.2, by
     use ?_, (⟨-Y · * star Y · |>.2, ?_⟩) <;> simp (maxDischargeDepth := 4) [t, *, mem_Kf, stdForm,
       apply_ite snd, mul_mem]; rfl⟩⁻¹) (g * (h, 1))) :)

@@ -1,12 +1,13 @@
 import Lib.DiscreteSeries.Bessel.UnipotentCoords
+noncomputable section
 open Matrix MeasureTheory ContinuousLinearMap ENNReal InnerProductSpace
-noncomputable def convolve {G E} [Group G] [MeasureSpace G] [NormedAddCommGroup E] [NormedSpace ℂ E]
+def convolve {G E} [Group G] [MeasureSpace G] [NormedAddCommGroup E] [NormedSpace ℂ E]
   (F : G → E) (x : G → ℂ) y := ∫ a, x a⁻¹ • F (y * a)
 variable {𝔰 : Shape} {I} [Fintype I] (rep : U (1 : Matrix 𝔰.κ _ ℂ) →* unitaryGroup I ℂ)
 structure IsBesselFunction (F : 𝔰.G₁ → EuclideanSpace ℂ I) extends IsBoundedMeasurable F where
   map_U : ∀ n ∈ besselU, ∀ y, F (n * y) = wave (simpleRootSum n) • F y
   map_H h y : F (embedH h * y) = toEuclideanCLM (𝕜 := ℂ) (rep h) (F y)
-noncomputable def besselValueRep :=
+def besselValueRep :=
   (Unitary.map (.ofClass (toEuclideanCLM (𝕜 := ℂ)))).toMonoidHom.comp rep
 attribute [local simp] Complex.mul_conj' integral_div integral_smul mul_smul convolve
   inner_smul_right mul_assoc mul_div norm_smul

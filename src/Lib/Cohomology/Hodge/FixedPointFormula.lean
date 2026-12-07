@@ -16,7 +16,7 @@ lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (fre
     (U.whisker _).preimage (scaledGraph t u c) := fun C _ m ↦ h.mem_of_isSquareZero C.baseProj
     fst_surjective_and_kerIdeal_sq _ (congr(($((X.map_comp_apply ..).trans
     (congrArg _ (u.naturality_apply ..).symm)), _) ∈ _).mp (U.map C.baseProj m))
-  refine ⟨⟨H.map _ (relFreeAb.map (U' := (offPoints s).whisker _) _ fun C _ _ ↦
+  refine ⟨⟨map _ (relFreeAb.map (U' := (offPoints s).whisker _) _ fun C _ _ ↦
     N (@isOpenSub_offDiagonal _ _ X _).whisker_restrictAlg C
     ((isOpenSub_offDiagonal.whisker_restrictAlg.preimage _).fieldLocus_le _ fun _ _ ↦
     (mem_offDiagonal_of_ne (X := X) · (by tauto)))) d _, ?I⟩, IsPointSum.map_eq_sum_pointClass ?I
@@ -46,8 +46,8 @@ lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (fre
     A.injective _ ((M hψ _).trans h₂.symm), by simpa -dsimp using congr(($e').baseChange (k := E))
   have eF i : _ = f i := congr($(F _) - $(F _))
   erw [eq_comm, map_push, ← map_comp, eq_comm, ← map_comp, ← map_comp]
-  refine (congrArg (H.map _ · d _) (relFreeAb.hom_ext fun C σ ↦ ?_)).trans ((map_comp ..).trans
-    ((congrArg (H.map _ (relFreeAb.map (U' := someUnitLocus _) (U := .whisker (.preimage _
+  refine (congrArg (map _ · d _) (relFreeAb.hom_ext fun C σ ↦ ?_)).trans ((map_comp ..).trans
+    ((congrArg (map _ (relFreeAb.map (U' := someUnitLocus _) (U := .whisker (.preimage _
     (pointMap _)) (sqZeroExt ⋙ _)) (pointMap ⟨𝟙 _⟩) fun C σ ⟨i, e⟩ ↦ Y.preimage_fieldLocus_not.ge _
     (projSpace.span_eq_top_of_isUnit i (TrivSqZeroExt.isUnit_iff_isUnit_fst.2 (eF i ▸ e :)))) d)
     e').trans ((map_comp ..).symm.trans ((congrArg _ (witnessed.pull_cocycleClass

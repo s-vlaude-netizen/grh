@@ -1,6 +1,7 @@
 import Lib.PadicHodge.Crystalline.GoodCriterion
 import New.Lift.SparseThickLetters
 import New.Lift.FewLowJumps
+noncomputable section
 namespace Lift
 open Polynomial Module Finset KummerChart JumpLattice Function IsLocalRing Topology Filter
 variable {p} [l : ThePrime p] [Γ :
@@ -10,9 +11,9 @@ variable {p} [l : ThePrime p] [Γ :
 variable (p r N) in
 def IsTameType (K : O[X] → _) := K (X ^ (Icc 1 r).lcm (p ^ · - 1) - 1) ∧
   ∃ q : ℤ_[p][X], q.Monic ∧ q.natDegree ≤ N ∧ K (q.map (algebraMap ..))
-noncomputable def KummerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) i :=
+def KummerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) i :=
   insert 0 (Finset.biUnion {g | g ζ = ↑(theta (k.letterTeich i))} U)
-noncomputable abbrev KummerChart.universalSide (h : InClass F ⊥ U L) : PairingSide ⟨O,
+abbrev KummerChart.universalSide (h : InClass F ⊥ U L) : PairingSide ⟨O,
   ζ⟩ := have := crysCocycles.fg h.isPotCrys; ⟨⟨L, k.letterJumps ζ U, U, h.imp_left (.mono · (by
     gcongr)), by grind [letterJumps]⟩, ⟨crysCocycles L.ρ, 1⟩, .id, by simp [letterJumps]⟩
 include ho
@@ -82,5 +83,5 @@ lemma tame_types_exponent (hj : Surjective Γ.overGp.toGp) {F K} (hL : InClass F
     hm hp (by grw [u, n, n']; lia), d.killsCokernel_of_isKilledBy ?_ ?_ m hm hp ?_,
     d.killsCokernel_of_isKilledBy ?_ ?_ m' hm hp ?_⟩) ?_ (fun _ ↦
     (?_ : IsInJumpWindow η (-ε) b W _ ∧ _)) ?_ ?_ c _) <;> (first | gcongr | simp_all [hY.2.2,
-    hL.2.2, KummerChart.differentExp, ↓padicValNat.eq_zero_of_not_dvd d.tame]) <;> clear * - hp n n'
-    hU <;> grind [NoMultipleNear, → Int.le_abs_of_dvd, KummerChart.letterJumps]
+    hL.2.2, differentExp, ↓padicValNat.eq_zero_of_not_dvd d.tame]) <;> clear * - hp n n'
+    hU <;> grind [NoMultipleNear, → Int.le_abs_of_dvd, letterJumps]

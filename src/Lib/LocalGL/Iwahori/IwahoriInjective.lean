@@ -12,7 +12,7 @@ omit [CompactSpace 𝒪[F]] in
 lemma mem_proIwahori_iff_blockParahoric : g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i,
   g i i ∈ {x | v (x - 1) < 1} := and_assoc.symm
 omit [CompactSpace 𝒪[F]] in
-lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Equiv.Perm (Fin N)) (S : Set F) (hk :
+lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Perm (Fin N)) (S : Set F) (hk :
   g ∈ blockParahoric d ∧ ∀ i, g i i ∈ S) (h : ∀ a b, g (σ a) (σ b) = 0 ∨
   log (v (t b).1) + ite (c b < c a) 1 0 ≤ log (v (t a).1) + ite (d (σ b) < d (σ a)) 1 0) : let k :=
     (permGL σ * diagGL t)⁻¹ * g * (permGL σ * diagGL t); k ∈ blockParahoric c ∧ ∀ i, k i i ∈ S := by
@@ -52,7 +52,7 @@ lemma quadratic_relation c (hφ : ∀ k ∈ proIwahori, ∀ z, φ (ρ k z) = φ 
   simpa [h.1, ← v.mem_integer_iff] using (map_compactMean_of_const (φ ∘ₗ _) fun _ k ↦
     (exists_swap_conj_mem_proIwahori h k).rec
     fun z o ↦ by simpa [h.ne, ↓← residue_eq_zero_iff_lt, sum_ite, mul_assoc, ← map_sum,
-    (Units.ext (transvection_mul_transvection_same ..) : transvectionGL .. * transvectionGL .. =
+    (ext (transvection_mul_transvection_same ..) : transvectionGL .. * transvectionGL .. =
     transvectionGL ..), surjInv_eq,
     filter_ne', card_filter] using congr(∑ r, $(A ⟨_, o⟩ (surjInv residue_surjective r - z).2)) :)
 lemma exists_iwahoriHeckeHom_injective (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.1 =

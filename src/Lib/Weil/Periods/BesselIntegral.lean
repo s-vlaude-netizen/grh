@@ -1,21 +1,22 @@
 import Lib.Weil.Periods.DegreeOfT
 import Lib.Weil.CompactLift.BranchingPeriod
+noncomputable section
 open MatMul Space Matrix MeasureTheory Measure Subgroup Fintype
 variable {E ι ι' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε ε'} {V : Space E ι ε}
   {V' : Space E ι' ε'} [A : WeilData E] (x y) (a : ∀ n [Fintype n], AutChar E)
-noncomputable def Space.homAtPoint (V : Space E ι ε) (V' : Space E _ ε') := show Matrix ι' ι
+def Space.homAtPoint (V : Space E ι ε) (V' : Space E _ ε') := show Matrix ι' ι
   (𝔸 E) →+ _ from .mk' (matToVec <| V'.x⁻¹.1 * · * V.x.1) (by simp)
 variable (V V') in
-noncomputable abbrev Space.homBicharacter :=
+abbrev Space.homBicharacter :=
   (adelicHeis E (homSigns ε ε')).β (V.homAtPoint V' x) (V.homAtPoint V' y)
-noncomputable abbrev Space.twistedPairWeil := pairWeil V V' (a ι) (a ι')
+abbrev Space.twistedPairWeil := pairWeil V V' (a ι) (a ι')
 lemma Space.homBicharacter_eq : V.homBicharacter V' x y = stdAddChar E
   (toAdele (A.j / 2) * (V.formAdjoint V' y * x).trace) := by simp [homBicharacter, adelicHeis,
   homAtPoint, kronecker_mulVec_eq_matToVec, formAdjoint, map_J_inv, map_J, V.x.1.trace_mul_cycle']
 lemma Space.finCoord_homAtPoint : finCoord (V.homAtPoint V' x) =
   matToVec (A.α⁻¹.1 • (V'.xFin⁻¹.1 * x.map Prod.snd * V.xFin.1)) :=
-  funext (by simp [homAtPoint, matToVec, xFin, Matrix.mul_apply, Prod.snd_sum, ← map_inv])
-noncomputable abbrev Space.homHeisOp := (V.hom V').ϱ (V.homAtPoint V' x)
+  funext (by simp [homAtPoint, matToVec, xFin, mul_apply, Prod.snd_sum, ← map_inv])
+abbrev Space.homHeisOp := (V.hom V').ϱ (V.homAtPoint V' x)
 def Space.IsThetaLift {O : Type*} κ e e' (a : O → _) (k : O → ((stdSpace E ι).hom
   (stdSpace E ι')).finitePart →ₗ[ℂ] AlgForm (E := E) ι κ e →ₗ[ℂ] AlgForm ι' κ e') := ∀ P t, ∃ t',
   ∀ o Φ φ h, ∫ g, θ _ (twistedPairWeil (a o) (g, h) (integrated _ (polyVector _ P) Φ.1)) *
@@ -54,7 +55,7 @@ lemma exists_eichlerMap x y k (h : ∀ p, Y.gradeOf p ≤ 0 ⊔ k → x p = 0 :=
   by refine ((reindex_equiv V.toRatCoords).2.1.1 (_root_.exists_unitary_eq_eichlerMap
     H ?_ ?_ ?_)).imp fun u f ↦ ⟨?_, f⟩ <;> simp [↓star_mul, ↓star_form H, *,
     dotProduct, ↓dotProduct_mulVec, Y.vecMul_J_apply, vecMulVec] <;> grind [star_zero]
-noncomputable abbrev besselMeasure := (Y.ratBessel.subgroupOf Y.besselGroup).qms haar
+abbrev besselMeasure := (Y.ratBessel.subgroupOf Y.besselGroup).qms haar
 instance isFiniteMeasure_besselMeasure : IsFiniteMeasure Y.besselMeasure :=
   isFiniteMeasure_quotMeasure_of_cocompact _ Y.isCocompact_ratBessel
 instance : @IsMulRightInvariant Y.besselGroup _ _ haar :=

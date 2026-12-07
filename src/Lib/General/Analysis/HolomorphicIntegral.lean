@@ -71,8 +71,8 @@ lemma eventually_differentiableAt_integral {f : E → X → F} {z g} [FiniteDime
   (.of_forall fun x ↦ norm_sub_le_of_holomorphic_bdd (h · · x)) (by fun_prop) d).2⟩
 lemma mellin_analytic_on_strip {T : X → ℂ} {N} {s t : ℝ} (p : ∀ a, 0 < N a) (n : Measurable N) :
     let F z a := T a * (N a ^ z : ℝ); HasFiniteIntegral (F s) μ → Integrable (F t) μ →
-    (∀ z ∈ Set.Icc s t, Integrable (F z) μ) ∧ ContinuousOn (∫ a, F · a ∂μ) (Set.Icc s t) ∧
-    AnalyticOnNhd ℝ (∫ a, F · a ∂μ) (Set.Ioo s t) := by
+    (∀ z ∈ Icc s t, Integrable (F z) μ) ∧ ContinuousOn (∫ a, F · a ∂μ) (Icc s t) ∧
+    AnalyticOnNhd ℝ (∫ a, F · a ∂μ) (Ioo s t) := by
   push_cast [Real.rpow_def_of_pos, p]; intro h k
   have m := by simpa [← Complex.exp_add, mul_assoc, mul_sub] using fun z ↦
     k.1.fun_mul (n.log.complex_ofReal.mul_const (z - t)).cexp.aestronglyMeasurable

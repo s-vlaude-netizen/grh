@@ -4,9 +4,9 @@ open Set Matrix MeasureTheory Filter Fintype Core Space Splitting Lagrangian Met
   MatMul
 lemma siegel_weil {E n m p} [Field E] [CMType E]
     [WeilData E] [Fintype n] [Fintype m] [Fintype p] {s t} {S : Space E n s} (T : Space E m t) (P :
-  CompleteSplitting S p) (hm : 2 * card p < card m) : Summable (‖Lagrangian.zeroTerm (S :=
+  CompleteSplitting S p) (hm : 2 * card p < card m) : Summable (‖zeroTerm (S :=
   S) T ·‖) ∧ ∀ f, Integrable (θ _ <| splitWeil S T ⟨1, ·⟩ f) T.quotMeasure ∧ ∫ h, θ _ (splitWeil S T
-  (1, h) f) ∂T.quotMeasure = T.quotMeasure.real univ * tsum (Lagrangian.zeroTerm T · f) := by
+  (1, h) f) ∂T.quotMeasure = T.quotMeasure.real univ * tsum (zeroTerm T · f) := by
   induction' h : card n using Nat.strongRec with _ IH generalizing n p
   obtain ⟨⟨N, mN, hN, B⟩, ⟨Ω, hΩ, H⟩, b, u, hB⟩ := theta_normalisedTorus_le T P hm,
     exists_siegel_set P, exists_summable_zeroTerm_bound T P hm

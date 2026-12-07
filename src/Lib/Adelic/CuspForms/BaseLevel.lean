@@ -9,7 +9,7 @@ lemma iota_ell_algebraMap a : ιℓ (algebraMap EllAdicIntegers _ a) =
   algebraMap EllAdicIntegers _ a := ιℓ.right_inv _
 def endPreserving {W} [AddCommGroup W] [Module ℂ W] [Module EllAdicIntegers W]
   [IsScalarTower EllAdicIntegers ℂ W] (M : Submodule EllAdicIntegers W) :
-  Subalgebra EllAdicIntegers (Module.End ℂ W) := by use! {T | ∀ f ∈ M, T f ∈ M} <;> aesop
+  Subalgebra EllAdicIntegers (End ℂ W) := by use! {T | ∀ f ∈ M, T f ∈ M} <;> aesop
 variable {E n} [Field E] [CMType E] [Fintype n] {V : Space E n 1} {κ}
 def localGroupAlgebra (w : FinPlace E) :=
   adjoin EllAdicIntegers (V.formTranslation κ '' supportedOn n {w})

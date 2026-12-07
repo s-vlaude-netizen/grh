@@ -38,7 +38,7 @@ variable {k G n : Type} [Field k] [Group G] [Fintype n] (r : G →* GL n k)
 def IsTraceNondeg := ∀ x ∈ span k (.range (r · |>.1)), (∀ g, (x * r g).trace = 0) → x = 0
 def FreeInts {n} (e : Fin n → ℤ) := ∀ d ≤ (n + 1) ^ 2, {α | degree α = d}.InjOn (weight e)
 lemma minors_eq_zero_iff {X} {v : n → X → k} :
-    (∀ x, Matrix.det (of (_root_.flip v ∘ x)) = 0) ↔ ¬LinearIndependent k v :=
+    (∀ x, det (of (_root_.flip v ∘ x)) = 0) ↔ ¬LinearIndependent k v :=
     ⟨fun h H ↦ det_one.trans_ne one_ne_zero congr($(detRowAlternating.ext_of_span_eq_top
     (fun _ ↦ span_flip_eq_top_iff_linearIndependent.2 H) (φ' := 0) h) _), fun h x ↦
     det_eq_zero_of_not_linearIndependent_cols (h ∘ .of_comp (.funLeft k k x))⟩
@@ -76,7 +76,7 @@ lemma exists_words_comb_eq_zero {ι} [Module.Finite k W] (Φ : _ → End k W) (m
     (S := span _ (.range fun L ↦ ((List.map η L).prod, Φ L))) (fun _ ↦ mapsTo_span
     (by simp_all; grind)) (by simp [(c ..).left_comm, field]) (fst ..)
     (one_ne_zero <| · (subset_span ⟨[], rfl⟩)) (by tauto)
-  have := smul_mem _ z⁻¹ hx; simp_all [(LinearMap.ext (h _ fun _ ↦ congr($(H _).2 ·)) : x = 0),
+  have := smul_mem _ z⁻¹ hx; simp_all [(ext (h _ fun _ ↦ congr($(H _).2 ·)) : x = 0),
     mem_span_range_iff_exists_finsupp, Finsupp.sum, ← prod_mk_sum]
 lemma exists_eigencharacter {M} [CommMonoid M] (ρ : M →* End k W) (hS : ∀ m, ∀ x ∈ S, ρ m x ∈ S)
     (h : ¬S ≤ ⊥) : ∃ χ : M →* k, ∃ x ∈ S, x ≠ 0 ∧ ∀ m, ρ m x = χ m • x := by

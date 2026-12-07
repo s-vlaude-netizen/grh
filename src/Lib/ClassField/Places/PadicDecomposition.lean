@@ -45,12 +45,12 @@ variable {p : _} [Fact (Nat.Prime p)] (ι : Ω →+* PadicAlgCl p) {K} [Field K]
 lemma valuation_comap_intQpBar_lt_one :
   ((intQpBar p).comap ι) p < 1 := by simp [val_comap_lt_one, _root_.norm_p_lt_one]
 lemma residueCard_padic : residueCard ℚ_[p] (intQpBar p) = p :=
-  (Nat.card_congr ((IsLocalRing.ResidueField.mapEquiv
+  (card_congr ((IsLocalRing.ResidueField.mapEquiv
   (.subringCongr (t := subring p) (by aesop))).trans residueField).1).trans (by simp)
 instance isLocalGalois_padic : IsLocalGalois (Gp p) ℚ_[p] (intQpBar p) := ⟨fun g ↦
   mem_decompGroup_iff.2 (by simp [← nndist_zero_right, ← nndist_smul g ·]), (congrArg (a₁ :=
   subring p) (IsDiscreteValuationRing ·) (by aesop)).mp instIsDiscreteValuationRing,
-  (Nat.card_ne_zero.1 (residueCard_padic.trans_ne NeZero.out)).2⟩
+  (card_ne_zero.1 (residueCard_padic.trans_ne NeZero.out)).2⟩
 lemma padic_mem_topologicalClosure {F} [NormedField F] [PadicField F p] (S : Subfield F) x :
   algebraMap ℚ_[p] F x ∈
   S.topologicalClosure := map_mem_closure (by fun_prop) (x.denseRange_ratCast _) (by simp)
@@ -58,7 +58,7 @@ lemma denseRange_emb_padicAlgCl : DenseRange ι := isDenseInducing_coe.dense_iff
   (let L :=
     Subfield.toIntermediateField _ (padic_mem_topologicalClosure (coeRingHom.comp ι).fieldRange)
   range_comp .. ▸ (IsGalois.integral _ · |>.algebraMap.mem_intermediateField_of_minpoly_splits
-  ((@IsAlgClosed.of_denseRange Ω L _ _ isClosed_closure.completeSpace_coe _ _ (RingHom.codRestrict _
+  ((@of_denseRange Ω L _ _ isClosed_closure.completeSpace_coe _ _ (RingHom.codRestrict _
   L (subset_closure ⟨·, rfl⟩)).toAlgebra (dense_iff.2 (range_comp .. ▸ .rfl)) _).1 _)))
 def IsCompletionGroup := IsOpenEmbedding j ∧ ∀ g, g ∈ j.range ↔ ∀ x, g (e x) = e x
 lemma isLocalGalois_localFieldOf {j : Γ →* Gp p} (hj :
@@ -75,11 +75,11 @@ def InducesPlace [MulSemiringAction Γ Ω] K [Field K] [Algebra K Ω] (A : Closu
 variable (K Γ) [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
 lemma exists_inducesPlace [NumberField K] {ι A} (h : (intQpBar p).comap ι = A) :
     ∃ j, InducesPlace (Γ := Γ) K A ι j := h ▸ let U := id (OpenSubgroup.mk _
-         (adjoin ℚ_[p] (Set.range (ι.comp (algebraMap K Ω)))).fixingSubgroup_isOpen)
+         (adjoin ℚ_[p] (range (ι.comp (algebraMap K Ω)))).fixingSubgroup_isOpen)
   have ⟨⟨f, c⟩, hf⟩ := exists_galois_restrict Γ U.1 ι
-  let e := (f.ofInjective fun g h e ↦ Subtype.coe_injective (eq_of_smul_eq_smul
+  let e := (f.ofInjective fun g h e ↦ coe_injective (eq_of_smul_eq_smul
     ((denseRange_emb_padicAlgCl ι).eq (hf g · ▸ e ▸ hf ..)))).trans (.subgroupCongr
-    (le_antisymm (fun _ ⟨o, k⟩ ↦ k ▸ decompGroup.map hf <| isLocalGalois_padic.4 o.1) fun σ s ↦
+    (le_antisymm (fun _ ⟨o, k⟩ ↦ k ▸ map hf <| isLocalGalois_padic.4 o.1) fun σ s ↦
     fixingSubgroup_fixedFieldOf _ (h := (isCompact_range c).isClosed).le fun ⟨x, m⟩ ↦ ι.injective
     (dist_le_zero.1 (_root_.dist_self (ι x) ▸ le_on_closure (by simp [dist_eq_norm,
     ← valuation_intQpBar_le_iff, ← map_sub, ← Valuation.comap_apply, ← isEquiv_comap _,

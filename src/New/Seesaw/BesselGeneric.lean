@@ -1,5 +1,6 @@
 import New.Filling.FillingData
 import New.Seesaw.GoodDatumExists
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 variable {P} (D : Data P) {E 𝔰} [Field E] [CMType E] {S : Filling E 𝔰} {ε l kw V Y η}
   [Frame 𝔰 ε] (h : S.Fits V l kw Y η)
@@ -12,9 +13,9 @@ lemma Data.filling_fits : D.filling.Fits _ D.paramW D.κ (D.gradingY 0) (scalarF
   simp [← Matrix.ext_iff, Shape.besselIndexEquiv, filling, gradedLatticeBasis, besselLatticeBasis,
     Matrix.diagonal_apply, Units.smul_def, scalarFin, ← Unitary.star_eq_inv]
   and_intros <;> grind [Unitary.mem_iff]))⟩, (commute_scalarFin · |>.inv_left)⟩
-noncomputable def Data.columnCoords :=
+def Data.columnCoords :=
   .ofBijective _ (D.centralRep.apply_bijective (D.latticeScale 0)) ≪≫ₗ D.filling_fits.columnCoords
-noncomputable abbrev Data.goodProjTranslate s := (Nat.card D.G : ℂ) •
+abbrev Data.goodProjTranslate s := (Nat.card D.G : ℂ) •
     ((D.principalRep (D.spaceY 0)).asAlgebraHom D.e₀).rangeRestrict ∘ₗ D.principalRep _ s
 attribute [local simp] Filling.Fits.adelicEquiv_ratEquiv Filling.Fits.finiteEquiv_inclX mul_assoc
   conjWeylRep

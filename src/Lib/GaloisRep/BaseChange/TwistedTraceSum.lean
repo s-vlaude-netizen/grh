@@ -26,7 +26,7 @@ lemma exists_commuting_hecke_family L {L₀ B C} (hK : L ≤ Kf ..) {J X} {F : J
     sum_mem, W.smul_mem, (w _).1 _ h.2]⟩) fun _ _ h ↦ heckeSplit_mem_levelSpace _ _ (levelSpace_anti
     (hX _).2 h) hK h, ?_⟩) ?_ fun g ↦
     ⟨fun _ h ↦ map_mem_levelSpace_of_commute h (commute_supportedOn_trivialOn (p g) ·.2.1
-    |>.symm.map _), fun x ↦ LinearMap.ext (by simp_all [T, ρ, heckeSplit_comm_of_trivialOn])⟩
+    |>.symm.map _), fun x ↦ ext (by simp_all [T, ρ, heckeSplit_comm_of_trivialOn])⟩
   simp +contextual +zetaDelta [iff_def, ← o, q, hN]; intro _ _ h k _ _ _
   simpa [*, mul_mem, -map_inv] using h (k * a (r k)⁻¹)
   intro Z; refine ⟨?m, fun k t φ ↦ ∃ T, t = Z _ * T ∧ ∀ i, IsOperatorOf π _ (Z (.inl i) * T)

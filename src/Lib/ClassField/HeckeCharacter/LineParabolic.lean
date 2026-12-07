@@ -102,4 +102,4 @@ variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m
 abbrev lineRadical (q : Matrix n _ (𝔸 E) × _) :=
   D.radicalElt (V.x⁻¹.1 * q.1) (toAdele (2 : E) • q.2)
 def lineLevi :=
-  D.levi.comp (((Matrix.GeneralLinearGroup.scalar _).comp invMonoidHom).prodMap (.id _))
+  D.levi.comp (((GeneralLinearGroup.scalar _).comp invMonoidHom).prodMap (.id _))

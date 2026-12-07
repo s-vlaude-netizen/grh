@@ -35,7 +35,7 @@ variable [CMOver E E'] {u : FinPlace E'} {μ} [hμ : IsStep E' μ] (hw) (hu : _ 
   (hR : ∀ x : 𝓞 E, ((x : ResField w) : ResField u) = (x : 𝓞 E')) (hq :
   finrank (ResField w) (ResField u) = finrank E E') {Ξ : Hall (ResField w)}
 include h hD hR hq
-attribute [-simp] SemidirectProduct.mk_eq_inl_mul_inr
+attribute [-simp] mk_eq_inl_mul_inr
 lemma isLocalMatching_shintani {S : GalSemidirect (ResField w) _ n → ℂ} (c : IsClassFunction S) (L :
   DescendsTo S Ξ) : ∃ φ, IsLocalMatching μ {w} (atSplit hw) (atSplit hu) (localCongruence n w 0)
   (localCongruence n u 0) {()} (fun _ ↦ inflateConj Ξ.evalGL) fun _ ↦ inflateConj (S ⟨·, φ⟩) := by

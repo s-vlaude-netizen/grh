@@ -71,7 +71,7 @@ def idOrInvAdjoint b :=
   cond b (MulAut.conj (isUnit (J := (S.latMiddle F).splitGram)).unit⁻¹ * invTransposeGL) 1
 def reduceAboveG (x : (Σ i, S.chosenPlaces i) × _) :=
   (reduceAt x.1.2.1).comp (cond x.2 starRingAut 1).toRingHom
-lemma intGL_map_reduceAboveG (k : S.latStabilizer) i w b : intGL.map (S.reduceAboveG (⟨i, w⟩, b))
+lemma intGL_map_reduceAboveG (k : S.latStabilizer) i w b : map (S.reduceAboveG (⟨i, w⟩, b))
   ⟨k, k.2⟩ = S.idOrInvAdjoint b (S.reduction k i w) := b.rec rfl (k.rec fun k ⟨g, e⟩ ↦ by
   obtain ⟨g, -, ⟨⟩⟩ :=
     U.mem_range_map (by simp) (Ô E).subtype_injective isUnit (S.map_splitGram_latMiddle _) congr($e)
@@ -81,7 +81,7 @@ lemma intGL_map_reduceAboveG (k : S.latStabilizer) i w b : intGL.map (S.reduceAb
 lemma gIdele_val : S.gIdele.1 = S.g := by simp [gIdele]
 lemma gIdele_mem : ↑S.gIdele ∈ Ô E := by simp [gIdele, mul_mem]
 lemma forall_selfDualChar_mul_eq_one_iff a : (∀ r : Ô E, S.selfDualChar (r * a) = 1) ↔ a ∈ Ô E := by
-  simpa [selfDualChar, map_eq_one_iff coeHom @Circle.ext, ← Algebra.smul_def, ← mul_neg,
+  simpa [selfDualChar, map_eq_one_iff coeHom @ext, ← Algebra.smul_def, ← mul_neg,
     forall_ψf_mul_eq_one, ← Algebra.mul_smul_comm, S.span_ϖ, Ideal.mem_span_singleton',
     -algebraMap_smul] using ⟨(one_mul a ▸ · 1), fun h _ ↦ mul_mem (coe_mem_Ô _) h⟩
 lemma selfDualChar_eq_one_of_mem : ∀ x ∈ Ô E,

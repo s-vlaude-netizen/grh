@@ -1,12 +1,13 @@
 import Lib.GaloisRep.BaseChange.OrbitClassSum
 import Lib.ClassField.Places.AdeleNorm
+noncomputable section
 open NumberField InfinitePlace Module Fintype Polynomial AdjoinRoot Algebra ComplexConjugate
 lemma isCMField_of_forall_exists_conj E {L} [Field E] [IsTotallyComplex E] [Field L] [Algebra E L]
     [NumberField L] (H : ∀ x, ∃ y, ∀ φ : L →+* ℂ, φ y = star (φ x)) : IsCMField L :=
   have := isTotallyComplex_of_algebra E L; {is_quadratic := ⟨by
     let K := maximalRealSubfield L
     simpa [← sum_mult_eq, card_of_bijective (f := (·.comap K.subtype)) ⟨fun v w h ↦
-      InfinitePlace.ext v w fun x ↦ (H x).rec fun y
+      ext v w fun x ↦ (H x).rec fun y
       e ↦ by simpa [↓comap_apply, ← norm_embedding_eq, e, ← sq] using congr($h ⟨x * y,
       (by simp [e ·, field])⟩), comap_surjective⟩] using finrank_mul_finrank ℚ K L⟩}
 variable {E : Type*} [Field E] [NumberField E] [IsCMField E] {P : E[X]} [h : Fact (Irreducible P)]
@@ -15,8 +16,8 @@ instance : NumberField (AdjoinRoot P) := have := (powerBasis h.1.ne_zero).finite
 lemma adjoinRoot_cm_presentation (hm : P.Monic) (ν : ℚ) (hν : ∀ᵉ (σ) (r ∈ (P.map σ).roots),
   r * star r = (ν : ℂ)) {ε} (hε : ε = aeval (root P : 𝔸f (AdjoinRoot P))) {j} (hj : j =
   algebraMap E (𝔸f E)) : ∃ _ : IsCMField (AdjoinRoot P), root P * star (root P) = ν ∧
-  (⇑ε).Surjective ∧ (∀ q, ε q = 0 ↔ P.map j ∣ q) ∧ (∀ q, ε (q.map j) = AdjoinRoot.mk P q) ∧ ∀ c q,
-  AdjoinRoot.mk P c = star (root P) → ε ((q.map conj).comp (c.map j)) = star (ε q) := hε ▸
+  (⇑ε).Surjective ∧ (∀ q, ε q = 0 ↔ P.map j ∣ q) ∧ (∀ q, ε (q.map j) = mk P q) ∧ ∀ c q,
+  mk P c = star (root P) → ε ((q.map conj).comp (c.map j)) = star (ε q) := hε ▸
   have hr φ := hν (.comp φ (of P)) (φ (root P)) (by simp [← map_map, hm.ne_zero, eval_map])
   have := isCMField_of_forall_exists_conj E (induction_on P · (⟨·.map conj |>.aeval (ν / root P), by
     simp [← aeval_eq, aeval_eq_sum_range, smul_def]
@@ -31,16 +32,16 @@ lemma adjoinRoot_cm_presentation (hm : P.Monic) (ν : ℚ) (hν : ∀ᵉ (σ) (r
 variable {E : Type} (E' : Type) [Field E] [NumberField E] [IsCMField E] [Field E'] [NumberField E']
   [Algebra E E'] (μ : outParam ((𝔸f E)ˣ →* ℂˣ))
 class IsStep extends StablyUnram E, NumberField E', IsCMField E', IsGalois E E',
-    Fact (Module.finrank E E').Prime where
+    Fact (finrank E E').Prime where
   isOpen_ker : μ.ker.IsOpen
   apply_principal x : μ (principalIdele x) = 1
   apply_norm_eq_one_iff z : μ (z * star z) = 1 ↔ ∃ x y, z =
     principalIdele x * .map (adeleNorm E E') y
-  exists_trace_eq_one : ∃ c : 𝓞 E', Algebra.trace E E' c = 1
+  exists_trace_eq_one : ∃ c : 𝓞 E', trace E E' c = 1
 class CMOver K L [Field K] [Field L] [Algebra K L] [PlaceEmbedding K] extends CMType L where
   mem_type_iff σ : σ = Φ (.mk σ) ↔ σ.comp (algebraMap K L) =
     PlaceEmbedding.Φ (.comap (.mk σ) (algebraMap ..))
-noncomputable abbrev normKer := (μ.comp (Units.map (adeleNorm E E'))).ker
+abbrev normKer := (μ.comp (Units.map (adeleNorm E E'))).ker
 def IsMatched w := (∀ x, μ (locIdele w x) = 1) ∧ ∀ u :
     FinPlace E', u.below E = w → u.q = w.q ∧ ∀ σ ≠ (1 : Gal(E'/E)), u.comap σ ≠ u
 variable {E E' : _} [Field E] [NumberField E] [Field E'] [NumberField E']
@@ -49,13 +50,13 @@ omit [NumberField E] [NumberField E'] [NumberField.IsCMField E'] in
 @[simp] lemma below_comap (u : FinPlace E') :
     (u.comap σ : FinPlace E').below E = u.below E := congr(u.comap $σ.toAlgHom.comp_algebraMap)
 omit [NumberField.IsCMField E'] in
-lemma bijective_pow_gal [IsGalois E E'] [h : Fact (Module.finrank E E').Prime] {σ} :
-    σ ≠ 1 → Function.Bijective (σ ^ ·.1 : Fin (Module.finrank E E') → Gal(E'/E)) := by
+lemma bijective_pow_gal [IsGalois E E'] [h : Fact (finrank E E').Prime] {σ} :
+    σ ≠ 1 → Function.Bijective (σ ^ ·.1 : Fin (finrank E E') → Gal(E'/E)) := by
   grind [Nat.bijective_iff_injective_and_card, IsGalois.card_aut_eq_finrank, Nat.card_fin,
     orderOf_eq_prime, pow_card_eq_one', Function.Injective, pow_inj_mod, Nat.mod_eq_of_lt]
-noncomputable def baseChangeGf [NumberField.IsCMField E] :
+def baseChangeGf [IsCMField E] :
     Gf E n →* Gf E' n := U.map _ (adeleMap_star (algebraMap ..))
-noncomputable abbrev galoisGf : Gf E' n →* Gf E' n := U.mapEnd (adeleMap_star σ)
+abbrev galoisGf : Gf E' n →* Gf E' n := U.mapEnd (adeleMap_star σ)
 open Matrix Valued Gf IsGalois
 variable {E E' n : _} [Field E] [CMType E] [Field E'] [CMType E'] [Algebra E E'] [Fintype n] (σ :
   Gal(E'/E)) (μ : (𝔸f E)ˣ →* ℂˣ) {w : FinPlace E} {u : FinPlace E'} (S : Set (FinPlace E)) (g :
@@ -83,7 +84,7 @@ lemma baseChangeGf_mem_supportedOn : g ∈ supportedOn n S → baseChangeGf g �
   (placesAbove E' S) := by simp_all [atPlace_baseChangeGf, placesAbove]
 lemma idem_smul_eq_iff_mem_trivialOn : idem S • g.1.1 = idem S • 1 ↔
   g ∈ trivialOn n S := by simp +contextual [Units.ext_iff,
-  atPlace, ← Matrix.ext_iff, DFunLike.ext_iff, idem_apply, apply_ite, ite_prop_iff_and]; grind
+  atPlace, ← ext_iff, DFunLike.ext_iff, idem_apply, apply_ite, ite_prop_iff_and]; grind
 lemma trivialOn_le_localLevel {K} : trivialOn n S ≤ localLevel n S K := by aesop_cat
 lemma adeleMap_idem_placesAbove : adeleMap σ (idem (placesAbove E' S)) =
   idem (placesAbove E' S) := by aesop (add simp [adeleMap_apply, idem_apply, placesAbove])
@@ -92,6 +93,6 @@ lemma IsStep.isClopen_normKer (hμ : IsStep E' μ) : IsClopen (normKer E' μ).ca
   OpenSubgroup.isClopen ⟨_, hμ.6.preimage_of_continuous⟩
 omit [CMType E'] in
 lemma IsStep.exists_gal_ne_one (hμ : IsStep E' μ) : ∃ σ : Gal(E'/E), σ ≠ 1 :=
-  Fintype.exists_ne_of_one_lt_card (by simpa [← card_aut_eq_finrank] using hμ.out.one_lt) 1
+  exists_ne_of_one_lt_card (by simpa [← card_aut_eq_finrank] using hμ.out.one_lt) 1
 lemma adeleMap_pow_finrank_eq_one [IsGalois E E'] : adeleMap (σ : E' →+* E') ^ finrank E
   E' = 1 := by ext; simp [adeleMap_gal_pow, ← card_aut_eq_finrank]; erw [adeleMap_id]

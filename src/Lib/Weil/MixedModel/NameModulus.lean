@@ -12,7 +12,7 @@ section
 variable {E : Type _} [Field E] [NumberField E] [IsCMField E]
 abbrev ResRing (𝔪 : Modulus E) := _ ⧸ 𝔪.ideal
 instance (𝔪 : Modulus E) : Fintype 𝔪.ResRing :=
-  @.ofFinite _ (Ideal.finiteQuotientOfFreeOfNeBot _ 𝔪.ne_bot)
+  @.ofFinite _ (finiteQuotientOfFreeOfNeBot _ 𝔪.ne_bot)
 def places (𝔪 : Modulus E) := {w : FinPlace E | 𝔪.ideal ≤ w}
 end
 variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} (S : Space E n s)
@@ -20,13 +20,13 @@ variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → �
 section
 variable {E : Type _} [Field E] [NumberField E] [IsCMField E] (𝔪 : Modulus E)
 instance :
-  _root_.Finite 𝔪.places := by simpa [Ideal.dvd_iff_le] using! Ideal.finite_factors 𝔪.ne_bot
+  _root_.Finite 𝔪.places := by simpa [dvd_iff_le] using! finite_factors 𝔪.ne_bot
 def reduction : Ô E →+* 𝔪.ResRing := (exists_reduction_and_idele_generator 𝔪.ne_bot).choose
 @[simps -isSimp] def liftFn {n : Type _} : ((n → 𝔪.ResRing) → ℂ) →ₗ[ℂ] (n → 𝔸f E) → ℂ := ⟨⟨fun Ψ
   x ↦ if h : ∀ i, idem 𝔪.places * x i ∈ _ then Ψ (𝔪.reduction ⟨_, h ·⟩) else 0, by aesop⟩, by aesop⟩
 end
 def _root_.modDatum Ψ v :=
-  (S.hom T).integrated v (Space.name _ (𝔪.places) (𝔪.liftFn (Ψ ∘ vecToMat)) (Space.vacElem _))
+  (S.hom T).integrated v (name _ (𝔪.places) (𝔪.liftFn (Ψ ∘ vecToMat)) (vacElem _))
 def _root_.modKernel a b 𝔪 Ψ P := (pairTheta S T a b (modDatum S T 𝔪 Ψ (polyVector _ P)) ⟨·, ·⟩)
 section
 variable {E : Type _} [Field E] [NumberField E] [IsCMField E] {n : Type _} [Fintype n]

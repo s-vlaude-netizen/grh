@@ -1,4 +1,5 @@
 import Lib.ClassField.Places.ProfiniteGalois
+noncomputable section
 open Function HasEnoughRootsOfUnity IntermediateField IsCyclotomicExtension MonoidHom NeZero
   PadicInt Subgroup Units ZMod rootsOfUnity
 attribute [local simp↓] mul_smul mem_decompGroup_iff
@@ -84,14 +85,14 @@ instance isOpen_ker_cycCharMod [Algebra K Ω] [TopologicalSpace Γ] [G : IsProGa
     Fact (cycCharMod (Γ := Γ) Ω N).ker.IsOpen := ⟨isOpen_mono
   (fun _ ↦ by simpa using cycCharMod_eq_of_isPrimitiveRoot (a := 1) prim.choose_spec) (G.6 _)⟩
 variable (Ω N)
-noncomputable def rootPowHom : {f : ZMod N →+ DiscreteUnits Ω // Injective f ∧ ∀ y, y ∈ f.range ↔ N
+def rootPowHom : {f : ZMod N →+ DiscreteUnits Ω // Injective f ∧ ∀ y, y ∈ f.range ↔ N
   • y = 0} := have h := prim.choose_spec.isUnit_unit out; ⟨lift N ⟨zmultiplesHom _ (IsUnit.unit _),
   h.zpow_eq_one⟩, Subtype.val_injective.comp h.zmodEquivZPowers.injective,
   by simpa [intCast_surjective.exists, SetLike.ext_iff] using! h.zpowers_eq⟩
 lemma isPrimitiveRoot_rootPowHom_one : IsPrimitiveRoot ((rootPowHom Ω N).1 1).toMul N :=
   .iff_orderOf.2 ((addOrderOf_injective _ (rootPowHom ..).2.1 1).trans (by simp))
-noncomputable abbrev cycloGalGroup : Subgroup Gal(_root_.Ω/ℚ) := (cycCharMod _root_.Ω N).ker
-noncomputable abbrev cycloField := fixedFieldOf (cycloGalGroup N)
+abbrev cycloGalGroup : Subgroup Gal(_root_.Ω/ℚ) := (cycCharMod _root_.Ω N).ker
+abbrev cycloField := fixedFieldOf (cycloGalGroup N)
 instance : IsCyclotomicExtension {N} ℚ (cycloField N) := by
   rw [cycloField, (_ : cycloGalGroup N = _), fixedFieldOf_fixingSubgroup]
   apply isCyclotomicExtension_adjoin_of_exists_isPrimitiveRoot; simp [prim]; ext

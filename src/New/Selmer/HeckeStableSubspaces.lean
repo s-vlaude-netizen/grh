@@ -5,7 +5,7 @@ variable {P} (D' : Data P) (ϑ' : D'.Twist) {D : Data P} (ϑ : D.Twist) {p : D.P
   p.IsRankOne j) {r n} [Fintype r] [Fintype n] {O : AuxPair D.E r n} {Z : Submodule ℂ O.FormV}
 lemma isApt_auxPair (j : D'.LiftIndex) {c} (h : c ∈ D'.goodTupleFamilies) :
   IsApt (D'.auxPair ϑ' j) c ϑ' := have h i := (mem_filter.1
-    (mem_piFinset.1 (Finset.mem_map_equiv.1 h) i)).2; by refine ⟨rfl, by bound, ?_, ?_, ((h _).1 ·.2
+    (mem_piFinset.1 (mem_map_equiv.1 h) i)).2; by refine ⟨rfl, by bound, ?_, ?_, ((h _).1 ·.2
     |>.1), (h · |>.2.elim fun w h ↦ ⟨⟨_, w⟩, w.2.2, .inl ⟨D'.card_rowIndex, h⟩⟩), fun i ↦ by
     erw [IsRoot.def, ← Units.mul_inv, scaleRoots_eval_mul]
     simp
@@ -33,7 +33,7 @@ lemma trivialLift_mem_range_tupleProj_rank_one :
 lemma isConjSelfDual_of_attached [ThePrime j] [PadicIso j] {M} {f : Gf D.E n → M → ℂ} {Q} {r :
   GalRep j _ n} (he : IsEigenform f Q) (hr : Attached Q r) : IsConjSelfDual (Fintype.card n) r :=
   ⟨hr.1, hr.2.1, fun g ↦ by
-  cases' e : Fintype.card n with k; simp_all [card_eq_zero_iff]
+  cases' e : card n with k; simp_all [card_eq_zero_iff]
   have := tendsto_nhds_unique ((hr.tendsto_charpoly_coeff g 0).mul (have o :=
       (Homeomorph.mk ⟨_, _, conjGal_conjGal, conjGal_conjGal⟩).isOpenEmbedding; conjGal_conjGal g ▸
       Attached.tendsto_charpoly_coeff (P := (Q <| star ·)) ⟨hr.1, hr.2.1, o.isOpenMap, (hr.2.2.2

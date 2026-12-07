@@ -74,7 +74,7 @@ lemma HasPartitions.isCohomDense_partition (he : IsIdempotentElem e) :
     (w _ (.of ⟨_, .inl a⟩), w _ (.of ⟨_, .inr b⟩))) (by convert hF.2 π ρ ⟨fun x y
     _ ↦ by rcases @i (x - y), @j (x - y); grind [he.eq, mem_span_singleton', mem_ker], (s.prodMap
     t).forall.2 fun (x, y) ↦ ⟨x + e * (y - x), by grind⟩⟩ <;> apply homOfValue_app) fun _ _ _ ↦
-    mayer_vietoris_shortExact.2.3.1 _ _ (by apply biprod.hom_ext' <;> apply Bijective.injective ‹_›
+    mayer_vietoris_shortExact.2.3.1 _ _ (by apply hom_ext' <;> apply Bijective.injective ‹_›
     <;> simp <;> injections), fun _ ↦ (isCohomEquiv_quotient_of_acyclic mayer_vietoris_shortExact.2
     (hF.eq_zero_of_zero_ring (by simp_all)) _).1.subsingleton⟩).eqv
 lemma HasPartitions.hasZariskiDescent {κ} (η : ι ⟶ κ) (z : ∀ A x, η A x = 0 → x = 0) (c : ∀ A,
@@ -88,4 +88,4 @@ lemma HasPartitions.hasZariskiDescent {κ} (η : ι ⟶ κ) (z : ∀ A x, η A x
   [← η.naturality_apply, ← (sub_mem_ker_iff _).1 k])))))) fun B f ↦ f.2.elim (fun k
   n ↦ have s D (x : reprBy B D) := (z D 1 (by simpa using (elemKillingMaps 1).2 x.1 k)).symm; by
     simp [hF.eq_zero_of_zero_ring s, hF.eq_zero_of_zero_ring
-      (s · ∘ Subfunctor.ι _ _)]) (isCohomEquiv <| of_top_le fun _ _ _ ↦ Subfunctor.map _ _ ·))
+      (s · ∘ Subfunctor.ι _ _)]) (isCohomEquiv <| of_top_le fun _ _ _ ↦ map _ _ ·))

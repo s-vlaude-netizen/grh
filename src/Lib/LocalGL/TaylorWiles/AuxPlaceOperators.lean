@@ -27,7 +27,7 @@ lemma mem_baseLevel_iff_residueRep_fixed {y} : ↑y ∈ D.formsOfLevel ![] ↔ �
   (χ := 1) ⟨_, y.2.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).1).trans (by simp)⟩)⟩
 lemma localOps.commute_heckeAction {a} (ha : a ∈ D.localOps Q j) t :
   Commute (BaseLevel.heckeAction t) a := ha.elim fun b h ↦ Subtype.ext <| formEnd_ext fun x _
-  _ ↦ by ext; simp [BaseLevel.heckeAction, systemAction, diagOp_apply _ x, Isotypic.map_mem b.2, *]
+  _ ↦ by ext; simp [heckeAction, systemAction, diagOp_apply _ x, Isotypic.map_mem b.2, *]
 include hQ
 lemma residueRep_mulSingle (k : Kw _ _) y : ((D.residueRep Q (mulSingle j (reduceGL k))).1 y).1 =
   localFormRep V κ (Q.apart.2 j j) k y := .trans (apply_liftResidue_eq (χ := 1) ⟨_,
@@ -56,7 +56,7 @@ lemma exists_localOps_aeval_hecke {a} (ha : a ∈ D.localOps Q j) g (G : EllAdic
     (mem_Kf_iff.1 (levelOf_le_Kf k.2) _).elim (⟨reindexGL _ ·, ·.rec rfl⟩), by
     have := fun a b ↦ reduceAt_eq_zero.1 ((map_eq_one n).1 (congrFun (mem_levelOf.1 k.2).2 j) a b)
     clear * - this
-    simp [reindex_equiv (equivFin n), Gf.atPlace, apply_ite, ite_apply] at *
+    simp [reindex_equiv (equivFin n), atPlace, apply_ite, ite_apply] at *
     grind⟩⁻¹)] using congr($e (a.1 y).1)
 lemma exists_higman_operator {Δ} [Group Δ] [Fintype Δ] (φ : Δ →* _) (hφ : (⇑φ).Injective) :
     ∃ Ψ, ∑ g, D.residueRep Q (φ g⁻¹) * Ψ * D.residueRep Q (φ g) = c := by
