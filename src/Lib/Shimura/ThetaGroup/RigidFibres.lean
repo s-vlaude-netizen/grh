@@ -38,7 +38,7 @@ lemma ThetaObject.TorusModel.isRigid_pullback {E O W} [Field E] [CMBase E] [Comm
     atGeneric a.uniformisation.expMap z := by simp [atGeneric, ← hv]
   have s := a.hasThetaCoords.pull 1 (J · |>.symm) fun _ ↦ id
   obtain ⟨r, _, _⟩ := by simpa using (s.exists_theta_of_isSection (s.pow 0) (w :=
-    (ω.1 ·.1)) (by simpa [IsSection, LineBundle.pow, inf_of_le_left] using! ω.2.1) (fun _ ↦
+    (ω.1 ·.1)) (by simpa [IsSection, pow, inf_of_le_left] using! ω.2.1) (fun _ ↦
     (a.uniformisation.immersive _).1.comp (by fun_prop)) fun l _ _ _ ↦
     by simp [ω, τ]; apply Fintype.sum_equiv (F.symm.permCongr (.subtypeEquiv (.addLeft (v l)) _))
     <;> simp_all [v, atGeneric, add_assoc])

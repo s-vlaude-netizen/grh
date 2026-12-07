@@ -49,8 +49,8 @@ lemma crysCocycles.eventually_eq_pow_smul [Module.Finite ℤ_[p] T] (h : IsPotCr
     Unit _)) (isAdmissible_extensionRep (ρ := overZp ..) (id.smulRight ⟨_, hc⟩) h) (ofId ..)
   filter_upwards [H, Eventually.all fun i ↦ ((by fun_prop : ContinuousAt (fun g ↦ ‖∑ a, P (.inl i)
     a * (cyclotomicGp g ^ (-k a)).1 • g • P⁻¹ a (.inr ())‖) 1).eventually_le_const (u := (p : ℝ) ^
-    (-m : ℤ)) (by simp [← Matrix.mul_apply, NeZero.pos])).comap toGp] with g H
-  simp [↓← inv_mul_apply_of_isHodgeTateFrame H, ← Matrix.mul_apply, toMatrix_apply,
+    (-m : ℤ)) (by simp [← mul_apply, NeZero.pos])).comap toGp] with g H
+  simp [↓← inv_mul_apply_of_isHodgeTateFrame H, ← mul_apply, toMatrix_apply,
     algebraMap_eq_smul_one, dvd_def,
     -_root_.zpow_neg, skolem, norm_smul, norm_le_pow_iff_mem_span_pow, Ideal.mem_span_singleton,
     e.equivFun.surjective.exists, e.ext_elem_iff]

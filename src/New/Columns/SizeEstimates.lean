@@ -1,12 +1,13 @@
 import New.Core.ClassCountBound
 import New.Columns.ColumnDefs
+noncomputable section
 open Nat ArithmeticFunction Finset NeZero NumberField Real Space Subgroup
 namespace Data
 attribute [-simp] posPart_of_nonneg posPart_of_nonpos
 variable {P} (D : Data P) (σ : ℂ ≃+* ℂ) {n : Type} [Fintype n] {K : Subgroup (Gf D.E n)}
-noncomputable def heightPerRow := D.m * (∑ τ ∈ D.tops,
+def heightPerRow := D.m * (∑ τ ∈ D.tops,
   (D.jetSize D.a - D.primeSum D.a τ) + D.k * D.dirCost) - #D.tops * D.a * .log D.N
-noncomputable abbrev nonsplitPrimes := {p ∈ range ⌈D.x₁⌉₊ | Nat.Prime p ∧ chiK P.d p ≠ 1}
+abbrev nonsplitPrimes := {p ∈ range ⌈D.x₁⌉₊ | Prime p ∧ chiK P.d p ≠ 1}
 lemma primeSum_eq_sum_localAsk {U} (hU : ⌈D.x₁⌉₊ ≤ U) {y} σ (hy : y ≤ ↑D.a) :
     D.primeSum y σ = ∑ p ∈ range U with p.Prime, 2 * D.localAsk p y σ * .log p := by
   simp [primeSum, lambdaClass, Unique.eq_default, ← sum_subtype_eq_sum_filter]; set G := fun _ ↦ _
@@ -47,7 +48,7 @@ lemma card_stdClasses_le_exp (h : principalLevel n (D.piGBar * D.π) ≤ K) (hn 
   (D.card_stdClasses_le_exp_mul_log (D.gProd * D.N) (by lia) (by
   grw [← h, principalLevel_le_of_dvd]; simp [← piGBar_mul_star, ← π_mul_star, mul_dvd_mul])).trans
   (by simpa using D.le_of_hasLogBound)
-noncomputable def allowedLoss p :=
+def allowedLoss p :=
   ite (p ∈ D.nonsplitPrimes) (3 * D.loss p) (ite (p = D.N) (4 * D.m * D.f * D.b) 0)
 lemma sum_allowedLoss_mul_log_le U : ∑ p ∈ U, D.allowedLoss p * .log p ≤ D.budget := by
   obtain := (HasLogBound.pos D : 0 < D.logX₁).le, D.hasLogUpper_of_le_of_nonneg

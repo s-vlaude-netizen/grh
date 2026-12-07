@@ -1,10 +1,11 @@
 import Lib.General.Groups.RatModInt
 import Lib.ClassField.HeckeL.EulerProduct
+noncomputable section
 open Nat Subgroup Fact QuotientGroup MonoidHom QZ DFunLike
 variable {G C} [Group G] [CommGroup C] [TopologicalSpace G] [IsTopologicalGroup G]
 attribute [instance] isClosed_topologicalClosure
 namespace QZChar
-noncomputable abbrev ofZModCocycle n [NeZero n] : Z1 (.trivial ℤ G (ZMod n)) →+ QZChar G :=
+abbrev ofZModCocycle n [NeZero n] : Z1 (.trivial ℤ G (ZMod n)) →+ QZChar G :=
   pairMapZ1 (.id G) (ofZMod n).toIntLinearMap
 variable (χ : QZChar G)
 instance : Fact (toHom χ).ker.IsOpen := ⟨χ.2.1.1 {0} ⟨⟩⟩
@@ -48,15 +49,15 @@ lemma star_locIdele {E} [Field E] [NumberField E] [NumberField.IsCMField E] {v :
   star (locIdele v x) = locIdele _ (x.map (conjLoc rfl).1) :=
   Units.ext (by simp [locIdele, star_singleAdele])
 variable (Γ K : Type) [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K]
-noncomputable def algHeckeChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →+* ℂ) → ℤ)) :=
+def algHeckeChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →+* ℂ) → ℤ)) :=
   .ofDiv {θ | IsOpen (SetLike.coe _) ∧ ∀ x, θ.1 (principalIdele x) = ∏ σ,
   σ x ^ (-θ.2.toAdd σ)} ⟨1, by simp⟩ fun a h
   _ k ↦ ⟨(a.1.ker ⊓ _).isOpen_mono (by aesop_cat) (h.1.inter k.1), by simp_all [zpow_add₀, field]⟩
 abbrev AlgHeckeChar := ↥(algHeckeChars K)
 variable {K} [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
-noncomputable def artinAt (v : FinPlace K) :=
-  (QuotientGroup.map _ (_root_.commutator Γ).topologicalClosure
+def artinAt (v : FinPlace K) :=
+  (map _ (_root_.commutator Γ).topologicalClosure
   (decompGroup ..).subtype (Set.MapsTo.closure (map_derivedSeries_le_derivedSeries _ 1 ⟨·, ·, rfl⟩)
   (by fun_prop))).comp (localArtin Γ (placeOver v) v)
-noncomputable def artinMap := Classical.epsilon fun f : _ →* _ ↦ ∀ χ a,
+def artinMap := Classical.epsilon fun f : _ →* _ ↦ ∀ χ a,
   QZChar.abelianLift χ (f a) = ∏ᶠ v, QZChar.abelianLift χ (artinAt Γ v (ideleAt v a))

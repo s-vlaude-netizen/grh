@@ -25,7 +25,7 @@ lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (
   rw [map_schur Y.isLiftWeight.1, schur_apply_eq_prod X.isLiftWeight.1, ← e.symm.prod_comp,
     schur_apply_eq_prod Y.isLiftWeight.1]; simp; rfl
   simp_rw [pairWeilFinite_apply_apply_coe, pairWeil_apply]
-  rw [show G.onHom ((_, _ * _), _) = _ by simpa using ((map_mul _ ((1, _), 1, h) _).trans
+  rw [show onHom ((_, _ * _), _) = _ by simpa using ((map_mul _ ((1, _), 1, h) _).trans
       congr(_ * $(onHom_scalarFin z⁻¹ 1))), onHom_fin, ← fst_mul_snd (_, _)]
   simp only [map_smulₛₗ, snd_mul, ← one_mk_mul_one_mk, mul_apply_eq_comp, *, omega_mem_finitePart,
     smul_smul,

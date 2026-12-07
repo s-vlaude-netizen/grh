@@ -1,4 +1,5 @@
 import Lib.General.LinearAlgebra.Base
+noncomputable section
 open Finset Real Nat Prime Matrix Polynomial Fin Lagrange MeasureTheory Function
 lemma le_totient_mul_log {n} (h : 0 < n) : n ≤ φ n * (2 * Real.log n + 1) := by
   have A (S : Finset ℕ) : ∀ a, (∀ p ∈ S, a < p) → a / (a + #S) ≤ ∏ p ∈ S, (1 - (p : ℚ)⁻¹) :=
@@ -10,8 +11,8 @@ lemma le_totient_mul_log {n} (h : 0 < n) : n ≤ φ n * (2 * Real.log n + 1) := 
   nlinarith [log_two_gt_d9]
 variable {a} (l : Fin a → ℕ) {R S : Type} [CommRing R] [CommRing S] (r : Fin a → R)
   (s : Multiset R)
-noncomputable def genericSchur := (of fun k j ↦ (X ^ l j %ₘ freeMonic ℤ a).coeff k.1).det
-noncomputable def rootCoeffEval := MvPolynomial.aeval (R := ℤ) fun i : Fin a ↦
+def genericSchur := (of fun k j ↦ (X ^ l j %ₘ freeMonic ℤ a).coeff k.1).det
+def rootCoeffEval := MvPolynomial.aeval (R := ℤ) fun i : Fin a ↦
   (s.map (X - C ·)).prod.coeff i
 lemma rootCoeffEval_map (f : R →+* S) q : @rootCoeffEval a _ _ (s.map f) q = f (rootCoeffEval s
   q) := by simp [rootCoeffEval, ← coeff_map, Polynomial.map_multiset_prod, RingHom.eq_intCast']; rfl
@@ -32,7 +33,7 @@ lemma Ideal.mk_span_eq_iff_dvd_sub {R} [CommRing R] {a x y : R} :
     Quotient.mk (span {a}) x = Quotient.mk _ y ↔ a ∣ x - y := Quotient.eq.trans mem_span_singleton
 variable {Y X Z : Type*} [MeasurableSpace Y] [NormedAddCommGroup X] [NormedSpace ℂ X]
   [NormedAddCommGroup Z] [NormedSpace ℂ Z] (μ : Measure Y) (F : Y → X →L[ℂ] Z)
-noncomputable def strongIntegral : X →L[ℂ] Z := invFun (⇑) (∫ y, F y · ∂μ)
+def strongIntegral : X →L[ℂ] Z := invFun (⇑) (∫ y, F y · ∂μ)
 lemma rep_apply_apply {G} [Monoid G] (ρ : G →* X →L[ℂ] X) g h v : ρ g (ρ h v) =
   ρ (g * h) v := by simp
 lemma HasDerivAt.map_clm {f f'} {t : ℝ} (h : HasDerivAt f f' t) (L : X →L[ℂ] Z) :
@@ -49,12 +50,12 @@ lemma l2_opNorm_single {i : m} {j : n} {c : ℂ} : ‖single i j c‖ = ‖c‖ 
   simp [← _root_.mul_self_inj, ← l2_opNorm_conjTranspose_mul_self, ← diagonal_single,
     Pi.norm_single]
 lemma l2_opNorm_le_of_apply {M} (h : ∀ i j, ‖A i j‖ ≤ M) : ‖A‖ ≤
-  Fintype.card m * Fintype.card n * M := by
+  card m * card n * M := by
   grw [A.matrix_eq_sum_single, norm_sum_le, norm_sum_le, l2_opNorm_single.le, h]; simp [field]
 lemma norm_apply_le_l2_opNorm i j : ‖A i j‖ ≤ ‖A‖ := by
   simpa using (PiLp.norm_apply_le ..).trans (A.l2_opNorm_mulVec (.single j 1))
 lemma ostrowski_taussky {Θ H : Matrix n n ℂ} (hH : H.PosSemidef)
-    (h : (Θ + Θᴴ - H).PosSemidef) : ‖H.det‖ ≤ 2 ^ Fintype.card n * ‖Θ.det‖ := by
+    (h : (Θ + Θᴴ - H).PosSemidef) : ‖H.det‖ ≤ 2 ^ card n * ‖Θ.det‖ := by
   by_cases H.det = 0; simp [*]
   have k := (H⁻¹ * (2 : ℂ) • Θ).charpoly.roots.prod_induction (1 ≤ ‖·‖)
   simp [← det_eq_prod_roots_charpoly, field, eval_charpoly, ← exists_mulVec_eq_zero_iff] at k

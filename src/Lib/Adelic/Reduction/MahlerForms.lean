@@ -6,7 +6,7 @@ lemma exists_eq_zero_of_zpow_mul_mem {B} (hB : IsCompact B) : ∃ c : ℤ, ∀ e
   have F := isCovolOneLattice_ratAdeles.finite_preimage (isCompact_closedBall_prod_integral.mul hB)
   ((F.div F).preimage_embedding Nat.castEmbedding).exists_notMem.imp' (-↑·) fun N h e k a l ↦ by
     refine by_contra (h ⟨_, ⟨N * ↑(twoAtInfinity E ^ e), ?_, _, l, by simp [mul_assoc]⟩, _,
-      ⟨_, ?_, _, l, Units.inv_mul_cancel_left ..⟩, div_eq_of_eq_mul · rfl⟩) <;> simp [twoAtInfinity,
+      ⟨_, ?_, _, l, inv_mul_cancel_left ..⟩, div_eq_of_eq_mul · rfl⟩) <;> simp [twoAtInfinity,
       ← map_zpow, Pi.mul_def]
     grw [N.lt_two_pow_self, k] <;> simp
     omega

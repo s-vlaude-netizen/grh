@@ -25,7 +25,7 @@ variable {E : Type*} [Field E] [CMType E] {n : Type*}
   [Fintype n] {s : n → ℤˣ} {n₂ : Type*} [Fintype n₂] {s₂ : n₂ → ℤˣ} {n₁ : Type*} [Fintype n₁]
   {s₁ : n₁ → ℤˣ} {e : _ ⊕ _ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂) {V : Space E n s} {V₁ : Space E n₁ s₁}
   {V₂ : Space E n₂ s₂}
-def G.blockEmb {E : Type*} [Field E] [NumberField E] [NumberField.IsCMField E] {n : Type*}
+def G.blockEmb {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*}
     [Fintype n] {s : n → ℤˣ} {n₂ : Type*} [Fintype n₂] {s₂ : n₂ → ℤˣ} {n₁ : Type*} [Fintype n₁]
     {s₁ : n₁ → ℤˣ} {e : _ ⊕ _ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂) :
     G E s₁ × G E s₂ →* G E s := (reindex e (hs ▸ by grind)).toMonoidHom.comp sum
@@ -58,7 +58,7 @@ lemma Space.boxProd_integrated v₁ v₂ f₁ f₂ : boxProd hs (V₁.integrated
   simp [left, right, rho_boxProd, realVec, realCoordSum, comp_def, ← Pi.zero_def, ← Prod.zero_eq_mk]
 include hs h
 lemma weilMultiplier_fromBlocks : weilMultiplier g = weilMultiplier g₁ * weilMultiplier g₂ := by
-  erw [mul_mul_mul_comm, ← Finset.prod_mul_distrib, ← glMultiplier_fromBlocks _ _ e.symm]
+  erw [mul_mul_mul_comm, ← prod_mul_distrib, ← glMultiplier_fromBlocks _ _ e.symm]
   simp [weilMultiplier, realMultiplier, ← principalMinor_submatrix e,
     ← map_mul]; congr!; convert principalMinor_fromBlocks <;> try infer_instance
   repeat simp_all [← ext_iff, Prod.ext_iff, _root_.funext_iff, reindex_equiv e]

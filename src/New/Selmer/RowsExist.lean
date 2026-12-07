@@ -27,7 +27,7 @@ lemma exists_row_for_all_twists {c} (hO : IsApt O c 1) b J R (h :
     O.rank_lt.pos, isMonicOfDegree_iff, sum_range_succ', hO.odd.1.pos] at i l m
   simp [↓d, ↓d', E, chiOneInv_spec x.isPlaceOver hl 1, x.isFrob, HasWeight.toAlgebraic,
     cycInv_eq_of_isFrob x hl, field, HeckeChar.atUnif,
-    heckeCoeff, h₃, ← ha, ← i, m, AutChar.frobValue, Nat.sub_sub_self O.rank_lt.pos, l, zpow_sub₀,
+    heckeCoeff, h₃, ← ha, ← i, m, frobValue, Nat.sub_sub_self O.rank_lt.pos, l, zpow_sub₀,
     _root_.spaceChar_rankTwist N', ← map_natCast ιℓ, FinPlace.q_eq_sqrt_sq, pow_sub₀, O.rank_lt.le]
   ring⟩
 lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart _ p ≠ ⊥) (j :
@@ -58,4 +58,4 @@ lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart 
   convert isRowType_auxPair j.2 using 3 with σ q i
   have := hκ.eq_hcParameter (.mk σ) (D.basisVec q)
   simp [cmSign, apply_ite, hcParameter, diagramWeight_apply, ↓card_rowIndex] at *; clear * - this
-    i; grind [Data.basisVec, paramW, decrPosition_paramW]
+    i; grind [basisVec, paramW, decrPosition_paramW]

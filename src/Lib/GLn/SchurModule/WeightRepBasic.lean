@@ -40,7 +40,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] {T R S : Type} [CommRing 
   (v : WeylIndex n κ → ℂ)
 lemma weylRep_map (f : R →+* S) (g : T → GL n R) : weylRep κ e (.map f <| g ·) =
   (weylRep κ e g).map f :=
-  Matrix.ext (by simp [weylRep, schur_map, ← map_zpow, Units.smul_def, f.map_det, -coe_units_zpow])
+  ext (by simp [weylRep, schur_map, ← map_zpow, Units.smul_def, f.map_det, -coe_units_zpow])
 lemma weylRep_entry_mem A {g : T → GL n R} (h : ∀ τ, g τ ∈ intGL n A) i j :
     weylRep κ e g i j ∈ A := funext (h · |>.choose_spec) ▸ by simp [weylRep_map]
 lemma stdSpace_ratEmbed_apply w : (((stdSpace E n).ratEmbed γ).1 w).1.1 =
@@ -52,7 +52,7 @@ lemma gramForm_conjWeylRep (x : T → USign 1) ξ η :
   gramForm (n := n) (conjWeylRep κ e x ξ) (conjWeylRep κ e x η) = gramForm
   ξ η := have d τ := congr((fun M ↦ (M, star M.det)) $((U.map conj (by simp) rfl (x τ)).2))
   by simp_all [gramForm, conjWeylRep, weylRep, Units.smul_def, star_mulVec_dotProduct, ← mul_zpow,
-    PolyRep.schur_conjTranspose_weylGram_schur .refl, ← mul_assoc, ← Finset.prod_mul_distrib, U.map]
+    PolyRep.schur_conjTranspose_weylGram_schur .refl, ← mul_assoc, ← prod_mul_distrib, U.map]
 lemma map_weightRep (σ : ℂ →+* R) γ v : σ ∘ (stdSpace E n).weightRep κ e γ v =
   weylRep κ e (fun τ ↦ .map ((σ.comp (PlaceEmbedding.Φ τ)).comp conj) γ) *ᵥ σ ∘
   v := by ext; simp [stdSpace_weightRep_apply, σ.map_mulVec, weylRep_map]

@@ -2,11 +2,12 @@ import Lib.GLn.SchurModule.WeightRepBasic
 import Lib.GLn.SchurModule.SchurContinuous
 import Lib.Weil.Construction.DataProduct
 import Lib.DiscreteSeries.Theta.LocalThetaCorrespondence
+noncomputable section
 variable {E n} [Field E] [CMType E] [Fintype n] (l) {κ e}
-@[simps! -isSimp apply] noncomputable def algFormCoeff (s : n → _) (L :
+@[simps! -isSimp apply] def algFormCoeff (s : n → _) (L :
   (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ) : AlgForm (E :=
   E) n κ e →ₗ[ℂ] G E s → ℂ := .pi fun g ↦ L ∘ₗ conjWeylRep κ e g.1⁻¹ ∘ₗ .domRestrict (.proj g.2) _
-noncomputable abbrev ofAlgForm s :=
+abbrev ofAlgForm s :=
   algFormCoeff (E := E) (e := e) s (gramForm (n := n) (highestVector κ l))
 lemma Space.IsStd.eq_stdSpace V [IsStd V] : V = stdSpace E n := ext point_eq_one
 @[elab_as_elim, induction_eliminator] lemma Space.IsStd.std_induction {p : ∀ _ V, V.IsStd →

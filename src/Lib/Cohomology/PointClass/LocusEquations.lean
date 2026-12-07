@@ -6,9 +6,9 @@ def projSpace : CommAlg k ⥤ Type 1 := by refine ⟨fun A ↦ Quot ((MulAction.
   (·.1.1 : @unimodular k _ (d + 1) A → _)), fun f ↦ ↾.map (unimodular.toFunctor.map f) fun _ _ ⟨u,
   h⟩ ↦ ⟨u.map _, by simpa using! congr(f ∘ $h)⟩, ?_, ?_⟩ <;> intros <;> ext ⟨⟩ <;> rfl
 variable {k d}
-lemma projSpace.exists_isUnit_of_span_eq_top [IsLocalRing A] (h : span (Set.range v) = ⊤) : ∃ i,
+lemma projSpace.exists_isUnit_of_span_eq_top [IsLocalRing A] (h : span (range v) = ⊤) : ∃ i,
   IsUnit (v i) := by simpa [← h] using (IsLocalRing.maximalIdeal.isMaximal A).lt_top.not_ge
-def projSpace.mk (v : Fin (d + 1) → A) (h : span (Set.range v) = ⊤) : projSpace k d A :=
+def projSpace.mk (v : Fin (d + 1) → A) (h : span (range v) = ⊤) : projSpace k d A :=
   .mk _ ⟨_, h⟩
 lemma projSpace.mk_eq_mk_iff_exists_unit {h'} : mk v h = mk w h' ↔ ∃ u : Aˣ, u • v = w :=
   eq_comm.trans Quotient.eq

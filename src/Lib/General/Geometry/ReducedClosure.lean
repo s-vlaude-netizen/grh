@@ -1,19 +1,20 @@
 import Lib.General.LinearAlgebra.Base
+noncomputable section
 open AlgebraicGeometry CategoryTheory IsLocalRing RingHom Spec Scheme.IdealSheafData
 variable {X Y Z : Scheme.{0}} {ι κ : Type} {t : Y ⟶ X} {U' : X.Opens} (ξ : κ → (Spec ⟨ℂ⟩ ⟶ X))
-noncomputable abbrev specMap [CommRing ι] [CommRing κ] (φ : ι →+* κ) :=
-  Spec.map (CommRingCat.ofHom φ)
+abbrev specMap [CommRing ι] [CommRing κ] (φ : ι →+* κ) :=
+  map (CommRingCat.ofHom φ)
 def LandsIn (t : Y ⟶ X) (U : X.Opens) := ⊤ ≤ t ⁻¹ᵁ U
 abbrev PointFn X := ∀ A, (Spec.{0} A ⟶ X) → A
 @[simp] lemma landsIn_inf {V} : LandsIn t (U' ⊓ V) ↔ LandsIn t U' ∧ LandsIn t V := forall₂_and
 @[simp] lemma landsIn_top : LandsIn t ⊤ := le_rfl
 @[simp] lemma landsIn_preimage {s} : @LandsIn _ Z s (t ⁻¹ᵁ U') ↔ LandsIn (s ≫ t) U' := .rfl
 lemma LandsIn.comp {U : X.Opens} : LandsIn t U → ∀ a, @LandsIn _ Z (a ≫ t) U := by tauto
-def PointFn.IsRegularOn (f : PointFn X) U := ∀ ⦃A B⦄ φ t, LandsIn t U → f B (Spec.map φ ≫ t) =
+def PointFn.IsRegularOn (f : PointFn X) U := ∀ ⦃A B⦄ φ t, LandsIn t U → f B (map φ ≫ t) =
   φ (f A t)
-noncomputable def PointFn.evalSection {A} t (h : LandsIn t U') :=
+def PointFn.evalSection {A} t (h : LandsIn t U') :=
   t.appLE U' ⊤ h ≫ (Scheme.ΓSpecIso A).1
-noncomputable def PointFn.ofSection {U : X.Opens} :
+def PointFn.ofSection {U : X.Opens} :
     Γ(X, U) →ₙ+* PointFn X := by use! fun s _ t ↦ if h : _ then evalSection t h s else 0 <;> aesop
 @[ext] structure LineBundle (X : Scheme.{0}) (ι : Type) where
   opens : ι → X.Opens
@@ -29,10 +30,10 @@ noncomputable def PointFn.ofSection {U : X.Opens} :
     ← Finset.prod_mul_distrib]) <;> grind [LineBundle.transition_trans]
 variable (L : LineBundle X ι) (M : LineBundle X κ) (R) [CommRing R] [X.Over (Spec ⟨R⟩)] (p :
   Y ⟶ X) (s : ι → PointFn X)
-@[simp] noncomputable def PointFn.pull (f : PointFn X) : PointFn Y := (f · <| · ≫ p)
-noncomputable instance :
+@[simp] def PointFn.pull (f : PointFn X) : PointFn Y := (f · <| · ≫ p)
+instance :
     Algebra R (PointFn X) := toAlgebra (.pi fun _ ↦ .pi (· ≫ X ↘ Spec ⟨R⟩ |> preimage |>.hom))
-@[simps] noncomputable def LineBundle.pull :=
+@[simps] def LineBundle.pull :=
   mk _ (L.transition · · |>.pull p) (p.iSup_preimage_eq_top L.3)
 @[simps] def LineBundle.one : LineBundle X Unit where opens _ := ⊤; transition _ _ := 1
 @[simps] def LineBundle.inv := mk L.opens fun i ↦ (L.transition · i)

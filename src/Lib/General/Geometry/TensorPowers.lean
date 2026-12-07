@@ -1,4 +1,5 @@
 import Lib.General.Geometry.ProjectiveSpace
+noncomputable section
 open AlgebraicGeometry CategoryTheory CommRingCat Finset PointFn Function MvPolynomial ProjSpace
   TopologicalSpace Over
 variable {X Y S ι κ} {L : LineBundle X ι} {s : X ⟶ S} {Λ : Type} [Fintype Λ] {ν : Λ → _}
@@ -36,9 +37,9 @@ lemma LineBundle.IsProjEmbedding.exists_affine_chart [Finite ι] {R s} (h :
     I, ?_⟩ ?_ <;> simp_all [↓((isLinearSystem_hyperplaneBundle.pull _).1 ..).1 _, ↓k i,
     ← Spec.map_comp, ← ofHom_comp, update, apply_ite, transition_self]
 attribute [local simp] IsRegularOn LineBundle.transition_self landsIn_iInf
-@[simps -fullyApplied] noncomputable def LineBundle.pi (s : _ := @univ Λ _) := mk
+@[simps -fullyApplied] def LineBundle.pi (s : _ := @univ Λ _) := mk
     (fun i : ∀ l, _ ↦ ⨅ a, (N a).opens (i a)) fun i j ↦ ∏ a ∈ s, (N a).transition (i a) (j a)
-noncomputable def LineBundle.pow (L : LineBundle X ι) m := pi fun _ : Fin m ↦ L
+def LineBundle.pow (L : LineBundle X ι) m := pi fun _ : Fin m ↦ L
 variable {S : _} {Λ : Type} [Fintype Λ] {ν : Λ → _} {N : ∀ l, LineBundle X (ν l)} {ι : Type} {L :
   LineBundle X ι} {Y : Scheme} (p : Y ⟶ X) (m)
 @[simp] lemma LineBundle.picClass_pi s : (pi N s).picClass = ∑ l ∈ s, (N l).picClass :=

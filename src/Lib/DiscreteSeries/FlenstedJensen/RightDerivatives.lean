@@ -38,11 +38,11 @@ def rightDerivMat : GlModule n (SmoothMat n E) := let r X : End ℂ (SmoothMat n
       (contDiffAt (n := ∞) f.2)]; simp [unitaryLiePart, mk_eq_add_mul_I, add_smul, smul_sub,
       mul_smul, smul_smul I, @smul_comm ℂ]; module
 def rightDeriv : GlModule n (SmoothU ε E) := ((rightDerivMat ε E).onRange _ fun X f h ↦
-  funext fun g ↦ by have k Y := ((SmoothMat.differentiable f _).hasFDerivAt.comp_hasDerivAt _
+  funext fun g ↦ by have k Y := ((differentiable f _).hasFDerivAt.comp_hasDerivAt _
   (hasDerivAt_expU Y g 0)).deriv.symm.trans congr(deriv ($h ∘ _) _); simp_all [rightDerivMat]).1
 variable {ε X E}
 @[fun_prop] lemma SmoothU.continuous : ∀ f : SmoothU ε E, Continuous f.1
-  | ⟨_, F, rfl⟩ => (SmoothMat.differentiable F).continuous.comp continuous_mat
+  | ⟨_, F, rfl⟩ => (differentiable F).continuous.comp continuous_mat
 lemma hasDerivAt_curve f {γ : ℝ → USign ε} {t} (h : HasDerivAt (γ · |>.1.1) ((γ t).1 * X) t) :
     HasDerivAt (f.1 <| γ ·) ((rightDeriv ε E X f).1 (γ t)) t := have ⟨_, F, rfl⟩ := f
   ((SmoothMat.differentiable ..).hasFDerivAt.comp_hasDerivAt t h).congr_deriv (by

@@ -18,7 +18,7 @@ lemma exists_theta_evaluation {Λ s B} (h : HasThetaCoords Λ (atGeneric s) L B 
   choose p n using (h.4 · |>.ne_zero)
   have := (h.4 · ·)
   let T : L.H0 O →ₗ[O] _ := .pi fun z ↦ θ z (p z) • ⟨⟨(·.1 (p z) _ (atGeneric s z)), by simp⟩,
-    by simp [H0_smul, atGeneric, ValuativeArc.genericPt_eq, Algebra.smul_def]⟩
+    by simp [H0_smul, atGeneric, genericPt_eq, Algebra.smul_def]⟩
   exact have E r g := ⟨(· ▸ fun i z _ ↦ by simp [T, r.2.1.2 i (p z), field, *]), by simp_all [T,
       funext_iff, mul_div_cancel₀]⟩; ⟨T, E, by simp +contextual [*, coordSection, field], by
     rintro u rfl rfl; use fun s r _ ↦ H0_ext ((isSeparatingFamily_atGeneric
@@ -48,7 +48,7 @@ lemma exists_sections_of_translation_stable [Finite κ] [IsPosRiemann B] {n : �
   peel h.2.exists_proportional_orbit_lattice (⟨_, hf ·⟩) (⟨_, h.3 ·⟩) i p c hn l (by simpa)
     (y congr($(·).1 _)) fun a n ↦ ((hΦ a n).mul (hΦ _ (neg_mem n))).elim fun _ ⟨b, e⟩ ↦
     ⟨(b.2 (p, p) _ _ (by simpa)).unit, by simpa [↓G, ↓hc, *, h.2.thetaShift_thetaShift,
-    ValuativeArc.genericPt_eq, field, coordSection, b.1.1 _ _, L.5, o.comp, atGeneric, -map_zero]
+    genericPt_eq, field, coordSection, b.1.1 _ _, L.5, o.comp, atGeneric, -map_zero]
     using (e (coordSection h.1 p) p p _ _ · · ▸ (E (Φ a _) _).1 rfl p _ y :)⟩ with γ _ H
   replace H N := by
     simpa +contextual [E _ (γ • _), ← G, ← hc, J.eq_iff, -Subtype.exists,

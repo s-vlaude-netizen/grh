@@ -18,7 +18,7 @@ lemma isValuationPair_Ohat : IsValuationPair (Ô E) := fun a b ↦ ⟨⟨_, idem
 instance [IsCMField E] : IsStarStable (Ô E) := ⟨star_mem_Ô⟩
 noncomputable def finIdeleAbs := (@ideleAbs E).comp finIdeleIncl
 @[simp] lemma finIdeleAbs_principalIdele x : finIdeleAbs (principalIdele (x : Eˣ)) =
-  |Algebra.norm ℚ x.1|⁻¹ := by simpa [finIdeleAbs, ideleAbs,
+  |norm ℚ x.1|⁻¹ := by simpa [finIdeleAbs, ideleAbs,
   ← (finprod_comp_equiv equivHeightOneSpectrum.symm)] using! prod_eq_inv_abs_norm x.ne_zero
 @[simp] lemma finIdeleAbs_locIdele x : finIdeleAbs (locIdele w x) = ‖x.1‖ := by
     simp_all [finIdeleAbs, ideleAbs, finprod_eq_single _ w]
@@ -33,7 +33,7 @@ lemma genIndex_eq_inv_finIdeleAbs (a : (𝔸f E)ˣ) : genIndex a.1 = (finIdeleAb
     algebraMap_ResField_surjective w).of_comp).1, genIndex_eq_card isOpen_Ô isCompact_Ô (mem_Ô.2 _)]
   congr with
   all_goals simp_all +decide [Ideal.mem_span_singleton, Subtype.ext_iff, dvd_def, ← and_forall_ne w,
-    exists_eq_mul_iff_v_le, mem_Ô.1, ← lt_mul_exp_iff_le, ← WithZero.exp_add])) (by simp)
+    exists_eq_mul_iff_v_le, mem_Ô.1, ← lt_mul_exp_iff_le, ← exp_add])) (by simp)
 lemma genIndex_eq_inv_norm (a : (LocField w)ˣ) : genIndex a.1 = ‖a.1‖⁻¹ :=
   eq_norm_inv_of_uniformizer (genIndex.1.comp (coeHom _))
   (by erw [genIndex_eq_card (isOpen_valuationSubring _) (isCompact_LocInt _), ← is_generator,
@@ -45,15 +45,15 @@ lemma map_mulVec_haar_finAdele μ [IsAddHaarMeasure μ] (a : GL n (𝔸f E)) :
 lemma volume_map_mulVec_adele : volume.map (a.1 *ᵥ ·) = ENNReal.ofReal (ideleAbs a.det)⁻¹ •
   volume := map_haar_eq_smul_of_semiconj _ (.mk ⟨.arrowProdEquivProdArrow .., by tauto⟩)
   (congrFun (by ext : 3; exacts [Prod.fst_sum, Prod.snd_sum])) ((MeasurePreserving.prod
-  ⟨(LinearMap.continuous_of_finiteDimensional _).measurable,
+  ⟨(continuous_of_finiteDimensional _).measurable,
   map_linearMap_addHaar_eq_smul_addHaar addHaar ((a.map (.fst
   ..)).toLin.toLinearEquiv.restrictScalars _).isUnit_det'.ne_zero⟩ ⟨by fun_prop,
   map_mulVec_haar_finAdele
   volume (a.map (.snd ..))⟩).2.trans (by erw [det_restrictScalars, det_toLin', ← map_det,
   a.map_det, det_pi (mul ℝ ℂ ∘ _), funext (norm_complex_apply ∘' _)]; simp [ideleAbs, finIdeleAbs,
   ← Complex.sq_norm, prod_smul_left, prod_smul_right, mul_smul, finprod_nonneg, Finset.prod_pow]))
-  ((LinearMap.continuous_of_finiteDimensional _).measurable.prodMap (by fun_prop))
-@[simp] lemma det_star [IsCMField E] : (star a).det = star a.det := Units.ext (det_conjTranspose _)
+  ((continuous_of_finiteDimensional _).measurable.prodMap (by fun_prop))
+@[simp] lemma det_star [IsCMField E] : (star a).det = star a.det := ext (det_conjTranspose _)
 lemma volume_map_mul_mul_adele (b : GL Unit (𝔸 E)) : volume.map (α := Matrix n Unit (𝔸 E))
   (a.1 * · * b.1) = ENNReal.ofReal (ideleAbs (b.det ^ Fintype.card n * a.det))⁻¹ • volume :=
   map_haar_eq_smul_of_semiconj _ (.mk ⟨.mk _ (· <| Prod.swap ⟨·, ·⟩), vec_add⟩) (.symm <|

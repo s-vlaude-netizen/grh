@@ -1,5 +1,6 @@
 import Lib.LocalGL.Iwahori.SortedExponents
 import Lib.Adelic.CuspForms.FormRepresentation
+noncomputable section
 variable {E n : Type} [Field E] [CMType E] [Fintype n] {V : Space E n 1} {κ : Weight E}
   {w : FinPlace E} (hw : _ ≠ w)
 lemma exists_inf_trivialOn_le {H} (hH : H.IsOpen) : ∃ S : Finset _,
@@ -16,7 +17,7 @@ lemma hasHeckePolyAt_iff {f w} hw {P} : HasHeckePolyAt f.1 w hw P ↔
   = heckePoly w.q (Fintype.card n) t ∧ ∀ j, heckeSplit (V.formTranslation κ) hw j f = t j • f := by
   simp [HasHeckePolyAt, Subtype.ext_iff]
   congr!; exact .symm (map_heckeSplit _ _ (V.forms κ).subtype)
-noncomputable def offPartComap (H : OpenSubgroup (Gf E n)) := H.comap
+def offPartComap (H : OpenSubgroup (Gf E n)) := H.comap
     (.mk' (fun g ↦ g * (atSplit hw (g.atPlace w))⁻¹) (by simp [(Gf.commute_supportedOn_trivialOn
   (atSplit_mem_supportedOn _ _) _).inv_left.eq, mul_assoc])) (by simp; fun_prop)
 lemma le_span_isSphericalOff {S : Finset _} M (h : M ≤ levelSpace (V.formTranslation κ) (Kf .. ⊓
@@ -29,10 +30,10 @@ lemma le_span_isSphericalOff {S : Finset _} M (h : M ≤ levelSpace (V.formTrans
   ⟨levelSpace_le_sphericalAt a b (h m), dite _ (c ⟨⟨w, ·⟩, ·⟩) default, rfl, by aesop⟩⟩))
 variable {E n : _} [Field E] [CMType E] [Fintype n]
   (V : Space E n 1) (κ : Weight E) {w : FinPlace E} (hw : _ ≠ w)
-noncomputable abbrev embedAtSplit {E : _} {n : _} [Field E] [NumberField E]
+abbrev embedAtSplit {E : _} {n : _} [Field E] [NumberField E]
     [NumberField.IsCMField E] [Fintype n] {w : FinPlace E} (hw : _ ≠ w) :=
   (atSplit hw).comp (reindexGL (Fintype.equivFin n)).symm.toMonoidHom
-noncomputable abbrev localFormRep := Rep.of ((V.formTranslation κ).comp (embedAtSplit hw))
+abbrev localFormRep := Rep.of ((V.formTranslation κ).comp (embedAtSplit hw))
 open Set Fintype Submodule Module End Gf
 attribute [local simp] atPlace_atSplit_of_ne mem_intGL
 variable {V} {κ} {hw} {x : ↑(localFormRep V κ hw)}

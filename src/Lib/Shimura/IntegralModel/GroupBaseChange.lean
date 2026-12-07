@@ -2,10 +2,11 @@ import Lib.Shimura.Uniformisation.Frames
 import Lib.Shimura.ThetaModuli.CutOutIdeals
 import Lib.Shimura.AbelianScheme.KernelRing
 import Lib.Adelic.Adeles.AdditiveCharBasic
+noncomputable section
 open CategoryTheory NumberField Submodule MonoidalCategory Over
 variable {E : Type} [Field.{0} E] [CMBase E] {m : Type}
   [Fintype.{0} m]
-noncomputable def xiForm {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {m : Type}
+def xiForm {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {m : Type}
     [Fintype.{0} m] ξ (x y : m → 𝔸f E) := algebraMap E _ ξ * Star.star y ⬝ᵥ x
 def HasPadding E [Field.{0} E] [NumberField E] [IsCMField E] r c := ∃ a :
     Fin (r - 3) → 𝓞 E, span ℤ (.range a) = ⊤ ∧ Star.star c * c + 3 + ∑ l, Star.star (a l) * a l = r
@@ -28,7 +29,7 @@ structure PEL (E) [Field.{0} E] [CMBase E] where
   emb_beta_eq_of_ne : ∀ v ≠ v₀, Φ v β.val = Φ v₀ (Star.star β.val)
   emb_star_beta_ne : Φ v₀ (Star.star β.val) ≠ Φ v₀ β.val
 abbrev PEL.Index (D : PEL E) := Fin D.rank
-noncomputable def PEL.levelTorsion (D : PEL E) := torsionBy _ (_root_.AdelicTorsion E D.Index) D.𝔑
+def PEL.levelTorsion (D : PEL E) := torsionBy _ (_root_.AdelicTorsion E D.Index) D.𝔑
 variable (D : PEL E) {S : AlgebraicGeometry.Scheme} {S' : AlgebraicGeometry.Scheme} {b : S' ⟶ S}
   {O : Type} [CommRing O] {A' : CategoryTheory.Over S'} {A : CategoryTheory.Over S} [@AddObj S' A']
   [@AddObj S A] [ModuleObj O A'] [ModuleObj O A] {p : (CategoryTheory.Over.map b).obj A' ⟶ A}
@@ -44,9 +45,9 @@ def PEL.IsGoodAt w := (↑D.r ∉ w ∧ ↑(Nat.card D.T) ∉ w) ∧ ∃ p b, Na
 def PEL.HasClassLaws [ModuleObj (𝓞 E) A] (c : Pic _) := c.ParallelogramLaw ∧ ∀ ⦃T⦄ (x y : T ⟶ A),
   c.pairing (D.β • x) y =
   c.pairing x ((1 - D.β) • y) ∧ c.atPoint y = c.pairing (D.β • y) y + c.atPoint 0
-@[simps! -isSimp apply] noncomputable def IsGroupBaseChange.pointEquiv {T} := LinearEquiv.mk (@h.2
+@[simps! -isSimp apply] def IsGroupBaseChange.pointEquiv {T} := LinearEquiv.mk (@h.2
   T).mk' (homMk <| h.1.lift _ _ ·.w) (by have := @h.1.hom_ext; cat_disch) (by cat_disch)
-noncomputable def IsGroupBaseChange.pullSection : (𝟙_ _ ⟶ A) →ₗ[O] 𝟙_ _ ⟶ A' :=
+def IsGroupBaseChange.pullSection : (𝟙_ _ ⟶ A) →ₗ[O] 𝟙_ _ ⟶ A' :=
   h.pointEquiv.symm.1 ∘ₗ ⟨⟨_, comp_add (SemiCartesianMonoidalCategory.toUnit _)⟩, by simp⟩
 @[reassoc] lemma IsGroupBaseChange.pullSection_comp z : (h.pullSection z).left ≫ p.left =
   b ≫ z.left := by simp [pullSection, pointEquiv]
