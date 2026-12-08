@@ -268,7 +268,7 @@ lemma xRows_conjTranspose_mul_eq {R σ} [CommRing R] [StarRing R] {𝔰 : Shape}
   zFormPair T * linkMatrix k * n = 0 → (xRows (T.frameGram k))ᴴ * -n.toRows₁ = (frameMiddle
   k.1.1)ᴴ * T * n.toRows₂.toRows₁ := by simp +contextual [← framePair_last_eq_zFormPair_mul,
   ← ext_iff, mul_apply, splitGram, frameGram, forall_fin_succ', neg_eq_iff_add_eq_zero]
-attribute [-simp] AddSubgroupClass.coe_norm Set.indicator_of_mem Set.indicator_of_notMem
+attribute [-simp] AddSubgroupClass.coe_norm indicator_of_mem indicator_of_notMem
 attribute [local cases_eliminator] lastCases
 attribute [local simp] boxedPoints classBasis besselLatticeBasis single_apply entrywise funext_iff
   toBesselH mul_assoc pi_norm_le_iff_of_nonempty
