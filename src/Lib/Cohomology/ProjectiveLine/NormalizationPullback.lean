@@ -4,6 +4,7 @@ import Lib.PadicComparison.Duality.IntegrationOverLine
 import Lib.Cohomology.Kunneth.LerayHirschBasis
 import Lib.Cohomology.PointClass.LocusEquations
 import Lib.Cohomology.PointClass.HomogeneousCoords
+open TestOver Theory TorsionCoeff IdealFamily Comparison projSpace
 seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
   CategoryTheory.Abelian.Ext.comp CategoryTheory.Abelian.Ext.mk₀ CategoryTheory.Abelian.Ext.homEquiv
   CategoryTheory.Abelian.Ext.mapExactFunctor
@@ -149,14 +150,14 @@ lemma line_formula_of_basis (Θ : Theory g) {I} {d : I → ℕ} (θ : ∀ i, H (
   (fun _ _ ↦ Θ.mulClass_naturality ..) w).trans (by rwa [lerayHirsch_single,
   map_restrictAlong_etaClass, e, hi]))) i).trans (by simp)
 def etaOneClass c := H.map _ (freeAb.map (toUnit (testOfPoint A _ ⋙ reprBy c))) 2
-  (.map _ oneLocConst 2 Theory.locallyConstant.cupClass)
+  (.map _ oneLocConst 2 locallyConstant.cupClass)
 lemma pull_etaOneClass {T c} (u : pointFunctor C ⟶ g ⋙ reprBy c) :
   comp ((Comparison.restrict (Functor.Elements.precomp g _) _).pull
   (freeAbMap ((elementsProj _).whiskerLeft u)) 2 (etaOneClass c)).toTotalH T =
   pullbackAlong (oneLocConst (g := elementsProj _ ⋙ g)) (comp T M.cupClass.toTotalH) := by
-  simp [etaOneClass, Comparison.pull, H.map, H.push]
+  simp [etaOneClass, pull, H.map, H.push]
   erw [Abelian.Ext.toTotalH, ← homClass_comp_of, ← map_of, comp_assoc,
-    Theory.locallyConstant.onElements.etaAt_naturality]
+    locallyConstant.onElements.etaAt_naturality]
   exact congr(pullbackAlong $freeAb.hom_ext _)
 variable (A) (k : Type) [Field k] [Algebra A k]
 def TestOver.resScalars : TestOver k ⥤ TestOver A :=
@@ -164,15 +165,15 @@ def TestOver.resScalars : TestOver k ⥤ TestOver A :=
 def TestOver.structurePt [IsAlgClosed k] :
   pointFunctor _ ⟶ resScalars A k ⋙ reprBy ⟨of A k, isTest_of_preValuationRing⟩ := sectionMap
   ⟨fun B ↦ ⟨⟨CommAlg.homOfRingHom _ (by tauto)⟩⟩, (congr(⟨⟨$(by ext; apply ·.1.1.2)⟩⟩))⟩
-lemma hasUnivPoints_structurePt [IsAlgClosed k] : (Comparison.restrict (TestOver.resScalars A k)
-  Theory.locallyConstant.F).HasUnivPoints (TestOver.structurePt A k) := fun B y ↦ ⟨⟨@of k _ _ _
+lemma hasUnivPoints_structurePt [IsAlgClosed k] : (restrict (resScalars A k)
+  locallyConstant.F).HasUnivPoints (structurePt A k) := fun B y ↦ ⟨⟨@of k _ _ _
   y.1.1.1.1.toAlgebra, B.2⟩, ⟨⟩, ⟨CommAlg.homOfRingHom _ (y.1.1.1.2 · |>.symm)⟩, rfl, fun _ _ f e ↦
   ⟨⟨CommAlg.homOfRingHom _ (congr($e.1.1.1 ·).symm)⟩, by bound⟩,
   ConcreteCategory.bijective_of_isIso ((locConstCoeff _).map (𝟙 _))⟩
 abbrev TestOver.ofSelf (A) [CommRing A] [IsAICLocal A] [PreValuationRing A] : TestOver A :=
   ⟨of A A, isTest_of_preValuationRing⟩
 lemma pointMap_ofSelf_bijective {A} [CommRing A] [IsAICLocal A] [PreValuationRing A] :
-  AllBijective (@pointMap _ _ (pointFunctor _) (TestOver.ofSelf A) ⟨⟩
+  AllBijective (@pointMap _ _ (pointFunctor _) (ofSelf A) ⟨⟩
   ·) := fun _ ↦ ⟨fun _ _ _ ↦ congr(⟨⟨$(by ext)⟩⟩), (⟨⟨⟨structureMap⟩⟩, .refl ·⟩)⟩
 variable [PreValuationRing A]
 lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algebraMap A (g d).1 a)) (M :
@@ -181,12 +182,12 @@ lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algeb
   lerayHirsch_bijective_of_fields isDetectedAtPoints_projLine fun ⟨k, o⟩ _ hc ↦ let := hc.toField
   have := o.isAlgClosed
   have := InvertsPrime.mk (map_natCast (algebraMap A k) ℓ ▸ InvertsPrime.isUnit_prime.map _)
-  have z c : (@IdealFamily.ofMaximalIdeal k _ _).I c = ⊥ := by simp [IdealFamily.ofMaximalIdeal,
+  have z c : (@ofMaximalIdeal k _ _).I c = ⊥ := by simp [ofMaximalIdeal,
     IsLocalRing.maximalIdeal_eq_bot]
-  let Θ : Theory (TestOver.resScalars A k ⋙ 𝟭 _) := {Theory.locallyConstant with}
-  (exists_lerayHirsch_basis Theory.locallyConstant.1.onElements isDetectedAtPoints_projLine
+  let Θ : Theory (resScalars A k ⋙ 𝟭 _) := {locallyConstant with}
+  (exists_lerayHirsch_basis locallyConstant.1.onElements isDetectedAtPoints_projLine
     .of_top_le ⟨2, Θ.cupClass⟩).elim fun b t ↦
-    (TorsionCoeff.HasLineFormula.bijective_iff_of_hasUnivPoints _ (hasUnivPoints_structurePt A k)).2
+    (HasLineFormula.bijective_iff_of_hasUnivPoints _ (hasUnivPoints_structurePt A k)).2
     (line_formula_of_basis Θ _ ⟨_, t.1 fun e ↦ ne (M.comp_oneLocConst_surjective.forall.2 fun T ↦ by
   let l Q {T} h h' : (residueTest (.ofSelf A) Q).right ⟶ T :=
     ⟨ofHom (ResidueField.liftₐ _ structureMap.1 h h')⟩
@@ -204,7 +205,7 @@ lemma hasLineFormula_of_cupClass_ne_zero (hg : ∀ d, ∀ a ≠ 0, IsUnit (algeb
     (bijective_lerayHirsch_iff.2 (isAffinelyCovered_projLinePow.devissage_bijective
     lerayHirsch.devissage (bijective_lerayHirsch_iff.1 <| t.2 · (z _))) :)))
 lemma hasLineFormula_locallyConstant [Algebra A ℂ_[ℓ]] [FaithfulSMul A ℂ_[ℓ]] :
-  Theory.locallyConstant (A := A).HasLineFormula :=
+  locallyConstant (A := A).HasLineFormula :=
   have m := isAcyclicAt_almostCoeff (N := _ ⧸ span {pFlat}) (by simp [Algebra.smul_def])
   hasLineFormula_of_cupClass_ne_zero A (fun d _ k ↦ .map d.structMap (by simpa)) (tiltTheory A _
     m).1 fun z ↦ by simpa [Submodule.mem_smul_top_iff, mem_span_singleton_mul, pFlat_ne_zero] using
@@ -268,7 +269,7 @@ lemma multihomIdeal_eq_top_iff {a c q} : multihomIdeal (e.symm a) ⊥ (algebraMa
   choose x r using ((IsUnit.dvd (by simp_all [multihomIdeal])).imp <| affinePt_eq_map (𝟙 _) <| q ·)
   use ⟨ofHom (.comp (MvPolynomial.aeval x) e.symm)⟩, by simp [affineToLines, testSpec.asAlgHom, *]
 variable [InvertsPrime A ℓ] (D : ComparedTheory g)
-abbrev offClosedFibre Y := (@IdealFamily.ofMaximalIdeal A _ _).topLocus.preimage (toUnit Y)
+abbrev offClosedFibre Y := (@ofMaximalIdeal A _ _).topLocus.preimage (toUnit Y)
 namespace ComparedTheory
 lemma isGood_iff_of_locally_bijective (u : E ⟶ Y) (s : IsLocallyEverything (ringOf (𝟭 _)) (.range
   u ⊔ U)) (i : IsLocallyEverything (ringOf (𝟭 _)) (Y := fibreProd u u) ⟨fun _ x ↦ relFreeAb.mk _
@@ -285,7 +286,7 @@ def mulClassOp {N N' K P : AbFunctor (TestOver A)} [HasFlatValues N] (ξ :
   TotalH P (tateModule (𝟭 _))) (p : N' ⟶ abTensor N P) (π : N ⟶ K) : NaturalOp 0 K N' :=
   ⟨fun t ↦ (pullbackAlong (t.g.whiskerLeft p)).comp ((t.Θ.mulClass (.map (restrictAlong _) ξ)).comp
   (pullbackAlong (t.g.whiskerLeft π))), by
-  intros; erw [mapThenComp_comp map_homClass, TorsionCoeff.mulClass_naturality (S := _ ⋙ N) (P :=
+  intros; erw [mapThenComp_comp map_homClass, mulClass_naturality (S := _ ⋙ N) (P :=
     _ ⋙ P), map_restrictAlong_restrictAlong _ _ ξ, map_comp_assoc, map_homClass]; rfl⟩
 lemma isGood_of_prod_projLine : D.IsGood (relFreeAb (V.preimage (fst ..) ⊔ (affineChart.whisker
   (ringOf (𝟭 _))).preimage (snd ..))) → D.IsGood (relFreeAb V) := (((exact_triangle
@@ -295,7 +296,7 @@ lemma isGood_of_prod_projLine : D.IsGood (relFreeAb (V.preimage (fst ..) ⊔ (af
   (lift (𝟙 _) (toUnit _ ≫ sectionMap (projLinePow.component t.points 0)))
   (by tauto)), by intros; apply mapThenComp_comp map_homClass⟩] fun t x ↦ (Fin.sum_univ_one _).trans
   (.trans (congrArg t.line_formula.integrate ((congrArg _ map_homClass_comp).trans (by
-  conv_rhs => erw [map_zero, add_zero, ← TorsionCoeff.sliceEquiv_mulClass,
+  conv_rhs => erw [map_zero, add_zero, ← sliceEquiv_mulClass,
     ← map_restrictAlong_etaClass (g := 𝟭 _), ← e, map_homClass_comp, map_comp_assoc, map_homClass]
   exact (comp_assoc_of_sq (by simpa [← homClass_comp] using congrArg _ (hom_ext (U := .whisker ..)))
     _).trans (congrArg _ map_homClass_comp).symm))) (t.line_formula.integrate_mul_cupClass _ 0))
@@ -324,22 +325,22 @@ lemma isGood_principal_open a :
   let I J : IdealFamily (elementsProj (projLinePow _ ⊗ reprBy (.of A))) :=
     ⟨fun x ↦ multihomIdeal (e.symm a) J x.2.2.1.1 (unimodularRow ∘ x.2.1),
     (·.2 ▸ map_multihomIdeal _ _ fun _ ↦ unimodularRow_map ..)⟩
-  let Q := @IdealFamily.ofMaximalIdeal A _ _
-  have γ := Theory.locallyConstant.onElements.isCohomDense_botLocus (I (maximalIdeal A)).pullToTests
+  let Q := @ofMaximalIdeal A _ _
+  have γ := locallyConstant.onElements.isCohomDense_botLocus (I (maximalIdeal A)).pullToTests
   have δ := γ.mono (V := Q.botLocus.whisker (testOfPoint ..)) fun _ _ ↦ eq_bot_mono le_sup_right
   obtain ⟨ι, -, h⟩ :=
-    exists_lerayHirsch_basis (Theory.onZeros ..) ((I _).isDetectedAtPoints_of_proper
-    (isProperOver_projLinePow _) _ (IdealFamily.bijective_toZerosCoeff _ _) γ) δ ⟨0, 0⟩
+    exists_lerayHirsch_basis (onZeros ..) ((I _).isDetectedAtPoints_of_proper
+    (isProperOver_projLinePow _) _ (bijective_toZerosCoeff _ _) γ) δ ⟨0, 0⟩
   choose θ l using fun i : ι ↦ (δ.isCohomEquiv_of_bijective_on (α :=
     (restrictAlong _).map (Q.toZerosCoeff _)) (fun _ ↦ Q.bijective_toZerosCoeff _ _) _).2 i.1.2
   have t {E Y} (u : NatTrans E Y) (h : ∀ c k, _) := have b c k := (FreeAbelianGroup.equivOfEquiv
-    (.ofBijective (u.1 c) (h c k))).bijective; (Comparison.bijective_iff_of_comm_sq
+    (.ofBijective (u.1 c) (h c k))).bijective; (bijective_iff_of_comm_sq
       (lerayHirsch_mapRange_comp θ (map_homClass (f := freeAb.map u))) (mapRange_bijective _ _
-      ((Theory.locallyConstant.isCohomDense_botLocus Q).isCohomEquiv_of_bijective_on
+      ((locallyConstant.isCohomDense_botLocus Q).isCohomEquiv_of_bijective_on
       b).bijective_totalH) (δ.isCohomEquiv_of_bijective_on (b ·.1)).bijective_totalH).2
-  choose _ q _ _ u k using (TestOver.exists_quotient · (Q.I _))
+  choose _ q _ _ u k using (exists_quotient · (Q.I _))
   have R {Y} := bijective_lerayHirsch_iff.2 ∘ @IsAffinelyCovered.devissage_bijective _ _ _ _ _ _ _
-    TestOver.hasCoveringPoints Y _ _ _ lerayHirsch.devissage fun c ↦ bijective_lerayHirsch_iff.1 (t
+    hasCoveringPoints Y _ _ _ lerayHirsch.devissage fun c ↦ bijective_lerayHirsch_iff.1 (t
     (reprMap _) (fun _ h ↦ ULift.map_bijective.2 (.of_existsUnique _ (u c _ · ((Q.2 _).trans h))))
     (.imp (·.of_comp_right (mapRange_surjective _ _ ((sectionEquiv ..).surjective.forall.2
     (Quot.ind (⟨sectionEquiv _ _ ·, by erw [of_comp_homClass, push_homReprEquiv_symm]; rfl⟩)))))
