@@ -1,6 +1,7 @@
 import Lib.Adelic.Landherr.WeakApprox
 import Lib.Weil.Fock.OscillatorPair
 import Lib.Weil.MixedModel.AdaptedSplitting
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Fintype G Kronecker MatMul Matrix RingHom Space WeilData Splitting
 section
@@ -42,7 +43,7 @@ lemma Space.theta_omega_ratEmbed [WeilData E] (γ : U V.J) f
 lemma Space.hom_point_inv_mul_kronecker {m m'} (A : Matrix n' m' E) (B : Matrix m n₁ E) :
   (V'.hom T).x⁻¹.1 * (A ⊗ₖ Bᵀ).map toAdele =
   (T.x⁻¹.1 * A.map toAdele) ⊗ₖ (B.map toAdele * V'.x.1)ᵀ := by simp [hom, map_kronecker]
-noncomputable instance Space.instInvertibleMatrixJ : Invertible V.J := V.isUnit_J.invertible
+instance Space.instInvertibleMatrixJ : Invertible V.J := V.isUnit_J.invertible
 @[simp] lemma vecToMat_matToVec x : @vecToMat m m' R (matToVec x) = x := rfl
 @[simp] lemma matToVec_vecToMat y : @matToVec m m' R (vecToMat y) = y := rfl
 @[simp] lemma matToVec_add [Add R] x y : @matToVec m m' R (x + y) = matToVec x + matToVec y := rfl
@@ -88,7 +89,7 @@ lemma Space.vecAtPoint_hom x : (S.hom T).vecAtPoint (matToVec x) = matToVec (T.r
   kronecker_mulVec_eq_matToVec ..
 lemma G.onHom_mem_Gamma {h} : g ∈ S.Γ → h ∈ T.Γ → onHom (g, h) ∈ (S.hom T).Γ := by
   rw [← inv_mem_iff]
-  simp_all [↓mem_Γ_iff_range, Space.hom, mul_assoc, mul_mem]
+  simp_all [↓mem_Γ_iff_range, hom, mul_assoc, mul_mem]
 @[simp] lemma pairChar_apply : pairChar a b p = a.1 p.2.det * (b.1 p.1.det : ℂ)⁻¹ := mul_comm ..
 @[simp] lemma AutChar.apply_det_ratEmbed γ :
     a.1 (S.ratEmbed γ).det = 1 := a.2 _ ⟨_, (map_det ..).trans (det_units_conj ..).symm⟩
@@ -111,7 +112,7 @@ lemma pairTheta_mul f p q : pairTheta S T a b f (p * q) =
 end
 attribute [local simp] AutChar.baseChange_apply_coe_toFun AutChar.spaceChar Space.conjTranspose_J
   Space.hom_J Space.map_J Space.map_J_inv
-noncomputable def Space.dualFrame : GL n (𝔸 E) := by
+def Space.dualFrame : GL n (𝔸 E) := by
   use S.x⁻¹.1ᴴ * stdForm E s, stdForm E s * S.xᴴ <;> simp [conjTranspose_nonsing_inv]
 seal CStarMatrix
 variable {n₀ p : Type} [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} {V : Space E n s}
@@ -121,10 +122,10 @@ lemma Space.varrho_pairWeil (T : Space E n₀ s₀) (a b : AutChar E) q x f :
   ϱ _ x (pairWeil V T a b q f) = pairWeil V T a b q
   (ϱ _ (matToVec (q.2⁻¹.mat * vecToMat x * q.1.mat)) f) := by simp [pairWeil, ω_ϱ, ↓mat_onHom, mat]
 namespace Space.Splitting
-noncomputable def homSource
+def homSource
     : (V.hom T).Splitting (V₀.hom T) (n' × p) := by use T.J⁻¹ ⊗ₖ (D.kᴴ * V.J)ᵀ, 1 ⊗ₖ (D.lᴴ * V.J)ᵀ,
       1 ⊗ₖ (V₀.J⁻¹ * D.iᴴ * V.J)ᵀ <;> (try rw [← conjTranspose_inj]) <;> cases D <;> simp_all; ring
-noncomputable def homTarget : (T.hom V).Splitting (T.hom V₀) (p × n') := by
+def homTarget : (T.hom V).Splitting (T.hom V₀) (p × n') := by
   use D.k ⊗ₖ T.Jᵀ, D.l ⊗ₖ 1, D.i ⊗ₖ 1 <;> simp [D.card_eq]; ring
 lemma symm_homSource_zeroTerm_eq_integral f : (D.symm.homSource T).zeroTerm f = ∫ x, (D.homSource
   T).mixedTerm x f := by set D := D.homSource T; ext y; erw [D.symm.zeroTerm_congr, ← (_ ∘L
@@ -154,7 +155,7 @@ variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → �
   [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀}
   (D : V.Splitting V₀ p) (T : Space E n' s') (a b : AutChar E) (g : G E s) (g₀ : G E s₀)
   (m : GL p _) (hk : D.ActsOnFrame g m.1) (hi : D.iCoord * (g.mat * D.iAdelic) = mat (s := s₀) g₀)
-noncomputable def sourceTerm x := (D.homSource T).zeroTerm ∘L ϱ _ (matToVec (x * D.kCoord))
+def sourceTerm x := (D.homSource T).zeroTerm ∘L ϱ _ (matToVec (x * D.kCoord))
 attribute [local simp] homSource_iAdelic homSource_kAdelic homSource_lAdelic homTarget_iAdelic
   homTarget_kAdelic levi mixedTerm sourceTerm varrho_pairWeil υ_star mul_pow smul_smul chiAdelic
 lemma sourceTerm_eq_mixedTerm x : D.sourceTerm T (T.x⁻¹.1 * x) =

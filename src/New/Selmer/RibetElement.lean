@@ -68,7 +68,7 @@ lemma sum_blockLoss_le (hc : IsApt V c ϑ) {τ τ' S R} {R' : Y → _} (hT : IsR
     ((hu v π).1 ..).trans_ne (by simpa))) (Option.rec (H v ▸ inClass_of_isLatticeIn v hT.1 hT Y).1
     fun c _ _ ↦ by rw [hasJumps_of_cyclotomicGp_zpow _ (tateTwist_smul _), finrank_pi]; simp!)
     (finrank_pi _) i (S ..)]
-  simp! [L, (he _).index_eq_card_range, ← sum_mul]; simp_rw [Finset.card_eq_sum_ones]; norm_cast
+  simp! [L, (he _).index_eq_card_range, ← sum_mul]; simp_rw [card_eq_sum_ones]; norm_cast
   grw [sum_complexEmbOf_le, hT.t_le.trans (le_mul_of_one_le_left' hT.rank_mem.1)]
   have := D.t_odd.pos.ne'
   simp [Embeddings.card, finrank_eq_two_mul_card_infinitePlace, field]; linarith

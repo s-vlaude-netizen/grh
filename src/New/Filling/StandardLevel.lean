@@ -1,12 +1,13 @@
 import New.Filling.EichlerFlag
 import New.RealPlace.WeightPlancherel
 import Lib.Adelic.Adeles.FinitePlaceDensity
+noncomputable section
 open Filter Fintype Level MatMul Matrix MeasureTheory NNReal Place Pointwise SemilocalField Sum
   Topology MeasureTheory.Measure
 attribute [local simp] HyperbolicBasis.floorBasis Finset.mul_sum IsIntMatrix mul_mem
   IntegralPlace.data_mem flatChart IsStarStable.star_mem Size.HasMatSize Size.vecsOfSize
   ascConv funext_iff inclMatrix intVectors ite_mem mul_add mul_assoc sub_mem sum_mem
-noncomputable def tailVector {A : Type} {𝔰} [CommRing A] [StarRing A] (π : Aˣ) t x :=
+def tailVector {A : Type} {𝔰} [CommRing A] [StarRing A] (π : Aˣ) t x :=
   (besselLatticeBasis 𝔰 π)⁻¹.1 *ᵥ (0 ⊕ᵥ ((x ⊕ᵥ fun _ ↦ -(π * star π)⁻¹ * t) ⊕ᵥ 0))
 variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A]
   [Fintype ι] {m : ℕ} {π : Aˣ} {N : A} [P : Place A] {t : A} {x : 𝔰.κ → A}
@@ -43,7 +44,7 @@ lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram
 attribute [-simp] splitGram_eq_ite_oppositeIndex
 variable {A : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] {T :
   𝔰.Form A} [IsHermUnit T.splitGram] (F : Level ι T m)
-noncomputable abbrev Level.congGroup := unitaryLevel O F.g T.splitGram
+abbrev Level.congGroup := unitaryLevel O F.g T.splitGram
 structure IntegralPlace.IsLatticeLevel where
   integral_data : IsUnimodular R T.splitGram ∧ IsIntMatrix R F.basisMatrix ∧ F.g.1 ∈ R ∧
     star F.g.1 = F.g
@@ -105,7 +106,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N)
     ?_ ?_) <;> simp (maxDischargeDepth := 19) [-sum_sum_type, entrywise, vecMulVec_apply, add_mem,
     vecMul, x, u.splitGram.isIntMatrix _, F, hE _, J, y _, a.out, *]
 namespace IntegralPlace.IsStdLevel
-@[simp] noncomputable def gauge (α : Aˣ := 1) (hα : α.1 ∈ R := by simp)
+@[simp] def gauge (α : Aˣ := 1) (hα : α.1 ∈ R := by simp)
     (sα : star α.1 = α := by simp [*] <;> ring) : Gauge F := by
   have l := by simpa using ENNReal.div_le_div_left (md_le_one α hα) 2
   obtain ⟨J, c, _, G, o⟩ := h.integral_data.1.isIntMatrix, le_two_of_pow_le_ofReal h.zeta_rank.1,

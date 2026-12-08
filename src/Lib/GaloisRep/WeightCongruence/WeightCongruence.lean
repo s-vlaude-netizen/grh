@@ -86,7 +86,7 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] {l} [Fact l.Prime] [Padic
   continuous_pi fun _ ↦
   (continuous_adeleExtension _).generalLinearGroup_map.continuousOn.domRestrict⟩ : Gf E n →ₜ* _)
 def padicModel M := (⟨⟨fun f x ↦ (M *ᵥ weylRep κ'.1 κ'.2 (padicComponents x.1)⁻¹ *ᵥ ιℓ ∘ f x.1)
-  x.2, by aesop⟩, by simp [_root_.funext_iff, entrywise, Finset.mul_sum, mul_left_comm]⟩ :
+  x.2, by aesop⟩, by simp [_root_.funext_iff, entrywise, mul_sum, mul_left_comm]⟩ :
   (Gf E n → _) →ₛₗ[toRingHom ιℓ] _ × WeylIndex n κ.1 → _)
 lemma padicComponents_embFin γ x : ιℓ ∘ (stdSpace E n).weightRep κ.1 κ.2 γ x =
   weylRep _ κ.2 (padicComponents (stdEmbFin γ)) *ᵥ ιℓ ∘ x := by
@@ -117,13 +117,13 @@ lemma norm_coeff_le_of_mul_monic {D R : (PadicAlgCl ℓ)[X]} {η} (hR : R.Monic)
 lemma Attached.tendsto_charpoly_coeff [PadicIso ℓ] (h : Attached P ρ j) x i :
   Tendsto (ιℓ <| P ·.w |>.coeff i) (mostFrobeniiAt E (j x)) (𝓝 ((ρ x).1.charpoly.coeff i)) :=
   nhds_basis_closedBall.tendsto_right_iff.2 fun η
-  p ↦ mem_inf_of_inter (h.2.2.2 η p) (Filter.map_comap_le
-  (h.2.2.1.image_mem_nhds ((((MvPolynomial.continuous_eval _).comp (h.rec (by fun_prop))).congr fun
+  p ↦ mem_inf_of_inter (h.2.2.2 η p) (map_comap_le
+  (h.2.2.1.image_mem_nhds ((((continuous_eval _).comp (h.rec (by fun_prop))).congr fun
   x ↦ charpoly.univ_coeff_eval₂Hom n _ (ρ x).1.uncurry i).tendsto x (closedBall_mem_nhds _ p))))
   fun y ⟨b, z, u, v⟩ ↦ closedBall_eq_of_mem u ▸ by simpa [dist_eq_norm'] using! b _ v i
 lemma Attached.trace_eq [PadicIso ℓ] {G} [Group G] [TopologicalSpace G] {j'} {σ : G →* GL n
     _} (h : Attached P ρ j) (h' : Attached P σ j') x {y} (e : j x = j' y) : (ρ x).1.trace =
-  (σ y).1.trace := by simp [Polynomial.ext (tendsto_nhds_unique (h.tendsto_charpoly_coeff ..) <|
+  (σ y).1.trace := by simp [ext (tendsto_nhds_unique (h.tendsto_charpoly_coeff ..) <|
   e ▸ h'.tendsto_charpoly_coeff y ·), trace_eq_sum_roots_charpoly]
 open NumberField IsCMField Kronecker Set RingHom
 variable {E : Type} [Field E] [CMType E] {N} {l : _} [Fact l.Prime] [PadicIso l] (κ : _) (w :
@@ -131,13 +131,13 @@ variable {E : Type} [Field E] [CMType E] {N} {l : _} [Fact l.Prime] [PadicIso l]
 def InducesPlacePair v := let u := placeOfEmb (weightEmbedding ιℓ.toRingHom v); u = star w ∨ u = w
 lemma inducesPlacePair_mk σ (h : inducedPrime σ = w) : InducesPlacePair w (.mk σ) :=
   h ▸ .imp (by erw [placeOfEmb_comp_star, ·])
-  (by erw [weightEmbedding, RingHom.comp_assoc, ← isConj_complexConj]; aesop) (Φ_eq_or σ)
+  (by erw [weightEmbedding, comp_assoc, ← isConj_complexConj]; aesop) (Φ_eq_or σ)
 lemma padicComponents_atSplit {τ} (h : ↑l ∈ w.1 → ¬InducesPlacePair w τ) :
   padicComponents (atSplit hw g) τ = 1 := by
   rw [padicComponents_toFun, atPlace_atSplit_of_ne] <;> aesop (add simp InducesPlacePair)
 lemma InducesPlacePair.atPlace_eq_one {v g} (h : InducesPlacePair w v) (e :
   padicComponents (n := Fin N) g v = 1) : g.atPlace w = 1 :=
-  have := (map_eq_one_iff _ (Units.map_injective (Matrix.map_injective (RingHom.injective _)))).1 e
+  have := (map_eq_one_iff _ (map_injective (Matrix.map_injective (RingHom.injective _)))).1 e
   h.rec (Gf.atPlace_star_eq_one_iff.1 <| · ▸ this) (· ▸ this)
 lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a = -1) ∧ ∃ T :
   _ →ₗ[PadicAlgCl l] _ → _, (∀ φ r, (∀ z, ‖φ z‖ ≤ r) → ∀ z, ‖T φ z‖ ≤ r) ∧
@@ -147,7 +147,7 @@ lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a =
   let s U : Gf E (Fin N) := atSplit hw (transposeGL (basicCosetRep U))
   let Y := Option.elim' 1 fun (U, a, b) ↦ weylRep κ.1 κ.2 (padicComponents (s U)) a b
   have ⟨y, hT⟩ := Finite.exists_max (‖Y ·‖)
-  have := (Units.norm_pos 1).trans_le (hT none)
+  have := (norm_pos 1).trans_le (hT none)
   ⟨-(Y y)⁻¹, by aesop, by cases y <;> aesop (add simp [weylRep, padicComponents_atSplit]),
     (_ : ℤ) • -(Y y)⁻¹ • ∑ U ∈ _, .pi fun (g, i) ↦ ∑ b, Y (U, i, b) • .proj (g * s U, b),
     fun φ r H z ↦ (IsUltrametricDist.norm_zsmul_le ..).trans (by
@@ -180,7 +180,7 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
   have a c g γ : R c (@q c g γ) *ᵥ Φ c (q γ) = (padicModel _ κ 1 f ⟨g, ·⟩) := by
     simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.2.2 · g), padicComponents_embFin,
       ← (weylRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]
-  convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ Submodule.smul_mem _ (s c
+  convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ smul_mem _ (s c
     c).card.cast⁻¹ (sum_mem (t := .univ) fun y _ ↦ (?_ : L c y (Φ c · y) ∈ uniformClosure D))) c.out
   simp [L, s, ↓(A ..).choose_spec.2, dotProduct, sum_comm, ← mulVec_apply_eq_sum, *, -mem_classAut,
     -MonoidHom.coe_range, _root_.funext_iff, HasFiniteType.finite_aut, DoubleCoset.out_eq',
@@ -199,8 +199,8 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
   let e {α} := Equiv.piEquivPiSubtypeProd (· ∈ T) α
   have H μ {p} (h : e μ = p) : ∃ σ : _ ≃ _, ∀ η (z : type_of% (padicComponents c)), weylRep μ η z =
       (weylRep p.1 (e η).1 (z ·) ⊗ₖ weylRep p.2 (e η).2 (z ·)).submatrix σ σ := h ▸ ⟨e, by
-    simp [← Matrix.ext_iff, weylRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ :=
-      μ), ← Fintype.prod_subtype_mul_prod_subtype (· ∈ T), mul_smul_mul_comm]; tauto⟩
+    simp [← ext_iff, weylRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ :=
+      μ), ← prod_subtype_mul_prod_subtype (· ∈ T), mul_smul_mul_comm]; tauto⟩
   obtain ⟨⟨ρ, G⟩, σ, H⟩ := H _ (e.apply_symm_apply (a, (e κ.1).2)), H κ.1 rfl
   let M := (vecMulVec (col 1 (σ y).1) β ⊗ₖ 1).submatrix σ ρ
   convert ← hD (_, e.symm (b, (e κ.2).2)) _ (deltaForm (o := ⟨n⟩) _ _ _ c (ιℓ.symm ∘ ((replicateCol

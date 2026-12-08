@@ -35,8 +35,8 @@ lemma HasCompactSupport.integrable (k : HasCompactSupport f) (c : Continuous f :
     Integrable f ν := c.integrable_of_hasCompactSupport k
 lemma integrable_of_compactSpace [CompactSpace X] (c : Continuous f := by
   fun_prop (disch := simp)) : Integrable f ν := HasCompactSupport.integrable (.of_compactSpace _) c
-scoped[MatMul] attribute [simp] Matrix.mul_assoc Matrix.mul_add Matrix.add_mul Matrix.sub_mul
-  Matrix.mul_sub
+scoped[MatMul] attribute [simp] mul_assoc mul_add add_mul sub_mul
+  mul_sub
 variable {m n R S : Type*}
 section
 variable [Countable m] [Countable n] [Monoid R] [TopologicalSpace R] [ContinuousMul R]
@@ -60,7 +60,7 @@ lemma mul_inclMatrix {l} (M : Matrix l n R) (u : m → n) : M * inclMatrix R u =
   mul_submatrix_one 1 ..
 lemma signMatrix_mul_self : signMatrix ε * signMatrix ε = 1 := by simp [signMatrix, ← Int.cast_mul]
 def diagGL : (n → Rˣ) →* GL n R :=
-  (Units.map (diagonalRingHom n R).1).comp MulEquiv.piUnits.symm.toMonoidHom
+  (map (diagonalRingHom n R).1).comp MulEquiv.piUnits.symm.toMonoidHom
 @[simp] lemma coe_diagGL (t : n → Rˣ) : (diagGL t).1 = diagonal fun i ↦ ↑(t i) := rfl
 @[simps] def transposeGL (g : GL n R) : GL n R := by use gᵀ, g⁻¹.1ᵀ <;> simp [← transpose_mul]
 @[simps] def transvectionGL {i j : n} (h : i ≠ j) (a : R) : GL n R := by
@@ -107,7 +107,7 @@ lemma form_mulVec_mulVec x y : star (g *ᵥ x) ⬝ᵥ J *ᵥ g *ᵥ y = star x �
   simp [star_mulVec, ↓dotProduct_mulVec, mem_U.1]
 @[simps! coe_val] def of (hJ : IsUnit J) M (h : Mᴴ * J * M = J) : U J :=
   ⟨(isUnit_of_mul_isUnit_right (h ▸ hJ)).unit, h⟩
-def map {J J'} (h : Matrix.map J f = J' := by simp) : U (n := n) J →* U J' := .codRestrict
+def map {J J'} (h : map J f = J' := by simp) : U (n := n) J →* U J' := .codRestrict
   ((GeneralLinearGroup.map f).comp (U J).subtype) _ fun g ↦
   h ▸ by erw [mem_U, ← map_conjTranspose_mul_mul f hf, g.2]
 variable {f}
@@ -188,7 +188,7 @@ variable {M} [Monoid M] {R n : _} [CommRing R] [Fintype n] [StarRing R] {G} [Gro
   G}
 @[local simp] def twistedNorm (τ : M → M) p δ := ((List.range p).map (τ^[·] δ)).prod
 def IsTameAtLevel (σ : R →+* R) p m := σ m = m ∧ (∃ e, m ∣ ∑ i ∈ .range p, (σ ^ i) e - 1)
-    ∧ σ ^ p = 1 ∧ 0 < p ∧ ∀ i ∈ Set.Ioo 0 p, ∀ P [Ideal.IsPrime P], (∀ x, (σ ^ i) x - x ∈ P) → m ∈ P
+    ∧ σ ^ p = 1 ∧ 0 < p ∧ ∀ i ∈ Ioo 0 p, ∀ P [Ideal.IsPrime P], (∀ x, (σ ^ i) x - x ∈ P) → m ∈ P
 def IsProfiniteRing R [CommRing R] := ∀ x : ℕ → R, ∃! L, ∀ M ≠ 0, ∀ᶠ N in .hyperfilter ℕ,
   M.cast ∣ x N - L
 abbrev U.mapEnd {σ} hσ := (map σ hσ : Monoid.End (U (1 : Matrix n n R)))
@@ -208,6 +208,6 @@ lemma isValuationPair_valuationSubring {F} [Field F] (O : ValuationSubring F) :
 lemma IsValuationPair.top : IsValuationPair R →
   @IsValuationPair R _ ⊤ := by simp_all [Subtype.ext_iff, IsValuationPair]
 attribute [local simp] add_mul mul_add smul_smul mul_sub sub_mul
-def cutGL : GL n A →* GL n A := Units.map ⟨⟨(e • · + (1 - e) • 1), by simp⟩, by simp [he.eq]⟩
+def cutGL : GL n A →* GL n A := map ⟨⟨(e • · + (1 - e) • 1), by simp⟩, by simp [he.eq]⟩
 def U.cutAt [StarRing A] (hs : star e = e) := ((cutGL (n := n) he).comp (U 1).subtype).codRestrict
   (U 1) (by simp_all [mem_U, cutGL, he.eq])

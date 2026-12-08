@@ -7,7 +7,7 @@ open AddCommGrpCat CategoryTheory FreeAbelianGroup Ideal NeZero Polynomial Total
   Abelian
 set_option backward.isDefEq.respectTransparency false
 variable {C} [Category C] {A} [CommRing A] (g : C ⥤ TestOver A)
-abbrev kummerSeq := kerComplex (M := .mk (AddCommGrpCat.of <| ℚ →+ (ringOf g ⋙ Gm) ·) fun f ↦ ofHom
+abbrev kummerSeq := kerComplex (M := .mk (of <| ℚ →+ (ringOf g ⋙ Gm) ·) fun f ↦ ofHom
     (.compHom ((_ ⋙ Gm).map f).hom)) (G := _ ⋙ Gm) {app _ := ofHom (.eval 1)}
 abbrev tateModule := (kummerSeq g).X₁
 instance : HasFlatValues (tateModule g) :=
@@ -42,7 +42,7 @@ lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZaris
     let x := (restrictRootsOfUnity ψ ℓ).toAdditive.comp (.mk' (fun t ↦ ⟨(t.1 (1 / ℓ)).1,
       congr($(congr($(D t) 1).trans t.2).1)⟩) (by tauto))
     let φ := ψ.comp (algebraMap A (g c).1)
-    rcases NeZero.mk (map_natCast φ ℓ ▸ (u.3.map φ).ne_zero),
+    rcases mk (map_natCast φ ℓ ▸ (u.3.map φ).ne_zero),
       (IsTest.exists_valuationSubring_atPrime (by exact (g d).2) m).1
     have h : IsPrimitiveRoot (x ε).1 ℓ := .coe_units_iff.1 (isRoot_cyclotomic_iff.1 (by
       simpa only [ε, tateGen, freeAb.desc_of] using
@@ -63,7 +63,7 @@ def TorsionCoeff.tateAction (M : TorsionCoeff g) :=
 variable {C'} [Category C'] (K : TorsionCoeff g) (φ : C' ⥤ C) (M' : TorsionCoeff (φ ⋙ g)) (T :
   TotalH (φ ⋙ K.F) M'.F) [HasFlatValues F]
 lemma TorsionCoeff.tateGen_comp_tateAction y : pullbackAlong (tensorPoint (tateGen g) S') (.comp
-  (.map _ y) K.tateAction.toTotalH) = y := by erw [← TotalH.comp_assoc_of_sq (y.naturality _),
+  (.map _ y) K.tateAction.toTotalH) = y := by erw [← comp_assoc_of_sq (y.naturality _),
   y.map_id, homClass_comp_of, Function.surjInv_eq (f := H.map ..), y.comp_id]
 lemma TorsionCoeff.tateAction_comm : mapThenComp (restrictAlong φ) T K.tateAction.toTotalH =
   .comp (.map _ T) M'.tateAction.toTotalH := (isCohomEquiv_tateGen (S' := φ ⋙ _)
@@ -117,7 +117,7 @@ lemma projLine.smul_unimodularRow_inj {q q'} {a b : Bˣ} (h : a.1 • @unimodula
   b.1 • unimodularRow q') : a = b ∧ q = q' := by
   simp [unimodularRow] at h
   grind [Units.ext, @ULift.ext _ q q' (Quotient.out_equiv_out.1 (a.mul_right_inj.1 (by grind)))]
-def projLine.rowUnit := @FreeAbelianGroup.lift _ (Gm B') _ fun q :
+def projLine.rowUnit := @lift _ (Gm B') _ fun q :
     projLine B ↦ ⟨(exists_unit_smul_unimodularRow (q.1.out.map f f)).choose⟩
 lemma projLine.unimodularRow_map : (unimodularRow q).map f f = (rowUnit f (.of q)).1.toMul.1 •
   unimodularRow (projLine.map f q) := by erw [lift_apply_of, ← congr(projLine.map f
@@ -152,7 +152,7 @@ def etaHomClass := TorsionCoeff.etaTensor.1 C g
 variable {g : C ⥤ TestOver A} {Y : C ⥤ Type 1} (M : TorsionCoeff g)
 abbrev freeAbSectionMap (q : Y.sections) := freeAb.map (sectionMap q)
 lemma map_restrictAlong_etaClass {C C'} [Category C] [Category C'] {A} [CommRing A] {g :
-  C ⥤ TestOver A} (φ : C' ⥤ C) : TotalH.map (restrictAlong φ) (etaClass g).toTotalH =
+  C ⥤ TestOver A} (φ : C' ⥤ C) : map (restrictAlong φ) (etaClass g).toTotalH =
   (etaClass (φ ⋙ g)).toTotalH := by simp -dsimp [etaClass]; rfl
 lemma map_etaClass_eq_zero_of_coboundary (b : freeAb Y ⟶ _) (u : ∀ _ _, _) (h : ∀ c d f x,
   (_ ⋙ Gm).map f (u c x) = (projLine.cocycle g).component f (b c (.of x)) + u d (Y.map f x)) :

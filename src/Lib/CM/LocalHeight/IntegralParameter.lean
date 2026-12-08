@@ -1,8 +1,9 @@
 import Lib.General.Algebra.AdicRingHomExt
 import Lib.General.Algebra.JetChainRule
+noncomputable section
 open Nat PowerSeries WithPiTopology
 variable {p : ℕ} [hp : Fact p.Prime] {σ} {c : ℂ_[p]} (a : MvPowerSeries σ ℂ_[p]) {n K : ℕ}
-noncomputable abbrev expSubst := (exp ℂ_[p]).subst a
+abbrev expSubst := (exp ℂ_[p]).subst a
 @[simp] lemma constantCoeff_subst_mv (ha : a.constantCoeff = 0) f : (subst a f).constantCoeff =
     constantCoeff f := by simp_all [constantCoeff_subst, finsum_eq_single _ 0]
 lemma expSubst_add {b} (ha : a.constantCoeff = 0) (hb : b.constantCoeff = 0) : expSubst (a + b) =
@@ -31,7 +32,7 @@ namespace CMLattice
     constantCoeff (taylorVia ι f) = ι (f 0) := congr(ι $constantCoeff_taylorAtZero)
 lemma derivative_taylorVia [CharZero K] f : d⁄dX (taylorVia ι f) = taylorVia ι (deriv f) := ext
     (by simp [coeff_derivative, iteratedDeriv_succ', factorial, field])
-attribute [local simp] CMLattice.derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
+attribute [local simp] derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
 lemma taylorAtZero_congr {f g} (h : ∀ z, z + C.t ∉ C.Λ → f z = g z) : taylorAtZero f =
   taylorAtZero g := congr(.mk ($(Set.EqOn.iteratedDeriv_of_isOpen h
   C.isClosed_lattice.1.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))
@@ -92,7 +93,7 @@ attribute [local simp] Asymptotics.IsBigO.add Asymptotics.IsBigO.const_mul_left
 variable [PrimeSevenModEight d] (C : CMLattice d) {p : ℕ} [Fact p.Prime] [PadicPlace p] (w)
 lemma CMLattice.norm_a₁_le_one : ‖ιₚ C.a₁‖ ≤ 1 := by
     simpa using Valued.integer.mem_iff.1 (add_mem (C.norm_disc_eq_one _).le (ofNat_mem _ 64))
-noncomputable abbrev CMLattice.naiveHeight := max ‖ιₚ (C.σ w)‖ ‖ιₚ (C.θ w)‖
+abbrev CMLattice.naiveHeight := max ‖ιₚ (C.σ w)‖ ‖ιₚ (C.θ w)‖
 lemma CMLattice.naiveHeight_spec : 0 < C.naiveHeight w ∧ C.naiveHeight (2 * w) =
   C.naiveHeight w ^ 4 ∧ ‖ιₚ (C.phiThetaCube w)‖ ≤ C.naiveHeight w ^ 3 := by
   obtain ⟨c, e, h⟩ : ∃ c ∈ [ιₚ (C.σ w), ιₚ (C.θ w)], C.naiveHeight w ≤ ‖c‖ := by grind
@@ -181,7 +182,7 @@ lemma IsSeriesGenerator.rescale_mem : rescale a T ∈ B → f ∈ B → rescale 
   simp_all; use fun u e g _ ↦ ⟨g.subst u, have := e ▸ constantCoeff_rescale
     by simp_all [constantCoeff, map, rescale_subst]⟩
 variable {d : ℕ} [PrimeSevenModEight d] (C : CMLattice d) [PadicPlace p]
-noncomputable def CMLattice.phiSeriesRing : Subring ℂ_[p]⟦X⟧ :=
+def CMLattice.phiSeriesRing : Subring ℂ_[p]⟦X⟧ :=
   ((substAlgHom (a := taylorVia ιₚ C.translatedWpDeriv) (by simp)).1.comp (@seriesToCp p ..)).range
 omit h
 omit [PrimeSevenModEight d] in

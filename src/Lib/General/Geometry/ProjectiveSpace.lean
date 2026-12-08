@@ -1,4 +1,5 @@
 import Lib.General.Geometry.PointFunctions
+noncomputable section
 open Int Localization Quotient AlgebraicGeometry CategoryTheory CommRingCat Finset PointFn
   HomogeneousLocalization LandsIn IsLocalization LineBundle MvPolynomial Ring Proj
   CategoryTheory.Limits MorphismProperty Limits.prod
@@ -48,8 +49,8 @@ lemma exists_eq_mul : ∃ c, ∀ i A t, LandsIn t (L.opens i) → s i A t =
   apply (exists_ofSection_glue (𝟙 _) L ((inverse <| u · · ·) * s) ..).imp <;> simp_all <;> grind
 end LineBundle.IsFrame
 def Pic X := @Quotient (Sigma (LineBundle X)) ⟨(·.2.IsIsomorphic ·.2), (.refl ·.2),
-  (flip LineBundle.IsIsomorphic.exists_isFrame (LineBundle.IsIsomorphic.refl _) <|
-  (LineBundle.IsIsomorphic.refl _).mul ⟨_, ·.choose_spec.inv⟩), (·.mul (.refl _) |>.exists_isFrame)⟩
+  (flip IsIsomorphic.exists_isFrame (IsIsomorphic.refl _) <|
+  (IsIsomorphic.refl _).mul ⟨_, ·.choose_spec.inv⟩), (·.mul (.refl _) |>.exists_isFrame)⟩
 def LineBundle.picClass : Pic X := ⟦⟨ι, K⟩⟧
 lemma LineBundle.picClass_eq_of_le (e : κ → ι) (hU : ∀ a, M.opens a ≤ L.opens (e a)) (h : ∀ a b A t,
   LandsIn t (M.opens a) → M.transition a b A t = L.transition (e a) (e b) A t) : L.picClass =
@@ -57,13 +58,13 @@ lemma LineBundle.picClass_eq_of_le (e : κ → ι) (hU : ∀ a, M.opens a ≤ L.
 instance : AddCommGroup (Pic X) := by apply @AddCommGroup.mk _ (@.ofRightAxioms _ ⟨.map₂ (⟨_,
   ·.2.mul ·.2⟩) fun _ _ h _ _ ↦ h.mul⟩ ⟨.map (⟨_, ·.2.inv⟩) fun _ _ ⟨_, h⟩ ↦ ⟨_, h.inv⟩⟩
   ⟨one.picClass⟩ ..) <;> (repeat rintro ⟨_, _⟩) <;> (first
-  | apply picClass_eq_of_le (by simp; bound) | refine sound ((LineBundle.IsIsomorphic.refl ‹_›).imp'
+  | apply picClass_eq_of_le (by simp; bound) | refine sound ((IsIsomorphic.refl ‹_›).imp'
     (· ∘ .fst) ?_)) <;> simp [inf_assoc] <;> grind
 lemma LineBundle.picClass_eq_iff : L.picClass = M.picClass ↔ L.IsIsomorphic M := eq
 @[simp] lemma LineBundle.picClass_mul : (L.mul M).picClass = L.picClass + M.picClass := rfl
 lemma LineBundle.exists_isFrame_of_picClass_eq_zero : L.picClass = 0 → Exists L.IsFrame :=
   (exact · |>.exists_isFrame ⟨1, by simp⟩)
-noncomputable def Pic.pull : Pic X →+ Pic Y := .mk'
+def Pic.pull : Pic X →+ Pic Y := .mk'
     (.map (⟨_, ·.2.pull p⟩) fun _ _ ⟨_, h⟩ ↦ ⟨_, h.pull p⟩) (by rintro ⟨⟩ ⟨⟩; rfl)
 @[simp] lemma Pic.pull_picClass : pull p K.picClass = (K.pull p).picClass := rfl
 lemma Pic.pull_comp c : pull (q ≫ p) c = pull q (pull p c) := c.out_eq ▸ rfl
@@ -78,15 +79,15 @@ lemma eval₂_mul_of_isHomogeneous {σ R S} [CommRing R] [CommRing S] {n a} (h :
 lemma ProjSpace.X_mem_homogeneousSubmodule {ι : Type} (i : ι) : .X i ∈ homogeneousSubmodule ι ℤ 1 :=
   isHomogeneous_X ..
 attribute [local instance] gradedAlgebra
-noncomputable abbrev ProjSpace ι := Proj (homogeneousSubmodule.{0} ι ℤ)
+abbrev ProjSpace ι := Proj (homogeneousSubmodule.{0} ι ℤ)
 variable {X ι A} (L : LineBundle X ι) (t : Spec A ⟶ X) (v : ι → A) (i j : ι) {L' M : LineBundle X ι}
-noncomputable abbrev ProjSpace.coordRatio := ofSection (awayToSection _ _
+abbrev ProjSpace.coordRatio := ofSection (awayToSection _ _
   (.isLocalizationElem (X_mem_homogeneousSubmodule i) (X_mem_homogeneousSubmodule j)))
 @[simp] lemma ProjSpace.coordRatio_mul (k : ι) t (h : LandsIn t (basicOpen _ (.X i) ⊓ basicOpen _
   (.X j))) : coordRatio i j A t * coordRatio j k A t = coordRatio i k A t := by
   simpa [← ofSection_map _ ⟨⟨⟨_⟩⟩⟩ h, ↓ofSection_eq h, ← map_mul] using congrArg _
     (Subtype.ext (by ext; exact mk_eq_mk_iff.2 (r_of_eq (by simp [mul_assoc]))))
-noncomputable def ProjSpace.hyperplaneBundle ι : LineBundle (ProjSpace ι) ι :=
+def ProjSpace.hyperplaneBundle ι : LineBundle (ProjSpace ι) ι :=
   .mk _ coordRatio (iSup_basicOpen_eq_top' _ _ (⟨1, X_mem_homogeneousSubmodule ·⟩)
   (by rw [← Algebra.adjoin_adjoin_of_tower ℤ]; simp)) (by simp [(isRegularOn_ofSection _).mono])
   fun i ↦ by simp_all [ofSection_eq, (by aesop :

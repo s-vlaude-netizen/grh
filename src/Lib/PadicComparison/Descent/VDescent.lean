@@ -91,7 +91,7 @@ lemma exists_maximal_tensorPush_ne_zero (hz : z ≠ 0) : ∃ m, Maximal (fun s �
       perfectRing_of_pow_surjective p_eq_zero_of_algebra_oFlat (·.ind
     (Prod.rec (P.2.forall.2 fun a ↦ Subtype.rec (P.2.forall.2 fun s ↦ (⟨.mk a ⟨s, ·.mono fun _ ↦
     (powMulEquiv ..).map_eq_one_iff.1⟩, mk_pow ..⟩)))))⟩, (algHom ..).comp (.pi ψ), fun q ↦
-    ((IsLocalizedModule.eq_zero_iff M (TensorProduct.mk _ _ _ 1)).1 (one_tmul_eq_zero_of_tensorPush
+    ((IsLocalizedModule.eq_zero_iff M (mk _ _ _ 1)).1 (one_tmul_eq_zero_of_tensorPush
     φ (tensorPush (pi ψ).toLinearMap z :) (tensorPush_comp.symm.trans q))).elim fun s hs ↦
     s.2.exists.elim fun t ht ↦ h0 t (by
     simpa [show (ψ t).toLinearMap = proj t ∘ₗ mulLeft S s.1 ∘ₗ (pi ψ).toLinearMap by ext; simp [ht]]

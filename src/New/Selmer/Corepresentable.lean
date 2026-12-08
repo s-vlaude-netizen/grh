@@ -1,4 +1,5 @@
 import Lib.ClassField.GaloisCohomology.TameCocycles
+noncomputable section
 open Fintype IsDiscreteValuationRing Module Multiplicative NonarchimedeanGroup QZ QuotientGroup Set
   Subgroup Submodule Matrix.Module
 variable (E) [Field E] [UnramCMField E] {E'} [Field E'] [UnramCMField E'] (S I' :
@@ -87,7 +88,7 @@ def evenClasses (O : CoeffRing ℓ) S ν e := {c ∈ selmerModule (tateTwist ℓ
   (∀ g, c (conjGal g) = c g) ∧ ∀ g ∈ shaLocalSet ℓ E 1, c g = 0}
 def IsNewPlaces (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) := ∀ j, w j ∉ placesDividing E ℓ ∧
   cycCharMod Ω (ℓ ^ ν) (φ j) = 1 ∧ ∃ A, ∃ h : IsPlaceOver A (w j), h.tameGenerator = τ j
-noncomputable abbrev withConjInv (k : J × _) := idOrConjInv k.2 (τ k.1)
+abbrev withConjInv (k : J × _) := idOrConjInv k.2 (τ k.1)
 structure IsPrimeTriangle (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) (a : Gal(Ω/E)) [LinearOrder J]
   [Fintype J] (t) (ty : J →o {e : Fin t // 0 < e.1}) (h c) where
   isNewPlaces : IsNewPlaces ν w τ φ
@@ -129,12 +130,12 @@ lemma IsNewPlaces.mem_selmerModule_of_tame_eq_zero {w : J → FinPlace E} {τ φ
 variable (ℓ : ℕ) [ThePrime ℓ] {E ι G O O' n σ : Type} [Field E] [UnramCMField E] [CommRing O]
   [CommRing O'] [Fintype n] [Fintype σ] [Monoid G] {q : ℕ} [NeZero q] (h : σ → G →* Multiplicative
   (ZMod q)) (y : σ → O) (hy : ∀ j, y j ^ q = 1) (S S₀ J : Finset (FinPlace E)) (l M : ℕ)
-@[grind] noncomputable def unionWithConj := S ∪ (J ∪ J.image star)
+@[grind] def unionWithConj := S ∪ (J ∪ J.image star)
 @[simps] def pointChar : G →* O := ⟨⟨fun g ↦ ∏ j, y j ^ (h j g).toAdd.val, by simp⟩, by
   simp [ZMod.val_add, ← pow_eq_pow_mod, *, pow_add]⟩
 def twistAtPoint (e : O' →+* O) (ρ : G → Matrix n n _) g :=
   (∏ j, y j ^ (h j g).toAdd.val) • (ρ g).map e
-noncomputable def reduceModPow (ρ : G →* Matrix n n O) :=
+def reduceModPow (ρ : G →* Matrix n n O) :=
   (algebraMap O (QuotSpan (l ^ M : O))).mapMatrix.1.comp ρ
 structure IsBalanced [PadicIntegerRing O ℓ] (ρ : Gal(Ω/E) →* Matrix n n O) (L γ β M) where
   isLocallyConstant : IsLocallyConstant (reduceModPow ℓ M ρ)

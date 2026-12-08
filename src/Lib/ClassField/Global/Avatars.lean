@@ -1,4 +1,5 @@
 import Lib.ClassField.Chebotarev.FrobeniusFilter
+noncomputable section
 open Function Nat Set QZChar Fact Fint NumberField Pi QZ QuotientGroup Subgroup DiscreteUnits
 variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K] (n : ℕ) [NeZero n]
   (S :
@@ -6,7 +7,7 @@ variable {Γ K : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K
 @[simp] lemma adeleNorm_adeleNorm [Algebra K M] [Algebra L M] [IsScalarTower K L M] :
     ∀ y, adeleNorm K L (adeleNorm L M y) = adeleNorm K M y :=
   denseRange_algebraMap_finAdele.eq (by simp [Algebra.norm_norm])
-noncomputable abbrev idelesPowAt := ⨅ v : S, (powMonoidHom n').range.comap (ideleAt v.1)
+abbrev idelesPowAt := ⨅ v : S, (powMonoidHom n').range.comap (ideleAt v.1)
 lemma index_range_pow_eq {Y} [CommGroup Y] {n t : ℕ} (h : let q := cokerKerIndex (n : Module.End ℤ
     (Additive Y)); q ≠ 0 ∧ q = t) : let f := @powMonoidHom Y _ n; f.range.index ≠ 0 ∧ f.range.index
     = t * .card f.ker := (div_ne_zero_iff.1 h.1).imp (by tauto) (mod_cast div_eq_iff · |>.1 h.2)
@@ -148,7 +149,7 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h :
     (closure_minimal ((Normal.quotient_commutative_iff_commutator_le.1
     (((expUnit.comp (kerLift _)).rangeRestrict.comp
     (map _ _ (.id _) (commutator_le_left U ⊤))).isMulCommutative_of_isCyclic_of_ker_le_center
-    (Quot.ind fun _ h ↦ (Subgroup.upperCentralSeriesStep_eq_comap_center _).le fun _ ↦
+    (Quot.ind fun _ h ↦ (upperCentralSeriesStep_eq_comap_center _).le fun _ ↦
     commutator_mem_commutator (expUnit_eq_one_iff.1 congr($h)) ⟨⟩))).trans (commutator_le.2 fun k h
     g _ ↦ let := ((MulSemiringAction.toAlgHom K Ω g⁻¹).restrictNormal (fixedFieldOf U)).toAlgebra
     (artinMap_surjective U ⟦⟨k, h⟩⟧).elim fun y hy ↦ by exact ⟨_ / MulAut.conjNormal g ⟨k, h⟩,
@@ -181,7 +182,7 @@ lemma exists_detecting_points_hom m (h : (idelesPowAt S m).index ≠ 0) : ∃ (�
     ⟨fun g ↦ eq_zero_of_forall_hom_eq_zero ?_, fun h ↦ funext fun g ↦
       eq_zero_of_forall_hom_eq_zero ?_⟩
   simpa using! (@H · (p g ^ n g) (ε.injective (by simp [p, ← mulSingle_pow]; aesop)))
-  simpa [h] using fun f ↦ (@H f (QuotientGroup.mk g / ∏ i, QuotientGroup.mk (p i) ^
+  simpa [h] using fun f ↦ (@H f (mk g / ∏ i, mk (p i) ^
     (ε g i).toAdd.valMinAbs) :) (ε.injective (by ext; simp [p, mulSingle, update]))
 lemma exists_avatar : ∃ av : AlgHeckeChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ, Continuous (av θ) ∧ ∀ x g,
   artinMap _ x = ⟦g⟧
@@ -194,7 +195,7 @@ lemma exists_avatar : ∃ av : AlgHeckeChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ,
     simp [Units.ext_iff, θ.2.2, inv_mul_cancel₀, Finset.prod_ne_zero_iff, zpow_ne_zero])
   use .mk' μ fun a b ↦ by ext; simp [(h _).2 _ _ (artinMap_surjective ..).choose_spec,
     zpow_add, field], by simpa [Units.ext_iff] using h
-noncomputable def AlgHeckeChar.avatar := exists_avatar (K' := K').choose
+def AlgHeckeChar.avatar := exists_avatar (K' := K').choose
 @[fun_prop] lemma AlgHeckeChar.continuous_avatar : Continuous (avatar θ) := by grind [avatar]
 lemma AlgHeckeChar.avatar_localArtin {A v} (h : IsPlaceOver A v) (hv : ↑p ∉ v.1 ∨ ∀ σ, inducedPrime
   σ = v → θ.1.2.toAdd σ = 0) {x g} (hg : localArtin Gal(Ω/K') A v x = ⟦g⟧) : (avatar θ g).1 =

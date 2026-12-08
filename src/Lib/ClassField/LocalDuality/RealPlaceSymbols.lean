@@ -83,7 +83,7 @@ lemma card_kummer_cocycles (n : ℕ) [NeZero n] : let c := .card (n :
   0 < c ∧ c = n ^ 2 * .card (_ ⧸ span {(n : valRingBelow k A)}) := by
   have s : Surjective (unitsModule Γ).coboundary := (hilbert90_unitsRep · |>.imp (by aesop))
   have ⟨a, b⟩ :=
-    cokerKerIndex_local_units h n (.symm (.ofBijective _ (DiscreteUnits.ofBase_bijective Γ)))
+    cokerKerIndex_local_units h n (.symm (.ofBijective _ (ofBase_bijective Γ)))
   have H := cokerKerIndex_mul_of_exact _ _ (Submodule.subtype_injective _) (by
     simp [Exact, Subtype.ext_iff, funext_iff]) s a
   erw [b, cokerKerIndex, cokerKerIndex, LinearMap.range_eq_top.2 (·.exists_nsmul out),
@@ -105,7 +105,7 @@ lemma IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [Top
   [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L :
   IsLocalGalois Γ k A] {π : kˣ} {F} (hF : IsLocalArtin Γ k A F) (h : IsUniformiser A π.1) : ∃ φ : Γ,
   IsFrob A (residueCard k A) φ ∧ F π = φ⁻¹ := L.frobenius_spec.1.elim fun φ f ↦
-  (QZChar.mem_of_forall_abelianLift (continuous_mk.isClosedMap _ isClosed_inertiaGroup) (H := .map
+  (mem_of_forall_abelianLift (continuous_mk.isClosedMap _ isClosed_inertiaGroup) (H := .map
   (mk' _) (inertiaGroup Γ A)) (φ⁻¹ / F π) fun _ _ ↦ Multiplicative.ext (L.isClassOfInv_classOfInv.1
   (by simp_all [IsLocalArtin, h.ordRat_eq_one, L.isClassOfInv_classOfInv.2
   _ _ _ f _ 1]))).rec fun _ e ↦ ⟨_, by simpa using f.mul_iff.2 e.1, by aesop⟩
@@ -201,10 +201,10 @@ lemma IsComplexConj.false_of_isTotallyComplex (h : IsComplexConj c) [t : IsTotal
     False := t.complexEmbedding_not_isReal _ (isReal_comp_algebraMap h.choose_spec)
 omit [TopologicalSpace Γ] in
 lemma IsComplexConj.cycCharMod_eq_neg_one (h : IsComplexConj c) {N} [NeZero N] :
-  _root_.cycCharMod Ω N c = -1 := h.rec fun j _ ↦ Units.ext
+  _root_.cycCharMod Ω N c = -1 := h.rec fun j _ ↦ ext
   (.trans (cycCharMod_eq_iff.2 fun ζ e ↦ left_inv_eq_right_inv (j.injective (by simp_all [conj_mul',
   ← map_pow, norm_eq_one_of_pow_eq_one _ (ne N)])) (e ▸ mul_pow_sub_one out _)) (by simp [pos]))
 omit [TopologicalSpace Γ] in
 lemma IsComplexConj.cycChar_eq_neg_one (h : IsComplexConj c) l [Fact (Nat.Prime l)] :
-  _root_.cycChar Ω l c = -1 := Units.ext (PadicInt.ext_of_toZModPow.1
+  _root_.cycChar Ω l c = -1 := ext (PadicInt.ext_of_toZModPow.1
   (by simpa [cycCharMod_prime_pow_eq, ← val_inj] using h.cycCharMod_eq_neg_one (N := l ^ ·)))

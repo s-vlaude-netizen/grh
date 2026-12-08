@@ -11,7 +11,7 @@ instance [IsPrecomplete I S] [Module.Finite S M] : IsPrecomplete I M :=
 lemma isHausdorff_of_injective_pi [IsHausdorff I F] {ι} (f : M →ₗ[S] ι → F) (h :
   Injective f := by simp) : IsHausdorff
   I M := of_injective_iff.1 fun _ _ e ↦ h <| funext fun i ↦ of_inj.1 <|
-  (map_of ..).symm.trans <| (congrArg (AdicCompletion.map I (.proj i ∘ₗ f)) e).trans (map_of ..)
+  (map_of ..).symm.trans <| (congrArg (map I (.proj i ∘ₗ f)) e).trans (map_of ..)
 lemma isAdicComplete_of_free [IsAdicComplete I S] [Free S M] [Module.Finite S M] : IsAdicComplete I
   M := {isHausdorff_of_injective_pi I _ (Free.chooseBasis ..).equivFun.injective with}
 lemma exists_adic_extension (g : F →ₗ[S] C) (h₁ : Surjective (mkQ (I • ⊤) ∘ₗ β)) (h₂ : ∀ n,
@@ -51,8 +51,8 @@ variable {X Y} {S : _} [AddCommGroup X] [AddCommGroup Y] [CommRing S] [Module S 
 lemma nsmulRange.map_mem (f : X →ₗ[S] Y) {n x} : x ∈ nsmulRange n X →
   f x ∈ nsmulRange n Y := by aesop
 lemma nsmulRange.mem_span_pow_smul_top_iff {p : ℕ} {k x} : x ∈ Ideal.span {(p : S)} ^ k • (⊤ :
-  Submodule S X) ↔ x ∈ nsmulRange (p ^ k) X := by simp [Ideal.span_singleton_pow,
-  Submodule.span_smul_eq, Submodule.mem_singleton_set_smul, ← Nat.cast_smul_eq_nsmul S, eq_comm]
+  Submodule S X) ↔ x ∈ nsmulRange (p ^ k) X := by simp [span_singleton_pow,
+  span_smul_eq, mem_singleton_set_smul, ← Nat.cast_smul_eq_nsmul S, eq_comm]
 end
 lemma free_finite_of_rank_le {S M : Type} [CommRing S] [Nontrivial S] [AddCommGroup M] [Module S M]
     {I : Ideal S} {p z} (hI : I = .span {p, z}) [I.IsMaximal] [IsAdicComplete I S] (H : IsHausdorff
@@ -133,13 +133,13 @@ instance : SMulDistribClass FrobGal Ainf Amax :=
 instance actBPlus : MulSemiringAction FrobGal BPlus := locAction _ (p : Amax) (by simp)
 instance : SMulDistribClass FrobGal Amax BPlus := smulDistribClass_of_tower (lift_eq _)
 instance : SMulDistribClass FrobGal Ainf BPlus := smulDistribClass_of_tower (lift_eq _)
-instance : Algebra ℚ_[p] BPlus := (IsLocalization.lift (g := algebraMap ℤ_[p] _) fun y : _⁰ ↦
+instance : Algebra ℚ_[p] BPlus := (lift (g := algebraMap ℤ_[p] _) fun y : _⁰ ↦
   PadicInt.unitCoeff_spec (coe_ne_zero y) ▸ by simp).toAlgebra
 instance : IsScalarTower ℤ_[p] ℚ_[p] BPlus := of_algHom ⟨_, lift_eq _⟩
 lemma associated_p_frobEnd_xi : Associated (p : Amax) ↑(frobEnd xi) := by
   rw [← add_eq_of_eq_sub' associated_p_xi_sub_teichmuller.choose_spec, map_add, algebraMap.coe_add,
     frobEnd_teichmuller, (p_pow_dvd_of_mem_pow
-    (pow_le_pow_right (Fact.out : 1 < p) (Ideal.pow_mem_pow ..))).choose_spec] <;>
+    (pow_le_pow_right (Fact.out : 1 < p) (pow_mem_pow ..))).choose_spec] <;>
     simp [sq, mul_assoc, ← mul_add, Witt.mem_span_pair_iff]
   exact ⟨(isUnit_of_dvd_sub (by simp) ⟨_, sub_eq_of_eq_add rfl⟩).unit, rfl⟩
 lemma isUnit_smul_of_dvd_mu {a} (h : a ∣ mu) : IsUnit (↑(m • a) : Bcris) := @FrobGal.smul_def .. ▸

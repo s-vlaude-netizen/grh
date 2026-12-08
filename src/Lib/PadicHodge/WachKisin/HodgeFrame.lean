@@ -215,6 +215,6 @@ lemma exists_hodge_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F)
     mul_mem hY (by simpa [updateCol_apply, ite_mem, one_apply] using! n ·),
     (hg.and (.all f)).mono (by simp_all [map_updateCol]), by
     simp [← mul_assoc]; ext _ l; by_cases l = i <;> simp [one_apply, zpow_add₀, *]
-    erw [mul_rotate', ← map_mul, ← w]; simp [← IsScalarTower.algebraMap_apply]; grind⟩ ⟨((hU.map
+    erw [mul_rotate', ← map_mul, ← w]; simp [← algebraMap_apply]; grind⟩ ⟨((hU.map
     detMonoidHom).ne_zero <| by simpa [← map_det, ← mapMatrix_apply, ·, *] using congr(det $e)), _,
     t.2.1, mul_comm tPeriod _ ▸ hd⟩

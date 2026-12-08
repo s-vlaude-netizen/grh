@@ -91,7 +91,7 @@ variable {n R : Type*} [Fintype n] [CommRing R]
 abbrev permGL : Perm n →* GL n R := permMatrixHom.toHomUnits
 lemma permGL_mem_intGL σ {O : Subring R} : permGL σ ∈ intGL n O := ⟨permGL σ, by aesop⟩
 lemma diagGL_mul_permGL (t : n → Rˣ) σ : diagGL t * permGL σ = permGL σ * diagGL (t ∘ σ) := by aesop
-attribute [local simp] Perm.inv_def BlockTriangular diagonal_apply Matrix.single transvection
+attribute [local simp] Perm.inv_def BlockTriangular diagonal_apply single transvection
   PEquiv.mul_toMatrix_toPEquiv PEquiv.toMatrix_mul_apply Units.val_inj mem_intGL_iff_det zero_lt_iff
 attribute [simp] Representation.inv_apply_eq_iff
 variable (σ : Perm n) {i j : n} (h : i ≠ j) {F : Type*} [Field F] [Valued F ℤᵐ⁰]

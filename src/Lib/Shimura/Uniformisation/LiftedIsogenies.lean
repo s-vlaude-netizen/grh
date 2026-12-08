@@ -138,16 +138,16 @@ lemma isLinear_and_pairing_eq_of_reduction : IsLinear f ∧ (∀ {T} y, y ≫ f 
     [← smul_sub] using (AgreeModEps.ringChar_smul_and_smul_eq_zero hq' (by simp [AgreeModEps,
     ← assoc, F, smul_comm c])).1))⟩, fun _ h _ _ t ↦ by simpa [← assoc, F, -map_smul] using t ≫= h,
     (pairing_eq_of_fpqc_cover ·.isGroupBaseChange.1 (ringChar k • 𝟙 _) f f _ _ fun T y z ↦ ?_)
-  let X := CategoryTheory.Over.mk (T.hom ≫ (specOver k _).hom)
+  let X := Over.mk (T.hom ≫ (specOver k _).hom)
   have U {x : ThetaObject Y _} y : _ • x.lineBundle.picClass.atPoint y =
     x.lineBundle.picClass.atPoint ((homMk _ (by
     rw [absFrobenius_comm 1 X (specOver ..), ← Category.id_comp (absFrobenius ..),
       comp_absFrobenius]
     simpa [X] using _ ≫= Spec.homEquiv.injective (by aesop (add simp CharP.cast_eq_zero))) :
-    CategoryTheory.Over.map (sqZeroReduction k k) (CategoryTheory.Over.mk
+    Over.map (sqZeroReduction k k) (Over.mk
     (X.hom ≫ specMap (frobPow (natCast_eq_zero_of_over_charP (𝟙 _)) 1))) ⟶ T) ≫ y) :=
     picClass_pull_absFrobenius 1 X (x.isProjEmbedding.1.pull _)
-  simp_all [(ThetaObject.hasClassLaws _).1.pairing_nsmul_left]
+  simp_all [(hasClassLaws _).1.pairing_nsmul_left]
   simp [Pic.pairing, smul_sub, U, ← AddMonObj.add_comp, ← assoc, (F _).2]
 lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ x₀ x₁) F [IsAdditive F] c
   (hF : hq.schemeMap ≫ F = (c * a) • hq₁.schemeMap) (h : ∀ S [CommRing S] [IsLocalRing S]
@@ -162,7 +162,7 @@ lemma exists_lift_of_kills_ker (ha : a ≠ 0) {x₁} (hq₁ : IsPullbackAlong _ 
     (of_isPullback hq.isGroupBaseChange.1.flip isSqZeroExt_fstHom.surjective).1)
     (@.of_comp _ _ _ hq.schemeMap.1 _ (e ▸ inferInstance)), epi_of_epi_left (a • 𝟙 x₀.groupScheme)
   refine (exists_factor_through_isogeny f F fun _ ↦ fun y g ↦ h _ y g ?_).imp fun _ ↦ .imp_right
-    (by simp [← hF, ← cancel_epi ((CategoryTheory.Over.map (sqZeroReduction k k)).map (a • 𝟙
+    (by simp [← hF, ← cancel_epi ((Over.map (sqZeroReduction k k)).map (a • 𝟙
     x₀.groupScheme)), ← assoc, (IsPullbackAlong.isGroupBaseChange _).2.2, smul_smul, ← ·, hf])
   choose S ι _ _ _ h₀ H using exists_finite_kernel_ring G.2
   obtain ⟨⟨z, rfl⟩, ⟨⟨γ⟩, ⟨o⟩⟩, _, ψ, b, w, -, ⟨e⟩⟩ :=

@@ -73,7 +73,7 @@ lemma RadicalInvariant.borderedCentreCoeff_radicalElt_mul (hf : IsAutFunction W 
   rw [← centreCoeff_radicalCentre_mul _ hf (fromBlocks (toAdele (2 * j : E)⁻¹ • z) 0 0 0),
     ← mul_assoc, ← borderedCentreCoeff, h (yᴴ * stdForm E
     (hypSigns p ⊕ᵥ s₂) * (A.iCoord - toAdele (2⁻¹ : E) • idemAdele S • y * A.lCoord))
-    (A.iAdelic * y * A.lCoord)] <;> simp [Splitting.radicalElt]
+    (A.iAdelic * y * A.lCoord)] <;> simp [radicalElt]
   match_scalars <;> grind
 include hD hf
 omit hf in

@@ -166,13 +166,13 @@ structure FullStructure where
     c • Ψ (Φ (coordSection h i))
 lemma IsPullbackAlong.baseHom_eq_comp [CommRing K] {φ : R →+* K} {x y : ThetaObject X _} (e :
   y.IsPullbackAlong (specMap φ) x) :
-  y.baseHom = φ.comp x.baseHom := by simp [ThetaObject.baseHom, ← e]
+  y.baseHom = φ.comp x.baseHom := by simp [baseHom, ← e]
 variable [IsLocalRing R] {φ : R →+* ℂ} {y y'} (h : IsPullbackAlong (specMap φ) y' y)
 lemma exists_tangent_log {b : ℤ} (hb : y.baseHom (D.β - b) = 0) : ∃ ω : ∀ ⦃C⦄ ⦃_ : Spec C ⟶ _⦄,
   (_ ⟶ y.groupScheme) → C, ∀ ⦃C C' ψ⦄ [@IsSqZeroExt C C' ψ] ⦃t⦄ ⦃x : .mk t ⟶ y.groupScheme⦄,
   IsInfinitesimal ψ x → (∀ c, ω (c • x) = preimage t (y.baseHom c) * ω x) ∧
   (ω x = 0 → (star D.β - b) • x = 0) ∧ (∀ ⦃x'⦄, IsInfinitesimal ψ x' → ω (x + x') =
-  ω x + ω x') ∧ ψ (ω x) = 0 ∧ ∀ ⦃D χ t'⦄ (a : .mk (t' : Spec D ⟶ _) ⟶ Over.mk t), a.left = Spec.map
+  ω x + ω x') ∧ ψ (ω x) = 0 ∧ ∀ ⦃D χ t'⦄ (a : .mk (t' : Spec D ⟶ _) ⟶ mk t), a.left = Spec.map
   χ → ω (a ≫ x) = χ (ω x) := let ⟨V, z, m, ⟨J, M⟩, Y, ξ, k, E⟩ := X.signature b y
   ⟨fun _ _ x ↦ tangentCoords z ((star D.β - b) • y.isGroupBaseChange.pointEquiv x) k,
     fun _ _ ψ _ t x h ↦ by

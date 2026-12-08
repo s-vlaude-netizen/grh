@@ -11,16 +11,16 @@ lemma HasProjEmbedding.pi {S ι W} [Finite.{1} ι] {A : ι → Over S} (i : W �
   exact ⟨i.w ▸ (LineBundle.isProjEmbedding_pi _ h (Limits.Pi.hom_ext _ _)).comp _⟩
 lemma PeriodMap.isSignedFrameFor {E} [Field E] [CMBase E] {V} [FinComplexSpace V] {D : PEL E}
     {g ℓ} (x : PeriodMap D g ℓ V) : IsSignedFrameFor g ℓ x.β := ⟨x.4, fun v ↦ by
-  have key a b := x.5 (Pi.single v ∘ b) ▸ x.7 _ (Pi.single v ∘ a)
+  have key a b := x.5 (single v ∘ b) ▸ x.7 _ (single v ∘ a)
   simp +contextual [polarisationForm, Fintype.sum_eq_single v, ← zero_def, ← smul_def,
     -smul_eq_mul, -mul_ite] at key
   suffices _ from .of_dotProduct_mulVec_pos this fun u _ ↦ ⟨by
-    simpa [riemannForm_swap, *, D.xi_im_pos_and_re_eq_zero] using x.8.1 (x.Q (Pi.single v ∘ u)) (by
+    simpa [riemannForm_swap, *, D.xi_im_pos_and_re_eq_zero] using x.8.1 (x.Q (single v ∘ u)) (by
     simp_all [funext_iff]), (this.im_star_dotProduct_mulVec_self u).symm⟩
   exact .ext fun i j ↦
     ext_inner_right ℝ fun c ↦ by simpa [-single_apply, ne_of_gt, D.xi_im_pos_and_re_eq_zero] using
     ((fun a b ↦ (key a b).symm.trans (.trans (by simpa [riemannForm_def, x.6] using (x.6
-    (Complex.I • _) (Complex.I • _))) (key b a))) (Pi.single j 1) (Pi.single i c))⟩
+    (Complex.I • _) (Complex.I • _))) (key b a))) (single j 1) (single i c))⟩
 open AddSubgroup Submodule Complex Function NumberField AddChar Set thetaSpace IsAppellHumbert PEL
 variable {E n} {v : Valuation ℂ NNReal} [Field E] [CMBase E] [Fintype.{0} n] (D : PEL E)
 def PEL.rescaledBeta := Nat.card D.T • D.β - ↑(Nat.card D.T / 2)
@@ -200,6 +200,6 @@ lemma thetaCoord_vector_ne_zero z : (x.thetaCoord · z) ≠ 0 :=
   ⟨_, _⟩ h ↦ by
   obtain ⟨c, _, H, ⟨⟩⟩ := (x.hasGoodReduction_trivial.pow 1).exists_eq_smul_normBall
     (pow (x.thetaCoord_mem_thetaSpace 0) _) (by simp [thetaCoord_ne_zero]) (by simpa)
-  have := (map_pow (mapHom (Pi.evalAlgHom _ _ z)) ..).le ⟨_,
+  have := (map_pow (mapHom (evalAlgHom _ _ z)) ..).le ⟨_,
     x.formSpan_eq_normBall x.hasGoodReduction_trivial .. ▸ H, rfl⟩
   simp_all [map_span, ← range_comp', bot_pow x.hasGoodReduction_trivial.4.ne_bot]

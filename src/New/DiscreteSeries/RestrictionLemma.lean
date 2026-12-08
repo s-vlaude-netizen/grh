@@ -37,7 +37,7 @@ lemma norm_poincare_period_sub_le {E n s} [Field E] [CMType E] [Fintype n] {V : 
   have H g := (hL g 1 one_pos (by simp [↓le_prod_opNorm])).1; use H 1
   choose y hy using
     (fun ⟨_, g, rfl⟩ ↦ ⟨g.1.1 *ᵥ (0 ⊕ᵥ 1), by simp [↓move_vecAtPoint, ↓← ratEmbed_mulVec_vecAtPoint,
-    funext_iff, Z, j, ↓sum_vecAtPoint, Space.vecAtPoint, signedSpace, entrywise]⟩ :
+    funext_iff, Z, j, ↓sum_vecAtPoint, vecAtPoint, signedSpace, entrywise]⟩ :
     ∀ γ : Z.Γ, ∃ y, ∀ k u, (Z.move u).vecAtPoint y = (u⁻¹ * γ * j k).mat *ᵥ Pi.single (.inr ()) 1)
   have ⟨C, hC, h1⟩ := (j.range.subgroupOf Z.Γ).exists_isComplement_left 1
   let W := {γ : C | ∃ k, (X γ k).2 ∈ principalLevel _ a}

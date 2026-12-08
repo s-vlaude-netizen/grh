@@ -32,7 +32,7 @@ lemma exists_residue_torsion_emb w : ∃ ρ : _ →ₗ[𝓞 E] _, (⇑ρ).Inject
     ← and_forall_ne w, ← v_uniformizer_inv_mul_le_one_iff]
   let p := (Algebra.linearMap (𝓞 E) (ResField w)).compLeft n
   have hk : (torsionClass ∘ₗ ((_ : 𝔸f E) • (Algebra.linearMap ..).compLeft n)).ker = p.ker :=
-    Submodule.ext (L <| algebraMap .. ∘ ·)
+    ext (L <| algebraMap .. ∘ ·)
   have hp : (⇑p).Surjective := (algebraMap_ResField_surjective w).comp_left
   let ρ := liftQ _ _ hk.ge ∘ₗ (p.quotKerEquivOfSurjective hp).symm.1
   have I := ρ.ker_eq_bot.1 (by simp [ρ, LinearMap.ker_comp, ker_liftQ, *])

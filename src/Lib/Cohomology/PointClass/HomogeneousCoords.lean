@@ -186,7 +186,7 @@ lemma IsUnimodCoords.exists_function_const [IsAlgClosed k] (f : _ ⟶ affineSpac
   algebraMap k A c := have := hξ.2.nonempty
   (IsAIC.mem_range_of_isIntegralElem (isIntegralElem_of_valuationSubring (x :=
     (f _ ξ).1 0) fun V hV ↦ by
-    choose i w hw using Finite.exists_max (V.valuation ∘ g)
+    choose i w hw using exists_max (V.valuation ∘ g)
     obtain ⟨y, -, rfl⟩ := hξ.exists_descend_of_injective (ofHom (Subalgebra.val ⟨_, hV⟩)) (by simp)
       (.trans (mul_comm ..) (funext hw))
     simpa using! Subtype.prop _)).imp fun c e ↦ fun h@⟨_, _, u⟩ hv ↦ by
