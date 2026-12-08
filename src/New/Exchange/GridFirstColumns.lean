@@ -86,7 +86,7 @@ lemma gridPeriod_eq_endPeriod Λ g : ∃ β, ∀ x, D'.gridPeriod Λ x le_rfl g 
         legDescents]; intros; erw [ofAlgForm_toAlgForm (W 0 hj)]⟩
     obtain ⟨⟨c, ih⟩, H, e⟩ := ih (by omega), U j
     refine (exists_lift_ofAlgForm_eq_smul (W j (by omega)) (W _ hj) H (c := 1 * P.jetScale D'.s)
-      (by simp)).imp' (· * c / P.vacuumScale D'.s ^ Fintype.card
+      (by simp)).imp' (· * c / P.vacuumScale D'.s ^ card
       (D'.EndIndex z j.succ × D'.EndIndex z j) / D'.levelIndex 1 z j.succ D'.m)
       fun _ u _ _ _ ↦ ((isEdgeFamily_grid id true rfl).isArrow_modDatum.1.coe_formLift _).trans ?_
     rw [ih, gridHarmonic, e]; repeat refine isStd_gridSpace.std_induction ?_

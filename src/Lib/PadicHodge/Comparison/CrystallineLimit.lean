@@ -214,7 +214,7 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
   have hker {k v} (h : Q' k v = 0) : Q v ∈ nsmulRange (p ^ k) _ ∧ ∀ i ≤ k, Q' i v = 0 := by
     obtain ⟨v, rfl⟩ := (lTensor_exact _ (exact_subtype_ker_map _) (S k) _).1 h
     exact v.inductionOn (fun a ⟨z, m⟩ ↦ have := by simpa [J, Sigma.forall] using m
-      ⟨nsmulRange.map_mem (TensorProduct.mk _ _ _ a) ((Basis.ofEquivFun F).sum_equivFun (q z) ▸
+      ⟨nsmulRange.map_mem (mk _ _ _ a) ((Basis.ofEquivFun F).sum_equivFun (q z) ▸
         mem_span_pow_smul_top_iff.1 (sum_mem
         fun i _ ↦ smul_mem_smul (@maximalIdeal_eq_span_p p _ ▸ K k (by simpa [hu,
         norm_le_of_nonempty, this] using (H k <| z * .single · 1)) _ rfl i ⟨⟩) ⟨⟩)), fun l e ↦ by
@@ -237,7 +237,7 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
   choose G N using fun k ↦ Filter.eventually_atTop.1 (.all (b k · |> c.eventually_sub_sum_mem <| k))
   let W := partialSups G
   have ⟨ω, hω⟩ := P.2 (∑ s ∈ W ·, c.b s ⊗ₜ[Λ] z s) @fun k _ e ↦ sub_mem_comm_iff.1
-    ((sum_sdiff_eq_sub (W.mono e)).subst (sum_mem fun s h ↦ nsmulRange.map_mem (TensorProduct.mk Λ A
+    ((sum_sdiff_eq_sub (W.mono e)).subst (sum_mem fun s h ↦ nsmulRange.map_mem (mk Λ A
     _ _) ((sub_sub_cancel _ (z s).1 ▸ sub_mem (nsmulRange.map_mem _ (sum_mem fun i _ ↦
     mem_span_pow_smul_top_iff.1 (smul_mem_smul (by
     simpa [Finsupp.single_apply, mem_sdiff.1 h] using c.coord_sub_mem_pow (f := (W k).sum (.single

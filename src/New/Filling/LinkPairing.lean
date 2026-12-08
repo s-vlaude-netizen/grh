@@ -21,7 +21,7 @@ lemma HasLevel.abs_norm_bordered_det (h :
   · let g := finSuccEquivLast.trans (r.symm.optionCongr.trans (optionEquivSumPUnit _))
     have d := M.det_reindex_self ((sumAssoc ..).symm.trans (((sumAssoc ..).sumCongr
       (.refl _)).trans (sumSumSumComm ..))) ▸ det_permute (sumComm ..) _
-    rw [(Matrix.ext (Sum.rec (Function.swap (Sum.rec ?_ fun _ _ ↦ by rfl)) ?_) : submatrix _ _ _ =
+    rw [(ext (Sum.rec (Function.swap (Sum.rec ?_ fun _ _ ↦ by rfl)) ?_) : submatrix _ _ _ =
       fromBlocks (reindex g g A) (of _) 0 (reindex g g Aᴴ))] at d
     · simpa [sq] using congr(|(Algebra.norm ℚ $d.symm : ℝ)|)
     all_goals simp +zetaDelta [splitGram, middleGram, frameGram, apply_ite star]; grind

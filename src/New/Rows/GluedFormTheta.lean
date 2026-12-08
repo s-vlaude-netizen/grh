@@ -1,6 +1,7 @@
 import New.Curve.KatzDivisibility
 import New.Columns.SizeEstimates
 import New.Rows.MemberKernels
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset _root_.Nat CMLattice ComplexConjugate Fintype IsUltrametricDist Matrix Modulus
   MvPowerSeries PadicInt Parameters Real Sum
@@ -123,10 +124,10 @@ structure DividedLattice {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] (O
 variable {E r n N m a} [Field E] [CMType E] [Fintype r] [Fintype n] [Fintype N] [Fintype m] [Fintype
   a] [WeilData E] {O : AuxPair E r n} {z} (V : DividedSplitting N m a O z) (s :
   Matrix a N O.chosenModulusSq.ResRing) (L : DividedLattice O)
-noncomputable def DividedLattice.reducedInverse := of fun a b ↦
+def DividedLattice.reducedInverse := of fun a b ↦
   O.chosenModulusSq.reduction ⟨_, L.integral a b⟩
-noncomputable def DividedLattice.weilScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.1
-                      (O.a.spaceChar (Fintype.card r)).1 δ / √(ideleAbs δ) ^ Fintype.card r
+def DividedLattice.weilScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.1
+                      (O.a.spaceChar (card r)).1 δ / √(ideleAbs δ) ^ card r
 section
 omit [WeilData E]
 lemma DividedLattice.reduceAt_conj_eq_one j (t : O.chosenModulusSq.reductionK₀ j = 1) : ∃ h, ∀ i,
@@ -164,14 +165,14 @@ lemma DividedLattice.exists_reducedInverse_eq (C G : Matrix n n (Ô E)) (h : C *
     e, mul_left_comm O.genIdele.1, ← mul_assoc (star _), mul_comm (star _),
     star_mem_Ô, O.genIntAdele.2, add_mem, mul_mem, sub_mem, ite_mem]
   split <;> simp [idem_apply] <;> grind [disjoint_places_star]
-noncomputable def DividedSplitting.stackOverGenScalar :=
+def DividedSplitting.stackOverGenScalar :=
   s.fromRows (V.genResidue • 1 : Matrix N N _)
 omit [Fintype a] in
 lemma rowFixingLevel_le_levelOf : rowFixingLevel _ (V.stackOverGenScalar s) V.fixedEmb ≤
   levelOf O.chosenPlace ⊥ := fun _ ⟨k, a, b⟩ ↦ ⟨k, funext fun l ↦
   Units.ext ((reductionK₀_map_modulusResidue ..).symm.trans ((V.genResidue_smul_eq_iff _ id).1
   (by simpa [DividedSplitting.stackOverGenScalar, inclMatrix] using congrArg toRows₂ a.2) l)), b⟩
-noncomputable def DividedSplitting.congruenceGroup := MulAction.stabilizer
+def DividedSplitting.congruenceGroup := MulAction.stabilizer
   (GL r O.chosenModulusSq.ResRing) (V.genResidue • 1 : Matrix r r O.chosenModulusSq.ResRing)
 omit [Fintype a] in
 lemma DividedSplitting.reduceAt_liftMod_congruenceGroup (Y : V.congruenceGroup) i : Kf.reduceAt
@@ -184,7 +185,7 @@ structure DividedSplitting.IsGlued where
     (x * Y.1.1).submatrix (V.ε ∘ inl) id = V.stackOverGenScalar s * inclMatrix _ V.fixedEmb) c 0
   exists_cols_eq_zero : ∃ K : GL N O.chosenModulusSq.ResRing, ∀ x, ∀ y ∉ univ.map V.dividedEmb,
     V.genResidue * (L.reducedInverse.submatrix id (V.ε ∘ inl) * K.1) x y = 0
-noncomputable def DividedSplitting.productForm h (y : WeylIndex N O.colsPlus → ℂ) :=
+def DividedSplitting.productForm h (y : WeylIndex N O.colsPlus → ℂ) :=
   pointForm (U.block V.ε h * L.γ) (fun _ ↦ inclMatrix_mulVecLin_injective O.incl _)
   (V.fixedEmb.trans (.trans .inl V.toEmbedding)) ∘ₗ cartanProduct V.ε 1 y
 omit [Fintype a] in

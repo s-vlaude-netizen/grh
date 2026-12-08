@@ -34,7 +34,7 @@ lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 
     (u _ ⟨conjForm_mem_forms (n (d.tameGen ^ k)) hl, (liftBaseChangeEquiv _).2 (Λ (d.tameGen ^ k)), by simp [Λ, E]⟩ _ hx))
 include hK
 lemma aeval_linearFrob_extLattice_eq_zero :
-  aeval (linearFrob S.extLattice.ρ d.tameGen 0) (q * (X - 1)) = 0 := LinearMap.ext fun y ↦ by
+  aeval (linearFrob S.extLattice.ρ d.tameGen 0) (q * (X - 1)) = 0 := ext fun y ↦ by
   obtain ⟨x, e⟩ := (lTensor_exact _ .inl_snd snd_surjective (_ - y)).1 (by
     simpa [IsCrystalline.linearFrob_eq_one, isAdmissible_of_cyclotomicGp_zpow 0,
       isWeilPair_tameGen] using! baseChange_linearFrob S.extLattice.inClass.isPotCrys

@@ -51,10 +51,10 @@ lemma isStep_stepField [StablyUnram E] {p} (hp : Nat.Prime p) (h : p • χ = 0)
 lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E] {w :
   FinPlace E} {A : ClosurePlace} [WeilData E] {p} (hw : w.IsSplit) (hA : IsPlaceOver A w) (hp :
   p.Prime) (χ : _ →* _) {x₀} (h₁ : χ x₀ ≠ 1) (hχ : ∀ x, χ x ^ p = 1) (ht : ∀ x, Valued.v x.1 = 1 →
-  χ (x ^ (w.q - 1)) = 1) : ∃ ν : QZChar Gal(Ω/E), let E' := QZChar.stepField ν; ∃ (u : FinPlace E')
-    (_ : WeilData E'), IsStep E' (QZChar.ideleChar ν) ∧ Module.finrank E E' = p ∧ u.IsSplit ∧ (∀ u',
-    u'.below E = w ↔ u' = u) ∧ IsPlaceOver A u ∧ (∀ x, QZChar.abelianLift ν (artinAt _ w x) = 1) ∧
-    ∀ x, QZChar.abelianLift (QZChar.symmetrise ν) (artinAt _ w x) = χ x := by
+  χ (x ^ (w.q - 1)) = 1) : ∃ ν : QZChar Gal(Ω/E), let E' := stepField ν; ∃ (u : FinPlace E')
+    (_ : WeilData E'), IsStep E' (ideleChar ν) ∧ Module.finrank E E' = p ∧ u.IsSplit ∧ (∀ u',
+    u'.below E = w ↔ u' = u) ∧ IsPlaceOver A u ∧ (∀ x, abelianLift ν (artinAt _ w x) = 1) ∧
+    ∀ x, abelianLift (symmetrise ν) (artinAt _ w x) = χ x := by
   obtain ⟨_, ν, hν, h⟩ := Fact.mk hp, grunwald hp (((@finite_natCast_mem _ _ _ _ ⟨hp.ne_zero⟩
     ).insert w).insert (star w)) (.mk' (χ ∘ ideleAt w ∘ star) (by simp)) (isOpen_of_forall_pow_mem
     hp.ne_zero (T := χ.ker) (by simpa)).preimage_of_continuous (by tauto)
@@ -62,18 +62,18 @@ lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E]
     ((w.natCast_mem_iff_dvd h).1 w.1.absNorm_mem) (by simp))).1 ⟨hχ _, map_pow χ .. ▸ ht x e⟩
   have h₆ := by simpa [star_locIdele, hw.symm] using h w
   have h₅ x := by simpa [*, star_locIdele (v := w) x ▸ h ..] using
-    QZChar.abelianLift_symmetrise ν (locIdele w x)
+    abelianLift_symmetrise ν (locIdele w x)
   replace h {A u} (hA : IsPlaceOver A u) (a : star u = u ∨ ↑p ∈ u.1) :=
-    (hA.artinAt_units_trivial_iff_unramified (QZChar.symmetrise ν)).1 fun x b ↦ by_cases (by aesop)
+    (hA.artinAt_units_trivial_iff_unramified (symmetrise ν)).1 fun x b ↦ by_cases (by aesop)
     fun _ : w ≠ u ↦ by by_cases w = star u <;> subst_eqs <;> cases a <;> simp_all [star_locIdele,
-    mt isSplit_of_q_prime, ← artinMap_locIdele, QZChar.abelianLift_symmetrise]
+    mt isSplit_of_q_prime, ← artinMap_locIdele, abelianLift_symmetrise]
   obtain ⟨⟨_, hg₀, e₀⟩, u, _, ⟨⟩⟩ := (hA.range_abelianLift_artinAt _).le ⟨_, h₅ x₀⟩,
-    hA.exists_above (L := QZChar.stepField ν)
+    hA.exists_above (L := stepField ν)
   obtain ⟨_, ⟨⟩⟩ := isStep_stepField ν hp hν (e₀ ▸ h₁) (h · ∘ .inr)
-  simp [← hA.ncard_above_mul_relIndex (QZChar.ker (QZChar.symmetrise ν)), Nat.prime_mul_iff,
+  simp [← hA.ncard_above_mul_relIndex (ker (symmetrise ν)), Nat.prime_mul_iff,
     Set.ext_iff, LE.le] at hp hg₀
   use ν, u, (nonempty_weilData_of_unramified fun v e ↦
-    QZChar.not_dvd_differentIdeal_stepField _ (h · ?_)).some <;> grind [below_star]
+    not_dvd_differentIdeal_stepField _ (h · ?_)).some <;> grind [below_star]
 open IsDedekindDomain HeightOneSpectrum Nat ZMod decompGroup QuadField algebraMap
 attribute [local simp] QZChar.comap mul_mem_right mul_mem_left two_smul neg_eq_self NeZero.ne
 lemma exists_quadratic_step E [Field E] [EmbeddedNumberField E] [IsCMField E] [StablyUnram E]

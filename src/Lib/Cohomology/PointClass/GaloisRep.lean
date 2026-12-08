@@ -154,9 +154,9 @@ lemma ellAdicCohom.woods_hole {p A E k d h I} [CommRing A] [Field E] [CharZero E
   have F t i : Φ t i δ = .map (freeAb.map (CartesianMonoidalCategory.lift (𝟙 _) (𝟙 _)) ≫
     freeAb.prod ..) _ := (congrArg _ (((congrArg _ r).trans (HodgeH.baseChange_map ..)).trans
     (congrArg _ ((@HodgeTest.baseComparison k _ E _ _).pull_cup abTensor_hom_ext x ..)))).trans
-    ((H.map_comp ..).symm.trans (cup_map (Functor.mulPairing _) x.baseChange _ _
-    (HodgeTest.scaleModule t _ ≫ Functor.whiskerLeft _ (freeAbMap (D _)))
-    (Functor.whiskerLeft _ (freeAbMap (D c))) freeAb.hom_ext))
+    ((H.map_comp ..).symm.trans (cup_map (mulPairing _) x.baseChange _ _
+    (HodgeTest.scaleModule t _ ≫ whiskerLeft _ (freeAbMap (D _)))
+    (whiskerLeft _ (freeAbMap (D c))) freeAb.hom_ext))
   simpa [F, e, H.map_comp, hodgeTateMap_map (_ ≫ _), hodgeTateMap_cup, hodgeTateMap_scale, ← sum_fn,
     AddMonoidHom.pi,
     -LinearMap.smul_apply, -LinearMap.coe_smul, ← @eval_X_pow k, -Polynomial.eval_pow] using!

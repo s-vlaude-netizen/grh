@@ -167,7 +167,7 @@ lemma ribet_first_order [DVR O] [Fintype Y] [Fintype J] [LinearOrder J] {r : Typ
     ((mem_filter.1 h).2 ▸ ty.mono hi.le).eq_or_lt.imp (by simp) fun k _ ↦ mem_sup_right
     (smul_mem_smul (by simpa [MvPolynomial.X, ← monomial_sum_one, 𝔮, Finsupp.le_def,
       ← 𝔮.restrictScalars_mem O] using ⟨i, by simp [k, Finsupp.single_apply]⟩) trivial)
-  choose d hd ζ hI h₃ using (mem_sup.1 <| fittingIdeal.sup_smul_top_le <| hΓ ·)
+  choose d hd ζ hI h₃ using (mem_sup.1 <| sup_smul_top_le <| hΓ ·)
   let a := (∏ v, (o v).eval 1) * C ^ #s
   choose _ w z hw using (mem_span_set'.1 <| hd ·)
   choose B h e' using (z · · |>.2)

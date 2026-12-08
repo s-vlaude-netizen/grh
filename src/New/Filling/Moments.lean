@@ -97,7 +97,7 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
   simp (disch := bound) only [← ofReal_norm, ← ENNReal.ofReal_pow, ← F.sum_coe_sort,
     ← ENNReal.ofReal_sum_of_nonneg]; gcongr; cases' hk : 𝔰.k with k; omega
   let r := (∏ v, √𝔰.openCellConst * ∏ a : Fin 𝔰.n,
-    S.frameScaleSq v a ^ (k + 2 * a.rev)) / Fintype.card S.BesselCoord
+    S.frameScaleSq v a ^ (k + 2 * a.rev)) / card S.BesselCoord
   have c0 := 𝔰.openCellConst_pos; choose τ hτ using (Real.range_exp.ge <| S.frameScaleSq_pos · ·)
   refine le_of_tendsto_of_frequently (tendsto_finsetSum _ fun j _ ↦ (H j).norm.pow 2)
     (Filter.frequently_atTop.2 fun A ↦ let T₀ := A.biUnion univ.image ∪ univ.image t

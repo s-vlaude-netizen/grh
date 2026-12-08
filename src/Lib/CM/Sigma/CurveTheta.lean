@@ -111,7 +111,7 @@ lemma QuadField.exists_latticeModule_eq_scaledIdeal 𝔠 : ∃ C u, CMLattice.la
   let L (c : ℂˣ) := PeriodPair.mk (c * b 0) (c * b 1) (by
     simp [linearIndependent_fin2, b.ne_zero, field]; intro a h
     simpa [← h, add_div, quadGen, ← mul_div, b.ne_zero, ne, -sum_repr] using
-      (congr(Complex.im ($(b.sum_repr (c₀ d • b 1)) / b 1)) : _ = (quadGen _ * _ / _).im).symm)
+      (congr(im ($(b.sum_repr (c₀ d • b 1)) / b 1)) : _ = (quadGen _ * _ / _).im).symm)
   have m c z : z ∈ (L c).lattice ↔ z ∈ scaledIdeal d (c, 𝔠) := by
     erw [mem_scaledIdeal, ← bex_def, Subtype.exists', (reindex_equiv b.equivFun.symm).2.1]
     simp [mem_lattice, field, Fin.exists_fin_succ_pi]
@@ -162,7 +162,7 @@ instance isAppellHumbert_multiplier : IsAppellHumbert C'.hermitianForm C'.multip
 lemma θ_mem : C'.θ ∈ C'.sections 1 := ⟨by fun_prop [θ], by
   simp_all [θ, twistedTranslate, (thetaShift_mem sigma_mem_thetaSpace _).2, multiplier, field]⟩
 @[fun_prop] lemma differentiable_θ : Differentiable ℂ C'.θ := C'.θ_mem.1
-attribute [local simp] thetaShift_apply CMLattice.t_notMem CMLattice.two_t_mem CMLattice.θ exp_add
+attribute [local simp] thetaShift_apply t_notMem two_t_mem CMLattice.θ exp_add
   exp_neg exp_sub canonicalMultiplier deriv_comp_add_const fieldEq riemannForm_def sigmaSign
 @[simp] lemma θ_zero : C'.θ 0 = 1 := by simp
 @[simp] lemma θ_eq_zero_iff : C'.θ z = 0 ↔ z + C'.t ∈ C'.Λ := by simp
@@ -175,8 +175,8 @@ lemma θ_sq : z ∉ C.Λ → C.θ z ^ 2 = (℘[C.1] z - ℘[C.1] C.t) * C.σ z ^
   nth_rw 1 [sq, ← θ_neg]; simp; grind [→ sigma_add_mul_sigma_sub, CMLattice]
 lemma g₃_eq : C.g₃ = 4 * ℘[C.1] C.t ^ 3 - C.g₂ * ℘[C.1] C.t := by
   grind [→ derivWeierstrassP_sq, CMLattice, derivWeierstrassP_eq_zero_iff]
-attribute [local grind! .] CMLattice.a₁_sq CMLattice.g₃_eq CMLattice.quadGen_mul_t_notMem
-  CMLattice.g₂_eq CMLattice.translatedWp.eq_1 ofReal_ne_zero derivWeierstrassP_sq area_pos
+attribute [local grind! .] a₁_sq g₃_eq quadGen_mul_t_notMem
+  g₂_eq translatedWp.eq_1 ofReal_ne_zero derivWeierstrassP_sq area_pos
 lemma σ_two_mul_sq : ∀ z, C.σ (2 * z) ^ 2 = (C.σ z * C.θ z) ^ 2 * (4 * (C.θ z ^ 4 + C.σ z ^ 4) +
     (C.a₁ * C.θ z * C.σ z) ^ 2) := C.eq_of_eq_off_lattice 0 (by grind [sigma_two_mul, θ_sq])
 lemma disc_eq : C.g₂ ^ 3 - 27 * C.g₃ ^ 2 = C.a₁ ^ 4 - 64 := by grind
@@ -228,7 +228,7 @@ lemma multiplier_eq_canonicalMultiplier [PrimeSevenModEight d] (hl : z ∈ C.Λ)
     C.isAppellHumbert_multiplier.3 _ (C.5 quadGen_mem_quadInt hl) _
     (C.5 (conj_mem_quadInt quadGen_mem_quadInt) hl)
 lemma comp_mul_mem_sections [PrimeSevenModEight d] {C' a N} (h :
-  C.IsIsogeny (@CMLattice.periodPair d C') a N) {k g} : g ∈ C'.sections k → (g <| a * ·) ∈
+  C.IsIsogeny (@periodPair d C') a N) {k g} : g ∈ C'.sections k → (g <| a * ·) ∈
   C.sections (k * N) := .imp (by fun_prop) (by simp_all [mul_add, multiplier_eq_canonicalMultiplier,
   mul_left_comm _ a, ← exp_nsmul, -fieldEq, show ∀ u v, C'.hermitianForm (a * u) (a * v) =
   N * C.hermitianForm u v by grind [hermitianForm_apply, IsIsogeny]]; grind)

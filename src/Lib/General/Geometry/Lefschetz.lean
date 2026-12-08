@@ -42,7 +42,7 @@ lemma etale_of_simply_transitive {A B G} [CommRing A] [CommRing.{0} B] [Algebra 
   choose u E using exists_forall_sub_mem_ideal (I := fun g ↦ ker (productMap (σ g).unop (.id ..)))
     (fun _ _ ↦ isCoprime_iff_sup_eq.2 ∘ Not.imp_symm (exists_le_maximal _ · |>.elim fun m ⟨_, _⟩ ↦
     by apply (H _ (.comp (mkₐ _ m) includeRight) (.comp (mkₐ ..) includeLeft)).unique <;>
-      simp_all [Ideal.Quotient.eq, ↓sup_le_iff, IsConcreteLE.le_iff])) (Pi.single 1 1)
+      simp_all [Ideal.Quotient.eq, ↓sup_le_iff, IsConcreteLE.le_iff])) (single 1 1)
   obtain ⟨_, y, x, ⟨⟩⟩ := exists_sum_tmul_eq u
   have K z : ∑ i, t (z * y i) • x i = z := by simp_all [Algebra.smul_def, t, sum_mul, sum_comm,
     ← linearMap_apply, mul_assoc, ← mul_sum]

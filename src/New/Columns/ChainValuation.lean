@@ -1,13 +1,14 @@
 import New.Trace.GoodIdempotent
 import New.Columns.JetExponentBound
 import New.Rows.MemberKernels
+noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Module Finset Fintype Matrix MvPolynomial NumberField Representation Space Submodule Valued
 variable {E : Type} (n : Type) [Field E] [CMType E] [WeilData E] [Fintype n] (α : AutChar E) (c :
   NumberField.InfinitePlace E → ℕ) (𝔪 : Modulus E) (ψ : (w : FinPlace E) → MulChar (ResField w) ℂ)
-noncomputable def detKernel Ψ :=
+def detKernel Ψ :=
   (modKernelI (stdSpace E n) α α 𝔪 Ψ (∏ τ, letterMinor τ id id ^ c τ) 1 ·)
-noncomputable def detPeriod := stdClassSum (Kf ..) (detKernel n α c 𝔪 (𝔪.charOfTamePart ψ ·.det))
+def detPeriod := stdClassSum (Kf ..) (detKernel n α c 𝔪 (𝔪.charOfTamePart ψ ·.det))
 variable {n α c 𝔪 ψ}
 lemma detKernel_embFin_mul [h : α.HasWeight (-c ·) ψ] Ψ γ g : detKernel n α c 𝔪 Ψ (stdEmbFin γ * g)
   = detKernel n α c 𝔪 Ψ g := by simpa [stackedDetProd, stackedDet, ← det_submatrix_equiv_self (.symm
@@ -63,8 +64,8 @@ lemma IsShort.sub_translate {B k} {φ : AlgForm n κ e} (h : IsShort B φ) (hk :
   linarith! [h.2 σ g, h.2 σ (g * k)]⟩
 open Norms.L2Operator in
 lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g = ⊥) {N M} [NeZero N]
-  (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) (hM : Fintype.card n * Fintype.card (InfinitePlace E) + boxes κ
-  (Fintype.card n) ≤ M) {B} (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
+  (h : ↑N ∈ differentIdeal ℤ (𝓞 E)) (hM : card n * card (InfinitePlace E) + boxes κ
+  (card n) ≤ M) {B} (hB : (shortBasisConst E n N : ℝ) ^ (6 * M) ≤ B) :
   span ℂ {φ : levelSpace (algFormRep κ e) K | IsShort B φ.1} =
   ⊤ := top_unique fun φ _ ↦ (freeLevelEquiv _ _ 1 free).3 φ ▸ sum_mem fun c _ ↦ by
   choose Y b hZ using exists_short_basis_stdSpace (n := n) h
@@ -105,7 +106,7 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
   grw (transparency := default) [(NNReal.coe_mono (single_le_sum_of_canonicallyOrdered (by
     simp))).trans (hρ _), norm_sum_le, norm_mul_le, hZ _ (weightEmbedding σ _), (m σ.toRingHom).2]
   simp [field]; bound
-noncomputable def algFormCentralRep {J χ} := subrepresentation ((algFormRep ..).comp (scalarFin n))
+def algFormCentralRep {J χ} := subrepresentation ((algFormRep ..).comp (scalarFin n))
     (levelSpace (algFormRep κ e) J χ) fun _ _ ↦
   (map_mem_levelSpace_of_commute · fun _ ↦ (commute_scalarFin _).symm.map _)
 namespace Data
@@ -128,18 +129,18 @@ lemma exists_centralGen : ∃ ν : unitary _, (ν.1 ∈ Ô _ ∧ ∀ u ≠ w.1, 
     ← D.isSplitLevel_piPlaces.2 w, ← Nat.card_units,
     ← h, (ne_of_mem_of_not_mem _ (D.isSplitLevel_piPlaces.star_notMem _ w.2)).symm]
   use fun i b ↦ orderOf_dvd_of_pow_eq_one (Units.ext (residue_eq_iff_valuation_sub_lt_one.2 b))⟩
-noncomputable def centralGen := (D.exists_centralGen w).choose
+def centralGen := (D.exists_centralGen w).choose
 lemma scalarFin_centralGen_mem n [Fintype n] : scalarFin n (D.centralGen w) ∈ maxCompactAt n w := by
   have := (D.exists_centralGen w).choose_spec.1
   simp_all [mem_Kf, Units.ext_iff, centralGen]; simp_all [scalarFin, diagonal_apply, ite_mem]
-noncomputable def centralRep : Representation ℂ (unitary (𝔸f D.E)) D.Column := algFormCentralRep
-noncomputable def ramifyingOp s :=
+def centralRep : Representation ℂ (unitary (𝔸f D.E)) D.Column := algFormCentralRep
+def ramifyingOp s :=
   D.centralRep.asAlgebraHom (∏ w ∈ s, (1 - .of _ _ (D.centralGen w)))
-noncomputable def ramifiedColumns := (D.ramifyingOp univ).range
+def ramifiedColumns := (D.ramifyingOp univ).range
 lemma exists_eq_sub_centralGen {φ} : φ ∈ D.ramifiedColumns → ∃ ψ : D.Column, φ.1 =
   ψ.1 - algFormRep _ _ (scalarFin _ (D.centralGen w)) ψ := fun ⟨_, h⟩ ↦
   ⟨_, by simp [← h, ramifyingOp, ↓prod_eq_mul_prod_compl w]; rfl⟩
-lemma sum_height_mul_kappa_le τ : ∑ h ∈ range (Fintype.card (D.X 0)), h * D.κ τ h ≤ D.a := by
+lemma sum_height_mul_kappa_le τ : ∑ h ∈ range (card (D.X 0)), h * D.κ τ h ≤ D.a := by
   grind [sum_eq_ite 1, card_X, n, κ]
 lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centralGen w)).ker ≤
   (D.N - 1 : ℝ)⁻¹ * finrank ℂ D.Column :=
@@ -160,7 +161,7 @@ lemma finrank_ker_one_sub_centralGen_le : finrank ℂ (1 - D.centralRep (D.centr
   rify [finrank_levelSpace_smoothFormRep, classAut_columnLevel_eq_bot, card_classes_eq_classSum,
     classSum_one_of_le (K := K) le_sup_left, implies_true,
     D.classAut_eq_bot_of_le_chosenLevel a (by grind [card_X, n]), mul_assoc, le_rfl]
-lemma ramifyingOp_finrank_comap_and_short s p : finrank ℂ (Submodule.comap (D.ramifyingOp s) p) ≤
+lemma ramifyingOp_finrank_comap_and_short s p : finrank ℂ (comap (D.ramifyingOp s) p) ≤
   finrank ℂ p + #s * (D.N - 1 : ℝ)⁻¹ *
   finrank ℂ D.Column ∧ ∀ B φ, IsShort B φ.1 → IsShort (4 ^ #s * B) (D.ramifyingOp s φ).1 := by
   induction' s using cons_induction with w s _ a generalizing p
@@ -180,7 +181,7 @@ lemma span_short_ramifiedColumns : span ℂ {φ : D.ramifiedColumns | IsShort D.
   (by simpa [le_div_iff₀', ↓card_X, n] using Real.le_exp_of_log_le D.le_of_hasLogBound)))
 variable [Fact j.Prime] {Ψ : Data.Translations (P := P) (D := D) →₀ ℂ} (D' : Data P) {D : Data P}
   {p : ℕ} [Fact p.Prime] [PadicPlace p] {ϑ : D.Twist} {Ψ : Data.Translations (P := P) (D := D) →₀ ℂ}
-noncomputable def pairTranslates (v : ∀ j, (homX j).finitePart) i :=
+def pairTranslates (v : ∀ j, (homX j).finitePart) i :=
   translateSum _ _ D.piPlaces D.N _ (v (2 * i) ⊗ₜ v _)
 def admissibleTranslations q := {t : D.Translations | ∀ k, t k ∈ translations _ q (star D.piGBar)}
 structure IsGoodDatum (ϑ : D.Twist) (Ψ) extends IsAdmissibleCoeffs

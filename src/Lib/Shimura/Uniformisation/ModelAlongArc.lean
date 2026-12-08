@@ -1,6 +1,7 @@
 import Lib.Shimura.Uniformisation.AppellHumbert
 import Lib.Shimura.ThetaNormality.RiemannRelation
 import Lib.Shimura.Extension.ArcExtension
+noncomputable section
 open Set Matrix NumberField CategoryTheory Complex LinearMap Submodule LineBundle AlgebraicGeometry
   Polynomial AddChar IsIntegrallyClosed Category Function ValuativeArc
 variable {E n} [Field E] [NumberField E] [Fintype n] (φ : (n → E) →ₗ[𝓞 E] AdelicTorsion E n)
@@ -71,7 +72,7 @@ lemma PeriodMap.exists_uniformisation_of_dense {A N} [IsAbelianScheme A] d (h :
     hF _ ▸ congrArg _ (G.4 _)))⟩, o, by simp [← Y.isPeriodMap.finrank_eq_abelianDim, G.finrank_eq]⟩
 namespace ThetaObject.TorusModel
 variable {y Y} (m : y.TorusModel Y)
-noncomputable def π w := m.uniformisation.expMap (Y.Q w)
+def π w := m.uniformisation.expMap (Y.Q w)
 lemma exists_unit_on_roots_of_unity (φ : O →+* ℂ) : ∃ ε : (Ô ℚ)ˣ, ∀ t, ∃ c, algebraMap O ℂ c =
   ψf E t ∧ φ c = ψf E (t * finAdeleIncl ℚ E ε) := by
   choose! ζ J using fun (z : ℂ) h ↦ isIntegral_iff (R := O).1
@@ -90,7 +91,7 @@ lemma exists_unit_on_roots_of_unity (φ : O →+* ℂ) : ∃ ε : (Ô ℚ)ˣ, �
     (by simp_all [isOfFinOrder_ψf, ← Circle.coe_pow, ← map_nsmul_eq_pow, ψf_of_mem]))).elim ?_⟩
   simp [-nsmul_eq_mul, ← nsmul_eq_mul', map_nsmul_eq_pow]
   grind [isOfFinOrder_ψf, P.isOfFinOrder, pow_right_comm]
-noncomputable def fullStructure :
+def fullStructure :
   y.FullStructure := have K := by simpa [← m.lattice_eq] using @Y.sub_mem_periodLattice_iff
   by refine ⟨⟨⟨(m.uniformisation.expMap <| Y.periodPoint <| ratLift g ·), ?_⟩, ?_⟩, fun _ ↦ ?_,
     m.level_eq, fun ι ↦ Y.isFrameFor.elim fun a F ↦ (exists_unit_on_roots_of_unity ι).imp' (a * ·)
@@ -175,7 +176,7 @@ lemma exists_isogeny {k} {μ : ℕ} (hk : g'⁻¹ * toFinGL z * g = k) (hi : ∀
       x'.isProjEmbedding x.isProjEmbedding x.hasClassLaws.1 x'.hasClassLaws.1 ⟨P.1,
       m.hasThetaCoords.2.nsmul μ, (P.2.of_riemannForm_eq (m.hasThetaCoords.2.nsmul μ) R
       (by simp_all [multiplier_eq_canonicalMultiplier, canonicalMultiplier, mul_left_comm, S.forall,
-      F, ← Complex.exp_nat_mul, ← mulVec_smul]) <| P.3 ·), (F · |> m'.hasThetaCoords.4
+      F, ← exp_nat_mul, ← mulVec_smul]) <| P.3 ·), (F · |> m'.hasThetaCoords.4
     |>.smul (by simp))⟩) (by simpa [lattice_eq, F, frameLattice, mem_classLattice] using
     (realVecAction_mem_frameLattice hi (P := ·))) (by simp [F, S.forall, PeriodMap.riemannForm_eq,
     ← map_conjTranspose_mul_mul, vecMul_smul, Matrix.map_smul', Finset.mul_sum,
@@ -194,7 +195,7 @@ structure AnalyticFamily (D : PEL E) where
   torus b : ThetaTorus D frame (reflection b) (BallFibre E D.Index)
   analyticAt : ∀ b₀ ∈ U, ∀ w, AnalyticAt ℂ (torus · |>.Q w) b₀
   eq_zero_of_linear : ∀ b ∈ U, ∀ v, let d y := fderiv ℂ (torus · |>.Q ((torus b).Q.symm y)) b v
-    (∀ y, d (Complex.I • y) = Complex.I • d y) → v = 0
+    (∀ y, d (I • y) = I • d y) → v = 0
   form_const b' b : (torus b).β = (torus b').β ∧ ∀ w, (torus b).B ((torus b).Q w) =
     (torus b').B ((torus b').Q w)
   re_pos b : ∀ u ≠ 0, 0 < ((torus b).B u u).re

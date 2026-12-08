@@ -1,14 +1,15 @@
 import Lib.DiscreteSeries.Bruhat.BigCell
 import Lib.SiegelWeil.Mass.TorusMajorant
 import Lib.Adelic.Adeles.ExtensionByZero
+noncomputable section
 open Function Pi Sum ENNReal Fintype stdLattice Matrix MeasureTheory Place Pointwise Ring
   SemilocalField Set Valued MeasureTheory.Measure NumberField.FinitePlace
 attribute [instance 90] Place.toIsTopologicalRing Place.toLocallyCompactSpace instStarMulForall
 section
 variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) (μ : ℕ)
-noncomputable def integralOff := ⨅ w ∉ S, (LocInt w).1.comap (evalAt w)
-noncomputable abbrev ratToPlaces := (evalPlaces S).comp (algebraMap E _)
-noncomputable abbrev Filling.ratIntegralOff := (integralOff S).comap (algebraMap E _)
+def integralOff := ⨅ w ∉ S, (LocInt w).1.comap (evalAt w)
+abbrev ratToPlaces := (evalPlaces S).comp (algebraMap E _)
+abbrev Filling.ratIntegralOff := (integralOff S).comap (algebraMap E _)
 lemma mem_integralOff {x} : x ∈ integralOff S ↔ ∀ w ∉ S, v (x w) ≤ 1 := by simp [integralOff]; rfl
 lemma isOpen_integralOff : @IsOpen (𝔸f E) _ (integralOff S) := AddSubgroup.isOpen_mono
     (Subring.toAddSubgroup_mono (iInf_le_iInf₂ ..)) isOpen_Ô
@@ -59,7 +60,7 @@ variable {E : Type} [Field E] [CMType E] (S : Finset (FinPlace E)) (μ : ℕ)
   [h : S.StarStable]
 variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) [NumberField.IsCMField E]
   [h : S.StarStable] in
-noncomputable instance : StarRing (LocProd S) := starRingOfInvolution (.pi fun w ↦
+instance : StarRing (LocProd S) := starRingOfInvolution (.pi fun w ↦
   (conjLoc (star_star _)).comp (evalRingHom _ (⟨_, h.1 _ w.2⟩ : S))) (evalPlaces_adeleOfLocal
   S · ▸ by simp [funext_iff, ← finAdele_star_apply, -evalPlaces_adeleOfLocal])
 @[simp] lemma star_evalPlaces x : star (evalPlaces S x) = evalPlaces S (star x) := rfl
@@ -132,7 +133,7 @@ lemma IntegralPlace.exists_content (h : IsUnit (p i)) : ∃ t : Aˣ, ∃ r ∈ i
   exact ⟨(IsUnit.mul_iff.1 (e i ▸ h)).2.unit, _, w.isIntMatrix_inv i, f, fun c ↦
     ⟨(by simpa [← f, mul_comm c] using! w.isIntMatrix_inv.mulVec (v := c • p) · i),
     fun a j ↦ by grind [mul_mem (w.isIntMatrix j i) a, IsUnit.unit_spec]⟩⟩
-noncomputable def IntegralPlace.contentIndex i (p : ι → A) := ⨅ _ : IsUnit (p i),
+def IntegralPlace.contentIndex i (p : ι → A) := ⨅ _ : IsUnit (p i),
   volume {c | ∀ j, c * p j ∈ R}
 @[fun_prop] lemma IntegralPlace.measurable_contentIndex : Measurable (P.contentIndex i) := (funext
   fun _ ↦ iInf_eq_if _).symm.subst (.ite (measurableEmbedding_units_val.measurableSet_range.preimage

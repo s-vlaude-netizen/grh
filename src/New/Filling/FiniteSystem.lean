@@ -66,7 +66,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
   replace hy := (ENNReal.mul_lt_mul_left y0 (by simp) (by
     grw [one_lt_ofReal, one_lt_div (by positivity), ← pow_six_le, pow_succ]
     bound)).trans_le (mul_le_mul_right (congr(‖$key‖ₑ).le.trans' (by
-    simp_rw [classSum_eq_sum, ← NNReal.coe_sum, enorm_eq_nnnorm, nnnorm_real, nnnorm_eq,
+    simp_rw [classSum_eq_sum, ← coe_sum, enorm_eq_nnnorm, nnnorm_real, nnnorm_eq,
       coe_finsetSum, ENNReal.coe_tsum (sm _)]
     grw [← ENNReal.tsum_prod.trans (tsum_fintype _), ← ENNReal.sum_le_tsum s]
     gcongr with z k

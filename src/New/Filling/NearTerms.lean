@@ -62,7 +62,7 @@ variable {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {𝔰 : 
 noncomputable instance : TraceOne (𝔸f E) := ⟨(2⁻¹ : E), by norm_num [← map_add]⟩
 lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} (e : T.splitGram.map (↑) =
   T'.splitGram) : besselU ≤ (T.besselU.map (U.map _ (h :=
-  e))).topologicalClosure := have : IsHermUnit T'.splitGram := e ▸ ⟨Matrix.IsHermitian.map
+  e))).topologicalClosure := have : IsHermUnit T'.splitGram := e ▸ ⟨IsHermitian.map
     IsHermUnit.conjTranspose_eq _ fun _ ↦ by simp, IsHermUnit.isUnit.map (RingHom.mapMatrix _)⟩
   (unipotentBelow_eq_besselU .refl).ge.trans (unipotentBelow_induction (C := fun _ x ↦
     x ∈ _) (by simp) (fun l x c _ i ↦ by
@@ -74,9 +74,9 @@ lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} 
       skewPart from (⟨TraceOne.τ * ·.1, by simp [skewPart, ← add_mul]⟩)).denseRange.comp
       denseRange_algebraMap_finAdele (by fun_prop)) _) fun _ ⟨q, k⟩ ↦
       k ▸ ⟨_, unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent _ (q.1, skewPart q.2)).2,
-      by ext; simp [inclMatrix, U.map, TraceOne.heisenbergElem, eichlerMap, ← e, Matrix.vecMulVec,
-      Matrix.vecMul, entrywise, apply_ite (algebraMap ..), apply_ite star,
-      TraceOne.τ, -Fintype.sum_sum_type, -splitGram_eq_ite_oppositeIndex]⟩) i) _)
+      by ext; simp [inclMatrix, U.map, TraceOne.heisenbergElem, eichlerMap, ← e, vecMulVec,
+      vecMul, entrywise, apply_ite (algebraMap ..), apply_ite star,
+      TraceOne.τ, -sum_sum_type, -splitGram_eq_ite_oppositeIndex]⟩) i) _)
 attribute [local simp] Filling.ratToFin_toBesselH Filling.termPosition mul_assoc
 end
 attribute [local simp] Filling.ratToFin_toBesselH Filling.termPosition mul_assoc
