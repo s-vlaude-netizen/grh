@@ -41,7 +41,7 @@ lemma lerayHirsch_single i x : lerayHirsch θ S (.single i x) =
   .comp (.map Φ x) (θ i).toTotalH := by simp [lerayHirsch]
 lemma lerayHirsch_naturality {A' C'} [Category A'] [Category C'] {Φ'} [@IsExactFunctor A' C' _ _ Φ']
   {G' T F' θ'} (r : TotalH S G →+ TotalH T G') {r' : _ →+ TotalH _ F'} (h : ∀ i x,
-  mapThenComp Φ' (DirectSum.of _ (d i) (θ' i)) (r x) = r' (mapThenComp Φ (θ i).toTotalH x)) w :
+  mapThenComp Φ' (of _ (d i) (θ' i)) (r x) = r' (mapThenComp Φ (θ i).toTotalH x)) w :
   lerayHirsch θ' T (w.mapRange r r.map_zero) = r' (lerayHirsch θ S w) := by
   simp_all [lerayHirsch, sum_mapRange_index, map_finsuppSum]
 lemma lerayHirsch_mapRange_comp {ξ ζ} (k : TotalH.map Φ ξ = ζ) w :
@@ -49,7 +49,7 @@ lemma lerayHirsch_mapRange_comp {ξ ζ} (k : TotalH.map Φ ξ = ζ) w :
   .comp ζ (lerayHirsch θ S w) := lerayHirsch_naturality _ _ (by simp [map_comp_assoc, k]) w
 @[aesop simp] def degreeTrunc (d : I → ℕ) n := (finsuppLequivDFinsupp (M := TotalH S G) ℤ).symm.conj
   (DFinsupp.mapRange.linearMap fun i ↦ lmap (if · + d i < n then .id else 0))
-lemma degreeTrunc_comp_precomp (ξ : @H C _ M N e) : have φ := mapRange.linearMap (TotalH.comp (F :=
+lemma degreeTrunc_comp_precomp (ξ : @H C _ M N e) : have φ := mapRange.linearMap (comp (F :=
     F) ξ.toTotalH).toIntLinearMap; φ ∘ₗ degreeTrunc d n =
     degreeTrunc d (n + e) ∘ₗ φ := by aesop (add safe (by omega))
 lemma degreeTrunc_comp_lerayHirsch S n : have φ := lsingle () ∘ₗ lerayHirsch θ S; φ ∘ₗ degreeTrunc d
@@ -112,7 +112,7 @@ variable {C C'} [Category C] [Category C'] {F G M N : AbFunctor C} {α : M ⟶ N
 lemma surjective_and_dies_of_quotient_sieve {A} {R :
   Subfunctor (reprBy A)} [φ.Full] [φ.Faithful] {b} (q : φ A ⟶ b) (r : ∀ {d} f,
   ⟨f⟩ ∈ R d → ∃! g, q ≫ g = φ.map f) (z : ∀ {d} f g, q ≫ g = φ.map f → ⟨f⟩ ∈ R d) (h : IsAcyclicAt φ
-  F b) : (Surjective (F.map q) → ∀ n, Surjective (H.map (φ ⋙ F) (freeAb.map R.ι) n)) ∧ ∀ x, (∀ d f,
+  F b) : (Surjective (F.map q) → ∀ n, Surjective (map (φ ⋙ F) (freeAb.map R.ι) n)) ∧ ∀ x, (∀ d f,
   ⟨f⟩ ∈ R d → (φ ⋙ F).map f x = 0) → F.map q x = 0 := have ⟨B, _⟩ := isBijective_reprBy_iff.1 h
   let v : φ ⋙ reprBy b ⟶ R.toFunctor := ⟨fun d ↦ ↾(⟨_, z _ ·.1 (φ.map_preimage _).symm⟩), by
     intros; ext; simp [reprBy, reprFunctor, ← Category.assoc]⟩
@@ -180,7 +180,7 @@ def killingMaps {c} (I : Ideal (ι c)) : Subfunctor (reprFunctor ⟨c⟩) :=
   ⟨fun _ ↦ {f | I.map (ι.map f.1).hom = ⊥}, by simp_all [reprFunctor, ← I.map_map]⟩
 structure Theory extends TorsionCoeff g where
   restrict_surjective c I n :
-    Surjective (H.map F (freeAb.map (@killingMaps _ _ (ringOf g) c I).ι) n)
+    Surjective (map F (freeAb.map (@killingMaps _ _ (ringOf g) c I).ι) n)
   dies_near c I x : (∀ d f, ⟨f⟩ ∈ killingMaps _ I d → F.map f x = 0) → ∀ m, m.IsMaximal → I ≤ m →
     ∃ a ∉ m, ∀ d f, IsUnit ((ringOf g).map f a) → @F.map c d f x = 0
 variable {g ι} (I : IdealFamily ι) (G)
@@ -194,7 +194,7 @@ lemma IdealFamily.exists_notMem_eq_top {c m} (h : ¬I.I c ≤ m) : ∃ a ∉ m, 
   ⟨b, (eq_top_of_isUnit_mem _ <| @I.2 c · · ▸ mem_map_of_mem _ a)⟩
 def IdealFamily.zerosCoeff : AbFunctor C := .mk (fun c ↦ .of (_ ⧸ AddSubgroup.ofSub {x | ∀ d f,
   I.I d = ⊥ → @G.map c d f x = 0} ⟨0, by simp⟩ (by simp_all))) fun f ↦
-  ofHom (QuotientAddGroup.map _ _ (G.map f).hom fun _ ↦ (by simpa using · · <| f ≫ ·))
+  ofHom (map _ _ (G.map f).hom fun _ ↦ (by simpa using · · <| f ≫ ·))
 def IdealFamily.toZerosCoeff : G ⟶ I.zerosCoeff G where app _ := ofHom (mk' _)
 lemma IdealFamily.bijective_toZerosCoeff d (h : I.I d = ⊥) : Bijective (I.toZerosCoeff G d) :=
   ⟨fun _ _ ↦ (by simpa using eq_iff_sub_mem.1 · d (𝟙 _) h), mk_surjective⟩
@@ -267,7 +267,7 @@ lemma shortExact_nsmul_abCoker : ∃ w,
                          (fun _ ↦ eq_zero_iff) fun _ ↦ mk_surjective
 lemma TorsionCoeff.comp_abCoker_surjective : Surjective (pullbackAlong (G :=
   M.F) (abCoker.π (ℓ • 𝟙 N))) := ((exact_triangle shortExact_nsmul_abCoker.2 _).1 · |>.1 (by
-  simp_rw [pullbackAlong, TotalH.homClass, ← addEquiv₀_symm_apply,
+  simp_rw [pullbackAlong, homClass, ← addEquiv₀_symm_apply,
     map_nsmul]; apply M.nsmul_totalH_eq_zero))
 def IdealFamily.constToZeros : abCoker (ℓ • 𝟙 (_root_.relFreeAb I.topLocus)) ⟶ zerosCoeff
   (locConstAlong g) I := abCoker.desc (abCoker.desc (oneLocConst ≫ I.toZerosCoeff _) (freeAb.hom_ext

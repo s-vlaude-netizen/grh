@@ -1,13 +1,14 @@
 import Lib.Adelic.Witt.SpaceOperations
 import Lib.LocalGL.Green.LabelDegree
+noncomputable section
 section
 open Finset Function Subgroup ComplexConjugate Fint SemidirectProduct AddMonoidAlgebra ZMod
 variable {E E' Γ G G'} [Group E] [Group E'] [Group Γ] [Group G] [Group G'] [Finite E] [Finite E']
   [Finite Γ] [Finite G] [Finite G'] (π : E →* Γ) (σ : Γ)
 def DescendsOnCoset (j : G → E) (h : E → ℂ) (f : G → ℂ) := ∀ s γ, π s = σ → s ^ orderOf σ = j γ →
   h s = f γ
-noncomputable def conjCount s t := ∑ x, ite (π x = 1 ∧ x * t * x⁻¹ = s) (1 : ℂ) 0
-noncomputable def induceClassFn (ρ : E' →* E) f s :=
+def conjCount s t := ∑ x, ite (π x = 1 ∧ x * t * x⁻¹ = s) (1 : ℂ) 0
+def induceClassFn (ρ : E' →* E) f s :=
   (π.comp ρ).ker.index * classInner (conjCount π s ∘ ρ) f
 @[local grind] structure IsRootChoice (j : G →* E) (r : G → E) where
   injective : Injective j
@@ -121,7 +122,7 @@ variable {k m n ι} [Field k] [Fintype m] [Fintype n] [LinearOrder ι] (b : n �
   (F : ι → Hall k)
 lemma simClassOf_submatrix (e : m ≃ n) (M : Matrix n n k) : simClassOf (M.submatrix e e).toLin' =
   simClassOf M.toLin' := simClassOf_eq_of_equiv (.piCongrLeft' _ _ e)
-lemma exists_eq_evalGL {Y : GL n k → ℂ} (c : IsClassFunction Y) : ∃ X, Y = Hall.evalGL X :=
+lemma exists_eq_evalGL {Y : GL n k → ℂ} (c : IsClassFunction Y) : ∃ X, Y = evalGL X :=
   (factorsThrough_iff Y).1 fun _ _ h ↦ by
     cases simClassOf_eq_iff.1 h.symm; convert c _ (toLin.symm (.ofLinearEquiv ‹_›))
     simp_all [← toLin.apply_eq_iff_eq, eq_mul_inv_iff_mul_eq, Units.ext_iff, DFunLike.ext_iff]
@@ -130,16 +131,16 @@ lemma classInner_evalGL_prod [Finite k] {s} (hs : ∀ i, b i ∈ s) Y : IsClassF
   classInner (∏ a ∈ s, (F a).evalGL ∘ blockHom b a) (Y ·.1) := (by
   rintro ⟨X, rfl⟩
   induction' s using induction_on_max with m s hm ih generalizing n X
-  simp_all [← isEmpty_iff, classInner, Hall.evalGL, simClassOf_eq_of_dim_zero]
+  simp_all [← isEmpty_iff, classInner, evalGL, simClassOf_eq_of_dim_zero]
   let e := sumCompl (b · = m)
-  have h (g : parabolic (R := k) b) := (Matrix.ext fun _ _ ↦ g.2 (by simp [e]; grind) :
+  have h (g : parabolic (R := k) b) := (ext fun _ _ ↦ g.2 (by simp [e]; grind) :
     toBlocks₁₂ (g.1.1.submatrix e e) = 0) ▸ fromBlocks_toBlocks _
   have u g := isUnit_fromBlocks_zero₁₂'.1 ((h g).substr (by simp))
   rw [classInner_evalGL, prod_insert, ← card_congr e, card_sum, rankInner_mul_eq_rankInner_skew,
     ← classInner_evalGL, s.prod_congr rfl fun a h ↦ by rw [← card_congr
     (subtypeSubtypeEquivSubtype (· ▸ (hm a h).ne))], ih] <;> try grind [rankPart]
   simp [skew, ← classInner_evalGL, classInner, blockAverage_simClassOf, ← finMean_const_mul,
-    ← finMean_prod (Prod.rec _), Hall.evalGL]
+    ← finMean_prod (Prod.rec _), evalGL]
   apply finMean_equiv ⟨fun g ↦ (⟨(u g).2.unit, g.2.submatrix⟩, (u g).1.unit,
     (submatrix g.1 e e).toBlocks₂₁.toLin'), fun t ↦ ⟨(by simp : IsUnit (reindex e e (fromBlocks
     t.2.1 0 t.2.2.toMatrix' t.1.1))).unit, blockTriangular_reindex_iff.2 (by
@@ -151,7 +152,7 @@ lemma classInner_evalGL_prod [Finite k] {s} (hs : ∀ i, b i ∈ s) Y : IsClassF
 variable (k k' Z : Type*) {k₀} {R : _} [Field k] [Field k'] [Field k₀] [Algebra k k']
   [Algebra k₀ k'] [Finite k₀] [CommSemiring Z] [Algebra Z ℂ] [CommRing R] [Algebra R ℂ]
   {F G : Hall k} {F' G' : Hall k'} {σ : Gal(k'/k)} (n : _) [Fintype n]
-noncomputable def galActionGL : Gal(k'/k) →* MulAut (GL n k') := .mk' (Units.mapEquiv
+def galActionGL : Gal(k'/k) →* MulAut (GL n k') := .mk' (Units.mapEquiv
     ·.mapMatrix.toMulEquiv) (by tauto)
 abbrev GalSemidirect := _ ⋊[galActionGL k k' n] _
 variable {k k' n} (Φ : GalSemidirect k k' n → ℂ) (X : Hall k₀)
@@ -165,19 +166,19 @@ def Lift := ∀ m, HasCommonLift Z F F' (Fin m)
 variable {Φ Z F F' n}
 lemma Lift.exists_descendsTo [Finite k']
     (h : Lift Z F F') n [Fintype n] : HasCommonLift Z F F' n := (h _).rec
-  fun _ ⟨v, l⟩ ↦ ⟨_, comp_mem_virtualChars v (SemidirectProduct.map (reindexGL (equivFin
+  fun _ ⟨v, l⟩ ↦ ⟨_, comp_mem_virtualChars v (map (reindexGL (equivFin
   n)).toMonoidHom (.id _) (by tauto)), by apply l.imp <;> exact fun l σ s _ γ a b ↦ .trans (l σ s _
   (reindexGL _ γ) a (by rw [← map_pow, b]; rfl)) (congrArg _ (simClassOf_submatrix ..))⟩
 lemma evalGL_conj : IsClassFunction (F.evalGL (n := n)) := fun _ x ↦
   congrArg F (simClassOf_eq_of_equiv x.toLin.toLinearEquiv).symm
 lemma exists_isRootChoice_GL [Finite k']
     (s : HasFixedField k₀ σ) : ∃ r : GL n k₀ → GalSemidirect ..,
-  IsRootChoice rightHom σ (inl.comp (GeneralLinearGroup.map (algebraMap ..))) r ∧
+  IsRootChoice rightHom σ (inl.comp (map (algebraMap ..))) r ∧
   ∀ (B : Subalgebra k' _) γ,
   (γ.map (algebraMap ..)).1 ∈ B → (r γ).1.1 ∈ B := exists_isRootChoice (.mapMatrix σ) (by tauto)
   (by simp [algebraMap, Semiconj]) (by simp [Injective, GeneralLinearGroup.ext_iff]) fun _ ↦ ⟨(·.rec
   (by bound [s.le])), exists_gl_map_eq_of_fixed (σ := σ.toRingHom) (RingHom.injective _) s.ge⟩
-attribute [local simp] DescendsTo DescendsOnCoset Hall.evalGL HasCommonLift
+attribute [local simp] DescendsTo DescendsOnCoset evalGL HasCommonLift
 @[simp] lemma DescendsTo.iff_comp_inl_eq_evalGL : DescendsTo Φ F' ↔ (Φ <| inl ·) = F'.evalGL :=
   ⟨by bound, fun h σ s ↦ by simp_all [funext_iff, σ.ext (g := 1) (s.le ⟨·, rfl⟩)]⟩
 lemma Lift.exists_lift_of_descendsTo [Finite k']
@@ -248,19 +249,19 @@ omit [Finite k] in
 lemma simClassOf_leftMulMatrix {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
   (b : Basis (Fin m) k A) t : simClassOf (leftMulMatrix b t).toLin' = simClassOf (mulLeft k t) :=
   (simClassOf_eq_of_equiv b.equivFun (by simp [leftMulMatrix_mulVec_repr])).symm
-attribute [local simp] classInner simClassOf_leftMulMatrix Hall.evalGL leftMulMatrix_eq_repr_mul
+attribute [local simp] classInner simClassOf_leftMulMatrix evalGL leftMulMatrix_eq_repr_mul
   DescendsOnCoset add_eq_zero_iff_neg_eq DescendsTo
 seal Finset.univ Finset.sum Finset.prod in
 lemma exists_torus_induced_descendsTo (r : finrank k L = m) (φ : k' ⊗[k] L →ₐ[k'] K) : ∃ Φ :
   GalSemidirect k k' (Fin m) → ℂ, IsChar Φ ∧ DescendsTo Φ (greenCuspidal k θ).mulMu ∧ ∀ X, (∀ B,
   rankInner m X B = finMean fun t : _ˣ ↦ conj (θ (φ (∏ τ : Gal(k'/k), Algebra.TensorProduct.map
   τ.toAlgHom (.id k L) t.1))) * B (simClassOf (mulLeft k' t.1))) → DescendsTo Φ X := by
-  let b := finBasisOfFinrankEq k L r; let B := TensorProduct.basis k' b; have := fintypeOfFintype B
+  let b := finBasisOfFinrankEq k L r; let B := basis k' b; have := fintypeOfFintype B
   let g (σ : Gal(k'/k)) := congr σ (1 : Gal(L/k))
   have q σ x j : B.repr (g σ x) j = σ (B.repr x j) := by induction x <;> aesop
   let β := MonoidHom.mk' (Units.mapEquiv <| g · |>.toMulEquiv) (by aesop (add simp B.ext_elem_iff))
   let ⟨ϑ, a, u, w⟩ := exists_norm_char_semidirect β (θ.comp φ)
-  refine ⟨induceClassFn _ (SemidirectProduct.map (Units.map (leftMulMatrix B).1.1) (.id _)
+  refine ⟨induceClassFn _ (map (Units.map (leftMulMatrix B).1.1) (.id _)
     fun σ ↦ by ext; simp [galActionGL, β, ← q, B, g, Units.mapEquiv]) ϑ, isChar_of_mem_virtualChars
     (induceClassFn_mem_virtualChars rightHom_surjective a.mem_virtualChars), fun σ s ↦ .induce
     (exists_isRootChoice_GL s).choose_spec.1 a.isClassFunction (Units.map (leftMulMatrix b).1.1)
@@ -295,7 +296,7 @@ variable {k K n r} [Field k] [Finite k] [Field K] [Algebra k K] (T) [IsFaithfulM
   [Fintype n] {c P : k[X]} (hc : IsLabel r c)
 attribute [local simp] skew_mul skew_of_isCuspidal isCuspidal_greenTau rankInner_greenTau IsLabel
   Irreducible.ne_one Monic.def irreducible_X_sub_C
-lemma labelChar_X_sub_C χ : labelChar T (Polynomial.X - C (charName T χ).1 : k[X]) =
+lemma labelChar_X_sub_C χ : labelChar T (X - C (charName T χ).1 : k[X]) =
   (detChar χ).rankPart 1 := by
   ext _ g
   have (η : K → ℂ) := mul_apply_eq_zero_of_dim_lt (greenCuspidal_eq_zero_of_dim_lt_one η)
@@ -305,7 +306,7 @@ lemma labelChar_X_sub_C χ : labelChar T (Polynomial.X - C (charName T χ).1 : k
     g.charpoly_natDegree, congr(aroots $(g.charpoly_monic.eq_X_add_C _) K)]
 include hc
 lemma IsLabel.exists_eq_prod_of_splits (h : ∀ x : K, aeval x c = 0 → x ^ .card k = x) : ∃ χ :
-  Fin r → _, c = ∏ i, (Polynomial.X - C (charName T (χ i)).1) :=
+  Fin r → _, c = ∏ i, (X - C (charName T (χ i)).1) :=
   h |> hc.induction_irreducible_mul K (by bound) fun _ _ _ _ m i z e h _ ↦ (h (by aesop)).imp'
   (Fin.append fun _ ↦ (charName T).symm (-.mk0 _ z)) (by simp +contextual [Fin.prod_univ_add,
   ← m.eq_X_add_C, Nat.dvd_one.1 ((root_pow_card_pow_eq_self_iff i e).1 (by aesop))])

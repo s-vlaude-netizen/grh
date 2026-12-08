@@ -130,7 +130,7 @@ lemma le_genIndex_det_of_fixesNormAtLeast [StablyUnram E] {k x} (s :
     have ⟨u, n, w, e⟩ :=
       exists_mem_besselU_eq_eichlerMap a (o ∘ x) r Z (by simp [o, hx · ·]) (by simp_all [o, vecMul])
     use ⟨U.map _ (by simp) (map_splitGram_latMiddle _) u, _, rfl⟩, n.map_mem_unitriangularOn
-      _, by simpa [simpleRootSum] using! congr($w.1), fun _ ↦ congr(Matrix.map $e _).trans
+      _, by simpa [simpleRootSum] using! congr($w.1), fun _ ↦ congr(map $e _).trans
       (by simp [eichlerMap, *, vecMulVec_apply, apply_ite, entrywise, vecMul])
   obtain ⟨⟨u, hu, w, e⟩, u', hu', _⟩ := V _ x 1 (ih · · x y h) c, V _ y _ (by simp [n]) c'
   have := s _ _ hu hu' ?_; simpa [unipotentChar, *, Units.smul_def, mul_sub, mul_left_comm r.1,
@@ -175,7 +175,7 @@ lemma exists_eichler_classUnip c a {l} (h : ∀ j, ¬IsFreeEntry (a, j) → l j 
   b) j = ite (.inl b = j) 1 0 + S.g * ite (b = a) (l j + ite (j = eStar a) s.1.val 0) 0 := by
   obtain ⟨u, rfl⟩ := S.ratGram.vecMul_surjective_iff_isUnit.2 IsHermUnit.isUnit l
   have ⟨_, h, _, _, e⟩ := exists_mem_classUnip c ![a] (of ![u])ᴴ !![s.1] (by aesop)
-    (Matrix.ext (by simp [← coe_star_ringOfIntegers]))
+    (ext (by simp [← coe_star_ringOfIntegers]))
     (S.isUnimodular_latMiddle.splitGram.isUnit_det_and_isIntMatrix_inv.rec fun _
     i ↦ by simpa [← classCoord_conj_splitGram c, *, -cons_mul] using
     (IsIntMatrix.mul (M := finAdeleMat (of ![u] * S.ratGram) * (classBasis c).1) (fun 0 ↦
@@ -363,11 +363,11 @@ lemma tsum_classCutoff_box_le {c s α y y' x} {k γ δ w : α → _} (hi : ∀ {
     * ‖F g v a - F 1 v a‖) := sub_eq_zero.1 (eq_zero_of_norm_Φ ((@z _ _ g (.mul (.inv (K p))
     (K q))).sub (z (S.classUnip _).one_mem.2)) fun v ↦ (h v).trans_lt
     ((lt_div_iff₀' ε).1 (by simp_all [g, F, pi_norm_lt_iff])))
-  suffices _ from Matrix.ext (Sum.rec (WellFoundedGT.fix fun a I b ↦ J (f := (·.1 _ _))
+  suffices _ from ext (Sum.rec (WellFoundedGT.fix fun a I b ↦ J (f := (·.1 _ _))
     (by have := termsOver.isIntMatrix_termPosition · (.inl a) (𝔰.besselFrame b); cases b <;>
     simpa [coe_termPosition]) b fun v ↦ by
     choose w hw r using exists_norm_le_of_besselSize_le (hB p v).2
-    grw [frameVector_sub_eq_sum (Matrix.ext this),
+    grw [frameVector_sub_eq_sum (ext this),
       ← (div_le_iff₀' _).2 (norm_sum_le_mul_norm_sum_frameVector _ _ (.inl a)),
       r, sum_eq_single a (by clear * - I hw; simp_all [mem_besselU, FI.level]; grind)] <;>
       simp [mem_besselU.1 hw, ↓basisScale_besselFrame, field, ↓Units.norm_pos]

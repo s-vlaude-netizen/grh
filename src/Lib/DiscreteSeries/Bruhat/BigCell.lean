@@ -148,7 +148,7 @@ structure HyperbolicBasis where
   gram_eq : basisMatrixᴴ * T * basisMatrix = planeSumGram (hyperbolicGram _ 1)
   card_eq : 𝔰.k + 1 = card ι + 2 * m + 2
   md_det : P.md T.det = 1
-attribute [local simp ←] Matrix.ext_iff
+attribute [local simp ←] ext_iff
 variable {ι T m} (F : HyperbolicBasis ι T m) (b : Fin 𝔰.n) [MeasurableSpace Z] {ζ : Measure Z}
 abbrev Place.weylLaw (l : ℕ) : Measure T.G :=
   (volume.withDensity (md · ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (l + 1))))).map fun c ↦ (floorWeyl l c)⁻¹
@@ -356,7 +356,7 @@ lemma exists_big_cell_decomp [IsHermUnit T.splitGram]
   exact ⟨_, mul_mem (inv_mem (unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent j v).2))
     a, _, mul_mem (inv_mem (unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent j
     q).2)) a', update p j x, _, k, by simp [weylElem_succ, weylElem_mul_left_comm,
-    Subgroup.mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]⟩)
+    mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]⟩)
 include hσ
 lemma coe_weylElem_mul : (weylElem 𝔰.ϱ p * σ).1.1 =
   fromBlocks 0 (fromCols 0 (diagonal fun a ↦ (star (p a.1).1)⁻¹)) (fromRows 0 (diagonal (p ·.1)))

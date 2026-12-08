@@ -310,7 +310,7 @@ lemma IsAdapted.exists_omega_vacElem_of_isMixedLaw : ∃ c : ℂ, ∀ x, T x (V.
        h.omega_projReal_of_isMixedLaw hT a (V.finHeisOp (D.finFrameVector g t z 0 0) V.vacElem)
      by_cases z ∈ stdLattice .. <;> simp_all [e ▸ (adelicSum ..).3 _, ↓integrated_finHeisOp,
        finFrameVector, ↓star_dot_finFrameVector, ↓idem_compl,
-      stdLattice.finVac, sq, ω_ϱ, star_dot_self_eq_sum, realVac, show realVec a + finVec z =
+      finVac, sq, ω_ϱ, star_dot_self_eq_sum, realVac, show realVec a + finVec z =
        _ by simpa [realVec, finVec] using! e]; ring⟩
 lemma IsAdapted.omega_name_of_isMixedLaw (hS : S.IsConjDisjoint) (hΨ : IsSchwartzBruhat S Ψ) :
   T (t.1⁻¹ᴴ *ᵥ finVec x) (V.ω g (V.name S Ψ f)) = V₀.name S (D.sliceDatum S g t Ψ x)

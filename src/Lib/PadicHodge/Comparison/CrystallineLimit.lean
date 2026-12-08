@@ -1,4 +1,5 @@
 import Lib.PadicHodge.WachKisin.CrystallinePeriodMatrix
+noncomputable section
 namespace Lift.Chart
 open BPlus Matrix Algebra PowerSeries WittVector Ideal Function NeZero RingHom Finset Nat
 variable {p} [ThePrime p] {c : Chart} {d : Type} [Fintype d] {t} (hΛ : c.FixesThetaZ t)
@@ -162,8 +163,8 @@ attribute [-instance] LieRinehartAlgebra.toIsScalarTower
 variable {p} [ThePrime p] {G Δ κ I : Type} [Group G] [Group Δ] [OverGp Δ p] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] {ι : I → Type} [∀ η, Finite (ι η)] (w : Δ →* ℤ_[p][G])
   (σ : PadicRep G p) {R : PadicRep G p}
-noncomputable abbrev groupRingHom := lift ℤ_[p] _ _ ((Units.coeHom _).comp σ.rep)
-noncomputable abbrev viaGroupRing := matrixRep ((groupRingHom σ).toMonoidHom.comp w).toHomUnits
+abbrev groupRingHom := lift ℤ_[p] _ _ ((Units.coeHom _).comp σ.rep)
+abbrev viaGroupRing := matrixRep ((groupRingHom σ).toMonoidHom.comp w).toHomUnits
 variable (Δ) in
 lemma exists_finite_groupRing_quotient [Finite κ] {τ : κ → PadicRep G p} (hτ : ∀ s, Continuous
   (τ s).rep) : ∃ (T : AlgCat ℤ_[p]) (q : _ →ₐ[ℤ_[p]] T) (u : ∀ _, T →ₐ[ℤ_[p]] _), Free ℤ_[p] T ∧

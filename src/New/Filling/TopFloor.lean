@@ -121,7 +121,7 @@ lemma pairingNorm_mul_le_massRatio : F.pairingNorm Z.besselVector Z.besselVector
   simp [← ofReal_norm, mul_comm F.unipotentMass, -toReal_prod] at β
   grw [IntermediateGroup.massRatio, ENNReal.le_div_iff_mul_le (by simp) (by simp), groupMeasure,
     stackMeasure_zero_eq, mconv_apply_eq_lintegral Z.isOpen.measurableSet, ← stackMeasure_zero_eq,
-    Level.pairingNorm, upperMeasure, tsub_zero, mul_right_comm, mul_assoc,
+    pairingNorm, upperMeasure, tsub_zero, mul_right_comm, mul_assoc,
     lintegral_mul_const_le, ← lintegral_mul_const' _ _
     (groupMeasure_ne_top unitaryLevel_le_unitaryLevel_one), lintegral_mono fun x ↦ ?_]
   refine if a : Z.besselVector x = 0 then by simp [a] else
@@ -319,7 +319,7 @@ lemma floorZeroForm_le_main_term : F.floorZeroForm Z ≤ F.groupMeasure Z * F.gr
     ⟨mul_mem k.1 a, fun ⟨_, v, b, e⟩ ↦ m (by simp [Γ]; grind [mul_mem a b, Units.mul_inv])⟩)
     ((exists_ideal_cardQuot_eq u k.1).elim fun I ⟨a, b, e⟩ ↦ by simpa [le_inv_iff_le_inv, ← e,
     Nat.two_le_iff, a] using (m <| by simpa [·, Γ] using congr(1 ∈ $b))))⟩⟩)))
-  simp_all [descConv, Gauge.selfNormProduct, Level.selfNorm, floorWeight, ← pow_mul Γ.Λ]
+  simp_all [descConv, Gauge.selfNormProduct, selfNorm, floorWeight, ← pow_mul Γ.Λ]
   grw [C, (by lia : 10000 * _ ≤ 1500000 * 𝔰.n ^ 3)] <;> ring_nf <;> simp
 end IntegralPlace.IsStdLevel
 variable {A ι j : _} {𝔰 : Shape} [SemilocalField A] [StarRing A] {m : _} {T : 𝔰.Form A} (L :

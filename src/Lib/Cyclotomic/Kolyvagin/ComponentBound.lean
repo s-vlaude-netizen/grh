@@ -277,7 +277,7 @@ lemma sum_floorDiff_dvd (t : a ≡ 1 [MOD N]) (r : l.Coprime a) :
   cases' n with n; use 0; grind
   obtain ⟨⟨x, E⟩, ⟨y, F⟩, v, e, rfl⟩ := W _ (r.pow_left n.succ), W _ (r.pow_left n),
     pow_succ' l n ▸ mul_left_comm N l _, he.pos.dest
-  rw [← sum_of_injOn (s := univ.disjSum (Finset.range (N * l ^ n))) _ (((ZMod.val_injective _).comp
+  rw [← sum_of_injOn (s := univ.disjSum (range (N * l ^ n))) _ (((ZMod.val_injective _).comp
     Units.val_injective).sumElim (mul_right_injective₀ (ne l)) fun u y k ↦ L.1.ne_one
     (Nat.eq_one_of_dvd_coprimes (val_coe_unit_coprime u) ⟨y, k⟩ ⟨_, v⟩)).injOn (by
     simp [Set.MapsTo, val_lt]; simp [v, pos]) (fun t d k ↦ by simp [ψ.map_nonunit fun i ↦ k ⟨.inl

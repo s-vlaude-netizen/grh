@@ -1,7 +1,8 @@
 import New.Lift.CokernelKillers
+noncomputable section
 open Algebra Finset IsDiscreteValuationRing LinearMap Module Polynomial Submodule Lift.Pairing
   Lift.KummerChart.JumpLattice
-noncomputable abbrev Lift.KummerChart.tateLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k :
+abbrev Lift.KummerChart.tateLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k :
   KummerChart Γ} O :
   JumpLattice O := ⟨⟨O, actionRep O O χ⟩, fun _ ↦ {-1}, _, .of_cyclotomic_pow 1 (by simp), by simp⟩
 namespace Lift.KummerChart.PairingSide
@@ -11,11 +12,11 @@ variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {S
   S.C) (i' : Letter) (e : ℕ) (o₁ o' : ℕ → ℤ → ℤ)
 lemma stepBack_zero (i : Letter) : i.stepBack 0 = i := rfl
 abbrev inclKer : S.Hom S.extLattice := ⟨.inl .., by aesop (add simp extensionRep)⟩
-noncomputable abbrev projTrivLoc :=
+abbrev projTrivLoc :=
   S.projTriv.wittMap.restrictScalars ℤ_[p] ∘ₗ S.extLattice.kisinLoc.subtype.restrictScalars _
-noncomputable def deepElements o := (S.constantAt i).range.comap S.projTrivLoc ⊓ (invariantsMod
+def deepElements o := (S.constantAt i).range.comap S.projTrivLoc ⊓ (invariantsMod
   (S.extLattice.withExponents i o)).comap (S.extLattice.kisinLoc.subtype.restrictScalars _)
-noncomputable def kerWithExponents o :=
+def kerWithExponents o :=
   S.extLattice.withExponents i o ⊓ (S.projTriv.wittMap.restrictScalars _).ker
 def Reaches (e : ℕ) (A : S.extLattice.kisinLoc →+ S.extLattice.kisinLoc) := ∀ ⦃i o x⦄,
   x ∈ S.deepElements i o → A x - p ^ e • x ∈ locKisinPart (S.kerWithExponents i o)
@@ -57,7 +58,7 @@ lemma exists_extend_form (W : Submodule BdRPlus _) {μ} (h : μ ∈ S.forms) (m 
   let e := finBasis ℤ_[p] S.C
   let ⟨ν, q⟩ :=
     S.trivLattice.exists_functional_extend (e.constr ℕ ((Λ ∘ v - algebraMap _ _ ∘ a) ∘ e))
-  use μ ∘ₗ ↑S.wittFst + ν ∘ₗ S.projTriv.wittMap, fun (t, c) g ↦ ?_, span_le.2 ?_, LinearMap.ext
+  use μ ∘ₗ ↑S.wittFst + ν ∘ₗ S.projTriv.wittMap, fun (t, c) g ↦ ?_, span_le.2 ?_, ext
     (diagTensor_induction ?_) <;> simp [Λ, sum_mem, smul_of_tower_mem, add_mem_cancel_left, *]
   rw [← e.sum_repr c]
   simp [*, extensionRep, -Basis.sum_repr, smul_sum, smul_sub, smul_comm, h t, add_assoc]
@@ -290,7 +291,7 @@ attribute [-instance] LieRinehartAlgebra.toIsScalarTower
 variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {L : JumpLattice O} {x :
   L.Ambient} {l A : ℕ} {i : Letter} {o : ℤ → ℤ} {S : PairingSide O} (hl : 0 < l) (l : ℕ)
 abbrev JumpLattice.shiftedStd (o : ℤ → ℤ) a u := stdExponent l a u + ite (0 = a) (o u) 0
-noncomputable def JumpLattice.constantsModE (A : ℕ) i := (L.locLetterPart l
+def JumpLattice.constantsModE (A : ℕ) i := (L.locLetterPart l
   i).restrictScalars ℤ_[p] ⊓ invariantsMod (withExponents i (shiftedStd l fun _ ↦ A))
 open algebraMap
 lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → ℤ} (hl : 0 < l) {w : _ →

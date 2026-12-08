@@ -62,7 +62,7 @@ lemma exists_graph_eq_of_zeroTerm_ne_zero {a b f g f'} (hf : IsClean f) L (h :
     exacts [ext_col fun j ↦ eq_zero_of_isotropic_of_definite hs _ (by
       simpa [i, ← cᴴ.mul_assoc, ← conjTranspose_mul] using! congr((cᴴ * $k * c) j j)), by_contra
       fun o ↦ let F := doubleDatum f' ∘L pairWeil S T a b (g, 1); h <| name_eq_zero_of_invariant hA
-        _ (S.coordMatrix g _) (ℓ := Lagrangian.zeroTerm T _ ∘L F) (fun z f ↦ by
+        _ (S.coordMatrix g _) (ℓ := zeroTerm T _ ∘L F) (fun z f ↦ by
         simpa [F, homSource_kAdelic, pairWeil, ω_ϱ,
           zeroTerm_lagrangian_eq_theta, show (c.map toAdele)ᴴ * D.lCoord = (fromCols
           ((S.coordMatrix 1 (K * c))ᴴ * stdForm E s) 0) by simp [lCoord, kAdelic, ← map_inv, *,

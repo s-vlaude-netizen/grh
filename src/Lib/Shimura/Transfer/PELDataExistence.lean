@@ -19,7 +19,7 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
   J →* ℂ) (hχ : ∀ g, conjAtSplit w g ∈ levelGU (Fin a) 𝔑 → ∃ h, χ ⟨g, h⟩ = 1) (hw :
   𝔑 ∉ (star w.1).1) t (cz : ∀ g, Commute g z)
   (o : z * conjAtSplit w t ∈ GUPlus E _) : let r (j : J) := conjAtSplit w j * (z * conjAtSplit w t)
-  ∃ b : heckeAlgebra _ ℂ 𝔑, b.1 ∈ spanOn ℂ (Set.range r) ∧
+  ∃ b : heckeAlgebra _ ℂ 𝔑, b.1 ∈ spanOn ℂ (range r) ∧
     b.1 ∈ fixedToEigen (levelGU _ 𝔑) (conjAtSplit w) J χ ∧ ∀ {x} T y,
     (∀ j, T (π (conjAtSplit w (↑j * t)) x) = χ j • y) → (T * π z⁻¹) (π.asAlgebraHom b x) = y := by
   intro r; simp_rw [Subtype.exists, bex_def]; have n j : χ j ≠ 0 := (χ.toHomUnits j).ne_zero

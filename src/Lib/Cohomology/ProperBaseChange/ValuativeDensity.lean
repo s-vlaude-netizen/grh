@@ -149,7 +149,7 @@ abbrev TimesBNat.natWithShift : TimesBNat C ⥤ Type 1 := .mk (·.2) (·.2) ⋙ 
 def TimesBNat.shiftEnd : AddChar ℕ (End (incl C ⋙ Y)) :=
   toMonoidHomEquiv.2 ((Y.curryObj.flip.mapEnd _).comp (SingleObj.toEnd _).toMonoidHom)
 variable {Y} (F) in
-abbrev IsLine (a : Y ⟶ TimesBNat.fst C ⋙ U) := IsBijective (.restrict _ F) (freeAbMap a)
+abbrev IsLine (a : Y ⟶ fst C ⋙ U) := IsBijective (.restrict _ F) (freeAbMap a)
 lemma TimesBNat.isBijective_induced {X} : IsLine F (SemiCartesianMonoidalCategory.fst (fst C ⋙ X)
   natWithShift) := HasUnivPoints.isBijective (⟨⟨·, ⟨⟩⟩, ⟨·, ⟨.zero⟩⟩, 𝟙 _, by aesop,
   fun _ _ f e ↦ ⟨(f, _), ⟨congr(($e.symm, _)), by simp⟩, by bound⟩, by simpa using! bijective_id⟩)
@@ -169,7 +169,7 @@ lemma TimesBNat.shortExact_induced : ∃ w, ShortExact ⟨Sub.sub (freeAb.map
     simp_all [map_add_eq_mul, sub_add, sub_eq_iff_comm]
 abbrev KoszulExact {A B} [Sub B] (i : A → B) g :=
   Injective i ∧ fixedPoints g ⊆ .range i ∧ Surjective (g - id)
-lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ TimesBNat.fst C ⋙ reprBy A} (e : ψ ⋙ reprBy E ≅ incl C ⋙
+lemma IsLine.of_acyclic {Y ψ A E} {q : Y ⟶ fst C ⋙ reprBy A} (e : ψ ⋙ reprBy E ≅ incl C ⋙
   Y) (a : IsAcyclicAt ψ F' E) i g (hi : ∀ D f, ψ.map (q _ (e.1 D f)).1 = i ≫ f.1) (hg : CommSq
   (ψ.whiskerLeft (reprMap g)) e.1 e.1 (shiftEnd Y 1).asHom)
     (h : KoszulExact (F'.map i) (F'.map g)) :

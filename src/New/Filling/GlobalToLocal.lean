@@ -1,6 +1,7 @@
 import New.Filling.GlobalSieve
 import New.Filling.TopFloor
 import New.Filling.AmplitudeSums
+noncomputable section
 open Complex Subgroup Classical ComplexOrder ENNReal Function Matrix MeasureTheory SemilocalField
   Set Valued
 namespace Filling
@@ -10,12 +11,12 @@ attribute [-simp] Filter.eventually_atTop splitGram_eq_ite_oppositeIndex coe_uni
   Sum.forall Unitary.mul_star_self_of_mem inv_mul_cancel₀ star_ofNat
 variable {E} [Field E] [CMType E] {𝔰} (S : Filling E 𝔰) (T : Finset (FinPlace E))
 abbrev IsIntegralOff (x : S.GFin) := x.1 ∈ intGL _ (integralOff T)
-noncomputable def cosetAmplitude [Side] c s c' γ := ∑' x : besselU .. × besselU ..,
+def cosetAmplitude [Side] c s c' γ := ∑' x : besselU .. × besselU ..,
   ite (S.IsIntegralOff T (S.termPosition c c x.1.1) ∧
   x.1.1 * γ * x.2.1⁻¹ ∈ S.termsOver c s c') (S.amplitude c c' (x.1.1 * γ * x.2.1⁻¹)) 0
 variable {𝔰 : Shape} (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarStable] (x :
   S.GFin)
-noncomputable def toPlaces :=
+def toPlaces :=
   U.map (evalPlaces T) (star_evalPlaces T · |>.symm) (S.map_splitGram_latMiddle _)
 class IsFillingLevel [P : IntegralPlace (LocProd T)] (F : Level (Fin (𝔰.k - (6 * 𝔰.ϱ + 13)))
   (S.latMiddle (LocProd T)) (𝔰.ϱ + 1 + 2 * 𝔰.ϱ + 5)) : Prop extends P.IsStdLevel F where

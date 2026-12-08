@@ -178,9 +178,9 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul {X m s L Φ} (H : IsJointlyInvarian
   choose B hb using exists_linear_chain_eq_pure k
   induction' m with j ih; simpa [← hb, *] using hL (B 0 φ h)
   let T g β : TensorChain S j.succ →ₗ[ℂ] _ :=
-    TensorProduct.lift ((k j).jetMatrix.compl₁₂ ((k j).ω (g, h)) β)
-  have (g) β f : T g β (TensorChain.pure f _) = _ := TensorProduct.lift.tmul _ (TensorChain.pure ..)
-  erw [Finset.prod_range_succ, mul_nsmul, ← classIntegral_sum _ (L · |>.toAddMonoidHom) (fun _ ↦ 1)
+    lift ((k j).jetMatrix.compl₁₂ ((k j).ω (g, h)) β)
+  have (g) β f : T g β (TensorChain.pure f _) = _ := lift.tmul _ (TensorChain.pure ..)
+  erw [prod_range_succ, mul_nsmul, ← classIntegral_sum _ (L · |>.toAddMonoidHom) (fun _ ↦ 1)
     (by simp) (by tauto)]
   refine classIntegral_mem_nsmul ?_ (fun a ha g ↦ ?_) fun _ ↦ ih (L := (L · ∘ₗ _)) (fun a _ β ↦ by
     simpa [*] using H a (by bound) (T ..)) ?_ ?_ fun β _ ↦ hL (T ..) ?_ <;> try tauto
