@@ -15,9 +15,9 @@ class IsAbelianScheme extends AddObj A, Smooth A.hom, IsProper A.hom where
 variable {A B T X Y : Over S} [AddObj A] [AddObj B] {R : outParam _} [CommRing R] [ModuleObj R A]
   [ModuleObj R B] (c : R) (f : A ⟶ B)
 structure IsGroupBaseChange {B} [AddObj B] [ModuleObj R B] (p :
-  (Over.map b).obj B ⟶ A) where
+  (CategoryTheory.Over.map b).obj B ⟶ A) where
   isPullback : IsPullback p.left B.hom A.hom b
-  linear {U} : IsLinearMap R (@(Over.map b).map U _ · ≫ p)
+  linear {U} : IsLinearMap R (@(CategoryTheory.Over.map b).map U _ · ≫ p)
 abbrev IsAdditive := IsAddMonHom f
 class abbrev IsIsogeny := IsAddMonHom f, IsFinite f.left, Flat f.left, Surjective f.left
 class IsLinear extends IsAddMonHom f where smul_id_comp (c : R) : (c • 𝟙 A) ≫ f = c • f

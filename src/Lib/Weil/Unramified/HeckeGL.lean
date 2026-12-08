@@ -7,7 +7,7 @@ variable (n : Type*) {A W E : Type*} [Fintype n] [Field E] [NumberField E] (w :
   FinPlace E) [CommRing A] [AddCommGroup W] [Module A W]
 instance : CompactSpace 𝒪[LocField w] := compactSpace_LocInt w
 instance : CompactSpace (Kw n w) := (isCompact_Kw w).compactSpace
-attribute [-simp] inv_exp
+attribute [-simp] WithZero.inv_exp
 attribute [local simp] WithZero.exp_neg
 def localCongruence (m : ℕ) : Subgroup (GL n (LocField w)) :=
   congruenceGL (v.leSubmodule (exp (-m.succ))) id

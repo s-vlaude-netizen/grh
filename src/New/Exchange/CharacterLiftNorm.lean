@@ -98,7 +98,7 @@ open ComplexConjugate MeasureTheory Complex MulAction Subgroup
 attribute [-simp] Nat.card_eq_fintype_card mem_classAut
 variable {E n : _} [Field E] [CMType E] [WeilData E] [Fintype n] (X : LValueData E n)
 attribute [local simp] prod_eq_zero_iff card_ResField places_levelModulus classSum apply_eq_evalForm
-  rankDiff
+  AuxPair.rankDiff
 unseal univ in
 lemma LValueData.auxPair_lifts_trivialLift : X.auxPair.Lifts X.trivialLift 1 := fun _ hw h ↦ by
   have := hecke_transfer_of_equivariant (k :=

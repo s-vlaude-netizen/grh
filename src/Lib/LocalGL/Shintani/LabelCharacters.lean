@@ -178,7 +178,7 @@ lemma exists_isRootChoice_GL [Finite k']
   (γ.map (algebraMap ..)).1 ∈ B → (r γ).1.1 ∈ B := exists_isRootChoice (.mapMatrix σ) (by tauto)
   (by simp [algebraMap, Semiconj]) (by simp [Injective, GeneralLinearGroup.ext_iff]) fun _ ↦ ⟨(·.rec
   (by bound [s.le])), exists_gl_map_eq_of_fixed (σ := σ.toRingHom) (RingHom.injective _) s.ge⟩
-attribute [local simp] DescendsTo DescendsOnCoset evalGL HasCommonLift
+attribute [local simp] DescendsTo DescendsOnCoset Hall.evalGL HasCommonLift
 @[simp] lemma DescendsTo.iff_comp_inl_eq_evalGL : DescendsTo Φ F' ↔ (Φ <| inl ·) = F'.evalGL :=
   ⟨by bound, fun h σ s ↦ by simp_all [funext_iff, σ.ext (g := 1) (s.le ⟨·, rfl⟩)]⟩
 lemma Lift.exists_lift_of_descendsTo [Finite k']
@@ -249,7 +249,7 @@ omit [Finite k] in
 lemma simClassOf_leftMulMatrix {m : ℕ} {A} [Ring A] [Algebra k A] [Finite A]
   (b : Basis (Fin m) k A) t : simClassOf (leftMulMatrix b t).toLin' = simClassOf (mulLeft k t) :=
   (simClassOf_eq_of_equiv b.equivFun (by simp [leftMulMatrix_mulVec_repr])).symm
-attribute [local simp] classInner simClassOf_leftMulMatrix evalGL leftMulMatrix_eq_repr_mul
+attribute [local simp] classInner simClassOf_leftMulMatrix Hall.evalGL leftMulMatrix_eq_repr_mul
   DescendsOnCoset add_eq_zero_iff_neg_eq DescendsTo
 seal Finset.univ Finset.sum Finset.prod in
 lemma exists_torus_induced_descendsTo (r : finrank k L = m) (φ : k' ⊗[k] L →ₐ[k'] K) : ∃ Φ :

@@ -53,7 +53,7 @@ lemma HCParam.IsKHighest.norm_apply_le_of_mem_filtration {L : ℕ} (hx : l.IsKHi
   grw [casimirValue, (sq_abs _).ge, cast_abs.ge, abs_twoRho_le, ← sub_nonneg]
   simp [sub_div, -sub_nonneg]; ring_nf; positivity
   congr! 2; split <;> simp_all [← cast_mul]
-attribute [-simp] End.ofNat_apply
+attribute [-simp] Module.End.ofNat_apply
 attribute [local simp ←] ofReal_pow mul_sum
 attribute [local simp] sum_prod_type E_mem_filtration Ring.lie_def add_mul mul_add mul_sub
 lemma mem_orthogonal_filtration_of_casimirK {n} [Fintype n] {H} [NormedAddCommGroup H]

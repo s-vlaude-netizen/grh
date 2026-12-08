@@ -81,7 +81,7 @@ lemma of_affine (hU : IsAffineOpen U) (h : ∀ᶠ w in 𝓝 w₀, LandsIn (φ w)
     ← ofSection_eq] at this <;> simp_all [LandsIn.mono _ l, field]
 lemma of_isHomogCoords {s b} (hN : @IsProjEmbedding X (Spec R) ι N s) (hp : ∀ i,
   Q (p · i)) (h : ∀ᶠ w in 𝓝 w₀, N.IsHomogCoords
-  (φ w) (p w)) (hb : ∀ w, φ w ≫ s = b := by intro; apply w) : HasGermAt Q φ w₀ :=
+  (φ w) (p w)) (hb : ∀ w, φ w ≫ s = b := by intro; apply Over.w) : HasGermAt Q φ w₀ :=
   h.self_of_nhds.ne_zero.elim fun i a ↦ have ⟨u, _, s, V⟩ := hN.exists_affine_chart i
   have E := (((hQ.1 hp).1.apply_nhds i).eventually_ne a).and h
   of_affine u (E.mono (by aesop)) (s.forall.2 fun F ↦ (hQ.1 hp).2 (.aeval_mvPolynomial (proj ·
@@ -89,7 +89,7 @@ lemma of_isHomogCoords {s b} (hN : @IsProjEmbedding X (Spec R) ι N s) (hp : ∀
 lemma of_jointly_mono {W : Over (Spec R)} [p : IsProper W.hom] {Z : ι → _} (π : ∀ l, W ⟶ Z l) [e :
   ∀ l, HasProjEmbedding (Z l).hom] (H : ∀ {T} {x y : T ⟶ W}, (∀ l, x ≫ π l = y ≫ π l) → x =
   y) {φ b} (h : ∀ l, HasGermAt Q (φ · ≫ (π l).left) w₀) (o : ∀ w, φ w ≫ W.hom =
-  b := by intro; apply w) : HasGermAt Q φ w₀ := by
+  b := by intro; apply Over.w) : HasGermAt Q φ w₀ := by
   choose ν N _ hN using ((hasProjEmbedding_iff _).1 <| e ·)
   choose p hp k using (h · |>.exists_isHomogCoords (hN _).1)
   exact of_isHomogCoords (isProjEmbedding_pi π hN H) (fun i ↦ (hQ.1 (hp · (i _))).2

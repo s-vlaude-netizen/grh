@@ -10,7 +10,7 @@ def orbitPoint b (g : T.G) := g⁻¹.1.1 *ᵥ Pi.single (𝔰.besselFrame b) 1
 @[grind .] lemma floorOf_level_cases : ∀ i : 𝔰.BesselIndex, (floorOf i = level i ∨
   level i + floorOf i = 2 * 𝔰.ϱ) ∧ floorOf i < 𝔰.ϱ ∨
   level i = 𝔰.ϱ ∧ 𝔰.ϱ ≤ floorOf i ∧ floorOf i ≤ 𝔰.n := by simp [level]; lia
-attribute [-simp] sum_sum_type
+attribute [-simp] Fintype.sum_sum_type
 lemma oppositeIndex_spec : ∀ i : 𝔰.BesselIndex, oppositeIndex (oppositeIndex i) = i ∧
   floorOf (oppositeIndex i) = floorOf i ∧ level (oppositeIndex i) + level i = 2 * 𝔰.ϱ :=
   by simp [level]; lia

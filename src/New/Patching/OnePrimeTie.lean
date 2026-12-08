@@ -132,7 +132,7 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
     σ (heckeAction (P g _)) by simp [↓p, ↓sub_mul, -nsmul_eq_mul, ↓nsmul_eq_mul _
     (σ _), -map_smul, by simpa using hm.symm.dvd.trans (Q.dvd_q_sub_one j).natCast])))⟩
 attribute [-instance] Ideal.Quotient.isScalarTower IsScalarTower.to_smulCommClass
-  End.instDivisionRing Subalgebra.seminormedCommRing Subalgebra.smulCommClass_left
+  Module.End.instDivisionRing Subalgebra.seminormedCommRing Subalgebra.smulCommClass_left
 attribute [-simp] CompTriple.comp_eq map_pow map_smul _root_.mul_eq_zero smul_eq_zero
 lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → PadicAlgCl ℓ) (p :
   EllAdicIntegers[X]) (𝓧 : Set (D.Eigensystem Q.w)) (π : 𝓧) e {t} (ht : t ≠ 0) (he :

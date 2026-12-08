@@ -6,10 +6,10 @@ open Matrix MeasureTheory Space G MatMul Finset BigOperators Equiv Fintype Funct
 section
 variable {E} [Field E] [CMType E] {n a} [Fintype n] [Fintype a] {s t}
   (W W₁ : Space E n s) (V V₁ : Space E a t)
-attribute [mk_iff] IsForm IsAutomorphic
-lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, neg g ∈ S.Γ ↔ g ∈ W.Γ := by
-  simp [neg, flipSpace, mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
-    ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| neg ·) ↔ S.IsForm (typeKernel l (-s))
+attribute [mk_iff] IsForm Space.IsAutomorphic
+lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g ∈ S.Γ ↔ g ∈ W.Γ := by
+  simp [Space.neg, flipSpace, Space.mem_Γ_iff_range, ← map_inv, ← smul_one_eq_diagonal, ← mul_assoc,
+    ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| G.neg ·) ↔ S.IsForm (typeKernel l (-s))
   F) ∧ ∀ F : _ → ℂ, integral S.quotMeasure F = ∫ g, F g.neg ∂W.quotMeasure := by
   have m h :=
     measurePreserving_haarU 1 1 (-1) (.subtypeEquivRight h : USign s ≃ USign (-s)) (by simp)

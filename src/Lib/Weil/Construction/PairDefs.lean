@@ -12,7 +12,7 @@ def realVec : (InfinitePlace E × n → ℂ) →+ n → 𝔸 E :=
 def realCoord (p : _ × _) := (y p.2).1 p.1 / (scaleIdele E).1.1 p.1
 abbrev finCoord i := α⁻¹.1 * (y i).2
 def finVec (x : n → _) i := ((0, α.1 * x i) : 𝔸 E)
-attribute [local simp] Finset.mul_sum vecAtPoint adelicSum dotProduct realCoord realVec
+attribute [local simp] Finset.mul_sum Space.vecAtPoint adelicSum dotProduct realCoord realVec
 omit [Fintype n] in
 lemma realVec_realCoord_add : realVec (realCoord y) + (0, y · |>.2) =
   y := by ext <;> simp; grind [conj_scaleIdele_mul]
@@ -100,7 +100,7 @@ lemma dataInner_omega_of_vacElem : V.dataInner V.vacElem (V.ω g V.vacElem) =
   eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem ..), adelicAction]
 attribute [simp] ϱ_apply θ_apply add_apply smul_apply zero_apply dataInner_rho dataInner_omega
   dataInner_vacElem_vacElem dataInner_rho_of_vacElem dataInner_omega_of_vacElem Prod.mk_one_one
-  norm_coe j_ne_zero v_uniformizer U.norm_det
+  Circle.norm_coe WeilData.j_ne_zero v_uniformizer U.norm_det
 lemma θ_ϱ : V.θ (V.ϱ y f) = f y := by simp
 lemma norm_apply_le : ‖f x‖ ≤ ‖V.θ‖ * ‖f‖ := by simpa using V.θ.le_opNorm (V.ϱ x f)
 lemma hasSum_dataInner : HasSum (fun γ ↦ V.dataInner f' (V.ϱ (V.vecAtPoint γ) f)) (V.θ f * conj

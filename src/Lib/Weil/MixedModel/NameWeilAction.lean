@@ -88,7 +88,7 @@ lemma Space.boxProd_name {Θ} (hS : S.IsConjDisjoint) [hΨ : IsSchwartzBruhat S 
     mul_add]; grind
 end
 attribute [local simp ↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
-  name_projOn idem_apply
+  Space.name_projOn idem_apply
 variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
   [Fintype n] {s} {S : Set (FinPlace E)} (hS : S.IsConjDisjoint) (V : Space E n s) {Ψ} [hΨ :
   IsSchwartzBruhat (n := n) S Ψ]

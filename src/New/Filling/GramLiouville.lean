@@ -24,7 +24,7 @@ lemma exists_basis_extend_ker [Fintype σ] {x} (h : (A * x).det ≠ 0) {L} (hL :
 variable [Fintype σ]
 variable [StablyUnram E] {L : Matrix σ P (𝔸f E)} {H : Matrix P σ (𝔸f E)} (u : L * H = 1)
   (V : Submodule E (σ → E)) {s D K} {x : Matrix σ (Fin s) E} (Y : Matrix τ P (𝔸f E))
-@[irreducible] def sublatticeBasis (hs : finrank E V = s := by rfl) :
+@[irreducible] noncomputable def sublatticeBasis (hs : finrank E V = s := by rfl) :
     {m // IsPrimitiveMatrix (Ô E) (H * m) ∧ ∃ᵉ (y : Matrix _ (Fin s) E) (a : GL (Fin s) (𝔸f E)),
   HasLeftInv y ∧ colSpan y = V ∧ m = finAdeleMat y * a.1} :=
   Nonempty.some ((hs ▸ exists_basis_matrix V).elim fun y ⟨i@⟨l, _⟩, e⟩ ↦

@@ -21,7 +21,7 @@ lemma EtaleChart.isOpenSub_of_le_locus {V} (h : V ≤ a.locus) (o : IsOpenSub (V
                  k (by aesop) |>.imp' ((f * ·.1) ∘ sec f) (by simp [← A.exists_toAway_comp_iff f, ← sec_spec]; aesop)), by aesop⟩⟩
 abbrev polyEval := (aeval (R := k) x).1
 abbrev EtaleChart.polyAlgebra := (polyEval a.coordinate).toAlgebra
-attribute [local instance] polyAlgebra
+attribute [local instance] EtaleChart.polyAlgebra
 instance : Smooth k a.R := @.comp k _ _ _ _ _ _ _ _ _ {} a.etale.instSmooth
 variable {x} [IsNoetherianRing k]
 lemma etale_polyEval_iff [FiniteType k R] : (polyEval x).Etale ↔ ∀ ⦃A B⦄ (π : B ⟶ A),

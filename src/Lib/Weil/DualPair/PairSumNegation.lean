@@ -71,7 +71,7 @@ lemma Std.exists_theta_omega_map [RingHomInvPair σ σ] V g (hΓ : ∀ x, D.φ x
     V.dataInner_vacElem_vacElem), congr(√‖$(V₁.isThetaFunctional_rawTheta.2)‖)
   peel h.eq_smul V₁.isThetaFunctional_rawTheta.1; simp_all [theta_eq_rawTheta,
     mul_mul_mul_comm ‹ℂ›, h.2, -ContinuousLinearMap.comp_apply]; tauto
-attribute [local simp] Function.comp_def blockEmb diagonal vecAtPoint dotProduct funext_iff
+attribute [local simp] Function.comp_def blockEmb diagonal Space.vecAtPoint dotProduct funext_iff
   mem_ratVectors
 lemma Space.exists_mapsTo_ratVectors : ∃ g : G E s, ∀ γ ∈ V.ratVectors, g • γ ∈ W.ratVectors :=
   (W.exists_eq_move V).elim

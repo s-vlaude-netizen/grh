@@ -195,7 +195,7 @@ structure AnalyticFamily (D : PEL E) where
   torus b : ThetaTorus D frame (reflection b) (BallFibre E D.Index)
   analyticAt : ∀ b₀ ∈ U, ∀ w, AnalyticAt ℂ (torus · |>.Q w) b₀
   eq_zero_of_linear : ∀ b ∈ U, ∀ v, let d y := fderiv ℂ (torus · |>.Q ((torus b).Q.symm y)) b v
-    (∀ y, d (I • y) = I • d y) → v = 0
+    (∀ y, d (Complex.I • y) = Complex.I • d y) → v = 0
   form_const b' b : (torus b).β = (torus b').β ∧ ∀ w, (torus b).B ((torus b).Q w) =
     (torus b').B ((torus b').Q w)
   re_pos b : ∀ u ≠ 0, 0 < ((torus b).B u u).re

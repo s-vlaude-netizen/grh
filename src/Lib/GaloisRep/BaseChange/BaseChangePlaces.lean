@@ -32,12 +32,12 @@ lemma adjoinRoot_cm_presentation (hm : P.Monic) (ν : ℚ) (hν : ∀ᵉ (σ) (r
 variable {E : Type} (E' : Type) [Field E] [NumberField E] [IsCMField E] [Field E'] [NumberField E']
   [Algebra E E'] (μ : outParam ((𝔸f E)ˣ →* ℂˣ))
 class IsStep extends StablyUnram E, NumberField E', IsCMField E', IsGalois E E',
-    Fact (finrank E E').Prime where
+    Fact (Module.finrank E E').Prime where
   isOpen_ker : μ.ker.IsOpen
   apply_principal x : μ (principalIdele x) = 1
   apply_norm_eq_one_iff z : μ (z * star z) = 1 ↔ ∃ x y, z =
     principalIdele x * .map (adeleNorm E E') y
-  exists_trace_eq_one : ∃ c : 𝓞 E', trace E E' c = 1
+  exists_trace_eq_one : ∃ c : 𝓞 E', Algebra.trace E E' c = 1
 class CMOver K L [Field K] [Field L] [Algebra K L] [PlaceEmbedding K] extends CMType L where
   mem_type_iff σ : σ = Φ (.mk σ) ↔ σ.comp (algebraMap K L) =
     PlaceEmbedding.Φ (.comap (.mk σ) (algebraMap ..))

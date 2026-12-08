@@ -11,7 +11,7 @@ lemma CharUnramifiedAt.apply_locIdele_eq_zpow {w} (h : CharUnramifiedAt ψ w) x 
 namespace IsHeckeOfType
 variable [PlaceEmbedding K] {n S} (h : IsHeckeOfType ψ n) (hS : Set.Finite S)
 include h
-attribute [-simp] extend_apply' map_smul pow_eq_one_iff map_sub Prod.algebraMap_apply
+attribute [-simp] Function.extend_apply' map_smul pow_eq_one_iff map_sub Prod.algebraMap_apply
 attribute [local fun_prop] Continuous.rpow_const
 lemma norm_eq_one x : ‖(ψ x).1‖ = 1 := by
   let U := (normHom.toMonoidHom.comp (Units.coeHom ℂ)).ker.comap ψ

@@ -162,7 +162,7 @@ instance isAppellHumbert_multiplier : IsAppellHumbert C'.hermitianForm C'.multip
 lemma θ_mem : C'.θ ∈ C'.sections 1 := ⟨by fun_prop [θ], by
   simp_all [θ, twistedTranslate, (thetaShift_mem sigma_mem_thetaSpace _).2, multiplier, field]⟩
 @[fun_prop] lemma differentiable_θ : Differentiable ℂ C'.θ := C'.θ_mem.1
-attribute [local simp] thetaShift_apply t_notMem two_t_mem CMLattice.θ exp_add
+attribute [local simp] thetaShift_apply CMLattice.t_notMem CMLattice.two_t_mem CMLattice.θ exp_add
   exp_neg exp_sub canonicalMultiplier deriv_comp_add_const fieldEq riemannForm_def sigmaSign
 @[simp] lemma θ_zero : C'.θ 0 = 1 := by simp
 @[simp] lemma θ_eq_zero_iff : C'.θ z = 0 ↔ z + C'.t ∈ C'.Λ := by simp
@@ -175,8 +175,8 @@ lemma θ_sq : z ∉ C.Λ → C.θ z ^ 2 = (℘[C.1] z - ℘[C.1] C.t) * C.σ z ^
   nth_rw 1 [sq, ← θ_neg]; simp; grind [→ sigma_add_mul_sigma_sub, CMLattice]
 lemma g₃_eq : C.g₃ = 4 * ℘[C.1] C.t ^ 3 - C.g₂ * ℘[C.1] C.t := by
   grind [→ derivWeierstrassP_sq, CMLattice, derivWeierstrassP_eq_zero_iff]
-attribute [local grind! .] a₁_sq g₃_eq quadGen_mul_t_notMem
-  g₂_eq translatedWp.eq_1 ofReal_ne_zero derivWeierstrassP_sq area_pos
+attribute [local grind! .] CMLattice.a₁_sq CMLattice.g₃_eq CMLattice.quadGen_mul_t_notMem
+  CMLattice.g₂_eq CMLattice.translatedWp.eq_1 ofReal_ne_zero derivWeierstrassP_sq area_pos
 lemma σ_two_mul_sq : ∀ z, C.σ (2 * z) ^ 2 = (C.σ z * C.θ z) ^ 2 * (4 * (C.θ z ^ 4 + C.σ z ^ 4) +
     (C.a₁ * C.θ z * C.σ z) ^ 2) := C.eq_of_eq_off_lattice 0 (by grind [sigma_two_mul, θ_sq])
 lemma disc_eq : C.g₂ ^ 3 - 27 * C.g₃ ^ 2 = C.a₁ ^ 4 - 64 := by grind

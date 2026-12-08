@@ -2,7 +2,7 @@ import Lib.ClassField.Places.LocalBasics
 open AddChar Int MulChar NeZero NumberField QZ QuotientAddGroup ValuationSubring ZMod
   ComplexEmbedding Embeddings
 attribute [local simp ←] map_nsmul_eq_pow Finset.mul_sum cast_sum self_sub_fract pow_apply_coe
-  fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul
+  QZ.fracRep_mk RingHom.map_pow Submodule.Quotient.mk_eq_zero valuation_le_one_iff map_nsmul
   mul_assoc
 attribute [local simp] map_add_eq_mul ne add_div div_sub_one map_eq_zero_iff
 variable {r m p : ℕ} [NeZero r] [hp : Fact p.Prime] {B : ClosurePlace} (hB :

@@ -32,8 +32,8 @@ def Data.heckeValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏
   (linePair j i).z : ℂ)
 namespace Data
 variable {P : _} {D : Data P}
-lemma exists_isFlat n [Fintype n] (hn : 4 ≤ card n ∧ card n ≤
-  D.t ∧ 2 ∣ card n := by simp; grind) (χ : AutChar.tameChars D.finite_isChosen.toFinset) :
+lemma exists_isFlat n [Fintype n] (hn : 4 ≤ Fintype.card n ∧ Fintype.card n ≤
+  D.t ∧ 2 ∣ Fintype.card n := by simp; grind) (χ : AutChar.tameChars D.finite_isChosen.toFinset) :
   ∃ p : D.Pair, (rankTwist p.ν n = χ.1.1 ∧ p.ψ = χ.1.2) ∧ p.IsFlat n := ⟨⟨_, _, _, Fintype.card
   n / 2, by simpa using! χ.2.1.mul (hasWeight_upsilonU1_pow _).inv, by simp_all [χ.2.2], by
     grind, fun _ ↦ le_rfl, fun _ ↦
@@ -52,7 +52,7 @@ lemma heightLe_norm_trivialLift_sq {j p} (H : @IsRankOne P D p j) :
   linarith [(D.le_of_hasLogBound :
     log D.chosenGroupOrder + D.f * (8 * q.z * log D.gProd + 8) ≤ D.B₀)]
 end Data
-attribute [local simp] regroupEquiv negIndex detRows
+attribute [local simp] Data.regroupEquiv Data.negIndex Data.detRows
 lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C, ∃ c : D.Twist → ℂ,
   ∀ ϑ, ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧ ∀ (u : Matrix _ a (D.untwistedModulus 2).ResRing) i g
   (w : Matrix a _ (D.untwistedModulus 2).ResRing), u * w = i.1 → fNatural j i g = c ϑ *

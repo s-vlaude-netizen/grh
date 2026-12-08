@@ -74,7 +74,7 @@ lemma LongExactSeq.Hom.five_lemma (h : Hom L _ a b c) (k : AllBijective (c ·)) 
   (fun _ ↦ by apply_rules [h.rotate.rotate.four_lemma,
   forall_bijective_iff_bijectiveUpTo.1]; rintro ⟨⟩ <;> aesop) n.succ⟩
 set_option backward.isDefEq.respectTransparency false
-attribute [local simp] Comparison.pull Surjective H.map H.push covariant contravariant
+attribute [local simp] Comparison.pull Surjective H.map H.push LongExactSeq.covariant contravariant
 lemma LongExactSeq.f_injective_of_g_surjective (L : LongExactSeq) : (∀ m < n, Surjective (L.g m)) →
   Injective (L.f n) := by cases n <;> simp_all [L.injective_f, injective_iff_map_eq_zero,
   exact_delta_f .., exact_g_delta ..]

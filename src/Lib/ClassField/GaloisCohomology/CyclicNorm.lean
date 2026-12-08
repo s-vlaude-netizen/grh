@@ -76,7 +76,7 @@ lemma tate_index_formula_norm {K L} [Field K] [Field L] [Algebra K L] [FiniteDim
     [field]⟩) (by ext; apply Algebra.norm_algebraMap)
   simp [LE.le]; intros
   convert (∏ g, ⟨_, hU g _ ‹_›⟩ : U).2; ext; simp [norm_eq_prod_automorphisms]
-attribute [-simp] map_smul_of_tower Pi.smul_apply one_apply zsmul_eq_mul
+attribute [-simp] LinearMap.map_smul_of_tower Pi.smul_apply one_apply zsmul_eq_mul
 variable {Γ K Ω L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [Field Ω] [Algebra K Ω]
   [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] [Field L] [Algebra K L] [Algebra L Ω]
 lemma IsProGalois.of_fixingSubgroup_eq [IsScalarTower K L Ω] {U} (h :

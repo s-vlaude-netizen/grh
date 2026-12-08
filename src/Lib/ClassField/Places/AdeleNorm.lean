@@ -6,8 +6,8 @@ open Algebra FractionalIdeal Function Module NumberField Subgroup Valued WithZer
   IsDedekindDomain.FiniteAdeleRing IsDedekindDomain.HeightOneSpectrum NumberField.Units
 variable {K} [Field K] [NumberField K] {R S : Set (FinPlace K)} (K' L) [Field K'] [NumberField K']
   [Field L] [NumberField L] [Algebra K' L] [Algebra K L] (w : FinPlace L)
-attribute [-simp] inv_exp
-attribute [local simp] exp_neg
+attribute [-simp] WithZero.inv_exp
+attribute [local simp] WithZero.exp_neg
 @[ext] lemma fractionalIdeal_count_ext {I J : _ˣ} (h : ∀ v : FinPlace K, count K v I.1 = count K v
   J) : I = J := Units.ext ((· K I.ne_zero ▸ by aesop) finprod_heightOneSpectrum_factorization')
 lemma exists_idele_divisor_hom : ∃ d : _ →* _ˣ, (∀ a w, v (a.1 w) ≤ 1 ↔ 0 ≤ count K w (d a)) ∧

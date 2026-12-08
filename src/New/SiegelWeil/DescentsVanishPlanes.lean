@@ -19,7 +19,7 @@ lemma eq_zero_of_heckePolyOp_eq_zero {F w X} (hw : w.IsSplit) (hK : F ∈ spheri
 include h0 D
 attribute [local simp] sourceTerm lt_sqrt lCoord CharUnramifiedAt AutChar.frobValue
   kronecker_mulVec_eq_matToVec name_boxIndicator projOn_empty
-  zeroTerm_apply coordMatrix kAdelic
+  Splitting.zeroTerm_apply coordMatrix kAdelic
 lemma DescentsVanish.integral_sourceTerm_eq_zero [IsBaseAdapted D] {f} (hf : projOn _ S f =
   f) g : ∫ h, θ _ (D.sourceTerm V 0 (pairWeil _ V (a * upsilonU1 ^ card p) 1 (g, h) f)) * Y
   h ∂V.quotMeasure = 0 := by

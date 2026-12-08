@@ -148,7 +148,7 @@ structure HyperbolicBasis where
   gram_eq : basisMatrixᴴ * T * basisMatrix = planeSumGram (hyperbolicGram _ 1)
   card_eq : 𝔰.k + 1 = card ι + 2 * m + 2
   md_det : P.md T.det = 1
-attribute [local simp ←] ext_iff
+attribute [local simp ←] Matrix.ext_iff
 variable {ι T m} (F : HyperbolicBasis ι T m) (b : Fin 𝔰.n) [MeasurableSpace Z] {ζ : Measure Z}
 abbrev Place.weylLaw (l : ℕ) : Measure T.G :=
   (volume.withDensity (md · ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (l + 1))))).map fun c ↦ (floorWeyl l c)⁻¹

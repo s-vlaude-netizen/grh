@@ -45,7 +45,7 @@ open Ainf Multiplicative
 lemma associated_smul_of_dvd (h : ∀ g : Gp p, a ∣ g • a) : Associated (g • a) a :=
   associated_of_dvd_dvd (by simpa using map_dvd (toRingHom _ _ g) (h g⁻¹)) (h g)
 attribute [local simp] p_dvd_iff epsTilt tau constantCoeff_frobEnd algebraMap_toAlgebra
-  isUnit_iff_isUnit_constantCoeff mem_span_pair_iff toWittResidue map_sub
+  Ainf.isUnit_iff_isUnit_constantCoeff mem_span_pair_iff toWittResidue map_sub
   associated_smul_of_dvd mu epsRoot faithfulSMul_iff_algebraMap_injective
 instance : FaithfulSMul ℤ_[p] (WittVector p k) :=
   by simpa using map_injective _ (castHom_injective k)

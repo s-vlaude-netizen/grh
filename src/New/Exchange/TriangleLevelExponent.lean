@@ -53,7 +53,7 @@ lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let 
     ← mul_classSum, trivialLift_apply, TameChar.pow, kernelValue, pairWeil_apply,
     rankTwist, ↓map_div]
   congr with; congr with; ring!⟩
-attribute [local simp] intAlgPart denomBound finite_isChosen twist_one_spec prod_eq_zero_iff
+attribute [local simp] intAlgPart denomBound finite_isChosen twist_one_spec Finset.prod_eq_zero_iff
   NeZero.ne mul_div_mul_left
 lemma intAlgPart_eq_mul_L : ∃ A ≠ 0, ∀ ϑ, intAlgPart H ϑ =
   A * (p.ν * ϑ.toAutChar)⁻¹.L ({w | D.IsChosen w} ∪ ϑ.Q) p.z := by

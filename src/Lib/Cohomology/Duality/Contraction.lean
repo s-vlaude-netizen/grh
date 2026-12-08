@@ -180,7 +180,7 @@ def killingMaps {c} (I : Ideal (ι c)) : Subfunctor (reprFunctor ⟨c⟩) :=
   ⟨fun _ ↦ {f | I.map (ι.map f.1).hom = ⊥}, by simp_all [reprFunctor, ← I.map_map]⟩
 structure Theory extends TorsionCoeff g where
   restrict_surjective c I n :
-    Surjective (map F (freeAb.map (@killingMaps _ _ (ringOf g) c I).ι) n)
+    Surjective (H.map F (freeAb.map (@killingMaps _ _ (ringOf g) c I).ι) n)
   dies_near c I x : (∀ d f, ⟨f⟩ ∈ killingMaps _ I d → F.map f x = 0) → ∀ m, m.IsMaximal → I ≤ m →
     ∃ a ∉ m, ∀ d f, IsUnit ((ringOf g).map f a) → @F.map c d f x = 0
 variable {g ι} (I : IdealFamily ι) (G)

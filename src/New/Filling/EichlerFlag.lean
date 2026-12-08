@@ -79,7 +79,7 @@ lemma SieveSystem.nonneg_and_lowerSemicontinuous [TopologicalSpace C] [FirstCoun
   use by simpa [entrywise] using! (e · |> K.3 _ _ |>.dotProduct_mulVec_nonneg 1),
     fun x _ ↦ ContinuousAt.lowerSemicontinuousAt (ENNReal.continuous_ofReal.continuousAt.comp
       (by cases K; fun_prop))
-attribute [-simp] sum_sub_distrib
+attribute [-simp] Finset.sum_sub_distrib
 def finHeadWeight {A} [SemilocalField A] K i (p : ℕ → Aˣ) := ∏ l ∈ .range i,
   let D := ∏ a ∈ .range (l + 1), (p a).1; if D ∈ SemilocalField.O then √(genIndex D) ^ K else 0
 lemma isUnimodular_latMiddleGram [StarRing A] 𝔰 {N : A} (h : N ∈ R ∧ star N = N) : IsUnimodular R

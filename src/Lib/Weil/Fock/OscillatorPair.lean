@@ -56,7 +56,7 @@ variable {ε ε'} (f : USign ε →* USign ε') (γ : ℤ)
   g.1.1.det ^ γ • realWeil (f g), by simp⟩ (by simp [mul_zpow, mul_comm])
 variable {f γ}
 lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1‖) (hf : Continuous f := by
-  rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (card C) (detTwist f
+  rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (Fintype.card C) (detTwist f
   γ) realInner := ⟨by simp; fun_prop (disch := simp), by simp [field, ← mul_zpow, RCLike.mul_conj],
   conj_modelInner, fun _ ↦ by simp_intro _ [modelInner_self]; positivity ∘ mt
   eq_zero_of_modelInner_self, _, fun _ ↦ by simp [norm_smul, weilRep]; grw [norm_integrated_flip_le,
@@ -81,7 +81,7 @@ lemma realInner_detTwist_pos {κ} (d : C → κ) {P z} : P ≠ 0 ∧ z.1.1.PosDe
 variable {ι} [Fintype ι] {η : ι → _} (T : FockDualPair ε ε' ι) (π :
   USign ε →* fockSpace η →L[ℂ] fockSpace η)
 structure OscillatorRep where
-  unitary_rep : IsUnitaryRep (card ι) π realInner
+  unitary_rep : IsUnitaryRep (Fintype.card ι) π realInner
   derives : IsDerivedAction π (polyVector η) T.oscRows
   inner_pos P z : P ≠ 0 → T.IsHarmonic P → z.1.1.PosDef → 0 < realInner P (π z P)
 structure OscillatorPair π' extends OscillatorRep T π where

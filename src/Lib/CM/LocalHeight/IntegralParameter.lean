@@ -32,7 +32,7 @@ namespace CMLattice
     constantCoeff (taylorVia ι f) = ι (f 0) := congr(ι $constantCoeff_taylorAtZero)
 lemma derivative_taylorVia [CharZero K] f : d⁄dX (taylorVia ι f) = taylorVia ι (deriv f) := ext
     (by simp [coeff_derivative, iteratedDeriv_succ', factorial, field])
-attribute [local simp] derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
+attribute [local simp] CMLattice.derivative_taylorVia map_ofNat taylorVia sub_eq_add_neg
 lemma taylorAtZero_congr {f g} (h : ∀ z, z + C.t ∉ C.Λ → f z = g z) : taylorAtZero f =
   taylorAtZero g := congr(.mk ($(Set.EqOn.iteratedDeriv_of_isOpen h
   C.isClosed_lattice.1.preimage_of_continuous · (C.t_notMem ∘ by simp)) / _))

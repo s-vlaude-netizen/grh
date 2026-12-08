@@ -128,9 +128,9 @@ lemma Model.exists_commuting_tau_ops {E : Type} [Field E] [CMBase E]
 end
 attribute [-instance] instCoeTCOfCoe
 variable {E n : Type} [Field E] [NumberField E] [Fintype n] (w : FinPlace E)
-attribute [local simp] single_apply
+attribute [local simp] Matrix.single_apply
   expUnit_eq_one_iff adicCompletionIntegers.isUnit_iff_valued_eq_one
-  Subgroup.ofDiv exists_eq_mul_iff_v_le transvection funext_iff
+  Subgroup.ofDiv exists_eq_mul_iff_v_le Matrix.transvection funext_iff
 lemma exists_isCuspidalType N [NeZero N] : ∃ θ, IsCuspidalType (localCongruence (Fin N) w 0) θ ∧
     ∀ k, k.1 ∈ localCongruence _ w 1 → θ k = 1 := by
   obtain ⟨_, a, ha⟩ := Fact.mk (CharP.prime_ringChar (ResField w)),

@@ -3,7 +3,7 @@ import New.Columns.ChainValuation
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset Fintype Gf IsSplitLevel Matrix NeZero Valued WithZero Equiv
-attribute [-simp] inv_exp
+attribute [-simp] WithZero.inv_exp
 variable {P} (D : Data P) {p : ℕ} [Fact p.Prime] [PadicPlace p]
 lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExtension (weightEmbedding
   ιₚ τ)) d.1 = diagGL (ite ·.isLeft 1 (ite (star (inducedPlace τ) ∈ D.piPlaces) (.mk0 ↑D.N out) 1)))

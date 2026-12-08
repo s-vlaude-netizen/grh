@@ -6,7 +6,7 @@ variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {L 
   L.Ambient} (g : k.galMonoid) (F : L.Hom L') (m : Lift.FrobGroup Γ) {μ : L.Functional}
 namespace Lift.KummerChart.JumpLattice
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule
-attribute [-simp] toRingHom_ofId map_one pow_eq_one_iff smul_right_inj
+attribute [-simp] Algebra.toRingHom_ofId map_one pow_eq_one_iff smul_right_inj
 attribute [local simp] frobGroup_smul_smul Nat.cast_smul_eq_nsmul invOf_smul_eq_iff smul_pow
 @[simp] lemma Hom.wittMap_smul : ∀ x, F.wittMap (m • x) = m • F.wittMap x :=
   diagTensor_induction (by simp [F.isIntertwining])

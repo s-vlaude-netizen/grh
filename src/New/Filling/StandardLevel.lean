@@ -106,7 +106,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N)
     ?_ ?_) <;> simp (maxDischargeDepth := 19) [-sum_sum_type, entrywise, vecMulVec_apply, add_mem,
     vecMul, x, u.splitGram.isIntMatrix _, F, hE _, J, y _, a.out, *]
 namespace IntegralPlace.IsStdLevel
-@[simp] def gauge (α : Aˣ := 1) (hα : α.1 ∈ R := by simp)
+@[simp] noncomputable def gauge (α : Aˣ := 1) (hα : α.1 ∈ R := by simp)
     (sα : star α.1 = α := by simp [*] <;> ring) : Gauge F := by
   have l := by simpa using ENNReal.div_le_div_left (md_le_one α hα) 2
   obtain ⟨J, c, _, G, o⟩ := h.integral_data.1.isIntMatrix, le_two_of_pow_le_ofReal h.zeta_rank.1,

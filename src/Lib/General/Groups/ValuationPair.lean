@@ -35,8 +35,8 @@ lemma HasCompactSupport.integrable (k : HasCompactSupport f) (c : Continuous f :
     Integrable f ν := c.integrable_of_hasCompactSupport k
 lemma integrable_of_compactSpace [CompactSpace X] (c : Continuous f := by
   fun_prop (disch := simp)) : Integrable f ν := HasCompactSupport.integrable (.of_compactSpace _) c
-scoped[MatMul] attribute [simp] mul_assoc mul_add add_mul sub_mul
-  mul_sub
+scoped[MatMul] attribute [simp] Matrix.mul_assoc Matrix.mul_add Matrix.add_mul Matrix.sub_mul
+  Matrix.mul_sub
 variable {m n R S : Type*}
 section
 variable [Countable m] [Countable n] [Monoid R] [TopologicalSpace R] [ContinuousMul R]
@@ -107,7 +107,7 @@ lemma form_mulVec_mulVec x y : star (g *ᵥ x) ⬝ᵥ J *ᵥ g *ᵥ y = star x �
   simp [star_mulVec, ↓dotProduct_mulVec, mem_U.1]
 @[simps! coe_val] def of (hJ : IsUnit J) M (h : Mᴴ * J * M = J) : U J :=
   ⟨(isUnit_of_mul_isUnit_right (h ▸ hJ)).unit, h⟩
-def map {J J'} (h : map J f = J' := by simp) : U (n := n) J →* U J' := .codRestrict
+def map {J J'} (h : Matrix.map J f = J' := by simp) : U (n := n) J →* U J' := .codRestrict
   ((GeneralLinearGroup.map f).comp (U J).subtype) _ fun g ↦
   h ▸ by erw [mem_U, ← map_conjTranspose_mul_mul f hf, g.2]
 variable {f}

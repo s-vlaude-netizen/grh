@@ -10,7 +10,7 @@ abbrev radicalMeasure := (ratMatrices E n Unit).qms.prod (ratMatrices E Unit Uni
 def constTermAt x f := if xᴴ * V.J * x = 0 then ⨍ y,
   A.thetaTerm V 1 1 f (lineRadical A (y, 0)) x 1 ∂(ratMatrices ..).qms else 0
 attribute [-instance] locallyCompact_of_proper DiscreteUniformity.instDiscreteTopology
-attribute [local simp] thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi
+attribute [local simp] Splitting.thetaTerm sourceTerm_radicalElt star_eq_conjTranspose lineLevi
   radicalElt_mul_kAdelic radicalElt_inv
 lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
   A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by

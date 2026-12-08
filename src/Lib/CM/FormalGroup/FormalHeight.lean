@@ -113,7 +113,7 @@ lemma CMLattice.one_le_norm_coeff_translatedWp_nonsplit {d p} [PrimeSevenModEigh
     _) (y * y * (-1 - y ^ (p - 1))) _)]; simp [coeff_derivative, coeff_C, ← norm_mul]; grind
   simp [← k ▸ legendreSym_eq_pow_of_sq_eq_neg (by omega) (x := residue _ y)
     congr(⟦⟨$(map_sqrt_neg_sq _), _⟩⟧), neg_one_eq_one_iff, ringChar.eq, hm.trans_ne, ne_zero_pow j]
-attribute [local simp ↓] CMLattice.two_t_mem CMLattice.translatedWp Nat.antidiagonal_succ
+attribute [local simp ↓] CMLattice.two_t_mem CMLattice.translatedWp Finset.Nat.antidiagonal_succ
   HasSubst.of_constantCoeff_zero' coeff_X_pow_mul' isUnit_iff_constantCoeff subst_add
   subst_comp_subst_apply subst_mul subst_pow _root_.pow_dvd_pow_iff pow_mul' taylorAtZero_mul
 lemma CMLattice.exists_unit_coeff_degree_le {d} [PrimeSevenModEight d] (E :
