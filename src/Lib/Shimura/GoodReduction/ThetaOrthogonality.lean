@@ -1,4 +1,5 @@
 import Lib.CM.Sigma.SigmaFunction
+open IsAppellHumbert LinearMap Quotient Subtype
 noncomputable section
 open Complex Filter Module NNReal QuotientAddGroup Set Submodule thetaSpace ZSpan
 variable {V : Type} [FinComplexSpace V] {L : Submodule ℤ V} {v : Valuation ℂ ℝ≥0} {B B' :
@@ -68,7 +69,7 @@ lemma LatticeForm.HasShiftBound.of_doubling {ι} (B : ι → LatticeForm L) (w :
   Nonempty (Subtype P) → (∀ D, P D → ∀ i, (B i + B i).HasShiftBound v (w i) (D * C)) → P C := by
   intro P _ h; have m := (le_iInf_mul fun C : Subtype P ↦ C.2 · · · ·)
   exact (m · · · · |>.trans (mul_le_mul_left (by nlinarith [le_sqrt_iff_sq_le.1 (ciInf_le'
-    (@Subtype.val _ P) ⟨sqrt (_ * C), fun i φ k ↦ by
+    (@val _ P) ⟨sqrt (_ * C), fun i φ k ↦ by
     simpa [← sq, ← le_sqrt_iff_sq_le, sqrt_mul] using h _ m i _ (mul_shift_mem_sizes k k 0)⟩)]) _))
 lemma bddAbove_of_mem_sizes : φ ∈ B.sizes v → BddAbove (range φ) :=
   fun (.of_mem_thetaSpace (f := g) G@⟨A, s, n, _⟩ T@⟨_, _⟩) ↦ by
@@ -137,12 +138,12 @@ lemma IsAppellHumbert.sum_shift_mul_shift T [Fintype T] (a : T → B.dualLattice
   (-a s) g z * B.thetaShift (a s) f w = Fintype.card T * f.1 z * g.1 w := by
   have i s := by simpa using (hB.thetaShift_thetaShift (-s) s (f := ·))
   obtain ⟨⟨-, r, p⟩, c, E⟩ := hB.finrank_sq_eq_relIndex,
-    schur_lemma (Q := ∑ s, (LinearMap.domRestrict (LinearMap.proj z ∘ₗ B.thetaShift (-a s))
-    _).smulRight (thetaShiftEnd (a s) f)) fun t ↦ LinearMap.ext fun x ↦ (ha t).elim fun e j ↦ by
+    schur_lemma (Q := ∑ s, (domRestrict (proj z ∘ₗ B.thetaShift (-a s))
+    _).smulRight (thetaShiftEnd (a s) f)) fun t ↦ ext fun x ↦ (ha t).elim fun e j ↦ by
     simpa [Subtype.ext_iff] using Fintype.sum_equiv e _ _ fun s ↦
       i (-a s) x ▸ by simp [hB.thetaShift_thetaShift t, thetaShift_mem_of_dual, smul_smul, mul_comm,
       (by simpa using hB.thetaShift_add_mem (f := ·) · (a (e s)) (j s)), *]
-  rcases finite_of_finrank_pos p, congr(($E g).1 w), congr(LinearMap.trace _ _ $E)
+  rcases finite_of_finrank_pos p, congr(($E g).1 w), congr(trace _ _ $E)
   simp_all [← r, -E, field]
 lemma IsAppellHumbert.exists_proportional_orbit_lattice {O} [CommRing O] [IsDomain O]
   [ValuationRing O] [Algebra O ℂ] [IsFractionRing O ℂ] {ι κ : Type} [Finite ι] [Finite κ] (f : ι →

@@ -2,6 +2,7 @@ import Lib.General.Groups.IndexOfProduct
 import Lib.Weil.DualPair.Flip
 import Lib.Weil.Lift.Staircase
 import Lib.SiegelWeil.Formula.SiegelWeilFormula
+open Space
 seal Finset.univ Finset.sum Finset.prod
 noncomputable section
 section
@@ -294,7 +295,7 @@ lemma IsEdgeFamily.petersson_descent_eq Q : ∃ κ, ∀ i S T 𝔪 x y z,
   ← z.2.petersson_realConv_realConv (h.2.1 _).1 (Subtype.prop _) _ (star a).integrable, z.2.3] <;>
   simp [Space.petersson, realConv, ← integral_conj, h.1 d, h.2.1 d, ↓(h.2.1 _).1.1.2]; rfl)
 end
-attribute [local simp↓] Modulus.disjoint_places_star Modulus.localInner_liftFn Space.dataInner_name
+attribute [local simp↓] Modulus.disjoint_places_star Modulus.localInner_liftFn dataInner_name
 variable {E n m : Type} [Field E] [CMType E] {𝔪 : Modulus E} [Fintype n] [Fintype m] {s t}
   [WeilData E] {S : Space E n s} (T : Space E m t) {w : FinPlace E}
 lemma isSharp_modDatum b (hn : (∀ i j, s i = s j) ∨ Nonempty 𝔪.places) (L : Matrix n m 𝔪.ResRing)
@@ -304,14 +305,14 @@ lemma isSharp_modDatum b (hn : (∀ i j, s i = s j) ∨ Nonempty 𝔪.places) (L
   (star F ⬝ᵥ F / Fintype.card (m × n → 𝔪.ResRing) / Fintype.card (GL n 𝔪.ResRing)) := by
   erw [← comp_equiv_dotProduct_comp_equiv _ _ (.curry ..)] at *
   have q := isPrimitiveMatrix_of_liftFn_ne_zero Prod.mk fun _ ↦ (⟨L, u _ ·⟩)
-  refine ⟨by simpa, Space.name_mem_finitePart .., by simp_all [Space.projOn_name_vacElem], fun g _ ↦
+  refine ⟨by simpa, name_mem_finitePart .., by simp_all [projOn_name_vacElem], fun g _ ↦
     ?_, by simp [Modulus.stdLevelIndex_levelOfSubgroup]; rfl, fun _ ↦ hn.imp_right fun ⟨w⟩ ↦ ⟨_, _,
-    _, _, by simp, inferInstance, fun _ ↦ (q w.2 ·|>.2.imp (by tauto)), Space.integrated_name ..⟩⟩
+    _, _, by simp, inferInstance, fun _ ↦ (q w.2 ·|>.2.imp (by tauto)), integrated_name ..⟩⟩
   by_cases k :
     g ∈ Kf E n; erw [weilMatrixCoeff, ← modDatum_vacVector, pairWeil_modDatum_Kf _ _ _ _ _ ⟨g, k⟩ 1]
   split <;> simp_all [hb.apply_det_eq_charOfTamePart hψ ⟨g, k⟩]
   exact .inr (Finset.sum_eq_zero (by simp; grind [=_ Matrix.mul_assoc, Units.val_eq_one]))
-  rw [weilMatrixCoeff, pairWeil_apply, (Space.omega_name ..).2, map_smul, Space.dataInner_name,
+  rw [weilMatrixCoeff, pairWeil_apply, (omega_name ..).2, map_smul, dataInner_name,
     localInner, MeasureTheory.setIntegral_eq_zero_of_forall_eq_zero] <;> simp_intro .. [k]
   by_contra! c
   have o w h : IsPrimitiveMatrix _ (g.atPlace w).1 :=

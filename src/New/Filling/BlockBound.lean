@@ -1,5 +1,6 @@
 import New.RealPlace.OpenCellBound
 import New.Filling.ThinClasses
+open Subtype
 seal Finset.univ Finset.sum Finset.prod
 open AddSubgroup Module DoubleCoset ENNReal Fintype MatMul Matrix MeasureTheory Submodule
 namespace Filling
@@ -25,7 +26,7 @@ lemma sum_latticeDisc_inv_le [StablyUnram E]
     (sublatticeBasis u.1.3 T).2.1 (equivOfCardEq (by simpa)) (K := .comap (.proj ()) (_ ∙ _))
     (fun | _, ⟨_, h, rfl⟩ => mem_span_singleton_iff_exists_mul.2 ⟨_, h (), rfl⟩) _ (fun
     _ _ ↦ dvd_rfl) (𝔰.k + 1) (by simp; lia) fun B _ a h H ↦ (tsum_eq_single ⟨a, h⟩ fun ⟨b, k⟩ ↦
-    absurd (Subtype.mk_eq_mk.2 (hy b ▸ hy a ▸ QuotientGroup.eq.2 (S.inclHFin_mem_latStabilizer.2
+    absurd (mk_eq_mk.2 (hy b ▸ hy a ▸ QuotientGroup.eq.2 (S.inclHFin_mem_latStabilizer.2
     ⟨(_ * y a).2, fun _ ↦ (by simpa [← mul_apply, mulVec, dotProduct, r] using H _ k _ h ⟨_,
     (y a).2.isIntMatrix.isInt_transpose ·, rfl⟩)⟩)))).le)) else by simp [h])))
   · grw [show genIndex _ = _ by simpa [genIndex_natCast, genIndex_pos,
@@ -38,7 +39,7 @@ lemma sum_latticeDisc_inv_le [StablyUnram E]
     simp [← pow_mul, ← pow_add]; gcongr; lia
   cases' inv_mem (hη φ) with η hη; let P := η.1.toLin.toLinearEquiv
   refine .trans (ENNReal.tsum_le_tsum fun ⟨T, b⟩ ↦ ?_) (tsum_comp_le_tsum_of_injective
-    ((map_injective_of_injective P.injective).comp Subtype.val_injective) _)
+    ((map_injective_of_injective P.injective).comp val_injective) _)
   erw [latticeDisc, sublatticeDisc]; obtain ⟨q, ⟨V, -⟩, x, a, -, hx, e⟩ := sublatticeBasis _ T
   by_cases d : genIndex (qᴴ * q).det = 0; simp [d]
   erw [classCoordX₀, h] at V; simp [e, ← hη, isIntMatrix_middleBaseChange_mul] at V

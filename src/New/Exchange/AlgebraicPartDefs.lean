@@ -1,5 +1,6 @@
 import New.Forms.AuxiliaryPair
 import New.Trace.GoodIdempotent
+open AuxPair LevelPlaces.LevelForm
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 open Finset PolyRep Matrix MvPolynomial Space
@@ -105,7 +106,7 @@ lemma LValueData.toPoly_eq_rename_harmonicPoly η : toPoly _ _ η =
   rename (fun c ↦ (⟨c.1, c.2.1⟩, 0)) (X.auxPair.harmonicPoly η) :=
   congr($(ext_schur_weylEval (rowPos _) (L' := (rename _).toLinearMap ∘ₗ _) fun g ↦ by
   have := (mixedCartan n X.auxPair.colsPlus 0).intertwines g
-  simp_all [AuxPair.harmonicPoly, -mulVec_mulVec, MixedCartanEmbedding.top, letterPoly,
+  simp_all [harmonicPoly, -mulVec_mulVec, MixedCartanEmbedding.top, letterPoly,
     weylKernel, ↓rowSubst_highestPoly, rowSubst, fockLetters, X.one_lt_card]) η)
 omit [WeilData E] in
 lemma LValueData.harmonicPoly_eq_schurCoeffPoly η : X.auxPair.harmonicPoly η =
@@ -129,8 +130,8 @@ lemma LValueData.kernelForm_of_jetDeg_eq_zero g h (k : X.jetDeg = 0) i : X.kerne
   apply C_injective; simpa [nablaBasis_eq_one, schurDetExp, k, smul_eq_C_mul] using
     sum_schur_smul_nablaBasis X.isLiftWeight.1 ..
 lemma LValueData.theta_eq_inner_kernelForm y g' : X.auxPair.θ y (x, g') =
-  inner ℂ (X.kernelForm g') y := by simp [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum,
-  AuxPair.θ, AuxPair.conjKernel, pairTheta, X.theta_pairWeil_fockDatum, conj_gramForm]
+  inner ℂ (X.kernelForm g') y := by simp [inner, innerAt_eq_stdClassSum,
+  AuxPair.θ, conjKernel, pairTheta, X.theta_pairWeil_fockDatum, conj_gramForm]
 lemma LValueData.inner_trivialLift g y : inner ℂ X.trivialLift y = stdClassSum X.chosenLevel
   (X.auxPair.θ y ⟨1, · * g⟩) := by simpa [theta_eq_inner_kernelForm,
   trivialLift_eq_stdClassSum_translate _ g] using map_classSum (innerSLFlip ℂ y) _

@@ -1,6 +1,7 @@
 import Lib.DiscreteSeries.Bruhat.BigCell
 import Lib.SiegelWeil.Mass.TorusMajorant
 import Lib.Adelic.Adeles.ExtensionByZero
+open SetLike NumberField IsHermUnit
 noncomputable section
 open Function Pi Sum ENNReal Fintype stdLattice Matrix MeasureTheory Place Pointwise Ring
   SemilocalField Set Valued MeasureTheory.Measure NumberField.FinitePlace
@@ -54,7 +55,7 @@ lemma locallyIntegrable_sqrt_inv_norm (w : FinPlace E) : LocallyIntegrable fun x
     genIndex_eq_inv_distribHaarChar, ↓genIndex_eq_inv_norm] using ofReal_le_ofReal c))
   simp_all [abs_of_nonneg, Real.le_sqrt']
   grw [b, i, add_sub_cancel, inv_mul_le_one]⟩)
-abbrev Finset.StarStable [NumberField.IsCMField E] := Fact (∀ w ∈ S, star w ∈ S)
+abbrev Finset.StarStable [IsCMField E] := Fact (∀ w ∈ S, star w ∈ S)
 end
 variable {E : Type} [Field E] [CMType E] (S : Finset (FinPlace E)) (μ : ℕ)
   [h : S.StarStable]
@@ -183,15 +184,15 @@ lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
   𝔰.Form A} {e} [IsHermUnit T.splitGram] {u} : let l := 𝔰.besselFrame 𝔰.top; let z := Pi.single l 1
     let h x y := star x ⬝ᵥ T.splitGram *ᵥ y; star u ᵥ* T.splitGram = z ∧ u l = 0 → ∃ k,
     let g :=
-      U.of IsHermUnit.isUnit (1 + (e l)⁻¹ʳ • (vecMulVec (e l • u) (star (e - z) ᵥ* T.splitGram) -
+      U.of isUnit (1 + (e l)⁻¹ʳ • (vecMulVec (e l • u) (star (e - z) ᵥ* T.splitGram) -
       vecMulVec (e - z + (h (e - z) e - P.τ * (h e e - h z z)) • u) (star u ᵥ* T.splitGram))) k
     ((∀ i, floorOf i < 𝔰.ϱ → e i = 0) → g ∈ T.GT 𝔰.ϱ) ∧ (h e e = h z z → IsUnit (e l) →
     orbitPoint 𝔰.top g = e) := fun ⟨a, b⟩ ↦ by
   refine ⟨?_, fun k ↦ mem_floorGroup.2 ?_, fun k _ ↦ orbitPoint_eq_iff.2 ?_⟩
-  any_goals simp [ext_iff_mulVec, ← mulVec_mulVec, IsHermUnit.conjTranspose_eq, vecMulVec_mulVec,
+  any_goals simp [ext_iff_mulVec, ← mulVec_mulVec, conjTranspose_eq, vecMulVec_mulVec,
     star_vecMul, star_form, ← dotProduct_mulVec, ↓op_smul_eq_smul, -mulVec_single, -Pi.star_single,
     mulVec_sub, ((dotProduct_mulVec ..).trans congr($a ⬝ᵥ ·)),
-    ← star_form IsHermUnit.conjTranspose_eq u]; intros; match_scalars <;> grind [inverse_non_unit,
+    ← star_form conjTranspose_eq u]; intros; match_scalars <;> grind [inverse_non_unit,
     besselFrame_last]
   simp [*, vecMulVec_apply]
 def IntegralPlace.intUnits := {u ∈ P.R | ∃ v : Aˣ, v⁻¹.1 ∈ R ∧ v = u}
