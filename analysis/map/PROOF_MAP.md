@@ -32,8 +32,28 @@ From `Main` down: `New.Main`, `New.Endgame.LongForms`, `New.Endgame.ShortAndEnou
 - No module is imported by more than 11 others. There is no hub of shared lemmas; repeated structure has to be found by the shape of statements and proofs, not by import counts.
 - The new argument (`New`) is a third of the text. The library groups `Lib.Weil`, `Lib.Shimura`, `Lib.Cohomology`, `Lib.General`, `Lib.ClassField` and `Lib.PadicHodge` are each 5–8 % of the characters.
 
+## What the groups are about, and how they line up with the author's remark (name-based, not verified)
+
+The tree has no comments at all (no module docstrings, no `--` lines), so what a group is about has to come from its declaration names. [`group_words.py`](group_words.py) lists, per group, the words that its declaration names use often and other groups rarely use; the table is in [`words.md`](words.md). Examples: `Lib.Shimura` (theta, appell, humbert, torsion), `Lib.Weil` (heis, vac, grading: a Weil-representation / Heisenberg setting), `Lib.PadicHodge` (ainf, witt, crys, frob: p-adic Hodge theory), `Lib.ClassField` (artin, idele, tame), `New.Filling` (bessel, amplitude, energy, frame), `New.Selmer` (selmer, ribet, pencil), `New.Lift` (kummer, kisin, pairing), `New.Columns` (marked, collision, loss), `New.Endgame` (prime, error, remainder, lambda, polar).
+
+Levent Alpöge's four-page remark (https://alpo.ge/remark.pdf, read 2026-12-09) is an informal timeline of twenty ideas, not a proof outline. It says the argument is "incredibly long", that he expects it "will be massively simplified, likely immediately", and that Lean is the actual statement of the argument. Matching its items to the module groups by the words above gives this *hypothesis*; no row has been checked by reading the Lean text.
+
+| Idea in the remark (item number) | Groups whose names point to it | Evidence from names only |
+|---|---|---|
+| Stepanov-type determinant; a derivation on a CM curve (1, 2, 4) | `New.Curve`, `Lib.CM` | `jet`, `parameters`, `vacuum`; `lattice`, `taylor`, `deriv` |
+| Iterated theta lifts, their norms and divisibility (8, 9, 10) | `New.Lift`, `New.TwistedHecke`, `Lib.Shimura`, `Lib.Weil` | `theta` (84 in `Lib.Shimura`), `kummer`, `kisin`, `pairing`; `heis`, `grading` |
+| Seesaw; period of the lift is a Bessel period (12) | `New.Seesaw`, `New.Filling`, `Lib.Adelic` | `bessel` (61 in `New.Filling`), `grading`, `adapted` |
+| Cost of each lift; gluing an integral structure across Hecke characters (14, 15) | `New.Exchange`, `New.Filling` | `grid`, `datum`, `tidy`, `exchange`; unclear |
+| Relative trace formula; norm of a projected Poincaré series; approximate orthogonality of columns (16) | `New.Columns`, `New.Rows`, `New.Trace` | `marked`, `collision`, `carrier`, `splitting`, `rigid` |
+| Classes in H¹ that twisting cannot kill; a weakening of Vandiver (17) | `New.Selmer`, `Lib.Cohomology`, `Lib.ClassField`, `Lib.PadicHodge` | `selmer`, `ribet`; `leray`, `hodge`; `artin` |
+| Covolumes, index of theta series, congruences between lifts and forms (18) | `New.Heights`, `New.Rows`, `New.RealPlace` | `height`, `dyad`; `volume`; `measure`, `gauge` |
+| Positivity from a determinant; von Mangoldt sums, explicit-formula test function (4, 5, 6) | `New.Endgame`, `Lib.Analytic`, `Lib.SiegelWeil` | `prime`, `error`, `lambda`, `polar`; `mellin`, `gaussian` |
+| Iwasawa tower; choice of tower (11, 19) | unclear (`Lib.Cyclotomic`, `New.Patching`?) | `stickelberger`, `weighted` |
+
+What this does and does not give. It says where the ideas of the remark probably live, so a reader of the Lean text knows which of the 40 groups to open first for which idea. It does not show that any group is needed in this form, and it gives no simplification by itself.
+
 ## Next steps for the simplification (none done yet)
 
-1. Read the definitions on the spine (`Data`, `primeError`, `entireL`) and the statements of the spine theorems, and write one plain sentence per spine module. Rename nothing in the record tree; the functional-name table (`notes/NAMING.md`) is for the readable edition.
+1. Read the definitions on the spine (`Data`; `primeError` and `entireL` were read 2026-12-09, from the Lean text of `New/Endgame/PrimeError.lean` and `Lib/General/NumberTheory/QuadField.lean`: `entireL χ` is the Dirichlet L-function of χ made entire (the trivial character is replaced by Mathlib's version without the pole). With `λ(k) = residueClass M 1 k · (1 − χ_d(k))`, where `residueClass` is Mathlib's, judging by the lemmas used to bound it the von Mangoldt function restricted to k ≡ 1 mod M, which I did not read, and `χ_d` the quadratic character mod the prime `d`, the file defines `primeError d M x = Σ_{k≤x} λ(k)/k − (1/x)·Σ_{k≤x} λ(k) − log x / φ(M) − Re(logDerivMean d M 1)`, where `logDerivMean d M s = (Σ_ξ (L'/L(quadTwist ξ d) − L'/L(ξ))(s) − 1) / φ(M)` and ξ runs over the characters mod M. So `primeError` is the error term in an asymptotic for weighted von Mangoldt sums in a residue class; the bound `primeError ≤ x^(8ε − 1/2)` is what the proof feeds back into the L-functions) and the statements of the spine theorems, and write one plain sentence per spine module. Rename nothing in the record tree; the functional-name table (`notes/NAMING.md`) is for the readable edition.
 2. Search for families of near-duplicate declarations by statement shape (for example parallel `Rows` and `Columns` constructions), then extract shared lemmas. The extraction of exact repeats was done in round 1; near-duplicates are what remains.
 3. For each extraction, rebuild and replay through the kernels before claiming anything.
