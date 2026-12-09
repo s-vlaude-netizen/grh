@@ -61,5 +61,5 @@ container has to rebuild them (the scripts in `riemann-lean/kernel-check/` and `
 ## Later ideas from the human (2026-12-09), after the verification work
 
 - **Readable edition, pack at the end:** see `analysis/pr3/README.md` (section "Plan: develop readable, pack at the end").
-- **Functional names instead of eponyms:** see `notes/NAMING.md`. Next step is `maps/functional_names.tsv` by concept family, then one mechanical rename into a separate readable edition (never into the record tree).
+- **Functional names instead of eponyms:** see `notes/NAMING.md`. Next step is `maps/functional_names.tsv` by concept family, then one rename into a separate readable edition (hand fixes may be needed where `simp` orders by name) (never into the record tree).
 - **`simplify` for Lean proofs:** see `notes/IDEAS.md`.

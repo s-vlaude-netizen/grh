@@ -87,11 +87,13 @@ Files: [`run/verify_entry.log`](run/verify_entry.log), [`run/verdict.json`](run/
 
 ## Plan: develop readable, pack at the end (idea from the human, 2026-12-09)
 
-PR #3 is the original compact edition plus mechanical changes only: renamed and aliased names (`maps/names.tsv`, 11,290 entries, each marked renamed or alias), merged files (`maps/modules.tsv`, 794 original modules) and layout (`;`, brackets, `λ`). Its own `tools/text_identity_check.py` checks that nothing else changed. So the two directions are cheap and mechanical:
+**Correction (2026-12-09, after reading the author's `README.md` and `tools/README.md`):** an earlier version of this section called PR #3 "the original compact edition plus mechanical changes only" and the two directions "cheap and mechanical". That was too strong. PR #3 is the compact edition with renamed and aliased names (`maps/names.tsv`, 11,290 entries), merged files (`maps/modules.tsv`, 794 original modules), the packed layout (`;`, brackets, `λ`), **and some proofs adjusted by hand**: the author's README says "where the new names or the merged files changed how Lean elaborates a proof, the proof was adjusted" (`simp` orders rewrites by comparing names; a merged file has more instances and section variables in scope). Only the layout scripts (`tools/run_stage3.sh`: `join_tactics.py`, `pack_commands.py`, `squeeze_ws.py`, `parse_check.py`) and a *first version* of the renamer (`rename_consts.py`, `round_names.sh`; dry run on 100 modules: about 16 % fewer lines) are published. The scripts that made the final names and merged the files are not (`tools/README.md`); `maps/` records what they did.
 
-1. **Expand** the tree by inverting the two maps, to read what its structure really is (names and files as in the original edition). The expansion is checked by re-applying the author's tools and comparing with the pinned tree.
-2. **Work on the readable tree** (ours already is one: original names, normal layout), and simplify there: shared lemmas, strands, the proof map.
-3. **At the end, apply the author's published tools** (renaming, aliasing, merging, packing, credited, NOTICE kept) to produce the line-score variant, then build and replay it with the official verifier.
+What follows from that:
+
+1. **Expand** the tree by inverting the two maps, to read what its structure is (names and files as in the original edition). This gives a readable approximation for reading only: the hand-adjusted proofs stay as they are, so it is not guaranteed to equal the original edition nor to build.
+2. **Work on the readable tree** (ours already is one: original names, normal layout, built and checked in six kernels), and simplify there: shared lemmas, strands, the proof map.
+3. **At the end, make the line-score variants** (credited, NOTICE kept): the layout with the author's published layout tools works on our tree as it is (estimate about 49,260 lines, not yet trialled). Renaming and merging need our own run of their first-version renamer, or a translation through their maps, plus hand fixes where elaboration changes; each full build and judge takes about three hours here. Every variant is then built and replayed with the official verifier.
 
 That a readable tree helps a language model is an assumption, not something measured here.
 
@@ -102,7 +104,7 @@ Expanding or packing a tree changes the artifact, so every tree we submit or cla
 | Tree | Purpose | Check |
 |---|---|---|
 | PR #3, pinned (packed) | the entry under review | official `verify.py`: build, kernel replay of every constant, statements, axioms (**done, accepted, 2026-12-09**) |
-| PR #3 expanded with the inverse maps | reading only | text checks only (inverse of `maps/names.tsv`, layout identity against the original compact edition); not built |
+| PR #3 expanded with the inverse maps | reading only | text checks only (inverse of `maps/names.tsv`, layout identity against the original compact edition; the author's hand-adjusted proofs remain as differences); not built |
 | Our readable tree | where we simplify | our six-kernel pipeline (round 2 done; each new round repeats it) |
 | Our packed variant (readable tree + the author's tools) | line-score entry | official `verify.py` again. Before it, to avoid wasted hours, the author's transformation checks: `text_identity_check.py`, `rename_check.py`, `parse_check.py`, and `ConstHashes.lean` (hashes of type and value of every constant, to compare the readable and the packed build with names mapped). These lower the risk; they do not replace the official run |
 
