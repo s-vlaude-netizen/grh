@@ -1,0 +1,796 @@
+793 files to do (0 done before)
+Main	0	0	0	has comments
+New/Main	0	0	0	no candidates
+New/Endgame/LongForms	0	0	0	no candidates
+New/Rows/LiftVolumeHeight	0	0	0	no candidates
+New/Rows/CartanIntegrality	0	0	0	no candidates
+New/Rows/ComparisonForms	0	0	0	no candidates
+New/Rows/MemberOrthogonality	0	0	0	no candidates
+New/Exchange/RowLadder	0	0	0	no candidates
+New/Seesaw/PairTensorData	0	0	0	no candidates
+New/Exchange/GridModuli	0	0	0	no candidates
+New/Rows/MonomialCoefficientVector	1	1	11	1 compiles; tokens saved 11
+New/Exchange/GridMove	3	3	45	1 compiles; tokens saved 45
+New/Rows/MemberKernels	1	0	0	1 compiles, nothing accepted
+New/Columns/ColumnDefs	0	0	0	no candidates
+New/Data/ChosenPlaceLevels	0	0	0	no candidates
+Lib/SiegelWeil/Formula/SiegelWeilFormula	0	0	0	no candidates
+Lib/Weil/MixedModel/EquivariantCoefficients	0	0	0	no candidates
+Lib/Weil/DualPair/ThetaIntegralLaws	1	0	0	1 compiles, nothing accepted
+Lib/Weil/DualPair/FourierCoefficient	0	0	0	no candidates
+Lib/Weil/DualPair/KernelDecay	0	0	0	no candidates
+Lib/Weil/DualPair/DescentsVanishDef	0	0	0	no candidates
+Lib/Weil/DualPair/PairReal	0	0	0	no candidates
+New/Exchange/CrudeModularData	1	1	7	1 compiles; tokens saved 7
+Lib/Weil/MixedModel/AdaptedSplitting	0	0	0	no candidates
+Lib/Weil/MixedModel/HyperbolicSplitting	0	0	0	no candidates
+Lib/Weil/MixedModel/ZeroTermLaw	0	0	0	no candidates
+Lib/Weil/MixedModel/MixedModelIntegrable	0	0	0	no candidates
+Lib/Weil/MixedModel/ZeroTerm	0	0	0	no candidates
+Lib/Weil/MixedModel/NameWeilAction	0	0	0	no candidates
+Lib/Weil/Construction/FinitePart	0	0	0	no candidates
+Lib/Weil/Fock/EntireTheta	0	0	0	no candidates
+Lib/Weil/Construction/DataProduct	0	0	0	no candidates
+Lib/Weil/Construction/PairDefs	0	0	0	no candidates
+Lib/Weil/Construction/ThetaFunctional	0	0	0	no candidates
+New/Rows/LineCoordinates	2	1	27	3 compiles; tokens saved 27
+Lib/Weil/Fock/FockTensor	0	0	0	no candidates
+Lib/Weil/Fock/FockAction	0	0	0	no candidates
+Lib/Weil/Fock/FockVacuum	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/UnitaryNorm	0	0	0	no candidates
+Lib/General/LinearAlgebra/HuaIntegral	0	0	0	no candidates
+Lib/General/LinearAlgebra/HaarUnique	0	0	0	no candidates
+Lib/General/Analysis/OstrowskiTaussky	1	0	0	1 compiles, nothing accepted
+Lib/Weil/MixedModel/AdelicSum	1	0	0	1 compiles, nothing accepted
+Lib/Weil/DualPair/PairSplitting	1	1	7	1 compiles; tokens saved 7
+Lib/Weil/Construction/OrthogonalSum	1	0	0	1 compiles, nothing accepted
+Lib/Weil/Construction/WeilOperators	0	0	0	no candidates
+Lib/Weil/Construction/Model	0	0	0	no candidates
+Lib/Weil/Construction/SubmoduleNormedSpace	0	0	0	no candidates
+Lib/General/Measure/HaarModulus	1	0	0	1 compiles, nothing accepted
+Lib/General/LinearAlgebra/Base	3	2	9	5 compiles; tokens saved 9
+Lib/Adelic/Hecke/HeckeBasic	0	0	0	no candidates
+Lib/General/LinearAlgebra/PartialDerivComm	0	0	0	no candidates
+Lib/General/LinearAlgebra/AdelicRingDefs	1	0	0	1 compiles, nothing accepted
+Lib/General/LinearAlgebra/ExtendColumns	0	0	0	no candidates
+Lib/General/Analysis/HolomorphicIntegral	0	0	0	no candidates
+Lib/Weil/Construction/FiniteVacuum	0	0	0	no candidates
+Lib/Weil/Construction/FiniteHeisenberg	0	0	0	no candidates
+Lib/Weil/Construction/AdelicHeisenberg	0	0	0	no candidates
+Lib/General/LinearAlgebra/ElementOfMatrix	0	0	0	no candidates
+Lib/Adelic/Unitary/SpaceGram	0	0	0	no candidates
+Lib/General/Groups/ValuationPair	2	0	0	3 compiles, nothing accepted
+Lib/General/LinearAlgebra/ValuedMatrix	0	0	0	no candidates
+Lib/Adelic/Adeles/AdditiveCharDefs	0	0	0	no candidates
+Lib/Adelic/Adeles/AdeleTopology	0	0	0	no candidates
+Lib/General/LinearAlgebra/ColumnLattices	1	1	2	1 compiles; tokens saved 2
+Lib/General/Measure/SubgroupIntegral	0	0	0	no candidates
+Lib/Weil/GaussSum/LocalHomUnit	0	0	0	no candidates
+Lib/Adelic/Adeles/AdeleSelfDual	0	0	0	no candidates
+Lib/Adelic/Adeles/AdditiveCharBasic	1	0	0	1 compiles, nothing accepted
+Lib/Adelic/Adeles/RationalPoints	3	3	5	1 compiles; tokens saved 5
+Lib/General/Analysis/FundamentalDomain	1	0	0	1 compiles, nothing accepted
+Lib/Adelic/QuotientMeasure/Unimodular	1	0	0	1 compiles, nothing accepted
+Lib/DiscreteSeries/CuspKernel/CircleMean	0	0	0	no candidates
+Lib/General/Analysis/ZpowSum	0	0	0	no candidates
+Lib/Adelic/QuotientMeasure/Packing	0	0	0	no candidates
+Lib/Adelic/QuotientMeasure/PeriodicMean	0	0	0	no candidates
+Lib/General/NumberTheory/Embeddings	0	0	0	no candidates
+Lib/General/NumberTheory/UpsilonValues	1	1	6	1 compiles; tokens saved 6
+Lib/Adelic/Unitary/SpaceDefs	3	1	4	5 compiles; tokens saved 4
+Lib/Adelic/Adeles/LocalComponents	0	0	0	no candidates
+Lib/Adelic/Adeles/AdeleIdempotent	0	0	0	no candidates
+Lib/General/Groups/CompactMean	0	0	0	no candidates
+Lib/Adelic/Hecke/ClassMean	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/CharacterDefs	0	0	0	no candidates
+Lib/ClassField/HeckeL/EulerProduct	2	2	4	1 compiles; tokens saved 4
+Lib/PadicHodge/Crystalline/NonUnitalUnits	0	0	0	no candidates
+Lib/Adelic/Unitary/SpaceBasic	1	1	2	1 compiles; tokens saved 2
+Lib/Adelic/Adeles/CoprimeValuation	5	1	5	9 compiles; tokens saved 5
+Lib/Adelic/Unitary/CongruenceLevel	2	0	0	3 compiles, nothing accepted
+Lib/Adelic/Adeles/AdelicModulus	1	0	0	1 compiles, nothing accepted
+Lib/General/Algebra/InertResidue	0	0	0	no candidates
+Lib/Weil/Construction/GaussSumSign	0	0	0	no candidates
+Lib/Weil/DualPair/Kronecker	0	0	0	no candidates
+Lib/General/Algebra/GeneralisedIndex	0	0	0	no candidates
+Lib/Adelic/Reduction/MinkowskiSecond	2	1	4	3 compiles; tokens saved 4
+Lib/DiscreteSeries/Bruhat/EichlerMaps	0	0	0	no candidates
+Lib/Adelic/Witt/FrameAction	0	0	0	no candidates
+Lib/GaloisRep/Hilbert90/UnitaryHilbert90	0	0	0	no candidates
+Lib/GaloisRep/Hilbert90/TameDescent	0	0	0	no candidates
+Lib/GaloisRep/BaseChange/OrbitClassSum	0	0	0	no candidates
+Lib/Weil/Construction/FiniteMultiplier	0	0	0	no candidates
+Lib/Weil/Unramified/HeckeGL	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/OscillatorDefs	0	0	0	no candidates
+Lib/Adelic/Adeles/AdelicAbs	1	1	3	1 compiles; tokens saved 3
+Lib/DiscreteSeries/Haar/CompactDualMeasure	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/LogDerivative	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/SkewCoordinates	0	0	0	no candidates
+Lib/GLn/SchurModule/RationalRep	0	0	0	no candidates
+Lib/GLn/SchurModule/SchurMatrix	0	0	0	no candidates
+Lib/GLn/SchurModule/MinorBasis	0	0	0	no candidates
+Lib/GLn/SchurModule/Interlacing	0	0	0	no candidates
+Lib/GLn/SchurModule/Bordering	0	0	0	no candidates
+Lib/GLn/SchurModule/Nabla	0	0	0	no candidates
+Lib/General/Algebra/ZerosCostDegree	1	0	0	1 compiles, nothing accepted
+Lib/Weil/Fock/RealData	0	0	0	no candidates
+Lib/Adelic/Witt/SpaceOperations	2	0	0	3 compiles, nothing accepted
+Lib/Weil/Fock/FockHarmonicCoeff	0	0	0	no candidates
+Lib/Weil/Fock/MixedFockModel	0	0	0	no candidates
+Lib/Weil/MixedModel/Names	0	0	0	no candidates
+Lib/Weil/MixedModel/HyperbolicSpace	0	0	0	no candidates
+Lib/Adelic/Landherr/Landherr	0	0	0	no candidates
+Lib/Adelic/Landherr/SumOfTwoSquares	0	0	0	no candidates
+Lib/ClassField/Global/CMNorms	0	0	0	no candidates
+Lib/ClassField/Global/NormTheorems	0	0	0	no candidates
+Lib/ClassField/Global/ArtinReciprocity	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/RepresentationDefs	2	1	6	3 compiles; tokens saved 6
+Lib/ClassField/Global/AlbertBrauerHasseNoether	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/LocalDuality/RealPlaceSymbols	0	0	0	no candidates
+Lib/Weil/Construction/Projections	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/Places/FrobeniusOnRoots	0	0	0	no candidates
+Lib/ClassField/Places/PadicDecomposition	0	0	0	no candidates
+Lib/ClassField/Places/UnramifiedCharacters	0	0	0	no candidates
+Lib/ClassField/Places/LocalExtension	0	0	0	no candidates
+Lib/ClassField/Places/LocalFrobenius	0	0	0	no candidates
+Lib/ClassField/Places/DecompositionLocal	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/Local/ArtinMapAtPlace	1	1	5	1 compiles; tokens saved 5
+Lib/ClassField/Places/ProfiniteGalois	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/Places/LocalDefs	0	0	0	no candidates
+Lib/ClassField/GaloisCohomology/CyclicClass	0	0	0	no candidates
+Lib/ClassField/Places/GaloisDefs	0	0	0	no candidates
+Lib/ClassField/GaloisCohomology/ContinuousCocycles	0	0	0	no candidates
+Lib/General/Groups/ArtinDefs	0	0	0	no candidates
+Lib/ClassField/Places/CyclotomicCharacter	1	0	0	1 compiles, nothing accepted
+Lib/General/Algebra/AdicRingHomExt	0	0	0	no candidates
+Lib/General/Groups/RatModInt	1	0	0	1 compiles, nothing accepted
+Lib/General/Algebra/RingActions	0	0	0	no candidates
+Lib/General/LinearAlgebra/CommonEigenvectors	0	0	0	no candidates
+Lib/General/LinearAlgebra/SubmersionZero	0	0	0	no candidates
+Lib/ClassField/Places/TameInertia	0	0	0	no candidates
+Lib/ClassField/GaloisCohomology/SylowReduction	0	0	0	no candidates
+Lib/ClassField/Places/Places	2	1	4	3 compiles; tokens saved 4
+Lib/ClassField/GaloisCohomology/CupProduct	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/GaloisCohomology/CyclicNorm	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/ExtendCharacter	0	0	0	no candidates
+Lib/Adelic/Cartan/ProjectiveModules	0	0	0	no candidates
+Lib/ClassField/Places/AdeleNorm	1	1	2	1 compiles; tokens saved 2
+Lib/ClassField/GaloisCohomology/DiscreteUnits	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/HeckeL/HeckeContinuation	0	0	0	no candidates
+Lib/Adelic/Adeles/MatrixApprox	0	0	0	no candidates
+Lib/ClassField/HeckeL/IdelicThetaSum	0	0	0	no candidates
+Lib/Adelic/Adeles/NormAbsValue	0	0	0	no candidates
+Lib/Adelic/Reduction/FirstMinimum	0	0	0	no candidates
+Lib/Weil/Fock/OscillatorPair	0	0	0	no candidates
+Lib/DiscreteSeries/Rigidity/AnalyticVectors	0	0	0	no candidates
+Lib/DiscreteSeries/Rigidity/CasimirGrowth	0	0	0	no candidates
+Lib/DiscreteSeries/Rigidity/HighestVectors	0	0	0	no candidates
+Lib/DiscreteSeries/Rigidity/CasimirBound	1	0	0	1 compiles, nothing accepted
+Lib/General/LinearAlgebra/ExpSurjective	1	0	0	1 compiles, nothing accepted
+Lib/DiscreteSeries/Haar/HaarMass	0	0	0	no candidates
+Lib/Adelic/QuotientMeasure/CocompactIntegrable	0	0	0	no candidates
+Lib/Adelic/QuotientMeasure/IwasawaIntegration	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/SphereFibreIntegral	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/HaarColumnChart	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/RightDerivatives	0	0	0	no candidates
+Lib/Adelic/Landherr/WeakApprox	0	0	0	no candidates
+Lib/Adelic/CuspForms/Petersson	0	0	0	no candidates
+Lib/Adelic/Adeles/IdeleHilbert90	2	0	0	3 compiles, nothing accepted
+Lib/Adelic/CuspForms/RealConvolution	1	0	0	1 compiles, nothing accepted
+Lib/DiscreteSeries/CuspKernel/SchurOrthogonality	0	0	0	no candidates
+Lib/DiscreteSeries/CuspKernel/BumpConvolution	0	0	0	no candidates
+Lib/DiscreteSeries/Haar/RegularRepL2	1	0	0	1 compiles, nothing accepted
+Lib/DiscreteSeries/FlenstedJensen/KTypeProjection	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/PsiBasic	0	0	0	no candidates
+Lib/DiscreteSeries/Holomorphic/HolomorphicExtension	0	0	0	no candidates
+Lib/DiscreteSeries/Holomorphic/MinorEquivariance	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/FlenstedJensenInvariance	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/PsiDecay	0	0	0	no candidates
+Lib/General/LinearAlgebra/BlockDiagonalDet	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/CasimirOnPsi	0	0	0	no candidates
+Lib/General/LinearAlgebra/SmoothMatrices	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/PsiSmooth	0	0	0	no candidates
+Lib/Adelic/CuspForms/Definite	0	0	0	no candidates
+Lib/Adelic/Transference/MassBasic	0	0	0	no candidates
+Lib/DiscreteSeries/Rigidity/KernelFixes	1	0	0	1 compiles, nothing accepted
+Lib/Adelic/Reduction/MahlerForms	0	0	0	no candidates
+Lib/Weil/MixedModel/NameModulus	0	0	0	no candidates
+Lib/Adelic/Reduction/Defs	1	1	3	1 compiles; tokens saved 3
+Lib/Adelic/Witt/MaximalCompact	0	0	0	no candidates
+Lib/Weil/DualPair/Lift	0	0	0	no candidates
+Lib/SiegelWeil/SingularForms/AdaptedHom	0	0	0	no candidates
+Lib/SiegelWeil/Mass/TorusMajorant	0	0	0	no candidates
+Lib/Weil/DualPair/TwoLineTerms	0	0	0	no candidates
+Lib/Weil/DualPair/PairSumNegation	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/LocalCharacters	1	1	1	1 compiles; tokens saved 1
+Lib/ClassField/HeckeCharacter/CharOfDet	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/LineParabolic	0	0	0	no candidates
+Lib/ClassField/HeckeL/AutCharLFunction	0	0	0	no candidates
+Lib/General/Algebra/LatticeComplement	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/HeckeCharacter/CharacterConjugates	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/SplittingCharOnU1	1	1	4	1 compiles; tokens saved 4
+Lib/Weil/GaussSum/ShearInvariance	0	0	0	no candidates
+Lib/General/LinearAlgebra/PartnerAlgebra	0	0	0	no candidates
+Lib/General/Topology/LocalDefs	0	0	0	no candidates
+Lib/Adelic/Adeles/ExtensionByZero	0	0	0	no candidates
+Lib/General/NumberTheory/LocalProduct	0	0	0	no candidates
+Lib/SiegelWeil/StrongApproximation/EqualRankConstant	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/CharacterLevels	2	0	0	3 compiles, nothing accepted
+Lib/SiegelWeil/Formula/SiegelSets	0	0	0	no candidates
+Lib/SiegelWeil/Formula/ZeroTermHeight	0	0	0	no candidates
+Lib/Weil/Unramified/HeckeTransfer	1	1	2	1 compiles; tokens saved 2
+Lib/Weil/Lift/Arrow	0	0	0	no candidates
+Lib/Weil/Lift/Edge	0	0	0	no candidates
+Lib/PadicHodge/PeriodRings/CpIntegers	2	0	0	3 compiles, nothing accepted
+Lib/Adelic/CuspForms/CuspStep	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/LocalThetaCorrespondence	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/HoweArgument	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/JointHarmonicUnique	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/FischerDecomposition	0	0	0	no candidates
+Lib/DiscreteSeries/Theta/JointHarmonicExists	0	0	0	no candidates
+Lib/Weil/DualPair/DatumLevel	0	0	0	no candidates
+Lib/General/LinearAlgebra/BlockMatrices	0	0	0	no candidates
+Lib/Adelic/CuspForms/ReproducingKernel	1	0	0	1 compiles, nothing accepted
+Lib/Weil/Unramified/UniformiserScalar	0	0	0	no candidates
+Lib/Weil/Unramified/SphericalHecke	1	1	2	1 compiles; tokens saved 2
+New/Data/Weights	0	0	0	no candidates
+New/Data/Magnitudes	1	0	0	1 compiles, nothing accepted
+New/Data/AdmissibleData	1	1	2	1 compiles; tokens saved 2
+New/Curve/ConjugateGenerator	1	1	1	1 compiles; tokens saved 1
+New/Curve/FrameSections	1	0	0	1 compiles, nothing accepted
+New/Seesaw/IndexTypes	3	1	2	5 compiles; tokens saved 2
+New/Curve/PeriodDefs	0	0	0	no candidates
+Lib/Weil/Construction/FockThetaFunctions	0	0	0	no candidates
+Lib/Weil/Construction/ConjugateJetDefs	0	0	0	no candidates
+Lib/Shimura/Uniformisation/PeriodLattice	0	0	0	no candidates
+Lib/Shimura/Uniformisation/ModuliPoint	0	0	0	no candidates
+Lib/Shimura/Uniformisation/Frames	1	0	0	1 compiles, nothing accepted
+Lib/Shimura/ComplexTheta/CanonicalMultiplier	0	0	0	no candidates
+Lib/Shimura/Uniformisation/LieExponential	0	0	0	no candidates
+Lib/Shimura/GoodReduction/ThetaOrthogonality	0	0	0	no candidates
+544 files to do (249 done before)
+Lib/CM/Sigma/SigmaFunction	1	1	4	1 compiles; tokens saved 4
+Lib/Shimura/ComplexTheta/ThetaDimension	0	0	0	no candidates
+New/Curve/TightFrameExists	1	1	2	1 compiles; tokens saved 2
+Lib/CM/KroneckerLimit/LogTheta	0	0	0	no candidates
+Lib/CM/LocalHeight/IsogenyIntegrality	0	0	0	no candidates
+Lib/CM/FormalGroup/FormalHeight	1	1	13	1 compiles; tokens saved 13
+Lib/General/Algebra/JetChainRule	0	0	0	no candidates
+Lib/CM/Sigma/PadicSeriesDefs	0	0	0	no candidates
+Lib/CM/LocalHeight/IntegralParameter	1	0	0	1 compiles, nothing accepted
+Lib/General/NumberTheory/QuadFieldSplitting	1	0	0	1 compiles, nothing accepted
+Lib/General/NumberTheory/QuadField	1	0	0	1 compiles, nothing accepted
+Lib/CM/MainTheorem/ConjugateCurve	0	0	0	no candidates
+Lib/CM/Genus/QuadraticZeta	0	0	0	no candidates
+Lib/GaloisRep/Main/LocalEmbedding	0	0	0	no candidates
+Lib/PadicHodge/Crystalline/Defs	0	0	0	no candidates
+Lib/PadicHodge/PeriodRings/BdR	1	0	0	1 compiles, nothing accepted
+Lib/PadicHodge/PeriodRings/BdRPlus	0	0	0	no candidates
+Lib/PadicHodge/PeriodRings/AmaxStructure	0	0	0	no candidates
+Lib/PadicHodge/PeriodRings/ThetaKernel	1	0	0	1 compiles, nothing accepted
+Lib/PadicHodge/PeriodRings/Ainf	2	1	2	3 compiles; tokens saved 2
+Lib/General/Algebra/SuccessiveApprox	0	0	0	no candidates
+Lib/Analytic/Landau/PolarLandau	0	0	0	no candidates
+New/Data/WeilDataOfE	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/SplittingCharExists	0	0	0	no candidates
+Lib/SiegelWeil/SingularForms/SingularForms	1	0	0	1 compiles, nothing accepted
+New/Endgame/PrimeError	1	1	1	1 compiles; tokens saved 1
+New/Curve/ThetaProducts	0	0	0	no candidates
+New/Curve/FormalParameter	1	0	0	1 compiles, nothing accepted
+Lib/General/Algebra/DepthBounds	0	0	0	no candidates
+New/Trace/BadShare	0	0	0	no candidates
+Lib/General/Groups/CentralConvolution	0	0	0	no candidates
+Lib/LocalGL/Green/LabelIdempotents	0	0	0	no candidates
+Lib/LocalGL/Shintani/LabelCharacters	2	0	0	3 compiles, nothing accepted
+Lib/LocalGL/Green/LabelDegree	0	0	0	no candidates
+Lib/General/Algebra/FaithfulChar	0	0	0	no candidates
+Lib/LocalGL/Green/GreenTau	0	0	0	no candidates
+Lib/LocalGL/Green/CuspidalInnerProduct	0	0	0	no candidates
+Lib/LocalGL/Green/CuspidalAtScalars	0	0	0	no candidates
+Lib/LocalGL/Green/CuspidalSupport	0	0	0	no candidates
+Lib/LocalGL/Green/FrobeniusOrbits	0	0	0	no candidates
+Lib/LocalGL/Green/CuspidalFunction	0	0	0	no candidates
+Lib/LocalGL/Green/InductionMean	0	0	0	no candidates
+Lib/LocalGL/Green/MackeyFormula	2	2	5	1 compiles; tokens saved 5
+Lib/General/Groups/IrreducibleCharacters	0	0	0	no candidates
+Lib/General/Groups/CentralProjections	0	0	0	no candidates
+Lib/General/Groups/VirtualCharacters	0	0	0	no candidates
+Lib/General/Combinatorics/Average	0	0	0	no candidates
+Lib/CM/Sigma/CurveTheta	2	1	11	3 compiles; tokens saved 11
+Lib/Shimura/TraceFormula/TraceFormula	0	0	0	no candidates
+Lib/Shimura/HeckeTower/GroupRingOperators	0	0	0	no candidates
+Lib/Adelic/Adeles/OneSidedPoisson	0	0	0	no candidates
+New/Curve/IntegralVacuum	0	0	0	no candidates
+New/Rows/StackedDeterminants	0	0	0	no candidates
+Lib/Shimura/IntegralModel/NeatLevel	1	0	0	1 compiles, nothing accepted
+Lib/Weil/DualPair/ModularDataDecay	1	1	3	1 compiles; tokens saved 3
+Lib/Weil/CompactLift/BranchingPeriod	0	0	0	no candidates
+Lib/Adelic/CuspForms/AlgebraicForms	0	0	0	no candidates
+Lib/Adelic/CuspForms/WeightParameter	0	0	0	no candidates
+Lib/GLn/SchurModule/SchurOrthogonality	0	0	0	no candidates
+Lib/GLn/SchurModule/SchurContinuous	0	0	0	no candidates
+Lib/GLn/Branching/Branching	0	0	0	no candidates
+Lib/GLn/Branching/BranchingVector	0	0	0	no candidates
+Lib/GLn/SchurModule/Gram	0	0	0	no candidates
+Lib/GLn/SchurModule/Hook	0	0	0	no candidates
+Lib/GLn/SchurModule/WeightRepBasic	0	0	0	no candidates
+Lib/Adelic/CuspForms/DeltaForms	1	1	5	1 compiles; tokens saved 5
+Lib/Adelic/CuspForms/HeckePolyEval	0	0	0	no candidates
+Lib/General/Algebra/JetRename	0	0	0	no candidates
+Lib/Adelic/CuspForms/LevelForms	1	1	2	1 compiles; tokens saved 2
+Lib/DiscreteSeries/Holomorphic/HolomorphicChamber	0	0	0	no candidates
+Lib/DiscreteSeries/Holomorphic/HolomorphicMinor	0	0	0	no candidates
+Lib/DiscreteSeries/FlenstedJensen/TailBounds	0	0	0	no candidates
+Lib/Adelic/CuspForms/SmoothFormPairing	0	0	0	no candidates
+Lib/Adelic/CuspForms/ClassReps	0	0	0	no candidates
+Lib/GLn/Dual/ClassSum	1	1	17	1 compiles; tokens saved 17
+Lib/GLn/Dual/MixedCartan	0	0	0	no candidates
+New/Rows/PartnerCut	0	0	0	no candidates
+New/Rows/SemiInvariantNorm	0	0	0	no candidates
+New/Seesaw/AdmissibleComb	0	0	0	no candidates
+New/Seesaw/IntegralAway	0	0	0	no candidates
+New/Seesaw/LatticeAndTorsionDefs	0	0	0	no candidates
+Lib/Weil/Periods/DegreeAndUnipotent	0	0	0	no candidates
+New/Curve/LiveSum	0	0	0	no candidates
+New/Seesaw/NamesAtSplitLevel	0	0	0	no candidates
+Lib/Weil/Lift/Staircase	0	0	0	no candidates
+New/Exchange/LValueRatio	0	0	0	no candidates
+New/Curve/DepthPairs	0	0	0	no candidates
+New/Curve/ConjugatesOfJets	1	0	0	1 compiles, nothing accepted
+Lib/CM/Reciprocity/SemilinearWeilLaw	0	0	0	no candidates
+Lib/Cohomology/Etale/TestRings	0	0	0	no candidates
+Lib/Cohomology/Etale/TestCohomology	0	0	0	no candidates
+Lib/ClassField/HeckeCharacter/LevelModulus	4	1	11	7 compiles; tokens saved 11
+New/Forms/AuxiliaryPair	0	0	0	no candidates
+New/Trace/GoodIdempotent	1	0	0	1 compiles, nothing accepted
+New/Exchange/GridParameters	0	0	0	no candidates
+New/Seesaw/FramesForY	0	0	0	no candidates
+Lib/Adelic/Hecke/ClassSumBounds	0	0	0	no candidates
+Lib/Cohomology/Etale/Defs	3	0	0	5 compiles, nothing accepted
+Lib/DiscreteSeries/Character/FormalDegree	0	0	0	no candidates
+Lib/DiscreteSeries/Character/SectorBound	0	0	0	no candidates
+Lib/DiscreteSeries/Character/KTypeMultiplicity	0	0	0	no candidates
+Lib/DiscreteSeries/Character/LaurentAlternants	0	0	0	no candidates
+Lib/Weil/Periods/FiniteBesselGroup	0	0	0	no candidates
+Lib/LocalGL/TraceFormula/ChangingSigns	0	0	0	no candidates
+Lib/GaloisRep/BaseChange/BaseChangePlaces	1	0	0	1 compiles, nothing accepted
+New/Selmer/FitTwists	0	0	0	no candidates
+New/Exchange/AlgebraicPartDefs	0	0	0	no candidates
+New/Heights/Heights	0	0	0	no candidates
+New/Columns/ChainValuation	1	0	0	1 compiles, nothing accepted
+Lib/LocalGL/TraceFormula/TraceComparison	1	0	0	1 compiles, nothing accepted
+New/Seesaw/GradingsOfY	1	0	0	1 compiles, nothing accepted
+Lib/SiegelWeil/RallisInner/SharpData	0	0	0	no candidates
+Lib/Weil/DualPair/Flip	0	0	0	no candidates
+Lib/General/Groups/IndexOfProduct	0	0	0	no candidates
+Lib/Weil/Periods/DegreeOfT	0	0	0	no candidates
+New/Seesaw/DoubleLiftValue	0	0	0	no candidates
+New/Seesaw/IntegralAsCosetSum	0	0	0	no candidates
+Lib/Weil/Periods/UnfoldingStep	0	0	0	no candidates
+New/Columns/JetExponentBound	1	1	3	1 compiles; tokens saved 3
+Lib/Weil/Periods/BesselIntegral	0	0	0	no candidates
+New/Seesaw/EdgePair	0	0	0	no candidates
+Lib/GLn/Dual/DualWeights	0	0	0	no candidates
+Lib/Weil/CompactLift/RallisFormula	1	0	0	1 compiles, nothing accepted
+Lib/SiegelWeil/Mass/MassRatio	0	0	0	no candidates
+Lib/SiegelWeil/OneVector/OneVector	0	0	0	no candidates
+New/Exchange/SquareLawFourier	0	0	0	no candidates
+Lib/Weil/DualPair/TwoEdgesOnePair	1	0	0	1 compiles, nothing accepted
+New/Exchange/BlockPartners	0	0	0	no candidates
+New/Exchange/CostOfSquares	0	0	0	no candidates
+New/Exchange/TriangleLevelExponent	1	0	0	1 compiles, nothing accepted
+New/Rows/LineArithmetic	0	0	0	no candidates
+New/Columns/SizeEstimates	0	0	0	no candidates
+New/Core/ClassCountBound	0	0	0	no candidates
+New/Filling/BoxPartition	2	1	3	3 compiles; tokens saved 3
+New/Exchange/DeterminantVectors	1	0	0	1 compiles, nothing accepted
+New/Filling/StableCells	0	0	0	no candidates
+New/Filling/CrudeBoundDefs	0	0	0	no candidates
+New/Filling/LevelBridge	3	2	3	3 compiles; tokens saved 3
+New/Filling/Setup	0	0	0	no candidates
+New/Filling/BesselSystem	0	0	0	no candidates
+Lib/DiscreteSeries/CuspKernel/BesselSchurBound	0	0	0	no candidates
+Lib/DiscreteSeries/Bessel/UnipotentCoords	0	0	0	no candidates
+Lib/Adelic/Poincare/MiddleGroupEmbedding	0	0	0	no candidates
+New/Filling/NearTerms	3	0	0	5 compiles, nothing accepted
+Lib/General/Measure/Place	1	1	8	1 compiles; tokens saved 8
+Lib/Adelic/Poincare/BesselSubgroup	0	0	0	no candidates
+Lib/DiscreteSeries/Bruhat/FloorGroups	0	0	0	no candidates
+New/Filling/EichlerFlag	1	0	0	1 compiles, nothing accepted
+New/Filling/GramLiouville	0	0	0	no candidates
+New/Filling/LatticeChart	0	0	0	no candidates
+New/RealPlace/FrameNorm	0	0	0	no candidates
+New/Exchange/CharacterLiftNorm	0	0	0	no candidates
+New/Exchange/ExchangeTheorem	0	0	0	no candidates
+New/Exchange/EqualRankValue	0	0	0	no candidates
+New/Exchange/RealPair	0	0	0	no candidates
+New/Exchange/LowRankIdentity	1	0	0	1 compiles, nothing accepted
+New/Exchange/NonnegativeVanishing	0	0	0	no candidates
+New/Exchange/StandardCoefficients	0	0	0	no candidates
+New/Exchange/ExchangeDifference	0	0	0	no candidates
+New/Exchange/StableSpaces	0	0	0	no candidates
+New/Exchange/PartnersMatch	0	0	0	no candidates
+Lib/SiegelWeil/Tower/LargeSideConstantTerm	0	0	0	no candidates
+Lib/DiscreteSeries/Bruhat/BigCell	2	0	0	3 compiles, nothing accepted
+Lib/SiegelWeil/Tower/LineGaussSum	0	0	0	no candidates
+Lib/Weil/MixedModel/RapidSections	0	0	0	no candidates
+New/SiegelWeil/DescentsVanishPlanes	1	1	3	1 compiles; tokens saved 3
+New/SiegelWeil/AuxPairVanishing	0	0	0	no candidates
+New/Exchange/TriangleNorms	0	0	0	no candidates
+New/Exchange/OneSquare	0	0	0	no candidates
+New/Selmer/RankOneDenominator	0	0	0	no candidates
+New/Selmer/LevelPlacesChosen	0	0	0	no candidates
+Lib/SiegelWeil/Tower/ConstantTerm	1	1	2	1 compiles; tokens saved 2
+Lib/GaloisRep/Main/AvatarCompatibility	1	1	6	1 compiles; tokens saved 6
+Lib/GaloisRep/BaseChange/BaseChangeEigenchar	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/BaseChange/BaseChangeLevel	0	0	0	no candidates
+Lib/GaloisRep/BaseChange/BaseChangeWeight	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/BaseChange/TwistedTraceSum	0	0	0	no candidates
+Lib/GaloisRep/LocalGlobal/LocalTranslates	0	0	0	no candidates
+Lib/Adelic/CuspForms/FormRepresentation	0	0	0	no candidates
+Lib/LocalGL/Iwahori/SortedExponents	0	0	0	no candidates
+Lib/LocalGL/Iwahori/IwahoriInjective	1	1	6	1 compiles; tokens saved 6
+Lib/GaloisRep/Main/HeckeOperatorOfFunction	0	0	0	no candidates
+Lib/LocalGL/Iwahori/IwahoriConjugation	0	0	0	no candidates
+Lib/General/Groups/CyclicSubrep	2	1	7	3 compiles; tokens saved 7
+Lib/GaloisRep/BaseChange/ParahoricColumns	0	0	0	no candidates
+Lib/LocalGL/Iwahori/HeckeCounts	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/BaseChange/WeilDataExtension	0	0	0	no candidates
+Lib/GaloisRep/BaseChange/UnitaryRoots	0	0	0	no candidates
+Lib/ClassField/Global/Avatars	1	0	0	1 compiles, nothing accepted
+Lib/ClassField/Chebotarev/FrobeniusFilter	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/Pseudocharacter/FibreSum	0	0	0	no candidates
+Lib/GaloisRep/Pseudocharacter/SemisimpleReps	0	0	0	no candidates
+Lib/ClassField/Grunwald/Grunwald	0	0	0	no candidates
+Lib/ClassField/Places/Conjugation	0	0	0	no candidates
+Lib/ClassField/Places/SelmerDefs	0	0	0	no candidates
+Lib/General/NumberTheory/StableLattice	1	1	12	1 compiles; tokens saved 12
+Lib/General/Algebra/FittingDuality	1	1	1	1 compiles; tokens saved 1
+Lib/GaloisRep/WeightCongruence/WeightCongruence	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/Main/SplitPlaceCount	0	0	0	no candidates
+Lib/GaloisRep/Main/AttachedDefs	0	0	0	no candidates
+Lib/Shimura/HeckeTower/WildType	1	0	0	1 compiles, nothing accepted
+Lib/Shimura/Uniformisation/RiemannFormAdelic	0	0	0	no candidates
+Lib/Shimura/AbelianScheme/ThetaFamily	0	0	0	no candidates
+Lib/Shimura/Uniformisation/UniformisationExists	0	0	0	no candidates
+Lib/Shimura/ThetaGroup/ThetaStructure	0	0	0	no candidates
+Lib/Shimura/ThetaGroup/SectionLifts	0	0	0	no candidates
+Lib/Shimura/IntegralModel/GroupBaseChange	0	0	0	no candidates
+Lib/Shimura/AbelianScheme/KernelRing	0	0	0	no candidates
+Lib/General/Geometry/TensorPowers	1	0	0	1 compiles, nothing accepted
+Lib/General/Geometry/ProjectiveSpace	1	1	7	1 compiles; tokens saved 7
+Lib/General/Geometry/PointFunctions	0	0	0	no candidates
+Lib/GaloisRep/Main/AttachedDeterminant	1	0	0	1 compiles, nothing accepted
+Lib/Shimura/ThetaModuli/CutOutIdeals	0	0	0	no candidates
+Lib/General/Geometry/ConstantFunctions	0	0	0	no candidates
+Lib/General/Algebra/TangentNakayama	0	0	0	no candidates
+Lib/Shimura/AbelianScheme/Specialisation	0	0	0	no candidates
+Lib/General/Geometry/SeparatingPoints	0	0	0	no candidates
+Lib/Shimura/Uniformisation/HolomorphicFamily	0	0	0	no candidates
+Lib/General/Geometry/ReducedClosure	3	1	4	5 compiles; tokens saved 4
+Lib/General/Geometry/LocalTerms	0	0	0	no candidates
+Lib/Cohomology/Etale/Functoriality	0	0	0	no candidates
+Lib/PadicHodge/Characters/LocalCharacters	0	0	0	no candidates
+Lib/PadicHodge/Characters/UnramifiedPeriods	1	0	0	1 compiles, nothing accepted
+Lib/PadicHodge/Crystalline/GoodCriterion	0	0	0	no candidates
+Lib/PadicHodge/Limit/LocalLimit	0	0	0	no candidates
+Lib/PadicHodge/Limit/HodgeTateProjectors	0	0	0	no candidates
+Lib/PadicHodge/Comparison/CrystallineLimit	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/CrystallinePeriodMatrix	0	0	0	no candidates
+Lib/PadicHodge/BlochKato/CocycleContinuity	0	0	0	no candidates
+Lib/PadicHodge/Crystalline/Jumps	0	0	0	no candidates
+Lib/PadicHodge/Limit/LimitDefs	0	0	0	no candidates
+Lib/PadicHodge/Crystalline/HodgeTateFrame	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/HodgeFrame	0	0	0	no candidates
+Lib/PadicHodge/TateSen/DeRhamFiltration	0	0	0	no candidates
+Lib/PadicHodge/TateSen/NearOne	0	0	0	no candidates
+Lib/ClassField/Places/CyclotomicRamification	0	0	0	no candidates
+Lib/PadicHodge/PeriodRings/FundamentalKernel	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/PeriodMatrixFrame	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/PeriodMatrixBasis	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/ChartScalars	1	0	0	1 compiles, nothing accepted
+Lib/Shimura/AbelianScheme/TangentCoords	2	1	2	3 compiles; tokens saved 2
+Lib/PadicHodge/WachKisin/KummerChart	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/KummerChartExists	0	0	0	no candidates
+Lib/General/NumberTheory/Valuation	1	0	0	1 compiles, nothing accepted
+Lib/General/Groups/ResidualIrreducibility	0	0	0	no candidates
+Lib/GaloisRep/Main/SeedRepresentation	0	0	0	no candidates
+Lib/GaloisRep/HodgeTateCocharacter/HodgeTateCocharacter	0	0	0	no candidates
+Lib/Shimura/IntegralModel/ModelExistence	0	0	0	no candidates
+Lib/Shimura/ThetaModuli/UniversalFamily	0	0	0	no candidates
+Lib/Shimura/Deformation/TangentBound	0	0	0	no candidates
+Lib/Shimura/Uniformisation/LiftedIsogenies	0	0	0	no candidates
+Lib/Shimura/Uniformisation/ModelAlongArc	0	0	0	no candidates
+Lib/Shimura/Extension/ArcExtension	0	0	0	no candidates
+Lib/PadicHodge/Crystalline/RegularityFrobenius	1	0	0	1 compiles, nothing accepted
+Lib/Shimura/Uniformisation/ThetaCoords	0	0	0	no candidates
+Lib/Shimura/ThetaNormality/RiemannRelation	0	0	0	no candidates
+Lib/Shimura/ThetaModuli/ThetaTorus	0	0	0	no candidates
+Lib/Shimura/ThetaNormality/NormalGeneration	0	0	0	no candidates
+Lib/Shimura/ThetaModuli/FlatClosure	0	0	0	no candidates
+Lib/Shimura/Uniformisation/AppellHumbert	0	0	0	no candidates
+Lib/General/Geometry/SerreSaturation	0	0	0	no candidates
+Lib/Shimura/Deformation/DrinfeldLifting	0	0	0	no candidates
+Lib/Shimura/CongruenceRelation/KernelReduction	0	0	0	no candidates
+Lib/Shimura/GoodReduction/ArcReduction	0	0	0	no candidates
+Lib/Shimura/ThetaModuli/FamilyFromPoints	0	0	0	no candidates
+Lib/Shimura/GoodReduction/PeakContraction	0	0	0	no candidates
+Lib/Shimura/GoodReduction/GaussUnfolding	0	0	0	no candidates
+Lib/Shimura/GoodReduction/HermitianAction	0	0	0	no candidates
+Lib/Shimura/IntegralModel/UniversalPoints	0	0	0	no candidates
+New/Data/Different	2	0	0	3 compiles, nothing accepted
+Lib/Shimura/Transfer/MarkedPairs	0	0	0	no candidates
+Lib/Shimura/ThetaGroup/RigidFibres	0	0	0	no candidates
+Lib/General/Geometry/Lefschetz	0	0	0	no candidates
+Lib/Shimura/TraceFormula/MarkedEqDefinite	0	0	0	no candidates
+Lib/General/Geometry/SmoothnessCriterion	0	0	0	no candidates
+Lib/Shimura/CongruenceRelation/CongruenceStep	0	0	0	no candidates
+Lib/Cohomology/PointClass/GaloisRep	0	0	0	no candidates
+Lib/Cohomology/PointClass/ProjectivePointClass	0	0	0	no candidates
+Lib/Cohomology/PointClass/PointClassProduct	0	0	0	no candidates
+Lib/Cohomology/Hodge/FixedPointFormula	0	0	0	no candidates
+Lib/Cohomology/Hodge/DiagonalClass	0	0	0	no candidates
+Lib/Shimura/ThetaGroup/ComplexComparison	1	0	0	1 compiles, nothing accepted
+Lib/Cohomology/Hodge/GrothendieckSymbol	0	0	0	no candidates
+Lib/Cohomology/Hodge/Kunneth	0	0	0	no candidates
+Lib/Cohomology/Hodge/DepthVanishing	0	0	0	no candidates
+Lib/General/Geometry/ChartedSchemes	0	0	0	no candidates
+Lib/PadicComparison/Descent/AlmostAcyclic	0	0	0	no candidates
+Lib/PadicComparison/Crystalline/PeriodLifting	0	0	0	no candidates
+Lib/Cohomology/Hodge/PointClass	1	1	11	1 compiles; tokens saved 11
+Lib/PadicComparison/Completion/RootSystems	0	0	0	no candidates
+Lib/PadicComparison/Crystalline/TestGenericFibre	1	0	0	1 compiles, nothing accepted
+Lib/Cohomology/Etale/ConnectedComponents	0	0	0	no candidates
+Lib/Cohomology/Etale/ContinuityAtlas	0	0	0	no candidates
+Lib/Cohomology/Etale/Partitions	0	0	0	no candidates
+Lib/Cohomology/Etale/BijectiveComparisons	0	0	0	no candidates
+Lib/General/Algebra/DisjointUnions	0	0	0	no candidates
+Lib/General/Algebra/CechDescent	0	0	0	no candidates
+Lib/Cohomology/Hodge/WitnessCocycles	0	0	0	no candidates
+Lib/Cohomology/Etale/AcyclicTests	0	0	0	no candidates
+Lib/Cohomology/Etale/FilteredColimits	0	0	0	no candidates
+Lib/Cohomology/Etale/TestEnvelope	0	0	0	no candidates
+Lib/General/Algebra/TensorCohomology	0	0	0	no candidates
+Lib/Shimura/Uniformisation/BallModel	1	1	2	1 compiles; tokens saved 2
+Lib/PadicComparison/Crystalline/CrystallineTests	0	0	0	no candidates
+Lib/General/Algebra/MultivariateHensel	0	0	0	no candidates
+Lib/PadicComparison/Descent/VDescent	0	0	0	no candidates
+Lib/PadicComparison/Descent/TestCover	0	0	0	no candidates
+Lib/General/Geometry/OpenSubfunctors	1	1	5	1 compiles; tokens saved 5
+Lib/Cohomology/Etale/ClosedClasses	0	0	0	no candidates
+Lib/Cohomology/Etale/RelativeChains	0	0	0	no candidates
+Lib/Cohomology/Etale/Relations	0	0	0	no candidates
+Lib/PadicComparison/Descent/ReductionModP	1	0	0	1 compiles, nothing accepted
+Lib/General/Geometry/ProperAtlas	0	0	0	no candidates
+Lib/General/Geometry/ProperSchemes	1	0	0	1 compiles, nothing accepted
+Lib/Cohomology/ProperBaseChange/ProperBaseChange	0	0	0	no candidates
+Lib/Cohomology/Etale/ProperFunctors	0	0	0	no candidates
+Lib/Cohomology/ProperBaseChange/SubringSplitting	0	0	0	no candidates
+Lib/Cohomology/ProperBaseChange/KummerLine	0	0	0	no candidates
+Lib/Cohomology/ProperBaseChange/ValuativeDensity	1	1	4	1 compiles; tokens saved 4
+Lib/Cohomology/Hodge/HodgeSite	2	2	9	1 compiles; tokens saved 9
+Lib/Cohomology/Etale/GluingWithSupports	0	0	0	no candidates
+Lib/General/Geometry/EtaleCharts	2	0	0	3 compiles, nothing accepted
+Lib/Cohomology/WoodsHole/IsolatedCoincidences	1	0	0	1 compiles, nothing accepted
+Lib/Cohomology/PointClass/LocusEquations	1	0	0	1 compiles, nothing accepted
+Lib/Cohomology/PointClass/LinePointClass	0	0	0	no candidates
+Lib/PadicComparison/HodgeTate/GaloisTwist	1	0	0	1 compiles, nothing accepted
+Lib/PadicComparison/HodgeTate/HodgeTateMap	0	0	0	no candidates
+Lib/PadicComparison/HodgeTate/HodgeTatePairs	0	0	0	no candidates
+Lib/PadicComparison/HodgeTate/GenericFibreTests	0	0	0	no candidates
+Lib/Cohomology/Duality/Contraction	2	1	3	3 compiles; tokens saved 3
+Lib/Cohomology/PointClass/HomogeneousCoords	0	0	0	no candidates
+Lib/Cohomology/Kunneth/LerayHirschBasis	0	0	0	no candidates
+Lib/Cohomology/ProperBaseChange/PointwiseTests	0	0	0	no candidates
+Lib/Cohomology/ProperBaseChange/FieldExtension	0	0	0	no candidates
+Lib/Cohomology/ProjectiveLine/NormalizationPullback	1	1	1	1 compiles; tokens saved 1
+Lib/PadicComparison/Duality/IntegrationOverLine	0	0	0	no candidates
+Lib/PadicComparison/Duality/MovingKernel	0	0	0	no candidates
+Lib/Cohomology/ProjectiveLine/PerfectLine	0	0	0	no candidates
+Lib/PadicComparison/Primitive/TiltedTheory	0	0	0	no candidates
+Lib/PadicComparison/HodgeTate/HodgeTateVectors	0	0	0	no candidates
+Lib/PadicComparison/CrystallineFrobenius/CrystallineCohomology	0	0	0	no candidates
+Lib/PadicComparison/Crystalline/CrystallineClasses	0	0	0	no candidates
+Lib/PadicComparison/ToricTower/CrystallineLines	0	0	0	no candidates
+Lib/Cohomology/ProjectiveLine/LineChernClass	1	0	0	1 compiles, nothing accepted
+Lib/PadicComparison/CrystallineFrobenius/DenseRelation	0	0	0	no candidates
+Lib/Cohomology/Etale/EllAdicCohomology	0	0	0	no candidates
+Lib/PadicComparison/HodgeTate/GaloisWeight	0	0	0	no candidates
+Lib/PadicComparison/Primitive/PrimitiveComparison	0	0	0	no candidates
+Lib/Cohomology/SmoothBaseChange/SmoothBaseChange	0	0	0	no candidates
+Lib/PadicComparison/Primitive/PrimitivePeriods	0	0	0	no candidates
+Lib/Shimura/Eigenspace/EigenQuotient	0	0	0	no candidates
+Lib/Shimura/Transfer/PELDataExistence	0	0	0	no candidates
+Lib/DiscreteSeries/Character/WeylTrace	0	0	0	no candidates
+Lib/Shimura/TraceFormula/DefiniteTrace	0	0	0	no candidates
+Lib/LocalGL/Iwahori/ExponentOfLabel	0	0	0	no candidates
+Lib/LocalGL/Shintani/ShintaniLifting	0	0	0	no candidates
+Lib/GaloisRep/Division/MultiplicityFreeSum	0	0	0	no candidates
+Lib/GaloisRep/LocalGlobal/TameExponent	0	0	0	no candidates
+New/Seesaw/BesselGeneric	0	0	0	no candidates
+New/Seesaw/GoodDatumExists	0	0	0	no candidates
+New/Seesaw/AdmissibleEvaluation	0	0	0	no candidates
+New/Seesaw/MovedVacuumComb	0	0	0	no candidates
+New/Filling/FillingData	0	0	0	no candidates
+New/Filling/ColumnCoords	0	0	0	no candidates
+Lib/PadicComparison/Crystalline/CrystallineEtale	1	1	2	1 compiles; tokens saved 2
+New/Filling/AmplitudeSums	0	0	0	no candidates
+New/Filling/UnipotentCovolume	0	0	0	no candidates
+New/RealPlace/BesselOrthonormal	0	0	0	no candidates
+New/RealPlace/CellNeighbourhood	0	0	0	no candidates
+New/RealPlace/GramSection	0	0	0	no candidates
+New/RealPlace/GramSectionBounds	0	0	0	no candidates
+Lib/DiscreteSeries/Bessel/BesselNormInvariance	0	0	0	no candidates
+Lib/DiscreteSeries/Bessel/RealMeasures	0	0	0	no candidates
+Lib/General/NumberTheory/FundamentalDomains	0	0	0	no candidates
+New/DiscreteSeries/BesselExistence	0	0	0	no candidates
+New/DiscreteSeries/TwoFactorSetup	0	0	0	no candidates
+New/DiscreteSeries/GaussianShape	0	0	0	no candidates
+New/DiscreteSeries/MinorExpansion	0	0	0	no candidates
+Lib/General/LinearAlgebra/FramedCoefficient	0	0	0	no candidates
+New/Exchange/SteepParameters	0	0	0	no candidates
+New/DiscreteSeries/RestrictionLemma	0	0	0	no candidates
+New/RealPlace/BesselCut	0	0	0	no candidates
+New/RealPlace/OpenCellBound	0	0	0	no candidates
+New/RealPlace/SobolevCell	0	0	0	no candidates
+New/RealPlace/BandLimits	0	0	0	no candidates
+New/Filling/PoincareSeries	1	1	19	1 compiles; tokens saved 19
+New/RealPlace/ComplexGauge	0	0	0	no candidates
+Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure	0	0	0	no candidates
+Lib/DiscreteSeries/Bruhat/ComplexPlace	0	0	0	no candidates
+New/RealPlace/LevelGauge	0	0	0	no candidates
+New/RealPlace/ComplexShells	1	1	7	1 compiles; tokens saved 7
+New/RealPlace/LocalTheorem	0	0	0	no candidates
+New/RealPlace/WeightPlancherel	0	0	0	no candidates
+New/RealPlace/FloorKernels	0	0	0	no candidates
+New/RealPlace/FlatCharts	0	0	0	no candidates
+New/Rows/GluedFormTheta	0	0	0	no candidates
+New/Curve/KatzDivisibility	0	0	0	no candidates
+Lib/CM/LocalHeight/EulerAdditionFormula	0	0	0	no candidates
+Lib/Shimura/ComplexTheta/PeriodVanishing	0	0	0	no candidates
+New/Filling/FillingTheorem	0	0	0	no candidates
+New/Filling/RowDimension	0	0	0	no candidates
+New/RealPlace/Size	1	0	0	1 compiles, nothing accepted
+New/Selmer/HeckeStableSubspaces	0	0	0	no candidates
+New/Selmer/AptTuples	0	0	0	no candidates
+New/Selmer/AptTupleDefs	0	0	0	no candidates
+New/Selmer/DeterminantBound	0	0	0	no candidates
+New/Selmer/BlocksAndCocycles	0	0	0	no candidates
+New/Rows/Separation	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/Main/SphericalAllRanks	0	0	0	no candidates
+Lib/GaloisRep/EvenRank/ThetaLift	0	0	0	no candidates
+Lib/LocalGL/Tadic/ChainLemma	0	0	0	no candidates
+Lib/LocalGL/Iwahori/HeckeOnLineStabiliser	0	0	0	no candidates
+New/Exchange/AlgebraicPartConjugates	0	0	0	no candidates
+Lib/Adelic/CuspForms/BaseLevel	2	0	0	3 compiles, nothing accepted
+New/Rows/SparseThetaSum	1	1	3	1 compiles; tokens saved 3
+Lib/DiscreteSeries/Holomorphic/NearMaximum	0	0	0	no candidates
+New/Weil/FockCoeffDecay	0	0	0	no candidates
+Lib/Weil/Fock/ReproducingFormula	0	0	0	no candidates
+New/Rows/NaturalFormNear	1	1	2	1 compiles; tokens saved 2
+New/Rows/RealMatching	0	0	0	no candidates
+New/Trace/GoodFormTransfer	0	0	0	no candidates
+New/Trace/LabelRigidity	1	1	8	1 compiles; tokens saved 8
+New/Exchange/ChainNorms	0	0	0	no candidates
+New/Exchange/TriangleArrows	0	0	0	no candidates
+New/GaloisRep/LabelUniqueness	0	0	0	no candidates
+Lib/GaloisRep/LocalGlobal/LabelCompatibility	0	0	0	no candidates
+Lib/GaloisRep/LocalGlobal/EigencharCompatibility	0	0	0	no candidates
+Lib/GaloisRep/BaseChange/BaseChangeLabel	0	0	0	no candidates
+Lib/GaloisRep/LocalGlobal/ParahoricTypeLabel	0	0	0	no candidates
+New/Seesaw/UnfoldingStages	0	0	0	no candidates
+New/Seesaw/LinesStep	0	0	0	no candidates
+New/Seesaw/EqualLinesOrbit	0	0	0	no candidates
+New/Filling/FillingAdmissible	0	0	0	no candidates
+New/Filling/DegreeBounds	0	0	0	no candidates
+New/Rows/Carrier	1	1	1	1 compiles; tokens saved 1
+New/Filling/TopFloor	0	0	0	no candidates
+New/Filling/StandardLevel	0	0	0	no candidates
+Lib/Adelic/Adeles/FinitePlaceDensity	1	1	5	1 compiles; tokens saved 5
+New/Filling/GlobalToLocal	1	0	0	1 compiles, nothing accepted
+New/Seesaw/StandardLatticeLevel	0	0	0	no candidates
+New/Columns/TwistedHeckeType	0	0	0	no candidates
+New/Filling/GlobalSieve	1	0	0	1 compiles, nothing accepted
+New/Seesaw/LiftCharacters	1	0	0	1 compiles, nothing accepted
+New/Core/ModuleIndex	0	0	0	no candidates
+New/TwistedHecke/ElementaryDivisors	0	0	0	no candidates
+New/Curve/JetDivisibility	1	1	8	1 compiles; tokens saved 8
+New/TwistedHecke/FrobeniusFactors	0	0	0	no candidates
+New/TwistedHecke/RootLemma	0	0	0	no candidates
+New/TwistedHecke/ClassMeans	0	0	0	no candidates
+New/TwistedHecke/DeepFormCost	0	0	0	no candidates
+New/TwistedHecke/TwistingData	0	0	0	no candidates
+New/TwistedHecke/InterlacingCone	0	0	0	no candidates
+New/TwistedHecke/Counting	1	0	0	1 compiles, nothing accepted
+New/Filling/FiniteSystem	0	0	0	no candidates
+New/Filling/FixedLines	0	0	0	no candidates
+New/Filling/CrudeEnergy	0	0	0	no candidates
+New/Filling/BlockBound	0	0	0	no candidates
+New/Filling/ThinClasses	0	0	0	no candidates
+New/Filling/SchurTest	1	1	8	1 compiles; tokens saved 8
+New/RealPlace/VolumeKernel	1	0	0	1 compiles, nothing accepted
+New/Filling/LinkPairing	0	0	0	no candidates
+New/Heights/OneDeterminant	0	0	0	no candidates
+New/Rows/RowVolume	1	1	7	1 compiles; tokens saved 7
+New/Filling/Moments	2	0	0	3 compiles, nothing accepted
+New/Selmer/FitTwistsExist	0	0	0	no candidates
+New/Selmer/DenominatorBound	1	1	2	1 compiles; tokens saved 2
+New/Selmer/BaseLevelOfLabel	0	0	0	no candidates
+New/Selmer/LabelledColumns	0	0	0	no candidates
+New/Selmer/ValueFamilies	1	1	7	1 compiles; tokens saved 7
+New/Selmer/Corepresentable	0	0	0	no candidates
+Lib/ClassField/GaloisCohomology/TameCocycles	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/SelmerMembership	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/SelmerRelations	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/GreenbergWilesBound	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/ProjectiveCount	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/SplitPrimeReciprocity	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/EquivariantUnits	0	0	0	no candidates
+Lib/ClassField/GreenbergWiles/SelmerBasic	0	0	0	no candidates
+Lib/Cyclotomic/Stickelberger/GaussSums	0	0	0	no candidates
+Lib/ClassField/Places/LocalBasics	0	0	0	no candidates
+Lib/Cyclotomic/Kolyvagin/Components	0	0	0	no candidates
+Lib/Cyclotomic/Voronoi/StickelbergerInteger	0	0	0	no candidates
+Lib/General/NumberTheory/ZeroSymmetry	0	0	0	no candidates
+Lib/General/Algebra/SumOverUnits	0	0	0	no candidates
+Lib/General/NumberTheory/ClassNumberBound	0	0	0	no candidates
+Lib/General/NumberTheory/ProcyclicImage	0	0	0	no candidates
+Lib/LocalGL/TaylorWiles/HeckeAlgebra	0	0	0	no candidates
+New/Selmer/RibetElement	0	0	0	no candidates
+Lib/Cyclotomic/OddSha/OddShaBound	0	0	0	no candidates
+Lib/Cyclotomic/Kolyvagin/ComponentBound	1	1	3	1 compiles; tokens saved 3
+New/Selmer/TateTwistSteps	0	0	0	no candidates
+New/Selmer/TiltingLemma	0	0	0	no candidates
+New/Selmer/LinePointPowers	0	0	0	no candidates
+New/Selmer/RibetFirstOrder	0	0	0	no candidates
+Lib/General/Algebra/BlockFittingBound	0	0	0	no candidates
+New/Selmer/RibetCramer	0	0	0	no candidates
+New/Selmer/CrystallineRank	0	0	0	no candidates
+Lib/ClassField/LocalDuality/CrystallineDuality	0	0	0	no candidates
+Lib/PadicHodge/BlochKato/BlochKato	0	0	0	no candidates
+Lib/PadicHodge/Crystalline/PairingDefs	0	0	0	no candidates
+Lib/PadicHodge/WachGamma/KisinModuleDefs	2	2	5	1 compiles; tokens saved 5
+Lib/PadicHodge/Herr/GaloisLattices	1	0	0	1 compiles, nothing accepted
+Lib/PadicHodge/WachKisin/DeRhamValues	0	0	0	no candidates
+New/Selmer/ThickSpacing	0	0	0	no candidates
+New/Selmer/RowBalanced	0	0	0	no candidates
+New/Selmer/TwistTheorem	0	0	0	no candidates
+New/Selmer/RootsOfUnityPoints	0	0	0	no candidates
+New/Lift/ExponentTheorems	0	0	0	no candidates
+New/Lift/FewLowJumps	0	0	0	no candidates
+New/Lift/LongGap	1	1	4	1 compiles; tokens saved 4
+New/Lift/CokernelKillers	0	0	0	no candidates
+New/Lift/HodgeExpansion	0	0	0	no candidates
+New/Lift/ExponentLattices	0	0	0	no candidates
+Lib/PadicHodge/WachGamma/GaloisOnFrames	0	0	0	no candidates
+Lib/PadicHodge/WachKisin/FrameTheorem	0	0	0	no candidates
+Lib/PadicHodge/WachGamma/Letters	1	0	0	1 compiles, nothing accepted
+New/Lift/CupProductBound	0	0	0	no candidates
+New/Lift/SparseThickLetters	0	0	0	no candidates
+New/Selmer/OnePlaceDefect	0	0	0	no candidates
+New/Selmer/CrystallineBound	0	0	0	no candidates
+New/Selmer/HeckeString	0	0	0	no candidates
+New/Patching/OnePrimeTie	0	0	0	no candidates
+Lib/LocalGL/TaylorWiles/AuxPlaceOperators	1	0	0	1 compiles, nothing accepted
+Lib/GaloisRep/LocalGlobal/TypeFrobenius	0	0	0	no candidates
+New/Patching/OnePrime	0	0	0	no candidates
+New/Selmer/TrianglePrimes	0	0	0	no candidates
+New/Selmer/ReciprocityLaw	0	0	0	no candidates
+New/Selmer/RowsExist	0	0	0	no candidates
+New/Selmer/TwistForRows	0	0	0	no candidates
+New/Endgame/ShortAndEnough	0	0	0	no candidates
+New/Seesaw/SeesawTheorem	0	0	0	no candidates
+New/Columns/LocalStatement	0	0	0	no candidates
+New/Columns/MarkedPrimeType	0	0	0	no candidates
+New/Exchange/CrudeRows	0	0	0	no candidates
+New/Exchange/GridFirstColumns	0	0	0	no candidates
+Lib/Cohomology/Hodge/CupProduct	3	1	4	5 compiles; tokens saved 4
+New/Data/DataExist	0	0	0	no candidates
+New/Endgame/OneSidedCriterion	0	0	0	no candidates
+Lib/Analytic/QuadraticTwist/ZeroFreeTwist	0	0	0	no candidates
+Lib/Analytic/Primes/AuxiliaryPrimes	0	0	0	no candidates
+New/Exchange/RowsReached	1	1	5	1 compiles; tokens saved 5
+Lib/Analytic/PolyaVinogradov/PolyaVinogradov	0	0	0	no candidates
+Lib/Analytic/DirichletTheta/MellinTheta	1	1	5	1 compiles; tokens saved 5
+New/Rows/HeckeValueHeight	1	0	0	1 compiles, nothing accepted
+accepted candidates: 56  estimated tokens saved: 283

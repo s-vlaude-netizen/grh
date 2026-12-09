@@ -1,0 +1,24 @@
+== round 3 driver start (branch round3, start tree 38cb101) (2026-12-09 15:07:09)
+tree: 1,452,238 tokens, 4,499,128 non-whitespace characters (comments blanked), 793 files
+== stage adopt: start (2026-12-09 15:07:12)
+== round 3 driver start (branch round3, start tree 38cb101) (2026-12-09 18:14:41)
+tree: 1,452,238 tokens, 4,499,128 non-whitespace characters (comments blanked), 793 files
+== stage adopt: start (2026-12-09 18:14:45)
+== committed adopt (2026-12-09 18:19:01)
+== stage adopt: ok (2026-12-09 18:19:01)
+tree: 1,452,170 tokens, 4,498,961 non-whitespace characters (comments blanked), 793 files
+== stage hoist: start (2026-12-09 18:19:03)
+== round 3 driver start (branch round3, start tree 824c8f3) (2026-12-09 19:30:56)
+tree: 1,451,995 tokens, 4,498,984 non-whitespace characters (comments blanked), 793 files
+== stage adopt: done before, skipped (2026-12-09 19:31:03)
+== stage hoist: start (2026-12-09 19:31:03)
+accepted candidates: 56  estimated tokens saved: 283
+== committed: round 3: repeated binder lists of a file moved into one variable line (hoist.py) (d2cb536 roun) (2026-12-09 20:55:48)
+== stage hoist: ok (2026-12-09 20:55:48)
+tree: 1,451,712 tokens, 4,498,710 non-whitespace characters (comments blanked), 793 files
+== stage omit: start (2026-12-09 20:55:53)
+accepted candidates: 35  estimated tokens saved: 253
+== committed: round 3: runs of identical omit/include prefixes written once in a section (hoist.py) (0c26657 roun) (2026-12-09 21:18:40)
+== stage omit: ok (2026-12-09 21:18:40)
+tree: 1,451,459 tokens, 4,498,104 non-whitespace characters (comments blanked), 793 files
+== round 3 driver end (2026-12-09 21:18:43)
