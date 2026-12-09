@@ -63,3 +63,9 @@ container has to rebuild them (the scripts in `riemann-lean/kernel-check/` and `
 - **Readable edition, pack at the end:** see `analysis/pr3/README.md` (section "Plan: develop readable, pack at the end").
 - **Functional names instead of eponyms:** see `notes/NAMING.md`. Next step is `maps/functional_names.tsv` by concept family, then one rename into a separate readable edition (hand fixes may be needed where `simp` orders by name) (never into the record tree).
 - **`simplify` for Lean proofs:** see `notes/IDEAS.md`.
+
+## Why background jobs die (found 2026-12-09, 19:30 UTC) and what keeps them alive
+
+The container is reclaimed a few minutes after the session goes idle, and it is started again by the next scheduled wake-up or message (`uptime -s` equals the wake-up time). Every process dies with it, `setsid nohup` or not. The "restarts" of 2026-12-09 at 11:03, 12:08 and 19:30 UTC were exactly that: they came at the times of my scheduled wake-ups, not at a time of day.
+
+What survives: a **tracked background task** of the harness (`run_in_background` Bash, at most 2 h) keeps the session active. So: start the job with `setsid nohup`, then start a tracked waiter such as `until ! pgrep -f chain3.sh >/dev/null; do sleep 90; done; tail chain.log` with `timeout 7200000`, and re-arm it whenever its "killed at the time limit" notice arrives. Scheduled wake-ups are only the fallback.
