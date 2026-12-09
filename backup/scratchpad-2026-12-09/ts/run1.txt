@@ -1,0 +1,36 @@
+| edition | files | tokens | non-ws chars | chars/token | mean identifier length |
+|---|---:|---:|---:|---:|---:|
+| authors' compact | 793 | 1,462,926 | 4,511,148 | 3.084 | 5.42 |
+| this tree (round 1, published) | 793 | 1,462,778 | 4,502,928 | 3.078 | 5.41 |
+| this tree (round 2, being verified) | 793 | 1,462,022 | 4,499,128 | 3.077 | 5.40 |
+| Astra | 793 | 1,462,353 | 4,509,417 | 3.084 | 5.42 |
+| leaderboard #1 | 2 | 937 | 3,530 | 3.767 | 7.69 |
+| pull request #3 | 2 | 12,275 | 25,099 | 2.045 | 3.26 |
+
+| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` per 1000 tokens | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| authors' compact | 76,137 | 59.3 | 201 | 55 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| this tree (round 1, published) | 76,287 | 59.0 | 201 | 56 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| this tree (round 2, being verified) | 76,217 | 59.0 | 201 | 56 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| Astra | 76,101 | 59.3 | 201 | 55 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| leaderboard #1 | 41 | 86.1 | 1,195 | 3 (47.5 %) | 11.7 | 100.0 % | 100.0 % |
+| pull request #3 | 42 | 597.6 | 24,743 | 3 (94.7 %) | 22.0 | 100.0 % | 97.4 % |
+
+Lead over `authors' compact` (negative = smaller than the reference); content = fewer tokens, style = shorter tokens:
+
+| edition | chars | tokens (content) | chars/token (style) | share of the lead that is style | same text as the reference (8-gram Dice) |
+|---|---:|---:|---:|---:|---:|
+| this tree (round 1, published) | -0.18 % | -0.01 % | -0.17 % | 94 % | 99.6 % |
+| this tree (round 2, being verified) | -0.27 % | -0.06 % | -0.20 % | 77 % | 15.1 % |
+| Astra | -0.04 % | -0.04 % | +0.00 % | -2 % | 15.3 % |
+| leaderboard #1 | -99.92 % | -99.94 % | +22.17 % | -3 % | 0.2 % |
+| pull request #3 | -99.44 % | -99.16 % | -33.69 % | 8 % | 0.0 % |
+
+| edition | unsound or unchecked | code run at compile time | devices for longer text |
+|---|---:|---:|---:|
+| authors' compact | 0 | 0 | 8 |
+| this tree (round 1, published) | 0 | 0 | 8 |
+| this tree (round 2, being verified) | 0 | 0 | 8 |
+| Astra | 0 | 0 | 8 |
+| leaderboard #1 | 0 | 0 | 0 |
+| pull request #3 | 0 | 0 | 0 |

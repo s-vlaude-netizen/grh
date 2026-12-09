@@ -1,0 +1,36 @@
+| edition | files | tokens | non-ws chars | chars/token | mean identifier length | words and punctuation marks (a dotted name counts each part) |
+|---|---:|---:|---:|---:|---:|---:|
+| authors' compact | 793 | 1,460,785 | 4,511,148 | 3.088 | 5.39 | 1,684,129 |
+| this tree, round 1 (published) | 793 | 1,460,637 | 4,502,928 | 3.083 | 5.38 | 1,682,729 |
+| this tree, round 2 | 793 | 1,459,881 | 4,499,128 | 3.082 | 5.38 | 1,681,549 |
+| Astra | 793 | 1,460,212 | 4,509,417 | 3.088 | 5.39 | 1,683,350 |
+| leaderboard #1 | 793 | 1,482,366 | 4,509,489 | 3.042 | 5.40 | 1,692,627 |
+| pull request #3 | 271 | 1,488,179 | 3,287,304 | 2.209 | 3.31 | 1,683,479 |
+
+| edition | non-blank lines | chars/line | longest line | lines > 100 chars (share of text) | `;` per 1000 tokens | `λ` / (`λ` + `fun`) | `↦` / (`↦` + `=>`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| authors' compact | 76,137 | 59.3 | 201 | 55 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| this tree, round 1 (published) | 76,287 | 59.0 | 201 | 56 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| this tree, round 2 | 76,217 | 59.0 | 201 | 56 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| Astra | 76,101 | 59.3 | 201 | 55 (0.1 %) | 5.2 | 0.0 % | 97.7 % |
+| leaderboard #1 | 1,140 | 3955.7 | 31,054 | 814 (99.6 %) | 15.9 | 100.0 % | 97.7 % |
+| pull request #3 | 652 | 5041.9 | 72,395 | 306 (99.6 %) | 15.9 | 100.0 % | 97.7 % |
+
+Lead over `authors' compact` (negative = smaller than the reference); content = fewer tokens, style = shorter tokens:
+
+| edition | chars | tokens (content) | chars/token (style) | share of the lead that is style | same text as the reference (8-gram Dice) |
+|---|---:|---:|---:|---:|---:|
+| this tree, round 1 (published) | -0.18 % | -0.01 % | -0.17 % | 94 % | 99.6 % |
+| this tree, round 2 | -0.27 % | -0.06 % | -0.20 % | 77 % | 99.5 % |
+| Astra | -0.04 % | -0.04 % | +0.00 % | 0 % | 100.0 % |
+| leaderboard #1 | -0.04 % | +1.48 % | -1.49 % | 100 % (more tokens than the reference) | 95.7 % |
+| pull request #3 | -27.13 % | +1.88 % | -28.47 % | 100 % (more tokens than the reference) | 94.5 % |
+
+| edition | unsound or unchecked | code run at compile time | devices for longer text |
+|---|---:|---:|---:|
+| authors' compact | 0 | 0 | 8 |
+| this tree, round 1 (published) | 0 | 0 | 8 |
+| this tree, round 2 | 0 | 0 | 8 |
+| Astra | 0 | 0 | 8 |
+| leaderboard #1 | 0 | 0 | 8 |
+| pull request #3 | 0 | 0 | 1593 |
