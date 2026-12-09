@@ -41,3 +41,7 @@ compared with the reference (`golf.whole_file_verify`, `olean_diff`), then the w
 
 **Limits.** Every candidate needs a compile (1 to 8 minutes per file here), so cheap static filters must prune the search; and the gain depends on redundancy in the
 text, of which this proof has little (measured).
+
+## Proofs as equivalence classes (framing from the human, 2026-12-09)
+
+Every shortening step is an equivalence transformation between proofs: the statement is fixed, and Lean's kernel checks that the new proof term has the same type. SymPy keeps an expression's value and searches for a cheaper form; here the statement is kept and the search is over proofs. Proofs of one statement are all equal (proof irrelevance), so there is more room than in algebra but no normal form to aim at, only search. A simplifier would be a set of rewrite moves (inline, extract a shared lemma, replace a manual proof by a Mathlib lemma, merge near-duplicates), each accepted only if Lean checks it and it is shorter. The round passes in `riemann-lean/compact-tools` are a first, crude version of this.
