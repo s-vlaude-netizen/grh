@@ -124,12 +124,15 @@ lemma IsAutomorphic.eq_zero_of_petersson_self (h : V.IsAutomorphic F) (b :
     (dense_of_ae_orbitMeasure _ ((integral_eq_zero_iff_of_nonneg _ b.integrable_norm_pow').1
     _)) (by fun_prop) <;> simp_all [h.2, RCLike.conj_mul, EqOn, Pi.le_def, -Prod.forall]
   assumption_mod_cast
-lemma IsForm.isBoundedMeasurable {e} {F : G E s → ℂ} (k : V.IsForm e F) : IsBoundedMeasurable F :=
+section
+variable {e}
+lemma IsForm.isBoundedMeasurable {F : G E s → ℂ} (k : V.IsForm e F) : IsBoundedMeasurable F :=
   .of k.2 k.1.1
-lemma IsForm.memLp {e} (k : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
+lemma IsForm.memLp (k : V.IsForm e F) : MemLp F 2 V.quotMeasure :=
   k.isBoundedMeasurable.memLp_top.mono_exponent le_top
-lemma IsForm.comp_mul_right {e} (k : V.IsForm e F) a :
+lemma IsForm.comp_mul_right (k : V.IsForm e F) a :
     V.IsForm e (F <| · * (1, a)) := by use k.1.comp_mul_right _ <;> cases k <;> aesop
+end
 def Form := ↥(ofLinearComb {F | V'.IsForm e F} ⟨0, isAutomorphic_const .., by aesop, by simp⟩ fun _
   h _ k x y ↦ ⟨h.map₂ k.1 (x * · + y * ·), ⟨_, (by simp; grw [norm_add_le, norm_mul, norm_mul,
   h.2.choose_spec ·, k.2.choose_spec])⟩, have j F (h : V'.IsForm e F) i :=

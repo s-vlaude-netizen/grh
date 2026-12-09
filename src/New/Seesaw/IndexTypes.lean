@@ -98,11 +98,12 @@ structure TameChar where
   ψ_eq_one : ∀ w ∉ Q, ψ w = 1
   star_notMem : ∀ w ∈ Q, star w ∉ Q
   coprime : (D.gProd * D.N).Coprime (∏ w ∈ Q, w.q)
-abbrev TameChar.levelNorm {D} (ϑ : @TameChar P D) := ∏ w ∈ ϑ.Q, w.q
+variable {D}
+abbrev TameChar.levelNorm (ϑ : @TameChar P D) := ∏ w ∈ ϑ.Q, w.q
 structure Twist extends D.TameChar where psi_ne_one : ∀ w ∈ Q, ψ w ≠ 1
 instance : One D.Twist := by use! 1, ∅, 1, .one <;> simp
 instance : Coe D.Twist D.TameChar := ⟨Twist.toTameChar⟩
-abbrev TameChar.one {D} : @TameChar P D := Twist.toTameChar 1
+abbrev TameChar.one : @TameChar P D := Twist.toTameChar 1
 def μ₀ := D.muFlat * (WeilData.upsilonU1 ^ (-D.h : ℤ) * D.χ) ^ j
 lemma mu₀_hasWeight : (D.μ₀ j).HasWeight (-D.w j ·) (D.ω ^ (j : ℤ)) := by
   convert! D.muFlat_hasWeight.mul

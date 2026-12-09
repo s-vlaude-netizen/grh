@@ -13,13 +13,15 @@ def edgeChar (e : _ × _) := (gridModulus ϑ).charOfTamePart
 def IsAdmissibleFamily {D : Data P} {ϑ : D.MFoldTwist} (g :
   ∀ p, GL (D.NodeIndex p) (gridModulus ϑ).ResRing) := (∀ z, g (z, 0, D.m) ∈ nodeLevel ..) ∧
   ∀ a, g (_, a, a) = blockInlGL (D.gridDiagEquiv a) (g (_, a, a))
-def tupleAction (S : EdgeTuple ϑ') (e : Node × Node) := (g e.2)⁻¹.1 * S e * (g e.1).1
-def edgeCharProd (w : Finset (Node × Node)) : ℂ := ∏ e ∈ w,
+variable (S : EdgeTuple ϑ')
+def tupleAction (e : Node × Node) := (g e.2)⁻¹.1 * S e * (g e.1).1
+variable (w : Finset (Node × Node))
+def edgeCharProd : ℂ := ∏ e ∈ w,
   (edgeChar ϑ' e).toUnitHom ((g e.2).det / (g e.1).det)
 abbrev tupleBound := card (D'.gridModulus ϑ).ResRing ^ (2 * D'.n D'.m) ^ 2
-abbrev LeftInvOnMuEdges (S : EdgeTuple ϑ') (w : Finset (Node × Node)) := ∀ e ∈ w, IsMuEdge e.1 e.2 →
+abbrev LeftInvOnMuEdges (w : Finset (Node × Node)) := ∀ e ∈ w, IsMuEdge e.1 e.2 →
   HasLeftInv (S e)
-def IsShortSum (w : Finset (Node × Node)) (Λ : GridDatum ϑ') := ∃ X : Type, ∃ W,
+def IsShortSum (Λ : GridDatum ϑ') := ∃ X : Type, ∃ W,
   ∃ (c : X → ℂ) (s : X → _), #W ≤ tupleBound ϑ' ^ n ∧
   (∀ x, c x ≠ 0 → IsOfFinOrder (c x) ∧ LeftInvOnMuEdges (s x) w) ∧ ∀ f, Λ f = ∑ x ∈ W, c x * f (s x)
 abbrev GridDatum.bind {D : Data P} {ϑ : D.MFoldTwist} (Λ : GridDatum ϑ) {X : Type} [Fintype X] (κ :
@@ -28,12 +30,13 @@ structure IsTidy {D : Data P} {ϑ : D.MFoldTwist} (n : ℕ) (w : Finset (Node ×
   GridDatum ϑ) where
   equivariant g : IsAdmissibleFamily g → ∀ f, Λ (f <| tupleAction g ·) = edgeCharProd g w * Λ f
   isShortSum : IsShortSum n w Λ
-def IsLevelTidy (w : Finset (Node × Node)) (Λ : GridDatum ϑ') := IsShortSum n w Λ ∧ ∀ g, (∀ z, ∀ i ≤
+def IsLevelTidy (Λ : GridDatum ϑ') := IsShortSum n w Λ ∧ ∀ g, (∀ z, ∀ i ≤
   D'.m, g (z, 0, i) ∈ nodeLevel ..) → ∀ f, Λ (f <| tupleAction g ·) = edgeCharProd g w * Λ f
-abbrev verticalEdge (z : Bool) (a b : ℕ) := ((z, a, b), z, a, b + 1)
-abbrev rowEdge (z : Bool) (a b : ℕ) := ((z, a, b), z, a + 1, b)
+variable (z : Bool) (a b : ℕ)
+abbrev verticalEdge := ((z, a, b), z, a, b + 1)
+abbrev rowEdge := ((z, a, b), z, a + 1, b)
 def legEdges (z : Bool) (b : ℕ) := (Ico b D'.m).image (verticalEdge z 0)
-def gridPath (z : Bool) (a b : ℕ) := (range a).image (rowEdge z · b) ∪ D'.legEdges z b
+def gridPath := (range a).image (rowEdge z · b) ∪ D'.legEdges z b
 abbrev path := D'.gridPath false n n ∪ D'.gridPath true n n
 variable {P : Parameters} {D : Data P} {ϑ : D.MFoldTwist} (S : EdgeTuple ϑ) (z : Bool) (b : ℕ) in
 def legDescents b : D.GridForm z 0 D.m →ₗ[ℂ] D.GridForm z 0 b := if b < D.m then descentMove (S

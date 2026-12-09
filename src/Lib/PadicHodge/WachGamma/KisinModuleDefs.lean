@@ -39,10 +39,11 @@ def smallPart m := Submodule.map (.toSpanSingleton _
 @[simp] lemma FrobGroup.snd_inr g : snd (.inr g) = g := rfl
 @[simp] lemma FrobGroup.snd_φ : snd φ = 1 := rfl
 lemma FrobGroup.phi_mul_comm n : Commute φ n := .prod (.all ..) (.one_left _)
-lemma smul_mem_smallPart {m} (g : Γ) {x} : x ∈ smallPart m → inr g • x ∈ smallPart m | ⟨a, h, e⟩ => e ▸ ⟨_,
+variable {m}
+lemma smul_mem_smallPart (g : Γ) {x} : x ∈ smallPart m → inr g • x ∈ smallPart m | ⟨a, h, e⟩ => e ▸ ⟨_,
                            wittMaxIdeal.smul_of_tower_mem (χ g) (mem_wittMaxIdeal.2 (mem_wittMaxIdeal.1 h · ∘ .of_map
                            (MulDistribMulAction.toMulEquiv ..) _)), by simpa [smul_distrib_smul] using! smul_tmul ..⟩
-lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in nearOne Γ, ∃ w, ρ.ρ h y - y =
+lemma TateTwist.smallPart_spec {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in nearOne Γ, ∃ w, ρ.ρ h y - y =
   p ^ m • w) (L : DiagTensor ρ →ₗ[WittCFlat] _) : let S := smallPart m
   (∀ d, p ^ m • d = 0 ∧ (∃ e, d = φ • e - e) ∧ (φ • d - d ∈ S → ∃ k, d - .mk 1 k ∈ S))
                   ∧ (∀ k, .mk 1 k ∈ S → k = 0) ∧ ∀ v, ∀ᶠ h in nearOne Γ, L (inr h • v - v) ∈ S := by
@@ -110,10 +111,13 @@ abbrev wittMap (F : L.Carrier →ₗ[O] L'.Carrier) : L.Ambient →ₗ[WittCFlat
 def ainfLattice := span Ainf (M := L.Ambient) (range (DiagTensor.mk 1))
 abbrev Functional := L.Ambient →ₗ[Ainf] BdR
 def forms := {μ : L.Functional | ∀ t (g : k.Γ'), μ (.mk 1 (L.ρ g t)) = toGp g.1 • μ (.mk 1 t)}
-lemma frobGroup_smul_smul (m : FrobGroup Γ) (r : Ainf) (x : L.Ambient) : m • r • x =
+section
+variable (m : FrobGroup Γ)
+lemma frobGroup_smul_smul (r : Ainf) (x : L.Ambient) : m • r • x =
   (m • r) • m • x := smul_distrib_smul ..
-@[simps] def semilinearAct (m : FrobGroup Γ) : L.Ambient →ₛₗ[MulSemiringAction.toRingHom _ Ainf m]
+@[simps] def semilinearAct : L.Ambient →ₛₗ[MulSemiringAction.toRingHom _ Ainf m]
   L.Ambient := ⟨⟨_, smul_add m⟩, frobGroup_smul_smul m⟩
+end
 def kisinAinf := saturateBy (.powers tau) L.ainfLattice ⊓ ⟨⟨⟨{x | ∀ n, ∀ μ ∈ L.forms, μ (φ ^ (n + 1)
   • x) ∈ hodgeFil 0}, by aesop⟩, by simp⟩, by simp_all [frobGroup_smul_smul, smul_of_tower_mem]⟩
 def crysForms := {μ ∈ L.forms | ∃ l : _ →ₗ[ℤ_[p]] Bcris, ∀ t, μ (.mk 1 t) = algebraMap _ _ (l t)}

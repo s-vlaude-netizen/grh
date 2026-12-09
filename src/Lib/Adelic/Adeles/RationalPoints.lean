@@ -14,13 +14,14 @@ def HasFundDomain := IsCompact C ∧ ∃ D ⊆ C, MeasurableSet D ∧ volume D =
 class IsCovolOneLattice (Λ : AddSubgroup B) extends DiscreteTopology Λ, CompactSpace (B ⧸ Λ),
     IsProbabilityMeasure Λ.qms where exists_compact_cover (Λ) : Λ.Cocpt
 variable {E n}
-lemma mem_ratVectors {x} : x ∈ ratVectors E n ↔ ∀ i,
+variable {x}
+lemma mem_ratVectors : x ∈ ratVectors E n ↔ ∀ i,
   x i ∈ ratAdeles E := by simp [ratVectors, ratAdeles, funext_iff, skolem]
 lemma mem_ratMatrices {m n : Type*} {x} : x ∈ ratMatrices E m n ↔ ∀ i j, x i j ∈ ratAdeles E := by
   simp [ratMatrices, ratAdeles, ← Matrix.ext_iff, skolem]; rfl
 @[simp, grind .] lemma toAdele_half_add_half : toAdele (2⁻¹ :
   E) + toAdele 2⁻¹ = 1 := by norm_num [← map_add]
-@[grind .] lemma toAdele_inv_mul_cancel {x} : x ≠ 0 → x⁻¹ * toAdele (x :
+@[grind .] lemma toAdele_inv_mul_cancel : x ≠ 0 → x⁻¹ * toAdele (x :
   E) = 1 := by simp_all [← map_mul]
 variable {f C} [Fintype n] [IsTopologicalAddGroup B] [SecondCountableTopology B]
   [T2Space B] [LocallyCompactSpace B] [(@volume B _).IsAddHaarMeasure] [IsTotallyComplex E]
@@ -74,21 +75,27 @@ lemma mem_maximalRealSubfield_iff_star_eq {x} : x ∈ maximalRealSubfield E ↔ 
   (complexConj_eq_self_iff ..).symm
 lemma pair_complexConj_eq_univ : {1, complexConj E} = univ := by simp [eq_univ_of_card, ←
   IsGalois.card_aut_eq_finrank, ← (isQuadraticExtension E).2, (complexConj_ne_one E).symm]
-lemma trace_maximalReal_eq_add_star (x : E) : trace (maximalRealSubfield E) E x = x + star x :=
+section
+variable (x : E)
+lemma trace_maximalReal_eq_add_star : trace (maximalRealSubfield E) E x = x + star x :=
     (trace_eq_sum_automorphisms x).trans
   (pair_complexConj_eq_univ.rec (sum_pair (complexConj_ne_one E).symm))
-lemma norm_maximalRealSubfield_eq_mul_star (x : E) : norm (maximalRealSubfield E) x = x * star x :=
+lemma norm_maximalRealSubfield_eq_mul_star : norm (maximalRealSubfield E) x = x * star x :=
     (norm_eq_prod_automorphisms ..).trans
   (pair_complexConj_eq_univ.rec (prod_pair (complexConj_ne_one E).symm))
-@[simp] lemma differentIdeal_eq_top [StablyUnram E] : differentIdeal (𝓞 (maximalRealSubfield E)) (𝓞
+end
+section
+variable [StablyUnram E]
+@[simp] lemma differentIdeal_eq_top : differentIdeal (𝓞 (maximalRealSubfield E)) (𝓞
   E) = ⊤ := StablyUnram.exists_isUnit_sub_star.elim fun y ↦ Ideal.eq_top_of_isUnit_mem _
   (RingOfIntegers.coe_injective.mem_set_image.1 ((coeSubmodule_differentIdeal _ (maximalRealSubfield
   E) _).ge fun x k ↦ (skolem.1 (k _ <| Submodule.algebraMap_mem ·)).elim fun t h ↦ ⟨t y • 1 -
   t 1 • 1 * star y,
   .trans congr(($(h y) - $(h 1) * _) * _) (by simp [trace_maximalReal_eq_add_star]; ring!)⟩))
-lemma abs_discr_eq_discr_sq [StablyUnram E] : |discr E| = discr (maximalRealSubfield E) ^ 2 :=
+lemma abs_discr_eq_discr_sq : |discr E| = discr (maximalRealSubfield E) ^ 2 :=
   Int.abs_eq_natAbs _ ▸ by simp [natAbs_discr_eq_absNorm_differentIdeal_mul_natAbs_discr_pow
   (maximalRealSubfield E) (𝓞 (maximalRealSubfield E)) E (𝓞 E), (isQuadraticExtension E).2]
+end
 lemma volÔ_eq : volÔ E = ((rootDiscr E / 2) ^ numInfPlaces E)⁻¹ := by simp [volÔ, Norm.norm,
            abs_discr_eq_rootDiscr_pow, card_eq_nrRealPlaces_add_nrComplexPlaces, div_pow,
   (rootDiscr_pos E).le]

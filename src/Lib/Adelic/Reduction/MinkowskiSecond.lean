@@ -78,10 +78,13 @@ lemma isCompact_closedBall_prod_integral (r := 1) :
     @IsCompact (𝔸 E) _ (closedBall 0 r ×ˢ Ô E) := (isCompact_closedBall ..).prod isCompact_Ô
 lemma ideleAbs_det_dyadicDiag : @ideleAbs E _ _ (dyadicDiag x).det = (2 ^ (2 * numInfPlaces E)) ^
   ∑ i, x i := by simp [dyadicDiag, ideleAbs, ← zpow_sum_of_ne_zero]; group
-lemma ideleAbs_det_dyadicDiag_natCast (x : n → ℕ) : @ideleAbs E _ _ (dyadicDiag (x ·)).det =
+section
+variable (x : n → ℕ)
+lemma ideleAbs_det_dyadicDiag_natCast : @ideleAbs E _ _ (dyadicDiag (x ·)).det =
   ((2 ^ numInfPlaces E) ^ ∑ i, x i) ^ 2 := (ideleAbs_det_dyadicDiag _).trans (mod_cast by ring)
-lemma dyadicDiag_inv_mem (x : n → ℕ) : (dyadicDiag (x ·))⁻¹.1 ∈ matrix
+lemma dyadicDiag_inv_mem : (dyadicDiag (x ·))⁻¹.1 ∈ matrix
   (closedBall 0 1 ×ˢ Ô E) := by simp [dyadicDiag, diagonal_mem_matrix_iff, Pi.pow_def]; bound
+end
 @[simp↓] lemma ideleAbs_det_map_toAdele (Y : GL n E) : ideleAbs (Y.map toAdele).det = 1 :=
   Y.map_det toAdele ▸ ideleAbs_toAdele _
 lemma minkowski_second (y : GL n _) : ∃ᵉ (Y) (x : n → ℤ), (det Y ≠ 0 ∧ ∀ j,

@@ -5,8 +5,9 @@ attribute [local simp] Pi.mulSingle_apply transvectionGL_mem_proIwahori
 variable {F W} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] [AddCommGroup W] [Module ℂ W] {N} {ρ :
   Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {x c d} {g : GL (Fin N) F} {a b : Fin N} {φ : ρ →ₗ[ℂ] W}
   (h : a ⋖ b) {h' : a ≠ b} {ϖ : Fˣ} (hϖ : v ϖ.1 = exp (-1)) {y z ξ l t K} (hl : IsExponent ρ ξ l)
+variable {c : ℕ → ℕ}
 omit [CompactSpace 𝒪[F]] in
-@[grind] lemma mem_blockParahoric {c : ℕ → ℕ} : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
+@[grind] lemma mem_blockParahoric : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
   ∀ i j, c j.1 < c i.1 → v (g i j) < 1 := .rfl
 omit [CompactSpace 𝒪[F]] in
 lemma mem_proIwahori_iff_blockParahoric : g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i,
@@ -24,7 +25,7 @@ lemma transvectionGL_apply_permGL_inv {σ} {x : ρ} (hx : x ∈ levelSpace ρ.ρ
   σ a < σ b) c (hc : v c ≤ 1) : ρ (transvectionGL h' c) (ρ (permGL σ⁻¹) x) = ρ (permGL σ⁻¹) x :=
   cast (by simp_all) congr(ρ $(permGL_mul_transvectionGL σ⁻¹ e.ne c) x).symm
 omit [CompactSpace 𝒪[F]] in
-lemma proIwahori_le_blockParahoric {c : ℕ → ℕ} (h : ∀ i j, c j < c i → j < i := by grind) :
+lemma proIwahori_le_blockParahoric (h : ∀ i j, c j < c i → j < i := by grind) :
     proIwahori ≤ @blockParahoric F _ _ N c := fun _ ↦ by grind [mem_proIwahori_iff_blockParahoric]
 omit [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] in
 @[local simp] lemma swap_mul_transvectionGL (h : a ≠ b) (u : Fˣ) : permGL (swap a b) *

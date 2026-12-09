@@ -47,11 +47,11 @@ lemma CoeffRing.eventually_mem {x} (a : ‖x‖ ≤ 1) : ∀ᶠ O : CoeffRing �
 variable {n : Type} [Fintype n] {G : Type} [Group G] {O : CoeffRing ℓ} (r :
   G →* GL n (PadicAlgCl ℓ))
 def IsLatticeIn (u : G →* Matrix n n O) := ∃ P, ∀ g, ↑(P⁻¹ * r g * P) = (u g).map O.1.val
-lemma IsLatticeIn.charpoly_eq_map {r : G →* GL n (PadicAlgCl ℓ)} {u : G →* Matrix n n O} (h :
+variable {r : G →* GL n (PadicAlgCl ℓ)}
+lemma IsLatticeIn.charpoly_eq_map {u : G →* Matrix n n O} (h :
   IsLatticeIn r u) g :
   (r g).1.charpoly = (u g).charpoly.map O.1.val := by erw [← charpoly_map, ← h.choose_spec]; simp
-lemma eventually_exists_isLatticeIn {r :
-  G →* GL n (PadicAlgCl ℓ)} [TopologicalSpace G] [IsTopologicalGroup G]
+lemma eventually_exists_isLatticeIn [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] (hr : Continuous r) : ∀ᶠ O in atTop, ∃ u, IsLatticeIn (O := O) r u := by
   choose c z e hm using exists_auerbach (Pi.basisFun ..) (fun x : Σ _, G ↦ .proj x.1 ∘ₗ
     (r x.2).1.toLin') (fun _ h ↦ funext (by simpa using h ⟨·, 1⟩)) (.id _) (by simp; fun_prop)
