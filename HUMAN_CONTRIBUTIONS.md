@@ -34,6 +34,12 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | 2026-12-09 | A "simplify" for Lean proofs, like SymPy's for algebra (`notes/IDEAS.md`). |
 | 2026-12-09 | This file: record which ideas came from the human. |
 
+## Understanding and naming
+
+| Date | Contribution |
+|---|---|
+| 2026-12-09 | Functional names instead of eponyms: name each definition and theorem after what it is or states (for example the reciprocal-power sum for the zeta function, "zeros on the critical line" for the Riemann hypothesis), keep the historical name as an alias, and check that each name is true. Developed in `notes/NAMING.md`. |
+
 ## Engineering practice
 
 | Date | Contribution |

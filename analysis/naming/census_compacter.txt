@@ -1,0 +1,66 @@
+declarations: 10380
+with an eponym word: 1086 (10.5 %)
+
+top 30 eponym words (declarations containing it):
+     162  bessel
+     142  hecke
+     111  gram
+     101  weyl
+      95  weil
+      66  tate
+      44  artin
+      32  haar
+      30  riemann
+      30  galois
+      28  kummer
+      24  taylor
+      24  gaussian
+      17  borel
+      17  frobenius
+      16  fourier
+      14  bruhat
+      13  petersson
+      12  gauss
+      12  schwartz
+      12  euler
+      12  kronecker
+      11  cartan
+       9  dirichlet
+       8  dirac
+       8  weierstrass
+       8  mellin
+       8  hermitian
+       6  siegel
+       5  noether
+
+top 30 first words of all names:
+    1262  is
+     630  exists
+     252  data
+     226  has
+     156  mem
+     134  space
+     121  map
+     113  norm
+     108  theta
+      91  integral
+      86  root
+      85  level
+      83  lift
+      76  line
+      75  continuous
+      73  fin
+      68  real
+      67  proj
+      62  filling
+      61  parameters
+      59  det
+      59  g
+      58  cm
+      58  eq
+      57  hecke
+      56  hodge
+      54  pair
+      54  frame
+      52  card
+      51  class
