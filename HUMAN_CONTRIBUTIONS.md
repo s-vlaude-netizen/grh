@@ -1,0 +1,45 @@
+# Human contributions
+
+The Lean work in this repository and in `s-vlaude-netizen/math` (`riemann-lean/`) was carried out by Claude (Claude Code), directed by the repository owner. This file lists the ideas, decisions and rules that came from the human, with the date each was given (UTC). It includes these but is not limited to them: many smaller steering remarks are left out.
+
+The source is the session transcript; the wording is paraphrased unless quoted.
+
+## Direction and goals
+
+| Date | Contribution |
+|---|---|
+| 2026-11-27 | Start the Lean thread: find, compile and keep the Lean proof of the Riemann hypothesis (Alpöge/Anthropic) in a subfolder. |
+| 2026-11-28 | Question whether Mathlib's definition of the Riemann hypothesis is the one mathematicians accept; ask for a separate read of the project's own `Statements.lean`. |
+| 2026-12-06 | "Can u close kernel caveat uncertainty? Can u compact the proof further?" and "Do it. All of it. Now. Including second independent kernel for check": independent kernels and the compaction programme. |
+| 2026-12-07 | Ask whether the tree is smaller than any other version and whether a new record is possible; push the work to GitHub so it is not lost. |
+| 2026-12-08 | Promote a new shortest proof in the README *with the date found*, since it is only the shortest as of that date. |
+| 2026-12-09 | Enter the challenge "Shortest Riemann Hypothesis Proof"; fork it; use the public `grh` repo as workspace and data dump. |
+
+## Rules for what counts as shorter
+
+| Date | Contribution |
+|---|---|
+| 2026-12-07 | Using existing Mathlib lemmas and theorems is legitimate; putting everything on one line by removing line breaks is not. The record needs a better formulation than a line count. These became the "own rules" (content edits only). |
+| 2026-12-08 | Ideas found in other, shorter editions may be adopted and combined on top of our own. |
+| 2026-12-09 | Simplify the proof where possible; extract repeated functions; split strands into intermediate lemmas, classes or theorems; aim at a short, simple proof with only the essential structure, for human understanding. Generalization is a later, separate thread. |
+
+## Measures and analysis
+
+| Date | Contribution |
+|---|---|
+| 2026-12-09 | "Add a metric with which u can call out the cheaters": led to the token score (`compact-tools/tokenscore.py`), which renaming and line packing cannot move. |
+| 2026-12-09 | Separate layout variants that follow each leaderboard's rules, in addition to the own-rules tree. |
+| 2026-12-09 | Independently verify open pull request #3 (36,970 lines) against Lean and the challenge rules, report anything wrong, and otherwise build on it; record the verdict in the markdown files as a contribution to the community. |
+| 2026-12-09 | A "simplify" for Lean proofs, like SymPy's for algebra (`notes/IDEAS.md`). |
+| 2026-12-09 | This file: record which ideas came from the human. |
+
+## Engineering practice
+
+| Date | Contribution |
+|---|---|
+| 2026-12-04 | Keep the downloaded Lean toolchain and Mathlib from being lost with the container. |
+| 2026-12-07 | Do not hard-code paths; use `~` or relative paths so tools work on any machine. |
+| 2026-12-09 | Push work to a GitHub branch early, as backup against container loss. |
+| 2026-12-09 | Retry runs killed by container restarts during American daytime. |
+| 2026-12-09 | Token budgeting: let work run on hardware while idle, wake up after each 5-hour reset (from 11:02), and fall back to Monday when the weekly limit is near. |
+| 2026-12-09 | Permission to open the challenge pull request directly once a candidate is verified. |

@@ -13,3 +13,6 @@ line packing: fewer characters and fewer Lean tokens, plus notes that help to re
 * `analysis/pr3/`: an independent check of the challenge's pull request #3 (36,970 lines): what was checked, what the numbers are, the scripts.
 
 Everything here was made with Claude Code; nothing in it is submitted to the challenge unless a file says so.
+
+- [`VERIFICATION_PR3.md`](VERIFICATION_PR3.md): independent check of challenge pull request #3.
+- [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md): ideas and decisions that came from the human.
