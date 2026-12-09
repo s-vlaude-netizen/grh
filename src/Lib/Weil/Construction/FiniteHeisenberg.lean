@@ -22,12 +22,11 @@ lemma forall_psi₀_mul_eq_one_iff z : (∀ u ∈ Ô E, psi₀ E (z * u) = 1) �
 lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.2 isIntegral_traceOne
 @[simp] lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 :
   𝔸f E) := by simp [traceOneAdele, traceOne, ← map_add, ← add_div]
-section
-omit [WeilData E]
+omit [WeilData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
+omit [WeilData E] in
 lemma star_half : star half = @half E .. := by simp [half]
 attribute [grind .] traceOneAdele_add_star two_mul_half star_half
-end
 lemma psi₀_eq_one_of_mem {o} : o ∈ Ô E →
   psi₀ E o = 1 := by grind [forall_psi₀_mul_eq_one_iff, (Ô E).one_mem]
 lemma psi₀_congr {a b o} t : o ∈ Ô E → a = b + (t + star t) + o → psi₀ E a = psi₀ E b := by

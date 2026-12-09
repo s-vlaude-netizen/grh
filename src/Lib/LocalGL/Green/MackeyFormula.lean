@@ -11,11 +11,8 @@ variable {k} {V} [AddCommGroup V] [Module k V] [Module.Finite k V] (g : Module.E
 def simClassOf : SimClass k := .mk _ ⟨_, (finBasis ..).equivFun.conj g⟩
 @[simp] lemma simClassOf_out : simClassOf c.out.2 = c := (Quot.sound ⟨_, rfl⟩).symm.trans c.out_eq
 abbrev StableSubspace := {W : Submodule k V // ∀ x ∈ W, g x ∈ W}
-section
-variable {g : End k V}
-def StableSubspace.endOnSub (W : StableSubspace g) : End k W := g.restrict W.2
-def StableSubspace.endOnQuot (W : StableSubspace g) := W.1.mapQ _ g W.2
-end
+def StableSubspace.endOnSub {g : End k V} (W : StableSubspace g) : End k W := g.restrict W.2
+def StableSubspace.endOnQuot {g : End k V} (W : StableSubspace g) := W.1.mapQ _ g W.2
 abbrev SimClass.dim := c.out.1
 def SimClass.charpoly : SimClass k → Polynomial k :=
   Quot.lift (·.2.charpoly) fun _ _ ⟨_, h⟩ ↦ by simp [← h]
@@ -54,12 +51,9 @@ lemma Hall.mul_apply_eq_zero_of_dim_lt {m n} (F : ∀ c, c.dim < m → f c = 0) 
 @[simp] lemma Hall.smul_apply a c : (a • f) c = a * f c := rfl
 @[simp] lemma Hall.one_apply : (1 : Hall k) c = if c.dim = 0 then 1 else 0 := rfl
 abbrev blockTriangularEnd (a : End k V) (b : End k V') x := (b.prod x).coprod (.prod 0 a)
-section
-variable [Finite k]
-instance fintypeStableSubspace :
+instance fintypeStableSubspace [Finite k] :
   Fintype (StableSubspace g) := have := @finite_of_finite k V; .ofFinite _
-instance fintypeLinearHom : Fintype (V →ₗ[k] V') := @.ofFinite _ (finite_of_finite k)
-end
+instance fintypeLinearHom [Finite k] : Fintype (V →ₗ[k] V') := @.ofFinite _ (finite_of_finite k)
 lemma simClassOf_endOnQuot (hp : ∀ x, p (g x) = g' (p x)) (W : StableSubspace g) (s :
   Surjective p) (h : W = p.ker) : simClassOf W.endOnQuot = simClassOf g' :=
   simClassOf_eq_of_equiv (quotEquivOfEq _ _ h ≪≫ₗ p.quotKerEquivOfSurjective s) (ind hp)

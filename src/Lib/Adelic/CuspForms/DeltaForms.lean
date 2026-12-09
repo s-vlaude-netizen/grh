@@ -5,13 +5,10 @@ open Complex HasFiniteType ComplexOrder Finset Function PolyRep Matrix MatrixOrd
 variable {G Γ W : Type*} [Group G] [Group Γ] {K : Subgroup G} [AddCommGroup W] [Module ℂ W] {e : Γ
   →* G} {ρ : Representation ℂ Γ W} {χ : K →* ℂ} [TopologicalSpace G] [IsTopologicalGroup G] {Φ :
   Type} [Fintype Φ] {n n' : Φ → Type} [∀ τ : Φ, Fintype (n τ)] [∀ τ, Fintype (n' τ)] {κ : Φ → ℕ → ℕ}
-section
-variable (e : Γ →* G)
-def SmoothForm (ρ : Representation ℂ Γ W) := (smoothFunctions ℂ).1 ⊓ ρ.coindV e
-@[simps! -fullyApplied apply_apply_coe] def smoothFormRep (ρ : Representation ℂ Γ W) :=
+def SmoothForm (e : Γ →* G) (ρ : Representation ℂ Γ W) := (smoothFunctions ℂ).1 ⊓ ρ.coindV e
+@[simps! -fullyApplied apply_apply_coe] def smoothFormRep (e : Γ →* G) (ρ : Representation ℂ Γ W) :=
   (rightRegular ..).subrepresentation (SmoothForm e ρ) fun a _ ↦
   .imp ((smoothFunctions ℂ).2 a ·) (by simp [mul_assoc, · _])
-end
 lemma PolyRep.schur_conjTranspose_weylGram_schur (hF : FitsRanks n n' κ) (w z : ∀ τ,
   Matrix (n' τ) (n τ) ℂ) : (schur κ w)ᴴ * ((weylGram n' κ).map (@Int.cast ℂ _) * schur κ z) = (∏ τ,
   ((w τ)ᴴ * z τ).det ^ schurDetExp n n' κ τ) • (weylGramOver * schur κ fun τ ↦ (w τ)ᴴ * z τ) :=

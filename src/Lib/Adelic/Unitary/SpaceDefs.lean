@@ -45,11 +45,8 @@ instance : ContinuousSMul (Gf E n) (n → 𝔸f E) := ⟨.matrix_mulVec (by fun_
 variable [IsEmpty n] in
 deriving instance Subsingleton for Gf E n
 @[simp] lemma Gf.coe_mul (g k : Gf E n) : (g * k).1 = g.1 * k.1 := rfl
-section
-variable (g : Gf E n)
-@[simp] lemma Gf.coe_mul' (k : U 1) : (g * k).1 = g.1 * k.1 := rfl
-@[simp] lemma Gf.coe_inv : g⁻¹.1 = g.1⁻¹ := rfl
-end
+@[simp] lemma Gf.coe_mul' (g : Gf E n) (k : U 1) : (g * k).1 = g.1 * k.1 := rfl
+@[simp] lemma Gf.coe_inv (g : Gf E n) : g⁻¹.1 = g.1⁻¹ := rfl
 @[simp] lemma Gf.coe_one : (1 : Gf E n).1 = 1 := rfl
 @[simp] lemma Gf.subtype_apply g : DFunLike.coe (F := Gf E n →* _) (U 1).subtype g = g.1 := rfl
 @[simp] lemma Gf.codRestrict_apply {M} [Monoid M] (f : M →* _) h x :

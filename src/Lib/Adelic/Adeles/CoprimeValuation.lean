@@ -108,8 +108,7 @@ lemma map_star_CM [IsCMField K] [IsCMField L] x : f (star x) = star (f x) :=
     (Φ ofNonempty).injective ((map_star_complex (.comp ..) x).trans (by simp))
 instance : InvolutiveStar (FinPlace E) :=
     { star := comap (starRingEnd _) star_involutive.surjective, star_involutive w := by aesop }
-variable (w : FinPlace E)
-abbrev FinPlace.IsSplit := star w ≠ w
+abbrev FinPlace.IsSplit (w : FinPlace E) := star w ≠ w
 variable {u w : FinPlace E} (h : star u = w)
 @[simp] lemma mem_star_place {x} : x ∈ (star w).1 ↔ star x ∈ w.1 := .rfl
 variable (E) in
@@ -128,7 +127,7 @@ lemma StablyUnram.exists_isUnit_sub_star [StablyUnram E] : ∃ y : 𝓞 E, IsUni
 def conjLoc := locMap (starRingEnd E) (star_eq_iff_star_eq.1 h)
 @[simp] lemma v_conjLoc x : v (conjLoc h x) = v x :=
   v_locMap_eq_of_surjective _ _ starRingAut.surjective x
-@[simp] lemma valuation_star x : (star w).valuation E (star x) = w.valuation E
+@[simp] lemma valuation_star (w : FinPlace E) x : (star w).valuation E (star x) = w.valuation E
   x := by erw [← v_algebraMap_eq_valuation x, ← v_conjLoc rfl, locMap_algebraMap]; aesop
 end
 lemma Nat.Coprime.valuation_eq_one {Ω} [Field Ω] {B : ValuationSubring Ω} {p q : ℕ} (hq :

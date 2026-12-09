@@ -210,16 +210,15 @@ variable [h : IsSplitLevel P N] (g : GL n (LocProd P))
 attribute [local simp] mem_O_locProd idem_mul_mem_Ô detCharAt idem_apply ne dotProduct mul_sum
 def embedGL : GL n (LocProd P) →* Gf E n :=
   (atSplits star_notMem).comp (.pi (map <| Pi.evalRingHom _ ·))
-section
-omit [WeilData E] [Fact N.Prime]
+omit [WeilData E] [Fact N.Prime] in
 @[simp] lemma atPlaces_embedGL : atPlaces P (embedGL g) =
   g := by ext : 3; apply congr($(atPlace_atSplits star_notMem ..) _ _)
+omit [WeilData E] [Fact N.Prime] in
 lemma embedGL_mem_supportedOn : embedGL g ∈ supportedOn n P :=
   atSplits_mem_supportedOn star_notMem _
 include h
 section
 omit [WeilData E] [Fact N.Prime]
-end
 lemma disjoint_star : Set.IsConjDisjoint (E := E) P := by grind [star_notMem]
 lemma natCast_mem : ∀ w ∈ P, ↑N ∈ w.1 := by simp_all [h.4]
 lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a} (e : inclGL a = atPlaces P g) :

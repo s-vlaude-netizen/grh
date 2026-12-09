@@ -2,12 +2,10 @@ import New.Exchange.CrudeModularData
 noncomputable section
 open Nat Finset Parameters Real
 variable {P} {D : Data P} {p : ℕ} (D' : Data P) {e : ℕ}
-section
-variable [hq : Fact p.Prime]
-instance Data.instUbCastRealRrLogLx₁ :
+instance Data.instUbCastRealRrLogLx₁ [hq : Fact p.Prime] :
   D.HasLogUpper (D.ceilLogM p) (log D.logX₁) := D.hasLogUpper_of_le
   (A := D.s) (clog_le_of_le_pow (by grw [← hq.1.two_le]; use D.nat_le_of_hasLogBound))
-lemma Data.IsServed.m_dvd_orderOf (h : D.IsServed p) :
+lemma Data.IsServed.m_dvd_orderOf [hq : Fact p.Prime] (h : D.IsServed p) :
   D.m ∣ orderOf (D.placeOfInt (-p)) := by
   obtain ⟨⟨⟩, i, _⟩ := D.m_pow, h
   have := @two_pow_dvd_or_of_pow_eq_one (-p) _ D.s (orderOf_pos (D.placeOfInt (-p)))
@@ -15,7 +13,6 @@ lemma Data.IsServed.m_dvd_orderOf (h : D.IsServed p) :
     (by grind [chiK_eq_one_of_dvd, Fact])).neg_left ▸ mod_cast by simp [← map_pow])
   simp_all [IsShortPrime, ← Int.natAbs_dvd_natAbs, Int.natAbs_mul, padicValNat_dvd_iff]
   grind [padicValNat.mul]
-end
 lemma Data.le_loss p : D'.f * D'.logB ^ 2 * (D'.a / p) ≤ D'.loss p := by rw [loss]; bound [D'.le_m]
 lemma Data.placeOfInt_mul_mem_tops_iff (o : Odd e) : ∀ τ ∈ D'.tops,
   D'.placeOfInt (-p ^ e) * τ ∈ D'.tops ↔ D'.o₀ p ∣ e := by

@@ -45,17 +45,14 @@ lemma _root_.exists_reduction_and_idele_generator {E : Type*} [Field E] [NumberF
 variable {E : Type*} [Field E] [CMType E] [SplittingChar E] (x : Eˣ) (w :
   FinPlace E)
 lemma _root_.upsilon_toAdele : υ.1 (x.map (toAdele (E := E)) : (𝔸 E)ˣ) = 1 := υ.2 _ ⟨x, rfl⟩
-section
-variable {x : (𝔸 E)ˣ}
-lemma _root_.upsilon_eq_prod_mul_of_v_eq y (h : ∀ w, v (x.1.2 w) = v (y.1 w)) : υ.1 x =
+lemma _root_.upsilon_eq_prod_mul_of_v_eq {x : (𝔸 E)ˣ} y (h : ∀ w, v (x.1.2 w) = v (y.1 w)) : υ.1 x =
   (∏ w, x.1.1 w / ‖x.1.1 w‖) * υ.1 (finIdeleIncl y) := by
   simpa [mul_inv_eq_iff_eq_mul₀] using υ_unit (x * finIdeleIncl y⁻¹) (coe_idelesUnitOff_empty.le
               (by simpa [idelesUnitOff, Units.ext_iff, field]))
-lemma _root_.upsilon_eq_atUnif_zpow (h : ∀ u ≠ w, v (x.1.2 u) = 1) :
+lemma _root_.upsilon_eq_atUnif_zpow {x : (𝔸 E)ˣ} (h : ∀ u ≠ w, v (x.1.2 u) = 1) :
     υ.1 x = (∏ w, x.1.1 w / ‖x.1.1 w‖) * υ.atUnif w ^
     (-log (v (x.1.2 w))) := by simpa using! upsilon_eq_prod_mul_of_v_eq (locIdele w (_⁻¹ ^ (v
   (ideleAt w (x.map (.snd ..))).1).log)) (by simp +contextual [← and_forall_ne w, h, -map_inv]; rfl)
-end
 lemma _root_.upsilon_atUnif_mul_star : υ.atUnif w * υ.atUnif (star w) = 1 :=
   have := upsilon_eq_atUnif_zpow (star w) (x := star (locFullIdele w (uniformizer w))); by simp_all
     [υ_star, star_singleAdele, HeckeChar.atUnif, HeckeChar.finPart, locIdele, field]

@@ -48,13 +48,12 @@ attribute [local grind!] TwistingData le_self_pow NeZero
 omit [NeZero N] in
 lemma one_lt_P : (1 : ℝ) < T.P := mod_cast by lia
 lemma one_lt_q : (1 : ℝ) < T.q := mod_cast by grind
-section
-omit [NeZero N]
+omit [NeZero N] in
 lemma frobenius_pow_congr x : ↑T.p ∣ T.ι (s + n) x - T.ι s x ^ T.P ^ n := have := T.frobenius_congr
              by induction n <;> simp_all [pow_succ']
 variable {n r i a a' g x}
+omit [NeZero N] in
 lemma w_ne_zero [CharZero R] : T.w ≠ 0 := by grind [Nat.cast_inj, T.prime.pos]
-end
 omit [NeZero N] in
 include T in lemma finite_residueField : Finite (ResidueField W) := by grind [Nat.card_pos_iff]
 lemma p_dvd_letterMatrix_of_mem_parahoric (hg : g ∈ parahoric W τ) i j (h : ite (T.isEven s)

@@ -9,14 +9,11 @@ abbrev crysPeriodCoeff : AbFunctor (CrysTest Amax) :=
 class CrysPeriodAlgebra extends Algebra Ainf Amax, IsPeriodRingPair p Amax Bcris where
   p_cube_dvd_mu : p.cast ^ 3 ∣ algebraMap mu
   isUnit_mu : IsUnit (ofId _ Bcris (algebraMap mu))
-section
-variable [h : CrysPeriodAlgebra]
-def ocToAmaxModPd : OC →+* _ ⧸ pdIdeal Amax :=
+def ocToAmaxModPd [h : CrysPeriodAlgebra] : OC →+* _ ⧸ pdIdeal Amax :=
   .liftOfSurjective _ theta_surjective ⟨algebraMap .., fun _ a ↦ eq_zero_iff_mem.2
   (mem_of_dvd _ (by grw [h.dvd_xi, theta_eq_zero_iff_xi_dvd.1 a]) h.p_mem_pdIdeal)⟩
-lemma ocToAmaxModPd_untilt t : ocToAmaxModPd t.untilt =
+lemma ocToAmaxModPd_untilt [h : CrysPeriodAlgebra] t : ocToAmaxModPd t.untilt =
   h.algebraMap (teichmuller p t) := theta_teichmuller t ▸ theta.liftOfSurjective_comp_apply ..
-end
 lemma exists_crysPeriodAlgebra {N} {y : OC} (hy : ↑p ∣ y ^ N) : ∃ h : CrysPeriodAlgebra,
   IsScalarTower ℤ_[p] Ainf
   Amax ∧ (∀ (m : FrobGal) a, m • h.algebraMap a = h.algebraMap (m • a)) ∧ ocToAmaxModPd y = 0 := by

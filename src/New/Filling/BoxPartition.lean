@@ -35,19 +35,16 @@ lemma classCoord_eq_fromBlocks {S : Filling E 𝔰} c : S.classCoord c = fromBlo
 variable {σ τ : Type} {S : Filling E 𝔰} (c : S.Classes)
   (t : Matrix 𝔰.BesselIndex σ E) (t' : Matrix 𝔰.BesselIndex τ E) {γ γ' : S.G E}
   {v : Matrix (𝔰.MiddleIndex ⊕ 𝔰.MiddleIndex) τ E} {c' : S.Classes}
-section
-variable (γ : S.G E)
-def HasIntegralLifts m := ∃ ρ, ∃ (_ : Fintype ρ) (t : Matrix 𝔰.BesselIndex ρ E) (w :
+def HasIntegralLifts (γ : S.G E) m := ∃ ρ, ∃ (_ : Fintype ρ) (t : Matrix 𝔰.BesselIndex ρ E) (w :
   Matrix ρ τ (𝔸f E)), (isotropicFramePair γ)ᴴ * S.ratGram * t = 0 ∧
   IsIntMatrix (Ô E) (S.classCoord c * finAdeleMat t * w) ∧ finAdeleMat (linkMatrix γ * t) * w = m
-lemma finrank_link : finrank E (link γ) = 𝔰.k + 1 := by
+lemma finrank_link (γ : S.G E) : finrank E (link γ) = 𝔰.k + 1 := by
   obtain ⟨v, ⟨⟩, e⟩ := exists_basis_matrix (link γ)
   have := (vᴴ * S.linkForm).mulVecLin.finrank_range_add_finrank_ker
   rw [LinearMap.range_eq_top.2 (⟨S.linkForm⁻¹ *ᵥ ‹_›ᴴ *ᵥ ·, by simp_all [middleGram, det_neg,
           ← conjTranspose_mul]⟩), (_ : LinearMap.ker _ = link γ)] at this; simp_all [← two_mul]
   ext; rw [mem_link_iff_orthogonal]; simp [← e, star_mulVec_dotProduct]
   simp [star_dotProduct _ (_ *ᵥ _), dotProduct_eq_zero_iff]
-end
 lemma gram_classCoordX₀ : (S.classCoordX₀ c)ᴴ * S.latMiddle (𝔸f E) * S.classCoordX₀ c = 1 := by
   simpa [classCoord_eq_fromBlocks,
     splitGram] using! congr(submatrix $(classCoord_conj_splitGram c) 𝔰.indexX₀ 𝔰.indexX₀)

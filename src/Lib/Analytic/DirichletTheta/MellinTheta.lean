@@ -1,11 +1,10 @@
 import Lib.Analytic.PolyaVinogradov.PolyaVinogradov
 noncomputable section
 open Complex Filter HurwitzZeta MeasureTheory Real Set ZMod
-variable (j : Fin 2)
-def gaussianMonomial x := x ^ j.1 * rexp (-π * x ^ 2)
+def gaussianMonomial (j : Fin 2) x := x ^ j.1 * rexp (-π * x ^ 2)
 def gaussianTheta j (c : ℕ → ℂ) t := ∑' n : ℕ+, c n * gaussianMonomial j (n * t)
 abbrev thetaTailIntegral j c r := ∫ t in Ioi r, ‖gaussianTheta j c t‖ / √t
-def gaussianMellin : ℂ → ℂ := mellin (gaussianMonomial j ·)
+def gaussianMellin (j : Fin 2) : ℂ → ℂ := mellin (gaussianMonomial j ·)
 variable {j : Fin 2} {c : ℕ → ℂ} {q} {t : ℝ} {s : ℂ} [NeZero q] {χ : DirichletCharacter ℂ q}
 lemma mellin_differentiableOn_and_bounded {D} {f : ℝ → ℂ} (b : ∀ {t}, 0 < t → ‖f t‖ ≤ D * rexp (-t))
     (m : AEStronglyMeasurable f := by fun_prop (disch := simp) [gaussianTheta, gaussianMonomial]) :
