@@ -1,0 +1,78 @@
+# Independent check of the challenge's pull request #3 (36,970 lines)
+
+Pull request #3 of `open-challenges/shortest-riemann-hypothesis-proof` (author `user8485720`, "the compact edition with short names and merged files") claims
+36,970 lines on both tracks, `rh` and `grh`. This folder records what was checked here independently, with dates, and how to repeat it. It makes no claim
+against the entry.
+
+**State of 2026-12-09:** the static checks below are done. The build, export and judge with the challenge's own `scripts/verify.py` are queued behind a kernel
+check on the same 4-core machine; their result is added at the end of this file when they have run.
+
+## What the entry is
+
+* The pull request changes one file, `submissions/user8485720/SUBMISSION.md`, which already held the author's earlier entry (49,372 lines, merged 2026-11-30).
+  Its `code` field pins `https://github.com/user8485720/grh-golf-entry/tree/18efe4cdfb90f3a4d895aca766377f3c61f831dc/src`. That commit is the head of the
+  author's repository; the repository has NOTICE, LICENSE (Apache 2.0) and ATTRIBUTION.md, and publishes its renaming and layout tools under `tools/`.
+* The submission text says that `scripts/verify.py` itself was not run before submitting; the build (`tools/build_direct.py`) and the kernel replay
+  (`tools/JudgeReplay.lean`) were done with the author's own scripts.
+* The pull request's own comment says that the repository's proof check fails at start-up on it (GitHub's default policy blocking `pull_request_target`);
+  that is the author's report, not checked here.
+
+## Static checks, 2026-12-09 (the challenge's scripts at commit `c656ca4`, Python only)
+
+`python3 scripts/verify.py --src <the pinned folder, extracted with git archive> --count-only`:
+
+* score **36,970**, 271 files, 652 lines of code, 306 of them longer than 100 characters (the claim is the same);
+* `flags.py` (code run while elaborating, macros and elaborators, hand-built declarations, input and output, unsafe code, long literals): **no finding**.
+
+Text scan of the 271 counted files: no `sorry`, `unsafe`, `native_decide`, `implemented_by`, `initialize`, `run_cmd`, `#eval`, `macro`, `syntax` or `notation`;
+`elab_as_elim` four times (an attribute); `axiom` three times, all `axiomOfChoice` (Mathlib's theorem); `set_option` 45 times, all
+`backward.isDefEq.respectTransparency false`, `synthInstance.maxHeartbeats 200000`, `synthInstance.maxSize 999` or `warning.simp.varHead false`;
+`alias` 1,585 times (the Batteries/Mathlib command: short names for library theorems), `abbrev` 785. The five theorems of `Main.lean` keep their names; the file
+is one line after two comment lines. Module names are one or two lowercase characters (`a`, `a0` to `a9`, `b`, ...; 270 of them), `Main` and `Statements`: none is the name of a top-level
+module of Lean, Mathlib or its packages (`Init`, `Std`, `Lean`, `Lake`, `Mathlib`, `Batteries`, `Aesop`, `Qq`, ...: all capitalised).
+
+## Where its characters are (`slack.py`)
+
+3,287,304 non-whitespace characters in 271 files (the author's table: 3.67 million code characters with spaces; layout floor, one line per 100 characters,
+36,652, so the layout is 318 lines, 0.9 %, above what its characters allow).
+
+| | tokens | characters |
+|---|---:|---:|
+| identifiers | 705,465 | 2,434,148 |
+| symbols | 738,691 | 781,590 |
+| numerals | 19,637 | 20,502 |
+| tuple projections (`.1`) | 25,532 | 51,064 |
+
+Of the identifier components: names the entry renamed 4,696 distinct, 47,442 uses, 75,840 characters (19,044 uses of one character, 28,398 of two); library
+theorems used through the entry's aliases 1,585 distinct, 12,945 uses, 22,461 characters; Lean keywords and tactics 163 distinct, 115,744 uses, 488,451
+characters; **everything else 20,274 distinct, 595,783 uses, 1,780,947 characters**, of which 405,149 uses are single-character local names and 190,634
+are longer (library names that are not aliased, field names, namespaces, longer local names).
+
+## Where more could be saved (estimates, not trials)
+
+* Lean v4.35.0 accepts 935 characters as the start of an identifier (53 ASCII, 882 others in 11 ranges: `idscan.lean` asks Lean itself). The author took its
+  one- and two-character names from 92 letters that occur in no source of the entry, Mathlib or Lean; the 313 one-character renamed names are used between 27
+  and 400 times each.
+* Library names that are not aliased: `alias_potential.py` counts, for each such identifier token of four or more characters, what a two-character alias
+  would save (`(len - 2) * uses - (len + 10)`, if positive). Upper bound, ignoring where an alias cannot go (simp lists, `to_additive`, tactic names such as
+  `fun_prop`): 6,288 library-looking tokens, 458,919 characters in all; the 100 best 148,775, the 300 best 231,907. Many of the best are classes and types
+  (`Fintype`, `Matrix`, `CommRing`, `Field`, `Algebra`), which need an `abbrev` or a `local notation` rather than `alias`.
+* Content: the own-rules edits of this project (library lemmas instead of own proofs, shared lemmas) are worth about 0.2 to 0.5 % of the characters.
+
+## Repeat it
+
+```bash
+git clone https://github.com/open-challenges/shortest-riemann-hypothesis-proof
+git clone https://github.com/user8485720/grh-golf-entry && git -C grh-golf-entry checkout 18efe4cdfb90f3a4d895aca766377f3c61f831dc
+mkdir tree && git -C grh-golf-entry archive 18efe4cdfb90f3a4d895aca766377f3c61f831dc src | tar -x -C tree
+python3 -I shortest-riemann-hypothesis-proof/scripts/verify.py --src tree/src --count-only --work /tmp/w          # count and flags
+COMPACT_TOOLS=<s-vlaude-netizen/math>/riemann-lean/compact-tools python3 -I slack.py tree/src grh-golf-entry/maps/names.tsv
+```
+
+The full verification (`verify.py --src tree/src --work W`, without Docker) is wrapped for this machine by `riemann-lean/compact-tools/verify_entry.sh` of
+`s-vlaude-netizen/math`: the trusted harness is built from a copy of the challenge's `harness/` on the local Mathlib build, and the entry is built, exported and
+judged inside bubblewrap without network.
+
+## Build and judge
+
+Pending (2026-12-09 13:30 UTC): queued behind the kernel stages of another verification on the same machine.
