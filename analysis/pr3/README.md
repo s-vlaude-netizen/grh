@@ -76,3 +76,13 @@ judged inside bubblewrap without network.
 ## Build and judge
 
 Pending (2026-12-09 13:30 UTC): queued behind the kernel stages of another verification on the same machine.
+
+## Plan: develop readable, pack at the end (idea from the human, 2026-12-09)
+
+PR #3 is the original compact edition plus mechanical changes only: renamed and aliased names (`maps/names.tsv`, 11,290 entries, each marked renamed or alias), merged files (`maps/modules.tsv`, 794 original modules) and layout (`;`, brackets, `λ`). Its own `tools/text_identity_check.py` checks that nothing else changed. So the two directions are cheap and mechanical:
+
+1. **Expand** the tree by inverting the two maps, to read what its structure really is (names and files as in the original edition). The expansion is checked by re-applying the author's tools and comparing with the pinned tree.
+2. **Work on the readable tree** (ours already is one: original names, normal layout), and simplify there: shared lemmas, strands, the proof map.
+3. **At the end, apply the author's published tools** (renaming, aliasing, merging, packing, credited, NOTICE kept) to produce the line-score variant, then build and replay it with the official verifier.
+
+That a readable tree helps a language model is an assumption, not something measured here.
