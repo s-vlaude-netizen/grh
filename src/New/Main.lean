@@ -14,7 +14,7 @@ lemma star_inequality {P} {D : Data P} : D.m * D.remainder ≤ D.logB ^ 2 * D.bu
   field_simp at big
   calc D.m * D.remainder ≤ 4 * L + 4 * D.x ^ 99 + 10 * log (1 + D.b ^ 2) * D.budget := by
         apply le_of_mul_le_mul_left _ d
-        dsimp only [L] at h ⊢
+        dsimp [L] at h ⊢
         linarith only [vol, index, mul_le_mul_of_nonneg_right small h,
           mul_le_mul_of_nonneg_right big (show 0 ≤ D.x ^ 99 by positivity)]
     _ ≤ _ := D.le_of_hasLogBound
