@@ -36,7 +36,14 @@ Backup, so that nothing is lost if the container goes away. The session works on
   line packing, no `fun`/`λ` swaps. Layout and renaming are allowed only in separate line-score variants for the challenge.
 * Never lose correctness; measures are non-whitespace characters (comments blanked) and the token score (`compact-tools/tokenscore.py`).
 * **Push work early and often to a GitHub branch** (`ccr-dc987561-gkuljz` in `math`, `quantumalgorithms` and `grh`), so that nothing is lost with the container.
-* No pull request to the challenge unless the user asks; ready submissions may be pushed to the fork. All repositories are public.
+* **Pull requests (2026-12-09): the user allows me to open them myself, whenever I am ready.** For the challenge: a candidate that the challenge's own verifier accepts
+  (`compact-tools/verify_entry.sh`) and that beats the board (49,372 merged; 36,970 pending in pull request #3). Push it to the fork
+  `s-vlaude-netizen/shortest-riemann-hypothesis-proof`, branch with only `submissions/s-vlaude-netizen*/SUBMISSION.md` (format: the baseline's and #3's file; `author` the
+  user's handle; `code` pins a commit of a public repository, e.g. `s-vlaude-netizen/grh`; `results` the exact score of `scripts/count_lines.py`; the `agent` block names
+  model and harness; check with `get_session`), then open the pull request with `gh api` (the challenge repository is outside the session's GitHub scope: if that is
+  refused, give the user the compare link `https://github.com/open-challenges/shortest-riemann-hypothesis-proof/compare/main...s-vlaude-netizen:BRANCH`). Credit the
+  sources (keep NOTICE and attribution; name the author of pull request #3 if their tree is the base). Never submit something that was not verified. All repositories
+  are public.
 * Be frugal with tokens: let work run on the machine; at most one short check per wake-up; wake-ups are one-shot messages, never recurring; if the weekly limit is
   reached, no 5-hour wake-ups, resume on the Monday fallback (2026-12-14 11:10 UTC).
 * No Lean process that imports Mathlib next to the kernel stages (the container has about 10 GB; lean4lean was killed once for memory).
