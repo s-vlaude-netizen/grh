@@ -75,7 +75,15 @@ judged inside bubblewrap without network.
 
 ## Build and judge
 
-Pending (2026-12-09 13:30 UTC): queued behind the kernel stages of another verification on the same machine.
+Done (2026-12-09, 15:09 to 18:14 UTC, 184 min wall clock): `ok=True` on tracks `rh` and `grh`.
+
+* count: 36,970 lines in 271 files (652 code lines, 306 of them over 100 characters), flags none;
+* build: 139.2 min for 9,319 jobs, 0 errors, 301 warnings; slowest modules (s): a6 798, d2 772, r 726, l 462, o 460, g 409, h8 372, k9 369;
+* export: 52,315 constants from 271 entry modules (3.2 GB of ndjson);
+* judge: all 52,315 replayed through the kernel in 2,375 s (45.5 min), `ACCEPTED for #[rh, grh]`; each of the five theorems proved with axioms `propext`, `Classical.choice`, `Quot.sound` only;
+* memory: biggest Lean process 8,847 MB RSS, inside a 10 GiB cgroup (sum over processes 30,746 MB, which double counts shared mapped files).
+
+Files: [`run/verify_entry.log`](run/verify_entry.log), [`run/verdict.json`](run/verdict.json), [`run/mem.log`](run/mem.log). Verdict page: [`VERIFICATION_PR3.md`](../../VERIFICATION_PR3.md).
 
 ## Plan: develop readable, pack at the end (idea from the human, 2026-12-09)
 
@@ -93,7 +101,7 @@ Expanding or packing a tree changes the artifact, so every tree we submit or cla
 
 | Tree | Purpose | Check |
 |---|---|---|
-| PR #3, pinned (packed) | the entry under review | official `verify.py`: build, kernel replay of every constant, statements, axioms (queued) |
+| PR #3, pinned (packed) | the entry under review | official `verify.py`: build, kernel replay of every constant, statements, axioms (**done, accepted, 2026-12-09**) |
 | PR #3 expanded with the inverse maps | reading only | text checks only (inverse of `maps/names.tsv`, layout identity against the original compact edition); not built |
 | Our readable tree | where we simplify | our six-kernel pipeline (round 2 done; each new round repeats it) |
 | Our packed variant (readable tree + the author's tools) | line-score entry | official `verify.py` again. Before it, to avoid wasted hours, the author's transformation checks: `text_identity_check.py`, `rename_check.py`, `parse_check.py`, and `ConstHashes.lean` (hashes of type and value of every constant, to compare the readable and the packed build with names mapped). These lower the risk; they do not replace the official run |

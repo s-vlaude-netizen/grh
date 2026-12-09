@@ -1,0 +1,76 @@
+{
+  "code": null,
+  "src": "/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/pr3/tree/src",
+  "started": "2026-12-09T15:09:54Z",
+  "count": {
+    "score": 36970,
+    "files": 271,
+    "code_lines": 652,
+    "lines_over_100": 306,
+    "nonblank_with_comments": 924,
+    "physical_lines": 924
+  },
+  "flags": [],
+  "build_minutes": 139.2,
+  "judge_minutes": 45.5,
+  "judge": {
+    "trusted_imports": 3,
+    "tracks": {
+      "rh": true,
+      "grh": true
+    },
+    "theorems": {
+      "riemannZeta_eq_zero_re": {
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "riemannHypothesis": {
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "LFunction_ne_zero_of_half_lt_re": {
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "LFunction_eq_zero_re_of_isPrimitive": {
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "LFunction_eq_zero_re": {
+        "proved": true,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "replayed_constants": 52315,
+    "replay_seconds": 2375,
+    "ok": true
+  },
+  "stage": "judge",
+  "score": 36970,
+  "tracks": [
+    "grh",
+    "rh"
+  ],
+  "ok": true,
+  "finished": "2026-12-09T18:14:41Z"
+}

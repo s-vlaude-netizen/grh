@@ -37,7 +37,7 @@ Backup, so that nothing is lost if the container goes away. The session works on
 * Never lose correctness; measures are non-whitespace characters (comments blanked) and the token score (`compact-tools/tokenscore.py`).
 * **Push work early and often to a GitHub branch** (`ccr-dc987561-gkuljz` in `math`, `quantumalgorithms` and `grh`), so that nothing is lost with the container.
 * **Pull requests (2026-12-09): the user allows me to open them myself, whenever I am ready.** For the challenge: a candidate that the challenge's own verifier accepts
-  (`compact-tools/verify_entry.sh`) and that beats the board (49,372 merged; 36,970 pending in pull request #3). Push it to the fork
+  (`compact-tools/verify_entry.sh`) and that beats the board (49,372 merged; 36,970 in pull request #3, which the official verifier accepted here on 2026-12-09, unmerged). Push it to the fork
   `s-vlaude-netizen/shortest-riemann-hypothesis-proof`, branch with only `submissions/s-vlaude-netizen*/SUBMISSION.md` (format: the baseline's and #3's file; `author` the
   user's handle; `code` pins a commit of a public repository, e.g. `s-vlaude-netizen/grh`; `results` the exact score of `scripts/count_lines.py`; the `agent` block names
   model and harness; check with `get_session`), then open the pull request with `gh api` (the challenge repository is outside the session's GitHub scope: if that is
