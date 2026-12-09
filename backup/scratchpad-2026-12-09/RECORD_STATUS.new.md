@@ -32,7 +32,7 @@ Nothing was submitted to any challenge, leaderboard or journal, and nobody was c
 
 1. **Not the lowest score of the public challenge** "Shortest Riemann Hypothesis Proof" (it counts lines of at most 100 characters, a longer line once per 100
    characters, comments and blank lines free). This tree scores **{{OWN_SCORE}}**: the baseline's 76,194 plus {{OWN_SCORE_DELTA}} lines (the scorer reports {{OWN_CODE_LINES}} code lines against {{AUTH_CODE_LINES}} for the baseline), so by that score it does not beat the baseline.
-   The leaderboard's first place scores **49,372** (checked by the challenge's CI, merged 2026-11-30), and an open pull request (#3) claims **36,970** (not checked by the challenge's CI; section 5).
+   The leaderboard's first place scores **49,372** (checked by the challenge's CI, merged 2026-11-30), and an open pull request (#3) claims **36,970** (not checked by the challenge's CI, but accepted by the challenge's own verifier when I ran it here on 2026-12-09; section 5).
    Such a score measures layout as much as content: the first place has almost the same number of non-whitespace characters as the baseline ({{LB1_CHARS_N}} against {{AUTH_CHARS}}), more tokens ({{LB1_TOK}} more), and 49,372 lines instead of 76,194 because {{LB1_LONG}} of its text lies on lines of more than 100 characters (section 2b).
 2. **Not the smallest by raw character count.** The tree of that open pull request has **{{PR3_CHARS_N}}** non-whitespace characters, 27 % fewer than this tree. By its own README
    it gets there by shortening 9,704 names to one or two letters, using 1,585 Mathlib theorems through short aliases, merging the 792 files of `Lib` and `New` into 270, and
@@ -72,8 +72,8 @@ Details of the method and the weaknesses of the checking that I found on the way
 {{SEARCH}}
 
 **What this search cannot show.** It covers GitHub's repository search for names, descriptions and READMEs (default branch, pushed after the dates above), the six repositories, the challenge's public pages and web search.
-Not covered: other hosting sites (GitLab, Codeberg, Gitee), private or unpublished work, repositories that GitHub's search does not index or whose text does not match, social media. The open pull request's tree I measured and read, but did not build,
-and the challenge's CI has not verified it. A shorter edition that I could not find would make the claim false; the user's rule for this task was that this is excusable if I did my best.
+Not covered: other hosting sites (GitLab, Codeberg, Gitee), private or unpublished work, repositories that GitHub's search does not index or whose text does not match, social media. The open pull request's tree I measured and read, and I built and judged it with the challenge's own verifier (accepted, section 5),
+but the challenge's CI has not run for it. A shorter edition that I could not find would make the claim false; the user's rule for this task was that this is excusable if I did my best.
 
 ## 5. The shorter entries, in detail
 
@@ -81,7 +81,8 @@ and the challenge's CI has not verified it. A shorter edition that I could not f
   Its non-whitespace count ({{LB1_CHARS_N}}) is {{D_LB1_N}} above this tree's; its token score is {{LB1_TOK}} above the authors'.
 * **Open pull request #3, 36,970** (`18efe4c`; head `c09d42d`, opened 2026-12-06): the method is in section 1, "Not claimed" item 2. Its README says it was built and kernel-replayed by its author (52,315 constants) and that the challenge's own `verify.py` was not run;
   the author's comment on the pull request says the challenge's CI check fails at startup under GitHub's default policy for `pull_request_target`, and that the same workflow passes on the author's fork. I re-counted its tree with the challenge's scorer
-  (36,970, equal to the claim) and did not build it.
+  (36,970, equal to the claim) and, on 2026-12-09, ran the challenge's `verify.py` on it here (without network, 4 cores): the build took 139.2 min (the CI limit is 280), all 52,315 constants were replayed through the kernel (45.5 min),
+  the judge printed `ACCEPTED for #[rh, grh]`, and the five theorems use only `propext`, `Classical.choice`, `Quot.sound`. Record: `s-vlaude-netizen/grh`, `VERIFICATION_PR3.md`. That is one run of mine, not the CI; so this entry is valid by the challenge's own scripts and, if merged, would lead the board.
 * **Astra** (`ellazhangca/grh-lean-astra`): changes in seven proof bodies, 1,731 characters (0.04 %) below the authors' compact edition, the only content-level shortening by anyone that I found among the first six editions. **The second round merged them** into this tree (`COMPACT_LOG_ROUND2.md` section 2).
 * **`mhuisi/grh-lean-formatted`** (`205386b7`): the authors' text laid out again, with {{MHUISI_SEMI}} `;` against {{AUTH_SEMI}} in the authors' edition ({{MHUISI_LINES}} lines). Same text otherwise: {{D_MHUISI_TOK}} tokens, {{D_MHUISI_CHARS}} characters. **This edition showed me that the first definition of my token score was wrong:** it counted every `;`, so replacing
   a `;` by a line break lowered the count. A separator that a line break can replace must not count; since 2026-12-09 it does not, and every figure here uses that definition (`tokenscore.py` selftest has the case).

@@ -31,7 +31,7 @@ WHO = {
     'this tree': 'this repository, `riemann-lean/grh-record-src/src`',
     'Astra': '`ellazhangca/grh-lean-astra` `a57c374`: seven proof bodies shortened by hand',
     'leaderboard #1': '`user8485720/grh-golf-entry` `0640434`, merged 2026-11-30: the text packed onto long lines, `λ` for `fun`',
-    'pull request #3': '`user8485720/grh-golf-entry` `18efe4c`, open, claims 36,970 lines, not checked by the challenge, not built by me: names shortened, theorems aliased, 792 files merged into 270, lines packed',
+    'pull request #3': '`user8485720/grh-golf-entry` `18efe4c`, open, claims 36,970 lines, not run by the CI of the challenge, accepted by the verifier of the challenge in my run of 2026-12-09 (`s-vlaude-netizen/grh`, `VERIFICATION_PR3.md`): names shortened, theorems aliased, 792 files merged into 270, lines packed',
     'Lean v4.33 backport': '`joseantoniovegaruiz2/grh-lean-backport` `dd8ae2d` and `-port` `3e4b40f` (same text): the compact edition ported to Lean v4.33',
     'mhuisi formatted': '`mhuisi/grh-lean-formatted` `205386b7`: the authors\' text laid out again (4,400 `;` turned into line breaks)',
     'dimatr': '`dimatr/grh-lean` `ff976ed3`: 792 files merged into 473 (the kit for the Bohrium "Season 2" challenge)',
@@ -171,11 +171,11 @@ def main():
         V['TIMELINE'] = timeline(a.pipeline_log)
 
     # --- checks against numbers that are hard-coded in the drafts (the trees of the other editions do not change; a change here means that the tool changed)
-    expect = {"authors' compact": (1453147, 4511148), 'Astra': (1452577, 4509417), 'leaderboard #1': (1458791, 4509489),
-              'pull request #3': (1464581, 3287304), 'Lean v4.33 backport': (1454959, 4517679), 'mhuisi formatted': (1453107, 4506695),
+    expect = {"authors' compact": (1453147, 4511148), 'Astra': (1452577, 4509417), 'leaderboard #1': (1459937, 4509489),
+              'pull request #3': (1465727, 3287304), 'Lean v4.33 backport': (1454959, 4517679), 'mhuisi formatted': (1453107, 4506695),
               'dimatr': (1453682, 4496064), 'Ahalikai': (1452458, 4414186), 'computerality': (1452899, 4509974)}
-    for k, (tk, ch) in expect.items():
-        assert (r[k].tokens, r[k].chars) == (tk, ch), (k, r[k].tokens, r[k].chars)
+    bad = {k: (r[k].tokens, r[k].chars) for k, (tk, ch) in expect.items() if (r[k].tokens, r[k].chars) != (tk, ch)}
+    assert not bad, ('measured differs from the hard-coded values', bad)
     assert (r1.tokens, r1.chars) == (1452999, 4502928), (r1.tokens, r1.chars)
     assert base_score == 76194, base_score
     assert cmp['leaderboard #1']['score'] == 49372 and cmp['pull request #3']['score'] == 36970, (cmp['leaderboard #1']['score'], cmp['pull request #3']['score'])

@@ -229,7 +229,7 @@ new18 = (f"**Record tree (2026-12-09, second round):** `riemann-lean/grh-record-
          f"{n(L)} lines; rebuilt in full (0 errors), axioms unchanged, and the complete `lake comparator` run with all six kernels ended with `Your solution is okay!`; accounts `riemann-lean/COMPACT_LOG.md` (round 1) and "
          f"`riemann-lean/COMPACT_LOG_ROUND2.md`. **Record status, dated ({NOW}), at the request of the owner:** lowest Lean token count ({T['OWN_TOKENS']}; `riemann-lean/compact-tools/tokenscore.py`, `;` not counted) and fewest non-whitespace characters "
          f"({T['OWN_CHARS']}, comments blanked) of the public editions that keep the authors' file structure and names, a tie in tokens ({TIE}) and {T['D_ASTRA']} (characters) below Astra; **not** the lowest score of the public challenge "
-         f'"Shortest Riemann Hypothesis Proof" (this tree {T["OWN_SCORE"]} lines; its first place 49,372, merged; an open pull request 36,970, unverified by the challenge, which renames, merges and re-lays-out: 27 % fewer characters, '
+         f'"Shortest Riemann Hypothesis Proof" (this tree {T["OWN_SCORE"]} lines; its first place 49,372, merged; an open pull request 36,970, accepted by the verifier of the challenge when I ran it, not yet merged, which renames, merges and re-lays-out: 27 % fewer characters, '
          f"{N['PR3_TOK']} more tokens); nothing submitted anywhere; search, table and renewal: `riemann-lean/RECORD_STATUS.md`.")
 h = h[:i] + new18 + h[j:]
 text['HANDOFF.md'] = h
