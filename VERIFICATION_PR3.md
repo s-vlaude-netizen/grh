@@ -6,7 +6,7 @@ The challenge's CI has not verified this entry (its author reports that the work
 
 ## Verdict
 
-**Static checks: pass. Build and kernel judge: pending** (queued on this machine after another verification run; started automatically).
+**Static checks: pass. Build and kernel judge: running** (started 2026-12-09 15:09 UTC; the official count step passed: 36,970 lines in 271 files). A first attempt at 15:07 UTC stopped at the count step because my sandbox wrapper hid the source folder; that was a fault of the wrapper, not a result about the entry, and is fixed.
 
 | Check | Result |
 |---|---|
