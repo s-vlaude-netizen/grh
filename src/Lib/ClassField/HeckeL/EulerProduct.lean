@@ -1,4 +1,3 @@
-import Lib.ClassField.GaloisCohomology.CyclicClass
 import Lib.PadicHodge.Crystalline.NonUnitalUnits
 import Lib.Adelic.Adeles.AdeleIdempotent
 noncomputable section
