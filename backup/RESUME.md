@@ -69,3 +69,18 @@ container has to rebuild them (the scripts in `riemann-lean/kernel-check/` and `
 The container is reclaimed a few minutes after the session goes idle, and it is started again by the next scheduled wake-up or message (`uptime -s` equals the wake-up time). Every process dies with it, `setsid nohup` or not. The "restarts" of 2026-12-09 at 11:03, 12:08 and 19:30 UTC were exactly that: they came at the times of my scheduled wake-ups, not at a time of day.
 
 What survives: a **tracked background task** of the harness (`run_in_background` Bash, at most 2 h) keeps the session active. So: start the job with `setsid nohup`, then start a tracked waiter such as `until ! pgrep -f chain3.sh >/dev/null; do sleep 90; done; tail chain.log` with `timeout 7200000`, and re-arm it whenever its "killed at the time limit" notice arrives. Scheduled wake-ups are only the fallback.
+
+## Round 3, first full build failed (2026-12-09 23:01 UTC) and what was done
+
+The build (21:18 to 23:01) failed in three modules, none of them edited by round 3 itself: `New.TwistedHecke.Counting`, `New.Data.WeilDataOfE`,
+`Lib.GaloisRep.BaseChange.WeilDataExtension`. Cause, found from the error text ("Function expected at valuation_star w", "excessWeight_mem_Icc T has function type"):
+an explicit binder had become implicit in a dependency. Two edits of `hoist.py` did that, and the stage certificate (`OleanDiff`: same constants,
+alpha-equivalent types) cannot see it because Lean's `Expr.eqv` ignores binder annotations.
+
+* hoist stage: a new `variable (w : FinPlace E)` was followed later by `variable {u w : FinPlace E}`, so a declaration that had lost its inline `(w : ...)` saw `{w}` (`Lib/Adelic/Adeles/CoprimeValuation.lean`);
+* omit stage: a `section ... end` was wrapped around a `variable {n r i a a' g x}` command, which then ended at the `end` (`New/TwistedHecke/TwistingData.lean`).
+
+`compact-tools/scope_check.py` finds both patterns statically: 17 files (5 of the omit kind, 12 of the hoist kind). They were reverted to the text before the stage
+(commit `ad03cb0` on branch `round3`, pushed as `backup/round3-compacter`), and the pipeline was relaunched at 23:06 (the build stage resumes; lake rebuilds what changed).
+Lesson for round 4: make the certificate strict about binder annotations (compare `binderInfo` along the type) before trusting `hoist.py` again; the full build and the kernels remain the arbiter.
+Round 2 stays the verified, published tree; nothing published is affected.
