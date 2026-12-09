@@ -1,5 +1,4 @@
 import Lib.PadicHodge.WachGamma.KisinModuleDefs
-noncomputable section
 namespace Lift
 variable {p} [ThePrime p] (O Γ : Type) [CommRing O] [Algebra ℤ_[p] O] [Group Γ]
 open Module Submodule GalLattice TensorProduct Polynomial AdjoinRoot IsWeilPair
