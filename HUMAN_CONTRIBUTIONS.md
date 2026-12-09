@@ -32,6 +32,7 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | 2026-12-09 | Separate layout variants that follow each leaderboard's rules, in addition to the own-rules tree. |
 | 2026-12-09 | Independently verify open pull request #3 (36,970 lines) against Lean and the challenge rules, report anything wrong, and otherwise build on it; record the verdict in the markdown files as a contribution to the community. |
 | 2026-12-09 | A "simplify" for Lean proofs, like SymPy's for algebra (`notes/IDEAS.md`). |
+| 2026-12-09 | Noticed that a packed or expanded tree must itself be compile-checked, not only the tree it came from: every artifact we claim gets its own run. Recorded as the verification table in `analysis/pr3/README.md`. |
 | 2026-12-09 | This file: record which ideas came from the human. |
 
 ## Understanding and naming

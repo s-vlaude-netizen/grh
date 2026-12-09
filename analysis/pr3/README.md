@@ -86,3 +86,16 @@ PR #3 is the original compact edition plus mechanical changes only: renamed and 
 3. **At the end, apply the author's published tools** (renaming, aliasing, merging, packing, credited, NOTICE kept) to produce the line-score variant, then build and replay it with the official verifier.
 
 That a readable tree helps a language model is an assumption, not something measured here.
+
+### Which tree is checked how (point raised by the human, 2026-12-09)
+
+Expanding or packing a tree changes the artifact, so every tree we submit or claim needs its own check; a kernel-accepted tree is correct however it was produced, and the official judge also fixes the five theorem types to the challenge's statement constants.
+
+| Tree | Purpose | Check |
+|---|---|---|
+| PR #3, pinned (packed) | the entry under review | official `verify.py`: build, kernel replay of every constant, statements, axioms (queued) |
+| PR #3 expanded with the inverse maps | reading only | text checks only (inverse of `maps/names.tsv`, layout identity against the original compact edition); not built |
+| Our readable tree | where we simplify | our six-kernel pipeline (round 2 done; each new round repeats it) |
+| Our packed variant (readable tree + the author's tools) | line-score entry | official `verify.py` again. Before it, to avoid wasted hours, the author's transformation checks: `text_identity_check.py`, `rename_check.py`, `parse_check.py`, and `ConstHashes.lean` (hashes of type and value of every constant, to compare the readable and the packed build with names mapped). These lower the risk; they do not replace the official run |
+
+We apply the author's tools to our already verified readable tree instead of building on his expansion, so the expansion direction is only used to read his structure. None of his checks has been run by us yet; his README describes them.
