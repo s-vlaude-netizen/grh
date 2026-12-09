@@ -41,10 +41,11 @@ lemma unitaryLevel_one_le_normalizer {y} : y ∈ unitaryLevel R 1 J → x ∈ un
 lemma mem_besselU : x ∈ T.besselU ↔ ∀ i j, FI.level j ≤ FI.level i → x.1 i j =
   (1 : Matrix ..) i j := .rfl
 attribute [local simp] IsIntMatrix splitGram IsUnimodular unitaryLevel mem_intGL
-omit [StarRing A] in
+section
+omit [StarRing A]
 lemma IsIntMatrix.neg : IsIntMatrix R M → IsIntMatrix R (-M) := by simp
-omit [StarRing A] in
 lemma splitGram_mul {T'} : T * T' = 1 → T.splitGram * T'.splitGram = 1 := by aesop
+end
 lemma unitaryLevel_one : unitaryLevel R 1 J = (intGL n R).subgroupOf _ := by aesop
 lemma IsUnimodular.isIntMatrix : IsUnimodular R J → IsIntMatrix R J := by aesop
 lemma IsUnimodular.isUnit_det_and_isIntMatrix_inv : IsUnimodular R J → IsUnit J.det ∧

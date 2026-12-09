@@ -27,14 +27,15 @@ namespace IsHermitianAction
 @[simp] abbrev normShift (_ : IsHermitianAction L B F β) := normalizedShift B (F β)
 def divLattice (_ : IsHermitianAction L B F β) a := L.toAddSubgroup.comap (F a).toAddMonoidHom
 abbrev MulKernel := _ ⧸ L.toAddSubgroup.addSubgroupOf (h.divLattice a)
-omit [IsDomain R] [Module.Finite ℤ R] [NeZero a] in
+section
+omit [IsDomain R] [Module.Finite ℤ R] [NeZero a]
 @[simp] lemma map_divLattice_mem (z : h.divLattice a) : F a z ∈ L := z.2
-omit [IsDomain R] [Module.Finite ℤ R] [NeZero a] in
 lemma out_mem_iff_eq_zero (z : h.MulKernel a) : z.out.1 ∈ L ↔ z = 0 :=
   (out_eq' z ▸ eq_zero_iff _).symm
 include h
 section
 omit [IsDomain R] [Module.Finite ℤ R]
+end
 lemma riemannForm_beta u w : B.riemannForm (F β u) w =
   B.riemannForm u w - B.riemannForm u (F β w) := by simp [riemannForm, h.4, h.6]; ring
 lemma isAppellHumbert : IsAppellHumbert B h.multiplier := by grind

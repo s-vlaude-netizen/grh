@@ -6,13 +6,12 @@ variable {F W} [Field F] [Valued F ℤᵐ⁰] [CompactSpace 𝒪[F]] [AddCommGro
   Rep ℂ (GL (Fin N) F)} [IsSmoothRep ρ.ρ] {x c d} {g : GL (Fin N) F} {a b : Fin N} {φ : ρ →ₗ[ℂ] W}
   (h : a ⋖ b) {h' : a ≠ b} {ϖ : Fˣ} (hϖ : v ϖ.1 = exp (-1)) {y z ξ l t K} (hl : IsExponent ρ ξ l)
 variable {c : ℕ → ℕ}
-omit [CompactSpace 𝒪[F]] in
+section
+omit [CompactSpace 𝒪[F]]
 @[grind] lemma mem_blockParahoric : g ∈ blockParahoric c ↔ g ∈ intGL _ 𝒪[F] ∧
   ∀ i j, c j.1 < c i.1 → v (g i j) < 1 := .rfl
-omit [CompactSpace 𝒪[F]] in
 lemma mem_proIwahori_iff_blockParahoric : g ∈ proIwahori ↔ g ∈ blockParahoric id ∧ ∀ i,
   g i i ∈ {x | v (x - 1) < 1} := and_assoc.symm
-omit [CompactSpace 𝒪[F]] in
 lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Perm (Fin N)) (S : Set F) (hk :
   g ∈ blockParahoric d ∧ ∀ i, g i i ∈ S) (h : ∀ a b, g (σ a) (σ b) = 0 ∨
   log (v (t b).1) + ite (c b < c a) 1 0 ≤ log (v (t a).1) + ite (d (σ b) < d (σ a)) 1 0) : let k :=
@@ -20,6 +19,7 @@ lemma conj_monomial_mem_blockParahoric {c d : ℕ → ℕ} t (σ : Perm (Fin N))
   simp_all only [mem_blockParahoric, mem_intGL_iff_det]; erw [det_units_conj']
   simp [← map_inv, mul_apply, symm_apply_eq, diagonal, mul_assoc]; grind [ne_zero, one_pos,
     =_ log_le_log, =_ log_lt_log, map_eq_zero, log_mul, log_inv, mul_eq_zero]
+end
 omit [CompactSpace 𝒪[F]] [IsSmoothRep ρ.ρ] in
 lemma transvectionGL_apply_permGL_inv {σ} {x : ρ} (hx : x ∈ levelSpace ρ.ρ proIwahori) (e :
   σ a < σ b) c (hc : v c ≤ 1) : ρ (transvectionGL h' c) (ρ (permGL σ⁻¹) x) = ρ (permGL σ⁻¹) x :=
