@@ -35,7 +35,6 @@ lemma QZ.fracRep_mk r : fracRep (mk r) = Int.fract r := toIcoMod_zero_one r
 @[push_cast] lemma QZ.cast_carry b : carry a b = fracRep a + fracRep b - fracRep (a + b) := by
   simp [carry, ← Int.self_sub_fract, ← fracRep_mk]
 
-/-- Continuous characters `G → ℚ/ℤ`. -/
 /-- Continuous characters `G → ℚ/ℤ`. -/ abbrev QZChar := Z1 (.trivial ℤ G QZ)
 
 variable {G}

@@ -118,7 +118,6 @@ lemma nearOne_eq_nhds_one [TopologicalSpace Γ] (hj : IsOpenEmbedding 𝒥.toGp)
   simp [nearOne, hj.nhds_eq_comap]
 
 variable (Γ) in
-/-- The local field cut out by `toGp`. -/
 /-- The local field cut out by `toGp`. -/ noncomputable abbrev localFieldOf := fixedFieldOf 𝒥.toGp.range
 
 lemma mem_localFieldOf {x} : x ∈ localFieldOf Γ ↔ ∀ g, 𝒥.toGp g x = x := by simp
