@@ -84,3 +84,10 @@ alpha-equivalent types) cannot see it because Lean's `Expr.eqv` ignores binder a
 (commit `ad03cb0` on branch `round3`, pushed as `backup/round3-compacter`), and the pipeline was relaunched at 23:06 (the build stage resumes; lake rebuilds what changed).
 Lesson for round 4: make the certificate strict about binder annotations (compare `binderInfo` along the type) before trusting `hoist.py` again; the full build and the kernels remain the arbiter.
 Round 2 stays the verified, published tree; nothing published is affected.
+
+### Correction to the container finding (2026-12-10 00:09 UTC)
+
+The container restarted again at 00:09:17 UTC while a tracked background waiter was running (armed 23:07, session idle since about 23:13), and killed the round-3 build one hour in.
+So a tracked waiter does not prevent restarts. Restarts so far (UTC): 2026-12-09 04:26, 11:02, 12:07, 19:30, 2026-12-10 00:09; some coincide with wake-up times, some do not.
+What works: every stage of `final_pipeline.sh` is resumable, `lake build` keeps finished modules, and a wake-up (`send_later`) relaunches `chain3.sh`.
+Disk: the allowance was nearly spent (1.4 GB free at 00:10); the finished PR #3 verification build (7.4 GB) was deleted, its results are in `analysis/pr3/run/`.
