@@ -7,18 +7,15 @@ noncomputable section
 open Finset Complex ComplexOrder Equiv Fintype PolyRep Ideal Matrix MvPolynomial LevelPlaces Sum
   WeilData Matrix.Module
 namespace Data
-section
-variable {P : Parameters}
-abbrev untwistedModulus (D : Data P) := (D.𝔪 .one · false)
-lemma ideal_untwistedModulus_eq_span (D : Data P) {c} : (D.untwistedModulus
+abbrev untwistedModulus {P : Parameters} (D : Data P) := (D.𝔪 .one · false)
+lemma ideal_untwistedModulus_eq_span {P : Parameters} (D : Data P) {c} : (D.untwistedModulus
   c).ideal = span {D.piGBar ^ c} := by simp [levelModulus, ← span_singleton_pow, span_piGBar]; rfl
-instance (D : Data P) : NeZero D.m := .of_gt D.le_m
-abbrev CarrierIndex (D : Data P) := Fin (2 * D.m) ⊕ Fin D.m
-abbrev FlatIndex (D : Data P) := Fin (6 * D.m + 1)
-abbrev SmallIndex (D : Data P) := D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)
-abbrev SmallClasses (D : Data P) :=
+instance {P : Parameters} (D : Data P) : NeZero D.m := .of_gt D.le_m
+abbrev CarrierIndex {P : Parameters} (D : Data P) := Fin (2 * D.m) ⊕ Fin D.m
+abbrev FlatIndex {P : Parameters} (D : Data P) := Fin (6 * D.m + 1)
+abbrev SmallIndex {P : Parameters} (D : Data P) := D.RowIndex ⊕ Fin (D.t - 9 * D.m - 1 - D.r)
+abbrev SmallClasses {P : Parameters} (D : Data P) :=
   StdClasses (principalLevel D.SmallIndex (D.piGBar ^ 2))
-end
 variable {P : Parameters} (D : Data P) in
 def basisVec i := D.basisNumber.symm ⟨i ⊓ (D.r - 1), by grind⟩
 variable {P} (D : Data P) (ϑ : D.TameChar) (j : D.LiftIndex) (h : ℕ)
