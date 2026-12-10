@@ -91,3 +91,12 @@ The container restarted again at 00:09:17 UTC while a tracked background waiter 
 So a tracked waiter does not prevent restarts. Restarts so far (UTC): 2026-12-09 04:26, 11:02, 12:07, 19:30, 2026-12-10 00:09; some coincide with wake-up times, some do not.
 What works: every stage of `final_pipeline.sh` is resumable, `lake build` keeps finished modules, and a wake-up (`send_later`) relaunches `chain3.sh`.
 Disk: the allowance was nearly spent (1.4 GB free at 00:10); the finished PR #3 verification build (7.4 GB) was deleted, its results are in `analysis/pr3/run/`.
+
+## Round 3 status at 2026-12-10 02:58 UTC (build passed, kernel stages running)
+
+- The full build of the round-3 tree (branch `round3` at `0d58ed9`, stages A-C minus the 22 reverted files) finished at 02:11:22 UTC with exit code 0, all 9,843 modules (fourth attempt; the container restarts at 00:09 and 00:52 cost two partial runs). The build log is append-only across attempts, so it also holds the earlier failures; the last `error: build failed` line is from attempt 2.
+- Axioms: all five theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
+- Export done (02:17:37). The challenge export is byte-identical to the earlier ones (`20eb99a0...`), the solution export is new (`4ea53551...`), so the earlier kernel verdicts do not carry over; every kernel stage runs again (stage `k1` started 02:17:38).
+- Round 2 needed about 5.5 h for these stages, so the expected end is 09-11 UTC. Check `~/lsernau/grh-lean/final-verify-r3/final_result.txt` for `COMPLETE COMPARATOR RUN ok`. Relaunch after a container restart: `cd /home/user/math/riemann-lean && (setsid nohup bash $S/chain3.sh >> $S/chain/chain.log 2>&1 < /dev/null &)`; every stage is resumable.
+- Logs of this stage: `backup/round3-run/final-verify-r3/`.
+- Wake-ups: one-shot 07:05 UTC liveness check (`trig_015XvHtwVecSW23Arifkwm3H`), Monday fallback `trig_01GZfa4GjreK5djNNq3kEMtp`.
