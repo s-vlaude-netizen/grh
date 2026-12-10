@@ -29,17 +29,20 @@ Verification is `python3 scripts/verify.py --src DIR` (build from source without
 | baseline `lsernau/grh-lean`, `grh-compact/src` | 76,194 | 4,511,148 | the reference |
 | leaderboard #1 (`user8485720`, merged 2026-11-30) | 49,372 | 4,509,489 | CI-verified; same text as the baseline, laid out on long lines |
 | challenge pull request #3 (`user8485720`, open) | 36,970 | 3,287,304 | accepted by the official verifier here (2026-12-09), not run by the challenge's CI; see [`VERIFICATION_PR3.md`](VERIFICATION_PR3.md) |
-| this workspace, round 2 (`riemann-lean/grh-record-src`) | 76,274 | 4,499,128 | build, axioms and six kernels OK; fewest Lean tokens (1,452,238), a tie within noise |
+| challenge pull request #4 (open, 2026-12-10) | 25,643 | 2,372,699 | count confirmed with the scorer, `flags.py` finds nothing, **not built by us**; by its own text the proof is #3's with keywords respelled as single characters (see the metric note below) |
+| this workspace, round 3 (`riemann-lean/grh-record-src`) | 76,393 | 4,498,225 | build, axioms and six kernels OK (2026-12-10); fewest Lean tokens in ordinary spelling (1,451,641), a tie within noise |
 
-Our tree is **not** a line-score entry: it keeps the authors' file structure, names and layout, and scores 80 lines worse than the baseline. What it claims, and
+Our tree is **not** a line-score entry: it keeps the authors' file structure, names and layout, and scores 199 lines worse than the baseline. What it claims, and
 what it does not, is in `riemann-lean/RECORD_STATUS.md` of the `math` repository.
+
+**Metric note (2026-12-10).** The token score (`compact-tools/tokenscore.py` in `math`) can be lowered by a respelling that merges tokens: pull request #4 counts 1,149,146 tokens, but 1,563,804 once every character that stands for several tokens is written out again from its own map (`compact-tools/expandmap.py`). Use the compressed size (`compact-tools/xzscore.py`: xz of the comment-free, whitespace-normalised text) next to it: a respelling is worth about 0.3 % there, renaming about 3 %, layout nothing. Our tree is within 0.25 % of every edition that keeps the names.
 
 ## 2. What you can build on
 
 * **Our verified tree** (Apache-2.0, `NOTICE` and `ATTRIBUTION.md` kept): `riemann-lean/grh-record-src/`, a complete Lake project (toolchain `leanprover/lean4:v4.35.0`,
   Mathlib `56a005855ea1`). It is 0.27 % smaller than the baseline in characters, nothing more. It is the right base for *own-rules* work (fewer characters or tokens
-  without renaming, merging files or packing lines). Round 3 (binder hoisting, three more proofs) built on 2026-12-10 and is in its kernel stages; when it passes,
-  that directory is replaced and git history keeps round 2.
+  without renaming, merging files or packing lines). Round 3 (binder hoisting, three more proofs; 597 tokens and 903 characters fewer, 119 lines more) passed all six kernels on 2026-12-10 and has replaced round 2 in
+  that directory (commit `c46449f`); git history keeps round 2 (`7538525`).
 * **For the line score the right base is pull request #3's tree**: <https://github.com/user8485720/grh-golf-entry> at commit `18efe4c` (Apache-2.0; keep its
   `NOTICE`, `LICENSE`, `ATTRIBUTION.md` and credit the author). It already has the short names (`maps/names.tsv`, 11,290 entries), the merged files
   (`maps/modules.tsv`, 794 to 270) and the packed layout. Its published tools (`tools/`) cover layout, checks and a first-version renamer; the final renamer and

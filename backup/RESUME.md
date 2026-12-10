@@ -94,9 +94,16 @@ Disk: the allowance was nearly spent (1.4 GB free at 00:10); the finished PR #3 
 
 ## Round 3 status at 2026-12-10 02:58 UTC (build passed, kernel stages running)
 
-- The full build of the round-3 tree (branch `round3` at `0d58ed9`, stages A-C minus the 22 reverted files) finished at 02:11:22 UTC with exit code 0, all 9,843 modules (fourth attempt; the container restarts at 00:09 and 00:52 cost two partial runs). The build log is append-only across attempts, so it also holds the earlier failures; the last `error: build failed` line is from attempt 2.
+- The full build of the round-3 tree (branch `round3` at `0d58ed9`, stages A-C minus the 22 reverted files) finished at 02:11:22 UTC with exit code 0, all 9,843 modules (fifth start of the build: two failed from scope errors, two were cut by container restarts; the container restarts at 00:09 and 00:52 cost two partial runs). The build log is append-only across attempts, so it also holds the earlier failures; the last `error: build failed` line is from attempt 2.
 - Axioms: all five theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 - Export done (02:17:37). The challenge export is byte-identical to the earlier ones (`20eb99a0...`), the solution export is new (`4ea53551...`), so the earlier kernel verdicts do not carry over; every kernel stage runs again (stage `k1` started 02:17:38).
 - Round 2 needed about 5.5 h for these stages, so the expected end is 09-11 UTC. Check `~/lsernau/grh-lean/final-verify-r3/final_result.txt` for `COMPLETE COMPARATOR RUN ok`. Relaunch after a container restart: `cd /home/user/math/riemann-lean && (setsid nohup bash $S/chain3.sh >> $S/chain/chain.log 2>&1 < /dev/null &)`; every stage is resumable.
 - Logs of this stage: `backup/round3-run/final-verify-r3/`.
 - Wake-ups: one-shot 07:05 UTC liveness check (`trig_015XvHtwVecSW23Arifkwm3H`), Monday fallback `trig_01GZfa4GjreK5djNNq3kEMtp`.
+
+## Round 3 published (2026-12-10 10:30 UTC)
+
+- All six kernels accepted the round-3 export in one `lake comparator` run that ended 09:58:15 UTC (started 04:46, cut by a container restart at about 05:00 to 07:05, repeated from 07:06:46). Tree committed in `math` as `c46449f`, documents and tools as `58477a7`
+  (`riemann-lean/RECORD_STATUS.md` section 0, `COMPACT_LOG_ROUND3.md`, `KERNEL_CHECK.md` section 10, `compact-tools/xzscore.py` and `expandmap.py`).
+- Round 3 against round 2: 1,451,641 tokens (597 fewer), 4,498,225 characters (903 fewer), 76,393 lines (119 more). The claims are limited to ordinary Lean spelling because of challenge pull request #4 (see `analysis/pr4/README.md`).
+- The 4.9 GB solution export of round 3 was deleted to make room (sha256 `4ea53551...` is recorded; the export stage regenerates it in about six minutes from the built tree).
