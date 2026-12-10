@@ -17,3 +17,4 @@ Everything here was made with Claude Code; nothing in it is submitted to the cha
 - [`VERIFICATION_PR3.md`](VERIFICATION_PR3.md): independent check of challenge pull request #3.
 - [`HUMAN_CONTRIBUTIONS.md`](HUMAN_CONTRIBUTIONS.md): ideas and decisions that came from the human.
 - [`notes/NAMING.md`](notes/NAMING.md): functional names instead of eponyms (scheme, headline statements, census in `analysis/naming/`).
+- [`AGENT_BRIEFING.md`](AGENT_BRIEFING.md): one-file hand-over for another agent that attempts the challenge (state of play, what to reuse, what did not pay, pitfalls).

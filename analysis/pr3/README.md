@@ -4,8 +4,9 @@ Pull request #3 of `open-challenges/shortest-riemann-hypothesis-proof` (author `
 36,970 lines on both tracks, `rh` and `grh`. This folder records what was checked here independently, with dates, and how to repeat it. It makes no claim
 against the entry.
 
-**State of 2026-12-09:** the static checks below are done. The build, export and judge with the challenge's own `scripts/verify.py` are queued behind a kernel
-check on the same 4-core machine; their result is added at the end of this file when they have run.
+**State of 2026-12-10:** the static checks and the challenge's own `scripts/verify.py` have run (2026-12-09, 18:14 UTC): the entry was built, all 52,315
+constants were replayed and the judge printed `ACCEPTED for #[rh, grh]` (numbers in the section "Build and judge" below and in
+[`../../VERIFICATION_PR3.md`](../../VERIFICATION_PR3.md)). One run on one machine; the challenge's CI has not run on this entry.
 
 ## What the entry is
 
