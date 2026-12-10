@@ -40,6 +40,7 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | Date | Contribution |
 |---|---|
 | 2026-12-09 | Functional names instead of eponyms: name each definition and theorem after what it is or states (for example the reciprocal-power sum for the zeta function, "zeros on the critical line" for the Riemann hypothesis), keep the historical name as an alias, and check that each name is true. Developed in `notes/NAMING.md`. |
+| 2026-12-10 | Besides the shortest edition, build two more, each in its own folder with its own complete and checked proof: one for maximum human understanding and one for low compile time (`editions/`). Aim for understanding and compile time, not only for the fewest characters. A proof that another party has already verified needs no check from us. |
 
 ## Engineering practice
 

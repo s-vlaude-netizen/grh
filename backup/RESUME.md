@@ -107,3 +107,11 @@ Disk: the allowance was nearly spent (1.4 GB free at 00:10); the finished PR #3 
   (`riemann-lean/RECORD_STATUS.md` section 0, `COMPACT_LOG_ROUND3.md`, `KERNEL_CHECK.md` section 10, `compact-tools/xzscore.py` and `expandmap.py`).
 - Round 3 against round 2: 1,451,641 tokens (597 fewer), 4,498,225 characters (903 fewer), 76,393 lines (119 more). The claims are limited to ordinary Lean spelling because of challenge pull request #4 (see `analysis/pr4/README.md`).
 - The 4.9 GB solution export of round 3 was deleted to make room (sha256 `4ea53551...` is recorded; the export stage regenerates it in about six minutes from the built tree).
+
+## Editions (2026-12-10, evening)
+New direction from the human: besides the shortest tree, a readable edition and a fast edition, each its own folder and proof (`editions/`). Readable v0 = the verified round-3 tree plus the authors' doc comments and
+module docs (`compact-tools/restore_docs.py` in the math repo; all 794 files keep their tokens). Its build and export-hash check run through `compact-tools/edition_chain.sh` (resumable, log folder
+`~/lsernau/grh-lean/final-verify-readable/`, project folder `~/lsernau/grh-lean/grh-readable/`, built with `-Dprofiler=true -Dprofiler.threshold=200` in its own lakefile only). Verdict: `edition_result.txt` there;
+the export must equal the round-3 solution hash `4ea535510ce328c5d52d983cb004dc6eac21c1e54499d965979c680da07887c5`. After a container restart, run `compact-tools/warm_cache.sh` first (cold disk: 1.5 MB/s for one reader,
+over 100 MB/s with 96 parallel readers). `compact-tools/profile_summary.py BUILD.log` turns the profiler lines into the fast edition's to-do list.
+
