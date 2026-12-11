@@ -47,8 +47,7 @@ argument, the twin name of an `@[to_additive]` lemma). Rules: `maps/functional_g
 **Status of the proof check (2026-12-11):** the tree builds with the pinned Lean and Mathlib (793 modules, exit code 0, no errors), `lake build Challenge` passed, and the five theorems depend only on `propext`,
 `Classical.choice` and `Quot.sound`. The export of `Challenge` is byte-identical to the shortest edition's (`20eb99a0...`), so the statements are the same. The export of `Main` is not (`fb864424...` against `4ea53551...`:
 names, like comments, reach the exported constants, see [`../../notes/LAYOUT_AND_EXPORT.md`](../../notes/LAYOUT_AND_EXPORT.md)), so this edition inherits no kernel verdict and gets its own run.
-Passed so far on this export: nanoda 0.4.33 and Lean's own kernel (through `lake comparator`), con-ron and con-leche (204,704 declarations each). **Still running:** lean4lean, then the complete comparator run with all six
-kernels in one (started 2026-12-11 04:27 UTC). Until that has finished this edition is a candidate, not a verified edition; this paragraph will be changed when it has.
+**Verdict (2026-12-11, 08:05 UTC): verified.** The complete comparator run, with all six kernels in one `lake comparator` run, accepted this export: nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean (204,701 declarations checked) and Lean's own kernel ("Your solution is okay!"; the run took 2 h 11 min). Before it, four separate runs had accepted the same export: nanoda 0.4.33 with Lean's own kernel (through `lake comparator`, 04:04 UTC), con-ron and con-leche (204,704 declarations each) and lean4lean (47 min). The logs, the pipeline protocol and the alias map are in [`verification/`](verification/).
 
 ## Next
 

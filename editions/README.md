@@ -7,7 +7,7 @@ and its own checks. They prove the same five theorems (`src/Statements.lean` and
 | edition | goal | what changes against the authors' compact edition | status (2026-12-10) |
 |---|---|---|---|
 | [`shortest`](shortest/) | fewest Lean tokens and characters in ordinary layout | content ideas only: Mathlib lemmas for hand-made ones, shared lemmas, dropped unused material. No renaming, no merged files, no packed lines. Comments removed. | verified: build, axioms, six kernels (round 3) |
-| [`readable`](readable/) | to be read by a person | the shortest edition's code with the authors' doc comments and module docs put back, functional names for 560 declarations (alias table `NAMES.md`), a generated map | v1 built (793 modules, exit 0), axioms ok; kernels: nanoda, con-ron, con-leche and Lean's own passed, lean4lean and the combined run still running |
+| [`readable`](readable/) | to be read by a person | the shortest edition's code with the authors' doc comments and module docs put back, functional names for 560 declarations (alias table `NAMES.md`), a generated map | v1 verified 2026-12-11: build exit 0 (793 modules), axioms ok, all six kernels accept (logs in `readable/verification/`) |
 | [`fast`](fast/) | least compile time | to be decided from a profile of the build (imports, slow tactics) | not started |
 
 **How an edition is checked.** Every edition is built with the pinned Lean and Mathlib, the five theorems are checked for their axioms, and the constants of `Challenge` and

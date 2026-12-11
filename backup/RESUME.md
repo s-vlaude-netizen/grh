@@ -124,3 +124,7 @@ Problems the builds showed, all fixed in the tool: `lemma _root_.foo` declaratio
 a longer name before `by tac` moving the block column (`repair_blocks`), namespaces below the first renamed component and multi-line `open` (fixed 2026-12-11, math `20ac322`). `compact-tools/leftover_scan.py` now fails the rename stage if any old name component is still in the code.
 To relaunch after a container restart: `cd ~/lsernau/grh-lean/final-verify-readable-v1 && (setsid nohup bash <math>/riemann-lean/compact-tools/readable_v1_chain.sh >> chain.out 2>&1 < /dev/null &)`. Never run the `project` stage again (it deletes the built modules).
 After a rename fix: delete `stage_rename.done` and `stage_sync.done` first. `build.log` accumulates across attempts, so a watcher must compare error counts, not grep for the first `error:`.
+
+### Readable edition v1: verdict (2026-12-11, 08:05 UTC)
+
+The complete six-kernel run accepted the v1 export (`final_result.txt`: "COMPLETE COMPARATOR RUN ok"; full stage 05:54 to 08:05 UTC, no container restart in between). The logs are in `editions/readable/verification/`. Open: fast edition (task 73), structural simplification (task 70).
