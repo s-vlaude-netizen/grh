@@ -1,0 +1,35 @@
+# Quick build for reading and editing: the same as lakefile.toml, but the build does not check its declarations with the kernel (debug.skipKernelTC), about 14 % faster per module.
+# Use it as: lake -f lakefile.fast.toml build. It is no evidence that the proof is correct; the verdict of the six kernels (README.md) was made with lakefile.toml.
+name = "GRH"
+srcDir = "src"
+defaultTargets = ["Lib", "New", "Main"]
+moreLeanArgs = ["--tstack=400000"]
+
+[leanOptions]
+debug.skipKernelTC = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "Lib"
+globs = ["Lib.+"]
+
+[[lean_lib]]
+name = "New"
+globs = ["New.+"]
+
+[[lean_lib]]
+name = "Main"
+roots = ["Statements", "Main"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = ".."

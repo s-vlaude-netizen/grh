@@ -8,7 +8,7 @@ and its own checks. They prove the same five theorems (`src/Statements.lean` and
 |---|---|---|---|
 | [`shortest`](shortest/) | fewest Lean tokens and characters in ordinary layout | content ideas only: Mathlib lemmas for hand-made ones, shared lemmas, dropped unused material. No renaming, no merged files, no packed lines. Comments removed. | verified: build, axioms, six kernels (round 3) |
 | [`readable`](readable/) | to be read by a person | the shortest edition's code with the authors' doc comments and module docs put back, functional names for 560 declarations (alias table `NAMES.md`), a generated map | v1 verified 2026-12-11: build exit 0 (793 modules), axioms ok, all six kernels accept (logs in `readable/verification/`) |
-| [`fast`](fast/) | least compile time | to be decided from a profile of the build (imports, slow tactics) | not started |
+| fast | least compile time | not built as a tree: the measured levers are small (about -25 % of the CPU time at best, see [`../analysis/fast_edition_levers.md`](../analysis/fast_edition_levers.md)); the readable edition has `lakefile.fast.toml` for quick builds | measured, no tree |
 
 **How an edition is checked.** Every edition is built with the pinned Lean and Mathlib, the five theorems are checked for their axioms, and the constants of `Challenge` and
 `Main` are exported. If the export is byte-identical to the one of a tree that passed the six kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean and Lean's own),

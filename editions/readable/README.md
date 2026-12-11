@@ -49,6 +49,8 @@ argument, the twin name of an `@[to_additive]` lemma). Rules: `maps/functional_g
 names, like comments, reach the exported constants, see [`../../notes/LAYOUT_AND_EXPORT.md`](../../notes/LAYOUT_AND_EXPORT.md)), so this edition inherits no kernel verdict and gets its own run.
 **Verdict (2026-12-11, 08:05 UTC): verified.** The complete comparator run, with all six kernels in one `lake comparator` run, accepted this export: nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean (204,701 declarations checked) and Lean's own kernel ("Your solution is okay!"; the run took 2 h 11 min). Before it, four separate runs had accepted the same export: nanoda 0.4.33 with Lean's own kernel (through `lake comparator`, 04:04 UTC), con-ron and con-leche (204,704 declarations each) and lean4lean (47 min). The logs, the pipeline protocol and the alias map are in [`verification/`](verification/).
 
+**Quick build for reading and editing:** `lake -f lakefile.fast.toml build` builds the same sources with `debug.skipKernelTC` (the build skips its own kernel check), about 14 % faster per module (measured on two modules, see [`../../analysis/fast_edition_levers.md`](../../analysis/fast_edition_levers.md)). It is no evidence for anything; the verdict above was made with `lakefile.toml`.
+
 ## Next
 
 - the open eponyms (the last table of [`NAMES.md`](NAMES.md): Bessel, Hecke, Weil, Hodge, Tate, ...): each family needs its own reading, a word can mean several things in the authors' text,

@@ -1,4 +1,4 @@
-# Fast edition: what lowers the build time, measured (2026-12-11, work in progress)
+# Fast edition: what lowers the build time, measured (2026-12-11)
 
 Reference: the build of the readable edition v0 (794 modules, `-Dprofiler=true`, 4 vCPUs): two attempts of 45 and 62 minutes of wall time; the per-module "Built" times sum to 23,018 s.
 The 4 vCPUs behave like about 2.2 cores: the module `Lib/Weil/MixedModel/ZeroTerm` takes 34 s alone and 65 s inside the build.
@@ -16,10 +16,21 @@ interpretation 9.9 % (Mathlib's own tactics, run by the interpreter), elaboratio
 |---|---|---|
 | linters off (`-Dlinter.all=false`) | one module alone, `bench_options.sh` | ZeroTerm 33.1 s and 36.2 s against 34.5 s: nothing (linting is 0.5 % of the time) |
 | profiler flags on | the same | 34.3 s against 34.5 s: nothing, the profile builds are valid timing runs |
+| `debug.skipKernelTC` (the build skips its own kernel check) | ZeroTerm alone, runs interleaved | 31.5 s and 32.4 s against 36.4 s and 37.6 s: **-14 %** |
+| `simp` to `simp only` | `simp_only_fix.py` splices Lean's own `simp?` suggestions into a module, what does not compile is reverted | ZeroTerm: 88 call sites, 62 edits kept, 34 s to 32 s (-6 %), text +51 %. HeckeValueHeight: 46 call sites, 31 edits kept, 75 s to 68 s (-9 %), text +54 % |
 | merging files | `merge_plan.py`: list-scheduling model on 4 cores, fed with the times of the v0 build | 303 files (groups of up to 90 s of body time): CPU -7.1 %, wall time unchanged; 159 files: CPU -9.5 %, wall +43 %; 48 files: CPU -11.7 %, wall +153 %. The import is 13 % of the CPU time, that is the ceiling, and fewer, larger modules make the schedule worse |
-| `simp` to `simp only` | `simp_only_fix.py` on ZeroTerm: Lean's own `simp?` suggestions are spliced in, what does not compile is reverted | 88 call sites, 71 suggestions, 62 kept (9 reverted after errors): 34 s to 32 s (-6 %, one run), text +51 % (26,094 to 39,431 characters) |
+| fewer Mathlib imports in the two base files | not measured | lookups of instances and simp lemmas are indexed, so the size of the environment matters mainly through the import (13 %) |
 
-Still to measure: the second heavy module for `simp only`, and `debug.skipKernelTC` (the build would skip its own kernel check; the proof is checked afterwards by six kernels, but a build that checks nothing is not what this repository stands for, so this is a measurement only).
+## Decision
+
+No separate fast tree. The levers add up to about -25 % of the CPU time at best, and three of them cost what this repository stands for: `debug.skipKernelTC` makes the build check nothing itself (the six kernels check the export afterwards),
+`simp only` makes the text half as long again, and merged files cannot be read. A new tree would also need its own run of the six kernels (about 5 hours).
+
+Offered instead: [`../editions/readable/lakefile.fast.toml`](../editions/readable/lakefile.fast.toml), the same sources with `debug.skipKernelTC = true`, for building while reading or editing: `lake -f lakefile.fast.toml build`.
+Measured on two modules, not built in full; the verdict of the six kernels was made with `lakefile.toml`, and a build with the fast file is no evidence for anything.
+
+The one large lever is less proof work, because the time is proportional to what is elaborated (12,719 `simp`, 4,590 `simpa`, 2,711 `grind` calls): shared lemmas that replace repeated steps help the length, the reading and the build time at once.
+For an entry of the challenge, whose build is limited to 280 minutes on 4 cores, the same option in the entry's lakefile would save about 14 % of the build while the kernels still replay everything; whether the rules let an entry set it has not been checked.
 
 ## Tools
 
