@@ -128,3 +128,9 @@ After a rename fix: delete `stage_rename.done` and `stage_sync.done` first. `bui
 ### Readable edition v1: verdict (2026-12-11, 08:05 UTC)
 
 The complete six-kernel run accepted the v1 export (`final_result.txt`: "COMPLETE COMPARATOR RUN ok"; full stage 05:54 to 08:05 UTC, no container restart in between). The logs are in `editions/readable/verification/`. Open: fast edition (task 73), structural simplification (task 70).
+
+### Fast edition: decision (2026-12-11, 08:55 UTC)
+
+Measured instead of built: see `analysis/fast_edition_levers.md` (skipping the build's kernel check -14 %, `simp only` -6 to -9 % with +50 % text, merging files -7 % CPU and no wall-time gain, linters and profiler nothing).
+No separate tree; `editions/readable/lakefile.fast.toml` is the quick-build file. `compact-tools/profile_summary.py` was corrected (it counted `Replayed` blocks twice: import share 13 %, not 24.5 %).
+Next: structural simplification (task 70: shared lemmas, a proof spine for the readable edition), more functional names for the open eponym families (a v2 needs its own six-kernel run), a look at new entries of the challenge.
