@@ -27,14 +27,14 @@ lemma chebotarev {K : Type} [Field K] [NumberField K] [Algebra K Ω] {W : Set Ga
   let H := (id ⟨zpowers h.some ⊔ U, isOpen_mono le_sup_right U.2⟩ : OpenSubgroup _).1
   obtain ⟨⟨χ, c⟩, a, ha⟩ := exists_ker_eq_of_isCyclic ⟨_, H.subgroupOf_isOpen _ U.2⟩
     ((quotientInfEquivProdNormalQuotient ..).isCyclic.1 (isCyclic_of_surjective _ (mk'_surjective
-    _))), artinMap_surjective H ⟦⟨_, mem_sup_left (mem_zpowers _)⟩⟧
-  have ⟨w, ⟨p, e⟩, r, s⟩ := (((second_inequality _ (continuous_iff_isOpen_ker.1 continuous_artinMap
-    χ) (by simp_all [artinMap_principalIdele]) abelianLift_artinMap_adeleNorm).2.2
+    _))), reciprocityMap_surjective H ⟦⟨_, mem_sup_left (mem_zpowers _)⟩⟧
+  have ⟨w, ⟨p, e⟩, r, s⟩ := (((second_inequality _ (continuous_iff_isOpen_ker.1 continuous_reciprocityMap
+    χ) (by simp_all [reciprocityMap_principalIdele]) abelianLift_reciprocityMap_adeleNorm).2.2
     a⁻¹).and_eventually (tendsto_place_comap_cofinite (algebraMap K _)
     ((finite_ramified U.2).and hS.compl_mem_cofinite))).exists
-  have ⟨σ, hσ, F⟩ := w.isPlaceOver_placeOver.exists_frob_inv_eq_localArtin (Γ :=
+  have ⟨σ, hσ, F⟩ := w.isPlaceOver_placeOver.exists_frob_inv_eq_localReciprocity (Γ :=
     H) (v_uniformizer w)
-  simp_all [w.isPlaceOver_placeOver.artinAt_eq_of_localArtin_eq F, inv_mul_eq_one,
+  simp_all [w.isPlaceOver_placeOver.reciprocityAt_eq_of_localReciprocity_eq F, inv_mul_eq_one,
     ← (w.below K).1.absNorm_pow_inertiaDeg, Nat.prime_iff]
   refine ⟨_, s, p.1, _, w.isPlaceOver_placeOver.isPlaceOver_below, σ, ?t _ hσ, hσ, ?t⟩
   simpa using fun _ h ↦ hU (div_mem (c.le ((toHom χ).eq_iff.1 e))

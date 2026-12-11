@@ -13,7 +13,7 @@ This file: Local theorem: weighted bounds for pairings of cut Bessel kernels, de
 floors.
 
 Letters as in New.RealPlace.LevelGauge; fl_l is `Level.floorModulus`, 𝖬 is `Level.groupMeasure`,
-𝗆_j is `Level.stackMeasure` 0 j, Z is `Shape.Form.frameGram`, Λ is `Gauge.Λ`, a head is
+𝗆_j is `Level.stackMeasure` 0 j, Z is `Shape.Form.framePairingMatrix`, Λ is `Gauge.Λ`, a head is
 `Size.IsHead`, a position is a point of `Level.positions`. -/
 
 noncomputable section
@@ -23,7 +23,7 @@ open Matrix MeasureTheory Measure ENNReal Fintype ComplexConjugate InnerProductS
   Function RCLike Place
 attribute [-simp] Subtype.forall Subtype.exists inv_mul_cancel₀
 variable {A} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P : Place A] {ι}
-  [Fintype ι] {m} {𝔰 : Shape} (j : ℕ) {T : 𝔰.Form A} [IsHermUnit T.splitGram] {F :
+  [Fintype ι] {m} {𝔰 : Shape} (j : ℕ) {T : 𝔰.Form A} [IsHermUnit T.splitPairingMatrix] {F :
   Level ι T m} (p q : ℕ → Aˣ)
   {ξ : Aˣ} {I : Type} [Fintype I] (W W' : T.G → EuclideanSpace ℂ I) (x : T.G) (Γ Γ' : Gauge F)
 
@@ -57,7 +57,7 @@ def Level.formIntegrandOne d w g := F.upperPairing j (translatePairing W W 1) g 
 dθ_j(σ), with k_{j+1}, k'_{j+1} the averages (`Level.upperPairing`) of ⟨Wy, Wy'⟩ and ⟨Wy,
 W(w_q⁻¹w_p y')⟩. -/
 def Level.formIntegrand (ω : _ → ℂ) g := ∫ σ, ∫ τ, ω (σ * τ⁻¹) * F.formIntegrandOne (j + 1) W x
-  (weylRatio j p q) (σ * weylElem j p * τ⁻¹) (σ * g) ∂F.floorMeasure j ∂F.floorMeasure j
+  (swapRatio j p q) (σ * swapElem j p * τ⁻¹) (σ * g) ∂F.floorMeasure j ∂F.floorMeasure j
 
 /-- The form 𝓘_j(p, q; ω): κ_j times the integral against 𝖬 × 𝗆_j of the double integral
 `Level.formIntegrand` for the kernels ⟨Wy, Wy'⟩, ⟨Wy, W(w_q⁻¹w_p y')⟩ and w_p. -/
@@ -72,28 +72,28 @@ def Level.formModulus ω := ∫⁻ g, ‖F.formIntegrand j p q W x ω g‖ₑ �
 product of two `Level.pivotModulus` terms, for the kernels ⟨Wy, Wy'⟩, ⟨Wy, W'(w_q⁻¹w_p y')⟩ and
 w_p. -/
 def Level.formMajorant := ∫⁻ g, F.pivotModulus j (translatePairing W W 1) g (g * x) *
-  F.pivotModulus j (translatePairing W W' (weylRatio j p q)) ((weylElem j p)⁻¹ * g)
-  ((weylElem j p)⁻¹ * g * x) ∂F.stackMeasure 0 j
+  F.pivotModulus j (translatePairing W W' (swapRatio j p q)) ((swapElem j p)⁻¹ * g)
+  ((swapElem j p)⁻¹ * g * x) ∂F.stackMeasure 0 j
 
 /-- The number 𝖣_j(x) = Λ^{3·10⁶(ϱ+1)³} ∏_{a<j} fl_a(p_{a+1}⁻¹)² 𝖹₀(x) 𝖹'_j(x), the 𝖹 being
 `Level.selfNorm` for the kernels ⟨Wy, Wy'⟩ and ⟨Wy, W'(w_q⁻¹w_p y')⟩. -/
 def Gauge.selfNormProduct := (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) ^ 2 * Γ.globalConst ^ 3 *
-  F.selfNorm 0 (translatePairing W W 1) x * F.selfNorm j (translatePairing W W' (weylRatio j p q)) x
+  F.selfNorm 0 (translatePairing W W 1) x * F.selfNorm j (translatePairing W W' (swapRatio j p q)) x
 
 attribute [local simp] mul_assoc div_eq_mul_inv formIntegrand formIntegrandOne
   Fin.prod_univ_castSucc floorModulus floorForm lintegral_prod lintegral_mconv_symm
-  ENNReal.inv_mul_cancel_left ENNReal.mul_inv_cancel prod_range coe_weylRatio weylRatio_inv
+  ENNReal.inv_mul_cancel_left ENNReal.mul_inv_cancel prod_range coe_swapRatio swapRatio_inv
 variable {j p q W W' x} (hk : F.IsCut W) (hk' : IsBessel W' F.g⁻¹) (hj : j ≤ 𝔰.ϱ) (hp :
   Γ.IsHead j p) (hx : x ∈ F.positions)
 
-omit [TopologicalSpace A] [MeasureSpace A] [Place A] [IsHermUnit T.splitGram] in
+omit [TopologicalSpace A] [MeasureSpace A] [Place A] [IsHermUnit T.splitPairingMatrix] in
 /-- For b ≤ ϱ, the diagonal entry h(f_{b+1}, x f_{b+1}) of Z(x) is unchanged when x is
 multiplied on the left or on the right by an element t of Q_{b+1} ∩ H_b. -/
-lemma frameGram_diag_mul {b : Fin 𝔰.n} (h : x ∈ unitriGroup (b + 1) ⊓ GT b) y :
-    T.frameGram (x * y).1.1 b b = T.frameGram y b b ∧ T.frameGram (y * x).1.1 b b =
-  T.frameGram y b b := have e := orbitPoint_eq_iff.1 ((mem_unitriGroup_succ_iff h.2).1
+lemma framePairingMatrix_diag_mul {b : Fin 𝔰.n} (h : x ∈ unitriGroup (b + 1) ⊓ GT b) y :
+    T.framePairingMatrix (x * y).1.1 b b = T.framePairingMatrix y b b ∧ T.framePairingMatrix (y * x).1.1 b b =
+  T.framePairingMatrix y b b := have e := orbitPoint_eq_iff.1 ((mem_unitriGroup_succ_iff h.2).1
     h.1); by simpa [↓mulVec_mulVec] using! (And.intro (e ▸ U.form_mulVec_mulVec x _
-    (y.1.1 *ᵥ Pi.single _ 1) :) congr((T.splitGram *ᵥ y *ᵥ $e) (𝔰.besselFrame b)))
+    (y.1.1 *ᵥ Pi.single _ 1) :) congr((T.splitPairingMatrix *ᵥ y *ᵥ $e) (𝔰.besselFrame b)))
 
 /-- Let k satisfy `Level.IsPairingKernel`, x be a position. If every σ in H_l with k(σg, σgx) ≠ 0
 has vol 𝔤_a(σg, σgx) ≤ ε for some l < a ≤ ϱ, then (∫|k_{l+1}(σg, σgx)| dθ_l)² ≤ ε^s
@@ -207,7 +207,7 @@ include Γ
 /-- Let W be a cut Bessel function, p a head of length ϱ for the gauge, and x in H_ϱ. If W(y) ≠
 0 and W((w_p x)⁻¹y) ≠ 0, then the entries of y have size 60(ϱ+1)². -/
 lemma Gauge.hasMatSize_of_ne_zero {y} (hp : Γ.IsHead 𝔰.ϱ p) (t : x ∈ GT 𝔰.ϱ) (h : W y ≠ 0) (n :
-  W ((weylElem 𝔰.ϱ p * x)⁻¹ * y) ≠ 0) : Γ.HasMatSize (60 * 𝔰.n ^ 2) y.1.1 :=
+  W ((swapElem 𝔰.ϱ p * x)⁻¹ * y) ≠ 0) : Γ.HasMatSize (60 * 𝔰.n ^ 2) y.1.1 :=
   (hk.2 h).elim fun u ⟨hu, v⟩ ↦ (Size.hasMatSize_of_isHead Γ.hasMatSize_box .refl
   (IsNear.of_floorGroup_mul (by simpa using hk.isNear_of_ne_zero n) (inv_mem t))
   ⟨mem_unitriGroup_of_mem_besselU hu, v⟩ hp ((unipotentBelow_eq_besselU .refl).ge hu)).1
@@ -216,9 +216,9 @@ lemma Gauge.hasMatSize_of_ne_zero {y} (hp : Γ.IsHead 𝔰.ϱ p) (t : x ∈ GT �
 H_ϱ, ⟨J_W(w_p x), J_W(w_q x)⟩ is the μ×μ-integral of ⟨Wy, Wy'⟩ times the conjugate of
 ⟨W((w_p x)⁻¹y), W((w_q x)⁻¹y')⟩. -/
 lemma Gauge.inner_besselCorrelation {μ} [IsHaarMeasure μ] (hW : Continuous W) (hp : Γ.IsHead 𝔰.ϱ p)
-  (hq : Γ.IsHead 𝔰.ϱ q) (t : x ∈ GT 𝔰.ϱ) : ⟪besselCorrelation μ W (weylElem 𝔰.ϱ p * x),
-  besselCorrelation μ W (weylElem 𝔰.ϱ q * x)⟫_ℂ = ∫ z, ⟪W z.1, W z.2⟫_ℂ * conj ⟪W
-  ((weylElem 𝔰.ϱ p * x)⁻¹ * z.1), W ((weylElem 𝔰.ϱ q * x)⁻¹ * z.2)⟫_ℂ ∂μ.prod μ := by
+  (hq : Γ.IsHead 𝔰.ϱ q) (t : x ∈ GT 𝔰.ϱ) : ⟪besselCorrelation μ W (swapElem 𝔰.ϱ p * x),
+  besselCorrelation μ W (swapElem 𝔰.ϱ q * x)⟫_ℂ = ∫ z, ⟪W z.1, W z.2⟫_ℂ * conj ⟪W
+  ((swapElem 𝔰.ϱ p * x)⁻¹ * z.1), W ((swapElem 𝔰.ϱ q * x)⁻¹ * z.2)⟫_ℂ ∂μ.prod μ := by
   simp_rw [PiLp.inner_apply, besselCorrelation, inner_apply', ← integral_conj, ← integral_prod_mul]
   rw [← integral_finsetSum _ fun i _ ↦ HasCompactSupport.integrable
     (.intro (Γ.isCompact_hasMatSize.prod Γ.isCompact_hasMatSize) fun y ↦ not_imp_comm.1 fun z ↦ by
@@ -229,11 +229,11 @@ lemma Gauge.inner_besselCorrelation {μ} [IsHaarMeasure μ] (hW : Continuous W) 
 /-- For W cut, W' Bessel of frequency 1/g and 𝗍 = w_q⁻¹w_p, the kernel (y, y') ↦ ⟨Wy, W'(𝗍y')⟩
 satisfies `Level.IsPairingKernel` at floor j, with twisting element 𝗍. -/
 lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p q :
-  F.IsPairingKernel j (translatePairing W W' (weylRatio j p q)) (weylRatio j p q) := by
+  F.IsPairingKernel j (translatePairing W W' (swapRatio j p q)) (swapRatio j p q) := by
   obtain ⟨⟨_, C, b⟩, _, _, b'⟩ := hk.1.1, hk'.1
   refine ⟨by fun_prop, @fun l u v a b g y ↦ .trans (integral_congr_ae
     ((ae_descConv_mem ae_floorMeasure_mem).mono fun σ c ↦ ?_)) (integral_const_mul ..),
-    fun s a ↦ by simp [weylRatio, weylElem_mul_left_comm a], fun l ↦ ⟨_, ?_, fun g y ↦ by
+    fun s a ↦ by simp [swapRatio, swapElem_mul_left_comm a], fun l ↦ ⟨_, ?_, fun g y ↦ by
     grw [← setLIntegral_eq_of_support_subset, (ofReal_norm _).ge, norm_inner_le_norm, b,
       le_abs_self C, b', setLIntegral_const,
       upperMeasure_isNear_le (Γ.floorMassLe_one · Γ.hasFibreBound_floorQuadric) l g, Γ.volume_le]
@@ -242,9 +242,9 @@ lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p 
     hk.isNear_of_ne_zero · |>.of_floorGroup_mul a)])⟩
   dsimp
   rw [(congrArg W (by simp)).trans (hk.law _ (unipotentBelow_le_besselU (conj_mem_unipotentBelow c
-    (by grind : u ∈ _))) (σ * g)), (congrArg W' (by simp [weylRatio])).trans (hk'.law ((weylRatio j
+    (by grind : u ∈ _))) (σ * g)), (congrArg W' (by simp [swapRatio])).trans (hk'.law ((swapRatio j
     q p)⁻¹ * (σ * v * σ⁻¹) * _) (conj_mem_unitriangular (by simp) (unipotentBelow_le_besselU
-    (conj_mem_unipotentBelow c (by grind)))) (weylRatio j p q * (σ * y)))]
+    (conj_mem_unipotentBelow c (by grind)))) (swapRatio j p q * (σ * y)))]
   simp [mul_sub, ψ.map_sub_eq_div, ← inv_eq_conj, simpleRootSum,
     ← superdiag_conj_eq _ c, *, -besselFrame_castSucc, -mul_assoc]
   ring
@@ -253,12 +253,12 @@ lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p 
 /-- For a level F with a gauge and a cut Bessel function W, the function (x, y) ↦ ⟨W(x), W(y)⟩
 is a kernel in the sense of `Level.IsPairingKernel` at floor j, with twisting element w = 1. -/
 lemma Gauge.isPairingKernel_self j : F.IsPairingKernel j (translatePairing W
-  W 1) 1 := by simpa [weylRatio] using Γ.isPairingKernel_translatePairing hk hk.1 j 1 1
+  W 1) 1 := by simpa [swapRatio] using Γ.isPairingKernel_translatePairing hk hk.1 j 1 1
 
 /-- For a level with a gauge and W cut, k_j(g, gx)·conj(k'_j(w_p⁻¹g, w_p⁻¹gx)) equals, for every
 g, the double integral `Level.formIntegrand` with weight 1; k_j, k'_j are the averages of ⟨Wy,
 Wy'⟩ and ⟨Wy, W(w_q⁻¹w_p y')⟩. -/
-lemma Level.formIntegrandOne_eq : F.formIntegrandOne j W x (weylRatio j p q) (weylElem j p) =
+lemma Level.formIntegrandOne_eq : F.formIntegrandOne j W x (swapRatio j p q) (swapElem j p) =
   F.formIntegrand j p q W x 1 := funext (by simp [← (Γ.isPairingKernel_self
   hk j).upperPairing_eq_integral_succ.2,
   ← (Γ.isPairingKernel_translatePairing hk hk.1 ..).upperPairing_eq_integral_succ.2, integral_conj])
@@ -271,16 +271,16 @@ lemma Level.integral_succ_floor_eq (b : Fin 𝔰.n) {ζ} [SFinite ζ] {v : A →
   A) (hm : ∫⁻ x, F.formMajorant b p q W W x ∂F.groupMeasure ≠ ∞) (z : ∀ᵐ n ∂ζ,
   n ∈ unitriGroup (b + 1) ⊓ GT b) (hρ : ∀ᵐ c, ρ c < ∞) (hc : F.floorMeasure b =
   (volume.withDensity ρ).map (fun c ↦ (v c)⁻¹) ∗ₘ ζ) (hΨ : ∀ᵐ c, Ψ c = t * (F.headDensity b p q * ρ
-  c).toReal • (ψ (η * T.frameGram (v c).1.1 b b) * ∫ z, F.formIntegrandOne (b + 1) W z.1
-  (weylRatio b p q) (weylElem b p * v c) z.2 ∂F.groupMeasure.prod ((ζ ∗ₘ F.floorMeasure b) ∗ₘ
+  c).toReal • (ψ (η * T.framePairingMatrix (v c).1.1 b b) * ∫ z, F.formIntegrandOne (b + 1) W z.1
+  (swapRatio b p q) (swapElem b p * v c) z.2 ∂F.groupMeasure.prod ((ζ ∗ₘ F.floorMeasure b) ∗ₘ
   F.stackMeasure 0 b))) (mv : Measurable v := by fun_prop) (mρ : Measurable ρ := by fun_prop) :
-  Integrable Ψ ∧ ∫ c, Ψ c = t * F.floorForm b p q W fun x ↦ P.ψ (η * T.frameGram x b b) := by
-  let ψ (x : T.G) := P.ψ (η * T.frameGram x b b)
+  Integrable Ψ ∧ ∫ c, Ψ c = t * F.floorForm b p q W fun x ↦ P.ψ (η * T.framePairingMatrix x b b) := by
+  let ψ (x : T.G) := P.ψ (η * T.framePairingMatrix x b b)
   obtain ⟨k, k', _⟩ := Γ.isPairingKernel_self hk b,
-    Γ.isPairingKernel_translatePairing hk hk.1 b p q, (by fun_prop [frameGram] : Measurable ψ)
+    Γ.isPairingKernel_translatePairing hk hk.1 b p q, (by fun_prop [framePairingMatrix] : Measurable ψ)
   have E : ProbabilityTheory.IdentDistrib (fun (z, c) ↦ ψ (v c) * F.formIntegrandOne (b + 1) W z.1
-    (weylRatio b p q) (weylElem b p * v c) z.2) (fun (((x, g), σ), τ) ↦
-    ψ (σ * τ⁻¹) * F.formIntegrandOne (b + 1) W x (weylRatio b p q) (σ * weylElem b p *
+    (swapRatio b p q) (swapElem b p * v c) z.2) (fun (((x, g), σ), τ) ↦
+    ψ (σ * τ⁻¹) * F.formIntegrandOne (b + 1) W x (swapRatio b p q) (σ * swapElem b p *
     τ⁻¹) (σ * g)) ((F.groupMeasure.prod ((ζ ∗ₘ F.floorMeasure b) ∗ₘ F.stackMeasure 0 b)).prod
     (volume.withDensity ρ)) (((F.groupMeasure.prod
     (F.stackMeasure 0 b)).prod (F.floorMeasure b)).prod (F.floorMeasure b)) :=
@@ -289,10 +289,10 @@ lemma Level.integral_succ_floor_eq (b : Fin 𝔰.n) {ζ} [SFinite ζ] {v : A →
     congr! 5 with _ _ σ hσ
     rw [← lintegral_floorMeasure_mul_right le_rfl
       (fun s _ ↦ by simp [-mul_assoc, mul_assoc s, k'.upperPairing_invariant, ← mul_assoc σ, ψ,
-      ↓frameGram_diag_mul, *]) ⟨mem_unitriGroup_of_mem_floorGroup hσ, hσ⟩, hc, lintegral_mconv_symm,
+      ↓framePairingMatrix_diag_mul, *]) ⟨mem_unitriGroup_of_mem_floorGroup hσ, hσ⟩, hc, lintegral_mconv_symm,
       lintegral_congr_of_ae_imp z fun _ ↦ ?_] <;> try rw [lintegral_map]
     any_goals fun_prop
-    simp_all [weylElem_mul_left_comm, k.upperPairing_invariant, ψ, ↓frameGram_diag_mul]⟩
+    simp_all [swapElem_mul_left_comm, k.upperPairing_invariant, ψ, ↓framePairingMatrix_diag_mul]⟩
   have K : Integrable _ _ := ⟨E.2.aestronglyMeasurable, hm.lt_top.trans_le' (by
     grw [(enorm_mul ..).le, (ofReal_norm _).ge, (P.norm_psi _).le]
     simp (disch := with_unfolding_all fun_prop) [formMajorant, pivotModulus, lintegral_mul_const])⟩
@@ -310,12 +310,12 @@ Tower method: pairings of kernels bounded floor by floor. -/
 lemma Gauge.integral_floorForm_succ (a : Fin _) t η (hm : ∫⁻ x,
   F.formMajorant a p q W W x ∂F.groupMeasure ≠ ∞) : let f c := ψ (η * c) *
     (t * F.floorForm (a + 1) (update p a (unitOrOne c)) (update q a (unitOrOne c)) W 1)
-  Integrable f ∧ ∫ c, f c = t * F.floorForm a p q W (ψ <| η * T.frameGram ·.1.1 a.castSucc
+  Integrable f ∧ ∫ c, f c = t * F.floorForm a p q W (ψ <| η * T.framePairingMatrix ·.1.1 a.castSucc
     a.castSucc) := integral_succ_floor_eq Γ hk a.castSucc η hm (ae_mem_floorUnipotent.mono fun _ h ↦
   ⟨unipotentBelow_le_unitriGroup h.2, h.1⟩) (ae_isUnit.mono fun
     | _, ⟨c, rfl⟩ => by simp [Ne.lt_top]) (ite_eq_left a.2) (ae_isUnit.mono fun _ ⟨c,
-  h⟩ ↦ by simp [← h, ↓← formIntegrandOne_eq Γ hk, weylRatio, weylElem_succ, (commute_weylElem _).eq,
-  descConv_succ, frameGram_floorWeyl, headDensity, ← sq, LT.lt.ne, ← rpow_two, -rpow_ofNat, field])
+  h⟩ ↦ by simp [← h, ↓← formIntegrandOne_eq Γ hk, swapRatio, swapElem_succ, (commute_swapElem _).eq,
+  descConv_succ, framePairingMatrix_floorSwap, headDensity, ← sq, LT.lt.ne, ← rpow_two, -rpow_ofNat, field])
 
 variable [F.groupMeasure.IsHaarMeasure]
 include hk' hj
@@ -335,7 +335,7 @@ lemma Gauge.lintegral_positions_le (hq : Γ.IsHead j q) {Θ S e} {f : _ → _} (
     (mod_cast h x m), lintegral_mono_set hS, sq_lintegral_le _ _ fun x ↦ by exact
     ((rpow_inv_natCast_pow two_ne_zero _).trans_le (mul_assoc ..).ge), lintegral_const_mul,
     lintegral_const_mul, Γ'.lintegral_selfNorm_le k zero_le rfl, Γ'.lintegral_selfNorm_le k'
-    hj congr(_ * ∫⁻ g, $(lintegral_weylRatio_mul (Φ := (‖⟪W g, W' ·⟫_ℂ‖ₑ ^ 2)) hj ?_) ∂_),
+    hj congr(_ * ∫⁻ g, $(lintegral_swapRatio_mul (Φ := (‖⟪W g, W' ·⟫_ℂ‖ₑ ^ 2)) hj ?_) ∂_),
     lintegral_const_mul, 𝔰.n.lt_two_pow_self] <;> try fun_prop [selfNormProduct, selfNorm]
   simp [Level.pairingNorm, -md_inv]; grw [Γ'.two_le_and_pairs_le.1, ← ge_iff_le]; ring_nf
   simp_rw [mul_assoc]; gcongr <;> simp [headDensity, ← map_mul, ← prod_pow, ← prod_mul_distrib,
@@ -348,8 +348,8 @@ include hp hx
 KΛ^{10⁶(ϱ+1)³}(𝖻_j/℘_j)(g)(𝖻'_j/℘_j)(w_p⁻¹g) for all g, then (∫ f d𝗆_j)² ≤ K 𝖣_j(x). -/
 lemma Gauge.sq_lintegral_le_selfNormProduct {f : _ → _} {K} (hf : ∀ g, f g ≠ 0 → f g ^ 2 ≤
   K * Γ.globalConst * (F.weightedSquareSum (translatePairing W W 1) x j g /
-  F.floorWeight j g x) * (F.weightedSquareSum (translatePairing W W' (weylRatio j p q)) x j
-  ((weylElem j p)⁻¹ * g) / F.floorWeight j ((weylElem j p)⁻¹ * g) x)) :
+  F.floorWeight j g x) * (F.weightedSquareSum (translatePairing W W' (swapRatio j p q)) x j
+  ((swapElem j p)⁻¹ * g) / F.floorWeight j ((swapElem j p)⁻¹ * g) x)) :
   (∫⁻ g, f g ∂F.stackMeasure 0 j) ^ 2 ≤ K * Γ.selfNormProduct j p q W W' x := by
   obtain ⟨k, k'⟩ := Γ.isPairingKernel_self hk _, Γ.isPairingKernel_translatePairing hk hk' ..
   obtain ⟨b, c⟩ := k.weightedSquareSum_invariant_support x, k'.weightedSquareSum_invariant_support x
@@ -358,7 +358,7 @@ lemma Gauge.sq_lintegral_le_selfNormProduct {f : _ → _} {K} (hf : ∀ g, f g �
     Γ.lintegral_mul_invWeight_le hj hp hx .refl c, lintegral_const_mul (K * Γ.globalConst),
     stackMeasure_zero_eq, Γ.lintegral_mul_invWeight_le hj hp.star_head hx .refl b] <;> try fun_prop
   simp [selfNorm]; ring_nf; rfl
-  simp +contextual [weylElem_mul_left_comm, c.1]
+  simp +contextual [swapElem_mul_left_comm, c.1]
   intro g; by_cases e : f g = 0; simp [e]
   grw [hf g e]; simp [invWeight, Set.indicator]; split_ifs; ring_nf; repeat simp [*]
 
@@ -366,8 +366,8 @@ lemma Gauge.sq_lintegral_le_selfNormProduct {f : _ → _} {K} (hf : ∀ g, f g �
 floor j of mass ≤ V, V ≥ 1. Then 𝓘_j⁺(x)² ≤ σ^s V² 𝖣_j(x), provided σ ≥ 1 or ⟨Wy, W(yx)⟩ ≠ 0
 with w_p⁻¹y, w_q⁻¹yx near at j forces vol 𝔤_a(y, yx) ≤ σ for some j < a ≤ ϱ. -/
 lemma Gauge.formMajorant_sq_le {σ V} (v : F.FloorMassLe j V 1) (u : 1 ≤ V) (n : ∀ {y}, W' y ≠ 0 →
-  F.IsNear j y) (c : σ < 1 → ∀ y, ⟪W y, W (y * x)⟫_ℂ ≠ 0 → F.IsNear j ((weylElem j p)⁻¹ * y) →
-  F.IsNear j ((weylElem j q)⁻¹ * (y * x)) → ∃ a : Fin _, j ≤ a ∧ volume (F.floorValues a y x) ≤ σ) :
+  F.IsNear j y) (c : σ < 1 → ∀ y, ⟪W y, W (y * x)⟫_ℂ ≠ 0 → F.IsNear j ((swapElem j p)⁻¹ * y) →
+  F.IsNear j ((swapElem j q)⁻¹ * (y * x)) → ∃ a : Fin _, j ≤ a ∧ volume (F.floorValues a y x) ≤ σ) :
   F.formMajorant j p q W W' x ^ 2 ≤ σ ^ F.volumeExponent * V ^ 2 * Γ.selfNormProduct j p q W W' x :=
   Γ.sq_lintegral_le_selfNormProduct hk hk' hj hp hx fun y e ↦ by
   obtain ⟨⟨τ, b, _⟩, k, k'⟩ := exists_ne_zero_of_pivotModulus (right_ne_zero_of_mul e),
@@ -377,7 +377,7 @@ lemma Gauge.formMajorant_sq_le {σ V} (v : F.FloorMassLe j V 1) (u : 1 ≤ V) (n
     l]; grw [Γ.pivotModulus_sq_le_of_capped k hx fun ρ a e ↦
     c l _ ?_ (.of_floorGroup_mul (hk.isNear_of_ne_zero ?_) (div_mem b a)) (.of_floorGroup_mul (n
     ?_) (div_mem b a)), (by lia : _ - j ≤ 100 * 𝔰.n ^ 2), ← le_self_pow u two_ne_zero]] <;>
-    first | ring_nf; rfl | intro; simp_all [weylRatio, ← (weylElem_mul_left_comm _).2] | bound
+    first | ring_nf; rfl | intro; simp_all [swapRatio, ← (swapElem_mul_left_comm _).2] | bound
 
 omit hk'
 
@@ -387,11 +387,12 @@ most (c/md ξ)^|ι| times `Gauge.selfNormProduct` (W' = W).
 
 Tower method: pairings of kernels bounded floor by floor. -/
 lemma Gauge.formModulus_sq_le_of_char {η} (hφ : ∀ z ∈ Γ.ofSize (200 * 𝔰.n ^ 2), ψ (η * z) =
-  ψ (ξ * z)) : F.formModulus j p q W x (fun x ↦ ψ (η * (T.frameGram x).diag ⟨j, by lia⟩)) ^ 2 ≤
+  ψ (ξ * z)) : F.formModulus j p q W x (fun x ↦ ψ (η * (T.framePairingMatrix x).diag ⟨j, by
+                                                                                   lia⟩)) ^ 2 ≤
   (P.c / P.md ξ) ^ card ι * Γ.selfNormProduct j p q W W x :=
   Γ.sq_lintegral_le_selfNormProduct hk hk.1 hj hp hx fun g H ↦ by
   lift j to Fin 𝔰.n using (by lia); repeat grw [← lintegral_upperPairing_sq_le hj]
-  simp [Matrix.diag, ↓frameGram_eq_form_orbitPoint] at H ⊢
+  simp [Matrix.diag, ↓framePairingMatrix_eq_form_orbitPoint] at H ⊢
   obtain ⟨hf, K, σ, a, τ, b, -, h⟩ := Γ.isPairingKernel_self hk _,
     Γ.isPairingKernel_translatePairing hk hk.1 .., by
     simpa using H ∘ integral_eq_zero_of_ae ∘ ae_floorMeasure_mem.mono ∘ forall₂_imp fun _ _ ↦
@@ -399,7 +400,7 @@ lemma Gauge.formModulus_sq_le_of_char {η} (hφ : ∀ z ∈ Γ.ofSize (200 * �
   obtain ⟨t, ht, k, k'⟩ := exists_hasMatSize_of_isNear hj hp ((hf.isNear_of_upperPairing_ne_zero
     h.1).of_floorGroup_mul a) ((K.isNear_of_upperPairing_ne_zero h.2).of_floorGroup_mul b)
   obtain ⟨⟨e, -⟩, v, l⟩ := Γ.amplitude_support_and_plancherel ht k hf (g * x),
-    Γ.amplitude_support_and_plancherel ht k' K ((weylElem j p)⁻¹ * (g * x))
+    Γ.amplitude_support_and_plancherel ht k' K ((swapElem j p)⁻¹ * (g * x))
   grw [integral_congr_ae (e.mono fun σ s ↦ (integral_congr_ae (v.mono fun τ s' ↦ ?_)).trans
     ((integral_const_mul ..).trans (congrArg _ integral_conj))),
     ← setIntegral_eq_integral_of_ae_compl_eq_zero (e.mono fun _ h ↦ not_imp_comm.1
@@ -413,7 +414,7 @@ lemma Gauge.formModulus_sq_le_of_char {η} (hφ : ∀ z ∈ Γ.ofSize (200 * �
   simp [ψ.map_neg_eq_inv, inv_eq_conj, mul_left_comm _ (ψ _), -mulVec_mulVec, U.form_mulVec_mulVec]
   exact or_iff_not_imp_right.2 fun n ↦ hφ _ (U.form_mulVec_mulVec t .. ▸ Γ.mem_ofSize_mono
     (Γ.dotProduct_mem_ofSize (fun a _ ↦ Γ.neg_star_mem_ofSize.2.2
-    (s (n ∘ .inl) a)) (Size.HasMatSize.mulVec Γ.gram_mem_ofSize.1 (s' (n ∘ .inr)))))
+    (s (n ∘ .inl) a)) (Size.HasMatSize.mulVec Γ.pairingMatrix_mem_ofSize.1 (s' (n ∘ .inr)))))
 
 /-- Local theorem, unequal heads. Let 𝖬 be Haar, W cut, p a head of length j, 1 ≤ j ≤ ϱ, x a
 position. If the unit ξ equals (1/p_j − 1/q_j)/g for the last entries, then 𝖥_j(x; 1)² ≤
@@ -421,16 +422,16 @@ position. If the unit ξ equals (1/p_j − 1/q_j)/g for the last entries, then �
 lemma Gauge.formModulus_sq_le_of_heads {i} (hi : j = i + 1) (h : ξ =
   F.g⁻¹ * ((p i)⁻¹.1 - (q i)⁻¹.1)) :
   F.formModulus j p q W x 1 ^ 2 ≤ (P.c / P.md ξ) ^ card ι * Γ.selfNormProduct j p q W W x := by
-  let r g := F.floorWeight j g x * F.invWeight i x (weylElem i p * g)
-  let u g := ∞ * F.invWeight j x (weylElem j p * g) ⊓ r g * ‖F.upperPairing j
-    (translatePairing W W (weylRatio j p q)) g (g * x)‖ₑ ^ 2
+  let r g := F.floorWeight j g x * F.invWeight i x (swapElem i p * g)
+  let u g := ∞ * F.invWeight j x (swapElem j p * g) ⊓ r g * ‖F.upperPairing j
+    (translatePairing W W (swapRatio j p q)) g (g * x)‖ₑ ^ 2
   subst hi; obtain ⟨k, k'⟩ := Γ.isPairingKernel_self hk _,
     Γ.isPairingKernel_translatePairing hk hk.1 (i + 1) p q
   grw [formModulus, ← formIntegrandOne_eq Γ hk, selfNormProduct, ← k.selfNorm_le_selfNorm_zero
     (by lia : i ≤ _), ← le_self_add.trans (k.selfNorm_eq_add_succ (by lia)).ge, sq_lintegral_le _ _
-    fun g ↦ not_lt.1 fun z : u ((weylElem _ p)⁻¹ * g) * (F.weightedSquare i _ x g * _) < _ ↦
+    fun g ↦ not_lt.1 fun z : u ((swapElem _ p)⁻¹ * g) * (F.weightedSquare i _ x g * _) < _ ↦
     z.not_ge ?_, lintegral_stackMeasure_mul_left p _ fun s a g ↦ by simp [r, u,
-    weylElem_mul_left_comm, k'.upperPairing_invariant, a,
+    swapElem_mul_left_comm, k'.upperPairing_invariant, a,
     (by grind : s ∈ GT i)], stackMeasure_zero_eq, Γ.lintegral_mul_invWeight_le hj hp.star_head hx
     .refl k.weightedSquare_invariant_support, ascConv_heisenbergMeasure_succ, mconv_assoc,
     lintegral_mconv_symm, lintegral_mono fun g ↦ by grw [Γ.parseval_heisenbergMeasure_of_box ⟨i,
@@ -442,7 +443,7 @@ lemma Gauge.formModulus_sq_le_of_heads {i} (hi : j = i + 1) (h : ξ =
       inv_mul_cancel_left w (n * g) ▸ k'.isNear_of_upperPairing_ne_zero e.2.2
     exact And.intro (Γ.exists_hasMatSize_of_isNear hj hp e.1 N) (And.intro a
       (Size.head_entries_mem_ofSize (a := ⟨i, hj⟩) Γ.hasMatSize_box hj N e.1.choose_spec hp
-      .refl).1), by simp [u, r, weylElem_mul_left_comm a.1, unipotentBelow_le_unitriGroup a.2]⟩) (by
+      .refl).1), by simp [u, r, swapElem_mul_left_comm a.1, unipotentBelow_le_unitriGroup a.2]⟩) (by
     exact fun _ ⟨⟨τ, t, _, h⟩, a, L⟩ ↦ ⟨τ, by simp; grind, _, a.2, by simpa using h,
       fun _ ⟨⟨_, s, _, e⟩, _⟩ ↦ ⟨1, one_mem _, fun c ↦ Γ.mul_mem_ofSize L (by
       rw [← inv_mem_iff, mem_floorGroup] at s t; simp at s t
@@ -453,6 +454,6 @@ lemma Gauge.formModulus_sq_le_of_heads {i} (hi : j = i + 1) (h : ξ =
   simp [selfNorm]; ring_nf; gcongr <;> simp
   cases And.imp k.isNear_of_upperPairing_ne_zero k'.isNear_of_upperPairing_ne_zero (by simpa using
     z.ne_zero)
-  simp_all [u, r, invWeight, ↓weylElem_star, weylElem_succ, mem_unitriGroup_of_mem_floorGroup
-    floorWeyl_mem_floorGroup, inf_of_le_right, IsNear.of_floorGroup_mul (x := 1) _ _
+  simp_all [u, r, invWeight, ↓swapElem_star, swapElem_succ, mem_unitriGroup_of_mem_floorGroup
+    floorSwap_mem_floorGroup, inf_of_le_right, IsNear.of_floorGroup_mul (x := 1) _ _
     i.le_succ]; ring_nf; simp

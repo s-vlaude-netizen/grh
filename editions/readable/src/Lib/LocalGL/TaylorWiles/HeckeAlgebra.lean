@@ -64,14 +64,14 @@ def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] 
             ext; simp [diagOp_apply _ x m, ← iota_ell_algebraMap] <;> ring
 /-- The Hecke algebra: functions t from systems to Q̄_ℓ such that scaling the x-component by
 ι⁻¹(t(x)), for each system x, keeps integral forms of `BaseLevel.formsOfLevel` integral. -/
-def heckeAlgebra L := (D.integralEnd (J := J) L).comap systemAction
+def doubleCosetAlgebra L := (D.integralEnd (J := J) L).comap systemAction
 /-- The O-algebra homomorphism sending t in the Hecke algebra to the lattice-preserving operator
 that multiplies forms of the system x by ι⁻¹(t(x)). -/
-def heckeAction : D.heckeAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
-  (systemAction.comp (heckeAlgebra L).val).codRestrict _ (·.2)
+def heckeAction : D.doubleCosetAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
+  (systemAction.comp (doubleCosetAlgebra L).val).codRestrict _ (·.2)
 
 /-- The Hecke algebra is closed in the space of Q̄_ℓ-valued functions on systems. -/
-lemma isClosed_heckeAlgebra :
-  IsClosed (SetLike.coe (D.heckeAlgebra L)) := show IsClosed {t | ∀ f _ g _ i, (_ : NNReal) ≤ _} by
+lemma isClosed_doubleCosetAlgebra :
+  IsClosed (SetLike.coe (D.doubleCosetAlgebra L)) := show IsClosed {t | ∀ f _ g _ i, (_ : NNReal) ≤ _} by
   simp [systemAction, diagOp, ↓Set.ofPred_forall, DFinsupp.sumAddHom_apply]; repeat'
       first | apply isClosed_iInter | apply isClosed_le | fun_prop | intro

@@ -13,7 +13,7 @@ attribute [local simp] mul_eq_top Fintype.card_subtype IsUnit.pow fromBlocks_mul
   smul_sub sub_mul
 
 variable {A ι} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [Place A]
-  [Fintype ι] {C K M m i j p q} {a : Fin 𝔰.ϱ} {T : 𝔰.Form A} [IsHermUnit T.splitGram] {F :
+  [Fintype ι] {C K M m i j p q} {a : Fin 𝔰.ϱ} {T : 𝔰.Form A} [IsHermUnit T.splitPairingMatrix] {F :
   Level ι T m} {Γ : Gauge F} {b : Fin 𝔰.n} {g x y σ ξ : T.G} (h : ξ ∈ unitriGroup j)
 
 /-- Let u be a unit, v in V_{a+1}. If the column e*_{a+1} of (ν·ν(v,β) − 1)/u has size i for
@@ -21,7 +21,7 @@ some ν in 𝒩_{<a}, then v/u and (β − τh(v,v))/u have size i. -/
 lemma Size.mem_vecsOfSize_of_heisenbergElem {S : Size T} {u :
   Aˣ} {t} : let v := inclMatrix A (↑) *ᵥ t.1; (∃ ν ∈ T.unipotentBelow a, u⁻¹.1 • (((ν *
     heisenbergElem a t).1.1 - 1) · (eStar a)) ∈ S.vecsOfSize i) → u⁻¹.1 • v ∈ S.vecsOfSize i ∧
-    u⁻¹ * (t.2 - τ * star v ⬝ᵥ T.splitGram *ᵥ v) ∈ S.ofSize i := fun ⟨ν, hν, h⟩ ↦ by
+    u⁻¹ * (t.2 - τ * star v ⬝ᵥ T.splitPairingMatrix *ᵥ v) ∈ S.ofSize i := fun ⟨ν, hν, h⟩ ↦ by
   have E n k l := congr(_ * ($(unipotentBelow_mulVec_apply hν n k l) - _) ∈ _).mp (h k)
   simp [heisenbergElem, eichlerMap, vecMulVec, inclMatrix_val_mulVec, -inclMatrix] at *; grind
 
@@ -95,8 +95,8 @@ lemma measurableSet_vecsOfSize {n} [Fintype n] :
 lemma mem_vecsOfSize_of_floorBasis_mulVec {x} (h : F.floorBasis b *ᵥ x ∈ Γ.vecsOfSize j) :
   x ∈ Γ.vecsOfSize (j + 4) := by
   have := ((by simp [HasMatSize, floorBasis, mul_apply, -ite_mul, sum_boole_mul, -star_sum,
-    Γ.data_mem_ofSize.2.1 _] : Γ.HasMatSize 1 (F.floorBasis b)ᴴ).mul Γ.gram_mem_ofSize.1).mulVec h
-  simp_all +arith [gram_floorBasis, dotProduct]
+    Γ.data_mem_ofSize.2.1 _] : Γ.HasMatSize 1 (F.floorBasis b)ᴴ).mul Γ.pairingMatrix_mem_ofSize.1).mulVec h
+  simp_all +arith [pairingMatrix_floorBasis, dotProduct]
 
 /-- In the basis of V_b, q is a product measure in (fixed, orthonormal, fibre) coordinates,
 whose fibres give points of size j+4 mass at most μ(fixed coordinates), with ∫μ ≤ M. -/
@@ -120,7 +120,7 @@ lemma setLIntegral_le_of_hasFibreBound {Φ G : _ → _} : Γ.HasFibreBound b q j
 /-- If the cone measure δ₀ on the hyperbolic planes of the chart of V_b gives the vectors of
 size j+5 mass at most M, then the quadric measure δ^(b) satisfies the fibre bound
 `Gauge.HasFibreBound` at size j with constant M. -/
-lemma hasFibreBound_floorQuadric_of_le (e : quadricMeasure (hyperbolicGram (FloorPairs b m) (0 :
+lemma hasFibreBound_floorQuadric_of_le (e : quadricMeasure (hyperbolicPairingMatrix (FloorPairs b m) (0 :
   Matrix Empty ..)) 0 (Γ.vecsOfSize (j + 5)) ≤ M) : Γ.HasFibreBound b (F.floorQuadric b) j M :=
   have N := MeasurePreserving.comp ⟨by fun_prop, rfl⟩ (measurePreserving_shuffle_coords.comp (.prod
     ⟨measurable_prodMk_right, by rw [volume_pi_eq_dirac, prod_dirac]⟩ (.id _)))
@@ -174,11 +174,11 @@ lemma lintegral_heisenbergMeasure_le {Φ Ψ : _ → _} (u : Aˣ) (k : ∫⁻ x i
 
 lemma setLIntegral_orthonormalPart_le {φ} (h : Γ.HasFibreBound b q j M) (k : ∫⁻ w in Γ.vecsOfSize
   (j + 4), φ w ≤ K) (m : Measurable φ := by fun_prop) : ∫⁻ x in Γ.vecsOfSize j,
-  φ (F.orthonormalPartᴴ *ᵥ T.splitGram *ᵥ x) ∂q ≤ M * K := setLIntegral_le_of_hasFibreBound h
+  φ (F.orthonormalPartᴴ *ᵥ T.splitPairingMatrix *ᵥ x) ∂q ≤ M * K := setLIntegral_le_of_hasFibreBound h
   (fun _ ↦ ⟨m.indicator measurableSet_vecsOfSize, by grw [lintegral_indicator_le, k]⟩) fun x e ↦ by
   simpa [← mulVec_mulVec, comp_def, e _, show F.orthonormalPart =
     (F.floorBasis b).toCols₂.toCols₂.toCols₁ by simp [entrywise, floorBasis]] using! congr(φ
-    (($(gram_floorBasis ..) *ᵥ x) ∘ inr ∘ inr ∘ inl)).le
+    (($(pairingMatrix_floorBasis ..) *ᵥ x) ∘ inr ∘ inr ∘ inl)).le
 
 lemma measurableSet_positionsOfSize : MeasurableSet Γ.positionsOfSize :=
   F.box_spec.2.inter ((Γ.isCompact_ofSize 1).matrix.measurableSet.preimage (by fun_prop))
@@ -201,10 +201,10 @@ lemma orbitPoint_mem_vecsOfSize (hσ : σ ∈ GT b) (hg : Γ.HasMatSize i g.1.1)
 /-- In a gauge, let p be a head of length j ≤ ϱ. If g and w_p⁻¹g are near at j, some σ in H_j
 makes σg of size 60(ϱ+1)² and σw_p⁻¹g of size 99(ϱ+1)². -/
 lemma exists_hasMatSize_of_isNear (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) : F.IsNear j g →
-  F.IsNear j ((weylElem j p)⁻¹ * g) → ∃ σ ∈ GT j, Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * g).1.1 ∧
-  Γ.HasMatSize (99 * 𝔰.n ^ 2) (σ * ((weylElem j p)⁻¹ * g)).1.1 :=
+  F.IsNear j ((swapElem j p)⁻¹ * g) → ∃ σ ∈ GT j, Γ.HasMatSize (60 * 𝔰.n ^ 2) (σ * g).1.1 ∧
+  Γ.HasMatSize (99 * 𝔰.n ^ 2) (σ * ((swapElem j p)⁻¹ * g)).1.1 :=
   fun ⟨_, a, c⟩ h ↦ (exists_floorGroup_mul_unipotentBelow a).imp fun σ ⟨b, ν, n, _⟩ ↦
-  ⟨b, ((weylElem_mul_left_comm b).2 ▸ (hasMatSize_of_isHead Γ.hasMatSize_box
+  ⟨b, ((swapElem_mul_left_comm b).2 ▸ (hasMatSize_of_isHead Γ.hasMatSize_box
   hj · ⟨unipotentBelow_le_unitriGroup (conj_mem_unipotentBelow b n), by aesop⟩ hp
   (conj_mem_unipotentBelow b n))) ((isNear_mul_iff (mem_unitriGroup_of_mem_floorGroup b)).2 h)⟩
 
@@ -215,7 +215,7 @@ at j, and each 𝔤_a(x,y), a > j, holds a unit with inverse of Γ-size 1, then 
 lemma hasMatSize_sub_one_of_floorValues {q} (S : Gauge F) (hj : j ≤ 𝔰.ϱ) (hp : S.IsHead j p) (hq :
   S.IsHead j q) (hS : j ≠ 0 → ∀ c ∈ S.ofSize (10 * 𝔰.n), F.g⁻¹ * c ∈ Γ.ofSize 1) : (∃ u ∈ T.besselU,
   ∃ v ∈ T.besselU, u * x ∈ F.boxSet ∧ v * (x * y) ∈ F.boxSet ∧ Γ.HasMatSize 2 (F.g⁻¹.1 • ((v *
-  (x * y)).1.1 - (u * x).1.1))) → F.IsNear j ((weylElem j p)⁻¹ * x) → F.IsNear j ((weylElem j q)⁻¹ *
+  (x * y)).1.1 - (u * x).1.1))) → F.IsNear j ((swapElem j p)⁻¹ * x) → F.IsNear j ((swapElem j q)⁻¹ *
   (x * y)) → (∀ a, j ≤ a.1 → ∃ c : Aˣ, ↑c ∈ F.floorValues a x y ∧ ↑c⁻¹ ∈ Γ.ofSize 1) → Γ.HasMatSize
   (99 * 𝔰.n) (F.g⁻¹.1 • (y.1.1 - 1)) := fun ⟨u, hu, v, hv, k, n, d⟩ l o hc ↦ .mono
   (by simpa using (Γ.hasMatSize_box k).inv.mul (d.mono.sub (.mul (hasMatSize_one_sub_inv (c := 6)

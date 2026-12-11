@@ -54,7 +54,7 @@ lemma Grading.eq_of_survives {w D} (H : Y.Survives Y' D w) v k (h : (∀ p,
       (_ ᵥ* _), ← Matrix.mul_assoc, mul_eq_one_symm V.map_J_inv_mul_map_J, (isHermitian_J
       _).eq, ← trace_conjTranspose, conjTranspose_nonsing_inv, trace_mul_comm _ (map _ _)]; grind
     simpa [↓← b, x, AddChar.map_sub_eq_div, div_eq_one, Circle.ext_iff, ← mul_assoc, ← map_mul,
-      formAdjoint, Y.J_inv_eq_gradedGram, ↓map_gradedGram_mul_apply, mulVec_apply_eq_sum, mul_sum,
+      formAdjoint, Y.J_inv_eq_gradedPairingMatrix, ↓map_gradedPairingMatrix_mul_apply, mulVec_apply_eq_sum, mul_sum,
       mul_comm t (toAdele _)] using
       H u hu (by simp [e, Y.vecMul_J_apply, vecMulVec_apply, x, -single_vecMul]; grind))
 
@@ -107,7 +107,7 @@ lemma Grading.exists_agreesWithT : ∀ w ∈ ratMatrices .., Y.Survives Y' 0 w �
   refine (V'.witt (L H) (L fun _ _ _ ↦ rfl) (ext fun k i ↦ toAdele.injective ?_)).elim fun g e ↦
     ⟨_, ⟨g, rfl⟩, fun b a _ _ ↦ by simpa [mul_apply, ratCoordMatrix, ratEmbed,
     stringMap] using! congr(toAdele ($e b ⟨a, by simpa⟩))⟩
-  have G {M} := Y.2 ▸ Y.map_gradedGram_mul_apply toAdele (replicateCol _ M) k ()
+  have G {M} := Y.2 ▸ Y.map_gradedPairingMatrix_mul_apply toAdele (replicateCol _ M) k ()
   simpa [↓← replicateCol_mulVec, formAdjoint, ← Matrix.mul_assoc,
     mul_eq_one_symm V.map_J_inv_mul_map_J, mul_apply, stringMap, ↓mulVec_mulVec] using
     G.trans (G.trans congr(_ * $(Y.eq_of_survives _ H (Pi.single i 1) _))).symm
@@ -162,7 +162,7 @@ lemma exists_splitting_constTerm : ∃ m s₀ U D, (D :
   (V.hom V').J⁻¹ * (D.k * (D.kᴴ * (V.hom V').J)) = diagonal (if Y.mapDegree d · < 0
   then 1 else 0) ∧ ∀ f w, Y.constTerm d f w = U.θ (D.zeroTerm (homHeisOp w f)) := by
   have : ∀ a b, (V.hom V').J a b ≠ 0 → Y.mapDegree d a = -Y.mapDegree d b := by
-    simp [hom, Y.J_inv_eq_gradedGram, Y'.2, gradedGram, stringReversal, reindex_equiv Y.indexEquiv,
+    simp [hom, Y.J_inv_eq_gradedPairingMatrix, Y'.2, gradedPairingMatrix, stringReversal, reindex_equiv Y.indexEquiv,
       reindex_equiv Y'.indexEquiv, mapDegree] at *; grind
   peel (V.hom V').exists_splitting ⟨_, inclMatrix_transpose_mul_self
     (.subtype (0 < Y.mapDegree d ·))⟩ (by simp [entrywise, inclMatrix]; grind) with _ _ _ D H

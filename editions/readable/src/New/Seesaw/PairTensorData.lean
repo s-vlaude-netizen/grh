@@ -23,10 +23,10 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
   (s ⊕ᵥ r) ∘ σ.symm = t) (ht : t = 1) (h : IsHCParam κ e l') (h' : IsHCParam κ' e' (-l)) (hi :
   ∀ w x, (#{j | x < l' w j} - #{i | x < l w i} : ℤ) ∈ Icc 0 1) : ∃ B : Matrix _ _ ℤ, (∃ N : _ → ℤ,
   (∀ (S R : Type) [CommRing S] [StarRing S] [Field R] [CharZero R] (f : _ → S →+* R) g u v' v,
-  weylRep κ' e' (g.1.map <| f ·) *ᵥ v' ⬝ᵥ B.map (↑) *ᵥ weylRep κ e ((U.block σ (g, u)).1.map <|
+  highestWeightRep κ' e' (g.1.map <| f ·) *ᵥ v' ⬝ᵥ B.map (↑) *ᵥ highestWeightRep κ e ((U.block σ (g, u)).1.map <|
   f ·) *ᵥ v = (∏ τ, (u.1.map (f τ)).det ^ N τ : Rˣ) * v' ⬝ᵥ B.map (↑) *ᵥ v) ∧ (∀ τ, (N τ).natAbs ≤
   boxes κ (card n') + (e τ).natAbs) ∧ ∀ M, boxes κ (card n') ≤ M → ∀ v' v, ‖v' ⬝ᵥ B.map (↑) *ᵥ v‖ ≤
-  ((M ^ M) ^ 3 :) * √(weylNormSq v') * √(weylNormSq v)) ∧ ∀ g, ∃ c, ∀ (V : Space E n s) [V.IsStd]
+  ((M ^ M) ^ 3 :) * √(highestWeightRepNormSq v') * √(highestWeightRepNormSq v)) ∧ ∀ g, ∃ c, ∀ (V : Space E n s) [V.IsStd]
   (η : AlgForm n _ e') (φ : AlgForm _ _ e) u K [IsLevel K], ∫ x, ofAlgForm (-l) s η x *
   ofAlgForm l' t φ (G.reindex σ hσ (.sum (x, 1, u)) * (g, 1)) ∂V.quotMeasure = c / stdLevelIndex K *
   classIntegral stdRatPoints K fun h ↦ η.1 h ⬝ᵥ B.map (↑) *ᵥ φ.1 (U.block σ (h, u)) := by
@@ -50,9 +50,9 @@ lemma exists_branching_pairing [Nonempty n] {l l' s t r} {σ : _ ⊕ Unit ≃ n'
     IsStd.eq_stdSpace] using! H φ _ _ _ _ (isAutomorphic_algFormCoeff η) (hv _ _)
   grw [Int.natAbs_add_le, ← FitsRanks.refl.sum_diagramWeight_eq_boxes,
     ← single_le_sum _ (mem_univ (τ, ⟨0, by omega⟩))] <;> simp; simp [diagramWeight_apply]; bound
-  grw [map_intCast_mul_mulVec, (hA _).choose_spec.2, gramForm_apply,
-    le_sqrt_of_sq_le (posDef_cauchy_schwarz weylGram_posDef ..),
-    ← weylNormSq, ← weylNormSq, (hA _).choose_spec.1, b2] <;> simp [field, sqrt_sq_eq_abs]
+  grw [map_intCast_mul_mulVec, (hA _).choose_spec.2, pairingMatrixForm_apply,
+    le_sqrt_of_sq_le (posDef_cauchy_schwarz highestWeightRepPairingMatrix_posDef ..),
+    ← highestWeightRepNormSq, ← highestWeightRepNormSq, (hA _).choose_spec.1, b2] <;> simp [field, sqrt_sq_eq_abs]
   grw [← boxes, ← m, ← FitsRanks.refl.sum_diagramWeight_eq_boxes,
     ← @FitsRanks.sum_diagramWeight_eq_boxes n, sum_le_sum]
   intro (w, q); grind -linarith [J w _ (Nat.sub_one_lt_of_lt _)]; grind

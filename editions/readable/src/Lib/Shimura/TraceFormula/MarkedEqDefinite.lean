@@ -39,7 +39,7 @@ for any weight w the marked and definite orbit sums agree.
 
 Known result: Simple trace formula: Hecke trace on a definite group; non-elliptic terms vanish. -/
 lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype n] {𝔑 : 𝓞 E} (hN :
-  IsNeat n 𝔑) (hn : Odd (card n)) {f : heckeAlgebra n ℂ 𝔑} (hr : IsRegularHecke f) {w₀ J χ} (hχ :
+  IsNeat n 𝔑) (hn : Odd (card n)) {f : doubleCosetAlgebra n ℂ 𝔑} (hr : IsRegularHecke f) {w₀ J χ} (hχ :
   IsCuspidalType J χ) (hJ : ↑f ∈ fixedToEigen (levelGU n 𝔑) (conjAtSplit w₀) J χ) w (fin : ∀ ε,
   (countTerm ε f 1).support.Finite) : ∑ᶠ c, countTerm True f w c = ∑ᶠ c, countTerm False f w c := by
   let u P := ite (Irreducible P) 0 (w P)
@@ -77,7 +77,7 @@ lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype 
       (congrArg
     (heckeCosetFn f ⟦·⟧ * _) (show _ = conjAtSplit _ ((A g a)⁻¹ * g * A g a) * _ by
     simpa [g, G] using
-      eq_mul_of_mul_inv_eq (conj_conjAtSplit (heckeAlgebra.mem_GUPlus_of_ne_zero l.2.1).1 _))))
+      eq_mul_of_mul_inv_eq (conj_conjAtSplit (doubleCosetAlgebra.mem_GUPlus_of_ne_zero l.2.1).1 _))))
   have R : .ker (r s) = leftRel (K.comap ((conjAtSplit _).comp (A g))) := by
     ext; simp [r, MarkedTriple, QuotientGroup.eq, ↓leftRel_apply, g]
   refine ⟨fun z e ↦ hN.2 l.1 (by simpa [← QuotientGroup.eq] using ((Quotient.mk_smul_out
@@ -85,7 +85,7 @@ lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype 
     ((isOpen_comap_conjAtSplit hN.1).preimage (.of_coeHom_comp (.const_add (by fun_prop) 1)))
     ((isCompact_LocInt _).matrix.image_auto (ofAdd <| aeval · (q g.1.charpoly)))
     ).image (Quot.lift _ R.ge)).subset fun | _, ⟨⟨m, rfl⟩, h⟩ => ⟨_, ⟨_, ⟨_, (fun a k i j ↦
-    mem_Ô.1 (k.2 j i) _ : ∀ a ∈ GUPlus E n, ↑(dualComponent w₀ a) ∈ _) _ (heckeAlgebra.mem_GUPlus_of_ne_zero (left_ne_zero_of_mul
+    mem_Ô.1 (k.2 j i) _ : ∀ a ∈ GUPlus E n, ↑(dualComponent w₀ a) ∈ _) _ (doubleCosetAlgebra.mem_GUPlus_of_ne_zero (left_ne_zero_of_mul
     (h ∘ hF.trans))), rfl⟩, rfl⟩, congr((⟦_ * conjAtSplit _ $(Units.ext ?_)⟧, _))⟩, ?_⟩
   simp [A, -coe_units_inv, -mul_assoc, -mul_add, -mul_sub]
   erw [aeval_smul _ (toConjAct (A g m)⁻¹)]; simp +zetaDelta [he, ← map_inv]
@@ -109,7 +109,8 @@ lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype 
     simp_all [s, Finset.prod_ite, prod_eq_single v₀, Finset.filter_ne', hn.tsub_odd]) _
   convert finsum_comp_equiv e with ⟨⟨x⟩, y, μ⟩
   erw [he, countTerm_mk, countTerm_mk]; simp [(c ..).inv_left.left_comm]; by_contra h
-  obtain ⟨⟨ν, k⟩, _⟩ := (heckeAlgebra.mem_GUPlus_of_ne_zero (h <| by rw [·]; simp)).1,
+  obtain ⟨⟨ν, k⟩, _⟩ := (doubleCosetAlgebra.mem_GUPlus_of_ne_zero (h <| by
+                                                                     rw [·]; simp)).1,
     Nonempty.intro μ
   have B ε x j : IsSignedFrame x (eigenReflection ε y μ) ↔ HasSignType (s μ ε) ν y {m | ∃ c :
     (Ô ℚ)ˣ, m = finAdeleIncl ℚ E c • 1} x := exists_congr fun _ ↦

@@ -6,10 +6,10 @@ import Lib.PadicHodge.WachKisin.FrameTheorem
 This file: Galois stability of the Kisin lattice; congruence step towards triviality modulo the
 variable. -/
 
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {L :
-  Lift.KummerChart.JumpLattice O} {x μ g} (hg : ∀ h ∈ k.Γ', g * h * g⁻¹ ∈ k.Γ')
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.RootTowerChart Γ} {O} {L :
+  Lift.RootTowerChart.JumpLattice O} {x μ g} (hg : ∀ h ∈ k.Γ', g * h * g⁻¹ ∈ k.Γ')
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 lemma pow_smul_gal_sub_mem_span_of_dvd {g : Gp p} {d m x} (o : ∀ {y}, y ∈ k.bicommutant →
   d ∣ g • y - y) : (∃ s ∈ k.bicommutant, k.E.1 ^ m • x = algebraMap _ BdR s) → k.E.1 ^ (2 * m) •
@@ -26,7 +26,7 @@ include hg
 lemma conjForm_mem_forms (h : μ ∈ L.forms) : conjForm μ g ∈ L.forms := fun t s ↦ by
   simpa [mul_smul, inv_smul_eq_iff] using h (L.ρ g t) ⟨_, hg _ s.2⟩
 
-/-- If g in Γ satisfies gΓ'g⁻¹ ⊂ Γ', then g maps the module `Lift.KummerChart.JumpLattice.kisinAinf`
+/-- If g in Γ satisfies gΓ'g⁻¹ ⊂ Γ', then g maps the module `Lift.RootTowerChart.JumpLattice.kisinAinf`
 of L into itself. -/
 lemma smul_mem_kisinAinf : x ∈ kisinAinf → FrobGroup.inr g • x ∈ L.kisinAinf :=
   .imp (fun ⟨_, ⟨n, rfl⟩, s⟩ ↦ mem_saturateBy_of_smul (by simp [associated_smul_tau.pow_pow.dvd])

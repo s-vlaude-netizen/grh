@@ -29,9 +29,9 @@ lemma cmConj_conjGal_smul x : cmConj.toRingHom (conjGal g • x) = g • cmConj.
 
 /-- For a CM field E: if the Artin symbol of the finite idele x is the class of g, then that of
 the conjugate idele x̄ is the class of g^c. -/
-lemma artinMap_star {x} (h : artinMap Gal(Ω/E) x = g) : artinMap Gal(Ω/E) (star x) = conjGal g := by
+lemma reciprocityMap_star {x} (h : reciprocityMap Gal(Ω/E) x = g) : reciprocityMap Gal(Ω/E) (star x) = conjGal g := by
   let := (starRingEnd E).toAlgebra
-  convert ← artinMap_adeleNorm (star_star x ▸ h) _ cmConj_algebraMap (cmConj_conjGal_smul g)
+  convert ← reciprocityMap_adeleNorm (star_star x ▸ h) _ cmConj_algebraMap (cmConj_conjGal_smul g)
   ext1; erw [Units.coe_map, adeleNorm_finAdeleIncl,
     Module.finrank_of_bijective_algebraMap starMulAut.bijective, pow_one]
 /-- The conjugate place: the preimage of the valuation subring A of Ω under the chosen complex
@@ -67,23 +67,24 @@ include h
 /-- A character χ coming from U(1) in the sense of `IsFromU1` has χ(g^{−c}) = χ(g), where g^{−c}
 = (g^c)⁻¹; stated for both values of `idOrConjInv`. -/
 lemma IsFromU1.apply_idOrConjInv g : χ (idOrConjInv b g) = χ g := h.2.elim fun _ ⟨_, _, e⟩ ↦
-  (artinMap_surjective ..).elim fun x k ↦ b.rec (by rw [e x g k,
-  e (star x⁻¹)] <;> simp [idOrConjInv, inv_mul_eq_div, artinMap_star _ k]) rfl
+  (reciprocityMap_surjective ..).elim fun x k ↦ b.rec (by
+                                                    rw [e x g k,
+  e (star x⁻¹)] <;> simp [idOrConjInv, inv_mul_eq_div, reciprocityMap_star _ k]) rfl
 
 /-- If χ satisfies `IsFromU1` for S and I (anticyclotomic of modulus I), then χ is trivial on
 the decomposition group of every place A of Ω lying over a place v in S. -/
 lemma IsFromU1.eq_one_of_mem_decompGroup (a : v ∈ S) (hA : IsPlaceOver A v) (c :
   g ∈ decompGroup _ A) : χ g = 1 := by
-  obtain ⟨⟨φ, -, b, e⟩, x, s, hs, E⟩ := h.2, hA.denseRange_localArtin.exists_mem_open
+  obtain ⟨⟨φ, -, b, e⟩, x, s, hs, E⟩ := h.2, hA.denseRange_localReciprocity.exists_mem_open
     (QuotientGroup.isOpenMap_coe _ (h.1 _).preimage_val) ⟨_, ⟨g, c⟩, rfl, rfl⟩
   rw [hs, e (locIdele v x), b] <;> simp +contextual (disch := grind [star_star]) [idelesUnitOff,
-    hA.artinAt_eq_of_localArtin_eq E.symm, star_locIdele]
+    hA.reciprocityAt_eq_of_localReciprocity_eq E.symm, star_locIdele]
 
 /-- If χ satisfies `IsFromU1` for S and I (anticyclotomic of modulus I), then χ is unramified
 off I ∪ Ī: χ(g) = 1 for g in any inertia group above a finite place of E outside I and its
 conjugate. -/
 lemma IsFromU1.eq_one_of_mem_inertiaAbove g : g ∈ inertiaAbove I.conjClosureᶜ → χ g = 1 :=
   fun ⟨v, _, A, a, c⟩ ↦ by
-  obtain ⟨⟨φ, -, b, e⟩, x, k, E⟩ := h.2, a.exists_localArtin_eq (inv_mem c) 0
+  obtain ⟨⟨φ, -, b, e⟩, x, k, E⟩ := h.2, a.exists_localReciprocity_eq (inv_mem c) 0
   rw [e (locIdele v x), star_locIdele, b _ (by simp [div_mem, ↓locIdele_mem_idelesUnitOff, *])] <;>
-    simp +contextual (disch := grind) [a.artinAt_eq_of_localArtin_eq E]
+    simp +contextual (disch := grind) [a.reciprocityAt_eq_of_localReciprocity_eq E]

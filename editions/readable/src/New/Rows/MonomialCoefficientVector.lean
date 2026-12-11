@@ -22,11 +22,11 @@ lemma Data.Pair.norm_conj_intAlgPart_le {D} {p : @Pair P D} {n} [Fintype n] (H :
   let X := trivialLift H.2 .one
   have k σ : X.normSqAt σ ≤ _ :=
     classSum_le_card_mul_sq fun _ ↦ by grw (transparency := default) [trivialLift_apply,
-    sqrt_weylNormSq_sum_le, (P.norm_jet_le_of_isAdmissibleComb (hb := b_hasWeight _)
+    sqrt_highestWeightRepNormSq_sum_le, (P.norm_jet_le_of_isAdmissibleComb (hb := b_hasWeight _)
     (P.isAdmissibleComb_vacuumDatum 1 (by grind [levelIndicator, norm_one, norm_zero])) ..).2 1
     (LValueData.isLiftWeight _), Fintype.card_fun, card_levelModulus_resRing, prod_q_chosenPlace,
     prod_eq_one _ nofun, (by aesop : AuxPair.κ _ = 0), (congrArg _ (by simp [_root_.funext_iff,
-    weylEval, nablaBasis_eq_one])).trans (weylNormSq_weylEval_permArray (rowPos _))]
+    highestWeightRepEval, nablaBasis_eq_one])).trans (highestWeightRepNormSq_highestWeightRepEval_permArray (rowPos _))]
   have := X.norm_map_inner_le X
   simp [intAlgPart, twist_one_spec, diagramWeight, ← card_eq_fintype_card, Nat.card_pi] at *
   grw [this, k, k, mul_self_sqrt (by bound),
@@ -45,21 +45,21 @@ so is a·ι(|𝖦|e₀sz), with e₀ =
 lemma Data.goodProjTranslate_mem_integralForms {D : Data P} {l} [Fact l.Prime] (j :
   PadicPlace l) {ϑ} {a : ℂ} {z} (h : a • iotaAtLevel ϑ z ∈ LevelForm.integralForms j) s :
   a • iotaAtLevel ϑ (D.goodProjTranslate s z).1 ∈ LevelForm.integralForms j := fun _ ↦ by
-  erw [weylGauge_smul, iota_goodProjTranslate_apply, ← weylGauge_smul,
-    Finset.smul_sum]; apply weylGauge_sum_le <;> intros; simp
-  grw [smul_comm, weylGauge_smul, norm_le_one_of_isIntegral, one_mul, ← weylGauge_mul]
+  erw [highestWeightRepGauge_smul, iota_goodProjTranslate_apply, ← highestWeightRepGauge_smul,
+    Finset.smul_sum]; apply highestWeightRepGauge_sum_le <;> intros; simp
+  grw [smul_comm, highestWeightRepGauge_smul, norm_le_one_of_isIntegral, one_mul, ← highestWeightRepGauge_mul]
   exacts [h _, Kf_le_localLevel (groupLift ..).2, norm_nonneg _,
     D.isCentralProj_e₀.isChar.isIntegral _]
 /-- For the trivial twist, σ in Aut ℂ and s in 𝖦: if all values of σι_μ(z) have squared norm at
 most e^B, then σι_μ(|𝖦|e₀sz) has squared class-sum norm at most exp(x^99 + B). -/
 lemma Data.normSqAt_goodProjTranslate_le {D : Data P} {σ : ℂ ≃+* ℂ} {z s B} (h : ∀ g,
-  weylNormSq (σ ∘ (D.ι .one z).1 g)
+  highestWeightRepNormSq (σ ∘ (D.ι .one z).1 g)
   ≤ exp B) : (D.iotaAtLevel .one (D.goodProjTranslate s z).1).normSqAt σ ≤ exp (D.x ^ 99 + B) := by
   have k s := by simpa [apply_ite, inv_mul_eq_one] using (Finset.single_le_sum (by simp)
     (Finset.mem_univ s)).trans ((D.isCentralProj_e₀.map σ).sum_norm_conv_le (.id _)
     (Pi.single 1 (1 : ℂ)))
   grw [LevelForm.normSqAt, classSum_le_card_mul_sq fun g ↦ by
-    erw [iota_goodProjTranslate_apply]; grw [sqrt_weylNormSq_sum_le]; simp [-Fintype.card_pi]; grw
+    erw [iota_goodProjTranslate_apply]; grw [sqrt_highestWeightRepNormSq_sum_le]; simp [-Fintype.card_pi]; grw
       [h, k], D.card_stdClasses_le_exp
     (principalLevel_le_levelOf (·.rec (mul_mem_right _ _ ·.2.2.1) nofun)) (D.card_Y_le .refl)]
   simp [exp_add, ← card_eq_fintype_card, field, exp_nonneg]
@@ -78,13 +78,13 @@ lemma exists_int_vector_harmonicPoly_eq {D : Data P} {n} [Fintype n] (X :
   ∃ v : _ → ℤ, X.auxPair.harmonicPoly (star ((↑) ∘ v)) = ((∏ τ, (X.jetDeg τ)!) / α.prod fun _ k ↦
   (k ! : ℂ)) • renameRowsCols e id (monomial α 1) ∧ ∀ {R} [Field R] [CharZero R]
   {g : _ → GL n R} {w}, w = (↑) ∘ v → (∀ i a b, (g i).1 b (e a) = ite (b = e a) 1 0) →
-  weylRep _ X.auxPair.detExp g *ᵥ w = w := ⟨fun k ↦ (nablaBasis ℤ _ _ k).coeff ?δ,
+  highestWeightRep _ X.auxPair.detExp g *ᵥ w = w := ⟨fun k ↦ (nablaBasis ℤ _ _ k).coeff ?δ,
   rename_injective _ (by simp) ((X.toPoly_eq_rename_harmonicPoly _).symm.trans ((range_toPoly.ge
   (by simp [aeval_monomial, X.one_lt_card, mixedWeight, ← hα, ← Finsupp.prod_finsetSum_index,
   prod_prod_type, ← Finset.prod_pow_eq_pow_sum]; intros; ring)).elim fun ξ m ↦ .trans (congrArg _
   (funext (by simpa [m, field, ← map_nablaBasis (algebraMap ℤ ℂ), X.hookNumber_eq_prod_factorial,
   Finset.prod_eq_zero_iff] using fockPairing_toPoly_nablaBasis ξ))) m)), fun {R _ _ g w} k h ↦ by
-  simpa [k, funext_iff, ↓← sum_schur_smul_nablaBasis, weylRep, coeff_sum, mulVec_eq_sum,
+  simpa [k, funext_iff, ↓← sum_schur_smul_nablaBasis, highestWeightRep, coeff_sum, mulVec_eq_sum,
     ← map_nablaBasis (algebraMap ℤ R)]
     using congr(fockPairing R $(show IsFixedPt (rowSubst (g · |>.1.transpose)) (monomial ?δ 1) by
     simp [IsFixedPt, rowSubst, h, monomial_eq]) ∘ nablaBasis R _ _)⟩

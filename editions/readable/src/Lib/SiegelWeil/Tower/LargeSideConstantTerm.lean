@@ -143,7 +143,7 @@ lemma exists_constant_term_thetaLarge {b} [Fintype b] σ' (σ : b ⊕ r ≃ n) (
     cases β <;> simp [↓a, (congrArg _ (Units.ext e)).symm.trans (ideleAbs_toAdele ξ), e, key, o, hc,
       L, τ, R, K, pow_mul, fun x ↦ (congr(𝔠.ν.1 ⟨$(by simp [mul_comm]), _⟩) :
       𝔠.ν.baseChange.1 (star x) = 𝔠.ν.baseChange.1 x⁻¹), pow_add, 𝔠.hasWeight.baseChange_apply_inf,
-      HeckeChar.finPart, finIdeleAbs, mul_pow, rpow_add, rpow_sub, inv_rpow, rpow_neg,
+      IdeleClassChar.finPart, finIdeleAbs, mul_pow, rpow_add, rpow_sub, inv_rpow, rpow_neg,
       mul_rpow, ← ofReal_pow, 𝔠.ν.baseChange.2 _ ⟨_, e⟩] <;> field (disch := simp [rpow_def_of_pos])
   have I := mellin_analytic_on_strip (by simp) (by fun_prop) (B false _ k').1.2 (B true _ k').1
   obtain ⟨a, a'⟩ := I.1 0 (by clear * - e; grind), EqOn.of_subset_closure (B β · ·.1 |>.2)

@@ -53,7 +53,7 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
   obtain ⟨this, ⟨y, y1, y2⟩, H0, t, h⟩ := (norm_nonneg _).trans hZ,
     exists_principalMinor_eq_exp hg g (by nlinarith), kTypeNormSq_pos l.lowestKType,
     (norm_exp_sub_sum_le_exp_norm_sub_sum · 1), measure_ball_le_integral_dsCoeff hL
-    (haarK ε) (maxCompactU ε).subtype integrable_of_compactSpace 1 le_rfl
+    (invariantMeasureK ε) (maxCompactU ε).subtype integrable_of_compactSpace 1 le_rfl
   simp [↓← ENNReal.ofReal_mul', le_of_lt, dsCoeff_of_mem_maxCompactU, unitary, star,
     @CStarRing.norm_of_mem_unitary _ instL2OpNormedRing, ← maxCompactU.coe_inv] at h t
   simp (disch := positivity) [← Real.log_nonneg_iff, Real.log_mul] at h
@@ -86,7 +86,7 @@ lemma dsCoeff_gaussian_shape [Nonempty n]
     Complex.norm_of_nonneg H0.le,
     div_le_iff₀ H0, ← integral_div, ← integral_complex_ofReal, ← integral_mul_const, ← integral_sub
     (integrable_of_compactSpace (by fun_prop (disch := simp [*]))) integrable_of_compactSpace,
-    add_mul, ← integral_const_mul, ← average_const (haarK ε) (_ * _), average_eq_integral,
+    add_mul, ← integral_const_mul, ← average_const (invariantMeasureK ε) (_ * _), average_eq_integral,
     ← integral_add integrable_of_compactSpace integrable_of_compactSpace]
   refine norm_integral_le_of_norm_le integrable_of_compactSpace (.of_forall fun k ↦ ?_)
   simp [e, mul_conj', exp_sub]; field_simp

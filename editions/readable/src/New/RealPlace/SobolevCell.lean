@@ -13,14 +13,14 @@ open MeasureTheory Measure Shape ENNReal Matrix.Norms.L2Operator Subgroup
 
 set_option synthInstance.maxSize 999
 
-/-- Let f ≥ 0 be measurable on G₁ and g = `gramDiscReal`, Ω = `Shape.openCell`, c_G =
+/-- Let f ≥ 0 be measurable on G₁ and g = `pairingMatrixDiscReal`, Ω = `Shape.openCell`, c_G =
 `Shape.openCellConst`. If L ≤ ∫_Ω c_G g(Z)^{|κ|−1}
 ∫_H∫_{𝖴⁰}∫_{𝖴⁰} f(u k γ_Z (v h)⁻¹) du dv dh dZ for every k in H, then L ≤ ∫_{G₁} f. -/
-lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k,
-  L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * gramDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u,
-  f (u.1 * (embedH k * (gramSection Z * (v.1 * embedH h)⁻¹))) ∂besselHaar₀ ∂𝔰.besselHaar₀) :
+lemma le_lintegral_of_pairingMatrixSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k,
+  L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * pairingMatrixDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u,
+  f (u.1 * (embedH k * (pairingMatrixSection Z * (v.1 * embedH h)⁻¹))) ∂besselInvariantMeasure₀ ∂𝔰.besselInvariantMeasure₀) :
   L ≤ ∫⁻ γ, f γ := have ⟨e, he, h_jac⟩ := @openCellChart_jacobian 𝔰
-  (Haar.lintegral_chart_rotate_le e he
+  (InvariantMeasure.lintegral_chart_rotate_le e he
   (isOpen_openCell.measurableSet.prod .univ) (@openCellChart_injOn 𝔰) h_jac).exists.elim fun t e ↦
     by
   grw [← lintegral_mul_left_eq_self f (circleScalar t)⁻¹, ← e, ← one_mul L,
@@ -28,7 +28,7 @@ lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : 
     ← lintegral_mul_const, h (cayleyChart 1 (skewColumnEquiv _ (‹_›, 0)))]
   simp (disch := first | finiteness | with_unfolding_all fun_prop) [volume_eq_prod _ (_ × _),
     openCellChart, ← prod_restrict, lintegral_prod, @lintegral_prod_symm 𝔰.UnipotentParams,
-    lintegral_eq_cayleyChart, besselHaar₀, volU,
+    lintegral_eq_cayleyChart, besselInvariantMeasure₀, volU,
     lintegral_map, ← lintegral_const_mul, ← mul_assoc, ← ofReal_mul, ← ofReal_mul', openCellConst]
   rw [lintegral_lintegral_swap]; gcongr; simp [field]; repeat fun_prop
 
@@ -36,13 +36,13 @@ lemma le_lintegral_of_gramSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : 
 and the frame matrix of s ∈ 𝖴 have entries ≤ R (R ≥ 1) whenever φ(y), φ(sy) ≠ 0. Then ∫φw ≤
 K(2R)^{2(ϱ+1)²}∫_{𝖴∖G₁}w. -/
 lemma lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ → _} {K R} (hw : Measurable w)
-  (hφ : Measurable φ) (hwU : besselS.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.besselHaar₀ ≤
+  (hφ : Measurable φ) (hwU : besselS.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.besselInvariantMeasure₀ ≤
   K) (hR : ∀ y, φ y ≠ 0 → ∀ s ∈ besselU, φ (s * y) ≠ 0 → ∀ a b, ‖frameMatrix s a b‖ ≤ R) (h1 : 1 ≤
   R) : ∫⁻ y, φ y * w y ≤ K * .ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y, w y ∂besselQuotMeasure := by
-  grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.besselHaar), ← lintegral_const_mul]; gcongr with y
+  grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.besselInvariantMeasure), ← lintegral_const_mul]; gcongr with y
   simp [Subgroup.smul_def, hwU]
   by_cases! e : ∀ u : besselU, φ (u.1 * y) = 0; simp [e]
-  rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.besselHaar,
+  rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.besselInvariantMeasure,
     lintegral_map, lintegral_prod, ← setLIntegral_eq_of_support_subset
     (s := .pi ⊤ fun _ ↦ Metric.closedBall 0 R) fun x c p _ ↦ (not_forall.1
     (c ∘ lintegral_eq_zero_of_ae_eq_zero ∘ .of_forall)).elim fun u _ ↦ ?_]
@@ -59,13 +59,13 @@ open Complex ComplexOrder Fintype Matrix Metric Real Set Norms.L2Operator
 (bound P) hold within P⁻⁶ of Z; let φ be measurable, integrable, zero where ‖y‖ > P²⁰. Then
 c_G c^{k−1} ∬ ‖∫ φ(y)F(γ_Z(uh)⁻¹y) dy‖² dh du ≤ P^{2000(ϱ+1)²} D ∫|φ|², over h ∈ U(κ), u ∈
 𝖴⁰, ‖u‖ ≤ P²⁰. -/
-lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : ℝ} {D rep F}
+lemma lintegral_pairingMatrixSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : ℝ} {D rep F}
   {Z : 𝔰.FrameMat} (hP : 8 * 𝔰.r ≤ P) (hV : HasSchurBound (I := I) F rep P D) (hc : 0 < c) (B : ∀
     {y}, y ∈ ball Z (P ^ 6)⁻¹ → c
-  ≤ gramDiscReal y ∧ IsBoundedInCell y P) {φ : _ → ℂ} (hφ : Measurable φ) (hi : Integrable φ) (hφ' :
-  ∀ y, φ y ≠ 0 → ‖y.1.1‖ ≤ P ^ 20) : ∫⁻ ω in {ω | ‖ω.2.1.1.1‖ ≤ P ^ 20}, ‖∫ y, φ y • F (gramSection
+  ≤ pairingMatrixDiscReal y ∧ IsBoundedInCell y P) {φ : _ → ℂ} (hφ : Measurable φ) (hi : Integrable φ) (hφ' :
+  ∀ y, φ y ≠ 0 → ‖y.1.1‖ ≤ P ^ 20) : ∫⁻ ω in {ω | ‖ω.2.1.1.1‖ ≤ P ^ 20}, ‖∫ y, φ y • F (pairingMatrixSection
   Z * (ω.2.1 * embedH ω.1)⁻¹ * y)‖ₑ ^ 2 ∂ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) •
-  volume.prod 𝔰.besselHaar₀ ≤ .ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
+  volume.prod 𝔰.besselInvariantMeasure₀ ≤ .ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
   simp [mul_comm] at hP; have ⟨h1, h8, _⟩ : 1 ≤ P ∧ 8 ≤ P ∧ |P| = P := by grind
   let e :=
     (basisOneI.smulTower (A := 𝔰.FrameMat) (stdBasis ..)).equivFun.symm.toContinuousLinearEquiv
@@ -86,21 +86,22 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   have iψ i := hi.mono (by fun_prop) (.of_forall (hψ i)); choose V v hW hd hs using hV
   let T i g y := ψ i y • V (i.map (·.1)) (g * y)
   refine' (lintegral_congr (by simp [T, ψ, v])).trans_le ((sobolev_chain (fun i x (a, b) ↦
-    ∫ y, T i (gramSection (Z + e x) * (embedH a⁻¹ * b.1⁻¹)) y) (by fun_prop) _ _
+    ∫ y, T i (pairingMatrixSection (Z + e x) * (embedH a⁻¹ * b.1⁻¹)) y) (by
+                                                                   fun_prop) _ _
     (ae_restrict_of_forall_mem (by simp; fun_prop) fun ω h i j x _ k ↦ _) fun i hi ↦ _).trans _)
   rotate_left 5
   · let p t := Z + e (Function.update x j t)
-    let g t := gramSection (p t) * (embedH ω.1⁻¹ * ω.2.1⁻¹)
+    let g t := pairingMatrixSection (p t) * (embedH ω.1⁻¹ * ω.2.1⁻¹)
     choose! A hA' hA using fun {t} (q : p t ∈ Q) ↦ show ∃ A, HasDerivAt (g · |>.1.1) (g t * A) t ∧
         ‖P ^ 40 • A‖ ≤ P ^ 112 by
       have ⟨a, b⟩ := norm_sectionMatrix_le (o q) (by positivity) h8 fun _ k ↦
         (B (ball_half_subset _ q k)).2
-      refine ⟨_, ((((gramSection_eventuallyEq (o q)).hasFDerivAt_iff.2
+      refine ⟨_, ((((pairingMatrixSection_eventuallyEq (o q)).hasFDerivAt_iff.2
         (differentiableAt_sectionMatrix (o q)).hasFDerivAt
         ).comp_hasDerivAt _ ((e.hasFDerivAt.comp_hasDerivAt _ (hasDerivAt_update ..)).const_add Z)
         ).mul_const _).congr_deriv (by rw [Units.mul_inv_cancel_left]), ?_⟩
       grw [norm_smul, norm_mul_le, ← Subgroup.coe_inv, U.norm_inv, Subgroup.coe_mul, Units.val_mul,
-        norm_mul_le, norm_mul_le, norm_embedH_mul, U.norm_inv, h.out, h.out, coe_gramSection,
+        norm_mul_le, norm_mul_le, norm_embedH_mul, U.norm_inv, h.out, h.out, coe_pairingMatrixSection,
         (fderiv ..).le_opNorm, e.coe_coe, he', a, b] <;> simp [Pi.norm_single, *, field]; nlinarith
     have s i j := (hW j).integrable_smul (iψ i)
     refine ⟨_, (hasDerivAt_integral_of_dominated_loc_of_deriv_le (F' := fun t y ↦ ∑ l, (P ^ 40 •
@@ -116,17 +117,19 @@ lemma lintegral_gramSection_integral_le {𝔰 : Shape} {I} [Fintype I] {P c : �
   · have ⟨χ, mχ, v⟩ := (@isUnimodularHaar_besselHaar₀ 𝔰).out
     simp [← sq, Subgroup.smul_def] at hi v ⊢; grw [setLIntegral_le_lintegral {x | _}]
     have m := mχ.indicator (s :=
-      realFrameGram ⁻¹' Q) (measurableSet_ball.preimage (by fun_prop [frameGram]))
-    exact .trans (le_lintegral_of_gramSection (by fun_prop) fun _ ↦
+      realFramePairingMatrix ⁻¹' Q) (measurableSet_ball.preimage (by
+                                                            fun_prop [framePairingMatrix]))
+    exact .trans (le_lintegral_of_pairingMatrixSection (by
+                                                  fun_prop) fun _ ↦
       .trans_eq (.trans (setLIntegral_mono' (by simp) fun x h ↦ by grw [bg (hx h),
       lintegral_prod_le] <;> simp [𝔰.openCellConst_pos.le, indicator, mem_sup_left, mem_sup_right,
-      realFrameGram_gramSection, realFrameGram_mul_invariant, lintegral_mul_const', hx h, T,
-      ← mul_assoc (gramSection _), *, (hW _).enorm_integral_besselS_mul, fun u : besselU0 ↦
+      realFramePairingMatrix_pairingMatrixSection, realFramePairingMatrix_mul_invariant, lintegral_mul_const', hx h, T,
+      ← mul_assoc (pairingMatrixSection _), *, (hW _).enorm_integral_besselS_mul, fun u : besselU0 ↦
       mem_inf.1 u.2]) (lintegral_mono_set (by tauto)))
       (he.setLIntegral_comp_preimage isOpen_openCell.measurableSet (by fun_prop)))
       ((lintegral_mul_le_of_frameMatrix_le (w := (‖∫ y, T i · y‖ₑ ^ 2)) (by fun_prop) m
       (by simp +contextual [T, (hW _).enorm_integral_besselS_mul]) (by grw [indicator_le_self ..,
-      v ·]) (by simp_intro y i s j k ..; simpa [realFrameGram_eq_frameMatrix_mul y j,
+      v ·]) (by simp_intro y i s j k ..; simpa [realFramePairingMatrix_eq_frameMatrix_mul y j,
       (o k.1).1] using (norm_apply_le_l2_opNorm ..).trans (norm_mul_le_of_le (bn i.1) (bi k.1))) (by
       bound)).trans (by grw [hs .., i.length_map, hi, enorm_le_iff_norm_le.2 (hψ ..)] <;> simp [*]))
   simp (disch := bound) [← sq, ← mul_assoc, pow_mul, ← ENNReal.ofReal_mul, ← mul_pow,

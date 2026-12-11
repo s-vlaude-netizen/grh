@@ -223,10 +223,11 @@ lemma IntegralPlace.lintegral_contentIndex_pow_le (hμ : idealZeta P.R μ ≤ 2)
 /-- If ζ_R(μ) ≤ 2 and |ι| ≥ μ + 1, then on |ι| + 1 hyperbolic planes the measure δ(h(v,v))dv
 (`Place.quadricMeasure`) of the v with βv integral is at most ζ_R(μ)·md(β)^(−(2|ι|+1)). -/
 lemma IntegralPlace.quadricMeasure_cone_le (hμ : idealZeta P.R μ ≤ 2) (hd : μ + 1 ≤ card ι) (β :
-  Aˣ) : quadricMeasure (hyperbolicGram ι (0 : Matrix _ Empty
+  Aˣ) : quadricMeasure (hyperbolicPairingMatrix ι (0 : Matrix _ Empty
   A)) 0 {v | ∀ i, β * v i ∈ R} ≤ idealZeta P.R μ * (P.md β)⁻¹ ^ (2 * card ι + 1) := ((card_pos_iff.1
   (by lia)).map inr).elim fun i ↦ (fun o ↦ .trans (lintegral_indicator_one o).ge (.trans (by
-  rw [(isDisintegration_quadricMeasure (T := hyperbolicGram ι 0) (by simp)).lintegral_eq
+  rw [(isDisintegration_quadricMeasure (T := hyperbolicPairingMatrix ι 0) (by
+                                                                     simp)).lintegral_eq
     (indicator _ _ ·.2)]
   simp (disch := with_unfolding_all fun_prop) [lintegral_map, ↓lintegral_prod,
     ← measurePreserving_sumElim (ι := ι).lintegral_comp, volume_eq_prod, lintegral_prod_symm']
@@ -252,11 +253,11 @@ lemma IntegralPlace.quadricMeasure_cone_le (hμ : idealZeta P.R μ ≤ 2) (hd : 
 h(v,e) − τ(h(e,e) − h(z,z)). Then g = 1 + β⁻¹(βu h(v, ·) − (v + ςu) h(u, ·)) is unitary (β⁻¹
 = 0 for non-units), in U(V_ϱ) if e ∈ V_ϱ, and ge = z if h(e,e) = h(z,z), β a unit. -/
 lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
-  𝔰.Form A} {e} [IsHermUnit T.splitGram] {u} : let l := 𝔰.besselFrame 𝔰.top; let z := Pi.single l 1
-    let h x y := star x ⬝ᵥ T.splitGram *ᵥ y; star u ᵥ* T.splitGram = z ∧ u l = 0 → ∃ k,
+  𝔰.Form A} {e} [IsHermUnit T.splitPairingMatrix] {u} : let l := 𝔰.besselFrame 𝔰.top; let z := Pi.single l 1
+    let h x y := star x ⬝ᵥ T.splitPairingMatrix *ᵥ y; star u ᵥ* T.splitPairingMatrix = z ∧ u l = 0 → ∃ k,
     let g :=
-      U.of isUnit (1 + (e l)⁻¹ʳ • (vecMulVec (e l • u) (star (e - z) ᵥ* T.splitGram) -
-      vecMulVec (e - z + (h (e - z) e - P.τ * (h e e - h z z)) • u) (star u ᵥ* T.splitGram))) k
+      U.of isUnit (1 + (e l)⁻¹ʳ • (vecMulVec (e l • u) (star (e - z) ᵥ* T.splitPairingMatrix) -
+      vecMulVec (e - z + (h (e - z) e - P.τ * (h e e - h z z)) • u) (star u ᵥ* T.splitPairingMatrix))) k
     ((∀ i, floorOf i < 𝔰.ϱ → e i = 0) → g ∈ T.GT 𝔰.ϱ) ∧ (h e e = h z z → IsUnit (e l) →
     orbitPoint 𝔰.top g = e) := fun ⟨a, b⟩ ↦ by
   refine ⟨?_, fun k ↦ mem_floorGroup.2 ?_, fun k _ ↦ orbitPoint_eq_iff.2 ?_⟩
@@ -270,7 +271,7 @@ lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
 /-- The group of units of R, as a subset of A. -/
 def IntegralPlace.intUnits := {u ∈ P.R | ∃ v : Aˣ, v⁻¹.1 ∈ R ∧ v = u}
 
-lemma IntegralPlace.measurableSet_unitaryLevel : MeasurableSet (unitaryLevel R g T.splitGram :
+lemma IntegralPlace.measurableSet_unitaryLevel : MeasurableSet (unitaryLevel R g T.splitPairingMatrix :
   Set T.G) := unitaryLevel_open_compact.1.measurableSet
 
 lemma IntegralPlace.measurableSet_exists_mul_mem_level {S : Subgroup _} : MeasurableSet
@@ -280,10 +281,10 @@ lemma IntegralPlace.measurableSet_exists_mul_mem_level {S : Subgroup _} : Measur
 /-- Unfolding at a finite place: let η = η₀∗⋯∗η_{j−1}, K(g) the congruence subgroup of level g,
 θ an s-finite measure and c an element of the unitary group. Then (η∗θ)(K(g)c⁻¹) =
 η(K(g))·θ(𝒩K(g)c⁻¹), with 𝒩 = 𝒩_{<j} (`Shape.Form.unipotentBelow`). -/
-lemma IntegralPlace.ascConv_mconv_unfolding [IsHermUnit T.splitGram]
+lemma IntegralPlace.ascConv_mconv_unfolding [IsHermUnit T.splitPairingMatrix]
     {θ : Measure T.G} [SFinite θ] {j} :
   (ascConv heisenbergMeasure j ∗ₘ θ) {y | y * c ∈ unitaryLevel R g _} = ascConv
-  heisenbergMeasure j (SetLike.coe (unitaryLevel R g T.splitGram)) * θ {y | ∃ u ∈ unipotentBelow j,
+  heisenbergMeasure j (SetLike.coe (unitaryLevel R g T.splitPairingMatrix)) * θ {y | ∃ u ∈ unipotentBelow j,
   u * (y * c) ∈ unitaryLevel R g _} := (mconv_apply_eq_lintegral (measurable_mul_const c
   measurableSet_unitaryLevel)).trans (.trans (lintegral_congr fun y ↦ iteInduction (fun ⟨ξ, a, b⟩ ↦
   congr($((ascConv_heisenbergMeasure_invariant a).1) _).symm.trans (by simp [mconv_dirac, mul_assoc,

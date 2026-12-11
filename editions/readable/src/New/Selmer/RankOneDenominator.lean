@@ -46,7 +46,7 @@ lemma DenominatorLe.rank_one_bound {l : PrimePadicIso} {β} (h :
   simpa [inner_sum, inner_twistedCentralOp, twistedCentralOp_trivialLift,
     Submodule.starProjection_singleton ℂ, field] using h _ (finrank_span_singleton ‹_›) _ ![∑ i,
     Y.twistedCentralOp (s i)⁻¹ Ξ'] (fun _ ↦ hΞ.1) fun 0 ↦ ⟨sum_mem fun _ _ _ ↦ by
-    erw [weylGauge_smul, Y.b_hasWeight.norm_padic_det, one_mul, ← weylGauge_mul]; apply hΞ'.1
+    erw [highestWeightRepGauge_smul, Y.b_hasWeight.norm_padic_det, one_mul, ← highestWeightRepGauge_mul]; apply hΞ'.1
     all_goals simp_rw [mem_localLevel, mem_intGL, ← map_inv] at *
               simp_all [scalarFin, U.det, Matrix.diagonal, apply_ite, Gf.atPlace, -map_inv], fun _
     hw hS _ ⟨⟨E, hH⟩, m⟩ ↦ by simp [inner_sum, inner_twistedCentralOp, ← sum_inner]; exact hΞ'.2 _

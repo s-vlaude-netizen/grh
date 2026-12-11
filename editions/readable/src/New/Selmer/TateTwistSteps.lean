@@ -10,12 +10,12 @@ This file: Cocycles in a Tate twist cost only local loss and odd classes. -/
 
 open LinearMap Module Finset
 variable {ℓ} [ThePrime ℓ] {E J : Type} [Field E] [UnramCMField E] {O : CoeffRing ℓ}
-attribute [local simp] tateTwist cycInv sub_smul funext_iff idOrConjInv eq_neg_iff_add_eq_zero
+attribute [local simp] cyclotomicTwist cycInv sub_smul funext_iff idOrConjInv eq_neg_iff_add_eq_zero
 
 /-- Let e ≠ 0 and c be a continuous cocycle in O(−e)/ℓ^ν, unramified off ℓ, S, S̄ and zero on
 `shaLocalSet`. Then g ↦ c(g) + c(g^c) lies in `evenClasses`. -/
 lemma add_conjGal_mem_evenClasses {e S ν c} (he : e ≠ 0) (h :
-  c ∈ selmerModule (tateTwist ℓ E O e) (placesDividing E ℓ ∪ .conjClosure S) ∅ _ ⊓ .pi
+  c ∈ selmerModule (cyclotomicTwist ℓ E O e) (placesDividing E ℓ ∪ .conjClosure S) ∅ _ ⊓ .pi
   (shaLocalSet ℓ E e) ⊥) : c + c ∘ conjGal ∈ evenClasses O S ν e := by
   simp_all [evenClasses, mem_selmerModule_iff, add_add_add_comm _ (_ • _), shaLocalSet, obeying]
   exact h.elim fun ⟨_, u, l⟩ h ↦ ⟨⟨fun _ ⟨_, _, _, b, c⟩ ↦ u _ ⟨_, by aesop, _, b.conjPlace_star,
@@ -25,11 +25,11 @@ lemma add_conjGal_mem_evenClasses {e S ν c} (he : e ≠ 0) (h :
 /-- Assume `IsPrimeTriangle`. Let Z be a module of cocycles of O(−e)/ℓ^ν unramified off ℓ, the
 w_j, w̄_j, whose coboundaries are killed by cyc(γ)^{−e} − 1. If b bounds its local loss at ℓ
 plus length `shaOdd`, `HasTriangleCost` holds with ℓ^h, b. -/
-lemma hasTriangleCost_tateTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c} {e : Fin t} {ty : J →o
-  _} (tri : IsPrimeTriangle ν w τ φ γ t ty h c) {Z : Submodule O _} (N : Z ≤ selmerModule (tateTwist
+lemma hasTriangleCost_cyclotomicTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c} {e : Fin t} {ty : J →o
+  _} (tri : IsPrimeTriangle ν w τ φ γ t ty h c) {Z : Submodule O _} (N : Z ≤ selmerModule (cyclotomicTwist
   ℓ E O e) (placesDividing E ℓ ∪ .conjClosure (.range w)) ∅ (QuotSpan (ℓ ^ ν : ↑O))) (H : ∀ c ∈ Z,
   ∀ m, (∀ g, c g = (cycInv ℓ E O g ^ e.1 - 1) • m) → ∀ g, (cycInv ℓ E O γ ^ e.1 - 1) • c g = 0) {b}
-  (hb : relLength Z (obeying (crysRels (tateTwist ℓ E O e)) _) + length O (shaOdd ℓ E O e ν) ≤ b) :
+  (hb : relLength Z (obeying (crysRels (cyclotomicTwist ℓ E O e)) _) + length O (shaOdd ℓ E O e ν) ≤ b) :
   HasTriangleCost Z (withConjInv τ) (withConjInv φ) {j | (ty j).1 = e}
   (ℓ ^ h) b := have C {z} k := (mem_selmerModule_iff.1 (@N z k)).1
   have F j := by simpa using
@@ -45,7 +45,8 @@ lemma hasTriangleCost_tateTwist [Fintype J] [LinearOrder J] {ν w τ φ t γ h c
     split_ifs at a with i <;> have d := n ▸ conj_mem_decompGroup_smul a.1 <;> simpa [← mul_assoc,
       C k g, a, i, by simpa using mem_obeying.1 l _ ⟨_, ⟨⟨v, p.valuation_natCast_lt_one_iff.1 h⟩,
       rfl⟩, .single ⟨_, d⟩ 1, fun z y ↦ by simp [crysCocycles.apply_eq_zero_of_cyclotomicGp (𝒥 :=
-      _) (tateTwist_smul e) y (s := ⟨_, d⟩) (ext (by simp [*])) fun c ↦
+      _) (cyclotomicTwist_smul e) y (s := ⟨_, d⟩) (ext (by
+                                                     simp [*])) fun c ↦
       (localChart ..).isWeilPair_zero_iff.2 (n ▸ IsFrob.conj (by tauto) x :)], rfl⟩] using
       C k x⁻¹ (x * g * x⁻¹)) ((relLength_bot _).le.trans' (if n :
     e.1 = 0 then relLength_mono (fun z k ↦ ⟨⟨(hS k).2, by simp [n]⟩,

@@ -81,23 +81,23 @@ lemma star_locIdele {E} [Field E] [NumberField E] [NumberField.IsCMField E] {v :
 variable (Γ K : Type) [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField K]
 /-- The group of pairs (θ, n): θ a character of the finite ideles of K with open kernel, n ∈
 ℤ^{Hom(K,ℂ)}, and θ(x) = ∏_σ σ(x)^{−n_σ} on K^×. -/
-def algHeckeChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →+* ℂ) → ℤ)) :=
+def algIdeleClassChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →+* ℂ) → ℤ)) :=
   .ofDiv {θ | IsOpen (SetLike.coe _) ∧ ∀ x, θ.1 (principalIdele x) = ∏ σ,
   σ x ^ (-θ.2.toAdd σ)} ⟨1, by simp⟩ fun a h
   _ k ↦ ⟨(a.1.ker ⊓ _).isOpen_mono (by aesop_cat) (h.1.inter k.1), by simp_all [zpow_add₀, field]⟩
 
 /-- The type of algebraic Hecke characters of K: pairs (θ, n) of a character of the finite
-ideles and its infinity type, as in `algHeckeChars`. -/
-abbrev AlgHeckeChar := ↥(algHeckeChars K)
+ideles and its infinity type, as in `algIdeleClassChars`. -/
+abbrev AlgIdeleClassChar := ↥(algIdeleClassChars K)
 
 variable {K} [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω]
 /-- The local Artin map K_v^× → Γ^ab: the Artin map to the abelianised decomposition group of
 the chosen place above v, followed by the map induced by inclusion. -/
-def artinAt (v : FinPlace K) :=
+def reciprocityAt (v : FinPlace K) :=
   (map _ (_root_.commutator Γ).topologicalClosure
   (decompGroup ..).subtype (Set.MapsTo.closure (map_derivedSeries_le_derivedSeries _ 1 ⟨·, ·, rfl⟩)
-  (by fun_prop))).comp (localArtin Γ (placeOver v) v)
+  (by fun_prop))).comp (localReciprocity Γ (placeOver v) v)
 /-- The global Artin map from finite ideles to Γ^ab, chosen so that χ(Art a) = ∑_v χ(Art_v a_v)
 for every continuous character χ of Γ. -/
-def artinMap := Classical.epsilon fun f : _ →* _ ↦ ∀ χ a,
-  QZChar.abelianLift χ (f a) = ∏ᶠ v, QZChar.abelianLift χ (artinAt Γ v (ideleAt v a))
+def reciprocityMap := Classical.epsilon fun f : _ →* _ ↦ ∀ χ a,
+  QZChar.abelianLift χ (f a) = ∏ᶠ v, QZChar.abelianLift χ (reciprocityAt Γ v (ideleAt v a))

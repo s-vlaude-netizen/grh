@@ -79,10 +79,10 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
     C _ _ (R _ ▸ (map_nsmul (unitsRep _) ..).symm)]; ext; simp [S, liftToSubgroup, mul_smul]))
   refine ⟨b, by tauto, fun P p ↦ (snd_mem_Z1 p).elim fun y z ↦ ?_, fun _ f hf a ↦ by
     choose ξ v e using
-      (S.isPlaceOver · |>.exists_localArtin_eq ((inv_inv _).substr (S.isFrob _).1) 1)
+      (S.isPlaceOver · |>.exists_localReciprocity_eq ((inv_inv _).substr (S.isFrob _).1) 1)
     obtain ⟨_, ⟨x, rfl⟩, _, ⟨hx, H⟩, E⟩ := mem_sup.1 (Ξ (finite_natCast_mem _) hd (·.1.mem_of_dvd
       s.dvd_level.natCast) (∏ θ, locIdele _ (ξ θ) ^ (cycCharMod Ω m θ.2.out * f θ).val)
-      (by simp [(S.isPlaceOver _).artinAt_eq_of_localArtin_eq (e _), ofBase_mem_sUnits,
+      (by simp [(S.isPlaceOver _).reciprocityAt_eq_of_localReciprocity_eq (e _), ofBase_mem_sUnits,
       ← toAdd_eq_zero, ← map_nsmul, ← map_sum, mul_comm (f _), mul_assoc, *]))
     cases eq_div_of_mul_eq'' E
     let X := ofBase Q Ω (.ofMul x)
@@ -116,9 +116,9 @@ lemma SplitPlaces.power_residue_reciprocity (γ : ι → G) (hγ : ∀ i, IsTame
   refine .trans (by simp [← map_zsmul, *, ZMod.map_smul, show u (V.ρ _ _) =
     _ from cocycle_conj_eq_smul (a :=
     V.ρ) z _ ▸ n _ a ▸ j (C _ r hr _ ▸ e _)]; ac_rfl) (sum_ord_smul_frob_eq_zero (?_ :
-    m • ofZModCocycle m _ = 0) (artin_reciprocity ⟨_, IsProGalois.isOpen_stabilizer _⟩ (congr($(E <|
+    m • ofZModCocycle m _ = 0) (reciprocity_reciprocity ⟨_, IsProGalois.isOpen_stabilizer _⟩ (congr($(E <|
     hc · ·).1)) (resH2_cyclicClass_eq_zero hr (⟨ext ·.2, ?_⟩))) S.v_injective (⟨S.isPlaceOver ·,
     (S.isFrob _).1, J (S.isPlaceOver _) (S.level_notMem _)⟩) fun u k ↦ (em _).imp (fun l ↦ (A'
-    _).abelianLift_artinAt_eq_one_iff.2 (resH2_cyclicClass_eq_zero hr (⟨E <|
+    _).abelianLift_reciprocityAt_eq_one_iff.2 (resH2_cyclicClass_eq_zero hr (⟨E <|
     hD u l _ ·.2, ?_⟩))) fun l ↦ ⟨⟨r, hr ▸ by simp, (E <| p.2.2 · <| (S.mem_inertia_iff _).2 ⟨_, l,
     k, _, A' u, ·⟩)⟩, J (A' u) l⟩) <;> simp [funext_iff, ← map_nsmul]

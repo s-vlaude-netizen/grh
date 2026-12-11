@@ -9,7 +9,7 @@ This file: Conjugation invariance of the count; reflections commuting with a reg
 open Quotient ConjAct Finset Matrix MulAction NumberField Polynomial
 
 variable {E n} [Field E] [CMBase E] [Fintype n] {x g : GL n (𝔸f E)} {ℓ ε} {𝔑 : 𝓞 E} {f :
-  heckeAlgebra n ℂ 𝔑}
+  doubleCosetAlgebra n ℂ 𝔑}
 
 /-- For y, z in GL_n(E), Φ_{v₀}(z)·J_μ(y)·Φ_{v₀}(z)⁻¹ = J_μ(zyz⁻¹), where J_μ(y) is the matrix
 `eigenReflection` ε y μ, a polynomial in Φ_{v₀}(y), with the same ε and root index μ on both
@@ -44,10 +44,10 @@ lemma isReflection_eigenReflection {y : GL n E} (hz : y.1.charpoly.Separable) :
   all_goals simp_all [← ext_iff, diagonal_apply, vecMulVec, mul_comm]
   repeat grind [dotProduct, sum_eq_single i]
 
-lemma heckeAlgebra.heckeCosetFn_conj (h : x ∈ levelGU n 𝔑) : heckeCosetFn f (x⁻¹ * g * x) =
+lemma doubleCosetAlgebra.heckeCosetFn_conj (h : x ∈ levelGU n 𝔑) : heckeCosetFn f (x⁻¹ * g * x) =
   heckeCosetFn f g := by simpa [h] using! congr($(f.2.2 single_one_mem_levelSpace ⟨x, h⟩).1 g)
 
-lemma heckeAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPlus E n :=
+lemma doubleCosetAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPlus E n :=
     (spanOn.exists_mem_of_cosetFn_ne_zero f.2.1 · |>.rec fun _ ⟨d,
   e⟩ ↦ by simpa using mul_mem d (mem_GUPlus_of_mem_levelGU (QuotientGroup.eq.1 e)))
 
@@ -55,6 +55,6 @@ lemma countTerm_mk {μ w y} : countTerm ε f w ⟦(x, y, μ)⟧ =
   ite (IsSignedFrame x (eigenReflection ε y μ)) (heckeCosetFn f (γ y x) * w
   y.1.charpoly μ) 0 := (@mk_out _ (orbitRel _ (MarkedTriple _ n)) (⟦x⟧, y, μ)).rec fun z
   (e : (⟦_⟧, z * y * _, μ) = _) ↦ (QuotientGroup.mk_out_eq_mul _ (toFinGL z * x)).rec fun k h ↦ by
-  rw [← heckeAlgebra.heckeCosetFn_conj k.2, countTerm, ← e]
+  rw [← doubleCosetAlgebra.heckeCosetFn_conj k.2, countTerm, ← e]
   simp [h, γ, ← ratConj_eigenReflection, mul_assoc _ _ k.1,
     ← isSignedFrame_mul_iff z k⁻¹.2.1]; group

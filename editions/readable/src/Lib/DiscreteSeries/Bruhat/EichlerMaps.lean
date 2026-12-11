@@ -19,7 +19,7 @@ variable {A} [CommRing A] [StarRing A] {n} [Fintype n] (J : Matrix n n A) (x u :
 noncomputable def eichlerMap := 1 + vecMulVec x (star u ᵥ* J) - vecMulVec (u + ς • x) (star x ᵥ* J)
 
 attribute [local simp] dotProduct_mulVec ext_iff_mulVec mulVec_sub star_vecMul vecMulVec_mulVec
-  frameGram eichlerMap funext_iff
+  framePairingMatrix eichlerMap funext_iff
 
 variable {J : Matrix n n A} {x u : n → A} {ς : A} {𝔰} {T : Shape.Form 𝔰 A} {γ : T.G}
 
@@ -31,21 +31,23 @@ lemma exists_unitary_eq_eichlerMap : Jᴴ = J → star x ⬝ᵥ J *ᵥ x = 0 →
   eichlerMap J x u ς := by intros; use! eichlerMap J x u ς, eichlerMap J x (-u) (star ς) <;>
   simp [U, ← mulVec_mulVec, ← dotProduct_mulVec] <;> grind [star_form]
 
-lemma Filling.leadingMinor_frameGram_besselU_mul {u u'} (hu : u ∈ besselU) (hu' : u' ∈ besselU) l :
-    leadingMinor (T.frameGram (u⁻¹ * γ * u').1) l = leadingMinor (T.frameGram γ) l := by
+lemma Filling.leadingMinor_framePairingMatrix_besselU_mul {u u'} (hu : u ∈ besselU) (hu' : u' ∈ besselU) l :
+    leadingMinor (T.framePairingMatrix (u⁻¹ * γ * u').1) l = leadingMinor (T.framePairingMatrix γ) l := by
   have {u} (h : u ∈ T.besselU) Z : leadingMinor (Z * frameMatrix u) l =
     star (leadingMinor Zᴴ l) := by
     have := frameMatrix_unitriangular h
     refine (det_eq_of_eq_mul_det_one _ (det_eq_one_of_unitriangular (lev := id) ?_) (ext fun _ _ ↦
       .symm (sum_of_injective _ (castLE_injective l.is_le) _ _ ?_ (by aesop)))).trans
       (det_conjTranspose _) <;> simp_all; grind
-  simp [*, ↓frameGram_inv_mul_mul]
+  simp [*, ↓framePairingMatrix_inv_mul_mul]
 
-lemma Filling.frameGram_eq_frameImage γ : T.frameGram γ =
-  (@frameImage A 𝔰 1)ᴴ * (T.splitGram * frameImage γ) := by simp [entrywise]
+lemma Filling.framePairingMatrix_eq_frameImage γ : T.framePairingMatrix γ =
+  (@frameImage A 𝔰 1)ᴴ * (T.splitPairingMatrix * frameImage γ) := by
+                                                            simp [entrywise]
 
-@[simp] lemma Filling.frameGram_inv [h : IsHermUnit T.splitGram] : T.frameGram ↑γ⁻¹ =
-  (T.frameGram γ)ᴴ := by simp [h.1, ← U.form_mul_inv_eq]
+@[simp] lemma Filling.framePairingMatrix_inv [h : IsHermUnit T.splitPairingMatrix] : T.framePairingMatrix ↑γ⁻¹ =
+  (T.framePairingMatrix γ)ᴴ := by
+                         simp [h.1, ← U.form_mul_inv_eq]
 
 omit [StarRing A] in
 lemma exists_mulVec_eq_single_det Z : ∃ y, Z *ᵥ y = Pi.single 𝔰.top (Z.det : A) ∧ y 𝔰.top =

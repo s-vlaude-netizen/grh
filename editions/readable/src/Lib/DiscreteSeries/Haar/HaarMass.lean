@@ -15,7 +15,7 @@ variable {n} [Fintype.{0} n]
 
 Known result: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume
 growth. -/
-instance isProbabilityMeasure_haarU : @IsProbabilityMeasure (U (1 : Matrix n n ℂ)) _ volume := ⟨by
+instance isProbabilityMeasure_invariantMeasureU : @IsProbabilityMeasure (U (1 : Matrix n n ℂ)) _ volume := ⟨by
   simp [← lintegral_one, ↓lintegral_eq_cayleyChart]
   induction' hk : card n with k ih generalizing n
   rw [card_eq_zero_iff] at hk; simpa [volU] using! pi_empty_univ _
@@ -27,4 +27,4 @@ instance :
   @IsProbabilityMeasure (U (@signMatrix n 1)) _ volume := by rw! [signMatrix_one]; infer_instance
 
 instance {J} [@IsHermInvolution n _ J] : (@volume (U J) _).IsMulRightInvariant :=
-  ⟨(measurePreserving_haarU 1 · 1 (.mulRight _) |>.2)⟩
+  ⟨(measurePreserving_invariantMeasureU 1 · 1 (.mulRight _) |>.2)⟩

@@ -24,17 +24,17 @@ include hM
 omit [Fintype a] in
 /-- Let 0 ≠ M ∈ 𝔐, the modulus at the places `O.chosenPlace`, `HasColumnsBelow` n l κ, g⁻¹·inc
 f = inc f·h⁻¹, and ϖ·(f-columns of `L.reducedInverse`)·K vanish off columns S for some
-K ∈ GL_l(O/𝔐²). Then ‖S_κ(f-columns of (gγ_L)⁻¹)ιv‖ ≤ |M|_p^{−ν}·`weylGauge`(h, v),
+K ∈ GL_l(O/𝔐²). Then ‖S_κ(f-columns of (gγ_L)⁻¹)ιv‖ ≤ |M|_p^{−ν}·`highestWeightRepGauge`(h, v),
 ν = |S|∑_τ∑_{i<|l|} κ(τ, i). -/
-lemma norm_schur_inv_cols_le_weylGauge (L : DividedLattice O) {κ h v g S} {f : l → n} (hl :
+lemma norm_schur_inv_cols_le_highestWeightRepGauge (L : DividedLattice O) {κ h v g S} {f : l → n} (hl :
   HasColumnsBelow n l κ) (hS : ∃ K : GL l O.chosenModulusSq.ResRing, ∀ i,
   ∀ j ∉ S, V.genResidue * (L.reducedInverse.submatrix id f * K.1) i j = 0) (e :
   g⁻¹.1.1.submatrix id f = inclMatrix _ f * h⁻¹.1.1) : ‖schur κ (fun τ ↦
   ((g * L.γ)⁻¹.1.1.submatrix id f).map (adeleExtension (weightEmbedding ιₚ τ))) *ᵥ
-  ιₚ ∘ v‖ ≤ ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ, #S * (range (card l)).sum (κ τ)) * weylGauge κ 0 h v := by
+  ιₚ ∘ v‖ ≤ ‖(M : ℂ_[p])‖⁻¹ ^ (∑ τ, #S * (range (card l)).sum (κ τ)) * highestWeightRepGauge κ 0 h v := by
   let ⟨k, _⟩ := reductionK₀_surjective.exists.1 hS
-  obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.1 h; rw [weylGauge_mul h (Kf_le_localLevel k⁻¹.2)]
-  simp_all [weylGauge, weylRep, ← Matrix.mul_assoc, mul_inclMatrix, submatrix_mul (e₂ := id)]
+  obtain ⟨h, rfl⟩ := mul_right_surjective k⁻¹.1 h; rw [highestWeightRepGauge_mul h (Kf_le_localLevel k⁻¹.2)]
+  simp_all [highestWeightRepGauge, highestWeightRep, ← Matrix.mul_assoc, mul_inclMatrix, submatrix_mul (e₂ := id)]
   grw [← norm_mulVec_le (M := schur κ fun _ ↦ diagonal (S.piecewise M⁻¹ 1)), ←
     norm_schur_mulVec_le hl.1 fun τ i j ↦ norm_adeleExtension_le_one (weightEmbedding ιₚ τ)
     (reduction_levelModulus_eq_zero_iff.1 (?_ : (O.levelModulus 1 false).reduction ((∑ c,
@@ -53,16 +53,16 @@ lemma norm_schur_inv_cols_le_weylGauge (L : DividedLattice O) {κ h v g S} {f : 
 /-- Let L be glued for s and M ≠ 0 an integer in the ideal of the chosen places. The p-adic
 gauge of y·η at (h₁, h₂)γ is at most |M|_p^(−loss) times the gauges of y at h₁ and of η̄ at
 h₂, the latter for the conjugate embedding. -/
-lemma weylGauge_cartanProduct_le {s L} (H : V.IsGlued s L) h y η :
-  weylGauge O.κ O.detExp (U.block V.ε h * L.γ) (cartanProduct V.ε 1 y η) ≤ ‖(M : ℂ_[p])‖⁻¹ ^
-  V.loss * (weylGauge _ 0 h.1 y * weylGauge (ι := ⟨ιₚ.comp conj⟩) _ 0 h.2 (star η)) := by
-  unfold loss weylGauge; grw (transparency := default) [sum_add_distrib, pow_add, mul_mul_mul_comm,
-    map_cartanProduct, (by aesop : ιₚ ∘ η = ιₚ.comp conj ∘ star η), weylRep_cartanProduct,
+lemma highestWeightRepGauge_cartanProduct_le {s L} (H : V.IsGlued s L) h y η :
+  highestWeightRepGauge O.κ O.detExp (U.block V.ε h * L.γ) (cartanProduct V.ε 1 y η) ≤ ‖(M : ℂ_[p])‖⁻¹ ^
+  V.loss * (highestWeightRepGauge _ 0 h.1 y * highestWeightRepGauge (ι := ⟨ιₚ.comp conj⟩) _ 0 h.2 (star η)) := by
+  unfold loss highestWeightRepGauge; grw (transparency := default) [sum_add_distrib, pow_add, mul_mul_mul_comm,
+    map_cartanProduct, (by aesop : ιₚ ∘ η = ιₚ.comp conj ∘ star η), highestWeightRep_cartanProduct,
     @norm_mulVec_le, one_mul]
   apply norm_mul_le_of_le <;> apply (pi_norm_comp_le (_ *ᵥ _) _).trans
-  apply V.norm_schur_inv_cols_le_weylGauge hM L _ H.exists_cols_eq_zero
+  apply V.norm_schur_inv_cols_le_highestWeightRepGauge hM L _ H.exists_cols_eq_zero
   any_goals
-    convert! ← V.norm_schur_inv_cols_le_weylGauge (ι :=
+    convert! ← V.norm_schur_inv_cols_le_highestWeightRepGauge (ι :=
       ⟨ιₚ.comp conj⟩) hM L ..; rw [U.inv_val_eq_conjTranspose]; ext
     apply (adeleExtension_star ..).trans congr(adeleExtension $(RingHom.ext _) _)
   all_goals simp [reindex_equiv V.ε, entrywise, inclMatrix, V.low, HasColumnsBelow,

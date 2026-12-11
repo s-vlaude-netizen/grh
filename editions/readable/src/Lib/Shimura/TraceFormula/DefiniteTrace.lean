@@ -16,7 +16,7 @@ open Set Submodule
 attribute [local simp] eigenReflection subset_def countTerm_mk ratConj mul_assoc
 /-- The action of the Hecke algebra of level K(𝔑) on `definiteForms` by right translation. -/
 def definiteForms.rep := Representation.subrepresentation
-  ((rightRegular ..).asAlgebraHom.comp (heckeAlgebra n ℂ 𝔑).val).toMonoidHom (definiteForms 𝔑 ξ)
+  ((rightRegular ..).asAlgebraHom.comp (doubleCosetAlgebra n ℂ 𝔑).val).toMonoidHom (definiteForms 𝔑 ξ)
   fun a φ h ↦ ⟨(comap ((rightRegular ..).asAlgebraHom.toLinearMap.flip φ) (_ ⊓ _)).span_le.2
   (by simp_all [↓image_subset_iff, isSignedFrame_mul_iff 1, GUPlus]) a.2.1, a.2.2 h.2⟩
 

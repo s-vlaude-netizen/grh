@@ -18,7 +18,7 @@ lemma IsPotCrys.isCrystalline_of_inertia_fixes {p} [ThePrime p] {Γ R T} [Group 
   linearFrob ρ s 0 = 1) : IsCrystalline ρ := eq_top_mono (span_le.2 fun y a ↦ by
   let ⟨V, W⟩ := is_nonarchimedean _ (nhds_one_le_map_nearOne Γ (Filter.image_mem_map a))
   let U := id (OpenSubgroup.mk (inertiaGroup _ (intQpBar p) ⊔ V.1) (isOpen_mono le_sup_right V.2))
-  choose c hf _ hE _ using Lift.exists_kummer_chart _ (𝒥 := ⟨_, ⟨U.1.range_subtype ▸ U.2⟩⟩)
+  choose c hf _ hE _ using Lift.exists_rootTower_chart _ (𝒥 := ⟨_, ⟨U.1.range_subtype ▸ U.2⟩⟩)
   refine (span_subset_span ..) (mem_span_fixed (L := (isField_of_isIntegral_of_isField' (S :=
     integralClosure ℚ_[p] Bcris) (Field.toIsField ℚ_[p])).toField) 𝒥.toGp (.tprod (actionRep _ Bcris
     toGp) (overZp _)) (fun _ _ _ ↦ tensorAction_smul ..) (fun g m ↦ ?_) fun s n ↦

@@ -44,18 +44,18 @@ variable [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] {A : ClosurePlace} (h :
 
 include h
 
-/-- For A over w and an embedding of Ω in ℚ̄_p inducing A, f = `localArtin` satisfies χ(f
+/-- For A over w and an embedding of Ω in ℚ̄_p inducing A, f = `localReciprocity` satisfies χ(f
 x) = −inv(χ, x): on K_w^× for the invariant of K_w, and on K^× for the invariant of the
 decomposition field of A. -/
-lemma isLocalArtin_localArtin {p} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)] {j}
-    (F : IsCompletionEmb w p Γ A j) : let f := localArtin Γ A w
-  IsLocalArtin _ (LocField w) (intQpBar p) f ∧
-    IsLocalArtin _ (fixedFieldOf (decompGroup Γ A)) A (f.comp (map (algebraMap K _).1)) := by
+lemma isLocalReciprocity_localReciprocity {p} [Fact p.Prime] [Algebra (LocField w) (PadicAlgCl p)] {j}
+    (F : IsCompletionEmb w p Γ A j) : let f := localReciprocity Γ A w
+  IsLocalReciprocity _ (LocField w) (intQpBar p) f ∧
+    IsLocalReciprocity _ (fixedFieldOf (decompGroup Γ A)) A (f.comp (map (algebraMap K _).1)) := by
   obtain ⟨⟨L⟩, ⟨f, e⟩, π, hπ, u⟩ := h.decompGroup_spec Γ, exists_hom_abelianLift_eq (((-cyclicClass
     _).compr₂ (AddEquiv.ofBijective _ F.classOfInv_bijective).symm.toAddMonoidHom).flip.comp
     (DiscreteUnits.ofBase (K := LocField w) ..)), h.exists_uniformiser Γ
-  suffices _ from have G := @epsilon_spec _ (IsLocalArtin _ _ A <| .comp · _) ⟨f, this⟩
-    ⟨by simp [IsLocalArtin, e, (continuous_hom_locField_units (localArtin ..)).ext_on
+  suffices _ from have G := @epsilon_spec _ (IsLocalReciprocity _ _ A <| .comp · _) ⟨f, this⟩
+    ⟨by simp [IsLocalReciprocity, e, (continuous_hom_locField_units (localReciprocity ..)).ext_on
       ((w.denseRange_algebraMap K).preimage isOpenMap_val) (continuous_hom_locField_units f) fun y
       ⟨x, e⟩ ↦ abelianization_ext (L.isClassOfInv_classOfInv.1 <| by
       erw [← ext (u := .map _ (mk0 x (by grind [ne_zero]))) e, G ·, this])], G⟩
@@ -73,13 +73,13 @@ K_w.
 
 Known result: Local class field theory: invariant of the Brauer group, Artin map, norms, tame
 symbol. -/
-lemma localArtin_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Field k]
+lemma localReciprocity_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Field k]
   [EmbeddedNumberField k] [MulSemiringAction Γ' Ω] [IsProGalois Γ' k Ω] [Algebra k K] (ψ : Γ →* Γ')
   (j : Ω →+* Ω := 1) (hψ : ∀ g x, j (ψ g • x) = g • j x := by tauto) (hj : ∀ x, j (algebraMap k Ω
-  x) = algebraMap K Ω (algebraMap k K x) := by simp) : (∀ {y} {g : decompGroup Γ A}, localArtin Γ A
-  w y = g → localArtin Γ' (A.comap j) _ (localNorm k w y) = (⟨_, decompGroup.map hψ g.2⟩ :
+  x) = algebraMap K Ω (algebraMap k K x) := by simp) : (∀ {y} {g : decompGroup Γ A}, localReciprocity Γ A
+  w y = g → localReciprocity Γ' (A.comap j) _ (localNorm k w y) = (⟨_, decompGroup.map hψ g.2⟩ :
   decompGroup ..)) ∧ ∀ {χ x}, (∀ g' : decompGroup Γ' (A.comap j), χ.1 g' = 0 ↔ ∃ g : decompGroup Γ
-  A, ψ g = g') → abelianLift χ (localArtin Γ' _ _ x) = 1 → ∃ y, localNorm k w y = x := by
+  A, ψ g = g') → abelianLift χ (localReciprocity Γ' _ _ x) = 1 → ∃ y, localNorm k w y = x := by
   set u := w.below k
   algebraize [locMap _ (refl u), evalAt u, (locMap _ rfl).comp (evalAt u)]
   let π := (⟨evalAt w, by aesop⟩ : _ →ₐ[𝔸f k] _).toLinearMap.liftBaseChange (LocField u)
@@ -101,7 +101,8 @@ lemma localArtin_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Fi
     by simp_all [F.map_algebraMap, ← locMap_algebraMap]; tauto⟩
   obtain ⟨_, ⟨φ, hφ⟩, E, -⟩ := f.2.1, exists_galois_restrict _ (G :=
     f.2.1) (decompGroup Γ A) (.id _) fun g _ ↦ smul_algebraMap g (_ : LocField w),
-    isLocalArtin_localArtin (by simp [hj ·, ← h _, u, val_comap_lt_one]) f
+    isLocalReciprocity_localReciprocity (by
+                                simp [hj ·, ← h _, u, val_comap_lt_one]) f
   have o := Fact.mk (φ.coe_range ▸ (isOpenEmbedding_galois_restrict _ hφ).2)
   have := of_fixingSubgroup_eq (isClosedEmbedding_galois_restrict _ hφ).2.1.symm
   simp_rw [fun g : decompGroup Γ A ↦ show ψ g = φ g from (IsGaloisGroup.faithful k).1 fun _ ↦
@@ -117,82 +118,86 @@ lemma localArtin_adeleNorm {Γ' k : Type} [Group Γ'] [TopologicalSpace Γ'] [Fi
     ← F.isClassOfInv_classOfInv.1.eq_iff, map_neg, ← (b ▸ f.pairMapH2_classOfInv φ (.id _) rfl hφ
     ⟨P, by simp [*]⟩ q :), (Quot.ind (by bound) : ∀ x y, (unitsModule _).resH2 _ x = y →
     pairMapH2 φ _ _ x = pairMapH2 ⟨φ.rangeRestrict, φ.2.subtype_mk _⟩ .id _ y) _ _ (s _),
-    ← (h.isLocalArtin_localArtin F).1 (comap φ _), hy]; bound
+    ← (h.isLocalReciprocity_localReciprocity F).1 (comap φ _), hy]; bound
 
 /-- For A lying over w, the local Artin map from K_w^× to the abelianised decomposition group of A
 has dense image. -/
-lemma denseRange_localArtin :
-  DenseRange (localArtin Γ A w) := have ⟨p, _, _, _, ⟨F⟩⟩ := h.exists_isCompletionEmb Γ
+lemma denseRange_localReciprocity :
+  DenseRange (localReciprocity Γ A w) := have ⟨p, _, _, _, ⟨F⟩⟩ := h.exists_isCompletionEmb Γ
   Quot.ind (mem_of_forall_abelianLift (MonoidHom.range _).isClosed_topologicalClosure _ fun χ H ↦
     char_eq_zero_of_cyclicClass_eq_zero
-    (by simpa [H _ (subset_closure ⟨_, rfl⟩)] using (h.isLocalArtin_localArtin F).1 χ) ·)
+    (by simpa [H _ (subset_closure ⟨_, rfl⟩)] using (h.isLocalReciprocity_localReciprocity F).1 χ) ·)
 variable {x}
 /-- For A lying over w and a uniformiser x of K_w, the local Artin symbol of x is the class of s⁻¹
 for some arithmetic Frobenius s in the decomposition group of A. -/
-lemma exists_frob_inv_eq_localArtin (hx : v x.1 = exp (-1)) : ∃ s : decompGroup Γ A, IsFrob A
-  w.q s.1 ∧ localArtin Γ A w x = s⁻¹ := (h.exists_isCompletionEmb Γ).elim fun _ ⟨_, _, _, ⟨F⟩⟩ ↦
-  ((h.isLocalArtin_localArtin F).1.exists_frob_of_isUniformiser (F.isUniformiser_iff.2 hx)).imp
+lemma exists_frob_inv_eq_localReciprocity (hx : v x.1 = exp (-1)) : ∃ s : decompGroup Γ A, IsFrob A
+  w.q s.1 ∧ localReciprocity Γ A w x = s⁻¹ := (h.exists_isCompletionEmb Γ).elim fun _ ⟨_, _, _, ⟨F⟩⟩ ↦
+  ((h.isLocalReciprocity_localReciprocity F).1.exists_frob_of_isUniformiser (F.isUniformiser_iff.2 hx)).imp
   fun _ ↦ .imp_left (F.residueCard_eq ▸ F.comap_eq ▸ ·.map F.equivariant)
 /-- The local Artin map sends units into inertia: for A over w and a unit x of K_w, the Artin image
 of x is the class of an element of the inertia group of A. -/
-lemma exists_inertia_eq_localArtin (hx : v x.1 = 1) : ∃ s : decompGroup Γ A, ↑s ∈ inertiaGroup Γ
-  A ∧ localArtin Γ A w x = s := (h.exists_frob_inv_eq_localArtin (v_uniformizer w)).rec fun φ H ↦
-  (h.exists_frob_inv_eq_localArtin (x := x * uniformizer w) (by simpa)).imp'
+lemma exists_inertia_eq_localReciprocity (hx : v x.1 = 1) : ∃ s : decompGroup Γ A, ↑s ∈ inertiaGroup Γ
+  A ∧ localReciprocity Γ A w x = s := (h.exists_frob_inv_eq_localReciprocity (v_uniformizer w)).rec fun φ H ↦
+  (h.exists_frob_inv_eq_localReciprocity (x := x * uniformizer w) (by
+                                                                simpa)).imp'
   (·⁻¹ * φ) (by simp_all [← eq_div_iff_mul_eq', IsFrob.inv_mul _ H.1])
 
 /-- For A lying over w, if s in the decomposition group acts on residues as the (N w)^n-th
 power, n ≥ 0, then its class is the local Artin symbol of some x ∈ K_w^× of order −n. -/
-lemma exists_localArtin_eq {q g} (hs : IsFrob A q g⁻¹) (n : ℕ) (e : q = w.q ^ n := by simp) : ∃ x,
-    v x.1 = exp (-↑n) ∧ localArtin Γ A w x = ⟦⟨g, inv_mem_iff.1 hs.1⟩⟧ := by
+lemma exists_localReciprocity_eq {q g} (hs : IsFrob A q g⁻¹) (n : ℕ) (e : q = w.q ^ n := by
+                                                                                      simp) : ∃ x,
+    v x.1 = exp (-↑n) ∧ localReciprocity Γ A w x = ⟦⟨g, inv_mem_iff.1 hs.1⟩⟧ := by
   obtain ⟨⟨_, ⟨q⟩⟩, φ, hφ, H⟩ := h.decompGroup_spec Γ,
-    h.exists_frob_inv_eq_localArtin (Γ := Γ) (v_uniformizer w)
+    h.exists_frob_inv_eq_localReciprocity (Γ := Γ) (v_uniformizer w)
   exact (mem_of_forall_abelianLift (H := .map _ (.map _ _)) ((isCompact_idelesUnitOff_empty.image
     (by fun_prop)).image (continuous_hom_locField_units _)).isClosed ⟦⟨_, inv_mem hs.1⟩ * φ ^ n⟧
     fun χ hχ ↦ have ⟨ψ, ⟨hψ, k⟩, _⟩ := existsUnique_unramified_char (q ▸ hφ) _
-    (h.denseRange_localArtin.eq fun x ↦ (mul_mem_cancel_right (zpow_mem (by simpa [H] :
+    (h.denseRange_localReciprocity.eq fun x ↦ (mul_mem_cancel_right (zpow_mem (by
+                                                                            simpa [H] :
       uniformizer w ∈ ((abelianLift ψ).eqLocus _).comap _) (v x.1).log)).1
-      (.trans ((h.exists_inertia_eq_localArtin (by simp [exp_neg, -inv_exp])).rec fun t a ↦ a.2 ▸ hψ
+      (.trans ((h.exists_inertia_eq_localReciprocity (by
+                                                   simp [exp_neg, -inv_exp])).rec fun t a ↦ a.2 ▸ hψ
         t a.1) (hχ _ ⟨_,
       ⟨_, locIdele_mem_idelesUnitOff (by simp [exp_neg, -inv_exp]), ideleAt_locIdele ..⟩,
       rfl⟩).symm)) _ ▸
     hψ _ (hs.inv_mul (e ▸ hφ.pow n))).imp' (· * uniformizer w ^ n) (by aesop)
 /-- For A lying over w, if the local Artin symbol of x is the class of g in the abelianised
-decomposition group of A, then `artinAt` sends x to the class of g in the abelianisation of Γ. -/
-lemma artinAt_eq_of_localArtin_eq {g : decompGroup Γ A} (hg : localArtin Γ A w x = g) :
-  artinAt Γ w x = g := by
+decomposition group of A, then `reciprocityAt` sends x to the class of g in the abelianisation of Γ. -/
+lemma reciprocityAt_eq_of_localReciprocity_eq {g : decompGroup Γ A} (hg : localReciprocity Γ A w x = g) :
+  reciprocityAt Γ w x = g := by
   choose t e using h.exists_smul Γ w.isPlaceOver_placeOver
-  rw! [artinAt, ← e, smul_eq_comap]
+  rw! [reciprocityAt, ← e, smul_eq_comap]
   exact .trans (by exact congrArg _ (.trans (congrArg _ (Units.ext (by
     simpa [finAdeleIncl] using! congr($(adeleNorm_finAdeleIncl K K (locIdele w x)) w).symm)))
-    ((h.localArtin_adeleNorm
+    ((h.localReciprocity_adeleNorm
     (MulAut.conj t).toMonoidHom _ (by simp [mul_smul])).1 hg))) (mul_inv_cancel_comm ↑t _)
 
-lemma abelianLift_artinAt χ x : abelianLift χ (artinAt Γ w x) =
-  abelianLift (comap (subgroupIncl _) χ) (localArtin Γ A w x) :=
-  (Quot.exists_rep _).rec fun _ e ↦ (h.artinAt_eq_of_localArtin_eq e.symm).substr (e ▸ rfl)
+lemma abelianLift_reciprocityAt χ x : abelianLift χ (reciprocityAt Γ w x) =
+  abelianLift (comap (subgroupIncl _) χ) (localReciprocity Γ A w x) :=
+  (Quot.exists_rep _).rec fun _ e ↦ (h.reciprocityAt_eq_of_localReciprocity_eq e.symm).substr (e ▸ rfl)
 
-lemma abelianLift_artinAt_principal χ x : classOfInv _ (fixedFieldOf (decompGroup Γ A)) A
-  (abelianLift χ (artinAt Γ w (ideleAt w (principalIdele x)))).toAdd = -(unitsModule Γ).resH2
+lemma abelianLift_reciprocityAt_principal χ x : classOfInv _ (fixedFieldOf (decompGroup Γ A)) A
+  (abelianLift χ (reciprocityAt Γ w (ideleAt w (principalIdele x)))).toAdd = -(unitsModule Γ).resH2
   (decompGroup Γ A) (cyclicClass _ χ (DiscreteUnits.ofBase Γ Ω (.ofMul x))) :=
   (h.exists_isCompletionEmb Γ).rec fun _ ⟨_, _, _, ⟨F⟩⟩ ↦
-  h.abelianLift_artinAt χ _ ▸ (h.isLocalArtin_localArtin F).2 ..
+  h.abelianLift_reciprocityAt χ _ ▸ (h.isLocalReciprocity_localReciprocity F).2 ..
 
-lemma abelianLift_artinAt_eq_one_iff {χ x} : abelianLift χ (artinAt Γ w
+lemma abelianLift_reciprocityAt_eq_one_iff {χ x} : abelianLift χ (reciprocityAt Γ w
   (ideleAt w (principalIdele x))) = 1 ↔ (unitsModule Γ).resH2 (decompGroup Γ A) (cyclicClass _ χ
   (DiscreteUnits.ofBase Γ Ω (.ofMul x))) = 0 := (map_eq_zero_iff _ (h.decompGroup_spec
-  Γ).1.isClassOfInv_classOfInv.1).symm.trans (h.abelianLift_artinAt_principal χ x ▸ neg_eq_zero)
+  Γ).1.isClassOfInv_classOfInv.1).symm.trans (h.abelianLift_reciprocityAt_principal χ x ▸ neg_eq_zero)
 
 open Valuation
 
 attribute [-simp] _root_.valuation_intQpBar_lt_one_iff in
 /-- Tame symbol: let π ∈ K be a uniformiser at A over w, y^(N w − 1) = π, and u a unit of K_w with
 local Artin symbol s. Then for x ∈ K, u ≡ x at w iff sy/y ≡ x at A. -/
-lemma localArtin_tame_symbol {π} (hπ : IsUniformiser A π) {s : decompGroup Γ A} {u} (hu :
-  v u.1 = 1) (e : localArtin Γ A w u = s) {y} (hy : y ^ (w.q - 1) = algebraMap K Ω π) {x} :
+lemma localReciprocity_tame_symbol {π} (hπ : IsUniformiser A π) {s : decompGroup Γ A} {u} (hu :
+  v u.1 = 1) (e : localReciprocity Γ A w u = s) {y} (hy : y ^ (w.q - 1) = algebraMap K Ω π) {x} :
   v (u.1 - algebraMap K _ x) < 1 ↔ A.valuation (s.1 • y / y - algebraMap K Ω x) < 1 := by
   obtain ⟨a, p, _, b, j, ⟨F⟩⟩ := v_algebraMap_eq_valuation π ▸ h.isUniformiser_iff.1 hπ,
     h.exists_isCompletionEmb Γ
-  obtain ⟨_, hF, q, hv, rfl, d⟩ := F.2.1, (h.isLocalArtin_localArtin F).1, F.residueCard_eq,
+  obtain ⟨_, hF, q, hv, rfl, d⟩ := F.2.1, (h.isLocalReciprocity_localReciprocity F).1, F.residueCard_eq,
     map_one_sub_of_lt _ (F.residueCard_eq ▸ valuation_residueCard_lt_one), F.comap_eq,
     (isEquiv_iff_valuationSubring ..).2 F.valRingBelow_eq
   refine ((((intQpBar p).valuation.ltAddSubgroup 1).add_mem_cancel_left (x := j (s.1 • y / y) - b.2
@@ -260,15 +265,15 @@ lemma tame_inertia {P} [Monoid P] (f : Gal(Ω/K) →* P) (hf : ∀ᶠ g in nhds 
 
 /-- For A above w, there is a unit u of K_w whose local Artin image is the class of the chosen tame
 generator of inertia and whose residue generates the multiplicative group of the residue field. -/
-lemma exists_localArtin_eq_tameGenerator : ∃ u a, localArtin _ A w u = ⟦⟨_, h.tameGenerator.2.1⟩⟧ ∧
+lemma exists_localReciprocity_eq_tameGenerator : ∃ u a, localReciprocity _ A w u = ⟦⟨_, h.tameGenerator.2.1⟩⟧ ∧
   (∀ z, z ∈ zpowers ((LocInt w).unitGroupToResidueFieldUnits ⟨u, a⟩)) ∧ v u.1 = 1 := by
-  have ⟨g, hg, e⟩ := h.exists_localArtin_eq (inv_mem h.tameGenerator.2) 0
+  have ⟨g, hg, e⟩ := h.exists_localReciprocity_eq (inv_mem h.tameGenerator.2) 0
   have ⟨π, y, u, Y, p⟩ := h.exists_tameGenerator.choose_spec (w.q - 1) ?N
   use g, (mem_unitGroup_iff ..).2 hg, e, (eq_top_iff' _).1 (eq_top_of_le_card _ (by
     erw [Nat.card_zpowers, Nat.card_units, card_ResField]
     exact let r := _; Nat.le_of_dvd (orderOf_pos r) (p.2 _ ((eq_of_val_sub_lt_one ?N (by rw
         [pow_right_comm, p.1, one_pow]) (by simp [-inv_exp])
-        (inertia_pow_smul_div h.tameGenerator.2 ?N Y _ ▸ (h.localArtin_tame_symbol u
+        (inertia_pow_smul_div h.tameGenerator.2 ?N Y _ ▸ (h.localReciprocity_tame_symbol u
       (by aesop) (e ▸ map_pow ..) Y).1 (residue_eq_iff_valuation_sub_lt_one.1 (val_inj.2
       (pow_orderOf_eq_one r))))).trans (map_one _))))), hg
   simp [map_sub_eq_of_lt_right, h.valuation_q_lt_one]

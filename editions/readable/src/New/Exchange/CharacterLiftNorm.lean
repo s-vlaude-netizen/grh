@@ -75,7 +75,7 @@ lemma AuxPair.levelIndicator_support_and_normSq : let F :=
     mem_ite, ← ext_iff, funext_iff, mul_apply, inclMatrix, -elim_inl, -elim_inr]
 /-- The number [K₀ : K′ ∩ K₀] γ² (∏_{w∈Q} Nw)^{tr} / #GL_r(R), with K′ = `AuxPair.levelGroup`, γ =
 ∏_{w∈Q} #GL_r(𝔽_w), R = O_E/MQ. -/
-def AuxPair.gramFactor : ℂ := stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) ^ 2
+def AuxPair.pairingMatrixFactor : ℂ := stdLevelIndex O.levelGroup * Nat.card (O.TwistGL r) ^ 2
   * (∏ w, (O.twistPlace w).q) ^ (O.rankDiff * card r) / card (GL r (O.levelModulus 1).ResRing)
 /-- The term ρ(γ)⟨y', R(γ)y⟩ (`cosetTerm`, rank n' = r + t, character μ_j⁰ϑυ^{⌊n'/2⌋}, γ modulo
 elements integral off 𝔪𝔪̄) divided by #(O_E/𝔪)^{n'r}, for 𝔪 = MQ. -/
@@ -105,11 +105,11 @@ lemma Data.inner_auxLift y Ξ : inner ℂ (D.auxLift ϑ j y) Ξ = (D.spaceW j).p
 
 /-- For 1 ≤ j ≤ m there is A ≠ 0 such that, for every tame ϑ, θ_j^* is injective on forms of
 principal level g on W_j, and ⟨θ_j^* y', θ_j^* y⟩ = A·δ·∑_γ R_j(y', y, γ) for such forms,
-δ = `AuxPair.gramFactor`, R_j = `Data.rallisTerm`.
+δ = `AuxPair.pairingMatrixFactor`, R_j = `Data.rallisTerm`.
 
 How the norm of a theta lift depends on twists. -/
 lemma Data.auxLift_injective_and_hasSum_inner : ∃ A ≠ 0, ∀ ϑ, Injective (D.auxLift ϑ j) ∧ ∀ x y,
-  HasSum (A * (D.auxPair ϑ j).gramFactor * D.rallisTerm ϑ j _ x y ·)
+  HasSum (A * (D.auxPair ϑ j).pairingMatrixFactor * D.rallisTerm ϑ j _ x y ·)
   (inner ℂ (D.auxLift ϑ j x) (D.auxLift ϑ j y)) := by
   obtain ⟨C, hC, H⟩ := rallis_inner_product_euler (S :=
     D.spaceW j) (D.fitsParams_auxPair .one j).isEdge (by grind [card_rowIndex, card_V])
@@ -127,7 +127,7 @@ lemma Data.auxLift_injective_and_hasSum_inner : ∃ A ≠ 0, ∀ ϑ, Injective (
     y.2 · ∘ by simp [O.ker_reductionK₀_eq, levelOf, funext_iff]; tauto)
   use .of_ker _ fun y z ↦ Subtype.ext ((H y).1 (Subtype.ext (U y ▸ z ▸ map_zero _))), fun x y ↦ ?_
   rw [LevelForm.inner_eq_petersson (stdSpace ..) O.isHCParam_paramV, U, U]
-  exact (((H y).2 _).mul_left _).congr_fun fun _ ↦ by push_cast [gramFactor, c]; ring!
+  exact (((H y).2 _).mul_left _).congr_fun fun _ ↦ by push_cast [pairingMatrixFactor, c]; ring!
 
 /-- Let 1 ≤ j ≤ m, w split, w, w̄ off the chosen places above g and Q, y on W_j of eigensystem
 p, with Hecke polynomial P at w. Then θ_j^*y is spherical at w, eigenvalue ∏_{l<n−r}(1 −
@@ -206,12 +206,12 @@ lemma LValueData.inner_trivialLift_self_eq_L {k} (hM : 2 * k = card n) (hk : 1 <
   obtain ⟨o, U⟩ := ((stdSpace E Unit).isAutomorphic_const 1).mem_rapidFunctions,
     places_levelModulus (S := X.1) (c := 1) ▸ isSharp_modDatum (stdSpace
     ..) O.b (by simp) _ f (by simp_all [unramified, O]) (by simp [↓c, NeZero.ne])
-  have p := by simpa [heckeCoeff, Set.indicator, cpow_neg, ← HeckeChar.atUnif.eq_1] using
+  have p := by simpa [heckeCoeff, Set.indicator, cpow_neg, ← IdeleClassChar.atUnif.eq_1] using
     (hasProd_eulerProd (X.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le (S := D)) B).div₀
                  (hasProd_eulerProd A B) (by simp [eulerProd_eq_exp, *])
   obtain ⟨⟨i, P⟩, F⟩ := inner_product_formula (hM ▸ by simpa) O.a O.b (U.clean (O.harmonicPoly
     (highestVector _ O.paramV))) o o, (fockPairing_toPoly_toPoly (conj ∘ highestVector O.κ _)
-    _).trans (congrArg _ (gramForm_highestVector_self (O.isHCParam_paramV ·|>.1)))
+    _).trans (congrArg _ (pairingMatrixForm_highestVector_self (O.isHCParam_paramV ·|>.1)))
   let T R := S ∪ R.image star ∪ R
   have Q := tendsto_nhds_unique_of_frequently_eq (.mul p (tendsto_partialIntegral D i))
     tendsto_const_nhds (Filter.frequently_atTop.2 fun R ↦ ⟨T R, le_sup_right, R.induction (by
@@ -239,7 +239,7 @@ lemma LValueData.inner_trivialLift_self_eq_L {k} (hM : 2 * k = card n) (hk : 1 <
     realPairWeil_schurCoeffPoly X.isLiftWeight, D, X.card_GL_levelModulus Unit,
     X.card_levelModulus_resRing, Nat.card_pi, X.apart.2, petersson, mul_assoc, ← pow_mul',
     realInner_polyVector, ↓relIndex_levelOf,
-    index_pi_univ, auxLevel, HeckeChar.atUnif, mul_pow, realZetaCoeff_factor_mul,
+    index_pi_univ, auxLevel, IdeleClassChar.atUnif, mul_pow, realZetaCoeff_factor_mul,
     harmonicPoly_eq_schurCoeffPoly, modDatum, heckeCoeff, G, Nat.card_units,
     Nat.card_congr (Units.mapEquiv (@uniqueRingEquiv Unit (ResField _) ..).toMulEquiv).1] at P Q F ⊢
   simp (disch := simp) only [F, P, ← geom_sum_mul, ← one_div, one_sub_div, prod_mul_distrib,

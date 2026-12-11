@@ -72,7 +72,7 @@ lemma isOpen_openOrbit_and_lintegral_le ε' : IsOpen {g : USign ε' | ↑g ∈ o
         A.hasFDerivAt).const_mul _).congr_of_eventuallyEq
   refine (fun O ↦ ⟨O, fun F hB ↦ have S := measurable_cayleyChart O.measurableSet; ?_⟩)
     (.preimage_of_continuous (isOpen_iff_mem_nhds.2 (E · · |>.1)))
-  have ⟨t, h⟩ := (Haar.lintegral_chart_rotate_le (.refl ..) (.id _) (Φ :=
+  have ⟨t, h⟩ := (InvariantMeasure.lintegral_chart_rotate_le (.refl ..) (.id _) (Φ :=
     (Φ <| cayleyChart (signMatrix ε') ·)) (S.inter (by measurability)) (fun _ ⟨p, u⟩ _ ⟨q, v⟩ _ ↦
     cayleyChart_injOn u v ((P _ p).inv.unitary_eq_of_mul_eq ho ε' (P _
     q).inv (by simp_all [IsBorelMatrix.inv_apply_diag ho]))) fun y ⟨p,
@@ -90,7 +90,7 @@ lemma isOpen_openOrbit_and_lintegral_le ε' : IsOpen {g : USign ε' | ↑g ∈ o
 /-- Let o be injective, F continuous on GL_n(ℂ) with F(yb) = |∏ b_ii^{r_i}|²F(y) for o-triangular b,
 r_i = #{j : o_j<o_i} − #{j : o_i<o_j}. Then F is integrable on G = U(diag ε), and ∫_G F is ∫_{U(n)}
 F minus the part outside `openOrbit ε o`. -/
-lemma integral_haar_eq_integral_openOrbit {F : _ → ℂ} (hB : ∀ (y : GL n ℂ) b, IsBorelMatrix o b →
+lemma integral_invariantMeasure_eq_integral_openOrbit {F : _ → ℂ} (hB : ∀ (y : GL n ℂ) b, IsBorelMatrix o b →
   F (y * b) = ‖diagChar (twoRho o ⊤)
   b‖ ^ 2 * F y) (c : Continuous (F · : GL n ℂ → ℂ)) : Integrable (F · : USign ε → ℂ) ∧ ∫ g :
   USign ε, F g = (∫ k : USign 1, F k.1.1) - ∫ k in {k : USign 1 | k.1.1 ∈ openOrbit ε o}ᶜ, F k := by
@@ -113,7 +113,7 @@ open Nat Orbital AddCircle HCParam
 /-- Weyl's dimension formula for U(n): for a parameter l = 2λ and Λ = λ−ρ, (∏_{i<n} i!) /
 ∫_{U(n)} |m_Λ(k)|² dk = ∏_{λ_j<λ_i} (λ_i−λ_j), for Haar measure of mass one. -/
 lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasGap h) :
-  l.lowestKType.kTypeNormSq⁻¹ = weylDimensionPoly l := by
+  l.lowestKType.kTypeNormSq⁻¹ = highestWeightRepDimensionPoly l := by
   have L (a : HCParam 1) := tendsto_finsetProd ⊤ fun i _ ↦ tendsto_finsetProd {j | l j < l i} fun j
     _ ↦ ((hasDerivAt_fourier 1 (a i) 0).sub (hasDerivAt_fourier 1 (a j) 0)).tendsto_slope_zero
   have E (t : ℝ) := ((weyl_character_kTypeChar hg.1 hg.isKDominant_lowestKType).2 (@toCircle 1 t ^
@@ -125,7 +125,8 @@ lemma weyl_dimension_formula {n} [Fintype n] {l : @HCParam n 1} {h} (hg : l.HasG
     ).congr ((mul_assoc ..).trans <| congrArg _ <| E ·)) (L _), fun a ↦ congr(($(two_mul_lowestKType
     hg a) : ℂ) + $(card_lt_add_card_gt_add_one hg.1 a)), exists_equiv_fin_lt_iff hg.1
   simp [kTypeChar, diagTorus, prod_eq_zero_iff, mul_assoc, lowerCount, twoRho] at t k
-  rw [weylDimensionPoly, eq_div_iff (by positivity), ← ofReal_inj, mul_comm]; push_cast
+  rw [highestWeightRepDimensionPoly, eq_div_iff (by
+                                        positivity), ← ofReal_inj, mul_comm]; push_cast
   convert t <;> try grind
   simp_rw [← map_univ_equiv e, filter_map, prod_map, prod_range, ← descFactorial_self,
     descFactorial_eq_prod_range, ← prod_range_natCast_sub]

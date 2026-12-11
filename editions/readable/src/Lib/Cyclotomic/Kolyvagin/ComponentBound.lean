@@ -230,7 +230,7 @@ at B above a prime q ≡ 1 mod Nm, a ≡ 1 mod N prime to l, y in K^×. Suppose 
 lq, x kills the decomposition group or y/r^m is a unit for some r fixed by inertia over K.
 Then the ord_B(σ_u y) are integers and ∑_u ord_B(σ_u y)u^eψ(u) kills 2(a^e−1)x(φ), where σ_u
 raises ζ_{Nm} to the power u ∈ (ℤ/Nm)^×. -/
-lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0) {y} (hy : ∀ g :
+lemma reciprocity_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0) {y} (hy : ∀ g :
   cycloGalGroup (N * m), galUnitsRep g y = y) (H : ∀ A, A.valuation (l : Ω) = 1 → A.valuation
   q = 1 → (∃ r, A.valuation (y - m • r).toMul = 1 ∧ ∀ i ∈ inertiaGroup (cycloGalGroup (N * m)) A,
   galUnitsRep i r = r) ∨ ∀ g ∈ decompGroup _ A, x g = 0) {s : _ → _} (hs : ∀ u,
@@ -257,7 +257,7 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
   simpa [sum_smul, χ, (· ∘ ·), ↓cocycle_conj_eq_smul Y, cycPowDirichlet_smul_eq_self (D hφ.1),
     smul_comm d, *, ← zsmul_eq_mul, cycPowDirichlet_smul zmod_eq_natCast_val (hM _)] using
     sum_ord_smul_frob_eq_zero (by
-    ext; simp [χ, ← map_nsmul, smul_comm, *]) (char_artinMap_principalIdele_eq_one χ y fun c h ↦ by
+    ext; simp [χ, ← map_nsmul, smul_comm, *]) (char_reciprocityMap_principalIdele_eq_one χ y fun c h ↦ by
     simpa [χ, d, *, two_mul, add_smul,
       cycPowDirichlet_smul_eq_self c.2] using congr(lam ((_ : O) • x (c *
     $h.mul_self)))) (fun u t e ↦ (IsPlaceOver.exists_smul G (hw t) (e ▸ hw u)).rec fun _ a ↦ by
@@ -267,7 +267,7 @@ lemma artin_law_component (hq' : q ≡ 1 [MOD N * m]) (hM : ∀ g, m • x g = 0
     (eq_of_le_of_not_lt (by simp) (R _ · |>.exists_smul Gal(Ω/ℚ) (R B hB) |>.rec fun _ e ↦ k ⟨_, (hw
     _).unique (by simpa [← e, smul_smul] using! t.isPlaceOver_placeOver.smul (⟨_,
     (eq_iff _).1 (hs _).symm⟩ : G))⟩)) |>.symm.imp_left (by aesop)) .inl).imp
-    ((t.isPlaceOver_placeOver.artinAt_trivial_iff_decompGroup_le χ).2 · _) (⟨·,
+    ((t.isPlaceOver_placeOver.reciprocityAt_trivial_iff_decompGroup_le χ).2 · _) (⟨·,
     U t.isPlaceOver_placeOver.isPlaceOver_below⟩)
 
 include ha h1 hB hφ hx in
@@ -294,7 +294,7 @@ lemma reciprocity_mod_ell (hN : IsUnit ((N * l).totient : O)) (hq' : q ≡ 1 [MO
     galUnitsRep g r - r from hilbert90_unitsRep ⟨_,
     (hκ.1.comp _).continuous.comp continuous_subtype_val, fun g _ ↦ by erw [cycCharMod_eq_one_iff.1
     g.2] <;> simp [mul_smul, ← map_nsmul, hK, hκ.2.1, cycPowDirichlet_smul_eq_self g.2]⟩)
-  choose m hm R using fun i ↦ artin_law_component ha h1 hB hφ hx hq' (congrFun hM) (y :=
+  choose m hm R using fun i ↦ reciprocity_law_component ha h1 hB hφ hx hq' (congrFun hM) (y :=
     l • r i) (by simp [hK, ← add_eq_of_eq_sub (hr ..), ← map_nsmul]) (fun A a b ↦
     (H A b).imp_left (⟨r i, by simp, fun g c ↦ by simp [← sub_eq_zero, ← hr,
     hκ.2.2 g ⟨A, ⟨cycCharMod_eq_one_of_dvd ⟨_, rfl⟩ g.2, a, c⟩, ·⟩]⟩)) hs
@@ -372,7 +372,8 @@ lemma nsmul_component_eq_zero {z} (hz : z ∈ component l e ψ ν) : (4 * X * X)
   have hJ := ((exists_jacobi_family D a).choose_spec P (x := ofZMod (N * l ^ ν) ·) (by
     simp [↓natCast_self, ← map_nsmul]))
   obtain ⟨⟨⟩, ⟨⟩⟩ :=
-    artin_law_component r t D F hz P (by simp) (by simpa using ((hJ 1).2.1 · 1)) (fun _ _ _ ↦
+    reciprocity_law_component r t D F hz P (by
+                                         simp) (by simpa using ((hJ 1).2.1 · 1)) (fun _ _ _ ↦
     .inl ⟨0, by simp [*]⟩) (surjInv_eq (cycCharMod_surjective _)), sum_floorDiff_dvd h hc he ν t r
   cases a <;> simp_all [(hJ 1).2.1 _ _ zmod_eq_natCast_val, surjInv_eq, ← map_nsmul,
     Algebra.smul_def, map_ofNat]; grind

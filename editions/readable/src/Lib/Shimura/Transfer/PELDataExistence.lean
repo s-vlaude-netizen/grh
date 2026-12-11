@@ -46,7 +46,7 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
   J →* ℂ) (hχ : ∀ g, conjAtSplit w g ∈ levelGU (Fin a) 𝔑 → ∃ h, χ ⟨g, h⟩ = 1) (hw :
   𝔑 ∉ (star w.1).1) t (cz : ∀ g, Commute g z)
   (o : z * conjAtSplit w t ∈ GUPlus E _) : let r (j : J) := conjAtSplit w j * (z * conjAtSplit w t)
-  ∃ b : heckeAlgebra _ ℂ 𝔑, b.1 ∈ spanOn ℂ (range r) ∧
+  ∃ b : doubleCosetAlgebra _ ℂ 𝔑, b.1 ∈ spanOn ℂ (range r) ∧
     b.1 ∈ fixedToEigen (levelGU _ 𝔑) (conjAtSplit w) J χ ∧ ∀ {x} T y,
     (∀ j, T (π (conjAtSplit w (↑j * t)) x) = χ j • y) → (T * π z⁻¹) (π.asAlgebraHom b x) = y := by
   intro r; simp_rw [Subtype.exists, bex_def]; have n j : χ j ≠ 0 := (χ.toHomUnits j).ne_zero
@@ -54,7 +54,7 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
   let U := (L ⊓ L.comap (MulAut.conj t⁻¹) (IsTopologicalGroup.continuous_conj _)).subgroupOf J
   have := U.fintypeOfIndexNeZero ((isCompact_Kw _).relIndex_ne_zero
     (L ⊓ _).2 ∘ relIndex_eq_zero_of_le_right c); let f j := (χ j * this.card)⁻¹
-  refine ⟨∑ q : _ ⧸ U, f q.out • .single (r q.out) 1, (fun H ↦ .symm ⟨H, mem_heckeAlgebra hw H.1
+  refine ⟨∑ q : _ ⧸ U, f q.out • .single (r q.out) 1, (fun H ↦ .symm ⟨H, mem_doubleCosetAlgebra hw H.1
     (fun | _, ⟨j, rfl⟩ => ⟨mul_mem ⟨by simp, (conjAtSplit_mem_intGL_iff.2 (c j.2)).isIntMatrix_inv⟩
     o, by simp_all [r]⟩) fun _ _ _ _ _ x l ↦ ((hχ _ l.2).2 ▸ H.2.1 x _ :)⟩) ⟨sum_smul_mem _ _ (by
     aesop (add simp spanOn)),
@@ -67,7 +67,7 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
 w₁, cφ = φ. For some Hecke element b and all m ≥ 1: (bc)^m φ ≠ 0, (bc)^m is regular, and sends
 K(𝔑)-fixed vectors to χ-eigenvectors of J at w₀. -/
 lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpace π (levelGU (Fin a) 𝔑)) :
-  IsTestVector 𝔑 π φ _ w₁ χ → ∀ {c : heckeAlgebra _ ℂ 𝔑}, c.1 ∈ spanOn ℂ (GU E _ ⊓ (dualComponent
+  IsTestVector 𝔑 π φ _ w₁ χ → ∀ {c : doubleCosetAlgebra _ ℂ 𝔑}, c.1 ∈ spanOn ℂ (GU E _ ⊓ (dualComponent
   w₁).ker).carrier → π.asAlgebraHom c φ = φ → ∃ b, ∀ m, π.asAlgebraHom ((b * c) ^ m).1
   φ ≠ 0 ∧ let f := (b * c) ^ (m + 1); IsRegularHecke f ∧ ↑f ∈ fixedToEigen (levelGU _ 𝔑)
     (conjAtSplit w₀) J χ := fun ⟨⟨h, n₀, n₁, hw₁'⟩, ⟨hK, hJ⟩, _, M, h₁, h₃, h₄⟩ c hc hv ↦ by
@@ -78,7 +78,7 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
     ⟨hK hg, smul_left_injective _ h₁ ((h₃ _).symm.trans (h₂ ⟨_, hg⟩))⟩) n₀ 1 .one_right (by simp)
   obtain ⟨b₁, u₁, a₁⟩ := exists_local_hecke_element π (z :=
     (.scalar _ (principalIdele (.mk0 N (mod_cast n))))⁻¹) (sep_subset ..) 1 (by simpa) hw₁' _
-    (by simp [commute_scalar_GL]) ⟨mul_mem ⟨N * N, by simpa, 1, gram_inv_of_gram_eq (by
+    (by simp [commute_scalar_GL]) ⟨mul_mem ⟨N * N, by simpa, 1, pairingMatrix_inv_of_pairingMatrix_eq (by
     simp [smul_one_eq_diagonal, -map_natCast])⟩ (by simp), by simpa [← nsmul_eq_mul'] using! hz⟩
   have o := spanOn.mul u₀ hc (forall_mem_range.2 fun _ _ ↦ Subgroup.mul_mem _ (by
     simp [dualComponent, evalAt_conjAtSplit_of_ne _ h.symm (by grind [star_star])]))
@@ -94,7 +94,7 @@ lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpac
   induction' m with m ih; simpa [*] using (h₄ ⟨·, ·.1⟩)
   simpa [pow_succ', ((C.mul_right rfl).pow_right _).right_comm, hv, -SubmonoidClass.coe_pow,
     -mem_levelSpace, by simpa using a₀.2 1 φ (by simpa using h₃)] using (Submodule.subtype _ ∘ₗ
-    compactMean ρ.ρ proIwahori).exists_extend.elim fun T e ↦ ⟨a₁.1 ((_ : heckeAlgebra ..).2.2 h₂),
+    compactMean ρ.ρ proIwahori).exists_extend.elim fun T e ↦ ⟨a₁.1 ((_ : doubleCosetAlgebra ..).2.2 h₂),
     ne_zero_of_map ((a₁.2 T _ fun j ↦ by simpa using! congr($e (ρ (j * _) ⟨_, _⟩))).trans_ne (mt
     ((injective_iff_map_eq_zero _).1 I ⟨⟨_, .mono (residuePreimage ..).mem_nhds_one (by simpa using!
     ih.1)⟩, (Subtype.ext <| ih.1 ·)⟩ ∘ Subtype.ext ∘ Submodule.coe_eq_zero.1) (ih.2 congr($(·)))))⟩
@@ -144,7 +144,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
   let q σ := ite (p σ) (genericSchur (l σ)) ((-.X 0) ^ m)
   have hl {R} [CommRing R] (r : Fin a → R) : @rootCoeffEval a _ _ (Finset.univ.1.map r) (.X 0) =
     -Finset.univ.prod r := by simp [*, rootCoeffEval, coeff_zero_eq_eval_zero, eval_prod, prod_neg]
-  let ξ : _ →* _ := ⟨⟨fun z ↦ ((∏ σ : _ →+* ℂ, σ z⁻¹.1.det) ^ m • weylRep κ.1 κ.2
+  let ξ : _ →* _ := ⟨⟨fun z ↦ ((∏ σ : _ →+* ℂ, σ z⁻¹.1.det) ^ m • highestWeightRep κ.1 κ.2
     (θ z ∘ Φ)).toLinAlgEquiv', by simp⟩, by simp [smul_smul, mul_pow, Pi.mul_comp]⟩
   have V y (h : y.1.charpoly.Separable) :
       (ξ y⁻¹).trace ℂ _ = ∏ σ, rootCoeffEval (y.1.charpoly.map σ).roots (q σ)
@@ -152,7 +152,8 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
   have hP := isRoot_numberedRoots h
   let x σ : _ ↪ ℂ := ⟨fun i ↦ ite (p σ) (r σ i.rev)⁻¹ (r (star σ) i), fun _ ↦ by grind⟩
   erw [← mul_left_inj' (prod_ne_zero_iff.2 fun v _ ↦ det_vandermonde_ne_zero_iff'.2 (x (Φ v)).2),
-    trace_toLin'_eq, trace_smul, smul_mul_assoc, trace_weylRep _ _ (by simp_all [θ, x, r,
+    trace_toLin'_eq, trace_smul, smul_mul_assoc, trace_highestWeightRep _ _ (by
+                                                                       simp_all [θ, x, r,
        apply_ite, -coe_units_inv, -IsRoot.def, ← mem_spectrum_iff_isRoot_charpoly])]
   simp [RingHom.map_det, (y.1.map _).det_eq_prod_roots_charpoly, charpoly_map,
     prod_embeddings_eq_prod_pairs, ← Finset.prod_pow, ← prod_mul_distrib]
@@ -166,7 +167,8 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
   refine ⟨ξ, a * numInfPlaces E * m, ∑ σ, (q σ).totalDegree, (if · = s₀ then _ else -_),
     ite_eq_left rfl, fun y ↦ LinearMap.ext fun _ ↦ (stdSpace_weightRep_apply ..).trans ?_,
       fun x ↦ by
-    simp +contextual [-prod_mul_distrib, -pow_ite, ξ, weylRep, fun v ↦ (by split <;> simp [θ, *,
+    simp +contextual [-prod_mul_distrib, -pow_ite, ξ, highestWeightRep, fun v ↦ (by
+                                                                           split <;> simp [θ, *,
       smul_one_eq_diagonal, ← map_inv] : (θ (.scalar _ (star (x.map i))) v).1 = star s₀ x ^ ite (p
       v) 1 (-1 : ℤ) • 1), prod_embeddings_eq_prod_pairs, mul_comm (starRingEnd ℂ _ ^ (a : ℤ)), hs,
       schur_smul, Units.smul_def, smul_smul, ← zpow_natCast, ← _root_.zpow_mul, ← hu,

@@ -59,14 +59,14 @@ lemma exists_factorisation_le {G F} [Group G] [Fintype G] [NormedField F] (ι : 
 Nw)^{1−m}·⟨1, den·Ξ(h)⟩·F(h), with Ξ = `Data.Pair.trivialLift` and den = `Data.Pair.denomBound`. -/
 noncomputable def Pair.xiSum ϑ (F : _ → X.auxPair.FormV) :=
   D.chosenGroupOrder • stdClassSum (lValueData H.2 ϑ).auxPair.levelGroup fun h ↦ (q.denomBound /
-  ϑ.levelNorm ^ (m - 1) * gramForm 1 ((q.denomBound : ℂ) • trivialLift H.2 ϑ h)) • F h
+  ϑ.levelNorm ^ (m - 1) * pairingMatrixForm 1 ((q.denomBound : ℂ) • trivialLift H.2 ϑ h)) • F h
 
 lemma Pair.xiSum_mem [PadicPlace l] (hl : l.Coprime ϑ.levelNorm) {N : Submodule embValRing _} (h :
   ∀ h, F h ∈ N) : xiSum H ϑ F ∈ N := smul_classSum_mem N (D.card_classAut_dvd_chosenGroupOrder
   (H.2.1 ▸ D.nat_le_of_hasLogBound) levelOf_le_Kf) (N.smul_mem ⟨_, mul_mem
   (by simp [← NNReal.coe_le_coe, norm_natCast_le_one, hl.norm_natCast_eq_one, -Nat.cast_prod])
-  (by simpa [trivialLift_apply, smul_sum] using sum_mem fun _ _ ↦ gramForm_mem_embValRing _ (by
-  simp [weylGauge, weylRep, schur_eq_one, H]) (weylGauge_pointKernel_le_one (hl := hl) ..))⟩ <| h ·)
+  (by simpa [trivialLift_apply, smul_sum] using sum_mem fun _ _ ↦ pairingMatrixForm_mem_embValRing _ (by
+  simp [highestWeightRepGauge, highestWeightRep, schur_eq_one, H]) (highestWeightRepGauge_pointKernel_le_one (hl := hl) ..))⟩ <| h ·)
 
 lemma Pair.smul_apply_xiSum g {A B} {L : _ →L⋆[ℂ] ℂ} (e : ∀ h i, L (F h) =
   B * (A * (lValueData H.2 ϑ).kernelForm g h i)) : ((stdClassSum (lValueData H.2 ϑ).chosenLevel 1 *
@@ -76,7 +76,7 @@ lemma Pair.smul_apply_xiSum g {A B} {L : _ →L⋆[ℂ] ℂ} (e : ∀ h i, L (F 
     ← inner_twistedCentralOp, twistedCentralOp_trivialLift] at t
   simp [inner, LevelForm.innerAt_eq_stdClassSum, xiSum, intAlgPart, trivialLift, norm_smul, mul_pow,
     t, ← Complex.mul_conj', apply_eq_evalForm,
-    map_classSum, ↓classSum_mul, mul_classSum, division_def, H.1, gramForm_apply, mul_sum, sum_mul,
+    map_classSum, ↓classSum_mul, mul_classSum, division_def, H.1, pairingMatrixForm_apply, mul_sum, sum_mul,
     dot_mulVec_eq_sum_sum, -norm_pow]; congr! 6; rw [e]; ring!
 
 seal Finset.univ Finset.sum Finset.prod in
@@ -107,7 +107,7 @@ lemma exists_test_form_inner_kernelForm (H : q.IsFlat (Fin (2 * p.z - 20))) (H�
     simp [-classSum_mul]; ring!) (smul_apply_xiSum _ g fun _ _ ↦ smul_apply_xiSum _ g fun _ _ ↦
     smul_apply_xiSum (L := innerSLFlip ℂ _) _ g fun _ _ ↦ ?_), fun _ ↦ xiSum_mem _ hl fun _ ↦
     xiSum_mem _ k fun _ ↦ xiSum_mem _ k fun _ _ ↦
-    (weylGauge_deltaForm_le isOfFinOrder_level_char).trans ?_, fun w hw hS ↦ (restrictScalars_mem
+    (highestWeightRepGauge_deltaForm_le isOfFinOrder_level_char).trans ?_, fun w hw hS ↦ (restrictScalars_mem
     embValRing ..).1 (xiSum_mem _ hl fun _ ↦ xiSum_mem _ k fun _ y hy ↦ inner_eq_zero_symm.1 ?_)⟩
   · erw [innerSLFlip_apply_apply, ← inner_conj_symm, ← X.theta_eq_inner_kernelForm, theta_pointForm,
       hc, ← modKernelBilin_apply]
@@ -120,23 +120,23 @@ lemma exists_test_form_inner_kernelForm (H : q.IsFlat (Fin (2 * p.z - 20))) (H�
       _root_.Ideal.Quotient.mk_surjective.comp_left.comp_left ‹_›
     simp [(X.levelModulus 1 false).matrix_ext_modulusResidue X.isConjApart_chosenPlace.1, ← ext_iff,
       AuxPair.resDetDatum, X, ψ_eq_one, hG, univ_eq_empty, forall_and, ← ite_and]; congr! 1; tauto
-  · erw [weylGauge_mul _ (Kf_le_localLevel _), weylGauge, hr] <;> simp [← map_inv, U.sum,
+  · erw [highestWeightRepGauge_mul _ (Kf_le_localLevel _), highestWeightRepGauge, hr] <;> simp [← map_inv, U.sum,
       funext_iff, pi_norm_le_iff_of_nonneg, norm_intCast_le_one]
   simp [xiSum, Pair.trivialLift, apply_eq_evalForm, LValueData.trivialLift, map_classSum, mul_assoc,
     ← mul_classSum, classSum_comm (K' := levelOf _ ⊥), ← innerSLFlip_apply_apply]; repeat right
   refine finsum_eq_zero_of_forall_eq_zero fun g ↦
     smul_eq_zero_of_right _ (stdClassSum_period_eq_zero X.fitsParams_auxPair (by simpa [X, ψ_eq_one,
     hG] using! (ϑ.psi_ne_one _ ·.2)) (fun i _ v ↦ hy.1.1.choose_spec ▸ ?_) hy.2
-    hy.1.2 (by simp; grind [IsRankOne, le_m]) (.refl _) _ (.toSpanSingleton .. ∘ₛₗ gramForm (κ :=
+    hy.1.2 (by simp; grind [IsRankOne, le_m]) (.refl _) _ (.toSpanSingleton .. ∘ₛₗ pairingMatrixForm (κ :=
     (lValueData H.2 u).auxPair.κ).flip 1) (fun _ _ _ f ↦ ?_) ?_ (one_mem _) (fun _ ↦ by
     simp [kernelForm_of_jetDeg_eq_zero, kernelVector, nablaBasis_eq_one, H.1, funext_iff,
-      gramForm_apply, ← apply_eq_evalForm, dot_mulVec_eq_sum_sum,
+      pairingMatrixForm_apply, ← apply_eq_evalForm, dot_mulVec_eq_sum_sum,
     ← mul_sum, ← sum_mul, AuxPair.a]; ring!) rfl fun j hj ↦ ?_)
   · erw [← Module.End.mul_apply, ← map_mul,
       piTensorElem_mul_eq_zero i (reflectionSum_mul_labelIdem ((isApt_rank_one _
       hE).isLabel_twistedLabel (O := X.auxPair) i ∘ by simp +contextual [twistedLabel]) v)]; simp
   simp [conjWeylRep, hr, f]
-  iterate 2 simp [weylRep, schur_eq_one, H.1, places_levelModulus, X, u, levelPlaces,
+  iterate 2 simp [highestWeightRep, schur_eq_one, H.1, places_levelModulus, X, u, levelPlaces,
     twist_one_spec]
   have J i := mem_stabilizer_col_iff.1 ((mem_levelOf.1 hj).2 (.inl i) ⟨⟩)
   use by simp_all [AuxPair.resDetDatum, ↓Matrix.map_mul, ↓reductionK₀_map_modulusResidue,

@@ -40,20 +40,21 @@ namespace Fits
 
 variable {S V l kw Y η} (X : S.Fits V l kw Y η) (a a' : S.Classes × S.BesselCoord)
   (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : _root_.G E ε)
-attribute [local simp] mul_assoc termPosition Set.subset_def map_splitGram_ratMiddle
+attribute [local simp] mul_assoc termPosition Set.subset_def map_splitPairingMatrix_ratMiddle
 
-include X in lemma J_eq_ratGram : V.J = S.ratGram := by simp [Y.2, X.index_eq, ← ext_iff,
-  gradedGram, Shape.besselIndexEquiv, splitGram, middleGram, Fin.rev]; lia
+include X in lemma J_eq_ratPairingMatrix : V.J = S.ratPairingMatrix := by
+                                                        simp [Y.2, X.index_eq, ← ext_iff,
+  gradedPairingMatrix, Shape.besselIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia
 
 /-- The isomorphism from the rational points of the unitary group of S onto the discrete
 subgroup Γ of V, given by `Space.ratEmbed`. -/
 def ratEquiv : S.G E ≃* V.Γ :=
-  .trans (.subgroupCongr (X.J_eq_ratGram ▸ rfl)) (V.ratEmbed.ofInjective V.ratEmbed_injective)
+  .trans (.subgroupCongr (X.J_eq_ratPairingMatrix ▸ rfl)) (V.ratEmbed.ofInjective V.ratEmbed_injective)
 
 /-- The isomorphism, given by the point of V, from the standard adelic group of signs ε onto the
 adelic points of the unitary group of S. -/
 def adelicEquiv : _root_.G E ε ≃* S.G (𝔸 E) :=
-  V.toRatCoords.trans (.subgroupCongr (by simp [X.J_eq_ratGram]))
+  V.toRatCoords.trans (.subgroupCongr (by simp [X.J_eq_ratPairingMatrix]))
 
 lemma adelicEquiv_ratEquiv γ : X.adelicEquiv (X.ratEquiv γ) =
   S.ratToAdelic γ := by erw [V.toRatCoords.trans_apply, V.toRatCoords.apply_symm_apply]; rfl
@@ -61,9 +62,10 @@ lemma adelicEquiv_ratEquiv γ : X.adelicEquiv (X.ratEquiv γ) =
 /-- The homeomorphism from G_∞ onto ∏_v G₁, g_v ↦ d_v⁻¹x_v g_v p⁻¹, with x the point of V, d_v =
 `Filling.basisScaleGL` v and p the fixed frame `Frame`. -/
 def realHomeo := Homeomorph.piCongrRight fun v ↦ frameEquiv.symm.toHomeomorph.trans
-  (.mulLeft ⟨_ * .map (evalInf v) V.x * _, gram_mul_of_gram_eq
-  (gram_mul_of_gram_eq (gram_inv_of_gram_eq (S.gram_basisScaleGL v)) (by simpa [X.J_eq_ratGram,
-  stdForm] using! congr((map $V.gram_point (evalInf v))))) (gram_inv_of_gram_eq p.gram_eq)⟩)
+  (.mulLeft ⟨_ * .map (evalInf v) V.x * _, pairingMatrix_mul_of_pairingMatrix_eq
+  (pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_inv_of_pairingMatrix_eq (S.pairingMatrix_basisScaleGL v)) (by
+                                                                         simpa [X.J_eq_ratPairingMatrix,
+  stdForm] using! congr((map $V.pairingMatrix_point (evalInf v))))) (pairingMatrix_inv_of_pairingMatrix_eq p.pairingMatrix_eq)⟩)
 
 lemma realHomeo_mul g' : X.realHomeo (g * g').1 =
   S.adelicToInf (X.adelicEquiv g) * X.realHomeo g'.1 := by
@@ -72,8 +74,8 @@ lemma realHomeo_mul g' : X.realHomeo (g * g').1 =
 
 /-- The isomorphism g ↦ η⁻¹(x_f g x_f⁻¹)η from the standard finite adelic unitary group onto
 that of S, written in the lattice basis; x_f is the finite point of V. -/
-def finiteEquiv : Gf E 𝔰.BesselIndex ≃* S.GFin := (U.conj _ (by simpa [X.J_eq_ratGram] using
-  V.gram_xFin)).trans (S.toLatBasis.trans (MulAut.conj (S.inclHFin η)⁻¹))
+def finiteEquiv : Gf E 𝔰.BesselIndex ≃* S.GFin := (U.conj _ (by simpa [X.J_eq_ratPairingMatrix] using
+  V.pairingMatrix_xFin)).trans (S.toLatBasis.trans (MulAut.conj (S.inclHFin η)⁻¹))
 
 lemma finiteEquiv_eq_adelicToFin : X.finiteEquiv g.2 =
   (S.inclHFin η)⁻¹ * S.adelicToFin (X.adelicEquiv g) * S.inclHFin η := by

@@ -152,13 +152,13 @@ end IsLocalGalois
 
 open QuotientGroup Units QZChar Complex NeZero NumberField DiscreteUnits
 
-lemma IsLocalArtin.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ]
+lemma IsLocalReciprocity.exists_frob_of_isUniformiser {Γ k Ω : Type} [Group Γ] [TopologicalSpace Γ]
   [Field k] [Field Ω] [Algebra k Ω] [MulSemiringAction Γ Ω] {A : ValuationSubring Ω} [L :
-  IsLocalGalois Γ k A] {π : kˣ} {F} (hF : IsLocalArtin Γ k A F) (h : IsUniformiser A π.1) : ∃ φ : Γ,
+  IsLocalGalois Γ k A] {π : kˣ} {F} (hF : IsLocalReciprocity Γ k A F) (h : IsUniformiser A π.1) : ∃ φ : Γ,
   IsFrob A (residueCard k A) φ ∧ F π = φ⁻¹ := L.frobenius_spec.1.elim fun φ f ↦
   (mem_of_forall_abelianLift (continuous_mk.isClosedMap _ isClosed_inertiaGroup) (H := .map
   (mk' _) (inertiaGroup Γ A)) (φ⁻¹ / F π) fun _ _ ↦ Multiplicative.ext (L.isClassOfInv_classOfInv.1
-  (by simp_all [IsLocalArtin, h.ordRat_eq_one, L.isClassOfInv_classOfInv.2
+  (by simp_all [IsLocalReciprocity, h.ordRat_eq_one, L.isClassOfInv_classOfInv.2
   _ _ _ f _ 1]))).rec fun _ e ↦ ⟨_, by simpa using f.mul_iff.2 e.1, by aesop⟩
 
 section

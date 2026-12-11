@@ -11,9 +11,9 @@ variable {Φ R} [CommRing R] [Fintype Φ] {n n' : Φ → _} {κ} [∀ τ, Fintyp
 
 open MvPolynomial Finset Matrix PolyRep Equiv Fintype
 
-attribute [local simp] tableauWeight rowSubst permArray weylEval minor tableauPoly
+attribute [local simp] tableauWeight rowSubst permArray highestWeightRepEval minor tableauPoly
   Finsupp.single_apply ite_and RingHom.map_det highestPoly
-  AlgHom.map_det Matrix.map diagramWeight sum_card_fiberwise_eq_card_filter Fin.val_inj weylKernel
+  AlgHom.map_det Matrix.map diagramWeight sum_card_fiberwise_eq_card_filter Fin.val_inj highestWeightRepKernel
 
 lemma tableau_col_injective τ h j : ((i τ).1 h j).Injective := fun _ _ _ ↦
   by_contra ((@linearIndependent_nablaBasis _ ℤ).ne_zero i <| by simpa [nablaBasis,
@@ -44,27 +44,27 @@ lemma PolyRep.eval_rowSubst z y f : eval y (@rowSubst Φ R _ n n' _ z f) = eval 
 /-- If the sizes fit κ (`FitsRanks`), then ∏_τ det(y_τ)^{d_τ} · S_κ(z) ev_y = ev_{zy}, where ev
 is the evaluation vector, y_τ the first |n_τ| columns of block τ, and d_τ is given by
 `schurDetExp`. -/
-lemma schur_mulVec_weylEval (h : FitsRanks n n' κ) z y :
-  (detPow R n (schurDetExp n n' κ)).eval y • schur κ z *ᵥ weylEval n κ y = weylEval n' κ fun x ↦
+lemma schur_mulVec_highestWeightRepEval (h : FitsRanks n n' κ) z y :
+  (detPow R n (schurDetExp n n' κ)).eval y • schur κ z *ᵥ highestWeightRepEval n κ y = highestWeightRepEval n' κ fun x ↦
   ∑ a, z _ x.1.2 a * y (⟨_, a⟩, x.2) := funext (by simpa [↓eval_rowSubst,
   mulVec_apply_eq_sum, mul_sum, mul_rotate'] using congr(eval y $(sum_schur_smul_nablaBasis h _ ·)))
 
-lemma schur_mulVec_weylEval_of_detExp_zero (h : FitsRanks n n' κ) (d :
-  schurDetExp n n' κ = 0) z (y : _ → R) : schur κ z *ᵥ weylEval n κ y = weylEval n'
-  κ fun x ↦ ∑ a, z _ x.1.2 a * y (⟨_, a⟩, x.2) := by simp [← schur_mulVec_weylEval, *]
+lemma schur_mulVec_highestWeightRepEval_of_detExp_zero (h : FitsRanks n n' κ) (d :
+  schurDetExp n n' κ = 0) z (y : _ → R) : schur κ z *ᵥ highestWeightRepEval n κ y = highestWeightRepEval n'
+  κ fun x ↦ ∑ a, z _ x.1.2 a * y (⟨_, a⟩, x.2) := by simp [← schur_mulVec_highestWeightRepEval, *]
 
-lemma weylKernel_mem_nablaFam y : weylKernel n κ y ∈ nablaFam R n κ :=
+lemma highestWeightRepKernel_mem_nablaFam y : highestWeightRepKernel n κ y ∈ nablaFam R n κ :=
   rowSubst_mem_nabla _ prod_tableauPoly_mem_nabla
 
-lemma PolyRep.eval_weylKernel_permArray : (weylKernel n κ (permArray e)).eval (permArray e) =
+lemma PolyRep.eval_highestWeightRepKernel_permArray : (highestWeightRepKernel n κ (permArray e)).eval (permArray e) =
   (1 : R) := by simp [reindex_equiv (e _).symm, ← diagonal.eq_1]
 
 /-- Let w be the permutation matrix of the row numbering e, φ a linear form, b_i a basis
 product. If φ(b_i) ≠ 0 forces b_i to have degree ≥ λ_τ(e a) in every row (τ,a), then φ(b_i)
 = φ(f_λ(wᵀx))·b_i(w), f_λ = `highestPoly`. -/
-lemma map_nablaBasis_eq_mul_weylEval (φ : _ →ₗ[R] R) (h : φ (nablaBasis R n κ i) ≠ 0 → ∀ τ a,
+lemma map_nablaBasis_eq_mul_highestWeightRepEval (φ : _ →ₗ[R] R) (h : φ (nablaBasis R n κ i) ≠ 0 → ∀ τ a,
   diagramWeight (rankAt n) κ (τ, e τ a) ≤ tableauWeight i τ a) : φ (nablaBasis R n κ i) =
-  φ (weylKernel n κ (permArray e)) * weylEval n κ (permArray e) i := by
+  φ (highestWeightRepKernel n κ (permArray e)) * highestWeightRepEval n κ (permArray e) i := by
   by_cases! p : ∀ τ h j s, e τ ((i τ).1 h j s) < h; rw [mul_comm, ← smul_eq_mul, ← map_smul]
   simp [nablaBasis, ← C_mul', ← prod_mul_distrib, ← det_mul, -prod_const]; congr!; ext
   rw [mul_apply, sum_eq_ite ⟨_, p ..⟩] <;> aesop

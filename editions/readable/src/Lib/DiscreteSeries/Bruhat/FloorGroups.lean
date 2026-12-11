@@ -37,29 +37,30 @@ lemma oppositeIndex_spec : ∀ i : 𝔰.BesselIndex, oppositeIndex (oppositeInde
   by simp [level]; lia
 
 omit [StarRing A] in
-@[simp] lemma splitGram_eq_ite_oppositeIndex : ∀ i j, floorOf i < 𝔰.ϱ ∨ floorOf j < 𝔰.ϱ →
-  T.splitGram i j = ite (oppositeIndex i = j) 1 0 := by simp [splitGram]
+@[simp] lemma splitPairingMatrix_eq_ite_oppositeIndex : ∀ i j, floorOf i < 𝔰.ϱ ∨ floorOf j < 𝔰.ϱ →
+  T.splitPairingMatrix i j = ite (oppositeIndex i = j) 1 0 := by
+                                                        simp [splitPairingMatrix]
 
 /-- The isometry e ↦ ce*, e* ↦ e/c̄, c = p(a), on the hyperbolic pair of each floor a < ϱ
 satisfying P with p(a) a unit; it fixes the other basis vectors. -/
-def weylOn (P : ℕ → Prop) (p : ℕ → A) :
+def swapOn (P : ℕ → Prop) (p : ℕ → A) :
   T.G := let M (p : ℕ → A) := of fun i j ↦ let s := P (floorOf j) ∧ floorOf j < 𝔰.ϱ ∧ IsUnit (p
       (floorOf j)); ite (i = ite s (oppositeIndex j) j) (ite s (ite (level j <
       𝔰.ϱ) (p (floorOf j)) (star (p (floorOf j)))⁻¹ʳ) 1) 0; by use ⟨M p,
     M (star p), ?_, ?_⟩ <;> ext <;> simp [M, mul_apply, apply_ite star,
-    inverse_star] <;> grind [splitGram_eq_ite_oppositeIndex, oppositeIndex_spec, inverse_mul_cancel]
+    inverse_star] <;> grind [splitPairingMatrix_eq_ite_oppositeIndex, oppositeIndex_spec, inverse_mul_cancel]
 
 /-- The Weyl element w_p of length l: e_a ↦ p_a e*_a and e*_a ↦ e_a/p̄_a on the first l
 hyperbolic pairs, fixing the other basis vectors. -/
-def weylElem (p : ℕ → Aˣ) : T.G := weylOn (· < l) (p ·)
+def swapElem (p : ℕ → Aˣ) : T.G := swapOn (· < l) (p ·)
 
 /-- The Weyl element w_l(c): e_{l+1} ↦ ce*_{l+1}, e*_{l+1} ↦ e_{l+1}/c̄, fixing the other basis
 vectors; it is 1 if l ≥ ϱ or c is not a unit. -/
-def floorWeyl c := (weylOn (· = l) fun _ ↦ c : T.G)
+def floorSwap c := (swapOn (· = l) fun _ ↦ c : T.G)
 
 @[simp ↓] lemma inverse_star_unit (u : Aˣ) : (star ↑u)⁻¹ʳ = star u⁻¹.1 := by aesop
 
-attribute [local simp] weylOn weylElem floorWeyl level frameGram Matrix.mul_apply funext_iff
+attribute [local simp] swapOn swapElem floorSwap level framePairingMatrix Matrix.mul_apply funext_iff
 
 /-- The subgroup H_l of the unitary group fixing e_a and e*_a for a ≤ l; also z if l > ϱ, and
 every basis vector if l > ϱ + 1. -/
@@ -165,12 +166,12 @@ section
 
 omit [StarRing A]
 
-@[simp] lemma splitGram_col : ∀ i, floorOf i < 𝔰.ϱ → T.splitGram.col i =
+@[simp] lemma splitPairingMatrix_col : ∀ i, floorOf i < 𝔰.ϱ → T.splitPairingMatrix.col i =
   Pi.single (oppositeIndex i) 1 := by simp
 
-@[simp] lemma splitGram_mulVec_pair : ∀ i, floorOf i < 𝔰.ϱ → (T.splitGram *ᵥ e) i =
-  e (oppositeIndex i) ∧ (e ᵥ* T.splitGram) i = e (oppositeIndex i) :=
-  by simp [splitGram, fromBlocks_mulVec, vecMul_fromBlocks]
+@[simp] lemma splitPairingMatrix_mulVec_pair : ∀ i, floorOf i < 𝔰.ϱ → (T.splitPairingMatrix *ᵥ e) i =
+  e (oppositeIndex i) ∧ (e ᵥ* T.splitPairingMatrix) i = e (oppositeIndex i) :=
+  by simp [splitPairingMatrix, fromBlocks_mulVec, vecMul_fromBlocks]
 
 lemma inclMatrix_val_mulVec u (i : 𝔰.BesselIndex) : (inclMatrix A Subtype.val *ᵥ u) i = if h : l ≤
   floorOf i then u ⟨i, h⟩ else 0 :=
@@ -190,37 +191,37 @@ lemma floorGroup_apply_besselFrame (h : σ ∈ GT b) (k : s ∈ unitriGroup (b +
   b)) := by split; grind; exact congrFun₂ (mul_one σ.1.1) .. ▸ sum_congr _ _ fun j ↦ by
                              by_cases floorOf j < b; simp [mem_floorGroup.1 h, *]; all_goals grind
 
-@[simp] lemma floorWeyl_mem_floorGroup {c} : floorWeyl l c ∈ T.GT l := fun _ ↦ by simp; lia
+@[simp] lemma floorSwap_mem_floorGroup {c} : floorSwap l c ∈ T.GT l := fun _ ↦ by simp; lia
 
-lemma commute_weylOn {p} (h : ∀ a, P a → a < l) (hs : s ∈ GT l) : Commute (weylOn P p) s := by
+lemma commute_swapOn {p} (h : ∀ a, P a → a < l) (hs : s ∈ GT l) : Commute (swapOn P p) s := by
   ext i; have := floorGroup_apply hs; simp [-Sum.forall] at *; rw [sum_eq_single
     (ite (P (floorOf i) ∧ floorOf i < 𝔰.ϱ ∧ IsUnit (p (floorOf i))) (oppositeIndex i) i)] <;> grind
     (splits := 20) only [oppositeIndex_spec]
 
-@[simp] lemma weylElem_zero : (weylElem 0 p : T.G) = 1 := by aesop
+@[simp] lemma swapElem_zero : (swapElem 0 p : T.G) = 1 := by aesop
 
-lemma weylElem_succ : (weylElem (l + 1) p : T.G) =
-  floorWeyl l (p l).1 * weylElem l p := by ext; simp; grind
+lemma swapElem_succ : (swapElem (l + 1) p : T.G) =
+  floorSwap l (p l).1 * swapElem l p := by ext; simp; grind
 
-@[simp] lemma weylElem_update c : (weylElem l (Function.update p l c) : T.G) =
-  weylElem l p := by ext; simp; grind
+@[simp] lemma swapElem_update c : (swapElem l (Function.update p l c) : T.G) =
+  swapElem l p := by ext; simp; grind
 
-lemma commute_weylElem : s ∈ GT l → Commute (weylElem l p) s := commute_weylOn (by lia)
+lemma commute_swapElem : s ∈ GT l → Commute (swapElem l p) s := commute_swapOn (by lia)
 
-@[simp] lemma weylElem_star : (weylElem l (star p) : T.G) = (weylElem l p)⁻¹ := by ext; rfl
+@[simp] lemma swapElem_star : (swapElem l (star p) : T.G) = (swapElem l p)⁻¹ := by ext; rfl
 
-lemma weylElem_mul_left_comm (h : s ∈ GT l) : weylElem l p * (s * g) = s * (weylElem l p * g) ∧
-  (weylElem l p)⁻¹ * (s * g) =
-  s * ((weylElem l p)⁻¹ * g) := by simp [← weylElem_star, (commute_weylElem h).left_comm, -weylElem]
+lemma swapElem_mul_left_comm (h : s ∈ GT l) : swapElem l p * (s * g) = s * (swapElem l p * g) ∧
+  (swapElem l p)⁻¹ * (s * g) =
+  s * ((swapElem l p)⁻¹ * g) := by simp [← swapElem_star, (commute_swapElem h).left_comm, -swapElem]
 
 /-- Let the form h with Gram matrix `T.splitGram` be hermitian and invertible. For isometries σ, τ
 and 0 ≤ b ≤ ϱ, the diagonal entry of Z(στ⁻¹) at the frame vector f_{b+1} is h(σ⁻¹f_{b+1},
 τ⁻¹f_{b+1}). -/
-lemma frameGram_eq_form_orbitPoint : T.frameGram (σ * τ⁻¹).1 b b =
-  star (orbitPoint b σ) ⬝ᵥ T.splitGram *ᵥ orbitPoint b τ := by
+lemma framePairingMatrix_eq_form_orbitPoint : T.framePairingMatrix (σ * τ⁻¹).1 b b =
+  star (orbitPoint b σ) ⬝ᵥ T.splitPairingMatrix *ᵥ orbitPoint b τ := by
   rw [← U.form_mulVec_mulVec, orbitPoint_eq_iff.1 rfl, orbitPoint]; simp [↓mulVec_mulVec, mul_assoc]
 
-lemma frameGram_floorWeyl (c : Aˣ) : T.frameGram (floorWeyl a c : T.G).1 a.castSucc a.castSucc =
+lemma framePairingMatrix_floorSwap (c : Aˣ) : T.framePairingMatrix (floorSwap a c : T.G).1 a.castSucc a.castSucc =
   c := by simp
 
 lemma level_le_or_exists_dual (k : 𝔰.BesselIndex) : level k ≤ 𝔰.ϱ ∨ ∃ b, k = eStar b ∧ floorOf k =

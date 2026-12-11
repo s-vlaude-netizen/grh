@@ -75,7 +75,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
   ∂V.quotMeasure ≠ ⊤ := ne_of_lt ((exists_isCompact_profileBases E n).rec fun M ⟨c, hM, h₀⟩ ↦ by
   have hN := (hM.mul
     (isCompact_setOf_le_ideleAbs_det isCompact_closedBall_prod_integral.matrix one_pos)).union hM
-  choose S hS s using exists_compact_gram_entry hN isCompact_singleton
+  choose S hS s using exists_compact_pairingMatrix_entry hN isCompact_singleton
   obtain ⟨⟨d, hd⟩, ⟨C, _, k⟩, ⟨C₁, _, h₁⟩, b⟩ := exists_eq_zero_of_zpow_mul_mem hS,
     encard_hermitian_le (n' := n) hS.matrix,
     encard_le_of_dyadic_box ((hM.prod hΩ).image_auto fun (a, b) (j, i) ↦ (a.2 * V.x.2 * b) i j),
@@ -100,7 +100,7 @@ lemma lintegral_encard_ne_top {t} [Fintype t] {Ω} (hΩ : IsCompact Ω) (z : Non
     ⟨(_, _), ⟨v, ‹_›⟩, by ext1; simp [dyadicDiag, move, toRatCoords, ← Matrix.map_mul, ← map_inv]⟩,
     lintegral_count, ENNReal.tsum_comm, ← ENNReal.tsum_prod, ← tsum_comp_le_tsum_of_injective (f :=
     fun Z : profileBases _ x _ ↦ ⟨⟨x, _, IsSelfAdjoint.conjugate' V.conjTranspose_J _, s (V.move
-    g).3 Z.2⟩, _, ⟨_, gram_mul_of_gram_eq (hr x _ ⟨_, _, Z.2, rfl⟩) (gram_inv_of_gram_eq rfl)⟩,
+    g).3 Z.2⟩, _, ⟨_, pairingMatrix_mul_of_pairingMatrix_eq (hr x _ ⟨_, _, Z.2, rfl⟩) (pairingMatrix_inv_of_pairingMatrix_eq rfl)⟩,
     rfl⟩) (by simp +contextual [Function.Injective, V.ratEmbed_injective.eq_iff]), funext fun Z ↦
     indicator_of_mem (by exact ⟨_, mul_mem_mul (a x _ ⟨_, _, Z.2, rfl⟩)
     (inv_mem_inv.2 Z.2), by simp [move, ratEmbed, toRatCoords, G.mat, U.map]⟩) _]

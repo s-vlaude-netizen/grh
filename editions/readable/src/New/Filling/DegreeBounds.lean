@@ -69,7 +69,7 @@ lemma log_filling_besselDegree_mem_Icc : log D.filling.besselDegree + D.f * ∑ 
     any_goals simp [(by grind : D.r - (D.k - 1) = D.m), HasLogBound.pos D]
     all_goals grind [log_nonneg, rowParameter]
   push_cast [Filling.besselDegree, (D.filling_fits.1 _).1, ↓card_rowIndex, exp_sum, exp_sub,
-    weylDimensionPoly, ↓paramW_lt_iff, paramW]; congr!
+    highestWeightRepDimensionPoly, ↓paramW_lt_iff, paramW]; congr!
   simp [prod_comm, prod_filter, reindex_equiv D.basisNumber.symm, prod_fin_eq_prod_range,
     ← mem_range, ← prod_div_distrib]
   apply prod_congr_of_eq_on_inter

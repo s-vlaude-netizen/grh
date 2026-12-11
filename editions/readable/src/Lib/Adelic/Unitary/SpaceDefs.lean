@@ -268,14 +268,14 @@ diag(s) at the infinite places and 1 at the finite places. -/
 structure Space n [Fintype n] s where
   J : Matrix n n E
   x : GL n (𝔸 E)
-  gram_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
+  pairingMatrix_point : x.1ᴴ * J.map toAdele * x.1 = stdForm E s
 
 namespace Space
 
 variable {E} (V : Space E n s)
 
 /-- For a space (J, x), the isomorphism g ↦ x g x⁻¹ from G to the adelic unitary group U(J)(𝔸). -/
-def toRatCoords := G.toUnitary.trans (U.conj _ V.gram_point)
+def toRatCoords := G.toUnitary.trans (U.conj _ V.pairingMatrix_point)
 
 /-- For a space (J, x), the homomorphism γ ↦ x⁻¹ γ x from the rational unitary group U(J)(E) to
 G. -/

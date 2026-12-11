@@ -35,7 +35,7 @@ lemma Filling.siegel_lemma {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintyp
     rw [LinearMap.range_eq_top.2 (⟨kᴴ *ᵥ ·, _⟩)] <;> simp_all [← conjTranspose_mul])))
   obtain ⟨Z, f, t, w⟩ := congr($(mul_eq_zero_of_range_le_ker hy.le)ᴴ), exists_mul_add_mul_eq hy.ge
   have := (jacobi_perp_discriminant (by simp [_root_.IsUnimodular]) hm h₁
-    ((U.gram_invariant u⁻¹ ..).trans
+    ((U.pairingMatrix_invariant u⁻¹ ..).trans
     (by simpa [e, finAdeleMat_conjTranspose] using congr(b.1ᴴ * finAdeleMat $Zᴴ * a.1))) (by aesop)
     (diagonal 0) 1 rfl (by tauto)).2
   choose r _ hr using fun v ↦ exists_orthonormal_mul id ⟨_, by simpa using congr($(hl).map (Φ v))⟩
@@ -45,7 +45,7 @@ lemma Filling.siegel_lemma {E} [Field E] [CMType E] [StablyUnram E] {κ} [Fintyp
   simp [← map_conjTranspose, field, ← Matrix.map_mul, ← (yᴴ.map _).mul_assoc,
     ← RingHom.mapMatrix_apply,
     ← RingHom.map_det, ← finAdeleMat_conjTranspose, fromBlocks_add, ← fromRows_zero, by simpa using
-    (U.gram_invariant u⁻¹ (b := Fin ·) (diagonal 1))] at c this H hp j Z
+    (U.pairingMatrix_invariant u⁻¹ (b := Fin ·) (diagonal 1))] at c this H hp j Z
   use (y *ᵥ B ·), hx ▸ le_antisymm (a := (y * Bᵀ)ᴴ.mulVecLin.ker) (fun v h ↦ ⟨tᴴ *ᵥ v, by
     simpa [g] using congr($wᴴ *ᵥ v - fᴴ *ᵥ Bᵀᴴ⁻¹ *ᵥ $h)⟩) (by simp [LE.le, Z]), fun i ↦ ⟨(by
     simpa [↓move_vecAtPoint, mulVec, Space.vecAtPoint, dotProduct, snd_sum] using! j · i), fun z ↦
@@ -91,9 +91,9 @@ noncomputable instance : TraceOne (𝔸f E) := ⟨(2⁻¹ : E), by norm_num [←
 /-- Strong approximation for the unipotent group 𝖴 of the form H^ϱ ⊥ T, with T invertible
 hermitian over E: every open set of matrices containing a finite adelic point of 𝖴 contains
 a rational point of 𝖴. -/
-lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} (e : T.splitGram.map (↑) =
-  T'.splitGram) : besselU ≤ (T.besselU.map (U.map _ (h :=
-  e))).topologicalClosure := have : IsHermUnit T'.splitGram := e ▸ ⟨IsHermitian.map
+lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} (e : T.splitPairingMatrix.map (↑) =
+  T'.splitPairingMatrix) : besselU ≤ (T.besselU.map (U.map _ (h :=
+  e))).topologicalClosure := have : IsHermUnit T'.splitPairingMatrix := e ▸ ⟨IsHermitian.map
     IsHermUnit.conjTranspose_eq _ fun _ ↦ by simp, IsHermUnit.isUnit.map (RingHom.mapMatrix _)⟩
   (unipotentBelow_eq_besselU .refl).ge.trans (unipotentBelow_induction (C := fun _ x ↦
     x ∈ _) (by simp) (fun l x c _ i ↦ by
@@ -107,7 +107,7 @@ lemma besselU_dense {T : 𝔰.Form E} [IsHermUnit T] {T' : 𝔰.Form (𝔸f E)} 
       k ▸ ⟨_, unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent _ (q.1, skewPart q.2)).2,
       by ext; simp [inclMatrix, U.map, TraceOne.heisenbergElem, eichlerMap, ← e, vecMulVec,
       vecMul, entrywise, apply_ite (algebraMap ..), apply_ite star,
-      TraceOne.τ, -sum_sum_type, -splitGram_eq_ite_oppositeIndex]⟩) i) _)
+      TraceOne.τ, -sum_sum_type, -splitPairingMatrix_eq_ite_oppositeIndex]⟩) i) _)
 attribute [local simp] Filling.ratToFin_toBesselH Filling.termPosition mul_assoc
 
 end
@@ -127,7 +127,8 @@ lemma Filling.exists_besselU_approx {x} (hx : x ∈ besselU) y : ∃ u ∈ besse
   ((S.principalLevel_eq_unitaryLevel ▸ (isOpen_intGL isOpen_Ô).preimage_val.and
   isOpen_Ô.matrix.preimage_of_continuous : S.principalLevel.IsOpen).preimage_of_continuous (f :=
   (y⁻¹ * x⁻¹ * S.toLatBasis · * y)) (.subtype_mk (by fun_prop) _))).1 ⟨_, besselU_dense
-  (map_splitGram_ratMiddle ..) (toLatBasis_mem_besselU.1 (S.toLatBasis.1.4 x ▸ hx)), by simp⟩)
+  (map_splitPairingMatrix_ratMiddle ..) (toLatBasis_mem_besselU.1 (S.toLatBasis.1.4 x ▸ hx)), by
+                                                                                        simp⟩)
 
 /-- If u, v ∈ 𝖴 and h ∈ H are finite adelic points with u⁻¹ h⁻¹ v h ∈ K(g), then the character
 `Filling.unipotentChar` takes the same value at u and v. -/
@@ -193,20 +194,20 @@ lemma frameImage_inv_mul_eq_iff : frameImage (s⁻¹ * s').1.1 = frameImage 1 �
 
 attribute [local simp] frameBox frameDisc funext_iff classBasis toBesselH forall_fin_succ'
   besselLatticeBasis Matrix.mul_apply mul_conj'
-  Finset.sum_eq_zero_iff_of_nonneg frameImage_one_mulVec mulVec dotProduct Ne.pos splitGram
+  Finset.sum_eq_zero_iff_of_nonneg frameImage_one_mulVec mulVec dotProduct Ne.pos splitPairingMatrix
 
 attribute [local simp ←] pow_add pow_mul mulVec_mulVec
 
 lemma star_mul_last_eq_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y) :
   star (x 𝔰.top) * x 𝔰.top = star (y 𝔰.top) * y 𝔰.top := by simpa [↓frameImage_one_mulVec,
-  middleGram, field] using (e ▸ frameImage_mulVec γ y ▸ U.form_mulVec_mulVec ..:)
+  middlePairingMatrix, field] using (e ▸ frameImage_mulVec γ y ▸ U.form_mulVec_mulVec ..:)
 
 lemma frameProducts_mulVec_of_frameImage_eq (e : frameImage 1 *ᵥ x = frameImage γ.1.1 *ᵥ y) :
   S.frameProducts γ *ᵥ y = Pi.single 𝔰.top (-S.N * x 𝔰.top) := by
-  simp [frameGram_eq_frameImage, ← e, middleGram]
+  simp [framePairingMatrix_eq_frameImage, ← e, middlePairingMatrix]
 
 lemma eq_zero_of_ratMiddle_form_eq_zero (hv : v (.inr ()) = 0) (h : star v ⬝ᵥ S.ratMiddle E *ᵥ
-  v = 0) : v = 0 := by simpa [middleGram, *, conj_mul'] using congr(Φ ofNonempty $h)
+  v = 0) : v = 0 := by simpa [middlePairingMatrix, *, conj_mul'] using congr(Φ ofNonempty $h)
 
 /-- Let t = γf·y be orthogonal to e₁, …, e_ϱ, with h(z, t) = D. Then t has no e*-part,
 z-coordinate −D/N, and X₀-part t₀ with N|t₀|_v² = |D|_v² − N²|y_z|_v² at each infinite v; if
@@ -216,7 +217,7 @@ lemma norm_sq_middle_part_eq {D t} (h : S.frameProducts γ *ᵥ y = Pi.single �
   ∀ v, let s := S.N * ∑ i, ‖Φ v (t (𝔰.indexX₀ i))‖ ^ 2
   s = ‖Φ v D‖ ^ 2 - (S.N * ‖Φ v (y 𝔰.top)‖) ^ 2 ∧ (s ≤ 0 → ∃ x, frameImage 1 *ᵥ x = t) := by
   have := (congr(Φ · $(frameImage_mulVec γ y ▸ U.form_mulVec_mulVec ..)))
-  simp_all [↓e, ↓frameImage_one_mulVec, frameGram_eq_frameImage, middleGram, @eq_comm _ _ D,
+  simp_all [↓e, ↓frameImage_one_mulVec, framePairingMatrix_eq_frameImage, middlePairingMatrix, @eq_comm _ _ D,
     ← ofReal_inj]
   use fun _ ↦ ⟨by grind [conj_mul'], (⟨t ∘ 𝔰.besselFrame, by
     simpa [init, @eq_comm E] using ·.antisymm (by positivity)⟩)⟩
@@ -229,10 +230,10 @@ lemma map_termDisc_eq_norm : Φ v (S.termDisc γ) = ‖Φ v (S.termDisc γ)‖ :
 lemma hasLevel_last (h : S.termDisc γ ≠ 0) : S.HasLevel (last _) γ := ⟨⟨1, by simp; lia⟩, fun e ↦ by
   have := map_termDisc_eq_norm (γ := γ) ofNonempty; simp_all [leadingMinor, neg_eq_self], by grind⟩
 
-lemma gramDiscReal_realFrameGram_ratToInf : gramDiscReal (realFrameGram (S.ratToInf γ v)) = (∏ a :
+lemma pairingMatrixDiscReal_realFramePairingMatrix_ratToInf : pairingMatrixDiscReal (realFramePairingMatrix (S.ratToInf γ v)) = (∏ a :
   Fin 𝔰.n, S.frameScaleSq v a) ^ 2 * ‖Φ v (S.termDisc γ)‖ := congrArg _ (by simp [↓ofReal_mul,
-  ↓← map_termDisc_eq_norm, leadingMinor, ↓det_submatrix_realFrameGram_ratToInf, frameScaleSq,
-  prod_univ_add, pow_add, field] : frameDisc 1 ((realFrameGram _).submatrix id id) = ofReal _)
+  ↓← map_termDisc_eq_norm, leadingMinor, ↓det_submatrix_realFramePairingMatrix_ratToInf, frameScaleSq,
+  prod_univ_add, pow_add, field] : frameDisc 1 ((realFramePairingMatrix _).submatrix id id) = ofReal _)
 
 lemma ratToInf_mem_besselU0 (h : u ∈ besselU0) v : S.ratToInf u v ∈ besselU0 :=
   ⟨h.1.ratToInf_mem_unitriangularOn v, h.2.ratToInf_mem_unitriangularOn v⟩
@@ -251,17 +252,17 @@ lemma _root_.IsNormalForm.ratToInf {j} : IsNormalForm j γ → IsNormalForm j (S
 lemma termsOver.isIntMatrix_termPosition : γ ∈ S.termsOver c r c' →
   IsIntMatrix (Ô E) (S.termPosition c c' γ).1.1 | ⟨k, _, e⟩ => e ▸ k.2.isIntMatrix
 
-lemma classCoord_conj_splitGram c : (S.classCoord c)ᴴ * (S.latMiddle _).splitGram * S.classCoord c =
-  (S.ratMiddle _).splitGram := gram_inv_of_gram_eq
-  (gram_mul_of_gram_eq (toBesselH _ _ _).2 (gram_besselLatticeBasis _ _ S.piBar_mul_star))
+lemma classCoord_conj_splitPairingMatrix c : (S.classCoord c)ᴴ * (S.latMiddle _).splitPairingMatrix * S.classCoord c =
+  (S.ratMiddle _).splitPairingMatrix := pairingMatrix_inv_of_pairingMatrix_eq
+  (pairingMatrix_mul_of_pairingMatrix_eq (toBesselH _ _ _).2 (pairingMatrix_besselLatticeBasis _ _ S.piBar_mul_star))
 
 lemma frameImage_termPosition : frameImage (S.termPosition c c' γ) = S.classCoord c * finAdeleMat
   (frameImage γ.1.1) := coe_termPosition c .. ▸ frameImage_mul_of_mem_agreeWithOneOn (by simp) _
 
-lemma frameGram_termPosition : (S.latMiddle _).frameGram (S.termPosition c c' γ) =
+lemma framePairingMatrix_termPosition : (S.latMiddle _).framePairingMatrix (S.termPosition c c' γ) =
   finAdeleMat (S.frameProducts γ) := by
-  simp [frameGram_eq_frameImage, frameImage_termPosition, ← classCoord_conj_splitGram c,
-    ← Matrix.mul_assoc, map_splitGram_ratMiddle, -splitGram]
+  simp [framePairingMatrix_eq_frameImage, frameImage_termPosition, ← classCoord_conj_splitPairingMatrix c,
+    ← Matrix.mul_assoc, map_splitPairingMatrix_ratMiddle, -splitPairingMatrix]
   congr; simp [classCoord, ← ext_iff]
 
 lemma IsNear.mul_of_mem_besselU0 {u'} (h : S.IsNear γ) (hu : u ∈ besselU0) (hu' : u' ∈ besselU0) :
@@ -293,7 +294,7 @@ lemma of_size_bounds {p : Prop} (h : 2 ≤ S.g → 2 ≤ S.tailScale → 1000 �
 
 lemma IsNear.norm_frameProducts_le [S.IsAdmissible] : S.IsNear γ → ‖Φ w (S.frameProducts γ a b)‖ ≤
   S.b ^ (5 * 𝔰.n ^ 2) | ⟨y, h, k⟩ => (by
-  obtain ⟨t⟩ := norm_realFrameGram_le_mul (S.ratToInf γ w) (y w) a b, S.thousand_le_b
+  obtain ⟨t⟩ := norm_realFramePairingMatrix_le_mul (S.ratToInf γ w) (y w) a b, S.thousand_le_b
   simp [boxedPoints, boxSize, forall_and, -forall_fin_succ'] at *
   nth_grw 1 [← one_le_abs_kappa, h.1, k.1, N_le] at t <;> simp [field] at *
   grw [t]; gcongr <;> nlinarith [S.ϱ_le])
@@ -312,5 +313,5 @@ lemma termsOver.eq_and_mem_classUnip₀ [S.IsAdmissible]
     |>.imp_right fun b ↦ ⟨b, b.1, fun i _ ⟨a, h⟩ ↦ h ▸ congrFun₂ (frameImage_inv_mul_eq_iff.2 e) ..⟩
 
 lemma isIntegral_frameProducts : IsIntegral ℤ (S.frameProducts γ a b) := by
-  simpa using congr($frameGram_termPosition a b).subst
-    (S.isUnimodular_latMiddle.splitGram.isIntMatrix.mul (termsOver.isIntMatrix_termPosition k) _ _)
+  simpa using congr($framePairingMatrix_termPosition a b).subst
+    (S.isUnimodular_latMiddle.splitPairingMatrix.isIntMatrix.mul (termsOver.isIntMatrix_termPosition k) _ _)

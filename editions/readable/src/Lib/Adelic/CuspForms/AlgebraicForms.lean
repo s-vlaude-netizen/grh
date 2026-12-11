@@ -33,22 +33,22 @@ lemma integral_eq_classIntegral_of_isLevel {F} (hF : V.IsAutomorphic F) {K} (o :
       (by simp [← k · · ⟨_, ·⟩])) L.2).inter o.2⟩) inf_le_left a,
     classIntegral, ← relIndex_inf_mul_relIndex, Rat.smul_def, o.1, field]
 
-attribute [local simp] dsKernel algFormCoeff_apply realConv typeKernel gramForm_highestVector_self
+attribute [local simp] dsKernel algFormCoeff_apply realConv typeKernel pairingMatrixForm_highestVector_self
   mul_assoc schur_orthogonality
 
 /-- Let V be standard and φ an algebraic form of weight (κ, e) with open stabiliser under right
 translation. For every linear functional L, the function g ↦ L(ḡ_∞⁻¹ φ(g_f)) on G
 (`algFormCoeff`) is automorphic. -/
 lemma isAutomorphic_algFormCoeff {L} : V.IsAutomorphic (algFormCoeff s L ψ) := i.std_induction
-    ⟨L.continuous_on_pi.comp (.matrix_mulVec (by simp [weylRep, -Pi.inv_apply]; fun_prop)
+    ⟨L.continuous_on_pi.comp (.matrix_mulVec (by simp [highestWeightRep, -Pi.inv_apply]; fun_prop)
     (isLocallyConstant_of_eventually_mul (OpenSubgroup.mem_nhds_one ⟨rightStab ψ.1,
   ψ.2.1⟩)).continuous.snd'), by
     rintro _ ⟨γ, rfl⟩ g; erw [algFormCoeff_apply, ψ.2.2]; simp [weightRep], ⟨_, ψ.2.1⟩, fun _ ↦
   (by simp [· _])⟩
 
-lemma star_ofAlgForm (h : s = 1) x g : star (ofAlgForm l s φ (x, g)) = gramForm (φ.1 g)
-    (conjWeylRep κ e x (highestVector κ l)) := by cases h; simp [← gramForm_conjWeylRep (e :=
-  e) x⁻¹ (φ.1 _), conj_gramForm]
+lemma star_ofAlgForm (h : s = 1) x g : star (ofAlgForm l s φ (x, g)) = pairingMatrixForm (φ.1 g)
+    (conjWeylRep κ e x (highestVector κ l)) := by cases h; simp [← pairingMatrixForm_conjWeylRep (e :=
+  e) x⁻¹ (φ.1 _), conj_pairingMatrixForm]
 
 include h
 
@@ -64,7 +64,7 @@ lemma integral_mul_eq_classIntegral K [IsLevel K] {Φ} (hΦ : V.IsAutomorphic Φ
 lemma isForm_ofAlgForm : V.IsForm (typeKernel l s) (ofAlgForm l s ψ) :=
   i.std_induction ⟨isAutomorphic_algFormCoeff ψ, ((stdSpace ..).isAutomorphic_algFormCoeff
   ψ).mem_rapidFunctions.2.bounded, by simp [funext_iff, h.prod_formalDegree, h _,
-  ← h.gramForm_conjWeylRep_eq_dsCoeff, ← Complex.ofReal_prod]⟩
+  ← h.pairingMatrixForm_conjWeylRep_eq_dsCoeff, ← Complex.ofReal_prod]⟩
 /-- For V standard and l twice the Harish-Chandra parameter of (κ, e), the linear isomorphism F
 ↦ φ_F from forms of type e_l to smooth algebraic forms of weight (κ, e). -/
 def toAlgForm (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e l) :
@@ -77,10 +77,10 @@ def toAlgForm (V : Space E n s) [i : V.IsStd] (h : IsHCParam κ e l) :
   fun γ g ↦ ((MeasureTheory.integral_mul_left_eq_self
   ..).symm.trans (by simp [← r _ ⟨γ, rfl⟩ (_, g)]; rfl)).trans ((weightRep κ e _
   γ).toContinuousLinearMap.integral_comp_comm integrable_of_compactSpace)⟩, Subtype.ext (.trans
-  (funext fun ⟨x, g⟩ ↦ ((MeasureTheory.integral_mul_left_eq_self _ x).trans ((gramForm (n :=
+  (funext fun ⟨x, g⟩ ↦ ((MeasureTheory.integral_mul_left_eq_self _ x).trans ((pairingMatrixForm (n :=
   n) _ ∘ₗ conjWeylRep κ e _).toContinuousLinearMap.integral_comp_comm
   integrable_of_compactSpace)).symm.trans (by
-    simp [h.prod_formalDegree, h.gramForm_conjWeylRep_eq_dsCoeff, ← Complex.ofReal_prod]; ac_rfl))
+    simp [h.prod_formalDegree, h.pairingMatrixForm_conjWeylRep_eq_dsCoeff, ← Complex.ofReal_prod]; ac_rfl))
   (f integrable_of_compactSpace))⟩⟩))
 
 lemma ofAlgForm_toAlgForm y : ofAlgForm l s (V.toAlgForm h y) = y := congr($((V.toAlgForm h).3 y))

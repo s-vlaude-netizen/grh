@@ -84,9 +84,10 @@ lemma coeffEmb_surjective : (coeffEmb O).Surjective := (let := ·.toAlgebra
                 (exists_gp_eq_algHom (lift.restrictScalars (S := O) _)).imp fun _ h ↦ AlgHom.ext
                   ((h _).symm.trans <| lift.2 ·))
 
-lemma tateTwist_smul {A} {h : PadicPlaceEmbedding E A ℓ} c g (x : Unit → ↑O) :
-  tateTwist ℓ E O c g.1 • x = cyclotomicGp (h.toGp g) ^ (-c : ℤ) • x := by simp [_root_.funext_iff,
-  h.cyclotomicGp_eq_cycChar, tateTwist, cycInv, Units.smul_def, Algebra.smul_def]
+lemma cyclotomicTwist_smul {A} {h : PadicPlaceEmbedding E A ℓ} c g (x : Unit → ↑O) :
+  cyclotomicTwist ℓ E O c g.1 • x = cyclotomicGp (h.toGp g) ^ (-c : ℤ) • x := by
+                                                                           simp [_root_.funext_iff,
+  h.cyclotomicGp_eq_cycChar, cyclotomicTwist, cycInv, Units.smul_def, Algebra.smul_def]
 
 lemma IsCompletionGroup.complexEmbOf_eq_iff {E Γ} [Field E] [Group Γ] [TopologicalSpace Γ] {e :
   E →+* PadicAlgCl ℓ} {j : Γ →* Gp ℓ} [PadicIso ℓ] (hj : IsCompletionGroup e j) {g g'} :
@@ -108,7 +109,7 @@ lemma sum_complexEmbOf_le (a : _ → ℕ) : ∑ v, ∑ σ with ∃ g, complexEmb
 /-- Let A span Z, of finite dimension, x_b ∈ Z. Suppose each nonzero p ∈ A has a map G, a multiple
 of j on each v ∈ A, whose scalars ι⁻¹(l) at p have ‖lm‖ ≥ e^{−γ}, and ‖m·ιη_a(w)‖ ≤ 1 if w ∈ Z,
 jw = Gx_b. Then ‖ι det η_a(x_b)‖ ≤ e^{γ dim Z}. -/
-lemma norm_gram_det_le_of_operators {V W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W]
+lemma norm_pairingMatrix_det_le_of_operators {V W : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W]
   [Module ℂ W] {A Z} (hZ : span ℂ A = Z) [Module.Finite ℂ Z] (j : V →ₗ[ℂ] W) (η : Fin (finrank ℂ
   Z) → Dual ℂ V) {x : _ → V} (hx : ∀ b, x b ∈ Z) {γ} m (h : ∀ p ∈ A, p ≠ 0 → ∃ G : V →ₗ[ℂ] W, (∀ v ∈
   A, ∃ l : ℂ, G v = l • j v) ∧ (∀ l, G p = l • j p → exp (-γ) ≤ ‖ιℓ l * m‖) ∧ ∀ a b, ∀ w ∈ Z, j w =

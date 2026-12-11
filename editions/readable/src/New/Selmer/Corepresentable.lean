@@ -92,7 +92,7 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
     b).valuation_natCast_eq_one_iff, placesDividing, (B v _).mt]) h 1, hW⟩ (hS.union h₀.cj)
   choose k hk using (Nat.modEq_iff_exists_eq_add hp.pos).1 ((F.mem_ker_cycCharMod_iff
     (by simp [hA.valuation_natCast_eq_one_iff]; grind [placesDividing])).1 H.1.1).symm
-  choose _ _ e o _ using hA.exists_localArtin_eq_tameGenerator
+  choose _ _ e o _ using hA.exists_localReciprocity_eq_tameGenerator
   let r := (LocInt P).unitGroupToResidueFieldUnits.comp (.mk' (fun t ↦
     ⟨t * uniformizer P ^ (Valued.v t.1).log,
     (Valued.v.mem_unitGroup_iff ..).2 (by simp [WithZero.exp_neg, -WithZero.inv_exp])⟩)
@@ -118,12 +118,12 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
       pow_add, pow_mul, *, ← mul_one_sub, Valuation.map_sub_swap] using F.2 _ v.le))))⟩
   let θ := η.comp (mk' _)
   have V a h : θ a = f (ideleAt P a) := congr($hθ.1 ⟨a, h⟩)
-  choose h hh d using exists_comp_artinMap Gal(Ω/E₁) (θ.comp (.id _ / starMulAut.toMonoidHom))
+  choose h hh d using exists_comp_reciprocityMap Gal(Ω/E₁) (θ.comp (.id _ / starMulAut.toMonoidHom))
     ((continuous_of_continuousAt_one _ ((((Continuous.of_isOpen_ker f (isOpen_of_forall_pow_mem
     (by simp) (pow_index_mem _))).comp_continuousOn (by fun_prop)).congr
     V).continuousAt ((isOpen_idelesUnitOff T).mem_nhds (by simp)))).comp (continuous_id.div'
     continuous_star)) fun x ↦ le_comap_mk' _ η.ker ⟨x / star x, by aesop⟩
-  have g := d _ _ (hA.artinAt_eq_of_localArtin_eq e ▸ artinMap_locIdele ..)
+  have g := d _ _ (hA.reciprocityAt_eq_of_localReciprocity_eq e ▸ reciprocityMap_locIdele ..)
   simp [star_locIdele, ↓locIdele_mem_idelesUnitOff, *, f, r, (isSplit_of_q_prime hp).symm] at g
   have F := by simpa using F.mul_iff.2 (hA.tameGenerator ^ (h σ⁻¹).toAdd.val).2
   exact ⟨P, hP ∘ .inr, hp, ⟨A, _, _, h⟩, (G _ F).2.self_of_nhds, by ext; simp [g], fun _ t
@@ -132,7 +132,7 @@ lemma exists_isAnticyclotomicAt [ThePrime ℓ'] N (S : Finset (FinPlace E₁)) {
 
 /-- The even classes: locally constant cocycles c in (O/ℓ^ν)(−e), unramified off ℓ, S and S̄,
 with c(g^c) = c(g), vanishing on the elements of decomposition groups above ℓ in ker cyc. -/
-def evenClasses (O : CoeffRing ℓ) S ν e := {c ∈ selmerModule (tateTwist ℓ E O e)
+def evenClasses (O : CoeffRing ℓ) S ν e := {c ∈ selmerModule (cyclotomicTwist ℓ E O e)
   (placesDividing E ℓ ∪ .conjClosure S) ∅ (QuotSpan (ℓ ^ ν : ↑O)) |
   (∀ g, c (conjGal g) = c g) ∧ ∀ g ∈ shaLocalSet ℓ E 1, c g = 0}
 
@@ -150,7 +150,7 @@ structure IsPrimeTriangle (w : J → FinPlace E) (τ φ : J → Gal(Ω/E)) (a : 
   [Fintype J] (t) (ty : J →o {e : Fin t // 0 < e.1}) (h c) where
   isNewPlaces : IsNewPlaces ν w τ φ
   detect : ∃ s : Finset _, (card J + s.card) * h ≤ c ∧ ∀ (O : CoeffRing ℓ) e, ∀ z ∈ selmerModule
-    (tateTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)), (∀ g ∈ s, z g = 0) → z = 0
+    (cyclotomicTwist ℓ E O e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : ↑O)), (∀ g ∈ s, z g = 0) → z = 0
   prod_dvd (e : Fin t) : ∏ k ∈ {e}ᶜ, ((cycChar Ω ℓ a⁻¹ ^ e.1).1 - (cycChar Ω ℓ a⁻¹ ^ k.1).1) ∣ ℓ ^ h
   step O j : ∀ z ∈ evenClasses O (.range w) ν (ty j).1, (∀ i < j,
     z (τ i) = 0 ∧ ((ty i).1 = (ty j).1 → z (φ i) = 0)) → ℓ ^ h • z (τ j) = 0
@@ -188,7 +188,7 @@ lemma IsNewPlaces.mem_selmerModule_of_tame_eq_zero {w : J → FinPlace E} {τ φ
   IsNewPlaces ν w τ φ) {n : Type} [Fintype n] {ρ : _ →* Matrix n n Λ} {c S T L} (k :
   c ∈ selmerModule ρ T L (QuotSpan (ℓ ^ e : Λ))) (h : ∀ k, c (withConjInv τ k) =
   0) (l : T ⊆ S ∪ .conjClosure (.range w) := by clear * -; intro; simp <;> grind) (hu :
-  ∀ g ∈ inertiaAbove Sᶜ, cycChar Ω ℓ g = 1 → ρ g = 1 := by simp +contextual [tateTwist, cycInv]) :
+  ∀ g ∈ inertiaAbove Sᶜ, cycChar Ω ℓ g = 1 → ρ g = 1 := by simp +contextual [cyclotomicTwist, cycInv]) :
   c ∈ selmerModule ρ S L _ := selmerModule_mono k .rfl fun v
   _ ↦ have ⟨j, o⟩ : ∃ j, v = w j ∨ v = star (w j) := by grind [star_star]
   ((exists_conj_side_detects nsmul_quot_eq_zero _ (hw j).2.2.choose_spec.2 (hw j).1

@@ -51,12 +51,12 @@ lemma Grading.exists_isAdaptedAt : ∃ b β, Y.IsAdaptedAt y b β :=
 variable {w} {Y : Grading V N X s} {y : Gf E ι} {b β g g' b' β'} (h : Y.IsAdaptedBasis g b β) (h' :
   Y.IsAdaptedBasis g' b' β')
 
-lemma Grading.IsAdaptedAt.gram_string_entry [Fintype X] (h : Y.IsAdaptedAt y b β) i j (hj : j ≤
+lemma Grading.IsAdaptedAt.pairingMatrix_string_entry [Fintype X] (h : Y.IsAdaptedAt y b β) i j (hj : j ≤
   i.rev) : letI k := (b⁻¹ * (V.xFin * y))⁻¹.1
   letI f := Y.indexEquiv ∘ .inr; (kᴴ * k) (f i) (f j) = V.J (f i) (f j) • (star (β i) * β j).1 := by
-  erw [← mul_one _ᴴ, gram_mul_of_gram_eq (gram_inv_of_gram_eq (gram_mul_of_gram_eq V.gram_xFin y.2))
+  erw [← mul_one _ᴴ, pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_inv_of_pairingMatrix_eq (pairingMatrix_mul_of_pairingMatrix_eq V.pairingMatrix_xFin y.2))
     (mul_assoc ..), Y.2, mul_apply, sum_eq_single (Y.indexEquiv (.inr i))] <;>
-    simp [↓map_gradedGram_mul_apply, gradedGram, stringReversal, reindex_equiv Y.indexEquiv]
+    simp [↓map_gradedPairingMatrix_mul_apply, gradedPairingMatrix, stringReversal, reindex_equiv Y.indexEquiv]
     <;> grind [IsAdaptedBasis, flagOrder, BlockTriangular, star_zero, Algebra.smul_def]
 
 lemma Grading.IsAdaptedBasis.inv (h : Y.IsAdaptedBasis g b β) : Y.IsAdaptedBasis b⁻¹ b⁻¹ β⁻¹ :=
@@ -94,8 +94,8 @@ lemma Grading.IsAdaptedAt.exists_mem_besselFin {E X ι} [Field E] [CMType E] [Fi
   let P {g} (h : g ∈ intGL ι (Ô E)) : IsPrimitiveMatrix (Ô E) (submatrix (Units.inv g) id f) :=
     (mem_intGL.1 h).symm.imp (by tauto) fun H ↦ ⟨g.1.submatrix f id, fun i ↦ H (f i),
       (g.3 ▸ submatrix_one f (by aesop_cat) : (g.1 * g.inv).submatrix f f = 1)⟩
-  peel witt_Ô (P h.2) (P h'.2) (by ext; erw [h.gram_string_entry,
-    h'.gram_string_entry] <;> grind) with g n e
+  peel witt_Ô (P h.2) (P h'.2) (by ext; erw [h.pairingMatrix_string_entry,
+    h'.pairingMatrix_string_entry] <;> grind) with g n e
   refine Y.mem_besselGroup_iff_sub_one.2 (Y.indexEquiv.surjective.forall₂.2 fun _ _ _ _ ↦ ?_)
   have q {i} c : (V.ratCoordMatrixFin (x' * g * x⁻¹) * b) i (f c) = b' i (f c) := by
     simpa [submatrix_mul (e₂ := id), ratCoordMatrixFin] using! congr(((V.xFin * x').1 * $e) i _)

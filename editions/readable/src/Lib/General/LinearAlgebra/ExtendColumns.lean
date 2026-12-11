@@ -79,7 +79,7 @@ def FI.level {ϱ μ} : SplitIndex ϱ μ → ℕ := (↑) ⊕ᵥ ((fun _ ↦ ϱ) 
 
 /-- The Gram matrix of hyperbolic planes indexed by σ plus the form T: identity blocks pair the
 two copies of σ, and T is the middle block. -/
-abbrev hyperbolicGram σ (T : Matrix μ μ R) : Matrix (σ ⊕ μ ⊕ σ) (σ ⊕ μ ⊕ σ) R :=
+abbrev hyperbolicPairingMatrix σ (T : Matrix μ μ R) : Matrix (σ ⊕ μ ⊕ σ) (σ ⊕ μ ⊕ σ) R :=
   fromBlocks 0 (fromCols 0 1) (fromRows 0 1) (T.fromBlocks 0 0 0)
 
 /-- The indices of the frame (f_1, …, f_n) = (e_1, …, e_ϱ, z) in the basis of the whole space. -/
@@ -88,12 +88,12 @@ def Shape.besselFrame : Fin (𝔰.ϱ + 1) → 𝔰.BesselIndex := snoc .inl 𝔰
 variable {n : Type*} [Fintype n] {α : Type*} [LinearOrder α] (lev : n → α) {r : n → n → Prop}
 
 /-- For N in R, the block diagonal Gram matrix on V_ϱ that is the identity on X₀ and −N at z. -/
-def Shape.middleGram (N : R) : 𝔰.Form R := fromBlocks 1 0 0 (of fun _ _ ↦ -N)
+def Shape.middlePairingMatrix (N : R) : 𝔰.Form R := fromBlocks 1 0 0 (of fun _ _ ↦ -N)
 
 /-- The Gram matrix of the whole space: ϱ hyperbolic planes, pairing e_j with e*_j by identity
 blocks, together with T as the middle block on V_ϱ. -/
-def Shape.Form.splitGram {𝔰 : Shape} (T : 𝔰.Form R) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R :=
-  hyperbolicGram _ T
+def Shape.Form.splitPairingMatrix {𝔰 : Shape} (T : 𝔰.Form R) : Matrix 𝔰.BesselIndex 𝔰.BesselIndex R :=
+  hyperbolicPairingMatrix _ T
 
 /-- The subgroup of GL_n(R) of matrices that are block upper triangular for the level function
 lev. -/
@@ -147,11 +147,11 @@ abbrev frameImage (γ : Matrix 𝔰.BesselIndex _ R) := γ.submatrix id 𝔰.bes
 
 /-- For a square matrix γ on the whole space with Gram matrix J, the submatrix of Jγ on the
 frame indices: Z(γ) = (h(f_j, γf_l)). -/
-def Shape.Form.frameGram (γ : Matrix 𝔰.BesselIndex _ R) :=
-  (T.splitGram * γ).submatrix 𝔰.besselFrame 𝔰.besselFrame
+def Shape.Form.framePairingMatrix (γ : Matrix 𝔰.BesselIndex _ R) :=
+  (T.splitPairingMatrix * γ).submatrix 𝔰.besselFrame 𝔰.besselFrame
 
 /-- The unitary group of the whole space. -/
-abbrev Shape.Form.G [StarRing R] := U T.splitGram
+abbrev Shape.Form.G [StarRing R] := U T.splitPairingMatrix
 
 /-- The square submatrix of γ on the rows and columns of the frame (e₁, …, e_ϱ, z). -/
 def frameMatrix (γ : T'.G) := γ.1.1.submatrix 𝔰.besselFrame 𝔰.besselFrame
@@ -164,9 +164,9 @@ def Shape.Form.besselU := (unitriangular FI.level R').subgroupOf T'.G
 def Shape.Form.besselU0 :=
   T'.besselU ⊓ (agreeWithOneOn (fun _ j ↦ j ∈ Set.range 𝔰.besselFrame) R').subgroupOf _
 
-export Shape (besselFrame middleGram)
+export Shape (besselFrame middlePairingMatrix)
 
-export Shape.Form (splitGram frameGram besselU besselU0)
+export Shape.Form (splitPairingMatrix framePairingMatrix besselU besselU0)
 
 /-- The Levi subgroup of a labelling τ of the indices: matrices in GL_k(W) whose (i,j) entry
 vanishes whenever τ(i) ≠ τ(j). -/

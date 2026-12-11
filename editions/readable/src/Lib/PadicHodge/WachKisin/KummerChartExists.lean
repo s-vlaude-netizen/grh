@@ -146,31 +146,31 @@ lemma Lift.exists_smul_teichmuller_eq [hC : @IsClosed (Gp p) _ C] {π : PadicAlg
 
 /-- A Kummer chart: a chart and a subgroup Γ' of index prime to p, containing the elements near
 1, with j(Γ') the fixer of Λ and θ(z), containing for each l ≥ 0 a g with gz = [ε]^l z. -/
-class Lift.KummerChart extends chart : Chart where
+class Lift.RootTowerChart extends chart : Chart where
   (Γ' : Subgroup Γ) (index_coprime : Γ'.index.Coprime p) fixes (g : Γ') :
     chart.FixesThetaZ (toGp g.1)
   isChartOf : chart.IsChartOf (toGp.comp Γ'.subtype)
   nearOne_le : nearOne Γ ≤ .map Γ'.subtype ⊤
   exists_smul_z l : ∃ g : Γ', toGp g.1 • chart.z.1 = teichmuller p epsTilt ^ l * chart.z
 
-@[simp] lemma Lift.KummerChart.thetaPhiInv_phi_pow [GroupOverGp p] a r : thetaPhiInv a (FrobGroup.φ
+@[simp] lemma Lift.RootTowerChart.thetaPhiInv_phi_pow [GroupOverGp p] a r : thetaPhiInv a (FrobGroup.φ
   ^ a • r) = theta r := a.rec (by aesop) (by simp [pow_succ', mul_smul, frobGroup_phi_smul])
 
-variable {Γ} [k : Lift.KummerChart Γ]
+variable {Γ} [k : Lift.RootTowerChart Γ]
 
 /-- The number d = 0 if the index e of the chart is 1, and d = v_p(e) + 1 otherwise. -/
-def Lift.KummerChart.differentExp := if k.e = 1 then 0 else padicValNat p k.e + 1
+def Lift.RootTowerChart.differentExp := if k.e = 1 then 0 else padicValNat p k.e + 1
 
 /-- The Kummer chart is unramified: E = z + p, the index e is 1, and d = 0. -/
-def Lift.KummerChart.IsUnramified := k.E = k.z + p ∧ k.e = 1 ∧ differentExp = 0
+def Lift.RootTowerChart.IsUnramified := k.E = k.z + p ∧ k.e = 1 ∧ differentExp = 0
 
-lemma Lift.KummerChart.chart_isChartOf : k.chart.IsChartOf Γ.overGp.toGp :=
+lemma Lift.RootTowerChart.chart_isChartOf : k.chart.IsChartOf Γ.overGp.toGp :=
   (k.isChartOf · · |>.elim (⟨·, ·⟩))
 
 /-- If j(Γ) is open, there is a chart over Λ = W(F_{p^f}) with ef = [G_p : j(Γ)] such that j(Γ)
 fixes Λ and θ(z), contains the fixer of θ(S), a p^f-Frobenius and elements with gz = [ε]^l z
 for all l ≥ 0; e = 1, E = z + p if j(Γ) contains inertia. -/
-lemma Lift.exists_kummer_chart Γ [Group Γ] [𝒥 : OverGp Γ p] : ∃ k : KummerChart ⟨Γ⟩,
+lemma Lift.exists_rootTower_chart Γ [Group Γ] [𝒥 : OverGp Γ p] : ∃ k : RootTowerChart ⟨Γ⟩,
   (∀ g, k.FixesThetaZ (𝒥.toGp g)) ∧ k.e * k.f = 𝒥.toGp.range.index ∧ (inertiaGroup _ (intQpBar p) ≤
   𝒥.toGp.range → k.IsUnramified) ∧ ∃ φ ∈ 𝒥.toGp.range, IsFrob (intQpBar p) (p ^ k.f.val) φ := by
   obtain ⟨L, ⟨⟨e, f, ⟨⟨_, ⟨h2⟩⟩⟩⟩⟩⟩ := @residueCard_padic p _ ▸ IsLocalGalois.of_finite ⟨_, 𝒥.2.1⟩
@@ -208,4 +208,4 @@ lemma Lift.exists_kummer_chart Γ [Group Γ] [𝒥 : OverGp Γ p] : ∃ k : Kumm
     .mk0 π.1 (mod_cast hπ.ne_zero)) (isUniformiser_iff_irreducible.2 ⟨_, hπ⟩) · · · |>.imp' (↑) ?_)
     c.varpiFlat (epsTilt ^ l * c.varpiFlat) 1 ?_ ?_)⟩, ?_, ?_, ?_, φ, φ.2, hφ⟩ <;> simp +contextual
     [*, a.eq, c.z_eq_teichmuller, κ, Chart.E, ← coe_eq, mem_localFieldOf.1, Subtype.ext_iff,
-    KummerChart.IsUnramified, KummerChart.differentExp, Chart.FixesThetaZ, FixesLambda, hf ⟨_, _⟩]
+    RootTowerChart.IsUnramified, RootTowerChart.differentExp, Chart.FixesThetaZ, FixesLambda, hf ⟨_, _⟩]

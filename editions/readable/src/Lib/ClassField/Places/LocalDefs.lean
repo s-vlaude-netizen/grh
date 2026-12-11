@@ -79,7 +79,7 @@ def classOfInv := epsilon (IsClassOfInv Γ K A)
 
 /-- The homomorphism f : L^× → Γ^ab satisfies χ(f x) = −inv(δχ ∪ x) for all characters χ and all
 x, inv the local invariant; for L = K, the local Artin map. -/
-def IsLocalArtin {L} [Field L] [Algebra L Ω] [SMulCommClass Γ L Ω] (f :
+def IsLocalReciprocity {L} [Field L] [Algebra L Ω] [SMulCommClass Γ L Ω] (f :
   Lˣ →* TopologicalAbelianization Γ) := ∀ χ x, classOfInv Γ K A
   (QZChar.abelianLift χ (f x)).toAdd = -cyclicClass _ χ (DiscreteUnits.ofBase _ Ω (.ofMul x))
 
@@ -89,7 +89,7 @@ variable (Γ) [IsProGalois Γ K Ω] [NumberField K] (v : IsDedekindDomain.Height
 
 /-- The local Artin map at v: a chosen homomorphism from K_v^× to the abelianised decomposition
 group of A with χ(Art x) = −inv(χ, x) for all χ and x ∈ K^×. -/
-def localArtin := epsilon fun f : (v.adicCompletion K)ˣ →* _ ↦ IsLocalArtin (decompGroup Γ A)
+def localReciprocity := epsilon fun f : (v.adicCompletion K)ˣ →* _ ↦ IsLocalReciprocity (decompGroup Γ A)
   (fixedFieldOf (decompGroup Γ A)) A (f.comp (map (algebraMap K _).1))
 
 /-- For a finite prime v of the number field K, a chosen valuation subring of Ω lying over v. -/

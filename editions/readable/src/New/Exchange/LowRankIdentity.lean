@@ -42,9 +42,9 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
     ⟨⟩⟩
   convert integral_zero .. with h; obtain ⟨q, ⟨⟩⟩ := MulAction.surjective (scaleIdele E) q
   rw [O.2 x _ _ rfl (Matrix.mul_smul ..), hT.imp_symm fun o u ↦ (hv _ o u).imp' (· * atRealPlace
-    q⁻¹.1 u) fun y e ↦ .trans ?_ congr($(gram_inv_of_gram_eq rfl).map (evalInf u))]; simp; swap
-  rw [Matrix.map_mul, Matrix.map_mul, gram_mul, e, gram_mul, G.mat_preserves_stdForm, gram_mul,
-    gram_at_point_eq_map]; rfl
+    q⁻¹.1 u) fun y e ↦ .trans ?_ congr($(pairingMatrix_inv_of_pairingMatrix_eq rfl).map (evalInf u))]; simp; swap
+  rw [Matrix.map_mul, Matrix.map_mul, pairingMatrix_mul, e, pairingMatrix_mul, G.mat_preserves_stdForm, pairingMatrix_mul,
+    pairingMatrix_at_point_eq_map]; rfl
   simp [e, IntegralFrame.stdDatum, invOnUnits, χ.apply_eq_zero_iff, -mul_fromCols] at i
   erw [← fromCols_map, ← (?_ : X.coordMatrix p (D.k.fromCols D.i) * fromBlocks q _ 0 _ =
     D.kAdelic.fromCols _), Matrix.map_mul] at i
@@ -53,7 +53,7 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
   erw [Matrix.mul_assoc, G.mat, map_inv, coe_units_inv, inv_mul_eq_iff_eq_mul_of_invertible]
   simp [p, G.ofMat, radicalElt, Splitting.levi, ↓mul_fromCols]
   simp [kAdelic, iAdelic, ratMap]; ac_rfl
-  rw [hβ, ← one_mul k, ← mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt, gram_at_point_eq_map,
+  rw [hβ, ← one_mul k, ← mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt, pairingMatrix_at_point_eq_map,
     hx, sourceTerm_levi, k⁻¹.mat.mul_assoc, hY,
     Matrix.mul_smul, h.sourceTerm_localDatum D V hΦ _ _ (imp_intro congr($e ·))]
   simp_rw [one_mul, map_smul, Matrix.map_mul]; rfl
@@ -170,7 +170,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
     ← map_inv, pairWeil_integrated_right, -θ_apply]
   erw [integral_const_mul, hc B (B.det.map (.fst ..)) (funext (evalInf · |>.map_det _)).symm,
     ← mul_inv_eq_of_eq_mul (_ : B.det = .map _ _ * finIdeleIncl x.det)]
-  simp [thetaOnRealData, HeckeChar.finPart, ↓← eq_of_div_eq_one (𝔠.invOnUnits_mul_div_star o),
+  simp [thetaOnRealData, IdeleClassChar.finPart, ↓← eq_of_div_eq_one (𝔠.invOnUnits_mul_div_star o),
     rankTwist, pairWeil, AutChar.spaceChar, (congr(𝔠.ν.1 ⟨_ *
     $(star_star _), _⟩) : 𝔠.ν.baseChange.1 (Unitary.toUnits _) = 𝔠.ν.1 (_ * _)), (Units.ext rfl :
     y.toUnitary.1.det = Unitary.toUnits y.det), ideleAbs_eq_one_of_mem_unitary, κ, N, B, G.mat,
@@ -198,5 +198,5 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   simp [↓zero_mul]
   erw [hz.elim (Z _ _ T) fun ⟨e, _, a, l⟩ ↦ centreCoeff_eq_zero_of_not_negative (.inr _)
     (by simp [N]; linarith [negCount_neg_add s, 𝔠.weight_pos ·]) a (by simp [e])
-    (rankTwist_eq_mul_of_splitting D) d (e ▸ T) i, Z' _ _ T fun _ _ ↦ (⟨_, gram_map_real _ ·⟩),
+    (rankTwist_eq_mul_of_splitting D) d (e ▸ T) i, Z' _ _ T fun _ _ ↦ (⟨_, pairingMatrix_map_real _ ·⟩),
     mul_zero]

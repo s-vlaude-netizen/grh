@@ -115,9 +115,9 @@ lemma exists_isPrimeTriangle {ℓ E} [ThePrime ℓ] [Field E] [UnramCMField E] t
     ⟨by simpa [cycInv, map_ofNat] using map_dvd (algebraMap _ O) (
     .trans ⟨_, rfl⟩ (h2 _ e.2)), fun z k K ↦ ?_⟩⟩, s⟩
   choose m u _ c
-    using by simpa [mem_selmerModule_iff, tateTwist, -Pi.add_apply] using add_mem k.1 k.1
+    using by simpa [mem_selmerModule_iff, cyclotomicTwist, -Pi.add_apply] using add_mem k.1 k.1
   refine congrFun (sub_eq_zero.1 (R (e := e) _ (mem_selmerModule_iff.2 ⟨?_, ?_, ?_,
     (funext ?_).subst ((c.comp_continuous (continuous_const_mul γ⁻¹)).sub
     (c.comp_continuous (continuous_mul_const γ⁻¹)))⟩) fun _ h ↦
-    sub_eq_zero.2 (sah m _ _ (l (e, ⟨_, h⟩) O z k ▸ K _ rfl)))) <;> simp +contextual [m, tateTwist,
+    sub_eq_zero.2 (sah m _ _ (l (e, ⟨_, h⟩) O z k ▸ K _ rfl)))) <;> simp +contextual [m, cyclotomicTwist,
     cycInv, u, cycChar_eq_one_of_mem_inertiaAbove, obeying, -Pi.add_apply] <;> intros <;> module

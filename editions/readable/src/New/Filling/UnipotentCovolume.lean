@@ -23,7 +23,7 @@ the cutoff β_c(uy) over u in 𝖴_∞, for the product Haar measure, equals the
 does not depend on c. -/
 lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [StablyUnram E] {𝔰}
   (S : Filling E 𝔰) c [S.IsAdmissible] (y : _ → _) :
-  ∫⁻ u, S.classCutoff c fun v ↦ u v * y v ∂(.pi fun _ ↦ 𝔰.besselHaar) = .ofReal S.unipCovolume := by
+  ∫⁻ u, S.classCutoff c fun v ↦ u v * y v ∂(.pi fun _ ↦ 𝔰.besselInvariantMeasure) = .ofReal S.unipCovolume := by
   let φ := MonoidHom.mk' (fun (γ : S.classUnip c) v ↦
     (⟨_, γ.2.1.ratToInf_mem_unitriangularOn v⟩ : besselU)) (by aesop)
   have n a (j : Subtype (@IsFreeEntry 𝔰 ⟨a, ·⟩)) : inl a ≠ j.1 ∧ j.1 ≠ eStar a := by grind
@@ -49,10 +49,10 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
   have p := ((((measurePreserving_sigma (.symm (.subtypeProdEquivSigmaSubtype
     (@IsFreeEntry 𝔰 ⟨·, ·⟩)))).comp measurePreserving_flip).prod measurePreserving_flip).comp
     (measurePreserving_arrowProdEquivProdArrow ..)).comp
-    (measurePreserving_pi _ _ fun _ : InfinitePlace E ↦ measurePreserving_freeEntries_besselHaar)
+    (measurePreserving_pi _ _ fun _ : InfinitePlace E ↦ measurePreserving_freeEntries_besselInvariantMeasure)
   have hB := (MeasurableSet.univ_pi hF).prod (.univ_pi hF')
   have o := existsUnique_mul_mem_box (V := (fun a ↦ .of (Subtype (IsFreeEntry ⟨a, ·⟩) →
-    _)) ⊕ᵥ fun _ ↦ .of _) ((2 * ·.rev) ⊕ᵥ (2 * ·.rev + 1)) (fun u : InfinitePlace E → (𝔰.middleGram
+    _)) ⊕ᵥ fun _ ↦ .of _) ((2 * ·.rev) ⊕ᵥ (2 * ·.rev + 1)) (fun u : InfinitePlace E → (𝔰.middlePairingMatrix
     1).besselU ↦ Sum.rec (fun a j v ↦ (u v).1.1 (inl a) j) fun a v ↦ (freeEntries IsFreeEntry
     (u v).1.1.1).2 a) (fun _ _ e ↦ funext fun v ↦ injective_freeEntries_besselU congr((($e (inl _)
     ⟨_, ·.2⟩ v), swap ($e <| inr ·) v))) φ.range (Sum.rec _ _) (Sum.rec _ _) (Sum.rec uF uF') (by
@@ -79,7 +79,7 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
           mul_eq_zero.2 (or_not.imp (sub_eq_zero_of_eq ∘ x.2 _ k) fun n ↦ by
         have A c (_ : j = eStar c) :=
           congrFun₂ (U.coe_inv IsHermInvolution.mul_self (u v).1 ▸ (u v).1.1.mul_inv) k j
-        simp +contextual -dsimp [splitGram, r] at A
+        simp +contextual -dsimp [splitPairingMatrix, r] at A
         rcases j, k with ⟨_ | _ | _, _ | _ | _⟩ <;> simp at n <;> simp [r, n] at A <;> simp [*]
         grind [Complex.conj_eq_iff_im]) : ((x.1.1.1 - 1) * (_ - 1)) (inl a) j = 0)
     obtain ⟨rfl, a | a⟩ := G, i

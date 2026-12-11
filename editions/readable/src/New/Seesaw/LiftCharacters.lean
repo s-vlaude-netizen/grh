@@ -22,7 +22,7 @@ lemma Data.GaugeLe.restrictToY_of_diag {d : Gf _ _} (hs : ∀ τ, .map (adeleExt
   {c φ} (h : GaugeLe d c φ) : GaugeLe 1 c (D.restrictToY φ) := fun g ↦
   ((one_mul _).trans_le (h (D.borderU g))).trans' (Eq.trans_le (by
   erw [mulVec_mulVec, D.branching.2.1 _ _ fun τ ↦ (d.1.map (adeleExtension (weightEmbedding ιₚ
-    τ))).det⁻¹, smul_mulVec, ← mulVec_mulVec, Units.smul_def, norm_smul, weylGauge_smul]
+    τ))).det⁻¹, smul_mulVec, ← mulVec_mulVec, Units.smul_def, norm_smul, highestWeightRepGauge_smul]
   use congr($(?_) * ‖_ *ᵥ $(funext (by simp [mulVec_eq_sum]))‖)
   simpa [hs, apply_ite, @starRingEnd_apply D.E, branchExp] using congr(∏ τ :
     D.Φ, $((isEquiv_placeOfEmb
@@ -38,10 +38,10 @@ lemma Data.GaugeLe.restrictToY (hp : p ≠ D.N) {c φ} :
     GaugeLe 1 c φ → GaugeLe 1 c (D.restrictToY φ) :=
   restrictToY_of_diag D (by simp [D.notMem_piPlaces_of_ne hp, p_mem_inducedPlace, Units.ext_iff])
 
-lemma Data.weylNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : weylNormSq (σ ∘ (D.restrictToY φ).1 h) ≤
-  .exp (D.x ^ 70 - (∑ τ, D.branchExp τ : ℝ) * .log D.N) * weylNormSq (σ ∘ φ.1 (D.borderU h)) := by
+lemma Data.highestWeightRepNormSq_restrictToY_le (σ : ℂ →+* ℂ) φ h : highestWeightRepNormSq (σ ∘ (D.restrictToY φ).1 h) ≤
+  .exp (D.x ^ 70 - (∑ τ, D.branchExp τ : ℝ) * .log D.N) * highestWeightRepNormSq (σ ∘ φ.1 (D.borderU h)) := by
   have k (τ : D.Φ) := congr(‖weightEmbedding σ τ $D.π_mul_star‖.log)
-  erw [weylNormSq_comp_smul]
+  erw [highestWeightRepNormSq_comp_smul]
   simp [← sq, Function.comp_def, σ.map_mulVec, -RingHom.coe_comp] at *
   grw [D.branching.2.2.1 _ (sum_mono fun _ ↦ (sum_le_card_nsmul _ _ (D.n D.m * D.h) ?_).trans
     (mul_le_mul_left (c := D.n D.m) ?_ _)), ← mul_assoc, ← Real.le_exp_of_log_le]
@@ -132,15 +132,16 @@ lemma Data.exists_indexDvd_fourierOp_pow {P} {D : Data P} [PadicPlace _] (l :=
   use ((IndexDvd.of_det_dvd (det_diagonal.trans (prod_pow_eq_pow_sum ..)).dvd le_rfl).map
     ((Algebra.linearMap
     ..).compLeft _) le_sup_left le_rfl).comap ⟨⟨fun φ x ↦ φ.1 (stdEmbFin (γ x.1.out) * x.1.out)
-    x.2, by tauto⟩, by tauto⟩ (fun _ H ↦ ⟨(⟨_, (weylGauge_le_one_iff _ (by simp_all [mul_assoc])).1
+    x.2, by tauto⟩, by tauto⟩ (fun _ H ↦ ⟨(⟨_, (highestWeightRepGauge_le_one_iff _ (by
+                                                                           simp_all [mul_assoc])).1
     (H.2 _) ·.2⟩), ⟨⟩, rfl⟩) fun φ ⟨H, _⟩ ⟨_, ⟨y, _, rfl⟩, e⟩ ↦ ⟨H, fun g ↦ ?_⟩
   obtain ⟨c, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (D.columnLevel 0) Quotient.out_eq g
-  erw [levelSpace_smoothFormRep_apply H, one_smul, mul_assoc, mul_assoc, weylGauge_embFin,
-    ← weylGauge_embFin, ← φ.2.2 (γ c.out), ← weylGauge_mul _ (inv_mem (mul_mem (h' c.out)
-    (mem_integralAbove_of_inclGL_eq (D.atPlaces_conj_mem_mirabolic k).choose_spec.2))), weylGauge,
+  erw [levelSpace_smoothFormRep_apply H, one_smul, mul_assoc, mul_assoc, highestWeightRepGauge_embFin,
+    ← highestWeightRepGauge_embFin, ← φ.2.2 (γ c.out), ← highestWeightRepGauge_mul _ (inv_mem (mul_mem (h' c.out)
+    (mem_integralAbove_of_inclGL_eq (D.atPlaces_conj_mem_mirabolic k).choose_spec.2))), highestWeightRepGauge,
     show ιₚ ∘ _ = schur _ (fun _ ↦ diagonal (1 ⊕ᵥ D.N)) *ᵥ (ιₚ <| y ⟨c, ·⟩) by
     ext; simpa [schur_diagonal, prod_pow_eq_pow_sum] using congr(ιₚ ($e (c, _))).symm]
-  simp [weylRep, lastEntry, mul_assoc, d, adeleExtension_map_diagN, -coe_units_inv]
+  simp [highestWeightRep, lastEntry, mul_assoc, d, adeleExtension_map_diagN, -coe_units_inv]
   grw [norm_schur_mulVec_le .refl, pi_norm_le_iff_of_nonempty]; use (y ⟨c, ·⟩ |>.2)
   intro; split <;> simp [← map_inv, diagonal_apply, apply_ite (‖·‖ ≤ 1), norm_p_lt_one.le,
     NeZero.ne]
@@ -150,9 +151,9 @@ lemma Data.exists_indexDvd_fourierOp_pow {P} {D : Data P} [PadicPlace _] (l :=
   use .trans ‹_› ((h D.nonInducedPlaces).comap _ (fun _ H ↦ ?_) (by tauto)); use
     D.fourierOp_mem_column H.1; intro
   conv in fourierOp .. => unfold fourierOp
-  simp; apply weylGauge_sum_le; simp; intros
-  erw [weylGauge_smul, P.norm_map_psi₀,
-    ← weylGauge_mul _ (mem_integralAbove_of_inclGL_eq (l.atPlaces_embedGL _).symm)]
+  simp; apply highestWeightRepGauge_sum_le; simp; intros
+  erw [highestWeightRepGauge_smul, P.norm_map_psi₀,
+    ← highestWeightRepGauge_mul _ (mem_integralAbove_of_inclGL_eq (l.atPlaces_embedGL _).symm)]
   simpa [conjEmbedGL, ← mul_assoc] using! H.2 (_ / D.diagPointN 0)
   have s a b : t a = t b := by simpa [t, schur_diagonal, prod_pow_eq_pow_sum, swap_apply_eq_iff,
     ← submatrix_mul, Fintype.sum_prod_type] using det_mul_comm (schur D.κ fun _ ↦ (diagonal (if · =

@@ -24,10 +24,10 @@ variable {A ι : Type} {𝔰 : Shape} [CommRing A] [StarRing A] [TopologicalSpac
 
 omit [TopologicalSpace A] [MeasureSpace A] [Place A] in
 lemma form_tailVector (hN : π * star ↑π = N) : let J :=
-    (latMiddleGram 𝔰 N).splitGram; let e := tailVector π t x; star e ⬝ᵥ
+    (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix; let e := tailVector π t x; star e ⬝ᵥ
       J *ᵥ e = star x ⬝ᵥ x - (π * star π)⁻¹.1 * t * star t ∧ (J *ᵥ e) 𝔰.z = t := by
-  simp [← gram_besselLatticeBasis π N hN, ← mulVec_mulVec, ← star_mulVec_dotProduct, tailVector]
-  simp [besselLatticeBasis, splitGram, middleGram, entrywise]; grind [π.mul_inv, star_mul, star_one]
+  simp [← pairingMatrix_besselLatticeBasis π N hN, ← mulVec_mulVec, ← star_mulVec_dotProduct, tailVector]
+  simp [besselLatticeBasis, splitPairingMatrix, middlePairingMatrix, entrywise]; grind [π.mul_inv, star_mul, star_one]
 
 @[fun_prop] lemma continuous_tailVector : Continuous fun z : A × (𝔰.κ → A) ↦
   tailVector π z.1 z.2 := by simp [tailVector, mulVec_eq_sum]; fun_prop
@@ -35,14 +35,14 @@ lemma form_tailVector (hN : π * star ↑π = N) : let J :=
 /-- Slabs near the quadric h(e, e) = −N, N = ππ̄: for Φ ≥ 0 continuous of compact support and c
 > ∫Φ dδ_{−N}, all small measurable S have ∬_{y*y − ττ̄/N + N ∈ S} Φ(y − τz/N) dy dτ ≤
 md(π)·ν(δS)·c, ν on skew elements. -/
-lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram 𝔰 N).splitGram]
-  (F : HyperbolicBasis ι (latMiddleGram 𝔰 N) m) (hN : π * star ↑π = N) {Φ : _ → ℝ≥0} (hΦ :
+lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix]
+  (F : HyperbolicBasis ι (latMiddlePairingMatrix 𝔰 N) m) (hN : π * star ↑π = N) {Φ : _ → ℝ≥0} (hΦ :
   Continuous Φ) (cΦ : HasCompactSupport Φ) {c} (hc : ∫⁻ e, Φ e ∂F.floorQuadric 𝔰.top < c) : ∀ᶠ S in
   (𝓝 0).smallSets, MeasurableSet S → ∫⁻ τ, ∫⁻ y in {y | star y ⬝ᵥ y - ((π * star π)⁻¹ * τ * star τ -
   N) ∈ S}, Φ (tailVector π τ y) ≤ P.md π * P.skewMeasure {Γ | P.skewUnit⁻¹.1 * Γ ∈ S} * c := by
   filter_upwards [eventually_smallSets_forall.2
-    (((continuous_sub_right N).const_mul skewUnit.1).tendsto' 0 _ (by simp [splitGram,
-    latMiddleGram]) (eventually_comap.1 ((nhds_subtype ..).ge (((F.isDisintegration_floorVolume _
+    (((continuous_sub_right N).const_mul skewUnit.1).tendsto' 0 _ (by simp [splitPairingMatrix,
+    latMiddlePairingMatrix]) (eventually_comap.1 ((nhds_subtype ..).ge (((F.isDisintegration_floorVolume _
     rfl).continuousOn_lintegral hΦ cΦ).1.upperSemicontinuous _ _ hc))))] with S k mS
   grw [mul_right_comm, mul_assoc, ← measure_preimage_add_right _ (P.skewUnitMul _
     (star_mul_star π.1 π)), ← lintegral_indicator_const_le, ← lintegral_mono fun Γ ↦ ?_,
@@ -58,23 +58,23 @@ lemma HyperbolicBasis.eventually_mass_near_quadric_le [IsHermUnit (latMiddleGram
     entrywise, apply_ite, ← mul_assoc, ENNReal.mul_inv_cancel, Set.indicator, sub_add, *]
   grind [skewUnit.mul_inv]
 
-attribute [-simp] splitGram_eq_ite_oppositeIndex
+attribute [-simp] splitPairingMatrix_eq_ite_oppositeIndex
 
 variable {A : Type} [SemilocalField A] [StarRing A] [P : IntegralPlace A] {T :
-  𝔰.Form A} [IsHermUnit T.splitGram] (F : Level ι T m)
+  𝔰.Form A} [IsHermUnit T.splitPairingMatrix] (F : Level ι T m)
 /-- The principal congruence subgroup K(g) of the level: integral isometries congruent to 1
 modulo the unit g of F. -/
-abbrev Level.congGroup := unitaryLevel O F.g T.splitGram
+abbrev Level.congGroup := unitaryLevel O F.g T.splitPairingMatrix
 /-- F is the level of the lattice R^r: unimodular form, integral basis and g, box K, ball R^r,
 positions y⁻¹uy·K(g) with u in 𝖴, μH(K) = 1, θ(K) ≥ vol R^×, and an isotropic u with h(u, ·)
 the z-coordinate. -/
 structure IntegralPlace.IsLatticeLevel where
-  integral_data : IsUnimodular R T.splitGram ∧ IsIntMatrix R F.basisMatrix ∧ F.g.1 ∈ R ∧
+  integral_data : IsUnimodular R T.splitPairingMatrix ∧ IsIntMatrix R F.basisMatrix ∧ F.g.1 ∈ R ∧
     star F.g.1 = F.g
-  box_eq : volume P.intUnits ≤ F.θ F.boxSet ∧ F.boxSet = unitaryLevel R 1 T.splitGram ∧
+  box_eq : volume P.intUnits ≤ F.θ F.boxSet ∧ F.boxSet = unitaryLevel R 1 T.splitPairingMatrix ∧
     F.measureH F.boxSet = 1 ∧ F.𝔅 = intVectors P.R 𝔰.BesselIndex ∧ F.positions =
     {y⁻¹ * u * y | (y) (u ∈ T.besselU)} * F.congGroup
-  exists_isotropic : ∃ u, star u ᵥ* T.splitGram = Pi.single (𝔰.besselFrame 𝔰.top) 1 ∧
+  exists_isotropic : ∃ u, star u ᵥ* T.splitPairingMatrix = Pi.single (𝔰.besselFrame 𝔰.top) 1 ∧
     u (𝔰.besselFrame 𝔰.top) = 0
 
 /-- A lattice level with m+1 further hyperbolic pairs, ζ_R(m)^(ϱ+1) ≤ 1 + 2^(−ϱ−1), m < 9(ϱ+1)
@@ -88,24 +88,24 @@ variable {g : Aˣ} {F : Level ι T (m + 1)} [h : P.IsStdLevel F]
 /-- At a finite place, for self-conjugate N in R and a self-conjugate unit g of A lying in R,
 and |κ| = |ι| + 2m + 1, the form in the lattice basis has a lattice level
 `IntegralPlace.IsLatticeLevel` of modulus g. -/
-lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N).splitGram] (hN :
+lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix] (hN :
   N ∈ R ∧ star N = N) (hg : g.1 ∈ R ∧ star g.1 = g) (hm : 𝔰.k = card ι + 2 * m + 1) : ∃ F :
-  Level ι (latMiddleGram 𝔰 N) m, P.IsLatticeLevel F ∧ F.g = g := by
+  Level ι (latMiddlePairingMatrix 𝔰 N) m, P.IsLatticeLevel F ∧ F.g = g := by
   obtain ⟨⟨c, hc, e⟩, u, f⟩ := P.isAdelic.exists_norm_neg_one, isUnimodular_latMiddleGram 𝔰 hN,
     (equivOfCardEq (by simp +arith [hm]) : SplitIndex m ι ≃ {i // 𝔰.k₀ ≠ i})
   let E := inclMatrix A (![inl 𝔰.k₀, inr ()] ⊕ᵥ (inl <| f ·)) * @fromBlocks _ (SplitIndex m ι) _
     (SplitIndex m ι) A !![-1, -N * P.τ; 0, 1] 0 0 (fromBlocks 1 (fromCols 0 (P.τ • 1))
     (fromRows 0 (c • 1)) (fromBlocks 1 0 0 ((-star P.τ * c) • 1)))
   have hE : IsIntMatrix R E := .mul (by simp) (by simp [*])
-  let F : HyperbolicBasis ι (latMiddleGram 𝔰 N) m := ⟨E, by
-    rw [gram_mul, gram_inclMatrix]
-    simp [entrywise, latMiddleGram, diagonal, (f _).2.symm, Subtype.val_inj]
+  let F : HyperbolicBasis ι (latMiddlePairingMatrix 𝔰 N) m := ⟨E, by
+    rw [pairingMatrix_mul, pairingMatrix_inclMatrix]
+    simp [entrywise, latMiddlePairingMatrix, diagonal, (f _).2.symm, Subtype.val_inj]
     grind, by lia, by grind [md_det_eq_one, u.2]⟩
   let l := 𝔰.besselFrame 𝔰.top; let x : 𝔰.BesselIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
-  let J := (latMiddleGram 𝔰 N).splitGram; let φ p :=
-    F.floorBasis 𝔰.top *ᵥ flatChart (hyperbolicGram _ 1) (P.skewUnitMul (J l l)) p
+  let J := (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix; let φ p :=
+    F.floorBasis 𝔰.top *ᵥ flatChart (hyperbolicPairingMatrix _ 1) (P.skewUnitMul (J l l)) p
   obtain ⟨t, hx⟩ : (∀ p, φ p 𝔰.z = p.1.1) ∧ star x ᵥ* J = Pi.single l 1 ∧ x l = 0 :=
-    by simp +zetaDelta [entrywise, splitGram, latMiddleGram, diagonal]
+    by simp +zetaDelta [entrywise, splitPairingMatrix, latMiddlePairingMatrix, diagonal]
   have M := measurable_unitary_of_coe (f := fun p ↦
     U.of IsHermUnit.isUnit _ (exists_eichler_orbitPoint_eq (e := φ p) hx).1) (by fun_prop)
   have C := isClosed_of_entries_eq_one (J := J) (mem_floorGroup (l := 𝔰.n))
@@ -127,15 +127,15 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddleGram 𝔰 N)
       (mem_unitriGroup_of_mem_floorGroup (k / x).2) _).1 (inv_mem b))) (k / x).2 (by
       simpa [div_eq_mul_inv] using div_mem f c)⟩⟩ hg.2 ⟨intVectors_open_compact_vol.1, by simp,
     intVectors_open_compact_vol.2.1.closure⟩ ⟨unitaryLevel_open_compact.2,
-    unitaryLevel_open_compact.1.mul_left.measurableSet⟩, ⟨⟨u.splitGram, hE, hg⟩, ⟨.trans (by
+    unitaryLevel_open_compact.1.mul_left.measurableSet⟩, ⟨⟨u.splitPairingMatrix, hE, hg⟩, ⟨.trans (by
     simp [intVectors_open_compact_vol, -intVectors]) ((measure_mono (s := (intUnits ×ˢ intVectors R
     _) ×ˢ {b | b.1 ∈ R}) ?_).trans (le_map_apply M.aemeasurable _)), by tauto⟩, x, hx⟩, rfl⟩
-  · dsimp; erw [star_mulVec_dotProduct, mulVec_mulVec, mulVec_mulVec, F.gram_floorBasis,
+  · dsimp; erw [star_mulVec_dotProduct, mulVec_mulVec, mulVec_mulVec, F.pairingMatrix_floorBasis,
       form_flatChart] <;> simp +zetaDelta [k]
   rintro ⟨⟨_, w⟩, b⟩ ⟨⟨⟨d, v, r, rfl⟩, y⟩, a⟩
-  refine (fun c : ∀ i, φ ((v, w), b) i ∈ R ↦ u.splitGram.mem_unitaryLevel ?_ ?_) (IsIntMatrix.mulVec
+  refine (fun c : ∀ i, φ ((v, w), b) i ∈ R ↦ u.splitPairingMatrix.mem_unitaryLevel ?_ ?_) (IsIntMatrix.mulVec
     ?_ ?_) <;> simp (maxDischargeDepth := 19) [-sum_sum_type, entrywise, vecMulVec_apply, add_mem,
-    vecMul, x, u.splitGram.isIntMatrix _, F, hE _, J, y _, a.out, *]
+    vecMul, x, u.splitPairingMatrix.isIntMatrix _, F, hE _, J, y _, a.out, *]
 
 namespace IntegralPlace.IsStdLevel
 
@@ -176,7 +176,7 @@ R, and Λ = 2/md(α). -/
     star_vecMul, mul_comm]⟩)) (by simp [f])), le_iInf fun _ ↦ measure_mono fun c a i ↦ ?_⟩, fun j ↦
     (lintegral_contentIndex_pow_le c σ 0 _ hV ⟨rfl, card_fin _, by lia⟩).trans
     (Z (by simp; nlinarith))⟩
-  have H {v w} (a : v ∈ intVectors R _) b : star v ⬝ᵥ T.splitGram *ᵥ w ∈ R :=
+  have H {v w} (a : v ∈ intVectors R _) b : star v ⬝ᵥ T.splitPairingMatrix *ᵥ w ∈ R :=
     sum_mem fun i _ ↦ mul_mem (isAdelic.1.1 (a i)) (J.mulVec b i)
   obtain ⟨_, ⟨a, b⟩, _, ⟨c, d⟩, e⟩ := a _ (w _ (single_mem_intVectors i))
   simpa [entrywise, mul_comm] using isAdelic.1.1
@@ -195,7 +195,7 @@ R, and Λ = 2/md(α). -/
 set S·K(g) has η_a-mass md(g)^(k + 1 + 2(ϱ − a − 1) + 1/2), the number `Level.floorModulus`. -/
 lemma heisenbergMeasure_eq_floorModulus (hg : g.1 ∈ R ∧ star g.1 = g) (a : Fin 𝔰.ϱ) {S} (hS : S ≤
   unipotentBelow a) : heisenbergMeasure a {y | ∃ u ∈ S,
-  u * (y * 1) ∈ unitaryLevel R g T.splitGram} = F.floorModulus a g := by
+  u * (y * 1) ∈ unitaryLevel R g T.splitPairingMatrix} = F.floorModulus a g := by
   rw [heisenbergMeasure, dite_eq_left a.2, map_apply (by fun_prop)
     measurableSet_exists_mul_mem_level,
     (Set.ext fun p ↦ ?_ : _ ⁻¹' _ = Set.univ.pi (fun _ ↦ {x | g⁻¹.1 * x ∈ R}) ×ˢ _), prod_prod,
@@ -212,7 +212,7 @@ lemma heisenbergMeasure_eq_floorModulus (hg : g.1 ∈ R ∧ star g.1 = g) (a : F
     add_mem_cancel_right, vecMul, mulVec, dotProduct, add_assoc, h.integral_data.1.isIntMatrix _]
 
 lemma ascConv_unitaryLevel (hg : g.1 ∈ R ∧ star g.1 = g) j : j ≤ 𝔰.ϱ →
-  ascConv heisenbergMeasure j (SetLike.coe (unitaryLevel R g T.splitGram)) = ∏ l ∈ .range j,
+  ascConv heisenbergMeasure j (SetLike.coe (unitaryLevel R g T.splitPairingMatrix)) = ∏ l ∈ .range j,
   F.floorModulus l g := j.rec (by simp) fun j i a ↦ by rw [Finset.prod_range_succ, ← i (by lia),
   ← heisenbergMeasure_eq_floorModulus hg ⟨j, a⟩ le_rfl, ← ascConv_mconv_unfolding]; simp
 
@@ -245,10 +245,10 @@ lemma le_stackMeasure_boxSet i l (c : l + i = 𝔰.ϱ) : volume P.intUnits ^ (i 
     ite_eq_left (by lia), ← k, this, one_mul, mul_one, ← le_map_apply (by fun_prop), B,
     ← withDensity_apply_le, ← meas_le_lintegral₀ (by fun_prop), restrict_eq_self] <;> rintro _ ⟨d,
       c, b, rfl⟩
-  exacts [inv_mem (h.integral_data.1.mem_unitaryLevel R.one_mem (by simp [floorWeyl, weylOn, *])),
+  exacts [inv_mem (h.integral_data.1.mem_unitaryLevel R.one_mem (by simp [floorSwap, swapOn, *])),
     one_le_pow₀ (by simpa using md_le_one _ b)]
 
 instance isHaarMeasure_groupMeasure : F.groupMeasure.IsHaarMeasure := h.unimodular.elim fun ν ⟨_,
-  _⟩ ↦ (exists_eq_smul_haar ν F.isMulRightInvariant_groupMeasure).elim fun d e ↦ e ▸ .smul _ (by
+  _⟩ ↦ (exists_eq_smul_invariantMeasure ν F.isMulRightInvariant_groupMeasure).elim fun d e ↦ e ▸ .smul _ (by
   simp [·, stackMeasure_ne_zero] at e) (by simpa [e, ·, h.box_eq,
   unitaryLevel_open_compact.1.measure_ne_zero ν] using h.groupMeasure_boxSet_le)

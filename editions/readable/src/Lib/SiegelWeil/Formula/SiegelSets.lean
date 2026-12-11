@@ -10,7 +10,7 @@ Part of: Reduction theory: Mahler-Godement compactness, finite covolume, adelic 
 This file: Invariant functional small against the positive Eisenstein series vanishes, by one Hecke
 operator. Normal form, Siegel sets and uniform convergence of the Siegel Eisenstein series. -/
 
-open Finset Matrix Real Fintype ComplexOrder WeilData Space Splitting AutChar HeckeChar Lagrangian G
+open Finset Matrix Real Fintype ComplexOrder WeilData Space Splitting AutChar IdeleClassChar Lagrangian G
   Complex
 
 /-- Let S ≠ 0 be split, rk T > rk S, ∑_L|ev_L f| finite for each f (L Lagrangian). A continuous
@@ -101,7 +101,7 @@ lemma exists_compact_parabolic_normal_form : ∃ Ω, IsCompact Ω ∧ ∀ g γ, 
 idele. -/
 lemma exists_siegel_set : ∃ Ω, IsCompact Ω ∧ ∀ g, ∃ γ, ∃ x : p → ℕ, ∃ κ ∈ Ω,
     g = S.ratEmbed γ * P.levi (dyadicDiag (x ·), 1) * κ := by
-  obtain ⟨⟨Ω, hΩ, h⟩, F, C, hF, hC, H⟩ := exists_compact_parabolic_normal_form P, exists_finite_gram
+  obtain ⟨⟨Ω, hΩ, h⟩, F, C, hF, hC, H⟩ := exists_compact_parabolic_normal_form P, exists_finite_pairingMatrix
     ((toFinite {stdForm E s}).preimage Units.val_injective.injOn).isCompact
   choose! r hr using fun T (_ : T ∈ F) ↦
     @id (∃ R : Matrix n p E, HasLeftInv (diagonal T.1 * R) ∧ Rᴴ * T.2 * R = 0)
@@ -110,17 +110,19 @@ lemma exists_siegel_set : ∃ Ω, IsCompact Ω ∧ ∀ g, ∃ γ, ∃ x : p → 
     hC).image_auto fun (κ, A) ↦ (P.kCoord * κ.2.mat * A.2 * (r T).map toAdele) i ·))
   refine ⟨_, ((isCompact_closedBall_prod_integral (E := E)).matrix.prod hΩ).image_auto
     fun (a, b, κ) ↦ P.radicalElt 0 (a * b * aᴴ) * ((P.levi (dyadicDiag (-c), 1))⁻¹ * κ),
-    fun g ↦ (H S.isUnit_J.unit _ (S.move g).gram_point).elim fun Y ⟨d, i, z, m⟩ ↦ ?_⟩
+    fun g ↦ (H S.isUnit_J.unit _ (S.move g).pairingMatrix_point).elim fun Y ⟨d, i, z, m⟩ ↦ ?_⟩
   set W := (star Y * _)⁻¹
   have ⟨γ, hγ⟩ := exists_isometry_orthogonal P ⟨_, congr(submatrix $Y.inv_val _ _).trans
     (submatrix_one _ (by simp))⟩ (funext₂ i)
   have u : diagonal d * (⅟W.1 * (γ.1.1 * P.k)) = _ := Matrix.ext fun i j ↦ (diagonal_mul ..).trans
     (mul_left_eq_self₀.2 (or_not.imp_right (congrFun₂ hγ ⟨i, ·⟩ j)))
   have q := hr _ m ⟨_, ⟨_, by rw [Matrix.mul_assoc _ W.1, u, Matrix.mul_invOf_cancel_left,
-    U.gram_invariant, P.gram_lk]⟩, by erw [← gram_mul, W.1.mul_assoc, u,
-    Matrix.mul_invOf_cancel_left, U.gram_invariant, P.gram_kk]⟩
-  have ⟨a, ha⟩ := S.witt ⟨_, P.gram_lk⟩ (q.1.imp' (· * W.1⁻¹) (by simp))
-    (P.gram_kk.trans ((gram_mul ..).trans q.2).symm)
+    U.pairingMatrix_invariant, P.pairingMatrix_lk]⟩, by
+                                      erw [← pairingMatrix_mul, W.1.mul_assoc, u,
+    Matrix.mul_invOf_cancel_left, U.pairingMatrix_invariant, P.pairingMatrix_kk]⟩
+  have ⟨a, ha⟩ := S.witt ⟨_, P.pairingMatrix_lk⟩ (q.1.imp' (· * W.1⁻¹) (by
+                                                                  simp))
+    (P.pairingMatrix_kk.trans ((pairingMatrix_mul ..).trans q.2).symm)
   choose δ x y ν hκ hy using h g a
   choose t ht using fun i ↦ le.dest (le_neg.1 (not_lt.1 (y.det_ne_zero <| det_eq_zero_of_row_eq_zero
     i fun j ↦ k i (-x i) · (mem_biUnion m ⟨_, ⟨j, rfl⟩, (_, _), ⟨hκ, z⟩, by
@@ -137,12 +139,13 @@ lemma exists_summable_zeroTerm_bound (hm : 2 * card p < card m) :
   obtain ⟨⟨Ω, hΩ, h⟩, N, hN, H⟩ := exists_compact_parabolic_normal_form P,
     IsCovolOneLattice.exists_compact_cover (ratMatrices E p p)
   choose γ hγ using fun L : Lagrangian S ↦
-    exists_isometry_orthogonal P ⟨_, gram_lk _⟩ L.completeSplitting.1.2.gram_kk
+    exists_isometry_orthogonal P ⟨_, pairingMatrix_lk _⟩ L.completeSplitting.1.2.pairingMatrix_kk
   choose δ x y ν hκ e₁ using (h 1 <| γ ·)
   choose d hd using fun j ↦ exists_eq_zero_of_zpow_mul_mem (isCompact_iUnion (hΩ.image_auto fun κ ↦
     (S.x.1 * κ.2⁻¹.mat * P.kAdelic) · j))
-  choose t ht using fun L j ↦ le.dest (not_lt.1 ((congrFun₂ ((U.gram_invariant (δ L) ..).trans
-    P.gram_lk) j j).trans_ne (by simp) <| sum_eq_zero fun i _ ↦ mul_eq_zero_of_right _ <|
+  choose t ht using fun L j ↦ le.dest (not_lt.1 ((congrFun₂ ((U.pairingMatrix_invariant (δ L) ..).trans
+    P.pairingMatrix_lk) j j).trans_ne (by
+                                 simp) <| sum_eq_zero fun i _ ↦ mul_eq_zero_of_right _ <|
     hd j (x L j) · ⟨_, ⟨i, rfl⟩, _, hκ L, by
     simp [← (mat _).mul_assoc, ← map_inv, mat_ratEmbed]
     simp [kAdelic, ← Matrix.mul_assoc, mul_comm]⟩))

@@ -22,7 +22,7 @@ lemma crystalline_defect_le {ℓ} [hp : ThePrime ℓ] [Γ : GroupOverGp ℓ] [To
   (hU' : ∀ g, IsInJumpWindow η (ε g) (ite (th g) b G + δ) W (U' g)) (hL : InClass ⊤ ⊥ U' L) (c :
   (∀ g, (∀ u < 0, u ∈ U g ∨ u ∈ U' g → 2 * u ≤ -h) ∧ ∑ u ∈ Icc (-↑η) ↑η, jump L.ρ g u ≤ μ) ∨ ∀ g,
   U' g ⊆ Icc (-η) 0) {y : NNReal} (hy : (10 ^ 5 * (finrank O L * (2 * lambdaLoss h b ℓ / Q * m) +
-  μ * lambdaLoss h b ℓ) : ℕ) ≤ y) (k : KummerChart Γ) (ζ : k.LetterRoot O) (T s : _ → _) (hj :
+  μ * lambdaLoss h b ℓ) : ℕ) ≤ y) (k : RootTowerChart Γ) (ζ : k.LetterRoot O) (T s : _ → _) (hj :
   Topology.IsOpenEmbedding Γ.overGp.toGp) (hf : k.e * k.f = Γ.overGp.toGp.range.index) (he : k.e ≤
   h) (hs : ∀ g, th g ∨ Q < ℓ → th g = T (g ζ) ∧ ε g = s (g ζ)) (hu : k.IsUnramified ∧ 7 ≤ ℓ ∨ ℓ ≤
   Q ∧ ∀ z z', s z = s z') (hT : ℓ ≤ Q → ∀ᵉ (z) (a ∈ Icc 1 (ℓ.log (h ^ 3)))
@@ -40,7 +40,7 @@ lemma crystalline_defect_le {ℓ} [hp : ThePrime ℓ] [Γ : GroupOverGp ℓ] [To
         (IsInJumpWindow (ite (ℓ ≤ Q) (2 * G) η) · (ite (T z)
         (b + δ) (G + δ)) W); w (-s z) (k.letterJumps ζ U i) ∧ w (s z) (k.letterJumps ζ U' i) := by
     clear * - hs hU hU' hδ hη hG hQ
-    simp [← ite_add, KummerChart.letterJumps, IsInJumpWindow, -cast_ite] at *
+    simp [← ite_add, RootTowerChart.letterJumps, IsInJumpWindow, -cast_ite] at *
     generalize theta _ = z; grind
   have ex {x} (e : x ≤ m) := normLength_defect_le hL.isPotCrys (k := 10 ^ 4 * (K * x))
     (hy.trans' (mod_cast by grw [e]; ring; omega)) ∘ forall₂_imp
@@ -54,7 +54,7 @@ lemma crystalline_defect_le {ℓ} [hp : ThePrime ℓ] [Γ : GroupOverGp ℓ] [To
       (by clear * - hu; tauto) (by omega) (by grw [pow_log_le_self]; linarith; omega) (by
       simpa [(k.letterFrob.coe_pow · |>.trans (pow_iterate ..))] using hT hl <| theta <|
         k.letterTeich ·) ?_ ..
-    grw [KummerChart.differentExp, ite_le_sup, padicValNat_le_nat_log, M, M, M,
+    grw [RootTowerChart.differentExp, ite_le_sup, padicValNat_le_nat_log, M, M, M,
       (by omega : _ + m ≤ h)]
     nlinarith only [D, hb]
   -- If `h³ ≤ v`, then `v` pays for the general bound. If not, `ℓ` is at least `9 G` and divides no

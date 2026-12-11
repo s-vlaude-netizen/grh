@@ -17,19 +17,19 @@ attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule SubsemiringCl
 attribute [-simp] IsUnit.dvd IsUnit.dvd_mul_left IsUnit.mul_left_dvd span_coe_eq_restrictScalars
   map_smul pow_eq_one_iff smul_algebraMap
 
-variable {p} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.KummerChart Γ]
+variable {p} [P : ThePrime p] [Γ : GroupOverGp p] [k : Lift.RootTowerChart Γ]
 
 /-- The cost of the step n at p_a = φ^a(E): the number v_p(n) + d + 3a, with v_p(0) = 0 and d =
-`Lift.KummerChart.differentExp`. -/
-def Lift.KummerChart.cost a n := padicValInt p n + (differentExp + 3 * a)
+`Lift.RootTowerChart.differentExp`. -/
+def Lift.RootTowerChart.cost a n := padicValInt p n + (differentExp + 3 * a)
 
 seal WittVector.eval
 
-variable {O} {L : Lift.KummerChart.JumpLattice O} (l i a) {n : ℤ} (c : ℕ → ℤ → ℤ)
+variable {O} {L : Lift.RootTowerChart.JumpLattice O} (l i a) {n : ℤ} (c : ℕ → ℤ → ℤ)
 
 /-- For n ≠ 0 there are g in Γ', a unit ω and υ, X in A_inf with g p_a = ω p_a, p_a ∣ gs − s for
 all s in S, zτX = ω^n − 1, and υX ≡ p^{cost(a,n)} modulo p_a = φ^a E. -/
-lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃ ω : _ˣ, ∃ υ X,
+lemma Lift.RootTowerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃ ω : _ˣ, ∃ υ X,
   g • (k.frobE a).1 = ↑ω * k.frobE a ∧ (∀ s : k.S, (k.frobE a).1 ∣ g • s - s) ∧
   (k.frobE a).1 ∣ υ * X - p ^ cost a n ∧ zTau * X = (ω ^ n).1 - 1 := by
   obtain ⟨⟨g, hg⟩, ⟨F, ⟨G, hG⟩, T⟩, ⟨t, ht⟩, u, he⟩ := exists_smul_z (p ^ a),
@@ -63,9 +63,9 @@ lemma Lift.KummerChart.exists_depth_step (hn : n ≠ 0) : ∃ g : galMonoid, ∃
   grw [k.theta_z_dvd_p, tau_dvd_xi_sub_p]
   simp +arith [← pow_succ, ← pow_succ', ← pow_add, pow_dvd_pow, dvd_mul_of_dvd_right]
 
-/-- There are p^{d+3a} elements t_l of Γ', d = `Lift.KummerChart.differentExp`, such that φ^a(E)
+/-- There are p^{d+3a} elements t_l of Γ', d = `Lift.RootTowerChart.differentExp`, such that φ^a(E)
 divides g(∑ t_l s) − ∑ t_l s in A_inf for all g in Γ' and s in S. -/
-lemma Lift.KummerChart.exists_depth_step_zero : ∃ t : Fin (p ^ cost a 0) → galMonoid,
+lemma Lift.RootTowerChart.exists_depth_step_zero : ∃ t : Fin (p ^ cost a 0) → galMonoid,
   ∀ (g : galMonoid) (s : k.S), (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l, t l • s.1 := by
   choose t _ using exists_smul_z
   use (⟨_, t ·, rfl⟩), fun ⟨_, g, rfl⟩ s ↦ (k.exists_dvd_sub_sum_z_pow a rfl s).rec fun w e ↦ ?_
@@ -80,7 +80,7 @@ lemma Lift.KummerChart.exists_depth_step_zero : ∃ t : Fin (p ^ cost a 0) → g
   simp_all [← mul_sum, ← sum_mul, pow_right_comm _ _ m, sum_range,
     ← Z.pow_eq_one_iff_dvd, ← thetaPhiInv_smul, mul_pow, smul_def', fixes]
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 /-- The x in `kisinLocAinf` (A_inf·𝒩, 𝒩 = `kisinLoc`) at the letter i with exponents c:
 μ(φ^{−a}x) ∈ t^{c(a,u)}B_dR^+ for all a
@@ -89,7 +89,7 @@ def withExponents : Submodule Ainf L.Ambient := L.kisinLocAinf ⊓ L.letterPart 
   ∀ u ∈ L.U (i.stepBack a), ∀ μ ∈ L.formsOfType (i.stepBack a) u, valueAt a μ x ∈ hodgeFil
   (c a u)}, by aesop⟩, by simp⟩, by simp_all [valueAt, frobGroup_smul_smul, smul_of_tower_mem]⟩
 
-/-- The S-module of x in `Lift.KummerChart.JumpLattice.kisinLoc` at the letter i with the standard
+/-- The S-module of x in `Lift.RootTowerChart.JumpLattice.kisinLoc` at the letter i with the standard
 exponents of level l: 0 at φ^a E for a < l, −u for a ≥ l. -/
 abbrev locLetterPart := L.kisinLoc ⊓ (withExponents i (stdExponent l)).restrictScalars _
 
@@ -142,14 +142,14 @@ lemma Hom.map_mem_withExponents (e : L'.U ≤ L.U) : x ∈ L.withExponents i c �
   (by simp_all [← valueAt_comp_wittMap, e _ _, formsOfType, comp_wittMap_mem_forms])
 
 /-- Saturation: let r in A_inf be prime to φ^a E for all a, and let x lie in
-`Lift.KummerChart.JumpLattice.kisinLocAinf`. If rx has exponents c at the letter i, then so does
+`Lift.RootTowerChart.JumpLattice.kisinLocAinf`. If rx has exponents c at the letter i, then so does
 x. -/
 lemma mem_withExponents_of_smul {r} (hr : ∀ a, ¬(k.frobE a).1 ∣ r) (hx : x ∈ kisinLocAinf) (H :
   r • x ∈ withExponents i c) :
   x ∈ withExponents i c := by simp_all [withExponents, mem_letterPart_iff_letterProj,
   (by aesop : r ≠ 0), zpow_one (phiInvToBdR _ r) ▸ mul_mem_hodgeFil_iff_of_not_frobE_dvd (hr _) 1]
 
-/-- If x has exponents c at the letter i (`Lift.KummerChart.JumpLattice.withExponents`), then (φ^b
+/-- If x has exponents c at the letter i (`Lift.RootTowerChart.JumpLattice.withExponents`), then (φ^b
 E)^m·x, m an integer, has any exponents c' with c'(a,u) ≤ c(a,u) + m for a = b and c'(a,u) ≤ c(a,u)
 otherwise, u in the jump sets. -/
 lemma frobEUnit_zpow_mem_withExponents b m (hx : x ∈ withExponents i c) (H : ∀ a,

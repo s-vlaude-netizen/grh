@@ -32,7 +32,7 @@ lemma constTermAt_eq_integral x f : constTermAt A x f = ∫ q,
   A.thetaTerm V a b f (lineRadical A q) x 1 ∂radicalMeasure := by
   erw [constTermAt, ← mul_boole, ← isDualFamily_ratMatrices.quotMean_eq_ite,
     ← average_quotMeasure_eq_quotMean _ volume (isDualFamily_ratMatrices.1 _), ← integral_prod_mul]
-  simp [↓gram_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]
+  simp [↓pairingMatrix_at_point_eq_map, ← mul_assoc, ← map_mul, -coe_units_inv]
   simp [trace, entrywise, mul_comm]
 variable {f}
 lemma hasSum_constTermAt : HasSum (fun x ↦ constTermAt A (replicateCol _ x) f)
@@ -134,7 +134,8 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
   let k y h := ∑' x : (E ∙ ·) ⁻¹' {y}, constTermAt A (replicateCol _ x.1) (pairWeil _ _ a b (g,
     h) f)
   have ek : k (E ∙ X.k.col ()) = _ := funext fun h ↦ (((ofInjective _ ((smul_left_injective _ (mt
-    (congrArg (_ * replicateCol _ ·)) (X.gram_lk.trans_ne (by simp)))).comp val_injective)).trans
+    (congrArg (_ * replicateCol _ ·)) (X.pairingMatrix_lk.trans_ne (by
+                                                              simp)))).comp val_injective)).trans
     (subtypeEquivRight fun _ ↦ span_singleton_eq_span_singleton.symm.trans comm)).tsum_eq
     _).symm.trans (tsum_congr (constTermAt_smul_k A X ·.ne_zero))
   have hk γ y h : k (γ • y) (V'.ratEmbed γ * h) = k y h := (((toPerm γ).subtypeEquiv fun x ↦ .trans
@@ -153,5 +154,5 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
     map_mul (pairWeil W' V' a b) (1, n) (g, h)
   clear * - p q r ek; simp_all [lineTerm, radicalElt_mul_iAdelic, η]
   obtain ⟨⟨x, rfl⟩, hx⟩ := not_forall.1 (hy <| tsum_congr · |>.trans tsum_zero)
-  exact (V'.witt (.of_ne_zero (x := x) (hx <| · ▸ o _)) ⟨_, X.gram_lk⟩ (X.gram_kk ▸ by_contra
+  exact (V'.witt (.of_ne_zero (x := x) (hx <| · ▸ o _)) ⟨_, X.pairingMatrix_lk⟩ (X.pairingMatrix_kk ▸ by_contra
     (hx <| ite_eq_right ·))).imp fun _ e ↦ (map_span ..).trans (by simp [← e]; rfl)

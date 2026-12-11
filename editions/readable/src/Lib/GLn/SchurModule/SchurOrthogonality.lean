@@ -23,7 +23,7 @@ to the function g ↦ L(ḡ_∞⁻¹ φ(g_f)) on G, acting through `conjWeylRep`
 /-- The linear map φ ↦ F_φ from algebraic forms of weight (κ, e) to functions on G, F_φ(g) =
 ⟨v⁺, ρ(g_∞⁻¹) φ(g_f)⟩, with v⁺ = `highestVector` for l. -/
 abbrev ofAlgForm s :=
-  algFormCoeff (E := E) (e := e) s (gramForm (n := n) (highestVector κ l))
+  algFormCoeff (E := E) (e := e) s (pairingMatrixForm (n := n) (highestVector κ l))
 
 lemma Space.IsStd.eq_stdSpace V [IsStd V] : V = stdSpace E n := ext point_eq_one
 
@@ -34,17 +34,18 @@ open MeasureTheory Matrix ComplexConjugate Finset Fintype Fin Norms.Operator Pol
 variable {Φ n : Type} [Fintype Φ] [Fintype n] {κ : Φ → _} {e : _} {l : _ → n → _} {s : n → _}
 
 instance : Nonempty (WeylIndex n
-  κ) := by by_contra!; simpa [weylNormSq] using weylNormSq_weylEval_permArray (κ := κ) (rowPos n)
+  κ) := by by_contra!; simpa [highestWeightRepNormSq] using highestWeightRepNormSq_highestWeightRepEval_permArray (κ := κ) (rowPos n)
 
 /-- The vector v⁺ = `highestVector` κ l equals its complex conjugate. -/
 lemma star_highestVector : star (highestVector κ l) = highestVector κ l :=
-  (star_weylEval _).trans (by rcongr; simp [permArray])
+  (star_highestWeightRepEval _).trans (by
+                              rcongr; simp [permArray])
 
-attribute [local simp] gramForm_apply Function.comp_def filter_lt_eq_Ioi conjWeylRep weylRep
+attribute [local simp] pairingMatrixForm_apply Function.comp_def filter_lt_eq_Ioi conjWeylRep highestWeightRep
   val_eq_val
 
-lemma conj_gramForm (ξ η : WeylIndex n κ → ℂ) : conj (gramForm ξ η) = gramForm η ξ :=
-  star_form weylGram_posDef.1 ..
+lemma conj_pairingMatrixForm (ξ η : WeylIndex n κ → ℂ) : conj (pairingMatrixForm ξ η) = pairingMatrixForm η ξ :=
+  star_form highestWeightRepPairingMatrix_posDef.1 ..
 
 lemma exists_equiv_decrPosition {l} (h : l.Injective) : ∃ e : n ≃ Fin (card n), ∀ a,
   decrPosition l a = e a ∧ decrPosition (-l) a = (e a).rev :=
@@ -72,10 +73,10 @@ attribute [-simp] Fintype.card_pi
 /-- Let v be the evaluation vector of weight κ at the permutation matrices of orderings p_τ. For
 g in ∏_τ GL(n_τ, ℂ), the coefficient ⟨v, ρ(g)v⟩ of weight (κ, e) is ∏_τ m(g_τ), m = `weightMinors`
 for the weight e_τ + λ(τ, p_τ(i)). -/
-lemma weylRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ τ, n τ ≃ Fin (rankAt n τ))
-  g : let v := weylEval n κ (permArray p); v ⬝ᵥ weylGramOver *ᵥ weylRep κ e g *ᵥ v = ∏ τ,
+lemma highestWeightRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ τ, n τ ≃ Fin (rankAt n τ))
+  g : let v := highestWeightRepEval n κ (permArray p); v ⬝ᵥ highestWeightRepPairingMatrixOver *ᵥ highestWeightRep κ e g *ᵥ v = ∏ τ,
     weightMinors (e τ + diagramWeight (rankAt n) κ ⟨τ, p τ ·⟩) (g τ) := by
-  simp [-mulVec_smul, weylKernel, eval_rowSubst, minor, highestPoly, tableauPoly, diagramWeight,
+  simp [-mulVec_smul, highestWeightRepKernel, eval_rowSubst, minor, highestPoly, tableauPoly, diagramWeight,
     RingHom.map_det,
     Units.smul_def, ← prod_mul_distrib, Finsupp.single_apply, ite_and, sum_range (n := rankAt ..)]
   congr!; induction @univ (Fin _) _ using cons_induction <;> simp [*,
@@ -88,18 +89,19 @@ lemma weylRep_coeff_eq_prod_weightMinors {n} [∀ τ, Fintype (n τ)] (p : ∀ �
 /-- Schur orthogonality for the representation ρ = `conjWeylRep` of weight (κ, e) of the compact
 group ∏ U(n): for a linear functional f and vectors a, b, c, ∫ f(ρ(x)c) ⟨a, ρ(x⁻¹)b⟩ dx =
 (dim ρ)⁻¹ ⟨a, c⟩ f(b). -/
-lemma schur_orthogonality e (f : _ →ₗ[ℂ] ℂ) a b c : ∫ x, f (conjWeylRep κ e x c) * gramForm (n :=
-  n) a (conjWeylRep κ e (s := 1) x⁻¹ b) = (card (WeylIndex n κ) : ℂ)⁻¹ * gramForm a c * f b := by
-  have ⟨B, hB, hL⟩ := exists_intertwining_mean volume (conjWeylMatrix (s := 1) κ e) (conjWeylMatrix
-    κ e) ((gramForm a).smulRight c).toMatrix' (by simp [-Pi.inv_apply]; fun_prop)
+lemma schur_orthogonality e (f : _ →ₗ[ℂ] ℂ) a b c : ∫ x, f (conjWeylRep κ e x c) * pairingMatrixForm (n :=
+  n) a (conjWeylRep κ e (s := 1) x⁻¹ b) = (card (WeylIndex n κ) : ℂ)⁻¹ * pairingMatrixForm a c * f b := by
+  have ⟨B, hB, hL⟩ := exists_intertwining_mean volume (conjHighestWeightMatrix (s := 1) κ e) (conjHighestWeightMatrix
+    κ e) ((pairingMatrixForm a).smulRight c).toMatrix' (by
+                                                  simp [-Pi.inv_apply]; fun_prop)
   obtain ⟨_, _, z, ⟨⟩⟩ := hL (traceLinearMap ..), hL (f ∘ₗ toLin'.1.flip b), scalar_of_commute_schur
     fun g h ↦ by simpa [smul_left_cancel_iff] using! hB fun τ ↦ U.of (by simp) (.map _ conj) (by
     simpa using! congr($(h τ)ᵀᴴ))
-  simp_all [trace_mul_cycle (weylRep κ e _), ← map_mul, ← trace_toLin'_eq,
-    ↓trace_diagonal, -weylRep, mul_comm]
+  simp_all [trace_mul_cycle (highestWeightRep κ e _), ← map_mul, ← trace_toLin'_eq,
+    ↓trace_diagonal, -highestWeightRep, mul_comm]
 
 /-- If each l_w is injective, the vector v⁺ = `highestVector` κ l is a unit vector for the Gram form
 of weight κ: ⟨v⁺, v⁺⟩ = 1. -/
-lemma gramForm_highestVector_self (h : ∀ w, (l w).Injective) : gramForm (highestVector κ l)
+lemma pairingMatrixForm_highestVector_self (h : ∀ w, (l w).Injective) : pairingMatrixForm (highestVector κ l)
   (highestVector κ l) = 1 := by choose _ _ using (exists_equiv_decrPosition <| h ·); simp_all
-  [← coe_weylNormSq, highestVector, weylNormSq_weylEval_permArray]
+  [← coe_highestWeightRepNormSq, highestVector, highestWeightRepNormSq_highestWeightRepEval_permArray]

@@ -77,7 +77,7 @@ lemma exists_measurePreserving_freeEntries (hp : ∀ a i, p (a, i) ↔ ¬P (.inl
   g) = T (freeEntries p u) := let Z a j (x : Subtype p) := ite (x.1.1 = a) ((g.1.1 - 1) x.1.2 j) 0
   let Y := 1 + of fun x : Subtype p ↦ Z x.1.1 x.1.2
   ⟨_, .add_right _ (freeEntries p g) (.comp (.skew_product (f := Y.mulVec) ⟨by fun_prop, by
-    simp [map_mulVec_haar, det_eq_one_of_unitriangular (Z := Y) (lev := (-level ·.1.2 : _ → ℤ))
+    simp [map_mulVec_invariantMeasure, det_eq_one_of_unitriangular (Z := Y) (lev := (-level ·.1.2 : _ → ℤ))
       (by simp_all [Y, Z, mem_besselU])]⟩ (by fun_prop) (.of_forall fun v ↦ map_add_right_eq_self _
     fun a ↦ (Z a (eStar a) ⬝ᵥ v).im)) (measurePreserving_sub_right _ (freeEntries p 1))), fun u h ↦
     eq_add_of_sub_eq (.symm (by
@@ -95,7 +95,7 @@ lemma IsUnimodularHaar.of_freeEntries (hp : ∀ a i, p (a, i) ↔ ¬P (.inl a) i
   have : (haar : Measure S).IsMulRightInvariant := ⟨fun ⟨g, m⟩ ↦ by simpa using!
     ((measurePreserving_conj_bessel hS n (mem_unitriGroup_of_mem_besselU (l (inv_mem m)))).mul_left
     _ ⟨g, m⟩).2⟩
-  obtain ⟨d, rfl⟩ := have := v.sigmaFinite; exists_eq_smul_haar haar (ν := ν) ⟨fun g ↦
+  obtain ⟨d, rfl⟩ := have := v.sigmaFinite; exists_eq_smul_invariantMeasure haar (ν := ν) ⟨fun g ↦
       (exists_measurePreserving_freeEntries
     hS hp (l g.2)).elim fun _ t ↦ (v.1.measurableEmbedding hi).map_injective (by
     simpa [map_map v.1, measurable_mul_const, v.2, comp_def, t] using (t.1.comp v).2)⟩
@@ -114,13 +114,13 @@ omit hS
 attribute [local simp] level Injective Prod.ext_iff inclMatrix
 
 /-- The free entries (`freeEntries` at `IsFreeEntry₀`) determine an element of 𝖴⁰, and they carry
-the measure `Shape.besselHaar₀` on 𝖴⁰ to Lebesgue measure.
+the measure `Shape.besselInvariantMeasure₀` on 𝖴⁰ to Lebesgue measure.
 
 Known result: Bessel subgroup of a real unitary group: coordinates, Haar measure, Bessel
 functions. -/
-lemma besselHaar₀_spec : (Injective fun u : (𝔰.middleGram 1).besselU0 ↦
+lemma besselInvariantMeasure₀_spec : (Injective fun u : (𝔰.middlePairingMatrix 1).besselU0 ↦
   freeEntries IsFreeEntry₀ u.1.1.1) ∧ MeasurePreserving (freeEntries IsFreeEntry₀ ·.1.1.1)
-  𝔰.besselHaar₀ := let g :=
+  𝔰.besselInvariantMeasure₀ := let g :=
     (mulRightLinearMap _ ℝ 𝔰.definiteColsᴴ).coprod (mulRightLinearMap _ ℝ 𝔰.dualColsᴴ ∘ₗ skewOfReal)
   have t (g : _ → ℝ) (y : _ → _ → _) (h : ∀ a, ∀ b > a, g (a, eStar b) = y b a + y a b) : ∑ x :
     Subtype IsFreeEntry₀, g x.1 + ∑ a, y a a = ∑ a, ∑ i, g (a, 𝔰.indexX₀ i) + ∑ a, ∑ b, y b a := by
@@ -141,35 +141,37 @@ lemma besselHaar₀_spec : (Injective fun u : (𝔰.middleGram 1).besselU0 ↦
       skewOfReal, div_pow, RCLike.norm_sq_eq_def]; grind).comp (.skew_product (.id _) ?_ (.of_forall
     (map_add_right_eq_self _ <| c · |>.2)))) ?_ (.of_forall e)) ?_ ?_⟩ <;>
       exact Continuous.measurable (by fun_prop)
-instance isUnimodularHaar_besselHaar₀ : IsUnimodularHaar 𝔰.besselHaar₀ :=
+instance isUnimodularHaar_besselHaar₀ : IsUnimodularHaar 𝔰.besselInvariantMeasure₀ :=
   .of_freeEntries mem_besselU0_iff_apply (by simp; lia) besselS_le_normalizer_besselU0 inf_le_left
-  besselHaar₀_spec.1 besselHaar₀_spec.2
+  besselInvariantMeasure₀_spec.1 besselInvariantMeasure₀_spec.2
 
 /-- The free-entry coordinates for `IsFreeEntry` are injective on the unipotent group U
 (`besselU`) of G₁. -/
-lemma injective_freeEntries_besselU : Injective fun u : (𝔰.middleGram 1).besselU ↦
+lemma injective_freeEntries_besselU : Injective fun u : (𝔰.middlePairingMatrix 1).besselU ↦
   freeEntries IsFreeEntry u.1.1.1 := fun u v h ↦ by
   have ⟨T, _, t⟩ := exists_measurePreserving_freeEntries (p :=
     IsFreeEntry) mem_besselU (by simp; lia) v⁻¹.2; apply_fun T at h
   simp_all [← t]; simpa [mul_inv_eq_one] using
-    @besselHaar₀_spec.1 ⟨_, mem_besselU0_iff_apply.2 fun i j c ↦ by_cases
+    @besselInvariantMeasure₀_spec.1 ⟨_, mem_besselU0_iff_apply.2 fun i j c ↦ by_cases
     (mem_besselU.1 (u * v⁻¹).2 i j) (by revert i j; simp_all; lia)⟩ 1 (by aesop)
 
 /-- For T ≥ 8r, r the rank, there are a compact B ⊂ {‖y‖ ≤ T^{20(ϱ+1)}} in G₁ and a measurable
 Ω ⊂ 𝖴⁰ with 0 < ν(Ω) < ∞, Ω·{‖y‖ ≤ T} ⊂ B, and ν{u : uy ∈ B} ≤ T·ν(Ω) for all y;
-ν = `Shape.besselHaar₀`. -/
-lemma exists_tube (hM : 8 * 𝔰.r ≤ T) : ∃ B Ω, IsCompact B ∧ MeasurableSet Ω ∧ 𝔰.besselHaar₀ Ω ≠ 0 ∧
-  𝔰.besselHaar₀ Ω ≠ ∞ ∧ (∀ y ∈ B, ‖y.1.1‖ ≤ (T ^ 𝔰.n) ^ 20) ∧
-  (∀ u ∈ Ω, ∀ y, ‖y.1.1‖ ≤ T → u.1 * y ∈ B) ∧ ∀ y, ∫⁻ u, B.indicator 1 (u * y) ∂𝔰.besselHaar₀ ≤
-  .ofReal T * 𝔰.besselHaar₀ Ω := have m : 8 ≤ T := by simp at hM; bound
+ν = `Shape.besselInvariantMeasure₀`. -/
+lemma exists_tube (hM : 8 * 𝔰.r ≤ T) : ∃ B Ω, IsCompact B ∧ MeasurableSet Ω ∧ 𝔰.besselInvariantMeasure₀ Ω ≠ 0 ∧
+  𝔰.besselInvariantMeasure₀ Ω ≠ ∞ ∧ (∀ y ∈ B, ‖y.1.1‖ ≤ (T ^ 𝔰.n) ^ 20) ∧
+  (∀ u ∈ Ω, ∀ y, ‖y.1.1‖ ≤ T → u.1 * y ∈ B) ∧ ∀ y, ∫⁻ u, B.indicator 1 (u * y) ∂𝔰.besselInvariantMeasure₀ ≤
+  .ofReal T * 𝔰.besselInvariantMeasure₀ Ω := have m : 8 ≤ T := by
+                                                      simp at hM; bound
   (@exists_dilation 𝔰 (T ^ 6) (by bound)).elim fun d ⟨hd, _, e⟩ ↦ by
     let N := 5 * (2 * 𝔰.r ^ 2)
     have r : N + 2 ≤ T ^ 2 := by push_cast [N]; nlinarith
     let j := (MulAut.conj d⁻¹).toMonoidHom.domRestrict besselU0
     let A (i : ℕ) := {u | ‖(j u).1.1‖ ≤ i + 2}
     obtain ⟨i, n, h⟩ := by simpa using (mul_right_mono (a := .ofReal T).seq_pos_lt_seq_of_le_of_lt
-      (n := N) (x := (.ofReal T ^ · * 𝔰.besselHaar₀ (A 0))) (y :=
-      (𝔰.besselHaar₀ <| A ·)) (by bound) (by simp) (by simp [pow_succ']) · |>.not_ge
+      (n := N) (x := (.ofReal T ^ · * 𝔰.besselInvariantMeasure₀ (A 0))) (y :=
+      (𝔰.besselInvariantMeasure₀ <| A ·)) (by
+                                  bound) (by simp) (by simp [pow_succ']) · |>.not_ge
       (.trans (by simpa [← pow_mul, -card_sum, m.trans'] using
       measure_ball_le_covering _ j 1 le_rfl (by bound) (by grw [r]; nlinarith : _ ≤ T ^ 5)) (by
       gcongr; exact fun u h ↦ (norm_le_insert' _ 1).trans (by simp at h ⊢; grind))))
@@ -188,25 +190,26 @@ lemma exists_tube (hM : 8 * 𝔰.r ≤ T) : ∃ B Ω, IsCompact B ∧ Measurable
       c.out, k.out] <;> simp [field, eq_inv_mul_of_mul_eq f, eq_inv_mul_of_mul_eq l]
     nlinarith
 
-/-- The free entries (`freeEntries` at `IsFreeEntry`) carry the measure `Shape.besselHaar` on 𝖴 to
+/-- The free entries (`freeEntries` at `IsFreeEntry`) carry the measure `Shape.besselInvariantMeasure` on 𝖴 to
 Lebesgue measure.
 
 Known result: Bessel subgroup of a real unitary group: coordinates, Haar measure, Bessel
 functions. -/
-lemma measurePreserving_freeEntries_besselHaar : MeasurePreserving (freeEntries IsFreeEntry ·.1.1.1)
-  𝔰.besselHaar := by refine (.map_of_comp (((((volume_measurePreserving_piCongrLeft _
+lemma measurePreserving_freeEntries_besselInvariantMeasure : MeasurePreserving (freeEntries IsFreeEntry ·.1.1.1)
+  𝔰.besselInvariantMeasure := by
+                     refine (.map_of_comp (((((volume_measurePreserving_piCongrLeft _
   (.ofBijective (Subtype.coind ((fun y ↦ (y.1.1.castPred (by grind), 𝔰.besselFrame y.1.2)) ⊕ᵥ
   (↑)) ?_) ?_)).symm.trans (volume_measurePreserving_sumPiEquivProdPi _)).prod (.id _)).trans (e :=
   .prodCongr _ (.refl _)) volume_preserving_prodAssoc).comp_left_iff.1 (.congr (.skew_product
   (.id _) ?_ (.of_forall fun x ↦ (exists_measurePreserving_freeEntries mem_besselU0_iff_apply
   (by simp; lia) (liftUnitri_mem_besselU x)).elim fun _ t ↦ congr(map $(funext (t.2 _ ·.2)) _).trans
-  (t.1.comp besselHaar₀_spec.2).2)) ?_ (.of_forall fun x ↦ Prod.ext (funext fun y ↦
+  (t.1.comp besselInvariantMeasure₀_spec.2).2)) ?_ (.of_forall fun x ↦ Prod.ext (funext fun y ↦
   .trans ?_ (congr($(frameMatrix_mul (liftUnitri_mem_besselU x.1)) y.1.1 y.1.2).symm.trans (by
   erw [frameMatrix, submatrix_apply, besselFrame_castSucc ⟨_, _⟩]; rfl))) rfl))) ?_ ?_) <;> first
   | fun_prop | simp [Bijective, Surjective, Subtype.coind, mem_besselU0_iff.1, unitriMatrix]; lia
 
-instance : IsUnimodularHaar 𝔰.besselHaar :=
+instance : IsUnimodularHaar 𝔰.besselInvariantMeasure :=
   .of_freeEntries mem_besselU (by simp; lia) besselS_le_normalizer_besselU le_rfl
-  injective_freeEntries_besselU measurePreserving_freeEntries_besselHaar
+  injective_freeEntries_besselU measurePreserving_freeEntries_besselInvariantMeasure
 instance sigmaFinite_G₁ {𝔰 : Shape} {μ : Measure 𝔰.G₁} [μ.IsHaarMeasure] :
     SigmaFinite μ := inferInstance

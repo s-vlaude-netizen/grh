@@ -24,7 +24,7 @@ def realCoordSum {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] {ε ε₁
 /-- The linear action of U(ε) on ℂ^ι, preserving β and the measure, with multiplier Δ(g) =
 conj(det d), d the negative–negative block of g, and trivial cocycle for the Gaussian. -/
 def realAction ε : (realHeis ε).MultiplierAction (realMeasure ι) realVac (USign ε) :=
-  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_haar ·.1.det_ne_zero]⟩),
+  ⟨by simp [↓form_mulVec_mulVec], (⟨by fun_prop, by simp [map_mulVec_invariantMeasure ·.1.det_ne_zero]⟩),
   realMultiplier, by fun_prop [realMultiplier], by simp, by simp [↓principalMinor_coe_inv],
   fun g h ↦ by
   set k := g * h; let T x := posProj ε + (1 - posProj ε) * x; let J := h.1.1.fromBlocks 0 0 k.1.1

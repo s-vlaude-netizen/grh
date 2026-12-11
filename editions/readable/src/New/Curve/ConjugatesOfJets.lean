@@ -98,14 +98,14 @@ lemma norm_jet_jetSeries_le_one {P s n} [Fintype n] {ε} {V : Space (E P s) n ε
 /-- The additive monoid of data Φ such that, for all g, h, ξ, the gauge of ker(ω(g,h)Φ)ξ at hd'
 is at most max(c,0) times the gauge of ξ at gd. -/
 def _root_.Kernel.raises d d' c := show AddSubmonoid S by
-  use! {Φ | ∀ g h ξ, weylGauge _ ea (h * d') (k.jetMatrix (k.ω (g, h) Φ) ξ) ≤ max c 0 * weylGauge κ
-    e (g * d) ξ} <;> simp_all [weylGauge, (IsUltrametricDist.norm_add_le_max ..).trans, mul_nonneg]
+  use! {Φ | ∀ g h ξ, highestWeightRepGauge _ ea (h * d') (k.jetMatrix (k.ω (g, h) Φ) ξ) ≤ max c 0 * highestWeightRepGauge κ
+    e (g * d) ξ} <;> simp_all [highestWeightRepGauge, (IsUltrametricDist.norm_add_le_max ..).trans, mul_nonneg]
 
 /-- If the kernel of the datum Φ multiplies the gauges at ι, read at d and d', by at most c
 (`Kernel.raises`), then that of zΦ multiplies them by at most ‖ι(z)‖·c. -/
 lemma _root_.Kernel.smul_mem_raises {c' Φ d d' z} (h : Φ ∈ k.raises d d' c) (H : ‖ιₚ z‖ * c ≤ c') :
-    z • Φ ∈ k.raises d d' c' := by intro _ _ _; simp [weylGauge_smul]; grw [h ..,
-  ← H] <;> simp [weylGauge, mul_max_of_nonneg, ← mul_assoc]
+    z • Φ ∈ k.raises d d' c' := by intro _ _ _; simp [highestWeightRepGauge_smul]; grw [h ..,
+  ← H] <;> simp [highestWeightRepGauge, mul_max_of_nonneg, ← mul_assoc]
 
 /-- For characters a, b with given weights and tame parts, the action ω of a pair (g,h) of
 finite points integral above p preserves the set Std_δ of data on Hom(I_n, I_{n'}) at ι. -/
@@ -126,10 +126,10 @@ lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.1 ∈ standardData _ δ) {x d y}
   k.ω (1, x * d * y) Ψ ∈ k.raises 1 1 B := fun g g' ξ ↦ by
   obtain ⟨⟨γ, k, -⟩, ε, _, hd⟩ := exists_mul_mem_integralAbove p g 1,
     exists_mul_mem_integralAbove p (g' * x * d) d
-  rw [← weylGauge_embFin, ← Kernel.equivariant _ γ ε, ← weylGauge_mul _ (div_mem hx hd),
-    ← weylGauge_embFin _ γ, ← weylGauge_mul _ (inv_mem k)]
+  rw [← highestWeightRepGauge_embFin, ← Kernel.equivariant _ γ ε, ← highestWeightRepGauge_mul _ (div_mem hx hd),
+    ← highestWeightRepGauge_embFin _ γ, ← highestWeightRepGauge_mul _ (inv_mem k)]
   simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec,
-    ← mul_assoc, weylGauge, comp_def, weylRep, norm_mulVec_le, Units.smul_def, mul_mem,
+    ← mul_assoc, highestWeightRepGauge, comp_def, highestWeightRep, norm_mulVec_le, Units.smul_def, mul_mem,
     schur_diagonal_eq_prod, pairWeil_mem_standardData ha hb]
 
 /-- For a theta kernel of scale c·per and δ ≠ 0, a datum Φ ∈ Std_δ multiplies gauges at ι by at

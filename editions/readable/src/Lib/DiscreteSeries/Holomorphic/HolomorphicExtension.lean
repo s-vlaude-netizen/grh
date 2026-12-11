@@ -188,7 +188,7 @@ lemma IsHolOfWeight.circle_mean_weightMinors (hF : IsHolOfWeight ε o u F ε') (
 
 lemma IsHolOfWeight.integral_mul_conj_weightMinors {w : HCParam ε} (hw : IsKDominant ε o w) (hF :
   IsHolOfWeight ε o (fun () ↦ w) F ε) (c : Continuous F := by simp; fun_prop (disch := simp_all)) :
-  ∫ k, F (fun _ ↦ k) * conj (weightMinors w k.1) ∂haarK ε = w.kTypeNormSq * F 1 :=
+  ∫ k, F (fun _ ↦ k) * conj (weightMinors w k.1) ∂invariantMeasureK ε = w.kTypeNormSq * F 1 :=
   (integral_eq_of_circle_mean (fun θ ↦ map_mul_left_eq_self _ (diagTorusK
   (_ ^ o ·))) integrable_of_compactSpace fun k ↦ by simpa [← coe_inv_eq_conj] using
   (hF.circle_mean_weightMinors ho (by simpa) (by simp [← mem_maxCompactU]) _

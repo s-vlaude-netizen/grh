@@ -19,13 +19,13 @@ variable {n} [Fintype n] {ε} {l ν : @HCParam n ε} (k : maxCompactU ε)
 /-- The continuous class function χ_ν(g) = c_ν⁻¹ ∫_K m_ν(y⁻¹gy) dy on K = U(diag ε) ∩ U(n), with
 c_ν = ∫_K |m_ν|². -/
 noncomputable def HCParam.kTypeChar (ν : HCParam ε) : C(maxCompactU ε, ℂ) := ⟨fun g ↦
-  (∫ y, weightMinors ν (y⁻¹ * g * y).1 ∂haarK ε) /
-  ν.kTypeNormSq, (haarK ε).restrict_univ ▸ (continuous_parametric_integral_of_continuous
+  (∫ y, weightMinors ν (y⁻¹ * g * y).1 ∂invariantMeasureK ε) /
+  ν.kTypeNormSq, (invariantMeasureK ε).restrict_univ ▸ (continuous_parametric_integral_of_continuous
   (by fun_prop (disch := simp)) isCompact_univ).div_const _⟩
 
 attribute [local simp] kTypeChar BlockTriangular blockDiagonal'_apply toBilin'_apply'
   toSquareBlock_def Orbital.torusEval Units.smul_def blockHom mem_maxCompactU mem_blockDiagAlg
-  weylRep diagTorus zpow_add₀
+  highestWeightRep diagTorus zpow_add₀
 
 lemma Orbital.exists_maxCompactU_of_blocks [DecidableEq ℤˣ] (g : ∀ _, Matrix _ _ ℂ) (h : ∀ τ,
   (g τ)ᴴ * g τ = 1) : let e := sigmaFiberEquiv ε
@@ -53,9 +53,9 @@ lemma Orbital.weyl_character_kTypeChar (hl : l.Injective) (hν : IsKDominant ε 
     simp [p, IsKDominant] at *
     induction k with grind [hq τ (.rev ⟨_, o⟩) (.rev ⟨_ - 1, tsub_lt_of_lt o⟩)]
   let b : maxCompactU ε →* ∀ τ, GL (m τ) ℂ := .pi (blockHom ε · |>.comp (.mk' (⟨·,
-    fun _ ↦ by aesop⟩) (by tauto))); let R := (weylRep κ e).comp b
+    fun _ ↦ by aesop⟩) (by tauto))); let R := (highestWeightRep κ e).comp b
   have ⟨v, w, M⟩ : ∃ v w, ∀ k, w ⬝ᵥ R k *ᵥ v = weightMinors ν k := ⟨_, _, fun k ↦ by
-    erw [← dotProduct_mulVec (weylEval m κ _), weylRep_coeff_eq_prod_weightMinors p,
+    erw [← dotProduct_mulVec (highestWeightRepEval m κ _), highestWeightRep_coeff_eq_prod_weightMinors p,
       weightMinors_eq_det_zpow_mul_prod (by simp) _ _ (neg_sum_abs_le_and_le_sum_abs _)]
     simp_rw [← h, weightMinors_eq_det_zpow_mul_prod (b k _).det_ne_zero _ _
       (neg_sum_abs_le_and_le_sum_abs ν ·), principalMinor_eq_det]
@@ -63,7 +63,7 @@ lemma Orbital.weyl_character_kTypeChar (hl : l.Injective) (hν : IsKDominant ε 
     congr! <;> rw [BlockTriangular.det_fintype (b := ε)] <;> aesop (add 1% congr)⟩
   have : Continuous (R ·) := by
     simp [R, b]; fun_prop (disch := try exact (.inl <| b · _ |>.det_ne_zero))
-  have ⟨B, hB, hL⟩ := exists_intertwining_mean (haarK ε) R R (vecMulVec v w)
+  have ⟨B, hB, hL⟩ := exists_intertwining_mean (invariantMeasureK ε) R R (vecMulVec v w)
   obtain ⟨a, d, z, ⟨⟩⟩ := fun k ↦ hL (traceLinearMap .. ∘ₗ .mulRight ℂ (R k)), hL ((toBilin'.1.flip
     w).flip v), scalar_of_commute_schur
     (exists_maxCompactU_of_blocks · · |>.elim fun y e ↦ by simpa [R, ← e] using! hB y)
@@ -109,25 +109,26 @@ attribute [local simp] IsKHighest inner_sub_left mul_assoc ne_of_gt rep_apply_ap
 variable {n : Type} [Fintype n] {ε : _} {ν : @HCParam n ε} {A} {l : HCParam ε}
 
 lemma Orbital.integral_mul_conj_kTypeChar {f : maxCompactU ε → _} (hf :
-  Continuous f := by fun_prop) : ∫ k, f k * conj (ν.kTypeChar k) ∂haarK ε = ∫ y, (∫ k, conj
-  (weightMinors ν k.1) * f (y * k * y⁻¹) ∂haarK ε) / ν.kTypeNormSq ∂haarK ε := by simpa [kTypeChar,
+  Continuous f := by fun_prop) : ∫ k, f k * conj (ν.kTypeChar k) ∂invariantMeasureK ε = ∫ y, (∫ k, conj
+  (weightMinors ν k.1) * f (y * k * y⁻¹) ∂invariantMeasureK ε) / ν.kTypeNormSq ∂invariantMeasureK ε := by
+                                                                                  simpa [kTypeChar,
   ← integral_conj, integral_div, mul_div, mul_comm] using (integral_skew_product (fun y ↦
   ((measurePreserving_mul_left _ y⁻¹).mul_right _ y).2) (integrable_of_compactSpace (f :=
   (fun y k ↦ f (y * k * y⁻¹) * conj (weightMinors ν k)).uncurry))).2
 
-lemma Orbital.integral_conj_kTypeChar : ∫ k, 1 * conj (ν.kTypeChar k) ∂haarK ε = ite (ν = 0) 1 0 :=
+lemma Orbital.integral_conj_kTypeChar : ∫ k, 1 * conj (ν.kTypeChar k) ∂invariantMeasureK ε = ite (ν = 0) 1 0 :=
   .trans integral_mul_conj_kTypeChar (by
   split_ifs with h <;> simp [*, kTypeNormSq, Pi.zero_def, integral_conj]
   contrapose! h; exact AddMonoidAlgebra.single_left_injective h
     (eq_of_torusEval_eq fun t ↦ by simpa [torusEval, diagTorus,
-    h] using (integral_mul_left_eq_self (μ := haarK ε) (weightMinors ν ·) (diagTorusK t))))
+    h] using (integral_mul_left_eq_self (μ := invariantMeasureK ε) (weightMinors ν ·) (diagTorusK t))))
 
 /-- Multiplicity of a K-type. Let l = 2λ have gap 500n³+A, n ≥ 1, ν be K-dominant. Then g ↦ ∫_K
 χ̄_ν(k)ψ_λ(g⁻¹kg)dk is integrable, and deg_λ times its integral is some m∈ℕ; m = 1 for ν =
 Λ = `HCParam.lowestKType` l, and m ≠ 0 forces ν−Λ∈`HCParam.rootCone` l. -/
 lemma Orbital.exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν :
   IsKDominant ε (-l) ν) : let R (g : USign ε) := (∫ k : maxCompactU ε, l.dsCoeff
-    (g⁻¹ * k * g :) * conj (ν.kTypeChar k) ∂haarK ε); Integrable R ∧ ∃ m : ℕ, l.formalDegree *
+    (g⁻¹ * k * g :) * conj (ν.kTypeChar k) ∂invariantMeasureK ε); Integrable R ∧ ∃ m : ℕ, l.formalDegree *
     ∫ g, R g = m ∧ (ν = l.lowestKType → m = 1) ∧ (m ≠ 0 → ν - l.lowestKType ∈ l.rootCone) := by
   obtain ⟨⟨d, k, j⟩, _, hw, hi, s, hs⟩ := hg.toL2_spec, (@isUnitaryRep_rightRegularL2 _ _ ε).1,
     isKHighest_dsGenerator hg, hg.isUnitaryCasimirGe_dsAction.1,
@@ -139,7 +140,7 @@ lemma Orbital.exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν
   -- x| ^ 2`
   have key x := by
     let T := innerSL ℂ (hg.toL2 dsGenerator) ∘L rightRegularL2 x
-    let φ := strongIntegral (haarK ε) fun k ↦ conj (weightMinors ν k) • T ∘L rightRegularL2 k
+    let φ := strongIntegral (invariantMeasureK ε) fun k ↦ conj (weightMinors ν k) • T ∘L rightRegularL2 k
     have F : ∀ w, φ w = _ :=
       strongIntegral_apply _ _ fun _ ↦ by simpa using integrable_of_compactSpace
     let z t := ((φ.1 ∘ₗ hg.toL2).domRestrict (W t)).adjoint 1
@@ -148,7 +149,7 @@ lemma Orbital.exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν
     have hZ t : l.IsKHighest _ ν (z t).1 := .of_E_eq_smul fun f c e h ↦
       Subtype.mk.inj (ext_inner_right ℂ (x :=
       ⟨_, E_mem_filtration (z t).2 e⟩) (y := (_ : ℂ) • z t) fun ⟨y, hy⟩ ↦ by
-      let Φ b := ∫ k, weightMinors ν (b * k⁻¹) * y.1.1 (x * k) ∂haarK ε
+      let Φ b := ∫ k, weightMinors ν (b * k⁻¹) * y.1.1 (x * k) ∂invariantMeasureK ε
       have a : HasFDerivAt Φ _ 1 := (IsAnalyticFamily.analyticAt_integral _
         (by apply IsAnalyticFamily.of_analyticAt (.prodMk ..) (fun (b, p, q) ↦
         weightMinors ν (b * p) * q) <;> fun_prop (disch := simp))).differentiableAt.hasFDerivAt
@@ -176,7 +177,8 @@ lemma Orbital.exists_kType_multiplicity [Nonempty n] [hg : l.HasLargeGap A] (hν
   intro R; exact (funext fun g ↦ .trans integral_mul_conj_kTypeChar (by simp [← key,
     div_eq_inv_mul]) : R = _).symm.rec ((integral_skew_product
     (Measure.map_mul_right_inv_eq_self _ ·.1⁻¹) ((integrable_finsetSum ⊤ fun j _ ↦
-    I (b j)).comp_snd (haarK ε))).imp_right fun t ↦ ⟨_, .trans (by simp [↓t]) M.symm,
+    I (b j)).comp_snd (invariantMeasureK ε))).imp_right fun t ↦ ⟨_, .trans (by
+                                                                   simp [↓t]) M.symm,
     have N q x := by simpa [↓dsCoeff_inv] using integral_conj_weightMinors_mul_dsCoeff hg x x⁻¹ hν q
     ⟨by rintro rfl; simpa [← key, N, by simpa using dsCoeff_schur_orthogonality hg 1 1] using M,
       Function.mtr fun q ↦ by

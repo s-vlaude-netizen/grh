@@ -42,7 +42,7 @@ variable {E : Type} [Field E] [CMType E] {σ τ : Type} {𝔰 : Shape} {τ' : Ty
 /-- Liouville inequality for Gram determinants: let Q be totally positive definite, det(aᴴQb) ≠
 0, v, v' invertible finite adelic. If x ≥ 0 and x ≤ [det(vᴴaᴴQbv')], then x² ≤ [det v]²·|N
 det(aᴴQa)|·|N det(bᴴQb)|·[det v']², N the norm to ℚ, [·] = `genIndex`. -/
-lemma liouville_gram [Fintype σ] [Fintype τ] [StablyUnram E] {Q : Matrix τ τ E} (hQ : ∀ w,
+lemma liouville_pairingMatrix [Fintype σ] [Fintype τ] [StablyUnram E] {Q : Matrix τ τ E} (hQ : ∀ w,
     (Q.map (Φ w)).PosDef) (a b : Matrix τ σ E) (v v' : GL σ (𝔸f E)) (h : (aᴴ * Q * b).det ≠ 0) {x}
     (hx : 0 ≤ x) (i : let δ := (vᴴ * (finAdeleMat (aᴴ * Q * b) * v'.1)).det; IsUnit δ → x ≤
     genIndex δ) : x ^ 2 ≤ genIndex v.1.det ^ 2 * (|↑(Algebra.norm ℚ (aᴴ * Q * a).det)| *
@@ -70,8 +70,8 @@ attribute [local simp] finAdeleMat_conjTranspose besselLatticeBasis Matrix.mul_a
   Matrix.mul_assoc linkMatrix toBesselH
 
 lemma framePair_last_eq_zFormPair_mul (k : T.G) :
-  ((framePair k).submatrix id (.map (fun _ ↦ 𝔰.top) fun _ ↦ 𝔰.top))ᴴ * T.splitGram = zFormPair T *
-  linkMatrix k := by have := U.form_mul_inv_eq k; simp_all [← ext_iff, Shape.Form.splitGram.eq_1]
+  ((framePair k).submatrix id (.map (fun _ ↦ 𝔰.top) fun _ ↦ 𝔰.top))ᴴ * T.splitPairingMatrix = zFormPair T *
+  linkMatrix k := by have := U.form_mul_inv_eq k; simp_all [← ext_iff, Shape.Form.splitPairingMatrix.eq_1]
 
 lemma classCoord_eq_fromBlocks {S : Filling E 𝔰} c : S.classCoord c = fromBlocks 1 0 0
     (((S.classCoordX₀ c).fromCols (fromRows 0 1)).fromBlocks 0 0 1) := by simp [classCoordX₀,
@@ -84,35 +84,35 @@ variable {σ τ : Type} {S : Filling E 𝔰} (c : S.Classes)
 /-- The columns of m are the images under `linkMatrix` γ of vectors of the lattice h_cΛ₀ that
 are adelic combinations of rational vectors orthogonal to X and γX. -/
 def HasIntegralLifts (γ : S.G E) m := ∃ ρ, ∃ (_ : Fintype ρ) (t : Matrix 𝔰.BesselIndex ρ E) (w :
-  Matrix ρ τ (𝔸f E)), (isotropicFramePair γ)ᴴ * S.ratGram * t = 0 ∧
+  Matrix ρ τ (𝔸f E)), (isotropicFramePair γ)ᴴ * S.ratPairingMatrix * t = 0 ∧
   IsIntMatrix (Ô E) (S.classCoord c * finAdeleMat t * w) ∧ finAdeleMat (linkMatrix γ * t) * w = m
 
 lemma finrank_link (γ : S.G E) : finrank E (link γ) = 𝔰.k + 1 := by
   obtain ⟨v, ⟨⟩, e⟩ := exists_basis_matrix (link γ)
   have := (vᴴ * S.linkForm).mulVecLin.finrank_range_add_finrank_ker
-  rw [LinearMap.range_eq_top.2 (⟨S.linkForm⁻¹ *ᵥ ‹_›ᴴ *ᵥ ·, by simp_all [middleGram, det_neg,
+  rw [LinearMap.range_eq_top.2 (⟨S.linkForm⁻¹ *ᵥ ‹_›ᴴ *ᵥ ·, by simp_all [middlePairingMatrix, det_neg,
           ← conjTranspose_mul]⟩), (_ : LinearMap.ker _ = link γ)] at this; simp_all [← two_mul]
   ext; rw [mem_link_iff_orthogonal]; simp [← e, star_mulVec_dotProduct]
   simp [star_dotProduct _ (_ *ᵥ _), dotProduct_eq_zero_iff]
 
-lemma gram_classCoordX₀ : (S.classCoordX₀ c)ᴴ * S.latMiddle (𝔸f E) * S.classCoordX₀ c = 1 := by
+lemma pairingMatrix_classCoordX₀ : (S.classCoordX₀ c)ᴴ * S.latMiddle (𝔸f E) * S.classCoordX₀ c = 1 := by
   simpa [classCoord_eq_fromBlocks,
-    splitGram] using! congr(submatrix $(classCoord_conj_splitGram c) 𝔰.indexX₀ 𝔰.indexX₀)
+    splitPairingMatrix] using! congr(submatrix $(classCoord_conj_splitPairingMatrix c) 𝔰.indexX₀ 𝔰.indexX₀)
 
-lemma classCoord_gram : (S.classCoord c * finAdeleMat t)ᴴ * (S.latMiddle (𝔸f E)).splitGram *
-  (S.classCoord c * finAdeleMat t') = finAdeleMat (tᴴ * S.ratGram * t') := by
-    simp [map_splitGram_ratMiddle, ← classCoord_conj_splitGram c]
+lemma classCoord_pairingMatrix : (S.classCoord c * finAdeleMat t)ᴴ * (S.latMiddle (𝔸f E)).splitPairingMatrix *
+  (S.classCoord c * finAdeleMat t') = finAdeleMat (tᴴ * S.ratPairingMatrix * t') := by
+    simp [map_splitPairingMatrix_ratMiddle, ← classCoord_conj_splitPairingMatrix c]
 
 lemma linkMetric_posDef w : (S.linkMetric.map (Φ w)).PosDef :=
-  (by simp [linkMetric, middleGram, IsDiag, Pairwise] :
-  S.linkMetric.IsDiag).diagonal_diag ▸ by simp [linkMetric, middleGram, map_ofNat, field, Ne.pos]
+  (by simp [linkMetric, middlePairingMatrix, IsDiag, Pairwise] :
+  S.linkMetric.IsDiag).diagonal_diag ▸ by simp [linkMetric, middlePairingMatrix, map_ofNat, field, Ne.pos]
 
-lemma gram_linkForm_eq_zero_of_le_link [Fintype σ] [Fintype τ]
+lemma pairingMatrix_linkForm_eq_zero_of_le_link [Fintype σ] [Fintype τ]
     {u : Matrix _ σ E} (h : colSpan v ≤ link γ) (h' : colSpan u ≤
   link γ) : vᴴ * S.linkForm * u = 0 := by
   simp; ext; apply mem_link_iff_orthogonal.1 <;> solve_by_elim [Exists.intro, mulVec_single_one]
 
-lemma det_gram_linkMetric_ne_zero [Fintype τ] : HasLeftInv v → (vᴴ * S.linkMetric * v).det ≠ 0
+lemma det_pairingMatrix_linkMetric_ne_zero [Fintype τ] : HasLeftInv v → (vᴴ * S.linkMetric * v).det ≠ 0
   | ⟨_, h⟩ => by apply_fun Φ ofNonempty; simpa [RingHom.map_det, map_conjTranspose] using
     ((linkMetric_posDef _).conjTranspose_mul_mul_same
     (HasLeftInv.mulVec_injective ⟨_, by simpa using congr(Matrix.map $h (Φ _))⟩)).det_pos.ne'
@@ -122,15 +122,15 @@ lemma card_eq_finrank_colSpan [Fintype σ] [Fintype τ]
     {v : Matrix σ τ E} (h : HasLeftInv v) : card τ =
   finrank E (colSpan v) := by simp [v.mulVecLin.finrank_range_of_inj h.mulVec_injective]
 
-lemma gram_linkMatrix_mul {t : Matrix 𝔰.BesselIndex σ E} {t' : Matrix 𝔰.BesselIndex τ E} (h :
-  (isotropicFramePair γ)ᴴ * S.ratGram * t = 0) (h' : (isotropicFramePair γ')ᴴ * S.ratGram * t' = 0)
+lemma pairingMatrix_linkMatrix_mul {t : Matrix 𝔰.BesselIndex σ E} {t' : Matrix 𝔰.BesselIndex τ E} (h :
+  (isotropicFramePair γ)ᴴ * S.ratPairingMatrix * t = 0) (h' : (isotropicFramePair γ')ᴴ * S.ratPairingMatrix * t' = 0)
   (a c : E) : (linkMatrix γ * t)ᴴ * (a • S.ratMiddle E).fromBlocks 0 0 (-c • S.ratMiddle E) *
   (linkMatrix γ' * t') =
-  a • (tᴴ * S.ratGram * t') - c • (tᴴ * S.ratGram * ((γ * γ'⁻¹).1.1 * t')) := by
+  a • (tᴴ * S.ratPairingMatrix * t') - c • (tᴴ * S.ratPairingMatrix * ((γ * γ'⁻¹).1.1 * t')) := by
   ext i j; obtain ⟨⟩ := isotropicFramePair_mulVec_eq_zero_iff.1 congr($hᵀ i),
     isotropicFramePair_mulVec_eq_zero_iff.1 congr($h'ᵀ j)
   show star (_ *ᵥ _) ᵥ* _ ⬝ᵥ _ *ᵥ _ = a * _ ᵥ* _ ⬝ᵥ _ - c * star (t · i) ᵥ* _ ⬝ᵥ _ *ᵥ _
-  simp_all [↓← dotProduct_mulVec, ↓← U.form_mulVec_mulVec γ⁻¹ (t · i), ↓splitGram_mulVec,
+  simp_all [↓← dotProduct_mulVec, ↓← U.form_mulVec_mulVec γ⁻¹ (t · i), ↓splitPairingMatrix_mulVec,
     fromBlocks_mulVec, neg_mulVec, dotProduct, mul_add, Finset.mul_sum]; grind
 
 lemma classCoord_mul_framePair {c} : S.classCoord c * finAdeleMat (framePair γ) =
@@ -196,11 +196,11 @@ lemma le_genIndex_det_of_fixesNormAtLeast [StablyUnram E] {k x} (s :
     ∀ q, let f := S'.reduceAboveG (q, b); (intGL.map f ⟨u, u.2⟩).1 =
       1 + f r • vecMulVec (frameImage 1 *ᵥ f ∘ o ∘ x) (f ∘ o ∘ (m ᵥ* M)) := by
     obtain ⟨⟨v, Z⟩, _, _, τ, i, _, _, e⟩ :=
-      exists_star_vecMul_eq (S'.latMiddle _).splitGram (o ∘ (m ᵥ* M)), exists_skew_unit (A := 𝔸f E)
+      exists_star_vecMul_eq (S'.latMiddle _).splitPairingMatrix (o ∘ (m ᵥ* M)), exists_skew_unit (A := 𝔸f E)
     have : TraceOne (Ô E) := ⟨⟨τ, i⟩, Subtype.ext e⟩
     have ⟨u, n, w, e⟩ :=
       exists_mem_besselU_eq_eichlerMap a (o ∘ x) r Z (by simp [o, hx · ·]) (by simp_all [o, vecMul])
-    use ⟨U.map _ (by simp) (map_splitGram_latMiddle _) u, _, rfl⟩, n.map_mem_unitriangularOn
+    use ⟨U.map _ (by simp) (map_splitPairingMatrix_latMiddle _) u, _, rfl⟩, n.map_mem_unitriangularOn
       _, by simpa [simpleRootSum] using! congr($w.1), fun _ ↦ congr(map $e _).trans
       (by simp [eichlerMap, *, vecMulVec_apply, apply_ite, entrywise, vecMul])
   obtain ⟨⟨u, hu, w, e⟩, u', hu', _⟩ := V _ x 1 (ih · · x y h) c, V _ y _ (by simp [n]) c'
@@ -218,7 +218,7 @@ section
 
 open MatMul
 
-attribute [local simp] classCoord finAdeleMat_conjTranspose map_splitGram_ratMiddle
+attribute [local simp] classCoord finAdeleMat_conjTranspose map_splitPairingMatrix_ratMiddle
   IsHermUnit.conjTranspose_eq Matrix.mul_apply funext_iff inclMatrix
 
 /-- Let x have columns e_{p(b)}, let u have columns in h_cΛ₀ orthogonal to all e_a with a ≤ max
@@ -228,39 +228,40 @@ lemma exists_mem_classUnip c {m} [Fintype m] (p : m → _) (u : Matrix 𝔰.Bess
     (h₀ : ∀ a b b', a ≤ p b' → u (eStar a) b = 0) (h : sᴴ = -s) (hu :
   IsIntMatrix (Ô E) (S.classCoord c * finAdeleMat u)) (hs : IsIntMatrix (Ô E) (finAdeleMat s)) (e :
   inclMatrix E (.inl <| p · : _ → 𝔰.BesselIndex) = x) : ∃ γ ∈ S.classUnip c, ((∀ b a,
-  (uᴴ * S.ratGram) b (𝔰.besselFrame a) = 0) → γ ∈ S.classUnip₀ c) ∧ ∃ τ : E, γ.1.1 = 1 + (S.g :
-  E) • (x * (uᴴ * S.ratGram) - (u + x * (τ • (uᴴ * S.ratGram * u) - s)) * (xᴴ * S.ratGram)) := by
+  (uᴴ * S.ratPairingMatrix) b (𝔰.besselFrame a) = 0) → γ ∈ S.classUnip₀ c) ∧ ∃ τ : E, γ.1.1 = 1 + (S.g :
+  E) • (x * (uᴴ * S.ratPairingMatrix) - (u + x * (τ • (uᴴ * S.ratPairingMatrix * u) - s)) * (xᴴ * S.ratPairingMatrix)) := by
   have ⟨_, τ, _, _, hτ, _⟩ := ‹StablyUnram E›.exists_i_c₀
-  have ⟨y, X, w⟩ : (xᴴ * S.ratGram * u, xᴴ * S.ratGram * x) = 0 ∧ IsIntMatrix (Ô E) (S.classCoord
-    c * finAdeleMat x) ∧ ∀ b a, (xᴴ * S.ratGram) b (𝔰.besselFrame a) = 0 := by simp [← e, ← ext_iff,
-    splitGram, forall_fin_succ', IsIntMatrix, ↓classCoord_eq_fromBlocks, ite_mem]; tauto
+  have ⟨y, X, w⟩ : (xᴴ * S.ratPairingMatrix * u, xᴴ * S.ratPairingMatrix * x) = 0 ∧ IsIntMatrix (Ô E) (S.classCoord
+    c * finAdeleMat x) ∧ ∀ b a, (xᴴ * S.ratPairingMatrix) b (𝔰.besselFrame a) = 0 := by
+                                                                               simp [← e, ← ext_iff,
+    splitPairingMatrix, forall_fin_succ', IsIntMatrix, ↓classCoord_eq_fromBlocks, ite_mem]; tauto
   refine ⟨U.of IsHermUnit.isUnit _ ?_, ?k, fun n ↦
     ⟨?k, ?k.1, fun _ ↦ forall_mem_range.2 (by simp [*])⟩, S.g * τ, rfl⟩
   simp [h, ← coe_star_ringOfIntegers, eq_sub_of_add_eq' hτ, by
     simpa using fun v ↦ congr(([v, uᴴ], $y.1 * v, $y.2 * v, $y.1ᴴ * v))]
   module
   refine ⟨mem_besselU.2 ?_, S.principalLevel_eq_unitaryLevel.ge
-    (S.isUnimodular_latMiddle.splitGram.mem_unitaryLevel (x := termPosition ..) S.gIdele_mem ?_)⟩
-  simp [↓U.val_of_coe, ← e, splitGram, FI.level]
+    (S.isUnimodular_latMiddle.splitPairingMatrix.mem_unitaryLevel (x := termPosition ..) S.gIdele_mem ?_)⟩
+  simp [↓U.val_of_coe, ← e, splitPairingMatrix, FI.level]
   grind [Finset.sum_eq_zero, star_zero]
   convert ((X.mul hu.isInt_conjTranspose).sub ((hu.add (X.mul (((hu.isInt_conjTranspose.mul
-    (S.isUnimodular_latMiddle.splitGram.isIntMatrix.mul hu)).smul (coe_mem_Ô (S.g * τ :))).sub
-    hs))).mul X.isInt_conjTranspose)).mul S.isUnimodular_latMiddle.splitGram.isIntMatrix
+    (S.isUnimodular_latMiddle.splitPairingMatrix.isIntMatrix.mul hu)).smul (coe_mem_Ô (S.g * τ :))).sub
+    hs))).mul X.isInt_conjTranspose)).mul S.isUnimodular_latMiddle.splitPairingMatrix.isIntMatrix
   simp [↓inv_smul_eq_iff, coe_termPosition, Matrix.map_add, Matrix.map_sub, gIdele, Units.smul_def,
-    ← classCoord_conj_splitGram c]
+    ← classCoord_conj_splitPairingMatrix c]
 
 lemma exists_eichler_classUnip c a {l} (h : ∀ j, ¬IsFreeEntry (a, j) → l j = 0) (k :
   algebraMap .. ∘ l ᵥ* (classBasis c).1 ∈ intVectors (Ô E) _) (s : skewAdjoint (𝓞 E)) : ∃ γ :
   S.classUnip c, ∀ b j, j ≠ eStar a ∨ l = 0 → γ.1.1 (.inl
   b) j = ite (.inl b = j) 1 0 + S.g * ite (b = a) (l j + ite (j = eStar a) s.1.val 0) 0 := by
-  obtain ⟨u, rfl⟩ := S.ratGram.vecMul_surjective_iff_isUnit.2 IsHermUnit.isUnit l
+  obtain ⟨u, rfl⟩ := S.ratPairingMatrix.vecMul_surjective_iff_isUnit.2 IsHermUnit.isUnit l
   have ⟨_, h, _, _, e⟩ := exists_mem_classUnip c ![a] (of ![u])ᴴ !![s.1] (by aesop)
     (ext (by simp [← coe_star_ringOfIntegers]))
-    (S.isUnimodular_latMiddle.splitGram.isUnit_det_and_isIntMatrix_inv.rec fun _
-    i ↦ by simpa [← classCoord_conj_splitGram c, *, -cons_mul] using
-    (IsIntMatrix.mul (M := finAdeleMat (of ![u] * S.ratGram) * (classBasis c).1) (fun 0 ↦
+    (S.isUnimodular_latMiddle.splitPairingMatrix.isUnit_det_and_isIntMatrix_inv.rec fun _
+    i ↦ by simpa [← classCoord_conj_splitPairingMatrix c, *, -cons_mul] using
+    (IsIntMatrix.mul (M := finAdeleMat (of ![u] * S.ratPairingMatrix) * (classBasis c).1) (fun 0 ↦
     k) i).isInt_conjTranspose) (fun 0 0 ↦ coe_mem_Ô _) rfl
-  use ⟨_, h⟩, by simp [e, splitGram, vecMul_eq_sum]; clear * -; aesop
+  use ⟨_, h⟩, by simp [e, splitPairingMatrix, vecMul_eq_sum]; clear * -; aesop
 
 end
 
@@ -328,18 +329,18 @@ abbrev frameMiddle γ := (@frameImage R 𝔰 γ).toRows₂.toRows₁
 
 /-- For a class c, the function sending a subspace V of X₀ to the discriminant
 `Filling.sublatticeDisc` of L_c ∩ V, L_c the part in X₀ of the lattice of c. -/
-def latticeDisc := sublatticeDisc (S.gram_classCoordX₀ c)
+def latticeDisc := sublatticeDisc (S.pairingMatrix_classCoordX₀ c)
 
 /-- The index [M : M ∩ aM'] (0 if infinite): M consists of the (h(kf_l, y))_l for integral y in
 h_c⁻¹(V ⊗ 𝔸_f), V ⊂ X₀; M' is spanned by the (h(kf_l, e_i))_l. -/
 def frameValueIndex (a : (𝔸f E)ˣ) V := submoduleIndex (a • colLattice _
-  (xRows ((S.latMiddle _).frameGram k))ᴴ) (colLattice (Ô E) ((frameMiddle k.1.1)ᴴ * S.latMiddle
-  (𝔸f E) * (S.classCoordX₀ c * (sublatticeBasis (gram_classCoordX₀ c) V).1)))
+  (xRows ((S.latMiddle _).framePairingMatrix k))ᴴ) (colLattice (Ô E) ((frameMiddle k.1.1)ᴴ * S.latMiddle
+  (𝔸f E) * (S.classCoordX₀ c * (sublatticeBasis (pairingMatrix_classCoordX₀ c) V).1)))
 
 /-- For j and adelic k, the index of the Ô-span of the conjugated first min(j,ϱ) rows of Z(k) in the
 Ô-span of the conjugated first ϱ rows (0 if infinite). -/
-def xRowsIndex := submoduleIndex (colLattice (Ô E) (((S.latMiddle _).frameGram k).submatrix
-  (·.1.castSucc : IndexBelow j → _) id)ᴴ) (colLattice _ (xRows ((S.latMiddle _).frameGram k))ᴴ)
+def xRowsIndex := submoduleIndex (colLattice (Ô E) (((S.latMiddle _).framePairingMatrix k).submatrix
+  (·.1.castSucc : IndexBelow j → _) id)ᴴ) (colLattice _ (xRows ((S.latMiddle _).framePairingMatrix k))ᴴ)
 
 variable (c : S.Classes) (c' : S.Classes) (γ : ↥(S.G E)) (γ₁ : ↥(S.G E)) {S₁ : Filling E 𝔰}
   {j' : Fin (𝔰.ϱ + 2)} {γ₂ : ↥(S₁.G E)}
@@ -423,10 +424,10 @@ end
 rows of Z(k), times minus the e_a-coordinates of n, equals the matrix of T-products of the
 middle parts of kf and of n. -/
 lemma xRows_conjTranspose_mul_eq {R σ} [CommRing R] [StarRing R] {𝔰 : Shape} {T : 𝔰.Form R} {k :
-  T.G} {n : Matrix 𝔰.BesselIndex σ R} : (isotropicFramePair k)ᴴ * T.splitGram * n = 0 →
-  zFormPair T * linkMatrix k * n = 0 → (xRows (T.frameGram k))ᴴ * -n.toRows₁ = (frameMiddle
+  T.G} {n : Matrix 𝔰.BesselIndex σ R} : (isotropicFramePair k)ᴴ * T.splitPairingMatrix * n = 0 →
+  zFormPair T * linkMatrix k * n = 0 → (xRows (T.framePairingMatrix k))ᴴ * -n.toRows₁ = (frameMiddle
   k.1.1)ᴴ * T * n.toRows₂.toRows₁ := by simp +contextual [← framePair_last_eq_zFormPair_mul,
-  ← ext_iff, mul_apply, splitGram, frameGram, forall_fin_succ', neg_eq_iff_add_eq_zero]
+  ← ext_iff, mul_apply, splitPairingMatrix, framePairingMatrix, forall_fin_succ', neg_eq_iff_add_eq_zero]
 
 
 attribute [-simp] AddSubgroupClass.coe_norm Set.indicator_of_mem Set.indicator_of_notMem
@@ -549,11 +550,11 @@ lemma tsum_classCutoff_box_le {c s α y y' x} {k γ δ w : α → _} (hi : ∀ {
     simp [← pow_add]; gcongr; nlinarith [S.ϱ_le]) this)
   have h a b := J (isIntegral_frameProducts · b a) a fun v ↦ by
     grw [mul_assoc, ← (hB p v).1 b, ← norm_inner_J₁_le, map_sub, map_sub, inner_sub_right]
-    simp [F, ↓← realFrameGram_eq_inner, ↓realFrameGram_ratToInf, ← mul_sub, ← pow_add,
+    simp [F, ↓← realFramePairingMatrix_eq_inner, ↓realFramePairingMatrix_ratToInf, ← mul_sub, ← pow_add,
       field]; bound [S.one_le_abs_kappa]
   rcases congr(diag $(g.2)), (S.eq_zero_of_ratMiddle_form_eq_zero <|
     (g.1.1 - 1).col · ∘ .inr ∘ .inl)
-  simp_all [frameGram, splitGram, middleGram, forall_fin_succ']
+  simp_all [framePairingMatrix, splitPairingMatrix, middlePairingMatrix, forall_fin_succ']
 
 lemma exists_classUnip_mul_mem_boxedPoints {y} (h : ∀ v, InCut (y v) S.b) : ∃ u ∈ S.classUnip c,
   S.ratToInf u * y ∈ S.boxedPoints := (ENNReal.summable.tsum_ne_zero_iff.1 (tsum_classCutoff_eq_one

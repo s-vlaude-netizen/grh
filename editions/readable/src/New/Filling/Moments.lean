@@ -122,11 +122,11 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
   refine (tsum_subtype_support _).ge.trans (ENNReal.summable.tsum_le_of_sum_le fun F ↦ ?_)
   choose t σ n ht L H H' using fun j : F ↦ S.exists_hasSum_cosetAmplitude (j.1.2 ∘ sq_eq_zero_iff.2
     ∘ enorm_eq_zero.2) fun _ ⟨k, r, f⟩ l e ↦ j.1.1.2.2.1.2.2.elim j.1.1.2.2.2.2 fun ⟨w, z⟩ ↦ z l (by
-    erw [← r, leadingMinor, submatrix_submatrix, ← map_splitGram_latMiddle (reduceAt _),
+    erw [← r, leadingMinor, submatrix_submatrix, ← map_splitPairingMatrix_latMiddle (reduceAt _),
       ← Matrix.map_mul, submatrix_map,
       ← RingHom.map_det, Subtype.ext (((Ô E).subtype.map_det _).trans _), map_zero]
-    erw [RingHom.mapMatrix_apply, ← submatrix_map, Matrix.map_mul, map_splitGram_latMiddle,
-      ← submatrix_submatrix, ← frameGram, congr(frameGram _ ($f).1.1), frameGram_termPosition,
+    erw [RingHom.mapMatrix_apply, ← submatrix_map, Matrix.map_mul, map_splitPairingMatrix_latMiddle,
+      ← submatrix_submatrix, ← framePairingMatrix, congr(framePairingMatrix _ ($f).1.1), framePairingMatrix_termPosition,
       submatrix_map, ← RingHom.map_det]; simpa)
   simp (disch := bound) only [← ofReal_norm, ← ENNReal.ofReal_pow, ← F.sum_coe_sort,
     ← ENNReal.ofReal_sum_of_nonneg]; gcongr; cases' hk : 𝔰.k with k; omega
@@ -170,7 +170,7 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
     simp_rw [normCorrelation, gram_apply, inner_smul_left_eq_smul, inner_smul_right_eq_smul,
       real_smul]
     simp only [inner, besselFn, besselCorrelation, Pi.mul_apply, Pi.inv_apply, star_def,
-      prod_univ_sum, ratToInf_weylElem_mul, prod_mul_distrib, ← map_prod, sum_prod_type,
+      prod_univ_sum, ratToInf_swapElem_mul, prod_mul_distrib, ← map_prod, sum_prod_type,
       ← integral_fintype_prod_volume_eq_prod, ← ofReal_prod]; rfl'
     repeat simp [ht, frameScaleSq, padTuple, unitOrOne, j.2]
   · intro i p
@@ -237,7 +237,7 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
   · rw [Finset.sum_eq_zero (by simp; grind [fixingSet])]; bound
   choose! L hL using fun s (e : s ∉ S.fixingSet A D) h ↦ by simpa using (e ⟨hA s h, .inr ⟨w, ·⟩⟩)
   grw [← Finset.sum_fiberwise _ L, sum_le_card_nsmul _ _ (3 * univ.sum Θ / S.b ^ 10)
-    fun l _ ↦ let F b := frameImage (cond b (S.latMiddle (ResField w.1)).splitGram 1) *
+    fun l _ ↦ let F b := frameImage (cond b (S.latMiddle (ResField w.1)).splitPairingMatrix 1) *
       inclMatrix (ResField w.1) (Fin.castLE l.is_le)
     (le_div_iff₀' (by bound)).2 (.trans ?_ ((card_mul_sum_det_le (.mk' (· 0 w) (by simp)) F h0 hu
     (univ.sum Θ / S.b ^ (6 * 𝔰.k)) (by bound) fun b v hv ↦ by
@@ -250,7 +250,7 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
         simpa [F, ← mul_inclMatrix, ← mulVec_mulVec, inv_smul_eq_iff] using! h.symm, by grind⟩
     tauto).trans ?_))]
   · simp [field]; grw [← le_self_pow₀, ← k_le_b, ← S.ϱ_le_k] <;> push_cast <;> nlinarith
-  · gcongr <;> simp [*, sum_nonneg', subset_iff, F, transpose_splitGram, mul_inclMatrix,
+  · gcongr <;> simp [*, sum_nonneg', subset_iff, F, transpose_splitPairingMatrix, mul_inclMatrix,
       ← inclMatrix.eq_1, card_eq_nat_card, ↓card_resField_eq_levelPrime]; bound
   grw [mul_div_left_comm, div_le_one_of_le₀]; linarith
   grw [← sq_le_sq₀, mul_pow, sq_sqrt, card_eq_nat_card, card_resField_eq_levelPrime, hq, hq]

@@ -6,16 +6,16 @@ New.Lift.ExponentTheorems).
 This file: Colength bound for constants lifting to deep points; cup products vanish on that
 submodule. -/
 
-open Int Finset Submodule Lift.KummerChart JumpLattice
+open Int Finset Submodule Lift.RootTowerChart JumpLattice
 
-namespace Lift.KummerChart.PairingSide
+namespace Lift.RootTowerChart.PairingSide
 
 attribute [-instance] NormedAlgebra.toAlgebra
 
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} (S : PairingSide O) (i :
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} (S : PairingSide O) (i :
   Letter)
 
-/-- The images in W(C^♭) ⊗ C of the x in `Lift.KummerChart.PairingSide.deepElements` i c that lie at
+/-- The images in W(C^♭) ⊗ C of the x in `Lift.RootTowerChart.PairingSide.deepElements` i c that lie at
 the letter i with exponents t − u at E and −u at φ^a E, a ≥ 1. -/
 noncomputable def deepConstants t c :=
   (locKisinPart (withExponents i (raisedAtE t)) ⊓ S.deepElements i c).map S.projTrivLoc
@@ -31,7 +31,7 @@ variable {S : PairingSide O} {i : Letter} {c : ℕ → ℤ → ℤ} (c' : ℕ �
 include hk hn hr in
 /-- Unramified chart: raising the depth from c ≥ −u to c' at φ^a E only (c'_a antitone, no
 multiple of p in any (c_0(v), c_0(v)+p^a), cost ≤ A per line, plus B if |u| ≤ η) shrinks
-`Lift.KummerChart.PairingSide.deepConstants` by length ≤ A·r + B·n. -/
+`Lift.RootTowerChart.PairingSide.deepConstants` by length ≤ A·r + B·n. -/
 lemma relLength_deepConstants_le {i'} a A B (f : i.stepBack a = i') (ha : ∀ v, ∀ n ∈ Ioo (c 0 v) (c
   0 v + p ^ a), ¬↑p ∣ n) (hc : ∀ b, ∀ u ∈ S.U (i.stepBack b), -u ≤ c b u ∧ (b ≠ a → c' b u ≤ c b u))
   (ho : AntitoneOn (c' a) (S.U i')) (hA : ∀ u ∈ S.U i', ∑ n ∈ Ico (c a u) (c' a u), cost a n ≤ A +

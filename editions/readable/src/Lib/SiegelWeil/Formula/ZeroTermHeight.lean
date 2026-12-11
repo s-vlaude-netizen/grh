@@ -42,7 +42,7 @@ omit [WeilData E] in
 lemma exists_decomp_of_orth : ∀ y, D₁.kᴴ *ᵥ S.J *ᵥ y = 0 → ∃ a w, D₁.k *ᵥ a + D₁.i *ᵥ w = y := by
   simp_all [(mulVec_surjective_iff_exists_right_inverse.2 ⟨_, (mul_eq_one_comm_of_card_eq _ _ _ (by
                       simp +arith [D₁.card_eq])).1
-    (HasLeftInv.of_isUnit_gram (D₁.gram_eq_hypSum ▸ isUnit_J _)).choose_spec⟩).forall]
+    (HasLeftInv.of_isUnit_pairingMatrix (D₁.pairingMatrix_eq_hypSum ▸ isUnit_J _)).choose_spec⟩).forall]
 /-- For a complete splitting P of S and an adelic matrix x, the continuous functional φ ↦ φ[x], the
 value at x in the Schrödinger model attached to P. -/
 def mixedValue x := θ _ ∘L P.sourceTerm T x
@@ -62,7 +62,7 @@ def Lagrangian.completeSplitting :
   obtain ⟨_ | _, _, V, P, rfl⟩ := S.exists_splitting i (ext_col (o.1 ⟨_, k.mulVec_single_one ·⟩))
   use ⟨_, by use P.k, P.l, 0 <;> simp [P.card_eq]⟩, eq_of_le h.le
   simpa [IsUnit.ne_zero] using congr(P.iᴴ *
-    S.J * $((exists_mul_eq_of_col_mem_range (o.2 congr(col $P.gram_ki ·))).choose_spec.symm)))
+    S.J * $((exists_mul_eq_of_col_mem_range (o.2 congr(col $P.pairingMatrix_ki ·))).choose_spec.symm)))
 /-- The zero term ev_L along a Lagrangian L: the value at 0 in the Schrödinger model of a chosen
 complete splitting with kE^r = L. -/
 def Lagrangian.zeroTerm := mixedValue T L.completeSplitting.1.2 0
@@ -84,8 +84,9 @@ lemma zeroTerm_isometrySplitting f : ((isometrySplitting γ).homSource T).zeroTe
 lemma exists_isometry_orthogonal (l : HasLeftInv A) (h : Aᴴ * S.J * A = 0) : ∃ γ : U S.J,
   Aᴴ * S.J * (γ.1.1 * P.k) = 0 := (Function.Embedding.nonempty_of_card_le (by grind [Splitting,
   S.exists_splitting l h, card_empty])).elim fun ι ↦
-  (S.witt ⟨_, congr(submatrix $P.gram_lk ι ι).trans (by simp)⟩ l (h ▸ congr(submatrix $P.gram_kk _
-  _))).elim (⟨·, · ▸ (U.gram_invariant ..).trans congr(submatrix $P.gram_kk _ _)⟩)
+  (S.witt ⟨_, congr(submatrix $P.pairingMatrix_lk ι ι).trans (by
+                                                        simp)⟩ l (h ▸ congr(submatrix $P.pairingMatrix_kk _
+  _))).elim (⟨·, · ▸ (U.pairingMatrix_invariant ..).trans congr(submatrix $P.pairingMatrix_kk _ _)⟩)
 
 lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // colSpan D₁.k ≤ L}, ∀ L f,
   Lagrangian.zeroTerm T (σ L) f = Lagrangian.zeroTerm T L ((D₁.homSource T).zeroTerm f) := by

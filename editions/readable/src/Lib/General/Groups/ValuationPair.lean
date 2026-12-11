@@ -174,19 +174,20 @@ variable [StarRing R] [StarRing S] (J : Matrix n n R) (f : R →+* S)
 lemma map_conjTranspose_mul_mul (hf : ∀ x, f (star x) = star (f x)) (z B : Matrix n n R) :
     (zᴴ * B * z).map f = (z.map f)ᴴ * B.map f * z.map f := by simp [conjTranspose_map _ hf]
 
-lemma gram_mul {c} [Fintype m] (X : Matrix n m R) (J : Matrix n n R) (Y : Matrix m c R) :
+lemma pairingMatrix_mul {c} [Fintype m] (X : Matrix n m R) (J : Matrix n n R) (Y : Matrix m c R) :
     (X * Y)ᴴ * J * (X * Y) = Yᴴ * (Xᴴ * J * X) * Y := by simp [Matrix.mul_assoc]
 
-lemma gram_mul_of_gram_eq {J J' J''} {x y : GL n R} (h : x.1ᴴ * J * x = J') (k : y.1ᴴ * J' * y =
-  J'') : (x * y).1ᴴ * J * (x * y).1 = J'' := k ▸ h ▸ gram_mul ..
+lemma pairingMatrix_mul_of_pairingMatrix_eq {J J' J''} {x y : GL n R} (h : x.1ᴴ * J * x = J') (k : y.1ᴴ * J' * y =
+  J'') : (x * y).1ᴴ * J * (x * y).1 = J'' := k ▸ h ▸ pairingMatrix_mul ..
 
-lemma gram_inv_of_gram_eq {J J'} {x : GL n R} (h : x.1ᴴ * J * x = J') : x⁻¹.1ᴴ * J' * x⁻¹ = J :=
-  by simp [← h, ← gram_mul]
+lemma pairingMatrix_inv_of_pairingMatrix_eq {J J'} {x : GL n R} (h : x.1ᴴ * J * x = J') : x⁻¹.1ᴴ * J' * x⁻¹ = J :=
+  by simp [← h, ← pairingMatrix_mul]
 
 /-- The unitary group U(J) of a matrix J over a commutative ring with involution: the g in
 GL_n(R) with gᴴJg = J. -/
 def U : Subgroup (GL n R) :=
-  ⟨⟨⟨{g | _ᴴ * J * g.1 = J}, gram_mul_of_gram_eq⟩, by simp⟩, gram_inv_of_gram_eq⟩
+  ⟨⟨⟨{g | _ᴴ * J * g.1 = J}, pairingMatrix_mul_of_pairingMatrix_eq⟩, by
+                                                      simp⟩, pairingMatrix_inv_of_pairingMatrix_eq⟩
 
 /-- For a vector of signs ε, the unitary group U(J) of the diagonal matrix J=diag(ε). -/
 abbrev USign := U (signMatrix ε)
@@ -208,7 +209,7 @@ the matrix of g⁻¹ is the conjugate transpose gᴴ. -/
 lemma inv_val_eq_conjTranspose (g : U (1 : Matrix n n R)) : g⁻¹.1.1 =
   gᴴ := by grind [form_mul_inv_eq]
 
-lemma gram_invariant {a b} (A : Matrix n a R) (B : Matrix n b R) : (g.1.1 * A)ᴴ * J * (g.1.1 * B) =
+lemma pairingMatrix_invariant {a b} (A : Matrix n a R) (B : Matrix n b R) : (g.1.1 * A)ᴴ * J * (g.1.1 * B) =
   Aᴴ * J * B := by simp [Matrix.mul_assoc, ← form_mul_inv_eq]
 
 lemma form_mulVec_mulVec x y : star (g *ᵥ x) ⬝ᵥ J *ᵥ g *ᵥ y = star x ⬝ᵥ J *ᵥ y := by
@@ -232,9 +233,9 @@ lemma mem_range_map (inj : Injective f) (hJ : IsUnit J) {J'} (h : J.map f = J') 
 
 /-- For x in GL_n(R) with xᴴJx = J', the isomorphism U(J') ≅ U(J), g ↦ x g x⁻¹. -/
 @[simps! apply_coe symm_apply_coe] def conj (x : GL n R) {J J'} (h : x.1ᴴ * J * x = J') :
-  U J' ≃* U J := by use! fun g ↦ ⟨_, gram_mul_of_gram_eq (gram_mul_of_gram_eq h g.2)
-  (gram_inv_of_gram_eq h)⟩, fun g ↦ ⟨_, gram_mul_of_gram_eq
-  (gram_mul_of_gram_eq (gram_inv_of_gram_eq h) g.2) h⟩ <;> intro <;> simp [mul_assoc]
+  U J' ≃* U J := by use! fun g ↦ ⟨_, pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_mul_of_pairingMatrix_eq h g.2)
+  (pairingMatrix_inv_of_pairingMatrix_eq h)⟩, fun g ↦ ⟨_, pairingMatrix_mul_of_pairingMatrix_eq
+  (pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_inv_of_pairingMatrix_eq h) g.2) h⟩ <;> intro <;> simp [mul_assoc]
 
 /-- For J with unit determinant, the determinant as a homomorphism from U(J) to the group of
 elements u of R with uū = 1. -/

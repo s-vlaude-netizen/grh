@@ -39,5 +39,5 @@ lemma Grading.formAdjoint_stringMap_mul_stringMap : V.formAdjoint V' (Y.stringMa
   Y'.shift) := by
   cases s <;> simp [reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv, Fin.sum_univ_castSucc,
     shift, ne_of_lt, apply_ite toAdele, Fin.forall_fin_succ', Fin.val_inj]
-  simp [Y.formAdjoint_apply Y', apply_ite star, gradedGram, stringReversal]
+  simp [Y.formAdjoint_apply Y', apply_ite star, gradedPairingMatrix, stringReversal]
   grind -etaStruct (splits := 20) [Y.3]

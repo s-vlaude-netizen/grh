@@ -31,7 +31,7 @@ lemma isIntMatrix_kAdelic_and_lCoord : let O := (Ô E).comap (.snd ..); IsIntMat
 attribute [local simp] kAdelic lAdelic iAdelic Splitting.comp hypSum Space.ratMap
 
 lemma exists_isBaseAdapted_reindex (e : Unit ≃ p) : ∃ A' : V'.Splitting V _, IsBaseAdapted A' ∧
-  A'.k = D.k.submatrix id e ∧ A'.i = D.i := ⟨splittingOfGram _ (congr(submatrix $D.gram_eq_hypSum
+  A'.k = D.k.submatrix id e ∧ A'.i = D.i := ⟨splittingOfPairingMatrix _ (congr(submatrix $D.pairingMatrix_eq_hypSum
   (.map (.map e e) _) _).trans (by aesop)) (card_congr e ▸ D.card_eq),
   ⟨h.1.of_eq_submatrix_mul (.map (.map e e) _) .one (by aesop)⟩, rfl, rfl⟩
 
@@ -41,10 +41,10 @@ k (reindexed) and embedding i of D. -/
 lemma exists_isBaseAdapted_stage (e : _ ≃ p) : ∃ A₁ : V'.Splitting _ n₁, IsBaseAdapted A₁ ∧
     (A₁.comp (removePlanes q V)).k = D.k.submatrix id e ∧ (A₁.comp (removePlanes ..)).i = D.i :=
   let ε := (sumAssoc ..).symm.trans (((sumSumSumComm ..).trans (e.sumCongr e)).sumCongr 1)
-  by refine' ⟨splittingOfGram _ (congr(submatrix $D.gram_eq_hypSum ε _).trans _) _,
+  by refine' ⟨splittingOfPairingMatrix _ (congr(submatrix $D.pairingMatrix_eq_hypSum ε _).trans _) _,
     ⟨h.1.of_eq_submatrix_mul ε (.block_diag .one (isOrthoIntegral_hypSpace.1.block_diag .one)) _⟩,
     _⟩ <;> simp +arith [D.card_eq, entrywise, ε, ← card_congr e, removePlanes,
-    sum, splittingOfGram, toCols₁, toCols₂]
+    sum, splittingOfPairingMatrix, toCols₁, toCols₂]
 
 open MatMul
 

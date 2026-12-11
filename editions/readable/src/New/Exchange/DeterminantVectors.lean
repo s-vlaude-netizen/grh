@@ -46,8 +46,8 @@ lemma frameAt_real_unitary {t} (h :
   D.IsAdapted 1 t) w : let P := atRealPlace (D.frameAt 1 t) w; (Pᴴ * P = 1 ∧ P * Pᴴ = 1) ∧
     signMatrix s * P = P * fromBlocks (n := r ⊕ r) (fromBlocks 0 1 1 0) 0 0 (signMatrix s') := by
   intro P; have o := (mul_eq_one_comm_of_card_eq _ _ _ (by simp +arith [D.card_eq])).1 (h.1 w)
-  erw [h.1, o, ← Matrix.one_mul (_ * P), ← o, P.mul_assoc, ← Pᴴ.mul_assoc, gram_map_real]
-  simp [↓gram_frameAt, stdForm, signMatrix]
+  erw [h.1, o, ← Matrix.one_mul (_ * P), ← o, P.mul_assoc, ← Pᴴ.mul_assoc, pairingMatrix_map_real]
+  simp [↓pairingMatrix_frameAt, stdForm, signMatrix]
 
 omit [Fintype n] in
 lemma posProj_eq : posProj s =

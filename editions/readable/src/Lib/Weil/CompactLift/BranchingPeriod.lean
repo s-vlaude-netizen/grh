@@ -109,10 +109,10 @@ eb at (x,y) sends the Fock vector of Aᵀ S_κ(z) ξ to that with A·conjWeylMat
 conjWeylRep(x)ξ (twist eb + `schurDetExp`) in place of A, ξ. -/
 lemma realPairWeil_schurCoeffPoly {ea} x y (A : WeylIndex n' κ → ℂ) (ξ : WeylIndex n κ → ℂ) :
   realPairWeil (s := 1) (s' := 1) ea eb (x, y)
-  (schurCoeffPoly A ξ) = schurCoeffPoly (A ᵥ* conjWeylMatrix κ ea y⁻¹) (conjWeylRep κ e x ξ) := by
+  (schurCoeffPoly A ξ) = schurCoeffPoly (A ᵥ* conjHighestWeightMatrix κ ea y⁻¹) (conjWeylRep κ e x ξ) := by
   obtain ⟨⟨_, ⟨⟩⟩, h, l, ⟨⟩⟩ := inv_surjective x, id hκ; ext
   simp [-smul_mulVec, realPairWeil_polyVector, ↓aeval_def, ← eval_assoc, eval_schurCoeffPoly hκ,
-    conjWeylRep, weylRep, -map_inv, mul_smul, coe_map_conj_inv_eq_transpose,
+    conjWeylRep, highestWeightRep, -map_inv, mul_smul, coe_map_conj_inv_eq_transpose,
     Units.smul_def, -val_map_apply, _root_.zpow_add, -det_transpose,
     -map_smul, h, dotProduct_mulVec, ← by simpa [schurDetExp, l] using schur_mul_right h (R := ℂ)]
   simp [vecMul_smul, field, ← submatrix_id_id (_ * _), submatrix, mul_apply, mul_sum, mul_comm]
@@ -155,9 +155,9 @@ lemma integral_algFormCoeff_blockEmb {κ e κ₀ e₀ s} (V : Space E ι'' s) [i
     C / K.relIndex (Kf ..) * classIntegral (stdSpace ..).embFin.range K fun h ↦
     L h (A *ᵥ ψ.1 (j ((1, h), 1, u)).2) := by
   induction i; intro j
-  have ⟨B, hB, hI⟩ := exists_intertwining_mean volume (conjWeylMatrix κ₀ e₀)
-    ((conjWeylMatrix κ e).comp (.comp (.fst ..)
-    (j.comp (.prod (.inl ..) 1)))) (t.smulRight c).toMatrix' (by simp [weylRep]; fun_prop)
+  have ⟨B, hB, hI⟩ := exists_intertwining_mean volume (conjHighestWeightMatrix κ₀ e₀)
+    ((conjHighestWeightMatrix κ e).comp (.comp (.fst ..)
+    (j.comp (.prod (.inl ..) 1)))) (t.smulRight c).toMatrix' (by simp [highestWeightRep]; fun_prop)
   peel hA B fun g hg ↦ ⟨_, by simp [← ext_iff, ← mat_fst, j, blockEmb,
     PolyRep.blockScalar, reindex_equiv σ]; simp, (hB fun w ↦ ⟨(g
     w).map (starRingEnd _), by simpa [U] using! congr($(hg w)ᵀᴴ)⟩).trans (by simp; congr; bound)⟩

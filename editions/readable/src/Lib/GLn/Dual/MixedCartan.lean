@@ -20,12 +20,12 @@ km_τ(i)}·S_l(g) with S_kp(g) ⊗ S_km(g⁻ᵀ) in characteristic 0. -/
 structure PolyRep.MixedCartanEmbedding where
   matrix : Matrix (WeylIndex n kp × WeylIndex n km) (WeylIndex n l) ℤ
   hasLeftInv : HasLeftInv matrix
-  gram_eq : matrixᵀ * weylGram n kp ⊗ₖ weylGram n km * matrix = weylGram _ _
-  top R [Field R] [CharZero R] : let v {κ} p := weylEval (R := R) _ κ (permArray fun _ a ↦
+  pairingMatrix_eq : matrixᵀ * highestWeightRepPairingMatrix n kp ⊗ₖ highestWeightRepPairingMatrix n km * matrix = highestWeightRepPairingMatrix _ _
+  top R [Field R] [CharZero R] : let v {κ} p := highestWeightRepEval (R := R) _ κ (permArray fun _ a ↦
       p (equivFin n a))
     matrix.map (↑) *ᵥ v Fin.val = (vecMulVec (v (·.rev)) (v Fin.val)).vec
   intertwines {R} [Field R] [CharZero R] (g : Φ → GL n R) v :
-    matrix.map (↑) *ᵥ weylRep l (-∑ i ∈ Ico 1 (card n),
+    matrix.map (↑) *ᵥ highestWeightRep l (-∑ i ∈ Ico 1 (card n),
     km · i) g *ᵥ v = schur kp (g ·) ⊗ₖ schur _ (fun τ ↦ (g τ)⁻¹.1ᵀ) *ᵥ matrix.map (↑) *ᵥ v
 
 /-- Duality for Weyl lattices: for all column counts kp and km, a map `PolyRep.MixedCartanEmbedding`
@@ -37,10 +37,10 @@ lemma nonempty_mixedCartanEmbedding :
   let K R [CommRing R] := mulLinearMap R (kronecker (diagonal 1) (J.map (↑))) (comulMatrix R _ kp _)
   have _ R [CommRing R] : (K ℤ).map (↑) = K R := by aesop (add simp mul_apply)
   refine ⟨.mk (l := _ + _) (K ℤ) (hasLeftInv_comulMatrix.imp' (mulLinearMap ℤ · (1 ⊗ₖ J')) ?_)
-    (.trans ?_ (comulMatrix_isometry_and_equivariant 1).1) ?_ ?_⟩ <;> simp_all [K, weylRep,
+    (.trans ?_ (comulMatrix_isometry_and_equivariant 1).1) ?_ ?_⟩ <;> simp_all [K, highestWeightRep,
     ← (_ ⊗ₖ _).mul_assoc, ← mul_kronecker_mul, ← comulMatrix_isometry_and_equivariant,
-  ← kroneckerMap_transpose, kronecker_smul, funext @Int.cast_id, cm_mulVec_weylEval,
-    ← mulVec_mulVec (weylEval _ _ _)]
+  ← kroneckerMap_transpose, kronecker_smul, funext @Int.cast_id, cm_mulVec_highestWeightRepEval,
+    ← mulVec_mulVec (highestWeightRepEval _ _ _)]
 
 /-- A chosen element of `PolyRep.MixedCartanEmbedding` for l = `mixedWeight` n kp km: an integral
 map Δ_l → Δ_kp ⊗ Δ_km together with its laws. -/

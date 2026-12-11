@@ -54,7 +54,7 @@ omit [Side] in
 lemma lintegral_classCutoff_mul_prod {w : _ → _} (hm : ∀ v, Measurable (w v)) (hU : ∀ v,
   besselU.FixesLeft (w v)) c : ∫⁻ y, S.classCutoff c y * ∏ v, w v (y v) =
   .ofReal S.unipCovolume * ∏ v, ∫⁻ y, w v y ∂besselQuotMeasure := by simp (disch := measurability)
-  [← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar).lintegral_comp, lintegral_prod, Pi.mul_def,
+  [← (measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure).lintegral_comp, lintegral_prod, Pi.mul_def,
   hU, lintegral_mul_const, lintegral_classCutoff_eq_unipCovolume, lintegral_pi_prod]
 
 /-- Under `Filling.IsAdmissible`, for the full or cut W and γ over the terms of T over (c, s, c'):
@@ -210,7 +210,7 @@ lemma amplitudeSum_besselS_one i j : S.amplitudeSum (σ := .full) (S.ratMiddle E
     simp [ite_apply, ↓eq_mul_inv_iff_mul_eq, tsum_classCutoff_eq_one]
   rw [k.unique (hasSum_single ⟨1, one_mem _, (classUnip ..).one_mem.2⟩ (by aesop)),
     eval_integral_piLp (f _).eval_piLp,
-    ← ((measurePreserving_pi_orbitMeasure 𝔰.besselHaar).fubini ((f _).eval_piLp _)).2]
+    ← ((measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure).fubini ((f _).eval_piLp _)).2]
   simp [besselKernel, besselFn, ← prod_mul_distrib, Pi.mul_def,
     ((besselSys ..).tail.isBesselFunction _).2, mul_conj', integral_complex_ofReal, mul_mul_mul_comm
     _ _ (starRingEnd _ _), apply_ite ofReal, integral_toReal (Measurable.aemeasurable (by fun_prop))

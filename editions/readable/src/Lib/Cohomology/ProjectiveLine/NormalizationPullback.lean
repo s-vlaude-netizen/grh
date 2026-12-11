@@ -158,7 +158,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
   have l := @subsingleton_coker_gluing _ _ Θ.F (isCohomEquiv_gluing_tilt · ac |>.2.2)
   obtain ⟨_, _, j, y, _, -, t⟩ := by
     refine toda_squares (oneSub_comp_gluing χ) (origin ⟨true⟩) (freeAb.hom_ext (by simp -dsimp))
-      (cocycle _).shortExact_extension (shortExact_kummerSeq (genericTestOver A)) (freeAb.desc
+      (cocycle _).shortExact_extension (shortExact_nthPowerSeq (genericTestOver A)) (freeAb.desc
       (fun c y ↦ F c (0, 0) - F _ (cond y.1.1 (· - 1, 1) (0, ·) (ρ c (y.2.1.hom (single 1 1)))))
       fun _ _ ↦ ?_) (projFirst ≫ freeAb.desc (fun _ t ↦ .comp (.mk' .up (by tauto))
       ((ρ _).toMonoidHom.comp (t.1.hom.1.1.comp (of ..))).toHomUnits.toAdditiveRight) fun _ _ _ _ ↦

@@ -28,7 +28,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     isEmpty_or_nonempty {x : Matrix n b E | xᴴ * Y.J * x = T}
   simpa [tsum_empty] using! D.centreCoeff_integral_eq_tsum hi T
   let x' := Y.x⁻¹.1 * x.map toAdele
-  rw [← gram_at_point_eq_map, ← gram_map_real] at hβ
+  rw [← pairingMatrix_at_point_eq_map, ← pairingMatrix_map_real] at hβ
   set w := atRealPlace x' τ with ← e
   obtain ⟨h, M, hM⟩ := isHermitian_conjTranspose_mul_mul w posProj_mul_self.2.2, (hγ τ).dest
   obtain ⟨v, -, hv⟩ := herm_represents_one h ⊤ fun _ ↦ hβ (by simpa [eq_comm] using! (

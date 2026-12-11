@@ -43,7 +43,7 @@ lemma abs_det_skew_congruence (e : _ ≃ₗ[ℝ] V) C L : |(e.1 ∘ₗ skewCoord
 
 /-- Block triangular determinant: if an endomorphism T of V × W (finite-dimensional, real) has
 first component (v,w) ↦ Av and its W-to-W block has determinant d, then det T = det A · d. -/
-lemma Haar.det_eq_mul_of_block_triangular [FiniteDimensional ℝ V]
+lemma InvariantMeasure.det_eq_mul_of_block_triangular [FiniteDimensional ℝ V]
     {T : End ℝ (V × W)} (A : End ℝ V) (h : ∀ v, (T v).1 =
   A v.1) {B} (h' : B = snd .. ∘ₗ T ∘ₗ inr .. := by rfl) : T.det = A.det * B.det := by
   simp_rw [← det_toMatrix ((finBasis ℝ V).prod (finBasis ℝ W)), ← det_toMatrix (finBasis ..)]

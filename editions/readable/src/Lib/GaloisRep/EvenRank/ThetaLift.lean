@@ -87,5 +87,5 @@ lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Finty
     ((smul_left_inj Z).1 ((isSphericalWith_of_heckeSplit G.1 a).2 _ ▸ G.2 _ :)).trans (mul_comm ..),
     eval_prod, card_fin, pow_add, ← Fin.prod_const s, trivialHecke, mul_mul_mul_comm,
     Finset.prod_range, ← Finset.prod_mul_distrib] <;> congr! 3 <;> simp [frobValue, field,
-    HasWeight.toAlgebraic, w.q_eq_sqrt_sq, HeckeChar.atUnif, heckeCoeff, spaceChar,
+    HasWeight.toAlgebraic, w.q_eq_sqrt_sq, IdeleClassChar.atUnif, heckeCoeff, spaceChar,
     zpow_add₀, zpow_sub₀, zpow_mul (_ : ℂ), z]; ring

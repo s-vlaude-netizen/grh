@@ -49,7 +49,7 @@ lemma exists_row_for_all_twists {c} (hO : IsApt O c 1) b J R (h :
     deriv_fun_finsetProd, deriv_fun_sum, deriv_fun_pow] at i l; simp [E, ← sum_mul, zero_pow_eq,
     O.rank_lt.pos, isMonicOfDegree_iff, sum_range_succ', hO.odd.1.pos] at i l m
   simp [↓d, ↓d', E, chiOneInv_spec x.isPlaceOver hl 1, x.isFrob, HasWeight.toAlgebraic,
-    cycInv_eq_of_isFrob x hl, field, HeckeChar.atUnif,
+    cycInv_eq_of_isFrob x hl, field, IdeleClassChar.atUnif,
     heckeCoeff, h₃, ← ha, ← i, m, frobValue, Nat.sub_sub_self O.rank_lt.pos, l, zpow_sub₀,
     _root_.spaceChar_rankTwist N', ← map_natCast ιℓ, FinPlace.q_eq_sqrt_sq, pow_sub₀, O.rank_lt.le]
   ring⟩

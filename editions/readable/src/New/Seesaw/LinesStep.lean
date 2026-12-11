@@ -9,7 +9,7 @@ This file: Support of unfolded periods: lattice lines move at most one step per 
 open Matrix Gf WithZero Space Kronecker Valued Fintype WeilData MatMul Algebra
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X]
   {s s' N ε ε'} {V : Space E ι ε} {V' : Space E ι' ε'} {Y : Grading V N X s}
-attribute [local simp] gradedGram ite_apply division_def v_inv smul_smul atPlace
+attribute [local simp] gradedPairingMatrix ite_apply division_def v_inv smul_smul atPlace
 
 /-- Let E be stably unramified, b an adapted basis at x with string diagonal β, and N = ππ̄
 split along P. For odd s assume that for no n in `Grading.besselFin` and w in P is (nx)⁻¹K_w(X)nx ⊂
@@ -19,7 +19,7 @@ lemma Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos {x b β P π} [StablyUnram 
   ¬∀ a ∈ maxCompactAt X w, (n * x)⁻¹ * (Y.inclXFin a * (n * x)) ∈ maxCompactAt ι w)
   i w : ideleLogVal (β i) w + ideleLogVal (β i.rev) (star w) ≤ 0 := by
   have G {x b β} (h : Y.IsAdaptedAt x b β) i := by simpa [apply_ite, -ite_mul, Y.2, q.1, smul_def,
-             ← log_le_log, ← ideleLogVal.eq_1] using mem_Ô.1 (h.gram_string_entry i _ le_rfl ▸
+             ← log_le_log, ← ideleLogVal.eq_1] using mem_Ô.1 (h.pairingMatrix_string_entry i _ le_rfl ▸
     h.2.isIntMatrix_inv.isInt_conjTranspose.mul h.2.isIntMatrix_inv _ _ :)
   have K w : ideleLogVal π w = ite (w ∈ P) (-1) 0 := by simp [ideleLogVal, q.2, apply_ite]
   wlog p : star w ≠ w ∧ Odd s ∧ i.rev = i ∧ w ∈ P generalizing w; grind [star_star, q.2 w]
@@ -34,7 +34,7 @@ lemma Grading.IsAdaptedAt.ideleLogVal_add_rev_nonpos {x b β P π} [StablyUnram 
   obtain := D.ideleLogVal_eq h' e, (h.ideleLogVal_eq
     h' <| by simpa using mem_supportedOn.1 o · · ·), h'.ideleLogVal_le D (w := star w) (by
     simp_rw [GeneralLinearGroup.val_map_apply, Units.val_mul, coe_units_inv, inv_eq_left_inv
-      (gram_mul_of_gram_eq gram_xFin (y * x).2), Matrix.map_mul,
+      (pairingMatrix_mul_of_pairingMatrix_eq pairingMatrix_xFin (y * x).2), Matrix.map_mul,
       @id (_ᴴ.map _ = _) (evalAt_star_GL rfl _), ← e]
     simp [d, reindex_equiv Y.indexEquiv, Y.2, apply_ite, -evalAt_apply, q.1, IsIntMatrix,
       v.mem_integer_iff]
@@ -73,7 +73,7 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
     simp [L, pairWeil, omega_integrated]; rw [((zeroTermFin_spec D).2 ..).choose_spec, ·]
     simp) (by simp [← U.inv_val_eq_conjTranspose]) (by simpa using congrArg (ω _ g) <| hf · ·)
   rw [show _ᴴ = (D.kᴴ * (V.hom V').J).map (algebraMap _ (𝔸f E)) * (V.hom V').xFin.1 by
-    simp [← gram_inv_of_gram_eq gram_xFin, Splitting.kAdelic, ← RingHom.coe_snd]
+    simp [← pairingMatrix_inv_of_pairingMatrix_eq pairingMatrix_xFin, Splitting.kAdelic, ← RingHom.coe_snd]
     congr with; simp, ← mulVec_mulVec, (rfl : (xFin _).1 = V'.xFin ⊗ₖ V.xFin⁻¹.1ᵀ),
     finCoord_homAtPoint, G.onHom_snd, smul_mulVec, mulVec_sub, mulVec_smul] at e
   have h i j (h : Y'.gradeOf i < Y.gradeOf j) := by
@@ -81,12 +81,12 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
       ← star_mul, mul_sub, h, ↓kronecker_mulVec_eq_matToVec] using congr(star b *
       (((V.hom V').J⁻¹ * D.k).map (↑) *ᵥ $e) (i, j))
   generalize o : V'.xFin.1 * (_ : Matrix ι' ι (𝔸f E)) = W at h
-  convert (by simpa [← o, coe_units_inv, ← U.inv_val_eq_conjTranspose, inv_eq_left_inv gram_xFin,
+  convert (by simpa [← o, coe_units_inv, ← U.inv_val_eq_conjTranspose, inv_eq_left_inv pairingMatrix_xFin,
     ← Matrix.map_mul, ← (V.J.map _).mul_assoc] using (q.2.isIntMatrix.mul (N :=
     vecToMat l) (hl ⟨·, ·⟩)).mul p.2.isIntMatrix.isInt_conjTranspose : IsIntMatrix _ (B'⁻¹.1 * W *
     (V.J⁻¹.map (↑) * B⁻¹.1ᴴ))) (Y'.indexEquiv (.inr i)) (Y.indexEquiv (.inr i.rev.succ))
   clear * - h p q; simp [stringMap, reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv] at h
-  simp only [Y.J_inv_eq_gradedGram, ↓map_gradedGram_mul_apply, mul_apply, Finset.sum_mul]
+  simp only [Y.J_inv_eq_gradedPairingMatrix, ↓map_gradedPairingMatrix_mul_apply, mul_apply, Finset.sum_mul]
   rw [← sum_prod_type', sum_eq_single (Y.indexEquiv (.inr i.castSucc), Y'.indexEquiv (.inr i)) (by
     simp [reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv, stringReversal]
     grind (splits := 20) [p.inv, q.inv, IsAdaptedBasis, BlockTriangular, flagOrder, star_zero])]

@@ -18,7 +18,7 @@ detects the locally constant O/lⁿ(−e)-valued cocycles unramified off l, for 
 with `PadicIntegerRing` O l. -/
 lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumberField E] (h : ∀ x,
   algebraMap E Ω x ∈ cycloField N) l [ThePrime l] : ∃ s : Finset _, (∀ y, N ≤ y → l ≤ y ^ 2 →
-  s.card ≤ y ^ 20) ∧ ∀ {O} [CommRing O] [PadicIntegerRing O l] {n e}, ∀ z ∈ selmerModule (tateTwist
+  s.card ≤ y ^ 20) ∧ ∀ {O} [CommRing O] [PadicIntegerRing O l] {n e}, ∀ z ∈ selmerModule (cyclotomicTwist
   l E O e) (placesDividing E l) ∅ (QuotSpan (l ^ n : O)), (∀ g ∈ s, z g = 0) → z = 0 := by
   set M := N * l ^ 2 with hM
   let r (g : cycloGalGroup M) :=
@@ -43,7 +43,7 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
   induction' k with _ ih generalizing z <;> ext1 g; simp [↓← h]
   replace h := ih _ (nsmul_mem s M) (by simp [t · ·]) (by grind)
   obtain ⟨A, u, -, c⟩ := (mem_selmerModule_iff.1 s).imp_left fun m x y ↦ (m (r x) y).trans (congrArg
-    _ (by simpa [cycPowDirichlet, tateTwist, -map_inv] using! (cycPowDirichlet_smul_eq_self (O :=
+    _ (by simpa [cycPowDirichlet, cyclotomicTwist, -map_inv] using! (cycPowDirichlet_smul_eq_self (O :=
     O) (ψ := 1) (cycCharMod_eq_one_of_dvd (one_mul M).dvd x⁻¹.2) congr($h y)).1))
   erw [← div_mul_cancel g, A ⟨(g / _).restrictScalars _, f.div_mem_ker_iff.2 _⟩, t (invFun f (f g)),
     congrFun ((@H _ _ (z <| r ·) (c.comp_continuous (continuous_of_equivariant_emb 1)) (A · <| r ·)
@@ -53,7 +53,7 @@ lemma exists_detecting_points_cocycles {N E} [NeZero N] [Field E] [EmbeddedNumbe
 
 open Nat DirichletCharacter Finset IsDiscreteValuationRing MulAut NumberField Pointwise
 
-attribute [local simp] smul_sum classNumber_ne_zero cycInv mul_assoc smul_smul smul_sub tateTwist
+attribute [local simp] smul_sum classNumber_ne_zero cycInv mul_assoc smul_smul smul_sub cyclotomicTwist
 
 /-- For a CM field E in ℚ(ζ_N), some integer 1 ≤ X ≤ 2^{4(N+t+3)^27}·h_E, h_E the class number,
 has length of `shaOdd` in O/lⁿ(−e) at most v(X), for all primes l, 0 ≤ e < t, n,

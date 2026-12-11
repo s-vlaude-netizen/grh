@@ -24,13 +24,14 @@ space W′ of signs t has an adapted splitting over W with |p| hyperbolic planes
 lemma exists_isBaseAdapted t (h : card r = card n + 2 * card p) (h' : negCount t =
   card p + negCount s) : ∃ (W' : Space E r t) (A : W'.Splitting W p), IsBaseAdapted A :=
   (exists_equiv_of_card_neg (by simpa +arith) (by simpa)).rec fun ε hε ↦ ⟨(hypSum p W).reindex
-  ε.symm hε, splittingOfGram (submatrix 1 ε id) (by simp) h, ⟨.of_eq_submatrix_mul .one ε.symm
+  ε.symm hε, splittingOfPairingMatrix (submatrix 1 ε id) (by
+                                                    simp) h, ⟨.of_eq_submatrix_mul .one ε.symm
   (IsBaseAdapted.isOrthoIntegral (D := removePlanes p W)) (by simp [entrywise, lAdelic, kAdelic,
-  iAdelic, Space.ratMap, removePlanes, splittingOfGram, Space.reindex, reindex_equiv ε.symm])⟩⟩
+  iAdelic, Space.ratMap, removePlanes, splittingOfPairingMatrix, Space.reindex, reindex_equiv ε.symm])⟩⟩
 
 lemma slice_zero_congr {B : W'.Splitting W r} {e} (k : B.k = A.k.submatrix id e ∧ B.i =
   A.i) [IsBaseAdapted B] : realSlice A U 0 = realSlice B U 0 := by simp [realSlice, ← Pi.zero_def,
-  IsAdapted.mixedModel, A.zeroTerm_homSource_congr U (k.1 ▸ congr(submatrix $A.gram_kk e _)) k.2]
+  IsAdapted.mixedModel, A.zeroTerm_homSource_congr U (k.1 ▸ congr(submatrix $A.pairingMatrix_kk e _)) k.2]
 
 lemma slice_zero_comp [IsBaseAdapted B] y : realSlice (A.comp B) U 0 y = realSlice B U 0
   (realSlice A U 0 y) := eq_of_integrated_zeroTerm_eq (isAdapted_homSource ..) fun _ ↦

@@ -16,7 +16,7 @@ place multiplies by Euler factors.
 This file: Group-ring interpolation of twisted Hecke values, carried to the Galois side as
 families. -/
 
-open AutChar AlgHeckeChar Complex Data Finset HeckeChar Matrix
+open AutChar AlgIdeleClassChar Complex Data Finset IdeleClassChar Matrix
 
 variable {P} {D : Data P} {ℓ} [ThePrime ℓ]
 
@@ -88,8 +88,8 @@ tame character (`Data.TameChar`) for D with set of places Q = I. -/
 @[simp] def tameCharOfAuxiliary I (c : IsAuxiliary (badPlaces D ℓ) I) (χ :
   tameChars I) : D.TameChar := ⟨_, I, _, χ.2.1, χ.2.2, by grind, (coprime_q_of_isAuxiliary c).2⟩
 variable [PadicIso ℓ]
-lemma invAvatar_eq_of_artinMap_eq {τ : D.TameChar} {x} {g : AbsGal D} (H :
-  artinMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ
+lemma invAvatar_eq_of_reciprocityMap_eq {τ : D.TameChar} {x} {g : AbsGal D} (H :
+  reciprocityMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ
   (τ.toAutChar.baseChange.finPart x)⁻¹ := ((exists_avatar.choose_spec _).2 x g H).trans
   (by simp [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic])
 lemma exists_tameChar_invAvatar_eq {I} (hI : IsAuxiliary (badPlaces D ℓ) I) {ψ} (h :
@@ -100,7 +100,7 @@ lemma exists_tameChar_invAvatar_eq {I} (hI : IsAuxiliary (badPlaces D ℓ) I) {�
     h ↦ congr(φ $(Units.ext (by simp [← h]))).trans (a (Unitary.toUnits y))) fun u ⟨h, k⟩ ↦
     b _ (idelesUnitOff_mono bot_le (coe_idelesUnitOff_empty.ge ⟨h, star_mem_Ô h⟩))
     (residue_eq_iff_valuation_sub_lt_one.1 <| k · ·.1))))).elim fun μ e ↦ ⟨tameCharOfAuxiliary _ hI
-    μ⁻¹, rfl, MonoidHom.ext ((artinMap_surjective ..).elim fun x k ↦ invAvatar_eq_of_artinMap_eq k ▸
+    μ⁻¹, rfl, MonoidHom.ext ((reciprocityMap_surjective ..).elim fun x k ↦ invAvatar_eq_of_reciprocityMap_eq k ▸
     c x · k ▸ congr(φ $(by bound)).trans (ιℓ.symm_apply_eq.1 ((inv_inv _).trans (e _)).symm))⟩
 /-- For chosen w ∤ ℓ with tame generator σ, ramified p and a sign s, some family (ν, L)
 (`IsFamily`) has all v(ν_i(σ) − 1) ≤ v(Nw − 1), and vL(Q, avatar of τ⁻¹) ≤ c + vL(∅,1)
@@ -111,17 +111,17 @@ lemma exists_isFamily {w} (hw : D.IsChosen w) (hℓ : w ∉ placesDividing _ ℓ
   D.Twist, IsAuxiliary (badPlaces D ℓ) τ.Q → ∀ c : NNReal, ellVal (val τ.Q τ.invAvatar) ≤
   c + ellVal (val ∅ 1) → ellVal (ιℓ (p.ratio τ s)) ≤ c := by
   obtain ⟨⟨_, U, h₀, o, hu⟩, F, K, m, n, H, law, hF⟩ :=
-    w.isPlaceOver_placeOver.exists_localArtin_eq_tameGenerator, p.exists_isIntegralMeasure hp
+    w.isPlaceOver_placeOver.exists_localReciprocity_eq_tameGenerator, p.exists_isIntegralMeasure hp
   set γ : (ResField w)ˣ := (LocInt w).unitGroupToResidueFieldUnits _
   choose α _ u c hc b using (H <| tameCharOfAuxiliary · · 1⁻¹)
   choose y k using fun u ↦ (exists_divStar u).imp fun y k (τ : D.TameChar) ↦ show τ.toAutChar.1 u =
     (τ.toAutChar.baseChange.finPart
     y).1 by simpa [field] using! eq_of_mem_integralU1 τ.5 τ.4.2 _ (mem_integralU1_of_snd_eq_one _ k)
   let val I (χ : AbsGal D →* _) := ∑ᶠ h, ∑ a,
-    ιℓ (c I h a) * χ ((artinMap _ (y (u I h a))).out ^ (-s.1))
+    ιℓ (c I h a) * χ ((reciprocityMap _ (y (u I h a))).out ^ (-s.1))
   have key {I} h {τ} e : val I (TameChar.invAvatar τ) =
     ιℓ (F (tameCharOfAuxiliary I h (⟨(_, _), τ.4, e⟩ ^
-    s.1))) := by simp [val, h, b I, ↓k, invAvatar_eq_of_artinMap_eq (Quotient.out_eq _).symm]
+    s.1))) := by simp [val, h, b I, ↓k, invAvatar_eq_of_reciprocityMap_eq (Quotient.out_eq _).symm]
   have k : val ∅ 1 = ιℓ (F .one) := by simp [val, IsAuxiliary, b ∅ nofun, twist_one_spec]
   refine ⟨fun i ↦ ((p.hasWeight.zpow i.2).toAlgebraic 0 (-↑(p.z - i.1))).avatar, val, ⟨by fun_prop,
     fun I h ↦ ⟨_, _, _, _, by simpa using (hc I h · ℓ (coprime_q_of_isAuxiliary h).1 (complexToCp
@@ -138,7 +138,7 @@ lemma exists_isFamily {w} (hw : D.IsChosen w) (hℓ : w ∉ placesDividing _ ℓ
      simp [atUnif, heckeCoeff, HasWeight.toAlgebraic, mul_zpow, _root_.zpow_mul, ↓← ofReal_zpow]
      ring), card_le_univ] <;> norm_num +contextual [τ.5, add_le_add, mul_le_mul', *]
   · apply ellVal_le_ellVal; simp [hu, HasWeight.toAlgebraic,
-      avatar_localArtin _ w.isPlaceOver_placeOver (.inl hℓ) h₀, p.6, hw.not_star,
+      avatar_localReciprocity _ w.isPlaceOver_placeOver (.inl hℓ) h₀, p.6, hw.not_star,
       p.hasWeight.baseChange_finPart_locIdele (hw.not_star <| ·.substr hw)]
     refine .trans (by simp [card_ResField, Nat.card_units])
       (norm_natCast_le_norm_sub_of_pow_eq_one (x := ιℓ (p.ψ w γ) ^ _) ?_

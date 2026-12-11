@@ -14,13 +14,13 @@ open Fin ComplexOrder Filling Finset Function Matrix MeasureTheory Sum
 
 /-- The Gram matrix of X₀ ⊕ Ez in the basis x_i (i ≠ k₀), v, z, where v = x_{k₀}/π̄ + z/N is
 isotropic (N = ππ̄), h(v, z) = −1 and h(z, z) = −N. -/
-def latMiddleGram {R} [CommRing R] (𝔰 : Shape) (N : R)
+def latMiddlePairingMatrix {R} [CommRing R] (𝔰 : Shape) (N : R)
     : 𝔰.Form R := let c := of fun i _ ↦ ite (i = 𝔰.k₀) (-1) 0
   (scaleAt 0 𝔰.k₀).fromBlocks c cᵀ (of fun _ _ ↦ -N)
 
 section
 
-attribute [local simp] diagonal entrywise latMiddleGram
+attribute [local simp] diagonal entrywise latMiddlePairingMatrix
 
 variable {R} [CommRing R] (𝔰 : Shape) [StarRing R] (p : Rˣ)
 
@@ -42,9 +42,9 @@ variable {𝔰} (N : R) {T : 𝔰.Form R} (γ : T.G)
 means x x̄. -/
 def frameDisc Z := let d := leadingMinor Z 𝔰.top.castSucc; Z.det * star Z.det - N ^ 2 * (d * star d)
 
-lemma gram_besselLatticeBasis : p * star ↑p = N → (besselLatticeBasis 𝔰 p).1ᴴ *
-  (𝔰.middleGram N).splitGram * besselLatticeBasis 𝔰 p = (latMiddleGram 𝔰 N).splitGram := by
-  simp [besselLatticeBasis, splitGram, middleGram]
+lemma pairingMatrix_besselLatticeBasis : p * star ↑p = N → (besselLatticeBasis 𝔰 p).1ᴴ *
+  (𝔰.middlePairingMatrix N).splitPairingMatrix * besselLatticeBasis 𝔰 p = (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix := by
+  simp [besselLatticeBasis, splitPairingMatrix, middlePairingMatrix]
   grind [p.mul_inv, star_mul, star_one, star_star, star_zero]
 
 /-- For k in the unitary group, the matrix (f | kf) of the frame f and its image under k, side
@@ -60,7 +60,7 @@ def linkMatrix := let m (x : T.G) := x.1.1.toRows₂.toRows₁; (m 1).fromRows (
 
 /-- The link of γ: the module of pairs (class of y, class of γ⁻¹y) in (X^⊥/X)², for y orthogonal
 to X and γX, where X is spanned by e₁, …, e_ϱ. -/
-def link := ((isotropicFramePair γ)ᴴ * T.splitGram).mulVecLin.ker.map (linkMatrix γ).mulVecLin
+def link := ((isotropicFramePair γ)ᴴ * T.splitPairingMatrix).mulVecLin.ker.map (linkMatrix γ).mulVecLin
 
 end
 
@@ -146,8 +146,9 @@ def finHeadWeight {A} [SemilocalField A] K i (p : ℕ → Aˣ) := ∏ l ∈ .ran
   let D := ∏ a ∈ .range (l + 1), (p a).1; if D ∈ SemilocalField.O then √(genIndex D) ^ K else 0
 
 lemma isUnimodular_latMiddleGram [StarRing A] 𝔰 {N : A} (h : N ∈ R ∧ star N = N) : IsUnimodular R
-  (latMiddleGram 𝔰 N) := by use ?_, ⟨latMiddleGram 𝔰 N, latMiddleGram 𝔰 0 + diagonal (Pi.single
-  (inl 𝔰.k₀) N), ?_, ?_⟩ <;> aesop (add simp [latMiddleGram, mul_apply, diagonal, mem_intGL])
+  (latMiddlePairingMatrix 𝔰 N) := by
+                            use ?_, ⟨latMiddlePairingMatrix 𝔰 N, latMiddlePairingMatrix 𝔰 0 + diagonal (Pi.single
+  (inl 𝔰.k₀) N), ?_, ?_⟩ <;> aesop (add simp [latMiddlePairingMatrix, mul_apply, diagonal, mem_intGL])
 
 lemma frameImage_one_mulVec : @frameImage A 𝔰 1 *ᵥ i' = init i' ⊕ᵥ ((0 ⊕ᵥ fun _ ↦ i' 𝔰.top) ⊕ᵥ 0) :=
   funext (by simp [init, mulVec_eq_sum, sum_univ_castSucc])
@@ -162,13 +163,13 @@ variable {A : Type} [CommRing A] [StarRing A] {T : Shape.Form 𝔰 A} {v} in
 /-- Let x = r∑_b j_b f_b with j_b = 0 for b ≥ a, and m = h(v, ·) vanish at f_b for b < a. The
 Eichler map 1 + x h(v, ·) − (v + τh(v,v)x) h(x, ·) is an element u of 𝖴 with σ(u) = r∑_b j_b
 m(f_{b+1}); f is the frame, σ = `simpleRootSum`, τ = `TraceOne.τ` has trace 1. -/
-lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitGram] [TraceOne A] a j r {m} (Z :
-  star v ᵥ* T.splitGram = m) (l : ∀ b ≥ a, j b = 0) (H : ∀ b < a, m (𝔰.besselFrame b) = 0) :
+lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitPairingMatrix] [TraceOne A] a j r {m} (Z :
+  star v ᵥ* T.splitPairingMatrix = m) (l : ∀ b ≥ a, j b = 0) (H : ∀ b < a, m (𝔰.besselFrame b) = 0) :
   ∃ u ∈ T.besselU, simpleRootSum u = r * m ∘ 𝔰.besselFrame ⬝ᵥ cons 0 (init j) ∧ u.1.1 =
-  eichlerMap T.splitGram (r • frameImage 1 *ᵥ j) v (TraceOne.τ * star v ⬝ᵥ T.splitGram *ᵥ v) := by
+  eichlerMap T.splitPairingMatrix (r • frameImage 1 *ᵥ j) v (TraceOne.τ * star v ⬝ᵥ T.splitPairingMatrix *ᵥ v) := by
   refine (exists_unitary_eq_eichlerMap h.1 ?_ ?_ (by simp [star_form h.1, ← add_mul])).imp fun u e ↦
     ⟨?_, ?_, e⟩ <;> simp_all [← Z, eichlerMap, frameImage_one_mulVec, le_last, simpleRootSum,
-    vecMulVec, FI.level, mem_besselU, init, splitGram, vecMul,
+    vecMulVec, FI.level, mem_besselU, init, splitPairingMatrix, vecMul,
     entrywise, forall_fin_succ', sum_univ_succ, mul_sum]
   iterate 2 grind [sum_eq_zero, star_zero]
   congr with x

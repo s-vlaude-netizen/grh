@@ -20,7 +20,7 @@ lemma exists_unitary_mulVec_eq ω {v : κ → ℂ} (h : star ω ⬝ᵥ ω = star
   u.1.1 *ᵥ ω = v := if o : _ then ⟨1, by have := h.symm; aesop⟩ else (witt ⟨I, by simp⟩ (by simp)
   isUnit_one (.of_ne_zero o) (.of_ne_zero (by aesop)) (by aesop)).imp fun _ ↦ replicateCol_inj.1
 
-attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inclMatrix frameGram
+attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inclMatrix framePairingMatrix
   dotProduct conj_mul' mem_floorGroup val_toBesselH_apply_coe mul_pow orbitPoint le_of_lt funext_iff
   neg_add_eq_sub
 
@@ -30,7 +30,7 @@ attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inc
   have J := Integrable.of_integral_ne_zero (e.trans_ne (by simp))
   have h z := integral_cexp_neg_mul_sq_norm_add (b := 1) one_pos (2 * I) (z / I)
   have := ofReal_integral_norm_eq_lintegral_enorm (J.const_mul π)
-  by refine .mk (haar := AddEquiv.isAddHaarMeasure_map _ ⟨⟨_, (·.1.im), ?_, by simp_all
+  by refine .mk (invariantMeasure := AddEquiv.isAddHaarMeasure_map _ ⟨⟨_, (·.1.im), ?_, by simp_all
     [RightInverse, Complex.ext_iff, self_eq_neg]⟩, ?_⟩ ?_ ?_) (toTraceOne := ⟨2⁻¹, ?_⟩) (.mk0
     (I / 2) ?_) (volume.map fun r : ℝ ↦ ⟨r * I, by simp⟩) ⟨⟨(‖·‖ₑ ^ 2), ?_⟩, ?_⟩ ⟨wave, ?_, by
     simp [← Complex.exp_add, sub_add_sub_comm]⟩ (.ofReal (π ^ 2)) ?_ ?_ ?_ ⟨?_, by
@@ -38,15 +38,15 @@ attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inc
     congr 1; simp [Complex.ext_iff]⟩ ?_ ?_ ?_ ⟨(‖·‖⁻¹),
     locallyIntegrable_of_norm_le_rpow (C := 1) (α := 1) ?_ ?_ ?_ ?_, ?_⟩ ?_ ⟨_, ?_, J, ?_, ?_, by
     simp_all [← Complex.exp_add, ↓sub_conj, mul_right_comm _ _ I, ← sub_eq_add_neg, sq,
-      ← ofReal_norm, abs_of_pos pi_pos]; grind⟩ <;> norm_num +contextual [map_mulVec_haar,
+      ← ofReal_norm, abs_of_pos pi_pos]; grind⟩ <;> norm_num +contextual [map_mulVec_invariantMeasure,
     Pi.le_def, exp_pos, add_mul, ae_ne, neg_div, rpow_neg_one, ENNReal.inv_pow] <;> fun_prop [wave]
 
 /-- The basis of V_ϱ = X₀ ⊕ ℂz made of the hyperbolic pair (1+i)/2·(x_{k₀} ± z) and the
 orthonormal vectors x_i, i ≠ k₀. -/
-def complexBasis : HyperbolicBasis {i // i ≠ 𝔰.k₀} (𝔰.middleGram (1 : ℂ)) 0 :=
+def complexBasis : HyperbolicBasis {i // i ≠ 𝔰.k₀} (𝔰.middlePairingMatrix (1 : ℂ)) 0 :=
   ⟨of fun i ↦ (fun a ↦ (1 + I) / 2 * (Pi.single 𝔰.k₀ 1 ⊕ᵥ ![1, -1] a) i) ⊕ᵥ
-  (0 ⊕ᵥ (inclMatrix ℂ (inl ·.1) i ⊕ᵥ 0)), by simp [← ext_iff, middleGram, map_ofNat]; grind [I_sq],
-    by simp; grind [card_pos_iff.2 ⟨𝔰.k₀⟩], by simp [middleGram]⟩
+  (0 ⊕ᵥ (inclMatrix ℂ (inl ·.1) i ⊕ᵥ 0)), by simp [← ext_iff, middlePairingMatrix, map_ofNat]; grind [I_sq],
+    by simp; grind [card_pos_iff.2 ⟨𝔰.k₀⟩], by simp [middlePairingMatrix]⟩
 
 /-- For nonempty κ, k = |κ|, the map ω ↦ |ω|² carries Lebesgue measure on ℂ^κ to the measure π^k
 r^{k−1}/(k−1)! dr on r > 0. -/
@@ -77,13 +77,13 @@ lemma lintegral_eq_polar k {g} (m : Measurable g) : ∫⁻ ω : κ → ℂ, g ω
   simp (disch := positivity) [← ofReal_mul, norm_of_nonneg']
 
 /-- For l = ϱ and c ≠ 0, the boost in the plane of x_{k₀}, z with h(z, wz) = a = c/min(1, |c|);
-otherwise the Weyl element `floorWeyl` of floor l with entry c. -/
+otherwise the Weyl element `floorSwap` of floor l with entry c. -/
 def cellChart : 𝔰.G₁ := let a := c / min 1 ‖c‖
   let s := √(‖a‖ ^ 2 - 1) • Pi.single 𝔰.k₀ 1
   dite (l = 𝔰.ϱ ∧ 1 ≤ ‖a‖) (fun h ↦ U.of IsHermUnit.isUnit (fromBlocks 1 0 0 (((diagonal (update 1
     𝔰.k₀ (conj a))).fromBlocks (replicateCol _ s) (-replicateRow _ s) (of fun _ _ ↦ -a)).fromBlocks
-    0 0 1)) (by simp [s, splitGram, middleGram, ← ext_iff, diagonal_apply, update_apply,
-    apply_ite conj, ← ofReal_mul, RCLike.star_def, *]; grind [conj_mul'])) fun _ ↦ floorWeyl l c
+    0 0 1)) (by simp [s, splitPairingMatrix, middlePairingMatrix, ← ext_iff, diagonal_apply, update_apply,
+    apply_ite conj, ← ofReal_mul, RCLike.star_def, *]; grind [conj_mul'])) fun _ ↦ floorSwap l c
 
 /-- The density of floor l at c: |c|^{2(k−1)+4(ϱ−l)} for l < ϱ, and 2π^k max(|c|²−1,
 0)^{k−1}/(k−1)! otherwise, where k = |κ|. -/
@@ -97,7 +97,7 @@ under c ↦ w_l(c)⁻¹ (`cellChart`). -/
 abbrev cellLaw l := (volume.withDensity (cellDensity 𝔰 l)).map fun c ↦ (cellChart 𝔰 l c)⁻¹
 
 lemma cellChart_mem : cellChart 𝔰 l c ∈ GT l :=
-  dite_mem.2 (by simp +contextual [↓floorWeyl_mem_floorGroup])
+  dite_mem.2 (by simp +contextual [↓floorSwap_mem_floorGroup])
 
 lemma embedH_mem_floorGroup k : @embedH 𝔰 k ∈ GT 𝔰.ϱ := by simp
 
@@ -107,21 +107,21 @@ lemma embedH_mem_floorGroup k : @embedH 𝔰 k ∈ GT 𝔰.ϱ := by simp
 @[fun_prop] lemma measurable_cellDensity :
   Measurable (cellDensity 𝔰 l) := by delta cellDensity; measurability
 
-attribute [local simp] splitGram middleGram cellChart mulVec Nat.sub_eq_zero_iff_le min_eq_left
+attribute [local simp] splitPairingMatrix middlePairingMatrix cellChart mulVec Nat.sub_eq_zero_iff_le min_eq_left
 
-lemma realFrameGram_cellChart (h : 1 < ‖c‖) : realFrameGram (cellChart 𝔰 𝔰.ϱ c) 𝔰.top 𝔰.top =
+lemma realFramePairingMatrix_cellChart (h : 1 < ‖c‖) : realFramePairingMatrix (cellChart 𝔰 𝔰.ϱ c) 𝔰.top 𝔰.top =
   c := by simp [*, U.of]
 
 /-- Cartan decomposition of H_ϱ = U(V_ϱ): if σ ∈ H_ϱ has Z(σ)_{nn} = c, n = ϱ+1, with |c| > 1,
 then σ = h w_ϱ(c) h' for some h, h' in U(X₀), w_ϱ(c) the boost `cellChart`. -/
-lemma cartan_decomposition {σ} (h : σ ∈ GT 𝔰.ϱ) (e : realFrameGram σ 𝔰.top 𝔰.top =
+lemma cartan_decomposition {σ} (h : σ ∈ GT 𝔰.ϱ) (e : realFramePairingMatrix σ 𝔰.top 𝔰.top =
   c) (hc : 1 < ‖c‖) : ∃ k k', σ = embedH k * cellChart 𝔰 𝔰.ϱ c * embedH k' := by
   have d := congr(diag $(σ.2) 𝔰.z)
   simp [floorGroup_apply h, neg_eq_iff_eq_neg, add_neg_eq_iff_eq_add] at d e
   refine (exists_unitary_mulVec_eq (√(‖c‖ ^ 2 - 1) • Pi.single 𝔰.k₀ 1) ?_).imp fun u f ↦
     (exists_toBesselH_eq (unitriGroup_inf_floorGroup_last.le
     (inv_mul_mem_of_orbitPoint_eq (mul_mem (embedH_mem_floorGroup u) cellChart_mem) h
-    (by simpa [e, -splitGram, -middleGram, hc, floorGroup_apply h]
+    (by simpa [e, -splitPairingMatrix, -middlePairingMatrix, hc, floorGroup_apply h]
     using f)))).imp fun _ ↦ eq_mul_of_inv_mul_eq
   simp [← ofReal_mul, *]
 
@@ -142,7 +142,7 @@ lemma map_orbitPoint_cellLaw_top (_ : 1 < 𝔰.k) : (cellLaw 𝔰.ϱ ∗ₘ volu
   all_goals simp (disch := fun_prop) only [volume_eq_prod, lintegral_prod, lintegral_const_mul]
   · rw [← lintegral_neg_eq_self, (by simp : 2 * im _ = -1)]; congr with c
     rw [← lintegral_inv_eq_self]; by_cases 1 < ‖c‖; congr!
-    all_goals simp_all [cellDensity, χ, -middleGram, -splitGram]
+    all_goals simp_all [cellDensity, χ, -middlePairingMatrix, -splitPairingMatrix]
   erw [lintegral_lintegral_swap, ← measurePreserving_sumElim.lintegral_comp, lintegral_prod_symm,
     ← (volume_preserving_funUnique ..).symm.lintegral_comp] <;> try fun_prop
   congr with c; erw [lintegral_eq_polar 𝔰.k₀, ← lintegral_indicator (by simp),

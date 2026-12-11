@@ -8,7 +8,7 @@ import Lib.Weil.Lift.Arrow
 This file: Eichler commutation relation of Hecke polynomials through theta lifts at split places. -/
 
 
-open Matrix Fintype WeilData AutChar HeckeChar Valued Space G CharUnramifiedAt
+open Matrix Fintype WeilData AutChar IdeleClassChar Valued Space G CharUnramifiedAt
 open Finset hiding card
 
 /-- Maximum principle: if v is bounded above, ∑|a_i| < l, and l·v(g) ≤ ∑|a_i|·v(r g i) for all g
@@ -36,7 +36,7 @@ lemma heckePolyOp_eq_sum (hv : v ∈ sphericalAt π w) X : heckePolyOp π hw X v
   heckeFun_basicDoubleCoset_inv, heckeSplit.eq_1 _ hw, heckeGL_eq_sum, sum_filter, smul_sum,
   sum_comm, heckePolyCoeff, card_ResField, le_card_of_mem_basicDoubleCoset (basicCosetRep_spec _).1]
 
-@[simp] lemma HeckeChar.norm_atUnif (χ : HeckeChar E) w : ‖χ.atUnif w‖ = 1 := Circle.norm_coe _
+@[simp] lemma IdeleClassChar.norm_atUnif (χ : IdeleClassChar E) w : ‖χ.atUnif w‖ = 1 := Circle.norm_coe _
 /-- At a split place w of norm q, a vector fixed by the finite adelic unitary group of rank n is
 spherical, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l X). -/
 lemma isSphericalWith_trivialHecke (hv : ∀ g, π g v = v) : IsSphericalWith π hw

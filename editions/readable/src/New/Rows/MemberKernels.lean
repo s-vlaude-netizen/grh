@@ -53,12 +53,12 @@ lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n
     (pairWeil (stdSpace (P.E s) n) (stdSpace _ n') a b ((1, g), 1, h) f)
   (∀ Q (L : ℕ) w {A}, 0 ≤ A → (∀ z R, ∑ i, ‖σ (z i)‖ ^ 2 ≤ exp u * (2 * L + 2) * R → ‖σ (eval z Q)‖
     ≤ A * exp (w + L * R)) → ‖σ (jet ℂ Q F)‖ ≤ M L w * A) ∧ ∀ (L : ℕ+) {κ e}, IsLiftWeight n n' κ eb
-    e → ∀ ξ, √(weylNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ range (card n),
+    e → ∀ ξ, √(highestWeightRepNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ range (card n),
     (diagramWeight (rankAt n') κ (τ, i) / L + log (diagramWeight (rankAt n') κ (τ, i)).factorial +
-    diagramWeight (rankAt n') κ (τ, i) * u)) / 2) * √(weylNormSq (σ ∘ ξ)) := by
+    diagramWeight (rankAt n') κ (τ, i) * u)) / 2) * √(highestWeightRepNormSq (σ ∘ ξ)) := by
   obtain ⟨⟨r, hr, ⟨⟩⟩, υ, hA⟩ := H, P.exists_algEquiv_norm_eq σ
-  intro u; refine .symm ⟨fun L _ _ U ξ ↦ sqrt_weylNormSq_le_of_dual _ fun y k ↦ ?_, ?H⟩
-  choose ρ i j using by simpa using weylNormSq_schur_le U.1
+  intro u; refine .symm ⟨fun L _ _ U ξ ↦ sqrt_highestWeightRepNormSq_le_of_dual _ fun y k ↦ ?_, ?H⟩
+  choose ρ i j using by simpa using highestWeightRepNormSq_schur_le U.1
   grw [dotProduct_schurJet_mulVec, ?H]; simp; introv m
   grw [eval_schurCoeffPoly U, k, funext (f := σ ∘ _) (σ.toRingHom.map_mulVec _ _), ← schur_map U.1,
     j, sqrt_mul (by positivity), pow_le_exp_log_factorial_add _ _ (u + (↑L)⁻¹)]
@@ -182,10 +182,10 @@ def pointForm : (WeylIndex n O.κ → ℂ) →ₗ[ℂ] O.FormV :=
   deltaForm _ _ _ (h * (exists_reduceAt_mul_incl_eq hY e).choose)
 
 lemma inner_pointForm φ v : inner ℂ (pointForm h hY e v) φ =
-  gramForm v (φ (h * (exists_reduceAt_mul_incl_eq hY e).choose)) := by
+  pairingMatrixForm v (φ (h * (exists_reduceAt_mul_incl_eq hY e).choose)) := by
   simp_rw [inner, LevelPlaces.LevelForm.innerAt_eq_stdClassSum]
-  apply classSum_deltaForm (φ · |> gramForm.flip |>.toAddMonoidHom)
-  simp [↓levelSpace_smoothFormRep_apply φ.2, gramForm_conjWeylRep, ← mul_assoc, Complex.conj_mul',
+  apply classSum_deltaForm (φ · |> pairingMatrixForm.flip |>.toAddMonoidHom)
+  simp [↓levelSpace_smoothFormRep_apply φ.2, pairingMatrixForm_conjWeylRep, ← mul_assoc, Complex.conj_mul',
     -MonoidHom.coe_comp, weightRep_apply, (LevelPlaces.isOfFinOrder_level_char _).norm_eq_one]
 
 set_option backward.isDefEq.respectTransparency false in

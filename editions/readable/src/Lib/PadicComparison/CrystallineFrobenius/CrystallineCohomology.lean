@@ -225,7 +225,7 @@ lemma ellAdicCohom.isCrystalline_and_linearFrob_rel {p} [ThePrime p] {R :
     (u i).op).hom.restrictScalars _).baseChange _ ∘ₗ linearFrob ρ (γ i) (a i) = 0 := by
   intro ρ
   obtain ⟨⟨_, -, -, -, _, ⟨g, rfl⟩, w⟩, @⟨I, e, ⟨⟨⟩, hj⟩, _⟩⟩ :=
-    Lift.exists_kummer_chart (decompGroup Gal(Ω/K) A), I
+    Lift.exists_rootTower_chart (decompGroup Gal(Ω/K) A), I
   let σ := ((algebraMap ..).comp (e.comp _)).codRestrict 𝓞_ℂ_[p] (by simpa)
   have hσ r : (e (algebraMap R Ω r) : ℂ_[p]) = σ r := rfl
   let := σ.toAlgebra

@@ -269,7 +269,7 @@ end
 adelic frame the Kronecker product x_T ⊗ x_S^{-T}. -/
 @[simps -isSimp J] def Space.hom : Space E _ (homSigns s s') := by
   use! T.J ⊗ₖ S.J⁻¹ᵀ, T.x ⊗ₖ S.x⁻¹.1ᵀ, ↑T.x⁻¹ ⊗ₖ S.xᵀ
-  repeat simp [gram_point, map_J_inv, map_kronecker, conjTranspose_nonsing_inv]
+  repeat simp [pairingMatrix_point, map_J_inv, map_kronecker, conjTranspose_nonsing_inv]
 
 /-- The restriction of υ to the norm-one ideles, as a character of U(1)(𝔸) trivial on rational
 points. -/

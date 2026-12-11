@@ -199,7 +199,7 @@ def Data.gradingY k (hk : k ≤ 2 * D.ϱ + 1 := by omega) := (⟨D.indexEquivY k
 length 0. -/
 def Data.lastGrading {M} (e : D.m = M) : Grading (D.spaceY M) D.N (D.InitIndex M) 0 := e ▸ by
   use .trans (.sumEmpty ..) D.lastIndexEquiv.symm,
-    D.isStd_spaceY.std_induction (funext₂ ?_), ?_, 1 <;> simp [gradedGram, ne]
+    D.isStd_spaceY.std_induction (funext₂ ?_), ?_, 1 <;> simp [gradedPairingMatrix, ne]
 
 /-- The finite evaluation `ArrowPair.finEval` of the pair of arrows Y_{2i} → Y_{2i+1} → Y_{2i+2}:
 for the middle pair if i < ϱ, the last pair if i = ϱ, and 0 beyond. -/

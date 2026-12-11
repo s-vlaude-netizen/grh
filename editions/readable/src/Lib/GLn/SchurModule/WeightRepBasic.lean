@@ -16,21 +16,21 @@ variable {Φ n : Type} [Fintype Φ] [Fintype n] {R : Type} [CommRing R] (κ : Φ
   (l : Φ → n → ℤ) {s : n → ℤˣ}
 
 /-- The matrix representation of the product over places of the unitary groups of the diagonal
-form of signs s: g acts by `weylRep` at the entrywise complex conjugate of g. -/
-abbrev conjWeylMatrix := (weylRep κ e).comp (.pi ((GeneralLinearGroup.map (starRingEnd ℂ)).comp <|
+form of signs s: g acts by `highestWeightRep` at the entrywise complex conjugate of g. -/
+abbrev conjHighestWeightMatrix := (highestWeightRep κ e).comp (.pi ((GeneralLinearGroup.map (starRingEnd ℂ)).comp <|
   (USign s).subtype.comp <| Pi.evalMonoidHom _ ·))
 
 /-- The complex linear representation of the product over places of the unitary groups of signs
-s on coordinate vectors of weight κ, acting by the matrices `conjWeylMatrix`. -/
+s on coordinate vectors of weight κ, acting by the matrices `conjHighestWeightMatrix`. -/
 def conjWeylRep : Representation ℂ (Φ → USign s) (WeylIndex n κ → ℂ) :=
-  toLinAlgEquiv'.toMonoidHom.comp (conjWeylMatrix κ e)
+  toLinAlgEquiv'.toMonoidHom.comp (conjHighestWeightMatrix κ e)
 
 /-- For an integer vector l and an index i, the number of indices j with l_j > l_i. -/
 def decrPosition (l : n → ℤ) i := #{j | l i < l j}
 
 /-- The complex evaluation vector of weight κ at the array with entry 1 in row a of block w
 exactly in column #{j : l_w(j) > l_w(a)}, and 0 elsewhere. -/
-def highestVector : WeylIndex n κ → ℂ := weylEval _ κ (_root_.permArray (l · |> decrPosition <| ·))
+def highestVector : WeylIndex n κ → ℂ := highestWeightRepEval _ κ (_root_.permArray (l · |> decrPosition <| ·))
 
 /-- The integer 2λ_p + N − 1 − 2p, entry p (counted from 0) of twice λ + ρ in rank N, where λ_p
 = e_w + Σ_{p<h<N} κ_w(h) at the place w. -/
@@ -44,10 +44,10 @@ variable {κ} (hκ : ∀ τ, ∀ k ≠ card n, κ τ k = 0) (z : Φ → Matrix n
 
 /-- The sesquilinear form (ξ,η) ↦ ξ* G η on complex coordinate vectors of weight κ, conjugate
 linear in ξ, with G the integer Gram matrix. -/
-def gramForm : (WeylIndex n κ → ℂ) →ₗ⋆[ℂ] (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ := (dotProductBilin ..).compl₂
-  weylGramOver.mulVecLin ∘ₛₗ (starLinearEquiv ℂ).1
+def pairingMatrixForm : (WeylIndex n κ → ℂ) →ₗ⋆[ℂ] (WeylIndex n κ → ℂ) →ₗ[ℂ] ℂ := (dotProductBilin ..).compl₂
+  highestWeightRepPairingMatrixOver.mulVecLin ∘ₛₗ (starLinearEquiv ℂ).1
 
-lemma gramForm_apply (ξ η : WeylIndex n κ → ℂ) : gramForm ξ η = star ξ ⬝ᵥ weylGramOver *ᵥ η := rfl
+lemma pairingMatrixForm_apply (ξ η : WeylIndex n κ → ℂ) : pairingMatrixForm ξ η = star ξ ⬝ᵥ highestWeightRepPairingMatrixOver *ᵥ η := rfl
 
 include hκ
 
@@ -78,7 +78,7 @@ abbrev algFormRep := smoothFormRep (stdSpace E n).embFin (weightRep κ e _)
 /-- The gauge of ξ at g: the largest p-adic absolute value of a coordinate of g⁻¹·ι(ξ), where
 g⁻¹ acts in weight (κ, e), at τ through its component at the prime induced by x ↦
 ι(Φ_τ(x̄)). -/
-def weylGauge (g : Gf E n) ξ := ‖weylRep κ e (fun τ ↦
+def highestWeightRepGauge (g : Gf E n) ξ := ‖highestWeightRep κ e (fun τ ↦
   .map (adeleExtension (weightEmbedding ιₚ τ)) g⁻¹.1) *ᵥ ιₚ ∘ ξ‖
 
 variable (n p)
@@ -92,31 +92,33 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] {T R S : Type} [CommRing 
   [Fintype T] {κ e : _} (σ : ℂ →+* ℂ) (γ : ↥(U (stdSpace E n).J)) (u : WeylIndex n κ → ℂ)
   (v : WeylIndex n κ → ℂ)
 
-lemma weylRep_map (f : R →+* S) (g : T → GL n R) : weylRep κ e (.map f <| g ·) =
-  (weylRep κ e g).map f :=
-  ext (by simp [weylRep, schur_map, ← map_zpow, Units.smul_def, f.map_det, -coe_units_zpow])
-lemma weylRep_entry_mem A {g : T → GL n R} (h : ∀ τ, g τ ∈ intGL n A) i j :
-    weylRep κ e g i j ∈ A := funext (h · |>.choose_spec) ▸ by simp [weylRep_map]
+lemma highestWeightRep_map (f : R →+* S) (g : T → GL n R) : highestWeightRep κ e (.map f <| g ·) =
+  (highestWeightRep κ e g).map f :=
+  ext (by simp [highestWeightRep, schur_map, ← map_zpow, Units.smul_def, f.map_det, -coe_units_zpow])
+lemma highestWeightRep_entry_mem A {g : T → GL n R} (h : ∀ τ, g τ ∈ intGL n A) i j :
+    highestWeightRep κ e g i j ∈ A := funext (h · |>.choose_spec) ▸ by
+                                                              simp [highestWeightRep_map]
 
 lemma stdSpace_ratEmbed_apply w : (((stdSpace E n).ratEmbed γ).1 w).1.1 =
   (PlaceEmbedding.Φ w).mapMatrix γ := by erw [Subtype.coe_mk]; aesop
 
 lemma stdSpace_weightRep_apply : (stdSpace E n).weightRep κ e γ v =
-  weylRep κ e (fun τ ↦ .map ((PlaceEmbedding.Φ τ).comp conj) γ) *ᵥ v :=
-  congr(weylRep κ e $(by ext; simp [stdSpace_ratEmbed_apply, @starRingEnd_apply E]) *ᵥ v)
+  highestWeightRep κ e (fun τ ↦ .map ((PlaceEmbedding.Φ τ).comp conj) γ) *ᵥ v :=
+  congr(highestWeightRep κ e $(by
+                         ext; simp [stdSpace_ratEmbed_apply, @starRingEnd_apply E]) *ᵥ v)
 
 /-- The Gram pairing on coordinate vectors of weight κ is invariant under the product of the
 compact groups U(n), acting in weight (κ, e). -/
-lemma gramForm_conjWeylRep (x : T → USign 1) ξ η :
-  gramForm (n := n) (conjWeylRep κ e x ξ) (conjWeylRep κ e x η) = gramForm
+lemma pairingMatrixForm_conjWeylRep (x : T → USign 1) ξ η :
+  pairingMatrixForm (n := n) (conjWeylRep κ e x ξ) (conjWeylRep κ e x η) = pairingMatrixForm
   ξ η := have d τ := congr((fun M ↦ (M, star M.det)) $((U.map conj (by simp) rfl (x τ)).2))
-  by simp_all [gramForm, conjWeylRep, weylRep, Units.smul_def, star_mulVec_dotProduct, ← mul_zpow,
-    PolyRep.schur_conjTranspose_weylGram_schur .refl, ← mul_assoc, ← prod_mul_distrib, U.map]
+  by simp_all [pairingMatrixForm, conjWeylRep, highestWeightRep, Units.smul_def, star_mulVec_dotProduct, ← mul_zpow,
+    PolyRep.schur_conjTranspose_highestWeightRepPairingMatrix_schur .refl, ← mul_assoc, ← prod_mul_distrib, U.map]
 lemma map_weightRep (σ : ℂ →+* R) γ v : σ ∘ (stdSpace E n).weightRep κ e γ v =
-  weylRep κ e (fun τ ↦ .map ((σ.comp (PlaceEmbedding.Φ τ)).comp conj) γ) *ᵥ σ ∘
-  v := by ext; simp [stdSpace_weightRep_apply, σ.map_mulVec, weylRep_map]
+  highestWeightRep κ e (fun τ ↦ .map ((σ.comp (PlaceEmbedding.Φ τ)).comp conj) γ) *ᵥ σ ∘
+  v := by ext; simp [stdSpace_weightRep_apply, σ.map_mulVec, highestWeightRep_map]
 
-lemma gramForm_map_weightRep : gramForm (σ ∘ (stdSpace E n).weightRep κ e γ u)
-  (σ ∘ (stdSpace ..).weightRep κ e γ v) = gramForm (σ ∘ u)
-  (σ ∘ v) := by convert gramForm_conjWeylRep (e := e) (fun τ ↦ U.map (σ.comp (Φ τ)) _ _ γ) ..
+lemma pairingMatrixForm_map_weightRep : pairingMatrixForm (σ ∘ (stdSpace E n).weightRep κ e γ u)
+  (σ ∘ (stdSpace ..).weightRep κ e γ v) = pairingMatrixForm (σ ∘ u)
+  (σ ∘ v) := by convert pairingMatrixForm_conjWeylRep (e := e) (fun τ ↦ U.map (σ.comp (Φ τ)) _ _ γ) ..
   <;> simp [map_weightRep, conjWeylRep] <;> congr with <;> apply map_star_complex (σ.comp _)

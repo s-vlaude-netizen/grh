@@ -22,8 +22,8 @@ namespace IsCutBessel
 variable {F} (hF : IsCutBessel F rep ρ s b F₀ n) (hj : j ≤ 𝔰.ϱ)
 
 /-- The number (vol U(k)/vol U(r))/(λ|I|)², with k, r the ranks of X₀ and the whole space, and λ
-= `RealPlaceSizes.haarRatio` the ratio of 𝖬 to the Haar measure of G₁. -/
-def formConst := volU 𝔰.k / volU 𝔰.r / (hF.haarRatio.toReal * card I) ^ 2
+= `RealPlaceSizes.invariantMeasureRatio` the ratio of 𝖬 to the Haar measure of G₁. -/
+def formConst := volU 𝔰.k / volU 𝔰.r / (hF.invariantMeasureRatio.toReal * card I) ^ 2
 
 lemma isCut_complexLevel : hF.complexLevel.IsCut F := have h := hF.isBesselFunction .cut
   ⟨⟨h.1, by simpa using h.2⟩,
@@ -61,7 +61,7 @@ lemma formConst_mul_lintegral_le (hW : Place.IsBessel W 1)
   j p q * ∫⁻ x, f x ∂hF.complexLevel.groupMeasure) ≤ .ofReal (𝔰.bandConst * L ^ (10 ^ 9 * 𝔰.n ^ 4) *
   ρ ^ (24 * 𝔰.k) * t ^ (9900000 * 𝔰.n ^ 3) / t ^ s * ε) := by
   obtain ⟨⟨l, _, _⟩ : 2 ≤ L ∧ 1 ≤ ρ ∧ 1 ≤ L, c, _, ⟨_, _⟩, -, N, -⟩ := by bound [hF.ten_le],
-    hF.isCut_complexLevel, one_le_two.trans two_le_pi, hF.haarRatio_spec
+    hF.isCut_complexLevel, one_le_two.trans two_le_pi, hF.invariantMeasureRatio_spec
   let T i := t * L ^ (11 * 𝔰.n * i)
   have o i a b (h : a ≤ 11 * 𝔰.n * i * b := by lia) : L ^ a ≤ T i ^ b := by
     grw [h, pow_mul, ← one_mul (L ^ _), ht]
@@ -72,7 +72,7 @@ lemma formConst_mul_lintegral_le (hW : Place.IsBessel W 1)
     fun i e ↦ ⟨⟨⟩, fun _ _ ↦ (norm_apply_le_l2_opNorm ..).trans (e.le.trans ((o _ i _).trans_eq
     (pow_mul ..)))⟩, ← iUnion_disjointed, lintegral_iUnion_le, ← tsum_two_zpow_neg_add_one]
   simp [← ENNReal.tsum_mul_left, disjointed]; gcongr 1 with i; grw [lintegral_positions_le _ _ c hW
-    hj hq (Θ := .ofReal ε * (hF.haarRatio * card I) ^ 2) ?_ sdiff_le (e := .ofReal
+    hj hq (Θ := .ofReal ε * (hF.invariantMeasureRatio * card I) ^ 2) ?_ sdiff_le (e := .ofReal
     ((π * ρ ^ 24) ^ 𝔰.k * ρ ^ (9999 * 𝔰.n) / T i ^ s)) fun x m ↦ ?_]
   have := @toReal_ne_zero
   simp (disch := finiteness) [RealPlaceSizes.gauge, floorModulus, ← toReal_le_toReal,
@@ -105,7 +105,7 @@ lemma lintegral_formMajorant_ne_top : ∫⁻ x, hF.complexLevel.formMajorant j p
   ∂hF.complexLevel.groupMeasure ≠ ∞ := (hF.exists_gauge_isHead j p q 0).elim fun _ ⟨_, a, b, _⟩ z ↦
   (z ▸ hF.formConst_mul_lintegral_le hj hF.isCut_complexLevel.1 (by simp [hF.lintegral_sq_cut_le])
   zero_le_one a b hF.isCut_complexLevel.isNear_of_ne_zero le_rfl le_rfl (by simp)).not_gt
-  (by simp [headDensity, formConst, prod_eq_zero_iff, toReal_ne_zero, ne_of_gt, haarRatio_spec])
+  (by simp [headDensity, formConst, prod_eq_zero_iff, toReal_ne_zero, ne_of_gt, invariantMeasureRatio_spec])
 /-- For a cut F, j ≤ ϱ, |ω| ≤ 1: if `Level.formModulus`² ≤ (π/|y|)^{2(k−1)}·`Gauge.selfNormProduct`
 at all positions in every gauge with head p, then |`IsCutBessel.formConst`·𝓘_j(p, q; ω)| ≤ Θ
 b^{2000n⁹} ℓ_{k−n⁷}(1/|y|) 𝗁(p)𝗁(q), with ℓ = `dampedPower`, 𝗁 = `headWeight` n⁶ j, n = ϱ+1. -/

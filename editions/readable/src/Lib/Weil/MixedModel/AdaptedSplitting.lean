@@ -51,10 +51,10 @@ sets), have the same zero-term map 𝒮(V) → 𝒮(V₀) if k*Jk′ = 0 and the
 coincide. -/
 lemma Space.Splitting.zeroTerm_congr (D' : V.Splitting _ q) (hk : D.kᴴ * V.J * D'.k = 0) (hi :
   D'.i = D.i) : D'.zeroTerm = D.zeroTerm :=
-  by have := V.gram_at_point_eq_map D.k D'.k; rcases congr($D.sum_frame_mul_coord_eq_one *
+  by have := V.pairingMatrix_at_point_eq_map D.k D'.k; rcases congr($D.sum_frame_mul_coord_eq_one *
   D'.kAdelic), congr($D'.sum_frame_mul_coord_eq_one * D.kAdelic), D'.coord_mul_frame,
   D.coord_mul_frame, congr($thisᴴ); ext; rw [zeroTerm_apply, ← quotMean_comp _ (D'.kCoord *
-  D.kAdelic).toLin' _ (V.gram_at_point_eq_map .. ▸ map_mulVec_mem_ratVectors _) (⟨D.kCoord *ᵥ
+  D.kAdelic).toLin' _ (V.pairingMatrix_at_point_eq_map .. ▸ map_mulVec_mem_ratVectors _) (⟨D.kCoord *ᵥ
   D'.kAdelic *ᵥ ·, _⟩)] <;> simp_all [iCoord, lCoord, ↓conjTranspose_mul, ↓isContPeriodic_along_k]
 
 variable {E : Type} [Field.{0} E] [CMType E] [WeilData E] {n : Type} (p : Type) [Fintype n]
@@ -70,18 +70,18 @@ lemma Space.exists_splitting {s p} [Fintype.{0} p] (V : Space E q s) {k} (hk : H
       ((hk.choose.map toAdele * V.x.1).map (evalInf ofNonempty)).rank_mul_le_right X
     grw [← rank_conjTranspose_mul_self, show Xᴴ * X = ε • Xᴴ * (signMatrix s + ↑ε) * X by
       fin_cases ε <;> simpa [-conjTranspose_map_toAdele, X, h, stdForm] using!
-        congr($(V.gram_at_point_eq_map k k).map (evalInf _)), rank_mul_le_left, rank_mul_le_right]
+        congr($(V.pairingMatrix_at_point_eq_map k k).map (evalInf _)), rank_mul_le_left, rank_mul_le_right]
     erw [diagonal_add, rank_diagonal]
     simp_all [↓card_subtype_mono, LE.le, not_imp_comm])).out
   let e := ((((hc 1).sumMap (hc (-1))).trans (.sumSet (.preimage s (by simp)))
     ).toEquivRange.sumCongr (equivFin _).symm).trans (.sumCompl _)
-  have D := splittingOfGram _ ((Equiv.symm_apply_eq _).2 (V.landherr
+  have D := splittingOfPairingMatrix _ ((Equiv.symm_apply_eq _).2 (V.landherr
     ((hypSum p (signedSpace E (s ∘ e ∘ .inr))).reindex e (by
     simp [↓e.comp_symm_eq, funext_iff, e]
     exact ⟨fun a ↦ (hc 1 a).2.symm, fun b ↦ (hc (-1) b).2.symm⟩))).choose_spec)
     (by simp +arith [← card_congr e])
-  exact ⟨_, _, _, splittingOfGram _ ((U.gram_invariant ..).trans D.gram_eq_hypSum) D.card_eq,
-    (V.witt ⟨_, D.gram_lk⟩ hk (h ▸ D.gram_kk)).choose_spec⟩
+  exact ⟨_, _, _, splittingOfPairingMatrix _ ((U.pairingMatrix_invariant ..).trans D.pairingMatrix_eq_hypSum) D.card_eq,
+    (V.witt ⟨_, D.pairingMatrix_lk⟩ hk (h ▸ D.pairingMatrix_kk)).choose_spec⟩
 
 /-- The splitting is adapted: the adelic frame (l, k, ι) has orthonormal columns at every
 infinite place and integral entries at every finite place. -/

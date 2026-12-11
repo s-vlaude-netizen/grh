@@ -49,7 +49,7 @@ lemma tsum_inv_index_pow_le_of_congr [StablyUnram E]
 
 attribute [-simp] MulMemClass.coe_mul Nat.cast_mul Subgroup.coe_mul
 
-attribute [local simp] gIdele_val mulVec Matrix.mul_apply splitGram frameGram middleGram
+attribute [local simp] gIdele_val mulVec Matrix.mul_apply splitPairingMatrix framePairingMatrix middlePairingMatrix
   Units.smul_def dotProduct funext_iff mul_pow
 
 lemma HasLevel.middle_shared_vector_le (h : S.HasLevel j γ) (b : Fin _) (hb : b.1 < j → b = 𝔰.top) :
@@ -63,7 +63,7 @@ lemma HasLevel.middle_shared_vector_le (h : S.HasLevel j γ) (b : Fin _) (hb : b
 lemma col_eq_zero_of_norm_lt_one {n} {l : Matrix 𝔰.κ n E} (h : IsIntMatrix (Ô E)
   (S.classCoordX₀ c * finAdeleMat l)) {i} a (H : ∀ v, ∑ a, ‖Φ v (l a i)‖ ^ 2 < 1) :
   l a i = 0 := congr($(S.eq_zero_of_ratMiddle_form_eq_zero (lᵀ i ⊕ᵥ 0) rfl
-  (eq_zero_of_norm_Φ (by simpa [↓gram_mul, ↓gram_classCoordX₀, ← algebraMap_mem_Ô] using
+  (eq_zero_of_norm_Φ (by simpa [↓pairingMatrix_mul, ↓pairingMatrix_classCoordX₀, ← algebraMap_mem_Ô] using
   (h.isInt_conjTranspose.mul S.isUnimodular_latMiddle.isIntMatrix).mul h i i)
   (by simp; grw [norm_sum_le]; simpa [← sq]))) (.inl a))
 
@@ -95,7 +95,7 @@ lemma HasLevel.exists_frameImage_toRows₂_eq_add [StablyUnram E]
     (frameImage γ').toRows₂ = (frameImage γ).toRows₂ + fromRows
     (fromRows (S.g • (l * ξ)) 0) 0 := let x := (frameMiddle γ'.1.1 - frameMiddle γ).toRows₁; by
     intro ξ t e'
-    have ⟨a, _, ia, Q, iq, w⟩ := exists_preimageLattice_eq_colLattice ⟨_, gram_classCoordX₀ c⟩
+    have ⟨a, _, ia, Q, iq, w⟩ := exists_preimageLattice_eq_colLattice ⟨_, pairingMatrix_classCoordX₀ c⟩
     have := by simpa using forall_fin_succ'.1 (congrFun e)
     choose Λ iΛ f using (by simpa [Submodule.mem_sup, colLattice, frameMiddle,
       frameImage_termPosition, classCoord_eq_fromBlocks, -funext_iff,
@@ -119,7 +119,7 @@ lemma HasLevel.exists_frameImage_toRows₂_eq_add [StablyUnram E]
     rw [Matrix.add_mul, (Matrix.ext fun k b ↦ Fintype.sum_of_injective _ (q.trans castSuccEmb).2 _ _
       (by simp_all [forall_fin_succ']) (by simp [paddedLeading, ξ]; grind) : _ * _ =
       L * paddedLeading j (S.frameProducts γ))]
-    simp [L, x, t, h.2, ← ext_iff, *, -frameGram]
+    simp [L, x, t, h.2, ← ext_iff, *, -framePairingMatrix]
 
 end Filling
 
@@ -138,14 +138,14 @@ def frameX₀Part := 𝔰.definiteColsᴴ * γ.1.1 * 𝔰.frameCols
 lemma frameVolume_pos : 0 < frameVolume γ := by
   simp_rw [frameVolume, norm_pos_iff, ← exists_mulVec_eq_zero_iff.not, ← mulVec_mulVec]; rintro ⟨⟩
   set w := γ⁻¹.1.1 *ᵥ _ with ← e
-  simpa [inclMatrix_gram_eq_one besselFrame_injective, *] using congr(𝔰.frameColsᴴ *ᵥ γ *ᵥ $(e.trans
+  simpa [inclMatrix_pairingMatrix_eq_one besselFrame_injective, *] using congr(𝔰.frameColsᴴ *ᵥ γ *ᵥ $(e.trans
     (dotProduct_star_self_pos_iff.not_left.1 (have := e ▸ U.form_mulVec_mulVec ..
     by simp_all [-sub_mulVec, inclMatrix, entrywise, sum_univ_castSucc, funext_iff,
       forall_fin_succ', add_neg_eq_zero, J₁_eq, RCLike.conj_mul, not_lt_of_ge]))))
 
-attribute [local simp] Matrix.mul_apply inclMatrix_gram_mul_eq_zero frameVolume castLE_injective
-  ne_of_gt abs_of_pos frameGram
-  inclMatrix_gram_mul_eq_self inclMatrix_gram_eq_zero forall_fin_succ' frameX₀Part
+attribute [local simp] Matrix.mul_apply inclMatrix_pairingMatrix_mul_eq_zero frameVolume castLE_injective
+  ne_of_gt abs_of_pos framePairingMatrix
+  inclMatrix_pairingMatrix_mul_eq_self inclMatrix_pairingMatrix_eq_zero forall_fin_succ' frameX₀Part
 
 attribute [local simp ←] conjTranspose_submatrix
 
@@ -166,7 +166,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
   let z := Z.submatrix i i
   z.det ≠ 0 → ∀ V, ∃ K, Measurable K ∧ ∫⁻ a : Matrix 𝔰.κ σ ℂ, K a ≤ .ofReal (((2 * θ ^ 2) ^ j /
   ‖z.det‖) ^ (𝔰.k + 𝔰.n) * (π ^ Fintype.card σ / (Fintype.card σ).factorial /
-    (θ ^ Fintype.card σ * ‖R.det‖) ^ 2) ^ 𝔰.k) ∧ ∀ γ A, realFrameGram γ = Z → IsNormalForm j γ →
+    (θ ^ Fintype.card σ * ‖R.det‖) ^ 2) ^ 𝔰.k) ∧ ∀ γ A, realFramePairingMatrix γ = Z → IsNormalForm j γ →
     frameX₀Part γ * inclMatrix ℂ i = V + A * R * (inclMatrix ℂ e)ᴴ * z →
     .ofReal ((frameVolume y / frameVolume (γ⁻¹ * y)) ^ (𝔰.k + 𝔰.n)) ≤ K A := by
   have ⟨ω, ι, g⟩ := _root_.exists_norm_le_of_besselSize_le hθ
@@ -235,5 +235,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
   simp [W, Y, G, S, c, t, k, ← sub_eq_of_eq_add v, hD, J₁_eq]; abel
 
 lemma frameX₀Part_unipotentOf_inv_mul q : frameX₀Part ((unipotentOf q)⁻¹ * γ) =
-  frameX₀Part γ + q.1ᴴ * Filling.xRows (realFrameGram γ) := by simp [← ext_iff, inclMatrix,
-  splitGram, middleGram, val_unipotentOf_coe, ↓by simpa using U.coe_inv mul_self (unipotentOf q)]
+  frameX₀Part γ + q.1ᴴ * Filling.xRows (realFramePairingMatrix γ) := by
+                                                               simp [← ext_iff, inclMatrix,
+  splitPairingMatrix, middlePairingMatrix, val_unipotentOf_coe, ↓by
+                                                  simpa using U.coe_inv mul_self (unipotentOf q)]

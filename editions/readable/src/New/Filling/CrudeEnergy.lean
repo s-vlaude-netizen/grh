@@ -51,10 +51,10 @@ lemma Filling.hasCommonFlagVector_of_le {γ} (hr : S.CharsAgree γ) a c c' (h : 
     (cons 0 (init x)) (cons 0 (init y)) fun l h k ↦
     (algebraMap E (𝔸f E)).injective (eq_of_ψf (denseRange_algebraMap_finAdele.eq fun t ↦ ?_))
   grind [i (this.imp (by simp [forall_fin_succ, init]; grind))]
-  have ⟨v, Z⟩ := exists_star_vecMul_eq S.ratGram (l ᵥ* γ)
+  have ⟨v, Z⟩ := exists_star_vecMul_eq S.ratPairingMatrix (l ᵥ* γ)
   let r := S.g * S.ϖ * -t
   obtain ⟨⟨u, a, _⟩, w, b, _⟩ := exists_mem_besselU_eq_eichlerMap _ x r (by simp [star_mulVec,
-    ← U.form_mul_inv_eq, ← Z ▸ vecMul_vecMul ..] : star (γ *ᵥ v) ᵥ* S.ratGram =
+    ← U.form_mul_inv_eq, ← Z ▸ vecMul_vecMul ..] : star (γ *ᵥ v) ᵥ* S.ratPairingMatrix =
     l ᵥ* 1) (by grind) h, exists_mem_besselU_eq_eichlerMap _ y r Z (by grind) k
   simpa [*, r, unipotentChar, gIdele, selfDualChar, ratToFin, simpleRootSum_adelicToFin, ← map_mul,
     mul_assoc, Circle.ext_iff, -vecMul_one] using! hr u a w b (by ext : 2; simp [*, ext_iff_mulVec,
@@ -187,5 +187,5 @@ lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
     energy_sub_cut_le, amplitudeSum_split, energy_add_le p, energy_le_of_level_pairs hC _ _ hx _ _ _
     (last _) R _ _ h, energy_le_of_level_lt hC _ _ hx _ _ (last _), hz, ← e, ← sub_nonneg]
   simp [field, -sub_nonneg]; ring_nf; positivity
-  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_frameGram_besselU_mul,
+  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_framePairingMatrix_besselU_mul,
     hasLevel_last]

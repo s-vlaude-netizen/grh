@@ -9,7 +9,7 @@ isometries. -/
 noncomputable section
 
 
-open Matrix MeasureTheory Measure Set IsHermInvolution Norms.L2Operator ComplexOrder Fintype Haar
+open Matrix MeasureTheory Measure Set IsHermInvolution Norms.L2Operator ComplexOrder Fintype InvariantMeasure
   MatMul
 
 section
@@ -44,10 +44,10 @@ def volU j := ∏ i ∈ .range j, sphereDensity (i + 1) 1
 /-- The image under Cayley's chart of Lebesgue measure with density `cayleyDensity` divided by vol
 U(n), on the y with det(`cayleyDenom` J y) ≠ 0; for hermitian involutions J, the compact dual
 Haar measure. -/
-def haarU := ((volume.withDensity (.ofReal <| cayleyDensity J · / volU (card n))).comap (↑)).map
+def invariantMeasureU := ((volume.withDensity (.ofReal <| cayleyDensity J · / volU (card n))).comap (↑)).map
     ({y | (cayleyDenom J y).det ≠ 0}.domRestrict (cayleyChart J))
 
-instance measureSpaceU : MeasureSpace (U J) := ⟨haarU J⟩
+instance measureSpaceU : MeasureSpace (U J) := ⟨invariantMeasureU J⟩
 
 @[simp] lemma volU_pos j : 0 < volU j := by delta volU; positivity
 
@@ -88,7 +88,7 @@ lemma cayleyChart_injOn : {y | (cayleyDenom J y).det ≠ 0}.InjOn (cayleyChart J
 
 lemma cayleyChart_cayleyChartInv (h : IsUnit (g.1.1 + 1)) :
   (cayleyDenom J (cayleyChartInv g)).det ≠ 0 ∧ cayleyChart J (cayleyChartInv g) = g := by
-  obtain _ := h.mul_val_inv, U.gram_invariant g h.unit.2 h.unit.2; erw [Subtype.ext_iff,
+  obtain _ := h.mul_val_inv, U.pairingMatrix_invariant g h.unit.2 h.unit.2; erw [Subtype.ext_iff,
     Units.ext_iff, val_cayleyChart_coe, cayleyDenom,
     skewOfReal_skewCoords]; aesop; simp_all [isHermitian.eq, two_smul, ← eq_sub_iff_add_eq]; grind
 
@@ -97,7 +97,7 @@ lemma measurableEmbedding_cayleyChart : MeasurableEmbedding ({y | (cayleyDenom J
   MeasurableSet.standardBorel, cayleyChart_injOn.injective] <;> measurability
 
 /-- For a hermitian involution J of size n and any f: U(J) → [0,∞], the integral of f against
-`haarU` equals the integral of (`cayleyDensity` divided by vol U(n)) times f∘`cayleyChart`
+`invariantMeasureU` equals the integral of (`cayleyDensity` divided by vol U(n)) times f∘`cayleyChart`
 over the real matrices y with det(`cayleyDenom` J y) ≠ 0.
 
 Known result: Haar measure of U(J) in Cayley coordinates, volume of U(n), polynomial volume
@@ -131,8 +131,8 @@ lemma abs_det_logDerivU_cayleyChart (h : (cayleyDenom J y).det ≠ 0) : Differen
 
 /-- Let J be a hermitian involution, Φ: V → U(J) injective and differentiable on a measurable A,
 with Jacobian w for Jg⁻¹dg in measure preserving coordinates e. For almost every real t and
-all f ≥ 0, ∫_A (w(p)/vol U(n)) f(e^{it}Φ(p)) dp ≤ ∫ f d`haarU`. -/
-lemma Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] [BorelSpace V]
+all f ≥ 0, ∫_A (w(p)/vol U(n)) f(e^{it}Φ(p)) dp ≤ ∫ f d`invariantMeasureU`. -/
+lemma InvariantMeasure.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] [BorelSpace V]
     [(@volume V _).IsAddHaarMeasure] (he : MeasurePreserving e) {A} {Φ : V → U J} (hA :
   MeasurableSet A) (hi : A.InjOn Φ) {w : V → ℝ} (hΦ : ∀ p ∈ A, DifferentiableAtU Φ p ∧ |(e.symm ∘ₗ
   skewCoords ∘ₗ logDerivU Φ p).det| = w p) : ∀ᵐ t, ∀ f, ∫⁻ p in A, .ofReal (w p / volU (card n)) * f
@@ -160,7 +160,7 @@ lemma Haar.lintegral_chart_rotate_le [FiniteDimensional ℝ V] [MeasureSpace V] 
 
 include hb hφ
 
-lemma lintegral_comp_le_haarU f : lintegral volume f ≥ ∫⁻ g, f (φ g) := by
+lemma lintegral_comp_le_invariantMeasureU f : lintegral volume f ≥ ∫⁻ g, f (φ g) := by
   have ⟨t, h, k⟩ := ((lintegral_chart_rotate_le (.refl ..) (.id _) (by measurability)
     (φ.injective.comp_injOn cayleyChart_injOn) (cayleyChart_jacobian a b ε hb _ <|
     hasFDerivAt_id ·)).and ((quasiMeasurePreserving_neg _).ae (lintegral_chart_rotate_le 1 (.id _)
@@ -169,21 +169,24 @@ lemma lintegral_comp_le_haarU f : lintegral volume f ≥ ∫⁻ g, f (φ g) := b
   ext; simp [circleScalar, Complex.exp_neg]
 
 /-- Let J, J' be hermitian involutions, a, b invertible, ε real nonzero, bᴴ(εJ)b = J'. A bijection
-φ: U(J) → U(J') given by g ↦ agb carries the measure `haarU` of U(J) to that of U(J'). -/
-lemma measurePreserving_haarU : MeasurePreserving φ := have c := .subtype_mk (by measurability)
+φ: U(J) → U(J') given by g ↦ agb carries the measure `invariantMeasureU` of U(J) to that of U(J'). -/
+lemma measurePreserving_invariantMeasureU : MeasurePreserving φ := have c := .subtype_mk (by
+                                                                                 measurability)
   ⟨c, ext_of_lintegral _ fun f h ↦
-    lintegral_map h c ▸ (lintegral_comp_le_haarU a b ε φ hb hφ f).antisymm (by
-                  simpa using lintegral_comp_le_haarU a⁻¹ b⁻¹ ε⁻¹ φ.symm
-                    (gram_inv_of_gram_eq (by aesop)) (by simp_all [↓reindex_equiv φ]) (f ∘ φ))⟩
+    lintegral_map h c ▸ (lintegral_comp_le_invariantMeasureU a b ε φ hb hφ f).antisymm (by
+                  simpa using lintegral_comp_le_invariantMeasureU a⁻¹ b⁻¹ ε⁻¹ φ.symm
+                    (pairingMatrix_inv_of_pairingMatrix_eq (by
+                                             aesop)) (by simp_all [↓reindex_equiv φ]) (f ∘ φ))⟩
 
 end
 
 instance : (@volume (U J) _).IsHaarMeasure := by
-  have : SigmaFinite (haarU J) := by apply_rules [(measurePreserving_subtype_coe
+  have : SigmaFinite (invariantMeasureU J) := by
+                                     apply_rules [(measurePreserving_subtype_coe
     _).sigmaFinite, measurableEmbedding_cayleyChart.sigmaFinite_map]; measurability
   have := exists_subset_measure_lt_top .univ (by
     rw [← lintegral_one, @lintegral_eq_cayleyChart _ _ J, setLIntegral_pos_iff, inter_eq_right.2]
     apply continuous_cayleyDenom.matrix_det.isOpen_support.measure_pos _ ⟨0,
       _⟩; repeat measurability)
-  have : (haarU J).IsMulLeftInvariant := ⟨(measurePreserving_haarU · 1 1 (.mulLeft _) |>.2)⟩
+  have : (invariantMeasureU J).IsMulLeftInvariant := ⟨(measurePreserving_invariantMeasureU · 1 1 (.mulLeft _) |>.2)⟩
   rw [haarMeasure_unique volume Classical.ofNonempty] at *; apply IsHaarMeasure.smul <;> aesop

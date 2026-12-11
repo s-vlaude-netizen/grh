@@ -65,9 +65,10 @@ lemma isStep_stepField [StablyUnram E] {p} (hp : Nat.Prime p) (h : p • χ = 0)
   inertiaGroup _ A ≤ ker (symmetrise χ)) :
   IsStep (stepField χ) (ideleChar χ) ∧ Module.finrank E (stepField χ) = p := have := Fact.mk hp
   (iff_and_self.2 fun | rfl => ⟨isOpen_mono (expUnit.ker.ker_le_comap _)
-    (continuous_iff_isOpen_ker.1 continuous_artinMap χ), by simp [artinMap_principalIdele,
+    (continuous_iff_isOpen_ker.1 continuous_reciprocityMap χ), by
+                                                            simp [reciprocityMap_principalIdele,
     isTotallyPositive_of_isTotallyComplex], by simp [isTotallyPositive_of_isTotallyComplex,
-    ← abelianLift_symmetrise, char_artinMap_eq_one_iff (symmetrise χ), expUnit_eq_one_iff],
+    ← abelianLift_symmetrise, char_reciprocityMap_eq_one_iff (symmetrise χ), expUnit_eq_one_iff],
     ((eq_top_iff_one _).1 ((IsDedekindDomain.HeightOneSpectrum.ideal_ne_top_iff_exists
     (not_isField E) (intTrace ..).range).not_right.2 fun ⟨u, hI⟩ ↦ by
     obtain ⟨n, P, ⟨⟩⟩ := coeIdeal_ne_zero (K := E).2 u.3,
@@ -92,8 +93,8 @@ lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E]
   p.Prime) (χ : _ →* _) {x₀} (h₁ : χ x₀ ≠ 1) (hχ : ∀ x, χ x ^ p = 1) (ht : ∀ x, Valued.v x.1 = 1 →
   χ (x ^ (w.q - 1)) = 1) : ∃ ν : QZChar Gal(Ω/E), let E' := stepField ν; ∃ (u : FinPlace E')
     (_ : WeilData E'), IsStep E' (ideleChar ν) ∧ Module.finrank E E' = p ∧ u.IsSplit ∧ (∀ u',
-    u'.below E = w ↔ u' = u) ∧ IsPlaceOver A u ∧ (∀ x, abelianLift ν (artinAt _ w x) = 1) ∧
-    ∀ x, abelianLift (symmetrise ν) (artinAt _ w x) = χ x := by
+    u'.below E = w ↔ u' = u) ∧ IsPlaceOver A u ∧ (∀ x, abelianLift ν (reciprocityAt _ w x) = 1) ∧
+    ∀ x, abelianLift (symmetrise ν) (reciprocityAt _ w x) = χ x := by
   obtain ⟨_, ν, hν, h⟩ := Fact.mk hp, grunwald hp (((@finite_natCast_mem _ _ _ _ ⟨hp.ne_zero⟩
     ).insert w).insert (star w)) (.mk' (χ ∘ ideleAt w ∘ star) (by simp)) (isOpen_of_forall_pow_mem
     hp.ne_zero (T := χ.ker) (by simpa)).preimage_of_continuous (by tauto)
@@ -103,10 +104,11 @@ lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E]
   have h₅ x := by simpa [*, star_locIdele (v := w) x ▸ h ..] using
     abelianLift_symmetrise ν (locIdele w x)
   replace h {A u} (hA : IsPlaceOver A u) (a : star u = u ∨ ↑p ∈ u.1) :=
-    (hA.artinAt_units_trivial_iff_unramified (symmetrise ν)).1 fun x b ↦ by_cases (by aesop)
+    (hA.reciprocityAt_units_trivial_iff_unramified (symmetrise ν)).1 fun x b ↦ by_cases (by
+                                                                                      aesop)
     fun _ : w ≠ u ↦ by by_cases w = star u <;> subst_eqs <;> cases a <;> simp_all [star_locIdele,
-    mt isSplit_of_q_prime, ← artinMap_locIdele, abelianLift_symmetrise]
-  obtain ⟨⟨_, hg₀, e₀⟩, u, _, ⟨⟩⟩ := (hA.range_abelianLift_artinAt _).le ⟨_, h₅ x₀⟩,
+    mt isSplit_of_q_prime, ← reciprocityMap_locIdele, abelianLift_symmetrise]
+  obtain ⟨⟨_, hg₀, e₀⟩, u, _, ⟨⟩⟩ := (hA.range_abelianLift_reciprocityAt _).le ⟨_, h₅ x₀⟩,
     hA.exists_above (L := stepField ν)
   obtain ⟨_, ⟨⟩⟩ := isStep_stepField ν hp hν (e₀ ▸ h₁) (h · ∘ .inr)
   simp [← hA.ncard_above_mul_relIndex (ker (symmetrise ν)), Nat.prime_mul_iff,
@@ -221,7 +223,7 @@ lemma IsWeakBaseChange.exists_attached_descent {ℓ} [ThePrime ℓ] [PadicIso �
     have G := x.isPlaceOver.split_completely fun _ h ↦ (D h).1
     (B ⟨_, _, _, (G u i).1 ▸ x.prime_q, a, (G u i).1 ▸ (e ▸ x.isFrob :)⟩ i (by tauto)).rec fun b d ↦
       (show _ → _ → P' u = P x.w by simp_all [HasHeckePolyAt, heckePoly, he'.1, smul_left_inj]) d.2
-      ((hs.2 _ z u i).2 ⟨by simp [(x.isPlaceOver.artinAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
+      ((hs.2 _ z u i).2 ⟨by simp [(x.isPlaceOver.reciprocityAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
       (D h).2], G⟩ _ _ (y x.prime_q).2).2 ▸ b _ rfl))⟩
   choose Z h using c.2.1.exists_conj_of_trace_eq _ (.id ..) (h.2.1.comp N.subtype).hasSemiprimeSpan
     (c.trace_eq h · rfl)
@@ -239,12 +241,12 @@ attribute [local simp] smul_smul map_smul' _root_.zpow_mul scalarFin coe_divStar
 at uniformisers, Q a Hecke polynomial of f. -/
 lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ ℓ}
     [ThePrime ℓ] [PadicIso ℓ] [Algebra E Ω] {f P} {r : GalRep ℓ E n} (hr : Attached P r) (hf : f ∈
-  (stdSpace E n).forms κ) (he : IsEigenform f P) : ∃ θ : AlgHeckeChar E, (∀ σ, θ.1.2.toAdd σ =
+  (stdSpace E n).forms κ) (he : IsEigenform f P) : ∃ θ : AlgIdeleClassChar E, (∀ σ, θ.1.2.toAdd σ =
   (if σ = Φ (.mk σ) then 1 else -1) * (card n * κ.2 (.mk σ) + ∑ i ∈ .range (card n),
   i * κ.1 (.mk σ) i) - (card n).choose 2) ∧ (∀ w (hw : star w ≠ w) x, (Valued.v x.1 = 1 → ∀ {c : ℂ},
   rightRegular ℂ _ _ (atSplit hw (.scalar n x)) f = c • f → θ.1.1 (locIdele w x) = c) ∧
   (Valued.v x.1 = .exp (-1) → ∀ {Q}, HasHeckePolyAt f w hw Q → θ.1.1 (locIdele w x) =
-  (-1) ^ card n * Q.coeff 0)) ∧ ∀ g, (r g).1.det = AlgHeckeChar.avatar θ g := by
+  (-1) ^ card n * Q.coeff 0)) ∧ ∀ g, (r g).1.det = AlgIdeleClassChar.avatar θ g := by
   let z := (scalarFin (E := E) n).comp divStar.1
   choose χ _ e using
     exists_monoidHom_extend (.domRestrict (.fst _ ℂˣ) (Subgroup.mk ⟨⟨{p | rightRegular ℂ _ _ (z p.1)
@@ -261,12 +263,12 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
       ← Complex.conj_mul', mul_div_mul_right, h (principalIdele x) _ (by simp [funext_iff, fun g ↦
               (Subtype.ext (by ext; simp [z, mul_comm, division_def]) : g * z (principalIdele x)
       = stdEmbFin (U.of (by simp) ((x.1 / star x.1) • 1) (by simp)) * g), stdSpace_weightRep_apply,
-              hf.2 _, weylRep, Units.smul_def, schur_smul, @starRingEnd_apply E,
+              hf.2 _, highestWeightRep, Units.smul_def, schur_smul, @starRingEnd_apply E,
               ← prod_mul_distrib, ← zpow_add₀, ← zpow_natCast, ← _root_.zpow_mul]; tauto)]
   · exact (det_eq_sign_charpoly_coeff _).trans (tendsto_nhds_unique
       ((hr.tendsto_charpoly_coeff ..).const_mul _)
-     ((tendsto_mostFrobeniiAt (AlgHeckeChar.avatar _ · |>.1)).congr' (mem_inf_of_left
-      ((AlgHeckeChar.eventually_avatar_frob _).mp (eventually_mostFrobenii he.2 fun y a e ↦ e.trans
+     ((tendsto_mostFrobeniiAt (AlgIdeleClassChar.avatar _ · |>.1)).congr' (mem_inf_of_left
+      ((AlgIdeleClassChar.eventually_avatar_frob _).mp (eventually_mostFrobenii he.2 fun y a e ↦ e.trans
       (by simpa [heckeCoeff] using congr(ιℓ $((H ..).2 (v_uniformizer _) (a y.prime_q).2))))))))
   have h := (Subtype.ext (Units.ext (by simp [z]; simp [atSplit, ← map_inv, locGL, locIdele, ←
     diagonal_one, star_eq_conjTranspose])) : z (locIdele w x) = atSplit hw (.scalar n x)) ▸ h _

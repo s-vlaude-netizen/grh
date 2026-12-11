@@ -19,12 +19,12 @@ set_option backward.isDefEq.respectTransparency false
 variable {C} [Category C] {A} [CommRing A] (g : C ⥤ TestOver A)
 /-- The Kummer short complex T → Hom(ℚ, G_m) → G_m of functors along g, formed by evaluation at
 1 and its kernel T, the Tate module. -/
-abbrev kummerSeq := kerComplex (M := .mk (of <| ℚ →+ (ringOf g ⋙ Gm) ·) fun f ↦ ofHom
+abbrev nthPowerSeq := kerComplex (M := .mk (of <| ℚ →+ (ringOf g ⋙ Gm) ·) fun f ↦ ofHom
     (.compHom ((_ ⋙ Gm).map f).hom)) (G := _ ⋙ Gm) {app _ := ofHom (.eval 1)}
 
 /-- The Tate module of the multiplicative group: the functor sending c to the group of
 homomorphisms χ from ℚ to the units of g(c) with χ(1) = 1. -/
-abbrev tateModule := (kummerSeq g).X₁
+abbrev tateModule := (nthPowerSeq g).X₁
 
 instance : HasFlatValues (tateModule g) :=
   ⟨fun c ↦ have : HasUniqueDiv (ℚ →+ (ringOf g ⋙ Gm).obj c) := ⟨fun n hn t t' h ↦
@@ -37,7 +37,7 @@ variable {ℓ} {A : Type} [CommRing A] {g : C ⥤ TestOver A} [u : InvertsPrime 
 
 /-- For a functor g from C to tests over A, the Kummer sequence 0 → T → Hom(ℚ, G_m) → G_m → 0 of
 functors along g is short exact; T is the Tate module and the last map is evaluation at 1. -/
-lemma shortExact_kummerSeq (g : C ⥤ TestOver A) : (kummerSeq g).ShortExact :=
+lemma shortExact_nthPowerSeq (g : C ⥤ TestOver A) : (nthPowerSeq g).ShortExact :=
   kerComplex_shortExact fun c y ↦
   (@exists_compatible_roots _ _ (g c).2.1 _).imp' (.comp (.mk' _ (by tauto)) ·) fun _ ↦ congrArg _
 
@@ -236,7 +236,7 @@ def projLine.cocycle : Cocycle (freeAb (projLineAlong g)) (ringOf g ⋙ Gm) :=
 /-- The class η in Ext²(ℤ[P¹], T) along g, T the Tate module of G_m: the Yoneda product of the
 class of the cocycle of O(1) and the Kummer class. -/
 @[irreducible] def etaClass : H (freeAb (projLineAlong g)) (tateModule g) 2 :=
-  (projLine.cocycle g).shortExact_extension.extClass.comp (shortExact_kummerSeq _).extClass rfl
+  (projLine.cocycle g).shortExact_extension.extClass.comp (shortExact_nthPowerSeq _).extClass rfl
 
 /-- A chosen family of classes S ⊗ η in Ext²(S ⊗ ℤ[P¹], S ⊗ T), for all S and all functors to
 tests over A, with the compatibilities of `exists_tensor_class`. -/

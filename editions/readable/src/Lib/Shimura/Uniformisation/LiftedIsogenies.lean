@@ -102,7 +102,8 @@ lemma exists_torusModel {τ} {X : ThetaFamily D Z τ} {x : ThetaObject X _} (e :
     ).ker_eq_bot (LinearMap.ext (denseRange_toRealVectors.eq (by simp [*])))))))
   have v y : e.torsionPoint (frameTorsionClass m⁻¹ y) = _ :=
     .trans (by simp [frameCoords, frameTorsionClass]) (Y y)
-  refine ⟨m⁻¹, _, _, ⟨_, Q, B, ⟨ε, gram_inv_of_gram_eq (by simp [*, M])⟩, fun w ↦
+  refine ⟨m⁻¹, _, _, ⟨_, Q, B, ⟨ε, pairingMatrix_inv_of_pairingMatrix_eq (by
+                                                           simp [*, M])⟩, fun w ↦
     Q.eq_symm_apply.1 (Matrix.ext fun j v ↦ _root_.cast ?_ congr(Q.symm $(A w) j v)), h.2.1,
     congr_fun₂ rf, hp⟩, ⟨b, u, χ, θ, h, by simp [*], by simp [e.3, PeriodMap.torsionLift, ← v],
     Submodule.ext ?_⟩, LinearMap.ext (by simp [TorusModel.fullStructure,

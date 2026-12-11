@@ -36,7 +36,7 @@ def Filling.FixesNormAtLeast s x := ∃ A : Finset ((Σ i, S.chosenPlaces i) × 
 /-- The s fixing the given vector d_w at each w in Σ and, unless Σ holds all chosen places above
 q₀, having all leading minors of Z(s_w) nonzero at some chosen w above q₀. -/
 def Filling.fixingSet Sg (d : ∀ _, _) := {s | (∀ w ∈ Sg, s ∈ S.vectorFixer (i := 0) w (d w)) ∧
-    (Sg = Finset.univ ∨ ∃ w, ∀ l, leadingMinor ((S.latMiddle _).frameGram (s 0 w).1) l ≠ 0)}
+    (Sg = Finset.univ ∨ ∃ w, ∀ l, leadingMinor ((S.latMiddle _).framePairingMatrix (s 0 w).1) l ≠ 0)}
 
 variable {R} [CommRing R] {𝔰 : Shape} (T : 𝔰.Form R)
 
@@ -65,7 +65,7 @@ variable (S : Filling E 𝔰) (c : _)
 
 /-- The Gram matrix over E of the form h on V: two dual isotropic blocks of rank ϱ around the
 Gram matrix T of X₀⊕Ez. -/
-abbrev Filling.ratGram := (S.ratMiddle E).splitGram
+abbrev Filling.ratPairingMatrix := (S.ratMiddle E).splitPairingMatrix
 
 /-- The block diagonal matrix diag(T, −T) over E, Gram matrix of the form h⊕−h on two copies of
 X₀⊕Ez. -/

@@ -31,7 +31,7 @@ omit [Fintype n] in
   aᴴ.map toAdele := by aesop
 
 lemma Space.map_J : V.J.map toAdele = V.x⁻¹.1ᴴ * stdForm E s * V.x⁻¹ :=
-  (gram_inv_of_gram_eq V.gram_point).symm
+  (pairingMatrix_inv_of_pairingMatrix_eq V.pairingMatrix_point).symm
 
 /-- The matrix J over E of a space (J, x) is invertible. -/
 @[simp] lemma Space.isUnit_J : IsUnit V.J := isUnit_of_mapMatrix toAdele (by simp [map_J])
@@ -40,7 +40,7 @@ lemma Space.map_J_inv_mul_map_J : V.J⁻¹.map toAdele * V.J.map toAdele = 1 :=
   GeneralLinearGroup.coe_map_inv_mul_map _ V.isUnit_J.unit
 
 lemma Space.map_J_inv : V.J⁻¹.map toAdele = V.x * stdForm E s * V.x.1ᴴ := left_inv_eq_right_inv
-    V.map_J_inv_mul_map_J (by simp [← mul_assoc, mul_eq_one_comm, gram_point])
+    V.map_J_inv_mul_map_J (by simp [← mul_assoc, mul_eq_one_comm, pairingMatrix_point])
 
 /-- The matrix J over E of a space (J, x) is hermitian: Jᴴ = J. -/
 lemma Space.isHermitian_J : V.J.IsHermitian := map_injective toAdele.injective (by

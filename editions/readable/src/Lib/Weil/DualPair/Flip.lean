@@ -54,7 +54,7 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
 /-- The opposite space of V = (J, x): matrix −J, opposite signs, point x scaled by the idele (1,
 c̄ᾱ/α), c the fixed finite idele with c̄c = −1. -/
 @[simps -isSimp] def flipSpace : Space E _ (-t) := ⟨-V.J, .scalar _
-  (star (flipIdele Weil.normNegOne 1)) * V.x, by simp [Matrix.map_neg, V.gram_point, stdForm,
+  (star (flipIdele Weil.normNegOne 1)) * V.x, by simp [Matrix.map_neg, V.pairingMatrix_point, stdForm,
             ← smul_eq_diagonal_mul, ← diagonal_smul]; grind [star_normNegOne_mul_self, star_mul,
   star_one, α.mul_inv]⟩
 

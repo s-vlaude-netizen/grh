@@ -53,12 +53,12 @@ omit [Nonempty n] in
 /-- Let l = 2λ have gap 500n³ + A, and w be integrable on U(diag ε) with ∫_K conj(m_Λ(k)) w(k⁻¹g)
 dk = c_Λ w(g) for all g, c_Λ = ∫_K |m_Λ|². Then ∫ w(g)ψ_λ(xga) dg = ψ_λ(x) ∫ w(g)ψ_λ(ga) dg. -/
 lemma integral_mul_dsCoeff_translate {w} (i : Integrable w) (hw : ∀ g, ∫ k, conj (weightMinors
-  l.lowestKType k) * w (k.1⁻¹ * g) ∂haarK ε = l.lowestKType.kTypeNormSq * w g) x a : ∫ g,
+  l.lowestKType k) * w (k.1⁻¹ * g) ∂invariantMeasureK ε = l.lowestKType.kTypeNormSq * w g) x a : ∫ g,
   w g * l.dsCoeff (x * g * a :) = l.dsCoeff x * ∫ g, w g * l.dsCoeff (g * a :) :=
   by simpa [hw, mul_left_comm (w _), by simpa using fun g ↦
   integral_conj_weightMinors_mul_dsCoeff hg x (g * a) hg.isKDominant_lowestKType] using
   (_root_.integral_conv (k := (conj <| weightMinors l.lowestKType ·)) (ν :=
-  haarK ε) (↑) integrable_of_compactSpace i
+  invariantMeasureK ε) (↑) integrable_of_compactSpace i
   (.of ⟨_, (norm_dsCoeff_le_one hg <| x * · * a)⟩)).symm.elim (·.symm.trans)
 
 /-- For n ≥ 1 and l = 2λ of gap 500n³ + A, every element of D_λ = U(𝔤)ψ_λ has the form g ↦ ∫

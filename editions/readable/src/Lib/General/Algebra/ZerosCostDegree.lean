@@ -187,20 +187,20 @@ variable (n) [Fintype m] (z : Matrix m σ R) {R'} [CommRing R'] [Fintype σ]
 
 /-- For an array y over R, the polynomial x ↦ f(yᵀx), taken blockwise with the first |n_τ|
 columns of y, f the product of leading minors `highestPoly`. -/
-def weylKernel := rowSubst (fun τ ↦ of fun i ↦ (y ⟨⟨τ, ·⟩, i.1⟩)) (highestPoly R κ (rankAt n))
+def highestWeightRepKernel := rowSubst (fun τ ↦ of fun i ↦ (y ⟨⟨τ, ·⟩, i.1⟩)) (highestPoly R κ (rankAt n))
 
 /-- The Gram matrix: the integer matrix G of coefficients of the kernel f(yᵀx) in the
 minor-product basis, so that the kernel is Σ G_ij b_i(x) b_j(y). -/
-def weylGram := of (invFun (PolyRep.nablaCombination (R := ℤ) κ) ∘ invFun
-  (PolyRep.nablaCombination κ) (weylKernel n κ X))
+def highestWeightRepPairingMatrix := of (invFun (PolyRep.nablaCombination (R := ℤ) κ) ∘ invFun
+  (PolyRep.nablaCombination κ) (highestWeightRepKernel n κ X))
 
 /-- The linear map from coordinate vectors ξ to polynomials sending ξ to Σ_i (Gξ)_i b_i, with G
 the Gram matrix and b_i the basis minor products. -/
-def toPoly := PolyRep.nablaCombination κ ∘ₗ ((weylGram n κ).map (@Int.cast R _)).mulVecLin
+def toPoly := PolyRep.nablaCombination κ ∘ₗ ((highestWeightRepPairingMatrix n κ).map (@Int.cast R _)).mulVecLin
 
 /-- For an array y over R, the vector whose i-th entry is the value b_i(y) of the basis minor
 product at y. -/
-def weylEval := (nablaBasis R n κ i).eval y
+def highestWeightRepEval := (nablaBasis R n κ i).eval y
 
 /-- For an m×σ matrix z over R, the R-algebra map from polynomials in variables indexed by σ to
 those indexed by m sending X_b to ∑_t z_{tb} X_t. -/
@@ -213,9 +213,9 @@ lemma fockPairing_linSubst f : ∀ g, fockPairing R f (linSubst z g) = fockPairi
 
 variable {n} (a : ℕ) (ψ : R →+* R') (A B : Matrix σ σ R)
 
-/-- The integer Gram matrix `weylGram` of Weyl's lattice for the ranks n and column counts κ,
+/-- The integer Gram matrix `highestWeightRepPairingMatrix` of Weyl's lattice for the ranks n and column counts κ,
 with its entries mapped to the ring R. -/
-abbrev weylGramOver {κ} := (weylGram n κ).map (@Int.cast R _)
+abbrev highestWeightRepPairingMatrixOver {κ} := (highestWeightRepPairingMatrix n κ).map (@Int.cast R _)
 
 variable (σ) in abbrev Monomials := ↥((@univ σ _).finsuppAntidiag a)
 

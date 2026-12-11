@@ -97,7 +97,7 @@ end
 
 open Matrix Sgn
 
-attribute [local simp] Prod.ext_iff Space.gram_point funext_iff mem_U signMatrix stdForm
+attribute [local simp] Prod.ext_iff Space.pairingMatrix_point funext_iff mem_U signMatrix stdForm
 
 section
 
@@ -162,7 +162,7 @@ def G.neg : G E s ≃* G E (-s) := .prodCongr
 omit [NumberField.IsCMField E] [Fintype m] [Fintype n] in
 lemma stdForm_sum : fromBlocks (stdForm E s) 0 0 (stdForm E t) = stdForm E (s ⊕ᵥ t) := by simp
 
-lemma gram_mkAdelicGL {E : Type*} [Field E] [CMType E]
+lemma pairingMatrix_mkAdelicGL {E : Type*} [Field E] [CMType E]
     {J a b} (ha : ∀ w, (a w).1ᴴ * map J (Φ w) * (a w).1 = signMatrix s)
     (hb : b.1ᴴ * J.map (↑) * b.1 = 1) : (mkAdelicGL (a, b)).1ᴴ * J.map toAdele * (mkAdelicGL (a,
   b)).1 = stdForm E s := by apply matrix_ext_𝔸 <;> simpa [↓Matrix.map_mul]
@@ -222,6 +222,6 @@ def neg : Space E n (-s) := ⟨-V.J, normNegOneIdele E • V.x, by
     ← diagonal_smul]; grind [star_normNegOne_mul_self]⟩
 
 /-- For a space (J, x) and g in G, the space (J, xg): the same matrix with the point moved by g. -/
-def move (g : G E s) : Space E n s := ⟨_, _, gram_mul_of_gram_eq V.3 g.toUnitary.2⟩
+def move (g : G E s) : Space E n s := ⟨_, _, pairingMatrix_mul_of_pairingMatrix_eq V.3 g.toUnitary.2⟩
 
 attribute [simps J] signedSpace sum reindex neg move

@@ -40,12 +40,12 @@ lemma isCompact_setOf_le_ideleAbs_det {M} (hM : IsCompact M) {c} (hc : 0 < c) :
 
 attribute [local simp ←] Matrix.map_mul map_inv map_zpow
 
-lemma exists_compact_gram_entry {M K} (hM : IsCompact M) (hK : IsCompact K) : ∃ B, IsCompact B ∧
+lemma exists_compact_pairingMatrix_entry {M K} (hM : IsCompact M) (hK : IsCompact K) : ∃ B, IsCompact B ∧
   ∀ {J : Matrix n n E} {y x Y}, y.1ᴴ * J.map toAdele * y.1 ∈ K → Y ∈ profileBases M x y → ∀ i j,
   (twoAtInfinity E ^ (-(x i + x j))).1 * (Y.1ᴴ * J * Y) i j ∈ B :=
   ⟨_, isCompact_iUnion fun p ↦ (hM.prod hK).image_auto fun (A, B) ↦ (A.1ᴴ * B * A) p.1 p.2,
-  fun h u i j ↦ ⟨_, ⟨(i, j), rfl⟩, (_, _), ⟨u, h⟩, by ext <;> simp [↓gram_mul_of_gram_eq
-  (gram_mul_of_gram_eq (gram_inv_of_gram_eq rfl) _), dyadicDiag, twoAtInfinity, field, zpow_add₀]⟩⟩
+  fun h u i j ↦ ⟨_, ⟨(i, j), rfl⟩, (_, _), ⟨u, h⟩, by ext <;> simp [↓pairingMatrix_mul_of_pairingMatrix_eq
+  (pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_inv_of_pairingMatrix_eq rfl) _), dyadicDiag, twoAtInfinity, field, zpow_add₀]⟩⟩
 
 variable (E n) in
 /-- There are a compact M ⊂ GL_n(𝔸) and c such that each y in GL_n(𝔸) has integers x_j, with
@@ -63,13 +63,13 @@ lemma exists_isCompact_profileBases : ∃ M c, IsCompact M ∧ ∀ y : GL n (�
 /-- For compact K ⊂ GL_n(𝔸) there are finite F, compact C: if y*Jy ∈ K, some Y ∈ GL_n(E), d ∈
 E^n have (Y*JY)_{ij} = 0 when d_i, d_j ≠ 1, ((W⁻¹y)_f, y⁻¹Z) ∈ C, (d, Z*JZ) ∈ F, for W =
 (Y*J)⁻¹, Z = W·diag d. -/
-lemma exists_finite_gram {K} (hK : IsCompact K) : ∃ F C, Set.Finite F ∧ IsCompact C ∧ ∀ J y,
+lemma exists_finite_pairingMatrix {K} (hK : IsCompact K) : ∃ F C, Set.Finite F ∧ IsCompact C ∧ ∀ J y,
   star y * J.map toAdele * y ∈ K → ∃ (Y : GL n E) (d : n → E), let W := (star Y * J)⁻¹
   let Z := W.1 * diagonal d
   (∀ i j : {i // d i ≠ 1}, (Y.1ᴴ * J * Y.1) i j = 0) ∧ ((W⁻¹.map toAdele * y).map (.snd ..),
   y⁻¹.1 * Z.map toAdele) ∈ C ∧ (d, Zᴴ * J * Z) ∈ F := by
   choose M _ hM x Y hY _ using exists_isCompact_profileBases E n
-  choose _ hB t using exists_compact_gram_entry hM (hK.image_auto val)
+  choose _ hB t using exists_compact_pairingMatrix_entry hM (hK.image_auto val)
   choose d hd using exists_eq_zero_of_zpow_mul_mem hB
   have : Continuous (.snd .. : 𝔸 E →+* _) := continuous_snd
   have hC := (((hM.image_auto star).mul hK).prod (isCompact_closedBall_prod_integral (E := E)

@@ -9,11 +9,11 @@ spanning by nearly invariant vectors. -/
 open Algebra Algebra.TensorProduct Module _root_.TensorProduct FaithfulSMul Finset LinearMap Matrix
   MulSemiringAction Pointwise Submodule algebraMap Lift.Chart
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 attribute [-instance] Bialgebra.toAlgebra NormedAlgebra.toAlgebra NormedSpace.toModule
 
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {L : JumpLattice O}
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} {L : JumpLattice O}
 
 lemma exists_functional_extend (f : _ →ₗ[ℤ_[p]] BdR) : ∃ μ :
     L.Functional, ∀ t, μ (.mk 1 t) = f t := (exists_extend_of_notMem (p := ⊥) 0 (@NeZero.one _ _ (by

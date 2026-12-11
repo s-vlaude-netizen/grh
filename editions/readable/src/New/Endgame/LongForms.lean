@@ -44,7 +44,7 @@ lemma Data.heightLe_volume_rows {θ} (o : D.IsFitFamily θ) :
     (D.goodProjTranslate 1)).trans (by simp [range_smul, NeZero.ne, Module.End.one_eq_id]; rfl))
   choose ψ hψ ez using ψ
   -- size and completion; the matrices of the index, extended by the scalar of the auxiliary forms
-  refine (one_determinant D.Θ (by simp) J (by simpa) (fun _ ↦ norm_map_det_gram_le fun σ ↦
+  refine (one_determinant D.Θ (by simp) J (by simpa) (fun _ ↦ norm_map_det_pairingMatrix_le fun σ ↦
     Sum.comp_elim .. ▸ covolumeSq_elim_le (ez · ▸ normSqAt_goodProjTranslate_le ((hψ _).2 σ))
     (hV σ)) (by simp) (hγ θ o) he (fun _ j ↦ (integralForms ⟨j⟩).carrier) k (fun ι j _ a _ b ↦ ?_)
     fun ι j ↦ (I _ ⟨j⟩ _ (o.1 ι)).imp' ((algebraMap ..).mapMatrix · |>.fromBlocks 0 0 ((γ (θ ι) /

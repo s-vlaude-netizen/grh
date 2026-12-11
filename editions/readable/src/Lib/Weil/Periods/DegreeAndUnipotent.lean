@@ -19,7 +19,7 @@ abbrev gradedBlocks A B := (fromBlocks (α := R) A 0 0 B).submatrix e'.symm e.sy
 
 /-- The Gram matrix of X plus a string of length s: identity on X; string vectors a, b with a +
 b = s − 1 pair to 1, or to −N if a = b. -/
-def gradedGram (N : R) := gradedBlocks e e 1 (of fun a b ↦ ite (a = b.rev) (ite (a = b) (-N) 1) 0)
+def gradedPairingMatrix (N : R) := gradedBlocks e e 1 (of fun a b ↦ ite (a = b.rev) (ite (a = b) (-N) 1) 0)
 
 attribute [simp] stdForm_one
 
@@ -28,10 +28,10 @@ element of U(J)(𝔸). -/
 def Space.ratCoordMatrix : G E ε →* Matrix ι ι (𝔸 E) := by use! (V.toRatCoords ·) <;> simp
 
 /-- A presentation of V as X plus a string of length s: an indexing of its basis with Gram
-matrix `gradedGram`, N = N̄ ≠ 0, and a constant c = c̄ ≠ 0 in E. -/
+matrix `gradedPairingMatrix`, N = N̄ ≠ 0, and a constant c = c̄ ≠ 0 in E. -/
 structure Grading N X s where
   indexEquiv : X ⊕ Fin s ≃ ι
-  gram_eq : V.J = gradedGram indexEquiv N
+  pairingMatrix_eq : V.J = gradedPairingMatrix indexEquiv N
   N_spec : N ≠ 0 ∧ star N = N
   c : {c : E // c ≠ 0 ∧ star c = c}
 

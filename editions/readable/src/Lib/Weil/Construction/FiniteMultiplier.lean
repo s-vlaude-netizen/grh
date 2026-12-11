@@ -159,7 +159,7 @@ lemma latticeMeasure_inter_eq_glMultiplier : (latticeMeasure E ι).real
     ⟨fun e i ↦ (saturatingElem g).2.inv_mul_mem (replicateCol ι x) True (by aesop) i i, fun e ↦ by
     simpa using! (saturatingElem g).2.symm.imp (IsIntMatrix.mulVec ·.1 e) (IsIntMatrix.mulVec · e)⟩,
     ← Measure.map_apply
-    (by fun_prop) isOpen_stdLattice.measurableSet, map_mulVec_haar_finAdele, glMultiplier]
+    (by fun_prop) isOpen_stdLattice.measurableSet, map_mulVec_invariantMeasure_finAdele, glMultiplier]
   simp [chiFin, finIdeleAbs]
 
 variable (g : Gf E ι)

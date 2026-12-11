@@ -40,13 +40,13 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : 
   algebraize [Ω.fieldEmb L]
   obtain ⟨χ, _⟩ := exists_char_of_isCyclic (K := K) (isQuadraticExtension L).isCyclic
   have v {P} := by simpa [pair_complexConj_eq_univ] using (forall_mem_insert 1 {complexConj L} P).2
-  let f := (abelianLift χ).comp (artinMap _)
+  let f := (abelianLift χ).comp (reciprocityMap _)
   let J := Units.map (finAdeleIncl K L).1
   have N {x z} : J (principalIdele x * z.map (adeleNorm ..)) = principalIdele (x.map K.subtype) *
       (z * star z) := by aesop
   have S b : f (principalIdele b) = 1 ↔ 0 < ∏ w, Φ w b.1.1 :=
     ((RingHom.equivRatAlgHom ..).bijective.comp bijective_cmType_restrict).prod_comp
-    (· b.1) ▸ by simp [char_artinMap_principalIdele_eq_one_iff fun c h e ↦
+    (· b.1) ▸ by simp [char_reciprocityMap_principalIdele_eq_one_iff fun c h e ↦
     h.false_of_isTotallyComplex (c := (⟨c, e⟩ : ker χ)), f, lt_def, ← norm_eq_prod_embeddings]
   have A b {s : InfinitePlace L → ℤˣ} (hs : univ.prod s = 1) : ∃ x y, (b = 1 → ∀ φ,
       0 < s (mk φ) * φ x.1) ∧ b = principalIdele x * .map (adeleNorm K L) y := by
@@ -57,8 +57,9 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : 
       trace_maximalReal_eq_add_star, ← (RingHom.congr_fun ‹_› y), lt_def, field] using hy _
     lift trace K L y to Kˣ using .mk0 _ (by simp [·] at ha) with a
     have ⟨x, z, c⟩ :=
-      (char_artinMap_eq_one_iff χ (b / principalIdele a)).1 ((f.ker.mul_mem_iff_of_index_two
-      ((isQuadraticExtension L).2 ▸ index_ker_char_artinMap ..)).2 ∘ by unfold r; split <;> simp <;>
+      (char_reciprocityMap_eq_one_iff χ (b / principalIdele a)).1 ((f.ker.mul_mem_iff_of_index_two
+      ((isQuadraticExtension L).2 ▸ index_ker_char_reciprocityMap ..)).2 ∘ by
+                                                                        unfold r; split <;> simp <;>
       norm_cast <;> simp_all [asymm] <| univ.prod_pos fun w _ ↦ ha (Φ w))
     use a * x, z, fun m φ ↦ by simpa [r, m, field] using mul_pos (ha φ) (zero_lt_real.2 (c.1
       (complexEmbedding_isReal (φ.domRestrict K)).embedding)), by simp [mul_assoc, ← c.2]
@@ -69,10 +70,10 @@ lemma exists_eq_principalIdele_mul_norm : (∀ {t}, star t.1 = ↑t → ∀ s : 
     (S (mk0 ⟨_, mem_maximalRealSubfield_iff_star_eq.2 c⟩ (by simp [Subtype.ext_iff]))).1 (by
     simpa [f] using congrArg f (I (N.trans (by exact ext congr(↑$e))))), fun w c ↦
     by_contra fun k ↦ ((FinPlace.isPlaceOver_placeOver _).split_completely
-    (((FinPlace.isPlaceOver_placeOver _).artinAt_trivial_iff_decompGroup_le χ).1 fun x ↦
+    (((FinPlace.isPlaceOver_placeOver _).reciprocityAt_trivial_iff_decompGroup_le χ).1 fun x ↦
     (A (locIdele _ x) prod_const_one).elim fun a ⟨y, d⟩ ↦ ?_) w rfl).2 _ (complexConj_ne_one L) c⟩
   rcases upsilon_atUnif_mul_star w,
     (upsilon_eq_atUnif_zpow w (x := (a.map K.subtype).map toAdele.1 * (finIdeleIncl y * star
     (finIdeleIncl y))) fun u e ↦ by erw [← congr($(N).1 u), ← d.2, adeleMap_apply _ rfl,
     locIdele_of_ne (exists_gal_comap_eq ·.symm |>.elim (v e.symm (by bound)))]; simp).symm
-  simp_all [f, upsilon_toAdele, υ_star, field, prod_pos, prod_ne_zero_iff, ← artinMap_locIdele]
+  simp_all [f, upsilon_toAdele, υ_star, field, prod_pos, prod_ne_zero_iff, ← reciprocityMap_locIdele]

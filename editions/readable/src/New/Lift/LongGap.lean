@@ -17,18 +17,18 @@ Gap step: an explicit power kills cup products absent small negative weights. Lo
 point from one coefficient of the E-expansion. -/
 noncomputable section
 open Algebra Finset IsDiscreteValuationRing LinearMap Module Polynomial Submodule Lift.Pairing
-  Lift.KummerChart.JumpLattice
+  Lift.RootTowerChart.JumpLattice
 /-- The lattice datum O(1), on which Γ acts through the cyclotomic character, with jump set {−1}
-at every letter (`Lift.KummerChart.Letter`, a unit of the field with p^f elements). -/
-abbrev Lift.KummerChart.tateLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k :
-  KummerChart Γ} O :
+at every letter (`Lift.RootTowerChart.Letter`, a unit of the field with p^f elements). -/
+abbrev Lift.RootTowerChart.cyclotomicLattice {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k :
+  RootTowerChart Γ} O :
   JumpLattice O := ⟨⟨O, actionRep O O χ⟩, fun _ ↦ {-1}, _, .of_cyclotomic_pow 1 (by simp), by simp⟩
 
-namespace Lift.KummerChart.PairingSide
+namespace Lift.RootTowerChart.PairingSide
 
 attribute [-simp] Equiv.Perm.coe_inv map_mul map_one smul_right_inj
 
-variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {S S' :
+variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} {S S' :
   PairingSide O} {c : S.C} {i : Letter} (S : PairingSide O) (i : Letter) (S' : PairingSide O) (c' :
   S.C) (i' : Letter) (e : ℕ) (o₁ o' : ℕ → ℤ → ℤ)
 
@@ -36,36 +36,36 @@ lemma stepBack_zero (i : Letter) : i.stepBack 0 = i := rfl
 
 /-- The inclusion of Y into the extension of C by Y, as an equivariant map of lattice data. -/
 abbrev inclKer : S.Hom S.extLattice := ⟨.inl .., by aesop (add simp extensionRep)⟩
-/-- The Z_p-linear map from `Lift.KummerChart.JumpLattice.kisinLoc` of the extension of C by Y to
+/-- The Z_p-linear map from `Lift.RootTowerChart.JumpLattice.kisinLoc` of the extension of C by Y to
 W(C^♭) ⊗ C induced by the projection onto C. -/
 abbrev projTrivLoc :=
   S.projTriv.wittMap.restrictScalars ℤ_[p] ∘ₗ S.extLattice.kisinLoc.subtype.restrictScalars _
-/-- The Z_p-module of x in 𝒩 (`Lift.KummerChart.JumpLattice.kisinLoc`) of the extension that lie
-over a constant at i and are deep for o: gx − x ∈ `Lift.KummerChart.JumpLattice.withExponents` i o
+/-- The Z_p-module of x in 𝒩 (`Lift.RootTowerChart.JumpLattice.kisinLoc`) of the extension that lie
+over a constant at i and are deep for o: gx − x ∈ `Lift.RootTowerChart.JumpLattice.withExponents` i o
 for g in Γ'. -/
 def deepElements o := (S.constantAt i).range.comap S.projTrivLoc ⊓ (invariantsMod
   (S.extLattice.withExponents i o)).comap (S.extLattice.kisinLoc.subtype.restrictScalars _)
 /-- The A_inf-submodule of elements of W(C^♭) ⊗ Ỹ, Ỹ the extension of S, with exponents o at the
-letter i (`Lift.KummerChart.JumpLattice.withExponents`) that map to 0 in W(C^♭) ⊗ C. -/
+letter i (`Lift.RootTowerChart.JumpLattice.withExponents`) that map to 0 in W(C^♭) ⊗ C. -/
 def kerWithExponents o :=
   S.extLattice.withExponents i o ⊓ (S.projTriv.wittMap.restrictScalars _).ker
 
 /-- The additive endomorphism A of 𝒩 has cost e: for all i, o and x in
-`Lift.KummerChart.PairingSide.deepElements` i o, Ax − p^e x lies in
-`Lift.KummerChart.PairingSide.kerWithExponents` i o. -/
+`Lift.RootTowerChart.PairingSide.deepElements` i o, Ax − p^e x lies in
+`Lift.RootTowerChart.PairingSide.kerWithExponents` i o. -/
 def Reaches (e : ℕ) (A : S.extLattice.kisinLoc →+ S.extLattice.kisinLoc) := ∀ ⦃i o x⦄,
   x ∈ S.deepElements i o → A x - p ^ e • x ∈ locKisinPart (S.kerWithExponents i o)
 
 /-- The type of pairings (`Lift.Pairing`) between the lattices Y and Y' of the sides S and S'. -/
 abbrev SidePairing := Pairing S.toGalLattice S'.toGalLattice
 
-/-- x lies in `Lift.KummerChart.JumpLattice.kisinLoc` of the extension, maps to p^e times the
+/-- x lies in `Lift.RootTowerChart.JumpLattice.kisinLoc` of the extension, maps to p^e times the
 letter-i part of 1⊗c, has exponents o, and all gx − x (g ∈ Γ') have exponents o'. -/
 def pointsOver := {x ∈ S.extLattice.kisinLoc | S.projTriv.wittMap x = p ^ e • S.constantAt i' c' ∧
   x ∈ S.extLattice.withExponents i' o₁ ∧ x ∈ invariantsMod (S.extLattice.withExponents i' o')}
 
 /-- Condition on S at letter i: a point over p^e c, exponents o(i), depth d, with z + d +
-min(−v, o') > 0 on all lines; a cut σ^{−r}i; if Q, o(i) ≥ `Lift.KummerChart.stdExponent` l and φ^r z
+min(−v, o') > 0 on all lines; a cut σ^{−r}i; if Q, o(i) ≥ `Lift.RootTowerChart.stdExponent` l and φ^r z
 + d + min(o', φ^l o') > 0. -/
 def HasDeepPoint (cut : _ → Prop) l (o o' z : _ → ℕ → ℤ → ℤ) (Q : Prop) := ∃ d r,
     (S.pointsOver c' i' e (o i') d).Nonempty ∧ cut (i'.stepBack r) ∧ ∀ a, ∀ u ∈ S.U (i'.stepBack a),
@@ -142,7 +142,7 @@ lemma exists_inclKer_eq_of_projTriv_eq_zero (hw : w ∈ S.kerWithExponents i o) 
     ← phi_pow_smul_mem_letterPart_iff, *] using hw.1.2 a u hu ν ⟨e,
     (f <| letterProj_mk_mem_ainfLattice ·)⟩
 
-/-- If p^κ E^s kills the cokernel at the letter i (`Lift.KummerChart.PairingSide.KillsCokernel`),
+/-- If p^κ E^s kills the cokernel at the letter i (`Lift.RootTowerChart.PairingSide.KillsCokernel`),
 then for each c in C there is a point over p^κ c whose exponents and depth are −u − s at E and −u at
 φ^a E, a ≥ 1. -/
 lemma pointsOver_nonempty_of_killsCokernel (hK : S.KillsCokernel i κ s) c : (S.pointsOver c i κ
@@ -187,7 +187,7 @@ lemma exists_reaches_deep : ∃ A, S.Reaches (∑ q ∈ I, cost q.1 q.2) A ∧ �
 
 include hx in
 /-- A point over p^e c with exponents o₁ and depth o gives a point over p^{e'} c of depth o'
-with exponents `Lift.KummerChart.JumpLattice.improvedExponent`, if I contains all steps from o to o'
+with exponents `Lift.RootTowerChart.JumpLattice.improvedExponent`, if I contains all steps from o to o'
 and e' ≥ e + the total cost of I. -/
 lemma pointsOver_nonempty_of_costs (H : ∀ a, ∀ u ∈ S.U (i.stepBack a), ∀ n, o a u ≤ n → n < o' a u →
   ⟨a, n⟩ ∈ I) (he : e + ∑ n ∈ I, cost n.1 n.2 ≤ e') :
@@ -224,7 +224,7 @@ lemma phi_pow_smul_mem_pointsOver (hw : w ∈ S.pointsOver c (i.stepBack l) e o 
 lemma wittPairing_constantAt_and_thirdPairing
   i : letI B := JumpLattice.wittPairing (C := S.kerLattice) (.lsmul O _); (∀ w,
     B (P.thirdSide.constantAt i 1) w = S.letterProj i w) ∧ ∀ n w y, DiagTensor.map (mkQ _ ∘ₗ P.toZp)
-    (JumpLattice.wittPairing (C := tateLattice O) P.thirdPairing n (JumpLattice.wittPairing (C :=
+    (JumpLattice.wittPairing (C := cyclotomicLattice O) P.thirdPairing n (JumpLattice.wittPairing (C :=
     S.tensorLattice S') (TensorProduct.mk ..) w y)) = P.wittPairing (B ((projTriv _).wittMap n) w)
     y := ⟨diagTensor_induction (by simp [constantAt, wittPairing_letterProj_left]),
   diagTensor_induction fun _ _ ↦ diagTensor_induction fun _ _ ↦ diagTensor_induction
@@ -242,7 +242,7 @@ lemma SidePairing.isSafe_of_exponents : IsSafe P κ (zTauUnit • w) y ∧
     hK.imp phi_pow_smul_mem_pointsOver (· <| · - l), exists_inclKer_eq_of_projTriv_eq_zero hy
   refine (by simpa [smul_comm _ k.zTauUnit, mem_letterPart_iff_letterProj.1 a.1.2,
     wittPairing_constantAt_and_thirdPairing i, N, IsSafe, smul_smul, -nsmul_eq_mul]
-    using! ·) (mem_span.1 ((tateLattice O).tau_pow_smul_mem_ainfLattice_of_chi 1 ((S.tensorLattice
+    using! ·) (mem_span.1 ((cyclotomicLattice O).tau_pow_smul_mem_ainfLattice_of_chi 1 ((S.tensorLattice
     S').wittPairing_mem_withExponents P.thirdPairing_equivariant M.1 (wittPairing_mem_withExponents
     (b := TensorProduct.mk ..) (c'' := fun a v ↦ 1 - frobExponent l 0 o₂ a (-v - 1)) (by simp) a
     b ?_) ?_)) (comap (k.z.1 • (DiagTensor.map (mkQ _ ∘ₗ P.toZp)).restrictScalars _)
@@ -254,7 +254,7 @@ lemma SidePairing.isSafe_of_exponents : IsSafe P κ (zTauUnit • w) y ∧
     obtain _ := @A a (-v - 1), @A a u; grind
 
 include hK hx hy H in
-/-- Under the hypotheses of `Lift.KummerChart.PairingSide.SidePairing.isSafe_of_exponents` on the
+/-- Under the hypotheses of `Lift.RootTowerChart.PairingSide.SidePairing.isSafe_of_exponents` on the
 point of the third side, on y and on o, o': if x is a point of S at i with all gx − x of exponents
 o, then (gx − x, gy) is safe for κ, for every g in Γ'. -/
 lemma SidePairing.isSafe_smul_sub : P.IsSafe κ (g • x - x) (g • y) := by simpa using
@@ -308,7 +308,7 @@ variable (h : S.SidePairing S') {a κ η H W : ℕ} {b : Letter → ℕ} {ε : L
 
 /-- If p divides no nonzero integer within n of 0, ±b, and all steps from depth o to hi occur at
 E in this range, a point over p^κ c with exponents lo gives one over p^{κ+(8n+4)d} c of
-depth hi, exponents `Lift.KummerChart.JumpLattice.improvedExponent`. -/
+depth hi, exponents `Lift.RootTowerChart.JumpLattice.improvedExponent`. -/
 lemma pointsOver_nonempty_of_noMultipleNear {lo o n b} (hx : (S.pointsOver c i κ lo o).Nonempty)
   (hs : NoMultipleNear p n b) hi (H : ∀ a, ∀ u ∈ S.U (i.stepBack a), ∀ y, o a u ≤ y → y < hi a u →
   a = 0 ∧ y ∈ twoWindows n b ∪ twoWindows n (-b)) : (S.pointsOver c i (κ + (8 * n + 4) *
@@ -344,9 +344,9 @@ lemma SidePairing.scaledCupBounds_of_killsCokernel (hK : ∀ i, h.thirdSide.Kill
   all_goals clear * - t hU; rintro ⟨⟩ <;> simp +zetaDelta [Antitone, ← Units.val_eq_one,
     raisedAtE] <;> intros <;> and_intros <;> grind
 
-end Lift.KummerChart.PairingSide
+end Lift.RootTowerChart.PairingSide
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule
 
@@ -359,7 +359,7 @@ o_b(v) for jumps v < u, any fn+1 elements of 𝒩 with exponents o have a ℤ_p-
 coefficient 1, in the sum of the `locKisinPart`s of `withExponents` l (o + 1 at E) and of
 `withExponents` l (`raiseExponent` o b u). -/
 lemma exists_comb_of_jumpMultiplicity_le {p} [ThePrime p] [Γ : GroupOverGp p] {k :
-  KummerChart Γ} {O} {L : JumpLattice O} o (hk : IsUnramified) {i u n} (hn :
+  RootTowerChart Γ} {O} {L : JumpLattice O} o (hk : IsUnramified) {i u n} (hn :
   L.jumpMultiplicity i u ≤ n) b l (f : .stepBack l b = i) (ho : ∀ v ∈ L.U i, v < u → o b u < o b v)
   (x : Fin (k.f * n + 1) → kisinLoc) (X : ∀ j, ↑(x j) ∈ L.withExponents l o) : ∃ᵉ (c :
   _ → ℤ_[p]) (j), c j = 1 ∧ ∑ j, c j • x j ∈ locKisinPart (L.withExponents l fun a v ↦
@@ -398,19 +398,19 @@ lemma exists_comb_of_jumpMultiplicity_le {p} [ThePrime p] [Γ : GroupOverGp p] {
     A l i • t (s i) m).2 (by simpa [smul_def', ← z.coord_apply,
     mul_comm, *] using! congr($(z.sum_repr ⟨_, Pi.single m 1, rfl⟩).1 l).symm)) (subset_span rfl)
 
-end Lift.KummerChart.JumpLattice
+end Lift.RootTowerChart.JumpLattice
 
-namespace Lift.KummerChart
+namespace Lift.RootTowerChart
 
 attribute [-instance] LieRinehartAlgebra.toIsScalarTower
 
-variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {L : JumpLattice O} {x :
+variable {p : ℕ} [ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} {L : JumpLattice O} {x :
   L.Ambient} {l A : ℕ} {i : Letter} {o : ℤ → ℤ} {S : PairingSide O} (hl : 0 < l) (l : ℕ)
 
 /-- The system of exponents obtained from the standard one of level l (0 for a < l, −u for a ≥
 l) by adding o(u) at the point a = 0. -/
 abbrev JumpLattice.shiftedStd (o : ℤ → ℤ) a u := stdExponent l a u + ite (0 = a) (o u) 0
-/-- The Z_p-module of x in `Lift.KummerChart.JumpLattice.locLetterPart` l i such that every gx − x,
+/-- The Z_p-module of x in `Lift.RootTowerChart.JumpLattice.locLetterPart` l i such that every gx − x,
 g in Γ', has at i the standard exponents of level l raised by A at E. -/
 def JumpLattice.constantsModE (A : ℕ) i := (L.locLetterPart l
   i).restrictScalars ℤ_[p] ⊓ invariantsMod (withExponents i (shiftedStd l fun _ ↦ A))
@@ -418,8 +418,8 @@ def JumpLattice.constantsModE (A : ℕ) i := (L.locLetterPart l
 open algebraMap
 
 /-- Let l > 0, s = w(s) + E·t(s) on S, w(s) ∈ Λ. Let v_a, c lie in Cs, the x in 𝒩 at i with
-exponents `Lift.KummerChart.stdExponent` l and all gx − x of exponents sd l A
-(`Lift.KummerChart.JumpLattice.shiftedStd`). If ∑ s_a v_a − f(E)c has exponents sd l o, o ≤ A, then
+exponents `Lift.RootTowerChart.stdExponent` l and all gx − x of exponents sd l A
+(`Lift.RootTowerChart.JumpLattice.shiftedStd`). If ∑ s_a v_a − f(E)c has exponents sd l o, o ≤ A, then
 ∑ w(tⁿs_a)v_a − f_n c lies in Cs, with exponents sd l o', o'(u) = A if o(u) > n, else 0. -/
 lemma JumpLattice.coeff_mem_constantsModE {l A : ℕ} {i : Letter} {o : ℤ → ℤ} (hl : 0 < l) {w : _ →
   WittFq k.f} {t} (e : ∀ s, s - w s = k.E * t s) {m} {v : Fin m → _} (hv : ∀ a,

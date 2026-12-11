@@ -48,4 +48,4 @@ instance : Fintype (@RowBlockIndex d t i) := i.rec ‹_› fun _ ↦ PUnit.finty
 /-- Family of block representations of Gal(Ω/E) over O: T for the distinguished block and the
 character cyc^{-e} for the block e<t. -/
 def blockRep : ∀ i, Gal(Ω/E) →* Matrix (@RowBlockIndex d t i) (RowBlockIndex d i) O
-  | none => T | .some e => tateTwist ℓ E _ e
+  | none => T | .some e => cyclotomicTwist ℓ E _ e

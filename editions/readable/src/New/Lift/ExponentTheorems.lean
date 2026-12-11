@@ -26,10 +26,10 @@ lattices. The prime ℓ of this comment is p in the code. -/
 noncomputable section
 namespace Lift
 
-open Polynomial Module Finset KummerChart JumpLattice Function IsLocalRing Topology Filter
+open Polynomial Module Finset RootTowerChart JumpLattice Function IsLocalRing Topology Filter
 variable {p} [l : ThePrime p] [Γ :
   GroupOverGp p] {O : Type} [CommRing O] {r N : ℕ} [PadicIntegerRing O p] [TopologicalSpace Γ] {L :
-  GalLattice O Γ} {U U' : _ → Finset ℤ} (k : KummerChart Γ) (ζ : LetterRoot O) (ho :
+  GalLattice O Γ} {U U' : _ → Finset ℤ} (k : RootTowerChart Γ) (ζ : LetterRoot O) (ho :
   IsOpenEmbedding Γ.overGp.toGp) {F} (hF : map k.Γ'.subtype ⊤ ≤ F)
 
 variable (p r N) in
@@ -39,18 +39,18 @@ def IsTameType (K : O[X] → _) := K (X ^ (Icc 1 r).lcm (p ^ · - 1) - 1) ∧
   ∃ q : ℤ_[p][X], q.Monic ∧ q.natDegree ≤ N ∧ K (q.map (algebraMap ..))
 /-- For a letter i, the union of {0} and the finite sets U(g) over the Z_p-algebra maps g: O →
 C_p with g(ζ) = θ(ω(i)). -/
-def KummerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) i :=
+def RootTowerChart.letterJumps (U : (O →ₐ[ℤ_[p]] ℂ_[p]) → Finset ℤ) i :=
   insert 0 (Finset.biUnion {g | g ζ = ↑(theta (k.letterTeich i))} U)
 /-- For L satisfying `Lift.InClass` F ⊥ U, with F containing only supersets of Γ': the side with
-lattice L, jump sets `Lift.KummerChart.letterJumps` ζ U, C = Z_f(L) with trivial action, α the
+lattice L, jump sets `Lift.RootTowerChart.letterJumps` ζ U, C = Z_f(L) with trivial action, α the
 identity. -/
-abbrev KummerChart.universalSide (h : InClass F ⊥ U L) : PairingSide ⟨O,
+abbrev RootTowerChart.universalSide (h : InClass F ⊥ U L) : PairingSide ⟨O,
   ζ⟩ := have := crysCocycles.fg h.isPotCrys; ⟨⟨L, k.letterJumps ζ U, U, h.imp_left (.mono · (by
     gcongr)), by grind [letterJumps]⟩, ⟨crysCocycles L.ρ, 1⟩, .id, by simp [letterJumps]⟩
 
 include ho
 
-lemma KummerChart.mem_cupOrthogonal_of_scaledCupBounds {Q} (hc : Q ≤ InClass F ⊥ U) (hL :
+lemma RootTowerChart.mem_cupOrthogonal_of_scaledCupBounds {Q} (hc : Q ≤ InClass F ⊥ U) (hL :
   InClass F ⊥ U' L) e x (H : ∀ Y a (P : (k.universalSide ζ hF (hc Y
   a)).SidePairing (k.universalSide ζ hF hL)) c, P.ScaledCupBounds e c x) :
   (p : O) ^ e • x.1 ∈ cupOrthogonal Q L := fun Y P b y c ↦ mod_cast H Y b P ⟨y, c⟩ ho
@@ -63,7 +63,7 @@ L)·len(O/p). Orthogonal: in `Lift.cupOrthogonal`; defect: Z_f(L) modulo that pa
 jumps of L; p^f − 1 is the number of letters.
 
 Length bound for crystalline classes with few low weights. -/
-lemma KummerChart.few_low_jumps (hk : IsUnramified) (hp : 5 ≤ p) {a η W} {b : _ → ℕ} {ε : _ →
+lemma RootTowerChart.few_low_jumps (hk : IsUnramified) (hp : 5 ≤ p) {a η W} {b : _ → ℕ} {ε : _ →
   _} (ha : ∀ n, b n + W + η ≤ (p - 3) * a) (hη : 1 ≤ η) (hb : ∀ n, 6 * (a + η + W) < b n) (hs : ∀ n,
   NoMultipleNear p (6 * (a + η + W)) (b n)) (hL : InClass ⊤ ⊥ U' L) (hV : ∀ i, IsInJumpWindow η
   (-ε i) (b i) W (k.letterJumps ζ U i) ∧ IsInJumpWindow η (ε i) (b i) W (k.letterJumps ζ U' i)) :

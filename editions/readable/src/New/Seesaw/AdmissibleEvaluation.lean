@@ -198,7 +198,7 @@ lemma isAdmissibleEval_finEval (D : ArrowPair _ q Y Y' Y'') (hA : ∀ i b, D.zer
     delta stackedTFin; erw [conjTranspose_kronecker, finCoord_homAtPoint,
       kronecker_mulVec_eq_matToVec _ _ᴴ]
     simp [↓vecToMat_matToVec, Matrix.mul_assoc, show (Jᵀ * V'.xFin.1)ᴴ =
-      V'.xFin⁻¹.1 * J by simp [inv_eq_left_inv V'.gram_xFin, J, entrywise, Y'.gram_eq, gradedGram,
+      V'.xFin⁻¹.1 * J by simp [inv_eq_left_inv V'.pairingMatrix_xFin, J, entrywise, Y'.pairingMatrix_eq, gradedPairingMatrix,
       inclMatrix, reindex_equiv Y'.indexEquiv], show (stackedT Y Y' Y'').map (·.2) * J = 0 by
       simp [J, mul_inclMatrix, entrywise, stackedT, Y.formAdjoint_apply Y', stringMap,
         stringReversal, reindex_equiv Y.indexEquiv, reindex_equiv Y''.indexEquiv]]

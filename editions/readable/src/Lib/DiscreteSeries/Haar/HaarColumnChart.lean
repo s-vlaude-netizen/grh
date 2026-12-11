@@ -6,12 +6,13 @@ import Lib.DiscreteSeries.Haar.CompactDualMeasure
 This file: Splitting a skew matrix into one column and block; Jacobian of column chart. -/
 
 
-open Haar Matrix MeasureTheory Complex Fintype Module LinearMap Norms.L2Operator MatMul
+open InvariantMeasure Matrix MeasureTheory Complex Fintype Module LinearMap Norms.L2Operator MatMul
 variable {n} [Fintype n] (k₀ : n)
 set_option synthInstance.maxSize 999
 
 omit [Fintype n] in
-@[scoped simp] lemma Haar.val_ne_and_ne_val (i : Subtype (· ≠ k₀)) : i ≠ k₀ ∧ k₀ ≠ i := by lia
+@[scoped simp] lemma InvariantMeasure.val_ne_and_ne_val (i : Subtype (· ≠ k₀)) : i ≠ k₀ ∧ k₀ ≠ i := by
+                                                                                           lia
 
 /-- A volume-preserving real linear homeomorphism onto real n×n matrices, inverse to y ↦
 ((y_{k₀k₀}, column k₀ of `skewOfReal` y without its diagonal entry), block of y off k₀). -/

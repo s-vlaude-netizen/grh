@@ -87,15 +87,15 @@ some f and some w ∈ W(F_{p^f}). -/
 lemma Bcris.exists_witt_ratio {a b : Bcris} (h₀ : b ≠ 0) (h : ∀ᶠ g : Gp p in nhds 1, b * g • a =
   g • b * a) : ∃ f n, ∃ w : WittFq f, p ^ n * a = (w : Ainf) * b :=
   have ⟨U, h⟩ := NonarchimedeanGroup.is_nonarchimedean _ h
-  ⟨_, exists_witt_coeff_of_isChartOf (exists_kummer_chart _ (𝒥 :=
+  ⟨_, exists_witt_coeff_of_isChartOf (exists_rootTower_chart _ (𝒥 :=
     ⟨_, ⟨U.1.range_subtype ▸ U.2⟩⟩)).choose.chart_isChartOf h₀ (h ·.2)⟩
 
 end
 
-namespace Lift.KummerChart
+namespace Lift.RootTowerChart
 
 open Polynomial FrobGroup ValuationRing NeZero
-variable {p} [ThePrime p] [Γ : GroupOverGp p] [k : KummerChart Γ] (a : ℕ)
+variable {p} [ThePrime p] [Γ : GroupOverGp p] [k : RootTowerChart Γ] (a : ℕ)
 
 /-- The submonoid of ℤ × Γ consisting of the elements (0, g) with g in the subgroup Γ' of the
 Kummer chart. -/

@@ -20,7 +20,7 @@ variable (E) [Field E] [CMType E]
 /-- A splitting character: a continuous unitary character υ of the ideles of E, trivial on E^×,
 with υ(x̄) = υ(x)⁻¹, and equal to ∏ x_τ/|x_τ| when x_f is a unit of Ô. -/
 class SplittingChar where
-  υ : HeckeChar E
+  υ : IdeleClassChar E
   υ_unit x : x.map (.snd ..) ∈ (Ô E).units → υ.1 x = ∏ w, x.1.1 w / ‖x.1.1 w‖
   υ_star x : υ.1 (star x) = (υ.1 x)⁻¹
 
@@ -97,4 +97,4 @@ lemma _root_.upsilon_eq_atUnif_zpow {x : (𝔸 E)ˣ} (h : ∀ u ≠ w, v (x.1.2 
 
 lemma _root_.upsilon_atUnif_mul_star : υ.atUnif w * υ.atUnif (star w) = 1 :=
   have := upsilon_eq_atUnif_zpow (star w) (x := star (locFullIdele w (uniformizer w))); by simp_all
-    [υ_star, star_singleAdele, HeckeChar.atUnif, HeckeChar.finPart, locIdele, field]
+    [υ_star, star_singleAdele, IdeleClassChar.atUnif, IdeleClassChar.finPart, locIdele, field]

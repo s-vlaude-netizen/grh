@@ -68,8 +68,8 @@ obtain ⟨⟨β, rfl⟩, q, rfl⟩ := MulAction.surjective₀ H.j_ne_zero T,
 simp [show scaleIdele E * (toAdele H.j * star (scaleIdele E).1) =
   invDifferentIdele E by simp [invDifferentIdele, mul_left_comm]] at d e ⊢
 by_cases R : RepresentedBy t' (β.map toAdele)
-obtain ⟨c, w, rfl : _ = β, f, -⟩ := V'.exists_eq_move ⟨β, _, gram_mkAdelicGL (b := q.map (.snd ..) *
-  k) (fun v ↦ gram_inv_of_gram_eq (x := (isUnit_of_mul_isUnit_right ((R v).choose_spec.substr
+obtain ⟨c, w, rfl : _ = β, f, -⟩ := V'.exists_eq_move ⟨β, _, pairingMatrix_mkAdelicGL (b := q.map (.snd ..) *
+  k) (fun v ↦ pairingMatrix_inv_of_pairingMatrix_eq (x := (isUnit_of_mul_isUnit_right ((R v).choose_spec.substr
   (.map (mapMatrix _) (by simpa)))).unit) (R v).choose_spec) (by simpa [← coe_snd] using! e)⟩
 rw [← smul_mul, ← mul_smul_comm, ← centreCoeff_rat_mul _ a _ (levi_mem_Γ _ _ (one_mem _)) _
   (levi_mul_kAdelic ..), ← mul_assoc, levi_conj_radicalElt, mul_assoc, ← map_mul, h₀]

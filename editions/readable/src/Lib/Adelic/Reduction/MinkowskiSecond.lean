@@ -58,7 +58,7 @@ def dilationGroup {R : Type*} [CommRing R] [StarRing R] {m : Type*} (A : Matrix 
   v) = 0 → Aᴴ * (J * w) = 0 → wᴴ * (J * (g.1.1.1 * v)) = wᴴ * (J * v)} ⟨1, by simp⟩ fun _ g k h ↦ by
     constructor <;> intros <;> [rw [← smul_left_cancel_iff k.2, ← Matrix.mul_smul, ← h.1];
       erw [mul_assoc, g.2, ← h.2]] <;> simp_all [↓← Matrix.mul_assoc, smul_smul,
-      ← U.gram_invariant k.1 _ _⁻¹]
+      ← U.pairingMatrix_invariant k.1 _ _⁻¹]
 /-- For a space (J, x), the additive map sending y ∈ E^n to the archimedean components of x⁻¹y
 in Euclidean space ℂ^{fn}; its norm is the length of y. -/
 def Space.archCoords := AddMonoidHom.mk' (G := EuclideanSpace ℂ (_ × n))

@@ -9,7 +9,7 @@ This file: Avatars of algebraic characters: conjugate duality, inertia action; n
 group and places. Apt tuples sit at chosen places; distinct N-th roots of
 unity in ℚ̄_ℓ are at least ‖N‖ apart. -/
 noncomputable section
-open Matrix.GeneralLinearGroup Polynomial Units AlgHeckeChar WeilData AutChar.HasWeight
+open Matrix.GeneralLinearGroup Polynomial Units AlgIdeleClassChar WeilData AutChar.HasWeight
 variable {P} (D : Data P) (ℓ) [ThePrime ℓ]
 instance : UnramCMField D.E :=
   {((cycloField _).val.comp P.toCycloField).toAlgebra with}
@@ -62,7 +62,7 @@ lemma avatar_conjGal_mul : ∀ g, let μ := (h.toAlgebraic k j).avatar
     @h.atUnif_star
   simp_all [← val_inj, avatar_frob _ x.isPlaceOver, avatar_frob _ x.isPlaceOver.conjPlace_star,
     charUnramifiedAt_toAlgebraic, congr(ψ $(star_star x.w) = 1)]
-  simp [toAlgebraic, HeckeChar.atUnif, heckeCoeff] at *
+  simp [toAlgebraic, IdeleClassChar.atUnif, heckeCoeff] at *
   simp [*, field, sq, ← mul_zpow, ← map_mul, ← Complex.ofReal_mul, ← cycInv_eq_of_isFrob,
     cycInv])).induction (fun _ ↦ id) (by apply isClosed_eq <;> fun_prop)
 

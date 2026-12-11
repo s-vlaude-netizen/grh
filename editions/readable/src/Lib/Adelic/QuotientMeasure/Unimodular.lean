@@ -202,7 +202,7 @@ by Γ is finite. -/
 
 /-- On a second countable locally compact group with a Haar measure μ that is also right
 invariant, every s-finite right invariant measure ν is dμ for some d in [0, ∞]. -/
-lemma exists_eq_smul_haar [μ.IsMulRightInvariant] {ν} [SFinite ν] (_ : ν.IsMulRightInvariant) :
+lemma exists_eq_smul_invariantMeasure [μ.IsMulRightInvariant] {ν} [SFinite ν] (_ : ν.IsMulRightInvariant) :
   ∃ d : ENNReal, ν = d • μ := ⟨_, .symm (Measure.ext fun _ h ↦ by
     simpa [lintegral_mul_right_eq_self, h.inv, mul_comm (μ _)] using
     lintegral_orbitMeasure_lintegral (ν := μ) (μ := ν.inv) (measurable_one.indicator h.inv))⟩

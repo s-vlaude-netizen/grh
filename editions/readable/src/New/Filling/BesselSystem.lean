@@ -37,12 +37,12 @@ def frameBox ρ := {y : 𝔰.G₁ | ∀ a, ‖frameVector y a‖ ≤ ρ}
 
 /-- For a (ϱ+1)×(ϱ+1) complex matrix Z, the real number 𝗀(Z) = |det Z|² − |D_ϱ|², D_ϱ the
 leading principal minor of order ϱ. -/
-def gramDiscReal (Z : 𝔰.FrameMat) := (frameDisc 1 Z).re
+def pairingMatrixDiscReal (Z : 𝔰.FrameMat) := (frameDisc 1 Z).re
 
 /-- The number (ρ^(9n)/𝗀)^(10⁵n⁴)·d²/(deg·c_G·(𝗀/2)^(k−1)), with n = ϱ+1, k = |κ|, c_G =
-`Shape.openCellConst` and 𝗀 = `gramDiscReal` of the frame matrix Z(y). -/
-def cellMass ρ d := (ρ ^ (9 * 𝔰.n) / gramDiscReal (realFrameGram y)) ^ (10 ^ 5 * 𝔰.n ^ 4) *
-  (d ^ 2 / (deg * 𝔰.openCellConst * (gramDiscReal (realFrameGram y) / 2) ^ (𝔰.k - 1)))
+`Shape.openCellConst` and 𝗀 = `pairingMatrixDiscReal` of the frame matrix Z(y). -/
+def cellMass ρ d := (ρ ^ (9 * 𝔰.n) / pairingMatrixDiscReal (realFramePairingMatrix y)) ^ (10 ^ 5 * 𝔰.n ^ 4) *
+  (d ^ 2 / (deg * 𝔰.openCellConst * (pairingMatrixDiscReal (realFramePairingMatrix y) / 2) ^ (𝔰.k - 1)))
 
 /-- The tensor J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y), with coordinates ∫ W_i(y) conj(W_j(γ⁻¹y)) dμ(y),
 for a vector-valued function W on a group G. -/
@@ -66,14 +66,14 @@ def HasSchurBound rep B D := ∃ V : _ → C(_, _), W = V [] ∧ ∀ w, IsBessel
 |κ|, c_G = `Shape.openCellConst`. -/
 def normCorrelation p := (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).1‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I * ∏ a ∈
   .range 𝔰.ϱ, ‖(p a).1‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) • besselCorrelation volume W
-  (weylElem 𝔰.ϱ p * y)
+  (swapElem 𝔰.ϱ p * y)
 
 /-- Band limits: the forms J are a `SieveSystem` on ℂ with bottom bound (1 + b⁻¹⁰)/deg and explicit
 weights, and J_{ϱ+1}(p,q) = ⟨`normCorrelation` σ W p, `normCorrelation` σ W q⟩ whenever σ ∈ U(X₀ ⊕
 ℂz), p_ϱ = q_ϱ = h(z, σz). -/
 def HasBandLimits J := SieveSystem unitOrOne (·⁻¹.1) 𝔰.ϱ J wave ((1 + b⁻¹ ^ 10) / deg) (headWeight
   (𝔰.n ^ 6)) (fun ξ ↦ 𝔰.bandConst * b ^ (2000 * 𝔰.n ^ 9) * dampedPower (𝔰.k - 𝔰.n ^ 7) ‖ξ‖⁻¹) ∧
-  ∀ σ ∈ GT 𝔰.ϱ, ∀ p q, realFrameGram σ 𝔰.top 𝔰.top = p 𝔰.ϱ →
+  ∀ σ ∈ GT 𝔰.ϱ, ∀ p q, realFramePairingMatrix σ 𝔰.top 𝔰.top = p 𝔰.ϱ →
   q 𝔰.ϱ = p 𝔰.ϱ → J 𝔰.n p q = inner ℂ (normCorrelation σ W p) (normCorrelation σ W q)
 
 /-- The Bessel function, or its cut. -/

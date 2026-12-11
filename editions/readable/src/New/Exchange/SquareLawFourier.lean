@@ -31,12 +31,13 @@ lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g 
     ← star_mul]) : (∀ l F, W.IsForm (typeKernel l s) (F <| G.neg ·) ↔ S.IsForm (typeKernel l (-s))
   F) ∧ ∀ F : _ → ℂ, integral S.quotMeasure F = ∫ g, F g.neg ∂W.quotMeasure := by
   have m h :=
-    measurePreserving_haarU 1 1 (-1) (.subtypeEquivRight h : USign s ≃ USign (-s)) (by simp)
+    measurePreserving_invariantMeasureU 1 1 (-1) (.subtypeEquivRight h : USign s ≃ USign (-s)) (by
+                                                                                       simp)
   simp_rw [isForm_iff, isAutomorphic_iff, quotMeasure]; generalize W.Γ = Γ' at *
   delta HasLevel realConv typeKernel dsKernel formalDegree dsCoeff blockDiagPart flenstedJensen
-    kTypeNormSq lowestKType haarK maxCompactU G.neg USign G GInf measureSpaceU at *
+    kTypeNormSq lowestKType invariantMeasureK maxCompactU G.neg USign G GInf measureSpaceU at *
   simp_rw [Pi.neg_apply, neg_inj]; generalize_proofs at *
-  generalize U (signMatrix s) = H, haarU (signMatrix s) = quotMeasure at *
+  generalize U (signMatrix s) = H, invariantMeasureU (signMatrix s) = quotMeasure at *
   subst_vars; cases Subgroup.ext Γ; cases Measure.map_id ▸ (m (by simp)).2; bound
 
 /-- If the points of W and W₁ differ by a rational matrix and k in G, and V, V₁ have the same

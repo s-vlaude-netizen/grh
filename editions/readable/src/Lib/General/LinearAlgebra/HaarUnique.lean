@@ -29,7 +29,7 @@ noncomputable def realMeasure ι [Fintype ι] : Measure (ι → ℂ) :=
 
 instance : (realMeasure ι).IsAddHaarMeasure := .nnreal_smul _ (by simp [NNReal.pi_ne_zero])
 
-lemma map_mulVec_haar {μ : Measure (ι → ℂ)} [μ.IsAddHaarMeasure] {u} (h : det u ≠ 0) : μ.map (u *ᵥ
+lemma map_mulVec_invariantMeasure {μ : Measure (ι → ℂ)} [μ.IsAddHaarMeasure] {u} (h : det u ≠ 0) : μ.map (u *ᵥ
   ·) = (ENNReal.ofReal (‖u.det‖ ^ 2))⁻¹ • μ := by erw [μ.map_linearMap_addHaar_eq_smul_addHaar (f :=
   u.toLin')] <;> simp [LinearMap.det_restrictScalars, Algebra.norm_complex_eq, normSq_eq_norm_sq, h]
 
@@ -37,7 +37,7 @@ lemma map_mulVec_haar {μ : Measure (ι → ℂ)} [μ.IsAddHaarMeasure] {u} (h :
 ℂ^ι → [0, ∞], ∫ g(y) dy = |det u|² ∫ g(uy) dy (lower Lebesgue integrals). -/
 lemma lintegral_eq_det_mul u (h : u.det ≠ 0) (g : (ι → ℂ) → _) : ∫⁻ y, g y = .ofReal (‖u.det‖ ^ 2)
     * ∫⁻ y, g (u *ᵥ y) := by simp [← (Continuous.measurableEmbedding (by fun_prop)
-  (mulVec_injective_of_det_ne_zero h)).lintegral_map, map_mulVec_haar, ENNReal.mul_inv_cancel_left,
+  (mulVec_injective_of_det_ne_zero h)).lintegral_map, map_mulVec_invariantMeasure, ENNReal.mul_inv_cancel_left,
   h]
 
 lemma star_dot_self_eq_sum : star x ⬝ᵥ x = ∑ i, ‖x i‖ ^ 2 := by simp [dotProduct, conj_mul']
@@ -63,7 +63,7 @@ lemma integral_gauss (hA : A.IsAccretive) a : ∫ x, exp (-(star x ⬝ᵥ A *ᵥ
   simp [← mulVec_mulVec, ← star_mulVec_dotProduct]
   convert (congr(∏ i, $(GaussianFourier.integral_cexp_neg_mul_sum_add _ (d i • (p *ᵥ a) i •
    ![1, -I]) ▸ volume_preserving_equiv_pi.integral_comp' _)) ▸ integral_fintype_prod_volume_eq_prod
-   _) ▸ ((map_mulVec_haar (μ := realMeasure ι) p.det_ne_zero).trans (smul_smul ..) ▸ integral_map
+   _) ▸ ((map_mulVec_invariantMeasure (μ := realMeasure ι) p.det_ne_zero).trans (smul_smul ..) ▸ integral_map
     (by fun_prop) (by fun_prop)).symm.trans (integral_smul_measure ..)
     using 1 <;> simp [-sum_add_distrib, ← exp_sum, field, dotProduct, mulVec_sub, mul_pow,
     re_eq_add_conj, im_eq_sub_conj, ← sum_neg_distrib] <;> grind [I_sq, mul_conj']

@@ -18,7 +18,7 @@ class Frame (𝔰 : Shape) (ε :
 /-- B has type (l, kw): degree given by Weyl's dimension formula for l, full function transforming
 under U(κ) by weight kw and fixed by right integration against `dsKernel` ε l. -/
 structure Filling.IsBessel {𝔰 ε b f} [Frame 𝔰 ε] (B : BesselSystem 𝔰 b f) (l : HCParam ε) kw where
-  deg_eq : B.deg = weylDimensionPoly l
+  deg_eq : B.deg = highestWeightRepDimensionPoly l
   equiv_schur : letI V := WeylIndex 𝔰.κ fun _ : Unit ↦
       kw; ∃ (A : Matrix V ..) (A' : Matrix B.I V ℂ), A * A' = 1 ∧ A' * A = 1 ∧ ∀ g y,
       A *ᵥ B.W .full (toBesselH 𝔰 1 g * y) = (schur _ fun _ ↦ gᵀ)ᵀ *ᵥ A *ᵥ B.W .full y
@@ -43,8 +43,8 @@ attribute [simp] ofDiv
   (.mk ⟨fun q ↦ ⟨(embedH q.2 * q.1.1, q.2), by simp [besselGraph]⟩,
   fun s ↦ (⟨_, s.2⟩, s.1.2), by simp_intro _, by simp_intro _⟩ : besselU × _ ≃ₜ 𝔰.besselGraph)
 /-- The measure on S = `Shape.besselGraph` that is the image, under (u, h) ↦ (hu, h), of the
-product of `Shape.besselHaar` on 𝖴 and the compact dual measure on U(κ). -/
-def Shape.besselGraphMeasure := (𝔰.besselHaar.prod volume).map 𝔰.besselGraphChart
+product of `Shape.besselInvariantMeasure` on 𝖴 and the compact dual measure on U(κ). -/
+def Shape.besselGraphMeasure := (𝔰.besselInvariantMeasure.prod volume).map 𝔰.besselGraphChart
 instance : 𝔰.besselGraphMeasure.IsOpenPosMeasure :=
   𝔰.besselGraphChart.2.isOpenPosMeasure_map 𝔰.besselGraphChart.surjective
 
@@ -114,7 +114,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
   let V := p.p.1 * C
   have hC : ∀ {a b}, a.elim 0 .pred + b.elim 0 .pred ≤ 2 * 𝔰.ϱ → (Vᴴ * 𝔰.J₁ * V) a b = fromBlocks
       1 0 0 (of fun j k ↦ ite (j + k = 0) 1 (ite (j + k = 2 * 𝔰.ϱ + 2) (-1) 0)) a b := by
-    simp [V, ↓gram_mul, p.gram_eq, ↓mul_apply (N := C), signMatrix, reindex_equiv e, C, H.sign_inl,
+    simp [V, ↓pairingMatrix_mul, p.pairingMatrix_eq, ↓mul_apply (N := C), signMatrix, reindex_equiv e, C, H.sign_inl,
       H.sign_inr, @eq_comm X]
     intro a b h; linear_combination (norm := skip) c 0 ^ 0 ^ a * c 0 ^ 0 ^ b * congr(ofReal
       $((hc (.X ^ (a + b)) (by simp; norm_cast; lia)).trans (sum_univ_succ _)))
@@ -126,9 +126,10 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       (Matrix.mul_assoc ..).trans (nonsing_inv_mul _
       (det_eq_one_of_unitriangular (lev := 0 ⊕ᵥ Fin.val) (Z := diagonal (1 ⊕ᵥ -1) * (Vᴴ *
       𝔰.J₁).submatrix (f ∘ .inl ⊕ᵥ (.inr <| 2 * 𝔰.ϱ + 1 - Fin.val ·)) id * _) (fun a b h ↦ ?_) ▸
-      isUnit_one))⟩ ⟨_, inclMatrix_gram_eq_one (by simp)⟩ (ext fun a b ↦ (hC ?_).trans ?_)
+      isUnit_one))⟩ ⟨_, inclMatrix_pairingMatrix_eq_one (by
+                                                   simp)⟩ (ext fun a b ↦ (hC ?_).trans ?_)
     on_goal 3 => erw [Matrix.mul_assoc, diagonal_mul, hC]
-    all_goals revert a b; simp [mul_apply, Y, splitGram, middleGram, f]; grind
+    all_goals revert a b; simp [mul_apply, Y, splitPairingMatrix, middlePairingMatrix, f]; grind
   use g, pow_succ' b _ ▸ ge_trans (by gcongr) (besselSize_le_of_dual g (by bound) (.toLp 2 <| Vᵀ <|
     .inr ·.succ) (fun k ↦ by ext; simpa [frameVector, Y, ↓mul_inclMatrix] using! (congr((g⁻¹.1.1 *
     $z) _ (.inr k)).symm)) (fun k h ↦ (l2_opNorm_mulVec _ (.toLp 2 _)).trans (le_of_sq_le_sq (by
@@ -136,7 +137,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
       pow_right_comm _ _ 2]; grw [← (c1 _).1, tb]; simp [← pow_mul]
     grw [(by bound : _ + 2 ≤ b), ← pow_succ']; gcongr; lia) (by bound))) fun a b h ↦ .trans
     (dotProduct_comm ..) (by simpa +arith using! @hC (.inr a.succ) (.inr b.succ) h))
-  have hq := gram_mul_of_gram_eq g.2 p.gram_eq; set q := _ * p.p
+  have hq := pairingMatrix_mul_of_pairingMatrix_eq g.2 p.pairingMatrix_eq; set q := _ * p.p
   have J s : subOnePair (besselPairHom g) s = (q⁻¹.1 * (s.1.1 - 1) * q,
     s.1.2.1.1 - 1) := by simp [q, besselPairHom, frameEquiv, U.conj]
   refine ⟨H, fun s ↦ ?_, fun s ↦ ?_, by simp [simpleRootSum_mul]; intros; ring, by simp, by
@@ -151,9 +152,10 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
     (D * Y) i m = (f m).elim (fun _ ↦ 0) (Y i m * a + Y i (.inr (j.elim 0 succ)) * c 0 ^ 0 ^ ·))
   have o : ∀ c x, 𝔰.besselFrame c = .inr x ↔ c = 𝔰.top ∧ .inl (.inr ()) = x := by simp
   rw [← sub_eq_zero, ← besselGraph_trace_mul_sub_eq_zero s (M := D - besselCharMatrix
-    (𝔰.middleGram 1)) (by simp [besselCharMatrix, *, splitGram, ↓Sum.forall, ↓fun b
-    j ↦ by simpa [mul_apply, splitGram, d, add_mul] using (congrFun₂ (show 𝔰.J₁ * D =
-    Dᴴ * 𝔰.J₁ by simp [D, signMatrix, ← gram_inv_of_gram_eq hq, mul_comm,
+    (𝔰.middlePairingMatrix 1)) (by
+                          simp [besselCharMatrix, *, splitPairingMatrix, ↓Sum.forall, ↓fun b
+    j ↦ by simpa [mul_apply, splitPairingMatrix, d, add_mul] using (congrFun₂ (show 𝔰.J₁ * D =
+    Dᴴ * 𝔰.J₁ by simp [D, signMatrix, ← pairingMatrix_inv_of_pairingMatrix_eq hq, mul_comm,
     conjTranspose_nonsing_inv, ← mul_assoc (diagonal _)]) (.inl b) j)]; lia)]
   simp [↓trace_besselCharMatrix_mul, simpleRootSum_inv,
     simpleRootSum_eq_zero_of_mem_besselH, -val_toBesselH_apply_coe]
@@ -163,7 +165,7 @@ lemma IsSteep.exists_isTwoFactor_besselPairHom {X} [Fintype X] {B} {l : HCParam 
   have m i x := by simpa [f, C, mul_apply, reindex_equiv e, Y] using congrFun₂ z i (.inl (.inl x))
   erw [mul_assoc, Units.inv_mul_eq_iff_eq_mul]; simp_rw [← Matrix.mul_assoc, mul_inclMatrix]
   ext i; revert i; simp [mul_apply, m, (eq_add_of_sub_eq hk : k.1 = _), reindex_equiv τ,
-    fun x j ↦ by simpa [mul_apply, m, splitGram, middleGram, signMatrix, diagonal,
+    fun x j ↦ by simpa [mul_apply, m, splitPairingMatrix, middlePairingMatrix, signMatrix, diagonal,
     H.sign_inl] using congrFun₂ hq (e (.inl x)) j]
 
 open ContinuousLinearMap ENNReal HCParam InnerProductSpace

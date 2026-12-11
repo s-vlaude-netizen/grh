@@ -11,12 +11,12 @@ noncomputable section
 open Finset Subgroup ENNReal InnerProductSpace Level Matrix MeasureTheory IntegralPlace Place
   QuotientGroup SemilocalField Set Size MeasureTheory.Measure Measure ComplexOrder Function Filter
 
-attribute [local simp] div_eq_top mul_eq_top mul_mem indicator Units.smul_def weylRatio intVectors
+attribute [local simp] div_eq_top mul_eq_top mul_mem indicator Units.smul_def swapRatio intVectors
   le_of_lt mul_assoc mul_pow genIndex_pos prod_mem
 
 variable {A ι} {𝔰 : Shape} [SemilocalField A] [StarRing A] [P :
   IntegralPlace A] [Fintype ι] {m} {T : 𝔰.Form A}
-  [IsHermUnit T.splitGram] {F : Level ι T (m + 1)} {x y u k : T.G} {g : Aˣ} {u' : T.G} {g' : Aˣ}
+  [IsHermUnit T.splitPairingMatrix] {F : Level ι T (m + 1)} {x y u k : T.G} {g : Aˣ} {u' : T.G} {g' : Aˣ}
 
 /-- The function χ_g equal to ψ(σ(u)/g) on uK(g), for a chosen u in 𝖴, and to 0 off 𝖴K(g); σ(u)
 sums the entries at the simple roots, 𝖴 = `besselU`, K(g) = `unitaryLevel` R g. -/
@@ -25,7 +25,7 @@ def IntegralPlace.phase g z := if h : ∃ u ∈ T.besselU,
 
 section
 
-omit [IsHermUnit T.splitGram]
+omit [IsHermUnit T.splitPairingMatrix]
 
 lemma IntegralPlace.exists_besselU_of_phase_ne_zero : phase g y ≠ 0 → ∃ u ∈ besselU,
   u⁻¹ * y ∈ unitaryLevel R g _ := Not.imp_symm (dite_eq_right ·)
@@ -59,7 +59,7 @@ lemma IntegralPlace.phase_besselU_mul (hu : u ∈ besselU) : phase g (u * y) = �
     (isLocallyConstant_of_eventually_mul (.mono (unitaryLevel_open_compact.1.mem_nhds (one_mem _))
   fun _ k _ ↦ phase_mul_of_mem_unitaryLevel k)).continuous
 
-lemma IntegralPlace.unitaryLevel_le_unitaryLevel_one : unitaryLevel R g T.splitGram ≤
+lemma IntegralPlace.unitaryLevel_le_unitaryLevel_one : unitaryLevel R g T.splitPairingMatrix ≤
   unitaryLevel R 1 _ := fun _ ↦ (unitaryLevel_one.ge ·.1)
 
 end
@@ -123,7 +123,7 @@ lemma IntegralPlace.inv_md_eq_sqrt_genIndex_sq (u : Aˣ) : (P.md u)⁻¹ =
 
 namespace IntegralPlace.IsStdLevel
 
-lemma groupMeasure_ne_top {S} (e : S ≤ unitaryLevel R 1 T.splitGram) : F.groupMeasure S ≠ ∞ :=
+lemma groupMeasure_ne_top {S} (e : S ≤ unitaryLevel R 1 T.splitPairingMatrix) : F.groupMeasure S ≠ ∞ :=
   (measure_lt_top_mono e (isHaarMeasure_groupMeasure.1.1 unitaryLevel_open_compact.2)).ne
 
 lemma massRatio_ne_zero_and_ne_top : Z.massRatio ≠ 0 ∧ Z.massRatio ≠ ∞ := by
@@ -208,7 +208,7 @@ lemma enorm_integral_phase_eq_upperPairing : ‖∫ y in Z, phase F.g (y * x * y
 most 1/B for some B ≥ 2, then the group of integral unitary elements has measure M at least
 2^(−(ϱ+1)). -/
 lemma inv_two_pow_le_groupMeasure {B} (hB : 2 ≤ B ∧ volume (P.R \ P.intUnits) ≤ B⁻¹) : 2⁻¹ ^ 𝔰.n ≤
-  F.groupMeasure (unitaryLevel R 1 T.splitGram) := by
+  F.groupMeasure (unitaryLevel R 1 T.splitPairingMatrix) := by
   grw [← h.box_eq.2.1, ← h.le_stackMeasure_boxSet _ _ (zero_add _), ← one_sub_inv_two, hB.1, ← hB.2,
     ← @volume_O A, le_measure_sdiff, sdiff_sdiff_le]
 
@@ -262,7 +262,7 @@ lemma exists_gauge_depth_of_ne_zero (hj : j ≤ 𝔰.ϱ) K p q (e : ∃ x, F.for
       [finHeadWeight, prod_range_succ _ (_ + 1), prod_range_succ (M := ℝ), ← Units.coe_prod]⟩
   refine (H p y ?_ ?_).elim fun β ⟨u, _⟩ ↦ (H q (y * x) ?_ ?_).elim fun γ ⟨v, _⟩ ↦
     ⟨F.g * star (β * γ) * β * γ, ?_, by simp [star_g]; ring, ?_, ?_, fun E _ ↦ ?_⟩
-  iterate 4 intro; simp_all [← (weylElem_mul_left_comm hτ).2]
+  iterate 4 intro; simp_all [← (swapElem_mul_left_comm hτ).2]
   all_goals simp [IsHead, *, div_eq_mul_inv, ENNReal.mul_inv, inv_md_eq_sqrt_genIndex_sq, mul_sub]
   iterate 3 simp_all (maxDischargeDepth := 9) [↓mul_mem, mul_left_comm β.1, mul_left_comm F.g.1,
     isAdelic.1.1, div_eq_mul_inv, ↓sub_mem]
@@ -342,12 +342,13 @@ lemma lintegral_formMajorant_ne_top : ∫⁻ x,
 include ht
 
 /-- Standard level, `Level.IntermediateGroup` Z, j ≤ ϱ, n = ϱ+1, t + 10¹⁰n⁴ ≤ |κ|, K ≥ 10¹⁰n⁴. For ω
-= ψ(ξ·(`Shape.Form.frameGram` x)_{j+1,j+1}), or j ≥ 1, ω = 1,
+= ψ(ξ·(`Shape.Form.framePairingMatrix` x)_{j+1,j+1}), or j ≥ 1, ω = 1,
 ξ = (1/p_j − 1/q_j)/g (indices from 1): |`Level.floorForm`|
 ≤ `Level.IntermediateGroup.massRatio`·[R:ξR]^(t/2)·vol(R ∩ ξ⁻¹R)⁶·(2/md g)^K·Λf(p)Λf(q), Λf =
 `finHeadWeight`. -/
 lemma enorm_floorForm_le {ω} (hK : 10 ^ 10 * 𝔰.n ^ 4 ≤ K)
-    (H : (ω = fun x ↦ P.ψ (ξ * (T.frameGram x.1.1).diag ⟨j, by lia⟩)) ∨ ∃ i, j = i + 1 ∧ ω = 1 ∧ ξ =
+    (H : (ω = fun x ↦ P.ψ (ξ * (T.framePairingMatrix x.1.1).diag ⟨j, by
+                                                               lia⟩)) ∨ ∃ i, j = i + 1 ∧ ω = 1 ∧ ξ =
     F.g⁻¹ * ((p i)⁻¹.1 - (q i)⁻¹.1)) : ‖F.floorForm j p q Z.besselVector ω‖ₑ ≤
   Z.massRatio * (.ofReal √(_root_.genIndex ξ.1) ^ t * (denomIndex R ξ.1 : ℝ≥0∞)⁻¹ ^ 6 *
   (2 / P.md F.g) ^ K * .ofReal (finHeadWeight K j p * finHeadWeight K j q)) := by
@@ -417,17 +418,17 @@ lemma floorZeroForm_le_main_term : F.floorZeroForm Z ≤ F.groupMeasure Z * F.gr
 end IntegralPlace.IsStdLevel
 
 variable {A ι j : _} {𝔰 : Shape} [SemilocalField A] [StarRing A] {m : _} {T : 𝔰.Form A} (L :
-  Set A) [P : IntegralPlace A] [IsHermUnit T.splitGram] [Fintype ι] {F : Level ι T (m + 1)} (Z :
+  Set A) [P : IntegralPlace A] [IsHermUnit T.splitPairingMatrix] [Fintype ι] {F : Level ι T (m + 1)} (Z :
   F.IntermediateGroup) (p q : _) [Fintype j] (R : Matrix j j ℂ) (ω : j → ℕ → Aˣ) (e)
 
 /-- The tensor 𝒥(p, l) = κ_ϱ(p, 1) ∫ W(y) ⊗ W(l w_p⁻¹ y)^* d𝖬(y), with κ_ϱ = `Level.headDensity` ϱ
 and w_p the Weyl element of length ϱ. -/
 def Level.correlation l := (F.headDensity 𝔰.ϱ p 1).toReal • besselCorrelation F.groupMeasure
-  Z.besselVector (weylElem 𝔰.ϱ p * l⁻¹)
+  Z.besselVector (swapElem 𝔰.ϱ p * l⁻¹)
 
 /-- The integral of ⟨𝒥(p, l), 𝒥(q, l)⟩, 𝒥 = `Level.correlation`, over the l in U(X₀ ⊕ Az) with h(z,
 l⁻¹z) ∈ p_ϱ + L. -/
-def Level.topKernel := ∫ l in {l | T.frameGram ↑l⁻¹ 𝔰.top 𝔰.top - p 𝔰.ϱ ∈ L}, ⟪correlation Z p l,
+def Level.topKernel := ∫ l in {l | T.framePairingMatrix ↑l⁻¹ 𝔰.top 𝔰.top - p 𝔰.ϱ ∈ L}, ⟪correlation Z p l,
   correlation Z q l⟫_ℂ ∂F.stackMeasure 𝔰.ϱ 2
 
 /-- The infimum, over l in U(X₀ ⊕ Az) with l⁻¹z = e, of ∫_H ∑_x (Re v*Rv)⁺ dh, v_p = 𝒥(ω_p, hl)_x;
@@ -455,7 +456,7 @@ satisfy 𝒥(p', ll') = 𝒥(p, l) for every l in U(V_ϱ), 𝒥 = `Level.correla
 lemma eventually_correlation_eq : ∀ᶠ z in nhds (p, 1), z.2 ∈ GT 𝔰.ϱ → ∀ l ∈ GT 𝔰.ϱ,
     correlation Z z.1 (l * z.2) = correlation Z p l := (h.exists_gauge_isHead p 1).elim fun Γ e ↦ by
   filter_upwards [Γ.isCompact_hasMatSize.eventually_forall_of_forall_eventually (P := fun z y ↦
-    y⁻¹ * weylElem 𝔰.ϱ p * z.2 * (weylElem 𝔰.ϱ z.1)⁻¹ * y ∈ F.congGroup) fun y _ ↦
+    y⁻¹ * swapElem 𝔰.ϱ p * z.2 * (swapElem 𝔰.ϱ z.1)⁻¹ * y ∈ F.congGroup) fun y _ ↦
     unitaryLevel_open_compact.1.preimage_of_continuous.mem_nhds (by simp), continuousAt_fst
     ((e 0).and ((range 𝔰.ϱ).eventually_all.2 fun j _ ↦ (continuousAt_apply j p).const_mul (p
     j)⁻¹ ((O.isOpen_units isOpen_O).mem_nhds (by simp))))] with z b ⟨s, d⟩ n l hl
@@ -505,24 +506,24 @@ lemma eventually_sum_packets_le_energy (hi : IsOpen {x : A | IsUnit x}) (hc :
     Subtype.ext ∘ hn _ _ (by simpa using mul_mem (inv_mem a.2) b.2)) _))
   simp_rw [← r _ m _ (hl θ).1, correlation, besselCorrelation]
   conv_lhs => simp +singlePass [← integral_mul_left_eq_self _ a]
-  simp [weylElem_mul_left_comm, *, ← hH _ ⟨mul_mem g' (b θ), t⟩ (l θ * _)]
+  simp [swapElem_mul_left_comm, *, ← hH _ ⟨mul_mem g' (b θ), t⟩ (l θ * _)]
 
 /-- Unfolding: for a standard level with W = `Level.IntermediateGroup.besselVector` Z and
 φ(x) = ψ(ξh(z, xz)), l ↦ φ(l⁻¹)⟨𝒥(p, l), 𝒥(q, l)⟩ is integrable for `Level.stackMeasure` ϱ 2,
 𝒥 = `Level.correlation` Z, with integral `Level.floorForm` ϱ p q W φ. -/
-lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰.top 𝔰.top)
+lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.framePairingMatrix x.1 𝔰.top 𝔰.top)
   let f l := φ l⁻¹ * ⟪correlation Z p l, correlation Z q l⟫_ℂ; Integrable f (F.stackMeasure 𝔰.ϱ 2) ∧
   F.floorForm 𝔰.ϱ p q Z.besselVector φ = ∫ l, f l ∂F.stackMeasure 𝔰.ϱ 2 :=
   (h.exists_gauge_isHead p q).rec fun Γ k ↦ by
   intro ω; have c := isCut_besselVector Z; set W := Z.besselVector
   obtain ⟨hW, _, ⟨e, n, b⟩, u, v⟩ := (by fun_prop [IntermediateGroup.besselVector] : Continuous W),
-    (by fun_prop [frameGram] : Measurable ω),
+    (by fun_prop [framePairingMatrix] : Measurable ω),
     (Γ.isPairingKernel_self c 0).exists_lintegral_le 𝔰.ϱ, by simpa using (k · |>.self_of_nhds)
   have := hW.measurable
   have E : ProbabilityTheory.IdentDistrib (fun (l, x, y) ↦ ω l⁻¹ * (⟪W x, W y⟫_ℂ * ⟪W
-    ((weylElem 𝔰.ϱ q * l⁻¹)⁻¹ * y), W ((weylElem 𝔰.ϱ p * l⁻¹)⁻¹ * x)⟫_ℂ)) (fun (k, τ, h, σ, x, y) ↦
-    let z := k * τ * (weylElem 𝔰.ϱ p)⁻¹ * y; ω (σ * τ⁻¹) * ⟪W (h * σ * y), W (h * σ * y * x)⟫_ℂ *
-      ⟪W (weylRatio 𝔰.ϱ p q * z * x), W z⟫_ℂ) ((F.stackMeasure 𝔰.ϱ 2).prod
+    ((swapElem 𝔰.ϱ q * l⁻¹)⁻¹ * y), W ((swapElem 𝔰.ϱ p * l⁻¹)⁻¹ * x)⟫_ℂ)) (fun (k, τ, h, σ, x, y) ↦
+    let z := k * τ * (swapElem 𝔰.ϱ p)⁻¹ * y; ω (σ * τ⁻¹) * ⟪W (h * σ * y), W (h * σ * y * x)⟫_ℂ *
+      ⟪W (swapRatio 𝔰.ϱ p q * z * x), W z⟫_ℂ) ((F.stackMeasure 𝔰.ϱ 2).prod
     (F.groupMeasure.prod F.groupMeasure)) (F.measureH.prod ((F.floorMeasure 𝔰.ϱ).prod
     (F.measureH.prod ((F.floorMeasure 𝔰.ϱ).prod (F.groupMeasure.prod (F.stackMeasure 0 𝔰.ϱ)))))) :=
     ⟨by fun_prop, by fun_prop, ext_of_lintegral _ fun φ hφ ↦ by
@@ -535,9 +536,9 @@ lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰
       hσ)), lintegral_mconv_dirac, stackMeasure_top,
       lintegral_mconv_symm (by fun_prop), ← floorMeasure_top]
     congr! 2 with τ hτ k hk
-    simp [weylRatio, ω, ↓← (frameGram_diag_mul (unitriGroup_inf_floorGroup_last.ge hh) _).1.trans
-      (frameGram_diag_mul (unitriGroup_inf_floorGroup_last.ge (inv_mem hk))
-      (σ * τ⁻¹)).2, *, ← (weylElem_mul_left_comm _).2, floorGroup_anti 𝔰.ϱ.le_succ _]⟩
+    simp [swapRatio, ω, ↓← (framePairingMatrix_diag_mul (unitriGroup_inf_floorGroup_last.ge hh) _).1.trans
+      (framePairingMatrix_diag_mul (unitriGroup_inf_floorGroup_last.ge (inv_mem hk))
+      (σ * τ⁻¹)).2, *, ← (swapElem_mul_left_comm _).2, floorGroup_anti 𝔰.ϱ.le_succ _]⟩
   have J : Integrable _ _ := ⟨E.1.aestronglyMeasurable, (lintegral_prod_symm _ E.1.enorm).trans_lt
     ((setLIntegral_eq_of_support_subset fun y z ↦ by
     have ⟨l, h, n⟩ := exists_ne_zero_of_ae ae_stackMeasure_mem z
@@ -560,7 +561,7 @@ lemma floorForm_top_eq_integral ξ : let φ x := P.ψ (ξ * T.frameGram x.1 𝔰
 h(z, e) − t ∈ L for `HyperbolicBasis.floorQuadric` at z. -/
 lemma lintegral_energy_le_topKernel (o : IsOpen L) (hR : R.PosSemidef) {t} (ht : ∀ p, ω p 𝔰.ϱ = t) :
     let Q := ∑ p, ∑ q, R p q * topKernel L Z (ω p) (ω q)
-    0 ≤ Q ∧ ∫⁻ e, {e | (T.splitGram *ᵥ e) (𝔰.besselFrame 𝔰.top) - t ∈ L}.indicator (energy Z R ω) e
+    0 ≤ Q ∧ ∫⁻ e, {e | (T.splitPairingMatrix *ᵥ e) (𝔰.besselFrame 𝔰.top) - t ∈ L}.indicator (energy Z R ω) e
       ∂F.floorQuadric 𝔰.top ≤ .ofReal Q.re := by
   obtain ⟨_, r, _⟩ := (isCut_besselVector Z).stronglyMeasurable, hR.dotProduct_mulVec_nonneg, by
     simpa using (floorForm_top_eq_integral Z · · 0 |>.1.restrict (s := ·))
@@ -573,11 +574,11 @@ lemma lintegral_energy_le_topKernel (o : IsOpen L) (hR : R.PosSemidef) {t} (ht :
     ← integral_re, ofReal_integral_eq_lintegral_ofReal (.re ?_) (.of_forall fun _ ↦ p.1),
     ← (measurePreserving_orbitPoint ..).2, lintegral_map_le, ← lintegral_indicator_le,
     stackMeasure_top, lintegral_mconv_symm (.indicator ?_ (o.preimage_of_continuous
-    ?_).measurableSet)] <;> try fun_prop [frameGram, correlation, besselCorrelation]
+    ?_).measurableSet)] <;> try fun_prop [framePairingMatrix, correlation, besselCorrelation]
   refine lintegral_le_of_ae_imp ae_floorMeasure_mem fun x a ↦ indicator_apply_le' (fun k ↦
     iInf₂_le_of_le x ⟨a, rfl⟩ (lintegral_le_of_ae_imp F.measureH_spec.1 fun y s ↦ ?_)) (by simp)
   rw [indicator_of_mem
-    (by rw [Set.mem_preimage, ← (frameGram_diag_mul (unitriGroup_inf_floorGroup_last.ge s)
+    (by rw [Set.mem_preimage, ← (framePairingMatrix_diag_mul (unitriGroup_inf_floorGroup_last.ge s)
     _).2]; simpa [orbitPoint, -besselFrame_last] using! k), e]
   simp [ofReal_sum_of_nonneg fun _ _ ↦ (r _).1]
 

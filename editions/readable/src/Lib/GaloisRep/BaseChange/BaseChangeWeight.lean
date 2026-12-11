@@ -142,18 +142,18 @@ lemma exists_twisted_weightRep_trace (hσ : σ ≠ 1) [hp : Fact (finrank E E').
     simp [InfinitePlace.IsUnramified]⟩ : IsUnramifiedAtInfinitePlaces E E').card_infinitePlace]⟩)
   let A : WeylIndex n κ.baseChange.1 ≃ (_ → WeylIndex ..) :=
     .trans (.symm (e.symm.piCongrLeft' _)) (piCurry _)
-  let G l := (weylRep κ.1 κ.2).comp (.pi fun v ↦ GeneralLinearGroup.map (n := n)
+  let G l := (highestWeightRep κ.1 κ.2).comp (.pi fun v ↦ GeneralLinearGroup.map (n := n)
     ((lift _ ((Φ v).comp conj)).comp (σ ^ l).toRingHom))
   use (submatrix 1 (A.trans ((finRotate _).piCongrLeft' _)) A).toLin'
   simp_rw [fun δ ↦ ((LinearMap.ext (stdSpace_weightRep_apply δ)).trans (congrArg _ (Matrix.ext
-    (by simp [reindex_equiv A.symm, ← hi, G, weylRep, @schur_apply_eq_prod (InfinitePlace _),
+    (by simp [reindex_equiv A.symm, ← hi, G, highestWeightRep, @schur_apply_eq_prod (InfinitePlace _),
     prod_smul, ← Fintype.prod_sigma', reindex_equiv e]; tauto))) : ρ δ = (of fun a b ↦ ∏ l, G l.1 δ
     (A a l) (A b l)).toLin'), End.mul_eq_comp, ← toLin'_mul, mul_submatrix_one, one_submatrix_mul]
   use fun δ ↦ congrArg _ (Matrix.ext fun i _ ↦ .trans (.symm (Equiv.prod_comp (finRotate _) _)) (by
     simp [G, val_add, ← hE, ← IsGalois.card_aut_eq_finrank]; rfl)), fun δ γ h ↦ .symm ?_
   simp [trace, reindex_equiv A.symm, prod_univ_succ, ← cycleRange_last]
   trans (G 0 (j γ)).trace
-  simp [LinearMap.ext (g := toLin' _) (stdSpace_weightRep_apply γ), G, j, U.map, weylRep,
+  simp [LinearMap.ext (g := toLin' _) (stdSpace_weightRep_apply γ), G, j, U.map, highestWeightRep,
     Units.smul_def, comp_def]
   simp [*, twistedNorm, ← h]
   refine k.rec ?_ ?_ δ (G 0 δ) <;> intros <;> simp [reindex_equiv (consEquiv _), ← mul_assoc,

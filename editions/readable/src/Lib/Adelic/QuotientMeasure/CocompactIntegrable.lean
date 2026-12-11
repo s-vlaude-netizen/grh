@@ -28,7 +28,7 @@ c ∫_{Γ\G} F for all measurable left Γ-invariant F. -/
 lemma exists_integral_quotMeasure_push [μ.IsMulRightInvariant] [ν.IsMulRightInvariant] {π : H →* G}
     (hπ : Continuous π) (hs : Surjective π) (hΛ : Λ ≤ Γ.comap π) : ∃ c :
     ℝ, ∀ F, Measurable F → Γ.FixesLeft F → ∫ r, F (π r) ∂Λ.qms ν = (c • (Γ.qms μ)[F] : V) :=
-    (exists_eq_smul_haar μ ⟨hs.forall.2 fun a ↦ ext_of_lintegral _ fun f _ ↦ by
+    (exists_eq_smul_invariantMeasure μ ⟨hs.forall.2 fun a ↦ ext_of_lintegral _ fun f _ ↦ by
     simp (disch := fun_prop) [lintegral_map, lintegral_prod, subgroup_smul_def]
     exact .trans (by grind) (identDistrib_orbitMeasure_mul_right a fun ⟨δ, h⟩ r ↦ .trans
       (by simp [map_mul]) (Equiv.tsum_eq (.mulRight ⟨_, hΛ h⟩) _)).lintegral_eq⟩).imp'

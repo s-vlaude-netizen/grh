@@ -45,7 +45,7 @@ def paramAddRho i := (l i + twoRho l ⊤ i) / 2
 
 /-- For l = 2λ, the product of λ_i − λ_j over all pairs of indices with λ_j < λ_i, divided by
 ∏_{i<n} i!. -/
-def weylDimensionPoly := (∏ i, ∏ j with l j < l i, (l i - l j : ℝ) / 2) / ∏ i ∈ range (card n),
+def highestWeightRepDimensionPoly := (∏ i, ∏ j with l j < l i, (l i - l j : ℝ) / 2) / ∏ i ∈ range (card n),
   ↑i.factorial
 
 /-- The subgroup U(diag ε)∩U(n) of U(diag ε), consisting of the elements that are unitary
@@ -56,7 +56,7 @@ instance (ε : n → ℤˣ) : CompactSpace (maxCompactU ε) :=
     ((isClosed_U _).isClosedEmbedding_subtypeVal.restrictPreimage _).compactSpace (Y := U 1)
 
 /-- The Haar measure of total mass one on the compact group K=U(diag ε)∩U(n). -/
-def haarK (ε : n → ℤˣ) : MeasureTheory.Measure (maxCompactU ε) := .haarMeasure ⊤
+def invariantMeasureK (ε : n → ℤˣ) : MeasureTheory.Measure (maxCompactU ε) := .haarMeasure ⊤
 
 /-- For a relation r on indices, the continuous complex-linear map on matrices keeping entry
 (i,j) when r(i,j) holds and replacing it by zero otherwise. -/
@@ -80,7 +80,7 @@ abbrev HCParam.compactForm (l : HCParam ε) := toHCParam 1 l
 
 /-- For an integral weight l, the number c_l = ∫_K |m_l(k)|² dk, with K = U(diag ε) ∩ U(n) of
 mass one and m_l = `weightMinors`. -/
-abbrev HCParam.kTypeNormSq (l : HCParam ε) := ∫ k, ‖weightMinors l k‖ ^ 2 ∂haarK ε
+abbrev HCParam.kTypeNormSq (l : HCParam ε) := ∫ k, ‖weightMinors l k‖ ^ 2 ∂invariantMeasureK ε
 
 /-- l = 2λ is a parameter of gap h: λ has distinct entries in (n−1)/2 + ℤ, and |λ_i − λ_j| ≥ h
 whenever ε_i ≠ ε_j. -/
@@ -105,7 +105,7 @@ def HCParam.casimirValue (l : HCParam ε) := ∑ i, (l i ^ 2 - twoRho l ⊤ i ^ 
 matrices g, z, with μ = λ + ρ, c_Λ = ∫_K |m_Λ|², l = 2λ. -/
 def HCParam.flenstedJensen (l : HCParam ε) (g z : Matrix n n ℂ) :=
     (∫ k, weightMinors l.lowestKType (g * k) * conj (weightMinors l.lowestKType k) / weightMinors
-  (-paramAddRho l) (k.1.1.1ᴴ * z * k) ∂haarK ε) / l.lowestKType.kTypeNormSq
+  (-paramAddRho l) (k.1.1.1ᴴ * z * k) ∂invariantMeasureK ε) / l.lowestKType.kTypeNormSq
 
 /-- The function ψ_λ on matrices: the normalised Flensted-Jensen integral `HCParam.flenstedJensen`
 at (a, a⁻¹g), with a the block diagonal part of g for the signs ε. -/

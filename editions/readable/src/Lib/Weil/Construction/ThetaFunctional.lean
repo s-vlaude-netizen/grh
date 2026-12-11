@@ -20,7 +20,7 @@ variable {E ι : Type*} [Field E] [CMType E] [WeilData E] [Fintype ι]
 `stdLattice.finProjAction.1`. -/
 def stdLattice.finProjAction : Σ c,
   (finHeis E ι).MultiplierAction (latticeMeasure ..) finVac (Gf E ι) c := ⟨_, by simp [finHeis,
-  HSMul.hSMul, SMul.smul], fun g ↦ ⟨by fun_prop, (map_mulVec_haar_finAdele ..).trans (by
+  HSMul.hSMul, SMul.smul], fun g ↦ ⟨by fun_prop, (map_mulVec_invariantMeasure_finAdele ..).trans (by
   obtain := congr(‖$(finMultiplier_inv g)‖), finMultiplier_ne_zero g; simp_all [finMultiplier,
     glMultiplier_inv, chiFin, chiAdelic, finIdeleAbs, Circle.norm_coe, abs_of_nonneg])⟩, _,
   (isLocallyConstant_of_eventually_mul ((isOpen_Kf.eventually_mem (by simp)).mono fun _ h g ↦ by

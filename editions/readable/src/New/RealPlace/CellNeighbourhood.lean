@@ -6,20 +6,20 @@ New.Filling.FillingData).
 This file: Jacobian and injectivity of the open-cell double coset chart of U(p,q). Explicit
 perturbation bounds for determinant, inverse and discriminant near an open-cell matrix. -/
 noncomputable section
-open Fin Module Complex Finset HasGaussianIntegral Haar MatMul Matrix MeasureTheory Sum
+open Fin Module Complex Finset HasGaussianIntegral InvariantMeasure MatMul Matrix MeasureTheory Sum
   Norms.L2Operator
 /-- The chart (Z, η, q, y, q') ↦ u(q)·c(η)·γ_Z·(u(q')·c(y))⁻¹ of G₁, with u = `unipotentOf` and
 c the Cayley chart of H = U(X₀), at η after the coordinate change `skewColumnEquiv`. -/
 def openCellChart {𝔰 : Shape} := fun (Z, θ, q, η, r) ↦ unipotentOf q * embedH
-    (cayleyChart 1 (skewColumnEquiv 𝔰.k₀ (θ, 0))) * gramSection Z *
+    (cayleyChart 1 (skewColumnEquiv 𝔰.k₀ (θ, 0))) * pairingMatrixSection Z *
   (unipotentOf r * embedH (cayleyChart 1 η))⁻¹
 
 set_option synthInstance.maxSize 999
 
 attribute [-simp] Prod.forall map_mul _root_.mul_inv_rev
 
-attribute [local simp] forall_fin_succ' coe_embedH inclMatrix_gram_eq_zero
-  inclMatrix_gram_mul_eq_zero inclMatrix_gram_eq_one inclMatrix_gram_mul_eq_self actOnCols
+attribute [local simp] forall_fin_succ' coe_embedH inclMatrix_pairingMatrix_eq_zero
+  inclMatrix_pairingMatrix_mul_eq_zero inclMatrix_pairingMatrix_eq_one inclMatrix_pairingMatrix_mul_eq_self actOnCols
   sectionFrame sectionMatrix val_unipotentOf_coe
 /-- The real-linear map from square matrices S to the parameter space of the chart
 `openCellChart` that reads each parameter from a block of S; its Z-component is F'ᴴSF,
@@ -59,10 +59,10 @@ lemma exists_symm_eq_chartCoords_skewOfReal {𝔰} : ∃ e : _ ≃ₗ[ℝ] _, Me
 /-- For some measure-preserving real-linear identification e of the parameter space, at every p
 with Z in Ω the chart `openCellChart` is differentiable and its logarithmic derivative has
 |det| equal to g(Z)^{|κ|−1} times two Cayley weights `cayleyDensity`; g(Z) = |det Z|² − |D_ϱ|²
-(`gramDiscReal`), D_ϱ the leading principal minor of order ϱ of Z. -/
+(`pairingMatrixDiscReal`), D_ϱ the leading principal minor of order ϱ of Z. -/
 lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePreserving e ∧
   ∀ p ∈ 𝔰.openCell ×ˢ Set.univ, DifferentiableAtU (@openCellChart 𝔰) p ∧
-  |(e.symm.1 ∘ₗ skewCoords ∘ₗ logDerivU openCellChart p).det| = gramDiscReal p.1 ^ (𝔰.k - 1) *
+  |(e.symm.1 ∘ₗ skewCoords ∘ₗ logDerivU openCellChart p).det| = pairingMatrixDiscReal p.1 ^ (𝔰.k - 1) *
   (cayleyDensity 1 (skewColumnEquiv 𝔰.k₀ (p.2.1, 0)) * cayleyDensity 1 p.2.2.2.1) := by
   cases Nat.exists_eq_add_of_lt (@Fintype.card_pos _ _ ⟨𝔰.k₀⟩)
   refine exists_symm_eq_chartCoords_skewOfReal.imp fun e ↦ .imp_right fun _ p ⟨hp@⟨_, _⟩, _⟩ ↦ ?_
@@ -71,15 +71,15 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     logDerivU_unipotentOf_mul_embedH (((skewColumnEquiv _).hasStrictFDerivAt.comp p (s.fst.prodMk
     (hasStrictFDerivAt_const ..))).prodMk s.snd.fst).hasFDerivAt,
     logDerivU_unipotentOf_mul_embedH s.snd.snd.hasFDerivAt, (hγ.congr_of_eventuallyEq
-    (gramSection_eventuallyEq hp)).comp p hasFDerivAt_fst, cornerDefect_pos hp; extract_lets F at b
+    (pairingMatrixSection_eventuallyEq hp)).comp p hasFDerivAt_fst, cornerDefect_pos hp; extract_lets F at b
   have h : DifferentiableAtU openCellChart p := (a.mul ⟨_, γ⟩).mul
     (by simpa only [Ring.inverse_unit] using! b.1.inverse ⟨_, rfl⟩)
   let Δ := @diagLast 𝔰 (√(cornerDefect p.1))⁻¹; let R := 1 + 𝔰.dualFrameCols * (𝔰.frameCols -
     𝔰.dualFrameCols)ᴴ
   let M A B := 𝔰.frameCols * ((A * Δ - 1) * 𝔰.frameColsᴴ + B * Δ * 𝔰.dualFrameColsᴴ)
   let K := 1 + M p.1⁻¹ (sectionCoeff p.1ᴴ)
-  have : (gramSection p.1).1.1 * K = R + M (sectionCoeff p.1) p.1ᴴ⁻¹ := by
-    simp +zetaDelta [coe_gramSection, *, mul_mul_eq_of_mul_eq (diagLast_sqrt_mul_inv _)]; abel
+  have : (pairingMatrixSection p.1).1.1 * K = R + M (sectionCoeff p.1) p.1ᴴ⁻¹ := by
+    simp +zetaDelta [coe_pairingMatrixSection, *, mul_mul_eq_of_mul_eq (diagLast_sqrt_mul_inv _)]; abel
   have q v A B : besselTangent v * M A B = 0 ∧
     (M A B)ᴴ * besselTangent v = 0 := by simp [M, besselTangent]
   have t := abs_det_skew_congruence e.symm (F p * K) (skewCoords ∘ₗ logDerivU openCellChart p)
@@ -97,12 +97,12 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     (skewCoords ∘ₗ logDerivU (cayleyChart 1) p.2.2.2.1), det_eq_mul_of_block_triangular _ _
     (LinearMap.id.ext _), det_mulLeft_mulRight_real 1 (cayleyChart 1 p.2.2.2.1).1.1] at t
   simpa [abs_det_logDerivU_cayleyChart, mul_pow, pow_mul, Δ, diagLast, d.le, abs_of_pos, *,
-    gramDiscReal_eq, prod_univ_castSucc, pow_add, field] using t.symm
+    pairingMatrixDiscReal_eq, prod_univ_castSucc, pow_add, field] using t.symm
   all_goals simp [*, K, chartCoords, Prod.mk_zero_zero, LinearEquiv.prodAssoc]
   rotate_right; exact fun _ ↦ .trans (by simp [R, M, besselTangent]) congr(_ * (_ *
     ($(((mulLeftLinearMap .. ∘ₗ mulRightLinearMap ..).toContinuousLinearMap.hasFDerivAt.comp _ hγ
     ).unique ((hasFDerivAt_id _).congr_of_eventuallyEq
-    (.of_forall (@frameCols_gram_sectionMatrix _)))) _ * _)))
+    (.of_forall (@frameCols_pairingMatrix_sectionMatrix _)))) _ * _)))
   all_goals simp [entrywise, @skewCoords.eq_1 𝔰.BesselIndex, inclMatrix, -re_sum, -im_sum, R,
     skewOfReal,
     sum_univ_castSucc, -Matrix.mul_sub, -Matrix.add_mul]; clear * -; simp [besselTangent,
@@ -115,10 +115,10 @@ lemma openCellChart_injOn {𝔰 : Shape} : (𝔰.openCell ×ˢ Set.univ).InjOn o
     simpa [by simpa using congr(𝔰.definiteColsᴴ * $e),
       Prod.ext_iff] using congr(skewCoords (𝔰.isotropicColsᴴ * $e))
   rintro ⟨Z, _, q, _, r⟩ ⟨hZ⟩ ⟨_, _, p, _, s⟩ ⟨⟩ e
-  cases by simpa [openCellChart, realFrameGram_mul_invariant, realFrameGram_gramSection,
-    Subgroup.mul_mem_sup, unipotentOf_mem_besselU0, *] using congr(realFrameGram $e)
+  cases by simpa [openCellChart, realFramePairingMatrix_mul_invariant, realFramePairingMatrix_pairingMatrixSection,
+    Subgroup.mul_mem_sup, unipotentOf_mem_besselU0, *] using congr(realFramePairingMatrix $e)
   have c {x g} (e : openCellChart (Z, x) = g) := by
-    simpa [coe_gramSection, hZ.1, hZ, diagLast_sqrt_mul_inv] using congr($(eq_mul_of_mul_inv_eq
+    simpa [coe_pairingMatrixSection, hZ.1, hZ, diagLast_sqrt_mul_inv] using congr($(eq_mul_of_mul_inv_eq
       e).1.1 * (𝔰.frameCols * Z⁻¹ * @diagLast 𝔰 (√(cornerDefect Z))⁻¹))
   obtain ⟨this, e1⟩ := @u q p, (c e).trans (c rfl).symm
   simp [entrywise, inclMatrix, forall_and] at e1 this
@@ -132,8 +132,8 @@ open Real Fintype Metric
 𝗀(Z)/2, Z' lies in Ω (`Shape.openCell`), and ‖Z'⁻¹‖, ‖Z'‖, δ(Z')^{−1/2} ≤ P, with δ =
 `cornerDefect`. -/
 lemma mem_openCell_and_bounds_of_near {𝔰 M P Z Z'} (hg : M⁻¹ ≤
-  @gramDiscReal 𝔰 Z) (hM : 8 * (𝔰.ϱ + 1) ≤ M) (hZ : ∀ a b, ‖Z a b‖ ≤ M ^ 2) (hP : M ^ (9 * 𝔰.n) ≤
-  P) (h : Z' ∈ ball Z (P ^ 6)⁻¹) : gramDiscReal Z / 2 ≤ gramDiscReal Z' ∧ IsBoundedInCell Z' P := by
+  @pairingMatrixDiscReal 𝔰 Z) (hM : 8 * (𝔰.ϱ + 1) ≤ M) (hZ : ∀ a b, ‖Z a b‖ ≤ M ^ 2) (hP : M ^ (9 * 𝔰.n) ≤
+  P) (h : Z' ∈ ball Z (P ^ 6)⁻¹) : pairingMatrixDiscReal Z / 2 ≤ pairingMatrixDiscReal Z' ∧ IsBoundedInCell Z' P := by
   have ⟨r, m, _, _⟩ : 𝔰.n ≤ M ∧ 2 ≤ M ∧ M ≤ P ∧ 1 ≤ P := by grind [le_self_pow₀]
   have p n := hP.trans' ∘ pow_le_pow_right₀ (m := n) (by grind)
   have k := h.out.trans_le (c := 1) (by bound)
@@ -144,11 +144,11 @@ lemma mem_openCell_and_bounds_of_near {𝔰 M P Z Z'} (hg : M⁻¹ ≤
     [norm_pow, leadingMinor, norm_det_le_norm_pow, l2_opNorm_le_of_apply
     (by tauto), ← sq, Fintype.card_fin, mul_pow, ← pow_mul, ← pow_mul, p, l.is_le, r, p] <;> lia⟩)
     _ k).trans (c := M⁻¹ / 4) (by grw [mem_ball_iff_norm.1 h]; field; nlinarith))
-  have ⟨g, a⟩ : gramDiscReal Z ≤ 2 * gramDiscReal Z' ∧ 0 < gramDiscReal Z' := by
-    simp_all [forall_fin_succ', gramDiscReal, leadingMinor, frameDisc, mul_conj',
+  have ⟨g, a⟩ : pairingMatrixDiscReal Z ≤ 2 * pairingMatrixDiscReal Z' ∧ 0 < pairingMatrixDiscReal Z' := by
+    simp_all [forall_fin_succ', pairingMatrixDiscReal, leadingMinor, frameDisc, mul_conj',
       ← ofReal_pow]; grind [inv_pos]
   have ⟨n, _⟩ := mem_openCell_iff.2 a
-  grw [g, m, ← inv_mul_le_iff₀, ← sq, ← le_sqrt', gramDiscReal_eq n, sqrt_mul, sqrt_sq,
+  grw [g, m, ← inv_mul_le_iff₀, ← sq, ← le_sqrt', pairingMatrixDiscReal_eq n, sqrt_mul, sqrt_sq,
     inv_le_comm₀] at hg
   have d := hg; grw [mul_le_of_le_one_right] at d; rw [mul_inv, inv_mul_le_iff₀] at hg
   simp [IsBoundedInCell, Z'.inv_def, norm_smul, mem_openCell_iff]; grw [d, l2_opNorm_le_of_apply (by

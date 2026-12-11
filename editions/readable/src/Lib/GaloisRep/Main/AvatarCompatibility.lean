@@ -51,7 +51,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
   let χ : K.1 →* _ := ϑ.comp (.mk' (⟨_, ·.2.1.1⟩) (by simp [Subtype.ext_iff]))
   obtain ⟨⟨s, t, N, H, y, m⟩, O, L, _, _⟩ := isApproximatingMonoid_of_mem_closure (S :=
     {F | ∃ r Q μ M g w q k J, _}) (fun h ↦ F (by simpa [padicModel, ← map_mul, ← Pi.zero_def] using
-    congr((weylRep _ κ.2 (padicComponents g) *ᵥ ($h ⟨g, ·⟩)) i))) (padicModel_mem_uniformClosure _
+    congr((highestWeightRep _ κ.2 (padicComponents g) *ᵥ ($h ⟨g, ·⟩)) i))) (padicModel_mem_uniformClosure _
     ⟨by aesop, K.2⟩ (.mono (isOpen_localCongruence.preimage_of_continuous.mem_nhds (by simp))
     fun _ ↦ c _) {v | ¬_} ⟨_, hf⟩ (fun d h ↦ by simpa [V, χ, o.atPlace_eq_one, o'.atPlace_eq_one, *]
     using d.2.1.2) fun μ _ g j q M N ↦ Submodule.mapsTo_span (f := (padicModel ..).domRestrict _)
@@ -123,7 +123,7 @@ lemma sphericalCompat_of_odd [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E
     (H · <| ·.elim (mem_of_dvd _ (by simp [n])) (by simpa [·, ← e.2] using m)) (@F
     T).2 Z).symm.imp_left fun H {r} c ↦ (@H r c · A e.1) ∘ (hs.2 x nofun u e.2).1 fun v e ↦
     ⟨hμ.exists_gal_ne_one.imp (notMem_inertia_of_comap_ne ∘ (a.split_completely (L a m).1 v e).2 ·),
-    fun y c ↦ by simp [localNorm, ideleAt, ((e ▸ a).artinAt_units_trivial_iff_unramified _).2 fun _
+    fun y c ↦ by simp [localNorm, ideleAt, ((e ▸ a).reciprocityAt_units_trivial_iff_unramified _).2 fun _
     h ↦ ((L a m).2.1 h).2, v_adeleNorm_eq_one, locIdele_mem_idelesUnitOff c]⟩)
   choose ho hR ρ hρ hs' using
     (@hs · |>.exists_attached_descent (hr w.isPlaceOver_placeOver hp) Z he)
@@ -151,7 +151,7 @@ lemma sphericalCompat_of_odd [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E
     match hR 0 R A, L a hp with | ⟨i, j, y⟩, ⟨U, g, D⟩ => (hu a hp (hr ..) f).imp (isGoodAt_iff.2 <|
     isGoodAt_iff.1 · |>.imp i fun x s h ↦ (y ⟨s, g h⟩).2 _ (x _ h)) (.imp (j _) fun x hw P d s h ↦
     (y ⟨s, inv_mem (D hw h.1)⟩).2 _
-    (x _ P ((hs.2 w nofun _ (e ..)).2 ⟨by simp [(a.artinAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
+    (x _ P ((hs.2 w nofun _ (e ..)).2 ⟨by simp [(a.reciprocityAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
     (D hw h).2], a.split_completely U⟩ _ _ d).2 _ ((a.split_completely U _ (e ..)).1 ▸ h)))⟩
 /-- For a stably unramified CM field E, the ℓ-adic avatar μ of an algebraic character θ of type
 n satisfies the local clauses `AvatarCompatAt` (finite type, jumps, killing polynomials in
@@ -171,14 +171,14 @@ lemma avatarCompatAt_of_stablyUnram [PadicIso ℓ] {E} [Field E]
         local_clauses_of_retract 1 _ (by simp) (by tauto) c univ_mem ?_ (one_mul 1)
       (this θ.baseChange hu (S u (k ▸ u.1.absNorm_mem)).star_ne).imp T.1 (.imp (T.2.1 (by simp))
         fun c s m l t ↦ (c (.ofRingEquiv (·.2 ⟨_, a (inv_mem t.1)⟩)) m l (by rwa [k])).elim fun y
-        ⟨o, e, p⟩ ↦ ⟨_, by simp [v_localNorm (f := 1), *], (hu.localArtin_adeleNorm j).1 e,
+        ⟨o, e, p⟩ ↦ ⟨_, by simp [v_localNorm (f := 1), *], (hu.localReciprocity_adeleNorm j).1 e,
       by simpa [← adeleNorm_locIdele] using! T.2.2 _ ⟨⟩ p⟩)
     simp; refine (dense_of_mostFrobenii (eventually_mostFrobenii
-      (eventually_notMem_star_notMem ℓ {u}) fun y l ↦ (y.isPlaceOver.exists_localArtin_eq
+      (eventually_notMem_star_notMem ℓ {u}) fun y l ↦ (y.isPlaceOver.exists_localReciprocity_eq
       y.isFrob 1).elim fun z e ↦ ?_)).induction (fun _ ↦ id) (by apply isClosed_eq <;> fun_prop)
-    erw [AlgHeckeChar.avatar_localArtin _ y.isPlaceOver (.inl l.2.2) e.2, θ.1.1.comp_apply,
-      adeleNorm_locIdele, θ.avatar_localArtin y.isPlaceOver.isPlaceOver_below _
-      ((y.isPlaceOver.localArtin_adeleNorm j).1 e.2)]; simp [l]
+    erw [AlgIdeleClassChar.avatar_localReciprocity _ y.isPlaceOver (.inl l.2.2) e.2, θ.1.1.comp_apply,
+      adeleNorm_locIdele, θ.avatar_localReciprocity y.isPlaceOver.isPlaceOver_below _
+      ((y.isPlaceOver.localReciprocity_adeleNorm j).1 e.2)]; simp [l]
   have : CMType E := {}
   let ⟨v, o⟩ := (((Northcott.finite_le (h := FinPlace.q) (2 ^ Module.finrank ℚ E)).insert w).insert
     (star w)).exists_notMem

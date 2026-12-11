@@ -144,18 +144,18 @@ def heckeSum j := ∑ U with finrank (ResField v.1) (SubmoduleElem U) = j,
 
 /-- The Hecke algebra: the subalgebra of elements ∑ a_g [g] of k[G] supported on GUPlus E n whose
 function ∑ a_g 1_{gK} is left K-invariant. -/
-def heckeAlgebra := (spanOn k (GUPlus E n) ⊓ fixedToEigen (levelGU n 𝔑) (.id _)
+def doubleCosetAlgebra := (spanOn k (GUPlus E n) ⊓ fixedToEigen (levelGU n 𝔑) (.id _)
   (levelGU n 𝔑)).toSubalgebra ⟨Submodule.subset_span ⟨1, by simp, rfl⟩, by simp [fixedToEigen]⟩
   (by simp_all [fixedToEigen, -mem_levelSpace, spanOn.mul _ _ fun _ h _ ↦ mul_mem h])
 
 end
 
-variable {n 𝔑} (f : heckeAlgebra n ℂ 𝔑) (ω : _ → n → ℂ)
+variable {n 𝔑} (f : doubleCosetAlgebra n ℂ 𝔑) (ω : _ → n → ℂ)
 
 /-- For an element f = ∑ a_g [g] of the Hecke algebra of level 𝔑, the combination of cosets ∑
 a_g [gK], K = K(𝔑): the function ∑ a_g 1_{gK}. -/
 abbrev heckeCosetFn {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type}
-    [Fintype.{0} n] {𝔑 : 𝓞 E} (f : heckeAlgebra n ℂ 𝔑) := cosetFn (levelGU n 𝔑) f.1
+    [Fintype.{0} n] {𝔑 : 𝓞 E} (f : doubleCosetAlgebra n ℂ 𝔑) := cosetFn (levelGU n 𝔑) f.1
 
 /-- On a GL_n(E)-orbit of triples, with chosen representative (xK, y, i): f(x⁻¹y⁻¹xK)·ω(P_y, i),
 P_y the characteristic polynomial, if x satisfies `IsSignedFrame` at v₀ for J =
@@ -168,7 +168,7 @@ def countTerm (c : orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n))
 /-- Regularity of f: whenever f(x⁻¹y⁻¹x) ≠ 0 with y in GL_n(E) and x adelic, the characteristic
 polynomial of y is separable. -/
 def IsRegularHecke {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type} [Fintype.{0} n]
-    {𝔑 : 𝓞 E} (f : heckeAlgebra n ℂ 𝔑) :=
+    {𝔑 : 𝓞 E} (f : doubleCosetAlgebra n ℂ 𝔑) :=
   ∀ ⦃y : GL n E⦄ ⦃x⦄, heckeCosetFn f (γ y x) ≠ 0 → y.1.charpoly.Separable
 
 /-- The root r at the embedding t belongs to the Lie algebra: r = μ at t = Φ_{v₀}, r ≠ μ̄ at its
@@ -216,7 +216,7 @@ lemma mem_GUPlus_of_mem_levelGU : x ∈ levelGU n 𝔑 → x ∈ GUPlus E n :=
 
 lemma IsFrameFor.isHermitian_map {f : E →+* ℂ} : IsFrameFor β x → (β.map f).IsHermitian
   | ⟨_, h⟩ => .map ((isHermitian_map_iff (star_algebraMap_finAdele · |>.symm) (RingHom.injective
-    _)).1 (by simp [IsHermitian, ← gram_inv_of_gram_eq h, star_eq_adeleMap]; congr; aesop)) _
+    _)).1 (by simp [IsHermitian, ← pairingMatrix_inv_of_pairingMatrix_eq h, star_eq_adeleMap]; congr; aesop)) _
     (map_star_complex f)
 
 end
@@ -231,7 +231,7 @@ lemma isSignedFrameFor_one (g : Gf E n) : IsSignedFrameFor g.1 1 1 :=
 
 lemma IsFrameFor.exists_intCast_eq (h : x ∈ GUPlus E n) : IsFrameFor ((c : E) • 1) x → ∃ z : ℤ, z =
   c | ⟨_, e⟩ => by simpa [isIntegral_ratCast_iff] using fun i ↦
-    congr($(gram_inv_of_gram_eq e) i i ∈ Ô E).mp (sum_mem (by
+    congr($(pairingMatrix_inv_of_pairingMatrix_eq e) i i ∈ Ô E).mp (sum_mem (by
   simp [mul_mem, h.2, -coe_units_inv, star_eq_adeleMap]))
 
 lemma IsScalarFrame.eq_one_of_mem_levelGU (h : x ∈ levelGU n 𝔑) (e : IsScalarFrame x⁻¹ c) :
@@ -251,7 +251,7 @@ lemma IsFrameFor.unique w : IsFrameFor β x → IsFrameFor β' x → (β.map (Φ
   | ⟨ε, h⟩, ⟨δ, h'⟩, P, P' => by
     obtain ⟨⟨u, rfl⟩, b⟩ := mul_right_surjective ε δ, integralBasis E
     obtain ⟨⟨k, a⟩, e⟩ := by simpa [← map_trace, b.ext_elem_iff] using P.trace_pos.ne', by
-      simpa [by simpa using gram_inv_of_gram_eq h] using gram_inv_of_gram_eq h'
+      simpa [by simpa using pairingMatrix_inv_of_pairingMatrix_eq h] using pairingMatrix_inv_of_pairingMatrix_eq h'
     have ⟨s, q⟩ : ∃ s : ℚ, u.1.1 = s := ⟨_ * _, by
       simpa [← adeleCombination_repr b, adeleBasis, algebraMap_eq_smul_one, ← map_trace,
       ← smul_toAlgebra, ← eq_inv_smul_iff₀ a] using congr((adeleBasis b).repr (trace $e) k)⟩

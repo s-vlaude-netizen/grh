@@ -49,23 +49,25 @@ def sectionMatrix := 1 + (sectionFrame Z W - 𝔰.frameCols) * 𝔰.frameColsᴴ
   sectionFrame Z W * sectionCoeff W Z) * @diagLast 𝔰 s⁻¹ - 𝔰.dualFrameCols) * 𝔰.dualFrameColsᴴ
 
 variable {Z} (h : Z ∈ 𝔰.openCell)
-attribute [local simp] gramDiscReal frameDisc cornerDefect mul_conj' forall_fin_succ' diagLast
+attribute [local simp] pairingMatrixDiscReal frameDisc cornerDefect mul_conj' forall_fin_succ' diagLast
   l2_opNorm_conjTranspose openCell invCorner
   dist_eq_norm isUnit_iff_isUnit_det slitPlane_ne_zero mem_slitPlane_of_norm_lt_one Complex.sqrt
 attribute [local simp ←] conjTranspose_nonsing_inv ofReal_pow
 
-lemma gramDiscReal_eq (h : det Z ≠ 0) : gramDiscReal Z = ‖det Z‖ ^ 2 * cornerDefect Z := by
+lemma pairingMatrixDiscReal_eq (h : det Z ≠ 0) : pairingMatrixDiscReal Z = ‖det Z‖ ^ 2 * cornerDefect Z := by
   simp [Z.inv_def, adjugate_fin_succ_eq_det_submatrix', field]; rfl
 
 lemma mem_openCell_iff :
-  Z ∈ openCell ↔ 0 < gramDiscReal Z := by by_cases Z.det = 0 <;> simp_all [↓gramDiscReal_eq]
+  Z ∈ openCell ↔ 0 < pairingMatrixDiscReal Z := by
+                                          by_cases Z.det = 0 <;> simp_all [↓pairingMatrixDiscReal_eq]
 
-@[fun_prop] lemma continuous_gramDiscReal :
-  Continuous (@gramDiscReal 𝔰) := by fun_prop [gramDiscReal, frameDisc, leadingMinor]
+@[fun_prop] lemma continuous_pairingMatrixDiscReal :
+  Continuous (@pairingMatrixDiscReal 𝔰) := by
+                                     fun_prop [pairingMatrixDiscReal, frameDisc, leadingMinor]
 
 /-- The open cell, the domain of the double coset section, is an open set. -/
 lemma isOpen_openCell : IsOpen 𝔰.openCell :=
-  Set.ext (@mem_openCell_iff 𝔰) ▸ isOpen_Ioi.preimage continuous_gramDiscReal
+  Set.ext (@mem_openCell_iff 𝔰) ▸ isOpen_Ioi.preimage continuous_pairingMatrixDiscReal
 
 include h
 

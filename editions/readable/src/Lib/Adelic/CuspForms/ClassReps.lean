@@ -25,62 +25,64 @@ lemma exists_mul_mem_integralAbove (V := stdSpace E n) : ∃ γ, V.embFin γ * g
 
 variable [ι : PadicPlace p] {ξ} (c γ) (φ : AlgForm (E := E) n κ e) {α s C} {f : α → _}
 
-lemma weylGauge_embFin : weylGauge κ e ((stdSpace ..).embFin γ * g) (weightRep κ e _ γ ξ) =
-  weylGauge κ e g ξ := by
-  simp [weylGauge, map_weightRep, ← map_mul]; congr!; aesop (add simp [mul_assoc, inv_mul_eq_one])
+lemma highestWeightRepGauge_embFin : highestWeightRepGauge κ e ((stdSpace ..).embFin γ * g) (weightRep κ e _ γ ξ) =
+  highestWeightRepGauge κ e g ξ := by
+  simp [highestWeightRepGauge, map_weightRep, ← map_mul]; congr!; aesop (add simp [mul_assoc, inv_mul_eq_one])
 
 /-- The gauge of ξ at g is unchanged when g is multiplied on the right by an element k integral
 above p. -/
-lemma weylGauge_mul (hk : k ∈ integralAbove n p) : weylGauge κ e (g * k) ξ = weylGauge κ e g ξ :=
-  have {k} a g : weylGauge κ e (g * k⁻¹) ξ ≤ weylGauge .. := by simpa [weylGauge, ← Pi.mul_def]
+lemma highestWeightRepGauge_mul (hk : k ∈ integralAbove n p) : highestWeightRepGauge κ e (g * k) ξ = highestWeightRepGauge κ e g ξ :=
+  have {k} a g : highestWeightRepGauge κ e (g * k⁻¹) ξ ≤ highestWeightRepGauge .. := by
+                                                                simpa [highestWeightRepGauge, ← Pi.mul_def]
                   using
-    (norm_mulVec_le (weylRep_entry_mem _ fun _ ↦ adeleExtension_mem_intGL (k := k) _ a) (_ *ᵥ _))
+    (norm_mulVec_le (highestWeightRep_entry_mem _ fun _ ↦ adeleExtension_mem_intGL (k := k) _ a) (_ *ᵥ _))
   by grind [inv_mem, mul_inv_cancel_right]
 
-lemma weylGauge_smul : weylGauge κ e g (c • ξ) = ‖ιₚ c‖ * weylGauge κ e g ξ := by
-  simp [weylGauge, ← norm_smul, ← mulVec_smul, comp_def]; rfl
+lemma highestWeightRepGauge_smul : highestWeightRepGauge κ e g (c • ξ) = ‖ιₚ c‖ * highestWeightRepGauge κ e g ξ := by
+  simp [highestWeightRepGauge, ← norm_smul, ← mulVec_smul, comp_def]; rfl
 
-lemma weylGauge_le_one_iff ξ (hk : k ∈ integralAbove n p) : weylGauge κ e k ξ ≤ 1 ↔
+lemma highestWeightRepGauge_le_one_iff ξ (hk : k ∈ integralAbove n p) : highestWeightRepGauge κ e k ξ ≤ 1 ↔
   ∀ i, ‖ιₚ (ξ i)‖ ≤ 1 := by
-  rw [← one_mul k, weylGauge_mul _ hk]; simp [weylGauge, weylRep, pi_norm_le_iff_of_nonneg]
+  rw [← one_mul k, highestWeightRepGauge_mul _ hk]; simp [highestWeightRepGauge, highestWeightRep, pi_norm_le_iff_of_nonneg]
 
-lemma weylGauge_sum_le : 0 ≤ C → (∀ a ∈ s, weylGauge κ e g (f a) ≤ C) →
-  weylGauge κ e g (∑ a ∈ s, f a) ≤ C := by
-  simp_all [weylGauge, comp_def, ← s.sum_fn, mulVec_sum, norm_sum_le_of_forall_le_of_nonneg]
+lemma highestWeightRepGauge_sum_le : 0 ≤ C → (∀ a ∈ s, highestWeightRepGauge κ e g (f a) ≤ C) →
+  highestWeightRepGauge κ e g (∑ a ∈ s, f a) ≤ C := by
+  simp_all [highestWeightRepGauge, comp_def, ← s.sum_fn, mulVec_sum, norm_sum_le_of_forall_le_of_nonneg]
 
 /-- The bound c for the form φ read at d: the gauge of φ(g) at gd and ι is at most c for every
 g. -/
-def GaugeLe := ∀ g, weylGauge κ e (g * d) (φ.1 g) ≤ c
+def GaugeLe := ∀ g, highestWeightRepGauge κ e (g * d) (φ.1 g) ≤ c
 /-- The valuation ring O_ι ⊂ ℂ of complex numbers whose image under ι : ℂ → ℂ_p has absolute
 value at most 1. -/
 abbrev embValRing := (valuation.comap ιₚ).valuationSubring
 /-- The O_ι-module of forms φ in S that are integral at d: the value φ(g) has gauge at most 1 at
 gd for every g. -/
 def integralFormsAt (S : Submodule ℂ (AlgForm n κ e)) d := S.restrictScalars
-  embValRing ⊓ by use! .ofPred (GaugeLe d 1), ?_, ?_, fun a ↦ (weylGauge_smul .. |>.trans_le <|
-  mul_le_one₀ a.2 ?_ <| · ·) <;> simp_all [GaugeLe, weylGauge, (norm_add_le_max ..).trans]
+  embValRing ⊓ by use! .ofPred (GaugeLe d 1), ?_, ?_, fun a ↦ (highestWeightRepGauge_smul .. |>.trans_le <|
+  mul_le_one₀ a.2 ?_ <| · ·) <;> simp_all [GaugeLe, highestWeightRepGauge, (norm_add_le_max ..).trans]
 
 lemma Kf_le_localLevel {S} : Kf E n ≤ localLevel n S := fun _ h w _ ↦ mem_Kf_iff.1 h w
 
-lemma weylGauge_le_one_of_integralAbove (h : ∀ g ∈ integralAbove n p, ∀ i, ‖ιₚ (φ.1 g i)‖ ≤ 1) g :
-  weylGauge κ e g (φ.1 g) ≤ 1 :=
-  by cases exists_mul_mem_integralAbove p g 1; rw [← weylGauge_embFin, ← φ.2.2,
-  weylGauge_le_one_iff] <;> tauto
+lemma highestWeightRepGauge_le_one_of_integralAbove (h : ∀ g ∈ integralAbove n p, ∀ i, ‖ιₚ (φ.1 g i)‖ ≤ 1) g :
+  highestWeightRepGauge κ e g (φ.1 g) ≤ 1 :=
+  by cases exists_mul_mem_integralAbove p g 1; rw [← highestWeightRepGauge_embFin, ← φ.2.2,
+  highestWeightRepGauge_le_one_iff] <;> tauto
 
 variable {T} {n : _} [Fintype T] [Fintype n] {κ : T → _} (σ : ℂ ≃+* ℂ)
 
 /-- Duality for the Gram norm, σ an automorphism of ℂ: if |σ(c·v)| ≤ C for every c with |σ(c·w)|
 ≤ ‖σ(w)‖ for all w, then ‖σ(v)‖ ≤ C. -/
-lemma sqrt_weylNormSq_le_of_dual {v : WeylIndex n κ → _} {C} (h : ∀ c,
-  (∀ w, ‖σ (c ⬝ᵥ w)‖ ≤ √(weylNormSq (σ ∘ w))) → ‖σ (c ⬝ᵥ v)‖ ≤ C) : √(weylNormSq (σ ∘ v)) ≤ C := by
-  cases σ.surjective.comp_left ((√(weylNormSq (σ ∘ v)))⁻¹ • star (σ ∘ v) ᵥ* weylGramOver)
-  rcases (Real.abs_le_sqrt <| posDef_cauchy_schwarz weylGram_posDef (σ ∘ v) ·),
+lemma sqrt_highestWeightRepNormSq_le_of_dual {v : WeylIndex n κ → _} {C} (h : ∀ c,
+  (∀ w, ‖σ (c ⬝ᵥ w)‖ ≤ √(highestWeightRepNormSq (σ ∘ w))) → ‖σ (c ⬝ᵥ v)‖ ≤ C) : √(highestWeightRepNormSq (σ ∘ v)) ≤ C := by
+  cases σ.surjective.comp_left ((√(highestWeightRepNormSq (σ ∘ v)))⁻¹ • star (σ ∘ v) ᵥ* highestWeightRepPairingMatrixOver)
+  rcases (Real.abs_le_sqrt <| posDef_cauchy_schwarz highestWeightRepPairingMatrix_posDef (σ ∘ v) ·),
     σ.toRingHom.map_dotProduct ‹_›, h ‹_›
-  simp_all [← dotProduct_mulVec, ← coe_weylNormSq, abs_of_nonneg, inv_mul_eq_div, div_le_of_le_mul₀]
+  simp_all [← dotProduct_mulVec, ← coe_highestWeightRepNormSq, abs_of_nonneg, inv_mul_eq_div, div_le_of_le_mul₀]
 
-lemma sqrt_weylNormSq_sum_le {α} s (f : α → WeylIndex n κ → ℂ) : √(weylNormSq (σ ∘ ∑ a ∈ s, f a)) ≤
-    ∑ a ∈ s, √(weylNormSq (σ ∘ f a)) :=
-  sqrt_weylNormSq_le_of_dual σ (by simp_all [dotProduct_sum, norm_sum_le_of_le])
+lemma sqrt_highestWeightRepNormSq_sum_le {α} s (f : α → WeylIndex n κ → ℂ) : √(highestWeightRepNormSq (σ ∘ ∑ a ∈ s, f a)) ≤
+    ∑ a ∈ s, √(highestWeightRepNormSq (σ ∘ f a)) :=
+  sqrt_highestWeightRepNormSq_le_of_dual σ (by
+                                   simp_all [dotProduct_sum, norm_sum_le_of_le])
 
 variable {E n : Type} [Field E] [CMType E] [Fintype n]
   {K : Subgroup (Gf E n)}
@@ -99,23 +101,23 @@ instance : Fintype (StdClasses K) := @.ofFinite _ HasFiniteType.finite_classes
 /-- For K inside the stabiliser of the standard lattice and χ with values of finite order, the
 delta form attached to χ, x, v has, at every point g, gauge at ι at most the gauge of v at
 x. -/
-lemma weylGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
-  IsOfFinOrder (χ k)) {p} [Fact p.Prime] [PadicPlace p] {x v g} : weylGauge κ e g
-  ((deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤ weylGauge κ e x v := by
-  simp [deltaForm]; apply weylGauge_sum_le <;> intros; swap; split
-  simp [weylGauge_smul, ← weylGauge_embFin x ‹_›⁻¹,
-    ← weylGauge_mul (_ * x) (Kf_le_localLevel (hK.1 ‹_›)), mul_assoc]
+lemma highestWeightRepGauge_deltaForm_le [hK : IsLevel K] (hχ : ∀ k,
+  IsOfFinOrder (χ k)) {p} [Fact p.Prime] [PadicPlace p] {x v g} : highestWeightRepGauge κ e g
+  ((deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤ highestWeightRepGauge κ e x v := by
+  simp [deltaForm]; apply highestWeightRepGauge_sum_le <;> intros; swap; split
+  simp [highestWeightRepGauge_smul, ← highestWeightRepGauge_embFin x ‹_›⁻¹,
+    ← highestWeightRepGauge_mul (_ * x) (Kf_le_localLevel (hK.1 ‹_›)), mul_assoc]
   erw [(ιₚ.isOfFinOrder (hχ _)).norm_eq_one]
-  repeat simp [weylGauge]
+  repeat simp [highestWeightRepGauge]
 
 /-- For a level K with a character χ whose values have finite order and σ ∈ Aut ℂ, the value at
 any g of the delta form δ_x(v) on U(I_n) satisfies ‖σ δ_x(v)(g)‖² ≤ |Aut(x)|²·‖σ v‖² in the
 Gram norm. -/
-lemma weylNormSq_deltaForm_le (hχ : ∀ k, IsOfFinOrder (χ k)) (σ : ℂ ≃+* ℂ) x v g :
-  weylNormSq (σ ∘ (deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤
-  Nat.card (classAut stdEmbFin.range K x) ^ 2 * weylNormSq (σ ∘ v) := by
+lemma highestWeightRepNormSq_deltaForm_le (hχ : ∀ k, IsOfFinOrder (χ k)) (σ : ℂ ≃+* ℂ) x v g :
+  highestWeightRepNormSq (σ ∘ (deltaForm stdEmbFin (weightRep κ e _) χ x v).1.1 g) ≤
+  Nat.card (classAut stdEmbFin.range K x) ^ 2 * highestWeightRepNormSq (σ ∘ v) := by
   rw [← Real.sqrt_le_sqrt_iff (by bound)]; simp [deltaForm]
-  grw [sqrt_weylNormSq_sum_le, Finset.sum_le_card_nsmul]; simp; gcongr
+  grw [sqrt_highestWeightRepNormSq_sum_le, Finset.sum_le_card_nsmul]; simp; gcongr
   grind
-  intros; split; erw [weylNormSq_comp_smul, weylNormSq, ← gramForm_apply, gramForm_map_weightRep σ,
-    (σ.toMonoidHom.isOfFinOrder (hχ _)).norm_eq_one]; repeat simp [weylNormSq, gramForm_apply]
+  intros; split; erw [highestWeightRepNormSq_comp_smul, highestWeightRepNormSq, ← pairingMatrixForm_apply, pairingMatrixForm_map_weightRep σ,
+    (σ.toMonoidHom.isOfFinOrder (hχ _)).norm_eq_one]; repeat simp [highestWeightRepNormSq, pairingMatrixForm_apply]

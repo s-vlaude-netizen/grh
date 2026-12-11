@@ -88,7 +88,7 @@ lemma letterPoly_highestVector_holomorphic {o} {l : n → ℤ} (hl : ∀ a b, s 
     staircaseWeight n' s o (Pi.single c (κ τ)) (-w τ)) γ w := by
   apply prod_mem_holomorphicData ho (fun _ ↦ hl) (fun τ ↦ staircase_harmonic_highest (l' :=
     (c * equivFin n' ·)) hi ?_ hO _ (by aesop) ?_ (by tauto)) <;> fin_cases c <;> simp [letterPoly,
-    highestVector, weylKernel, highestPoly, tableauPoly, minor, _root_.permArray, fockLetters,
+    highestVector, highestWeightRepKernel, highestPoly, tableauPoly, minor, _root_.permArray, fockLetters,
     ite_and, sum_filter, rowSubst, apply_ite, Fin.val_inj, decrPosition, Injective]
 
 /-- Reproducing formula. Let 2n < n′, 𝔪 = (N) ≠ (1), c, b unramified, Q₀ ≠ 0 holomorphic of

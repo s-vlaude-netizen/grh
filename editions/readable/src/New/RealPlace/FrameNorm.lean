@@ -56,7 +56,8 @@ lemma besselSize_le_norm_mul : besselSize y' ≤ ‖(x⁻¹ * y').1.1‖ * besse
 
 lemma norm_inclMatrix_le_one {m n : Type} [Fintype m] [Fintype n] {e : n → m} (h : e.Injective) :
     ‖inclMatrix ℂ e‖ ≤ 1 := le_of_sq_le_sq (by simp [sq,
-  ← l2_opNorm_conjTranspose_mul_self, inclMatrix_gram_eq_one h, IsStarProjection.norm_le]) (by simp)
+  ← l2_opNorm_conjTranspose_mul_self, inclMatrix_pairingMatrix_eq_one h, IsStarProjection.norm_le]) (by
+                                                                                               simp)
 
 @[local simp] lemma norm_J₁ : ‖𝔰.J₁‖ = 1 := norm_of_mem_unitary IsHermInvolution.mem_unitary
 
@@ -70,27 +71,28 @@ lemma norm_le_of_mem_frameBox (h : x ∈ frameBox M) (h1 : 1 ≤ M) (h' :
     (PiLp.single 2 j (1 : ℂ))‖ = ‖Z‖ := congrArg _ (by ext; simp [mulVec_eq_sum, inner])
   grw [← mul_le_mul_iff_left₀ (one_pos.trans_le o), add_mul, ← norm_self_mul_star,
     norm_le_insert', norm_J₁, e, ← mul_assoc, ← sub_mul, norm_mul_le, ← s, norm_sum_le]
-  simp [↓norm_rankOne, splitGram, middleGram, mul_apply, ← Pi.sub_def, ← Pi.neg_def]
+  simp [↓norm_rankOne, splitPairingMatrix, middlePairingMatrix, mul_apply, ← Pi.sub_def, ← Pi.neg_def]
   grw [norm_sub_le, norm_sub_le, norm_add_le, h.1, h.1, h', h']
   simp; nlinarith [one_le_mul_of_one_le_of_one_le h1 o]
 
 lemma norm_inner_J₁_le {v w} : ‖⟪v, toEuclideanLin 𝔰.J₁ w⟫_ℂ‖ ≤ ‖v‖ * ‖w‖ := by
   grw [norm_inner_le_norm, ← one_mul ‖w‖, ← norm_J₁, ← l2_opNorm_mulVec]; rfl
 
-lemma realFrameGram_eq_inner : realFrameGram x a' b = ⟪frameVector y' a',
+lemma realFramePairingMatrix_eq_inner : realFramePairingMatrix x a' b = ⟪frameVector y' a',
   toEuclideanLin 𝔰.J₁ (frameVector (x⁻¹ * y') b)⟫_ℂ :=
   congr(($(y'⁻¹.2.symm) * x) _ _).trans (by simp_rw [mul_assoc]; apply dotProduct_comm)
 
-lemma realFrameGram_mul_invariant {s} (t : s ∈ besselU0 ⊔ besselH) : realFrameGram (s * x) =
-  realFrameGram x ∧ realFrameGram (x * s) = realFrameGram x := by simp [← Matrix.ext_iff,
-  realFrameGram_eq_inner (_ * x) (s * s), realFrameGram_eq_inner _ s, frameVector_mul, mul_assoc, *]
+lemma realFramePairingMatrix_mul_invariant {s} (t : s ∈ besselU0 ⊔ besselH) : realFramePairingMatrix (s * x) =
+  realFramePairingMatrix x ∧ realFramePairingMatrix (x * s) = realFramePairingMatrix x := by
+                                                                  simp [← Matrix.ext_iff,
+  realFramePairingMatrix_eq_inner (_ * x) (s * s), realFramePairingMatrix_eq_inner _ s, frameVector_mul, mul_assoc, *]
 
-lemma realFrameGram_eq_frameMatrix_mul {s} (h : s ∈ besselU) : realFrameGram x =
-  (frameMatrix s)ᴴ * realFrameGram (s * x) := by
-  simpa [↓mem_besselU0_iff.1] using! frameGram_inv_mul_mul (γ := s * x) h (one_mem _)
+lemma realFramePairingMatrix_eq_frameMatrix_mul {s} (h : s ∈ besselU) : realFramePairingMatrix x =
+  (frameMatrix s)ᴴ * realFramePairingMatrix (s * x) := by
+  simpa [↓mem_besselU0_iff.1] using! framePairingMatrix_inv_mul_mul (γ := s * x) h (one_mem _)
 
-lemma norm_realFrameGram_le_mul : ‖realFrameGram x a' b‖ ≤ ‖frameVector y' a'‖ * ‖frameVector
-  (x⁻¹ * y') b‖ := by grw [realFrameGram_eq_inner, norm_inner_J₁_le]
+lemma norm_realFramePairingMatrix_le_mul : ‖realFramePairingMatrix x a' b‖ ≤ ‖frameVector y' a'‖ * ‖frameVector
+  (x⁻¹ * y') b‖ := by grw [realFramePairingMatrix_eq_inner, norm_inner_J₁_le]
 
 /-- Let V_0, …, V_{2ϱ} have lengths at most M ≥ 1, with V_a = x⁻¹f_{a+1} for a ≤ ϱ, and h(V_a,
 V_b) = −1 if a+b = 2ϱ, 0 if a+b < 2ϱ. Then `besselSize` x ≤ 8(ϱ+1)M. -/
@@ -124,4 +126,4 @@ lemma besselSize_le_of_dual (hM : 1 ≤ M) (V : ℕ → _) (h : ∀ a, frameVect
   all_goals ext; apply (dotProduct_comm ..).trans
   show ⟪frameVector (u * x) _, v _⟫_ℂ = ite ..; aesop (add simp gramSchmidt_orthogonal)
   show ⟪toEuclideanLin _ (v _), v _⟫_ℂ = 0
-  simp [inner_eq_zero_symm, v, ← by simpa [e] using realFrameGram_eq_inner 1 (u * x), frameGram]
+  simp [inner_eq_zero_symm, v, ← by simpa [e] using realFramePairingMatrix_eq_inner 1 (u * x), framePairingMatrix]

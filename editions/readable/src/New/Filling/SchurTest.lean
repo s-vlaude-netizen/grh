@@ -81,7 +81,7 @@ lemma IsNear.le_classSize_and_cellMass_le {S : Filling E 𝔰} {γ} [ok : S.IsAd
     RCLike.mul_conj]; bound) : ‖Φ v (S.termDisc γ)‖ ≤
     _), one_mul, ← @NeZero.one_le (Fintype.card S.BesselCoord), ← le_sqrt_of_sq_le]
   simp [field, ← pow_mul, ← pow_add]; gcongr; exact h.dest.choose_spec ▸ by lia
-  simp_rw [cellMass, mainEnergy, besselDegree, gramDiscReal_realFrameGram_ratToInf, frameScaleSq,
+  simp_rw [cellMass, mainEnergy, besselDegree, pairingMatrixDiscReal_realFramePairingMatrix_ratToInf, frameScaleSq,
     ← pow_abs_two_mul (kappa ..), add_comm 𝔰.k, pow_add] at *
   grw [packetConst, unipOrder, siegelConst, ← two_le_pi, tsub_le_self, Nat.factorial_le_pow, ← b,
     ← S.N_prime.one_le, abs_kappa_le, tsub_le_self, tsub_le_self] at m; set g := S.g
@@ -142,14 +142,14 @@ lemma lintegral_boxCutoff_le_of_average c (m : Measure X) [SFinite m] {s : X →
   grw [Fintype.card_pi, Nat.cast_prod, ← (S.besselSys _).tail.lintegral_sq_cut_le,
     ← lintegral_classCutoff_mul_prod _ _ c]
   simp (disch := fun_prop) [lintegral_prod, ↓← lintegral_const_mul,
-    ← (measurePreserving_pi_orbitMeasure 𝔰.besselHaar₀).lintegral_comp]
+    ← (measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure₀).lintegral_comp]
   gcongr 1; by_cases x ∈ S.boxedPoints
   any_goals simp +contextual [← ofReal_norm, norm_smul, ((S.besselSys _).tail.isBesselFunction _).2,
     boxCutoff, classCutoff, mul_mem_boxedPoints_iff, *, (isBoxPartition_epsilon c).2, mem_sup_left,
     Subgroup.mem_inf.1 (_ : besselU0).2, ← mul_assoc, mul_right_comm _ _ (F _)]
   set p := Exists.choose _
   have e t := ((Equiv.inv _).tsum_eq _).trans congr(∑' k : (S.classUnip₀ c).subgroupOf (S.classUnip
-    c), $(lintegral_mul_left_eq_self (μ := .pi fun _ ↦ 𝔰.besselHaar₀) (fun u ↦ (p * F) (((u *
+    c), $(lintegral_mul_left_eq_self (μ := .pi fun _ ↦ 𝔰.besselInvariantMeasure₀) (fun u ↦ (p * F) (((u *
     t) · |>.1) * x) * p (S.ratToInf k * (u · |>.1) * x)) (⟨_, ratToInf_mem_besselU0 k⁻¹.2.2 ·⟩)))
   simp (disch := first | fun_prop | simp [← mem_subgroupOf]) [mul_assoc, ← Pi.mul_def
     (S.ratToInf _), *, ← lintegral_tsum, ↓lintegral_mul_const, -lintegral_const_mul] at e ⊢

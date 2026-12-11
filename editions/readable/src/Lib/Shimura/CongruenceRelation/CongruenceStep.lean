@@ -67,7 +67,7 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
     heckeIsogeny_inv_at_eq_basicCosetRep hG, (basicCosetRep_spec _).2])
   have Z {C v} h : μ • torsionClass v = 0 :=
     (torsionClass_mulVec_eq_zero · ((@Δ C v).1 h)) |> fun H ↦ by
-    rw [mulVec_mulVec, gram_inv_of_gram_eq isScalarFrame_heckeIsogeny.2.choose_spec] at H
+    rw [mulVec_mulVec, pairingMatrix_inv_of_pairingMatrix_eq isScalarFrame_heckeIsogeny.2.choose_spec] at H
     rw [← hM, mul_smul, smul_eq_zero_of_right]
     simpa [map_smul', ← map_nsmul, mul_mem, star_mem_Ô,
       (heckeIsogeny_mem_GUPlus w C).2, -coe_units_inv] using! H

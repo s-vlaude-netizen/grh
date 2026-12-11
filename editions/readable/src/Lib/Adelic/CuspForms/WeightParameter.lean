@@ -30,9 +30,9 @@ lemma hcParameter_eq_of_steps (L : ℕ → ℤ) (hs : ∀ p, p + 1 < N → L p =
 of compact unitary groups. If ⟨v, xu⟩ = 0 for all x, or the linear form f kills all xv, then
 f(u) = 0. -/
 lemma highestVector_cyclic (h : ∀ w, (l w).Injective) e (f : _ →ₗ[ℂ] ℂ) u : (∀ x,
-  gramForm (highestVector κ l) (conjWeylRep κ e (s := 1) x u) = 0) ∨ (∀ x,
+  pairingMatrixForm (highestVector κ l) (conjWeylRep κ e (s := 1) x u) = 0) ∨ (∀ x,
   f (conjWeylRep κ e (s := 1) x (highestVector κ l)) = 0) → f u = 0 := by
-  rintro ⟨⟩ <;> simpa [*, gramForm_highestVector_self, -Fintype.card_pi] using
+  rintro ⟨⟩ <;> simpa [*, pairingMatrixForm_highestVector_self, -Fintype.card_pi] using
     schur_orthogonality e f (highestVector κ l) u (highestVector κ l)
 
 include h
@@ -58,18 +58,18 @@ lemma IsHCParam.lowestKType_eq i : (l w).lowestKType i = e w + diagramWeight (ra
 /-- If l is twice the Harish-Chandra parameter of (κ, e), the matrix coefficient ⟨v⁺, ρ(x)v⁺⟩ of
 ρ = `conjWeylRep` on the product of compact groups U(n), at v⁺ = `highestVector`, is ∏_w conj
 ψ_{l_w}(x_w), with ψ = `HCParam.dsCoeff`. -/
-lemma IsHCParam.gramForm_conjWeylRep_eq_dsCoeff x : gramForm (highestVector κ l)
+lemma IsHCParam.pairingMatrixForm_conjWeylRep_eq_dsCoeff x : pairingMatrixForm (highestVector κ l)
   (conjWeylRep κ e (s := 1) x (highestVector κ l)) = ∏ w, conj ((l w).dsCoeff (x w)) := by
   choose _ _ using (exists_equiv_decrPosition <| h · |>.1)
-  simpa [↓gramForm_apply, ↓star_highestVector, highestVector, *, conjWeylRep,
+  simpa [↓pairingMatrixForm_apply, ↓star_highestVector, highestVector, *, conjWeylRep,
     conj_weightMinors.trans weightMinors_transpose.symm, mem_maxCompactU, dsCoeff_of_mem_maxCompactU
-    (h.hasGap _ 0), funext (h.lowestKType_eq _)] using! weylRep_coeff_eq_prod_weightMinors ..
+    (h.hasGap _ 0), funext (h.lowestKType_eq _)] using! highestWeightRep_coeff_eq_prod_weightMinors ..
 
 /-- If l is twice the Harish-Chandra parameter of (κ, e), the product over w of the formal
 degrees `formalDegree` of l_w
 for the compact group U(n) equals the dimension of the representation of weight κ. -/
 lemma IsHCParam.prod_formalDegree : ∏ w, (l w).formalDegree = card (WeylIndex n κ) := inv_injective
-  (ofReal_injective (by simpa [h.gramForm_conjWeylRep_eq_dsCoeff, h _, ↓dsCoeff_inv (h.hasGap _ 0),
+  (ofReal_injective (by simpa [h.pairingMatrixForm_conjWeylRep_eq_dsCoeff, h _, ↓dsCoeff_inv (h.hasGap _ 0),
   formalDegree, Pi.inv_def, ← prod_mul_distrib, conj_mul',
-  ← integral_fintype_prod_eq_prod, ← integral_complex_ofReal, gramForm_highestVector_self] using!
-  (fun v ↦ schur_orthogonality e (gramForm v) v v v) (highestVector κ l)))
+  ← integral_fintype_prod_eq_prod, ← integral_complex_ofReal, pairingMatrixForm_highestVector_self] using!
+  (fun v ↦ schur_orthogonality e (pairingMatrixForm v) v v v) (highestVector κ l)))

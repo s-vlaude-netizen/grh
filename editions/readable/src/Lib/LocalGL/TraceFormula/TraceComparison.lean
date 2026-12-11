@@ -66,9 +66,9 @@ c, of the integral over Γ\G of the term `Space.geometricTerm` of γ. -/
 def orbitalIntegral k Ω c := ∑' γ : (frameClass ⟨V.xFin, ·.1⟩) ⁻¹' {c}, ∫ x,
   V.geometricTerm k Ω γ.1 x ∂V.quotMeasure
 
-lemma mem_U_one_iff_gram_eq {y z β} (k : y.1ᴴ * .map β (algebraMap ..) * y.1 = 1) :
-  V.xFin⁻¹ * toFinGL z * y ∈ U 1 ↔ z.1ᴴ * V.J * z.1 = β := by erw [mem_U, gram_mul_of_gram_eq
-  (gram_mul_of_gram_eq (gram_inv_of_gram_eq gram_xFin) rfl) rfl, ← k, y.mul_left_inj,
+lemma mem_U_one_iff_pairingMatrix_eq {y z β} (k : y.1ᴴ * .map β (algebraMap ..) * y.1 = 1) :
+  V.xFin⁻¹ * toFinGL z * y ∈ U 1 ↔ z.1ᴴ * V.J * z.1 = β := by erw [mem_U, pairingMatrix_mul_of_pairingMatrix_eq
+  (pairingMatrix_mul_of_pairingMatrix_eq (pairingMatrix_inv_of_pairingMatrix_eq pairingMatrix_xFin) rfl) rfl, ← k, y.mul_left_inj,
   (star y).mul_right_inj, ← map_conjTranspose_mul_mul] <;> simp [← ext_iff, -Matrix.map_mul]
 
 @[fun_prop] lemma measurable_geometricTerm (hΩ : IsCompact Ω) (hm : Measurable k) γ : Measurable
@@ -95,7 +95,7 @@ lemma orbitalIntegral_unfold [Nonempty n] (j : ∃ C, ∀ g, ‖k g‖ * (∏ w,
   suffices _ from ⟨fun p ↦ (integral_tsum_orbit (i := V.ratEmbed.comp ofConjAct.toMonoidHom) (Γ :=
     V.Γ) V.ratEmbed_injective rfl (by fun_prop) (by simp [geometricTerm, ConjAct.smul_def,
     mul_assoc]) (congrArg _ (stabilizer_eq_centralizer _)) fun _ ↦ frameClass_eq_iff.trans
-    (by simp [↓V.mem_U_one_iff_gram_eq gram_xFin, Subtype.ext_iff, mem_U, isConj_iff])).imp_right
+    (by simp [↓V.mem_U_one_iff_pairingMatrix_eq pairingMatrix_xFin, Subtype.ext_iff, mem_U, isConj_iff])).imp_right
     (· (.inl this) |>.imp_right (·.2)), (hasSum_integral_of_lintegral this).tsum_fiberwise _⟩
   rcases j, V.exists_smul_mulVec_mem_latticeBall hΩ with ⟨⟨C, hC⟩, c, hc, H⟩
   refine' (lintegral_mono fun x ↦ _).trans_lt (lintegral_const_lt_top ofReal_ne_top)
@@ -205,7 +205,8 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
       ∃ h, ∀ w, (ratEmbed W ⟨y a, h⟩).1 w = diagTorus s (z a w ∘ σ w) := fun ⟨β, hy, hx, H⟩ ↦ by
     choose k hk a using fun w ↦ have ⟨_, _, _, K, S⟩ := exists_eigenbasis_diag_form hy w (σ w); S s
         (by simpa [↓K, ↓eval_interpolate_univ_node] using H w)
-    use ⟨β, _, gram_mkAdelicGL hk hx⟩, rfl, by simp [mem_U, hy.2], fun w ↦ ?_
+    use ⟨β, _, pairingMatrix_mkAdelicGL hk hx⟩, rfl, by
+                                               simp [mem_U, hy.2], fun w ↦ ?_
     ext : 2; erw [coe_mk]; simpa using! a w
   choose X e q _ using (F · 1 1 (o _))
   choose β _ hβ using fun a ↦
@@ -248,7 +249,7 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
   have c z (h : y a * z = z * y a) : (u a)⁻¹ * toFinGL z * u a = Y.xFin⁻¹ * toFinGL z * Y.xFin := by
     simp [*, mul_assoc, (hc _ _ _ _ h).left_comm]
   simp [← r, -real_smul]
-  erw [(hf _ _ _ ⟦_⟧).trans (frameClass_eq_iff.2 ⟨b, d ▸ (V.mem_U_one_iff_gram_eq gram_xFin).2 h,
+  erw [(hf _ _ _ ⟦_⟧).trans (frameClass_eq_iff.2 ⟨b, d ▸ (V.mem_U_one_iff_pairingMatrix_eq pairingMatrix_xFin).2 h,
     rfl⟩).symm, (T (j ⟨_,
     hy⟩)).2.2, IsCutoff.integral_orbitMeasure (β := (β a ·.2) ∘ (l⁻¹ * ·)) ⟨by fun_prop, fun g ↦ ?_⟩
     ((T _).1 _ ·.2), ← integral_fintype_prod_eq_prod, (by simp [Gf.val_ext_iff, coe_embFin,
@@ -259,25 +260,25 @@ theorem exists_trace_eq [Nonempty n] [StablyUnram E]
     hy⟩})), tsum_image (β a <| · * _) (Y.fact_embFin_injective.1.comp j.symm.injective).injOn]
   simp [embFin, mul_assoc, (by simpa using hγ <| j.symm ·)]
   ext; simp [mem_centralizer_iff, ← map_mul, reindex_equiv j, coe_embFin, Gf.val_ext_iff]
-  grind [mem_U_one_iff_gram_eq, gram_xFin, mem_U]
+  grind [mem_U_one_iff_pairingMatrix_eq, pairingMatrix_xFin, mem_U]
   simp [-Set.mem_image_equiv, Set.indicator, ← sum_filter]; by_contra! ⟨b, a⟩; apply b
   obtain ⟨γ, ⟨⟩⟩ := not_isEmpty_iff.1 (a <| @tsum_empty _ _ _ _ _ _ ·)
   have m := V.elliptic_of_integral_ne_zero hB ω hh he ((T _).2.2 ▸ a)
   choose _ d b J H using (exists_eigenbasis_diag_form m · 1)
-  have X w := gram_inv_of_gram_eq (x :=
+  have X w := pairingMatrix_inv_of_pairingMatrix_eq (x :=
     V.x.map (evalInf w)) (by simpa [stdForm] using! congr($(V.3).map (evalInf w)))
   have y w i u : 0 < d w i * (u : ℤˣ) ↔ ite (0 < d w i) 1 (-1) = u := by
-    have b := congrArg (fun M ↦ IsUnit M ∧ Mᴴ = M) (gram_mul_of_gram_eq (X w) (b w))
+    have b := congrArg (fun M ↦ IsUnit M ∧ Mᴴ = M) (pairingMatrix_mul_of_pairingMatrix_eq (X w) (b w))
     fin_cases u <;> simp [Complex.lt_def, Complex.ext_iff, Pi.isUnit_iff, Pi.star_def,
       -coe_units_inv] at b ⊢; grind
   choose τ H using fun w ↦
-    sylvester_law_of_inertia (gram_mul_of_gram_eq (X w) (H w _ (y w · _ |>.2 rfl)).choose_spec.1)
+    sylvester_law_of_inertia (pairingMatrix_mul_of_pairingMatrix_eq (X w) (H w _ (y w · _ |>.2 rfl)).choose_spec.1)
   norm_cast; simp_rw [← Fintype.card_subtype, ← card_fun]
   refine .symm (card_congr ((subtypeEquiv (.mulLeft τ) fun σ ↦ .trans ⟨fun ⟨_, a, o, e⟩ w ↦ ?_,
-    fun H ↦ mul_inv_cancel_left (W σ γ 0) V.xFin ▸ ⟨_, γ, (hU σ ..).2 ⟨_, m, by simp [gram_xFin],
+    fun H ↦ mul_inv_cancel_left (W σ γ 0) V.xFin ▸ ⟨_, γ, (hU σ ..).2 ⟨_, m, by simp [pairingMatrix_xFin],
     H⟩, hf ..⟩⟩ (forall_congr' fun w ↦ (J w _).trans ((reindex_equiv (σ w)).1.trans
     (by simp [↓eval_interpolate_univ_node, funext_iff, *])))).trans subtypePiEquivPi))
   obtain ⟨⟨β, _, f, H⟩, z, e⟩ := (hU σ ..).1 o, frameClass_eq_iff.1 (e.symm.trans (hf ..))
   rw [← (z.map (Φ w)).isUnit.posDef_star_left_conjugate_iff, mul_assoc, mul_assoc,
     ← aeval_semiconj (x := a.1.map (Φ w))] <;> simp [← e.2, ← Matrix.map_mul]
-  simpa [↓map_conjTranspose_mul_mul, mul_assoc] using! ((V.mem_U_one_iff_gram_eq f).1 e.1 ▸ H w :)
+  simpa [↓map_conjTranspose_mul_mul, mul_assoc] using! ((V.mem_U_one_iff_pairingMatrix_eq f).1 e.1 ▸ H w :)

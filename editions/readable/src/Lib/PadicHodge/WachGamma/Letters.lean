@@ -14,11 +14,11 @@ forms. -/
 noncomputable section
 open Finset Algebra Module Set Submodule WittVector Lift.FrobGroup
 
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {L L' :
-  Lift.KummerChart.JumpLattice O} {l a b : ℕ} {i i' : Lift.KummerChart.Letter} {n : ℤ} {x :
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.RootTowerChart Γ} {O} {L L' :
+  Lift.RootTowerChart.JumpLattice O} {l a b : ℕ} {i i' : Lift.RootTowerChart.Letter} {n : ℤ} {x :
   L.Ambient} (g : k.galMonoid) (F : L.Hom L') (m : Lift.FrobGroup Γ) {μ : L.Functional}
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 attribute [-instance] NormedAlgebra.toAlgebra NormedSpace.toModule
 
@@ -144,7 +144,7 @@ lemma sum_letterProj x : ∑ i, L.letterProj i x = x := by
     ← map_pow] using! congr(($e x⁻¹).1.1 0)))), zero_smul]] <;> simp
 
 /-- Let O be a domain and L potentially crystalline. The forms of type u at the letter i
-(`Lift.KummerChart.JumpLattice.formsOfType`) are spanned over Q̄_p, modulo those of type u − 1, by
+(`Lift.RootTowerChart.JumpLattice.formsOfType`) are spanned over Q̄_p, modulo those of type u − 1, by
 at most Σ jump_γ(u) of them, summed over the γ with γ(ζ) = θ(ω(i)).
 
 Known result: Kisin modules: Galois action trivial modulo the variable, Hodge–Tate weights read

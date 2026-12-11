@@ -196,9 +196,9 @@ variable (i : D.LineChoice) (Y : Matrix _ _ D.E) (φ : ℂ →+* ℂ)
 /-- For 1 ≤ j ≤ m, specialising the coordinates `Data.linePolyCoords` by z and φ: ℂ → ℂ gives a
 vector y whose polynomial is the specialised determinant product. If all |φτ(Y_ab)| and |φ(z_x)| are
 at most g⁴, then ‖y‖² ≤ (g⁹)^{31m·Σ_τ #`Data.DetIndex` j τ}. -/
-lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords j i Y; toPoly _ _ y =
+lemma highestWeightRepNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords j i Y; toPoly _ _ y =
     .map (φ.comp (eval z)) (inFirstCols (stackedDetProd (posEquiv j) (detRows j i Y))) ∧
-    (((∀ τ a b, ‖φ (Φ τ (Y a b))‖ ≤ D.gProd ^ 4) ∧ ∀ x, ‖φ (z x)‖ ≤ D.gProd ^ 4) → weylNormSq y ≤
+    (((∀ τ a b, ‖φ (Φ τ (Y a b))‖ ≤ D.gProd ^ 4) ∧ ∀ x, ‖φ (z x)‖ ≤ D.gProd ^ 4) → highestWeightRepNormSq y ≤
     ↑(D.gProd ^ 9) ^ (31 * D.m * ∑ τ, card (DetIndex j τ))) := by
   clear_aux_decl; refine (?_ : HasWeightNormLe ..).elim fun ξ h ↦ (?_ : _ ∘ _ = ξ) ▸ h
   simp_rw [stackedDetProd, map_prod, Fintype.card_eq_sum_ones, mul_sum, ← prod_pow_eq_pow_sum]
@@ -213,7 +213,7 @@ lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords
   let Z :=
     of (φ <| (detRows j i Y τ l).fromRows (fromCols 0 (of (z ⟨τ, ·, ·⟩))) · <| E.symm <| .inr ·)
   choose Y γ d b using exists_det_fromCols ((posEquiv j).trans E) Z
-  use γ • weylEval _ _ fun (x, i) ↦ (List.ofFn (Yᵀ (.inr x.2)))[i]!, funext fun x ↦
+  use γ • highestWeightRepEval _ _ fun (x, i) ↦ (List.ofFn (Yᵀ (.inr x.2)))[i]!, funext fun x ↦
     .symm (.trans (by
     simp [stackedDet, AlgHom.map_det, RingHom.map_det]
     refine det_eq_of_eq_det_one_mul (fromBlocks 1 0 (of fun u a ↦
@@ -228,17 +228,17 @@ lemma weylNormSq_linePolyCoords_le z : let y := φ ∘ eval z ∘ linePolyCoords
       (by cases l <;> simp [Z, E, apply_ite, q, NeZero.one_le, one_le_pow₀])]; norm_cast
     simp; exact pow_le_pow (by grw [A, Nat.sub_le, j.2.2]; exact D.nat_le_of_hasLogBound)
       D.nat_le_of_hasLogBound (by grw [A, Nat.sub_le, j.2.2]; grind)))
-  grw [weylNormSq_smul, weylNormSq, re_le_norm,
+  grw [highestWeightRepNormSq_smul, highestWeightRepNormSq, re_le_norm,
     ← norm_det_le_norm_det_of_posSemidef (posSemidef_self_mul_conjTranspose
     Y.toCols₂) (by convert Y.toCols₁.posSemidef_self_mul_conjTranspose; ext; simp)]
-  iterate 2 simp [star_weylEval, weylKernel, highestPoly, tableauPoly, minor, det_apply,
+  iterate 2 simp [star_highestWeightRepEval, highestWeightRepKernel, highestPoly, tableauPoly, minor, det_apply,
     rowSubst, ↓det_transpose, Fin.val_eq_val _ ⟨h, B⟩, -sum_sum_type, @sum_sum_type (Fin _)]
   simp [_root_.funext_iff, firstColsCoord, map_fockPairing, MvPolynomial.map_map, ← h.1]
 
 lemma toPoly_linePolyCoords : toPoly _ _ (linePolyCoords j i Y) =
   inFirstCols (stackedDetProd (posEquiv j) (detRows j i Y)) := MvPolynomial.ext _ _ fun d ↦ funext
   fun z ↦ by
-    simpa [← coeff_map] using! congr(($((weylNormSq_linePolyCoords_le j i Y 1 z).1)).coeff d)
+    simpa [← coeff_map] using! congr(($((highestWeightRepNormSq_linePolyCoords_le j i Y 1 z).1)).coeff d)
 
 /-- For 1 ≤ j ≤ m there are d ≤ 31m·∑_τ |`Data.DetIndex` j τ| and an integer 0 < H ≤ d^{3d} such
 that every H·`Data.linePolyCoords` is homogeneous of degree d, with coefficients in any subring of ℂ
@@ -249,8 +249,8 @@ lemma exists_denom_linePolyCoords : ∃ d ≤ 31 * D.m * ∑ τ, card (DetIndex 
   ∀ A : Subring ℂ, (∀ τ a b, Φ τ (Y a b) ∈ A) → Q ∈ (MvPolynomial.map A.subtype).range := by
   obtain ⟨J, K, a, -, c, -⟩ :=
     exists_dual_isometry (κ := (untwistedAuxPair j).colsPlus) (rowPos (BigIndex j)) _ rfl (by tauto)
-  have b i Y := congr((Kᵀ * $(c ▸ weylGram_mul_fockPairing) * Jᵀ)ᵀ • linePolyCoords j i
-    Y); simp [← Matrix.mul_assoc, a, mul_smul, ↓Kᵀ.mul_smul, weylGram_isSymm.eq,
+  have b i Y := congr((Kᵀ * $(c ▸ highestWeightRepPairingMatrix_mul_fockPairing) * Jᵀ)ᵀ • linePolyCoords j i
+    Y); simp [← Matrix.mul_assoc, a, mul_smul, ↓Kᵀ.mul_smul, highestWeightRepPairingMatrix_isSymm.eq,
     Int.cast_smul_eq_zsmul, -zsmul_eq_mul, -card_sum] at b
   refine ⟨∑ τ, ∑ h ∈ range (card (BigIndex j)), (card (BigIndex j) - h) *
     (untwistedAuxPair j).colsPlus τ h, ?_, _, hookNumber_pos, hookNumber_le (sum_mono fun _ ↦ ?_),

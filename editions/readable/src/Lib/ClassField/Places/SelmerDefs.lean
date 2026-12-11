@@ -56,7 +56,7 @@ structure IsFromU1 S I (χ : Gal(Ω/E) →* C) where
   isLocallyConstant : IsLocallyConstant χ
   exists_ideleChar : ∃ η : _ →* C, (∀ x, η (principalIdele x) = 1) ∧ (∀ a ∈ idelesUnitOff
     (.conjClosure S), (∀ w ∈ I \ S.conjClosure, Valued.v ((ideleAt w a).1 - 1) < 1) → η a = 1) ∧
-    ∀ x (g : Gal(Ω/E)), artinMap Gal(Ω/E) x = g → χ g = η (x / star x)
+    ∀ x (g : Gal(Ω/E)), reciprocityMap Gal(Ω/E) x = g → χ g = η (x / star x)
 
 /-- Given a ring map e:O→O', a character ψ:G→O' and a matrix representation ρ over O, the
 representation g ↦ ψ(g)·e(ρ(g)) over O'. -/
@@ -83,7 +83,7 @@ def cycInv := (Units.coeHom _).comp (cycCharIn (Γ := Gal(Ω/E)) Λ Ω ℓ)⁻¹
 
 /-- The rank-one representation Λ(−e): the character cyc^{−e} with values in Λ, as 1 × 1
 matrices. -/
-def tateTwist := (Matrix.scalar Unit).1.comp (cycInv ℓ E Λ ^ e)
+def cyclotomicTwist := (Matrix.scalar Unit).1.comp (cycInv ℓ E Λ ^ e)
 
 /-- The union over places above ℓ of the inertia groups if e = 0, and of the kernels of cyc in
 the decomposition groups if e ≠ 0. -/
@@ -93,4 +93,4 @@ def shaLocalSet := {g : Gal(Ω/E) | ∃ A : ClosurePlace, A.valuation ℓ < 1 �
 /-- The locally constant cocycles z in (Λ/ℓ^νΛ)(−e), unramified outside ℓ, vanishing on
 `shaLocalSet` for e, and, if e ≠ 0, odd: z(g^c) = −z(g). -/
 def shaOdd := .pi (shaLocalSet ℓ E e) ⊥ ⊓ (⨅ _ : e ≠ 0, LinearMap.ker (1 + .funLeft _ _ conjGal)) ⊓
-  selmerModule (tateTwist ℓ E Λ e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : Λ))
+  selmerModule (cyclotomicTwist ℓ E Λ e) (placesDividing E ℓ) ∅ (QuotSpan (ℓ ^ ν : Λ))

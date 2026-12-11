@@ -168,7 +168,7 @@ lemma Lift.uniform_period_bound {p} [ThePrime p] Γ [Group Γ] [OverGp Γ p] h :
   (a : Bcris) ∧ ∀ {T ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Fintype ι] (e : Basis ι ℤ_[p] T)
   {ρ}, IsCrystallineUpTo h ρ → (∀ t, a ⊗ₜ t ∈ span Amax (fixedPeriods ρ _ ⊤)) ∧ ∃ U U', U * U' =
   a • 1 ∧ ∀ g : Γ, ((ρ g).toMatrix e e).map ((↑) : _ → Amax) * U.map (toGp g • ·) =
-  U := let ⟨k, hf, _⟩ := exists_kummer_chart Γ
+  U := let ⟨k, hf, _⟩ := exists_rootTower_chart Γ
   let m := (.ofAdd (p.clog (3 * k.e)), 1)
   let α := (algebraMap ..).comp (toRingHom FrobGal _ m)
   ⟨α (k.E * tau) ^ h, by simpa using! (isUnit_smul_of_dvd_mu m k.associated_E_mul_tau_mu.dvd).pow h,
@@ -244,7 +244,7 @@ lemma isCrystalline_of_trace_limit {h} (hR : Continuous R.rep) (hn : IsTraceNond
   ι η → _} (hc : ∀ η x, IsCrystallineUpTo h (viaGroupRing w (X η x))) (hX : ∀ η x, Continuous (X η
   x).rep) (H : ∀ ε > 0, ∃ η, ∀ y, (∀ x, groupRingHom (X η x) y = 0) → ‖(groupRingHom R y).trace‖ ≤
   ε) : IsCrystalline (viaGroupRing w R) := by
-  obtain ⟨⟨κ, hf, -⟩, ⟨T, q, u, _, _, hs, hu, hi, -⟩, _, e, h₀, E⟩ := exists_kummer_chart Δ,
+  obtain ⟨⟨κ, hf, -⟩, ⟨T, q, u, _, _, hs, hu, hi, -⟩, _, e, h₀, E⟩ := exists_rootTower_chart Δ,
     exists_finite_groupRing_quotient Δ
     fun _ : Unit ↦ hR, HasUniqueDiv.of_isTorsionFree.{0, 0} Amax, uniform_period_bound Δ h
   let A := Amax; let Λ := WittFq κ.f; let := Algebra.compHom A (ofId Λ Ainf).1

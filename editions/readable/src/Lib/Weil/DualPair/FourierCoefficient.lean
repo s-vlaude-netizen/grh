@@ -120,7 +120,7 @@ lemma hasIntegrableTerms_integrated_name {P} (hP : P.IsConjDisjoint) {Ψ} (hΨ :
   (T.exists_short_isotropic · |>.imp fun _ ⟨h0, i, e⟩ ↦ ⟨(d : E) • _, _, _, e, fun j ↦ ⟨by
   intro; erw [LinearMap.map_smulₛₗ, move_vecAtPoint]; simpa using! o ⟨_, _⟩, by
     apply norm_le_pi_norm _ j⟩, by linarith, .inl i, by simp [← coe_units_inv, -conjTranspose_mul,
-    sourceTerm_varrho, kAdelic, lAdelic, iAdelic, ratMap_mul_ratMap, ↓gram_at_point_eq_map,
+    sourceTerm_varrho, kAdelic, lAdelic, iAdelic, ratMap_mul_ratMap, ↓pairingMatrix_at_point_eq_map,
     ← map_mul, Matrix.mul_add, ← AddMonoidHom.map_trace, ← map_add, Matrix.mul_assoc,
     ← S₀.vecAtPoint_hom, -matToVec_smul], .inl (by
     simpa [coordMatrix, Nat.cast_smul_eq_nsmul, Matrix.map_smul, ← ext_iff, (isUnit_natCast_finAdele
@@ -149,7 +149,7 @@ lemma centreCoeff_integral_eq_tsum β (hy : Continuous y := by fun_prop) :
   congr with z; rw [(hasSum_integral_of_lintegral (by
     simp_all [← ofReal_norm])).tsum_eq]; congr! 4 with _ h
   erw [← one_mul h, ← Prod.mk_mul_mk, ← rep_apply_apply, sourceTerm_radicalElt,
-    gram_at_point_eq_map]
+    pairingMatrix_at_point_eq_map]
   simp [trace_mul_comm z, ← mul_assoc, ← map_mul, ↓map_smul', field, mul_comm _ H.j]
 
 /-- Unfolding: let y be continuous, left Γ-invariant, satisfying
@@ -165,6 +165,7 @@ lemma centreCoeff_eq_integral_stabilizer {x₀} (h₀ : IsUnit (x₀ᴴ * V.J * 
         (∫ h, pairTheta W V a b f ⟨·, h⟩ * y h ∂V.quotMeasure) g = ∫ h, F h ∂S.qms :=
   (integral_tsum_orbit V.ratEmbed_injective (by rfl) (by fun_prop) (by
   intros; erw [thetaTerm_ratEmbed_mul]; tauto) (S.ext hS).symm fun z ↦ ⟨fun e ↦ V.witt
-  (.of_isUnit_gram (e ▸ h₀)) (.of_isUnit_gram h₀) e,
-  (·.choose_spec ▸ (U.gram_invariant ..).symm)⟩).imp (by bound)
+  (.of_isUnit_pairingMatrix (e ▸ h₀)) (.of_isUnit_pairingMatrix h₀) e,
+  (·.choose_spec ▸ (U.pairingMatrix_invariant ..).symm)⟩).imp (by
+                                                         bound)
   (· (.inl hi) |>.imp_right (D.centreCoeff_integral_eq_tsum hi _ ▸ ·.2))

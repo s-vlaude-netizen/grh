@@ -55,33 +55,33 @@ lemma map_cartanProduct (f : ℂ →+* K) :
 
 lemma mixedCartan_mulVec_cartanProduct y η : (mixedCartan n kp km).1.map (↑) *ᵥ cartanProduct ε 1 y
   η = (vecMulVec (schur _ (fun _ ↦ inclMatrix K (ε ∘ inl)) *ᵥ y) (schur _ (fun _ ↦
-  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec :=  congr($((ext_schur_weylEval (rowPos N) fun u y _ ↦
-  ext_schur_weylEval (rowPos m) fun w η _ ↦ by
+  inclMatrix K (ε ∘ inr)) *ᵥ η))ᵀ.vec :=  congr($((ext_schur_highestWeightRepEval (rowPos N) fun u y _ ↦
+  ext_schur_highestWeightRepEval (rowPos m) fun w η _ ↦ by
   let δ := (((equivFin N).sumCongr ((equivFin m).trans Fin.revPerm)).trans finSumFinEquiv).trans
     ((finCongr (by simp [← card_congr ε])).trans (equivFin n).symm)
   simp [cartanProduct, -mulVec_mulVec]; erw [(_ : LinearMap.pi _ _ = _), leftInv_mulVec_mixedCartan]
   any_goals rw [(mixedCartan ..).5 fun τ ↦ (by simp : IsUnit (reindex ε δ (fromBlocks (u τ) 0 0
     (w τ)ᵀ⁻¹))).unit, MixedCartanEmbedding.top]
-  ext; simp [*, ← card_congr ε, schur_mulVec_weylEval_of_detExp_zero,
-    inv_fromBlocks_zero₂₁_of_isUnit_iff', weylEval, nablaBasis, tableauPoly,
+  ext; simp [*, ← card_congr ε, schur_mulVec_highestWeightRepEval_of_detExp_zero,
+    inv_fromBlocks_zero₂₁_of_isUnit_iff', highestWeightRepEval, nablaBasis, tableauPoly,
     minor, RingHom.map_det, map]
   convert mul_comm .. <;> simp [← ε.symm_apply_eq, permArray, reindex_equiv δ, δ] <;> cases ε.symm
     _ <;> simp <;> grind [Finset.univ.sum_eq_zero, Fin] : .compr₂ _ (mulVecLin _) = ((vecMulVecBilin
   ..).compl₁₂ (mulVecLin _) (mulVecLin _)).compr₂ (.pi fun _ ↦ entryLinearMap ..))) y η)
 
-lemma weylRep_cartanProduct y η (g : _ → GL n K) :
-  weylRep (mixedWeight n kp km) (-∑ i ∈ .Ico 1 (card n), km · i) g *ᵥ cartanProduct ε 1 y η =
+lemma highestWeightRep_cartanProduct y η (g : _ → GL n K) :
+  highestWeightRep (mixedWeight n kp km) (-∑ i ∈ .Ico 1 (card n), km · i) g *ᵥ cartanProduct ε 1 y η =
   cartanProduct ε g y η := leftInv_mulVec_mixedCartan.symm.trans (congrArg _ (funext (by
   simp_all [↓MixedCartanEmbedding.intertwines, mixedCartan_mulVec_cartanProduct, mul_inclMatrix,
     HasColumnsBelow, mul_comm])))
-lemma weylNormSq_cartanProduct
-    : weylNormSq (cartanProduct ε 1 y η) =
-  weylNormSq y * weylNormSq η := have h := mixedCartan_mulVec_cartanProduct hN hm ε y η
-  by convert congr((star $h ⬝ᵥ weylGramOver ⊗ₖ weylGramOver *ᵥ $h).re)
-     simp [weylNormSq, star_mulVec, dotProduct_mulVec, ← (mixedCartan ..).3, -mulVec_mulVec]
+lemma highestWeightRepNormSq_cartanProduct
+    : highestWeightRepNormSq (cartanProduct ε 1 y η) =
+  highestWeightRepNormSq y * highestWeightRepNormSq η := have h := mixedCartan_mulVec_cartanProduct hN hm ε y η
+  by convert congr((star $h ⬝ᵥ highestWeightRepPairingMatrixOver ⊗ₖ highestWeightRepPairingMatrixOver *ᵥ $h).re)
+     simp [highestWeightRepNormSq, star_mulVec, dotProduct_mulVec, ← (mixedCartan ..).3, -mulVec_mulVec]
      congr 3 with; simp [mul_apply]
-     simp_all [↓map_vecMulVec_star, star_mulVec, ← dotProduct_mulVec, ← coe_weylNormSq,
-       schur_conjTranspose_weylGram_schur, mul_comm, inclMatrix, ← ext_iff, mul_apply]
+     simp_all [↓map_vecMulVec_star, star_mulVec, ← dotProduct_mulVec, ← coe_highestWeightRepNormSq,
+       schur_conjTranspose_highestWeightRepPairingMatrix_schur, mul_comm, inclMatrix, ← ext_iff, mul_apply]
 
 attribute [local simp] Finset.smul_sum classSum smul_smul
 

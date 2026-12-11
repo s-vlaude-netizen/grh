@@ -33,19 +33,19 @@ lift zero to W ⊕ H^N (character aυ^N) for data that are the vacuum off the le
 
 Non-lifts sharing one Hecke root have zero theta periods. -/
 lemma descentsVanish_hypSum u : DescentsVanish (hypSum N O.W) (stdSpace E n) (O.a *
-  WeilData.upsilonU1 ^ card N) O.places.conjClosureᶜ (star (algFormCoeff 1 (gramForm u) Ξ.1)) := by
+  WeilData.upsilonU1 ^ card N) O.places.conjClosureᶜ (star (algFormCoeff 1 (pairingMatrixForm u) Ξ.1)) := by
   have p := pairWeil_integrated O.W (stdSpace E n) O.a O.b
   simp [theta_eq_smul_star_lift_swap, -card_pi] at h0
   refine' descentsVanish_add_planes (descentsVanish_of_reflectionSum _ hQ hM fun P ↦ funext fun g ↦
     highestVector_cyclic (O.isHCParam_paramV · |>.1) O.detExp (.proj g ∘ₗ liftBilin _ _ ∘ₗ ⟨⟨fun u ↦
-    ⟨_, (isAutomorphic_star_algFormCoeff (gramForm u) Ξ).mem_rapidFunctions⟩, _⟩, _⟩) u
+    ⟨_, (isAutomorphic_star_algFormCoeff (pairingMatrixForm u) Ξ).mem_rapidFunctions⟩, _⟩, _⟩) u
     (.inr fun x ↦ _)) (removePlanes ..) _ hw _ (by grind [star_star]) (by simp [funext_iff,
     ← algFormCoeff_algFormRep, ↓mem_levelSpace.1 (Ξ.mem_sphericalAt hS)]) _
     ((map_heckePolyOp ((starLinearEquiv ℂ).1 ∘ₛₗ _) _ (by simp [funext_iff,
     algFormCoeff_algFormRep])).symm.trans ((congrArg _ congr(($hH).1)).trans (map_zero _))) hn
   any_goals simp [↓isAutomorphic_star_algFormCoeff, algFormCoeff,
     funext_iff, ↓HasWeight.charUnramifiedAt, testValue, frobValue]
-  simpa [algFormCoeff_apply, ← gramForm_conjWeylRep (e := O.detExp) x (highestVector _ _),
+  simpa [algFormCoeff_apply, ← pairingMatrixForm_conjWeylRep (e := O.detExp) x (highestVector _ _),
     liftBilin, pairWeil_apply, realConv, lift, mul_left_comm _ _⁻¹, mul_assoc] using
     congrFun (((pairThetaKer ..).swap.lift_omega_left (isAutomorphic_star_algFormCoeff _ Ξ)
     (x⁻¹, 1)).symm.trans (congr(lift _ $(p ..) _).trans (((hO.isEdge.2.lift_isForm_and_eq_realConv _
@@ -78,7 +78,7 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
   have hφ j : projOn _ O.places.conjClosureᶜ (φ j) = φ j := by erw [← boxProd_projOn,
     projOn_ϱ _ (by simp [matToVec, vecToMat, realVec, mul_apply, snd_sum]), projOn_vacElem,
     projOn_integrated, projOn_name_vacElem _ (by clear * - h𝔪; grind)]; rfl
-  let L j := gramForm (C (Pi.single j 1))
+  let L j := pairingMatrixForm (C (Pi.single j 1))
   have Y j := (isAutomorphic_star_algFormCoeff (L j) Ξ).comp_mul_right (1, x * A)
   let F h := ∑ j, pairTheta _ _ O.a 1 (φ j) (g, h) * star (algFormCoeff 1 (L j) Ξ.1) (h * (1,
     x * A))
@@ -90,9 +90,10 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
       theta_boxProd_target, mul_assoc, modDatum, pairWeil_boxProd_target (g₁ := (1, h₁)) (g₂ := (y,
       h)) .., ← Finset.mul_sum, ← rep_apply_apply, pairWeil_integrated_right,
       (by simp : (g, y, h) = (g, ↑h) * (1, y, 1)), realPairWeil_fockLetters]
-    erw [hf, ← gramForm_conjWeylRep (D (1, y, h)).1⁻¹, hC _ y⁻¹ _ (by tauto),
+    erw [hf, ← pairingMatrixForm_conjWeylRep (D (1, y, h)).1⁻¹, hC _ y⁻¹ _ (by
+                                                                      tauto),
       pi_eq_sum_univ' (conjWeylRep κ _ _ _), toLin'_apply, ← star_inj]
-    simp [algFormCoeff_apply, mul_assoc, weylRep, schur_map, -map_inv]; tauto
+    simp [algFormCoeff_apply, mul_assoc, highestWeightRep, schur_map, -map_inv]; tauto
   have := (period_eq_zero (by fun_prop) hΓ (fun c m h ↦ sum_congr _ _ fun j ↦ by erw [← mul_one g, ←
     mk_mul_mk, pairTheta_mul, pairWeil_eq_smul_of_projOn_eq _ (hφ j)] <;> simp [↓m,
     upsilonU1_det_of_mem_Kf m.1, mul_assoc h, ← (commute_supportedOn_trivialOn
@@ -128,8 +129,8 @@ lemma DividedSplitting.stdClassSum_inner_productForm_eq_zero {ϖ} [Fact (ϖ ≠ 
   inner ℂ (V.productForm L (x, h) y (star (kernelVector O b O.chosenModulusSq Ψ _ g h))) Ξ) = 0 :=
   stdClassSum_period_eq_zero hO hQ hM h0 hH hn V.ε (fun _ ↦ inclMatrix_mulVecLin_injective ..) (𝔪 :=
   O.chosenModulusSq) (cartanProduct V.ε 1 y ∘ₛₗ (starLinearEquiv ℂ).1) (fun g u ζ h ↦ by
-    simp [conjWeylRep, weylRep_cartanProduct, V.low, HasColumnsBelow]
-    simp [cartanProduct, weylRep, star_mulVec, ← mulVec_transpose, conjTranspose_transpose,
+    simp [conjWeylRep, highestWeightRep_cartanProduct, V.low, HasColumnsBelow]
+    simp [cartanProduct, highestWeightRep, star_mulVec, ← mulVec_transpose, conjTranspose_transpose,
       V.low.2.schur_mul_schur, ← map_inv, by simpa using (U.form_mul_inv_eq <| g ·)]
     congr! 6 <;> simp [h, entrywise, reindex_equiv V.ε]) (by simp [places_levelModulus_false])
   L.mem_supportedOn (by tauto) rfl fun k

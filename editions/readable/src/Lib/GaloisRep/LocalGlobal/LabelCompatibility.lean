@@ -36,7 +36,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
   induction' d.factorial using induction_on_primes with p g hp ih generalizing E <;>
     intro ⟨h₁, h₂, h₃, h₄⟩ hq σ a Y@⟨_, hg, hσ, φ, π, _, _, k, hφ, _, hz⟩
   omega
-  · obtain ⟨⟨x, v, u⟩, ψ, rfl⟩ := hA.exists_localArtin_eq (inv_mem hσ) 0,
+  · obtain ⟨⟨x, v, u⟩, ψ, rfl⟩ := hA.exists_localReciprocity_eq (inv_mem hσ) 0,
       h₁.exists_eq_prod_of_splits T (by grind [pow_pred_eq_one_iff, card_ResField, w.one_lt_q])
     choose z hz ξ l o hξ using
       exists_sorted_of_detChar (ρ := localFormRep ..) (v_uniformizer w) isUnitary_localFormRep
@@ -45,7 +45,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
       simpa [-Units.ext_iff] using! h₄.1) (surjInv_eq _) (by simpa [labelChar_X_sub_C] using! h₄.2)
     choose θ M using hr.exists_det_eq_avatar z.2 (he.of_mem_cyclicSpan hz l.1)
     rw [← congr(map ιℓ.toRingHom $(hξ _ v)).trans (c := Multiset.prod _)]
-    simpa +contextual [M, v, hA.valuation_natCast_eq_one_iff, (θ.avatar_localArtin hA · u) ∘ .inl,
+    simpa +contextual [M, v, hA.valuation_natCast_eq_one_iff, (θ.avatar_localReciprocity hA · u) ∘ .inl,
       (M.2.1 ..).1 v (.trans congr(rightRegular ℂ _ _ (atSplit hw $(by simp [reindexGL]))
       _) congr($((compactMean_eq_self _ (map_mem_levelSpace_of_commute l.2.1 fun _ ↦
       .map (by ext; simp [mul_comm]) _)).symm.trans (l.2.2 (fun _ ↦ x) monotone_const)).1)),
@@ -57,7 +57,8 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     .ofZMod p <| Valued.v ·.1 |>.log) (by simp)) (x₀ := uniformizer w) (by simp [map_eq_zero_iff])
     (by simp [← ofAdd_nsmul, ← map_nsmul]) (by simp +contextual)
   obtain ⟨⟨⟩, H⟩ := (hb u).2 rfl,
-    (hA.artinAt_units_trivial_iff_unramified (symmetrise μ)).1 (by simp +contextual [G])
+    (hA.reciprocityAt_units_trivial_iff_unramified (symmetrise μ)).1 (by
+                                                                   simp +contextual [G])
   let w := u.below E
   obtain ⟨a, ⟨j, hj⟩, i, e⟩ := (hA.ramification_in_tower _ B).2.1 H, exists_resField_hom w
     ((algebraMap (𝓞 (stepField μ)) (ResField u)).comp _) fun _ ↦ (algebraMap_ResField_eq_zero.2 ·),
@@ -78,7 +79,7 @@ lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty 
     (ResField u), ← n, j.algebraMap_toAlgebra, -FinPlace.q_bounds] at hg hz hq hχ ⊢
   exact (sphericalCompat_std u hf' he').1.rec fun _ r ↦
     ((hs.exists_attached_descent r he' he).2.1 hr A).rec fun a ⟨b, d⟩ ↦ .imp a (.imp (b _) ((d ⟨σ,
-    H hσ, (hA.artinAt_trivial_iff_decompGroup_le _).1 D hσ.1⟩).rec fun d e ↦ .imp (e _) (d ▸ ·)))
+    H hσ, (hA.reciprocityAt_trivial_iff_decompGroup_le _).1 D hσ.1⟩).rec fun d e ↦ .imp (e _) (d ▸ ·)))
     (ih hf' he' r B ⟨h₁.map _, hχ, h₃, hl⟩ hq ⟨B, hg.2, hσ, φ, algebraMap _ _ π, _, _, k,
     (e · ▸ rfl), by simp [w, B.isUniformiser_iff, hA.isUniformiser_iff.1, *,
     ← w.valuation_liesOver _], hz⟩)

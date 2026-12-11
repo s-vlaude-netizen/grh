@@ -51,7 +51,7 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
     ↑(c z) ≤ f y) → ∀ᶠ L in (𝓝 0).smallSets, IsClopen L → (∑ z ∈ s, ↑(c z)) * volume L ≤ .ofReal
     ((1 + S.b⁻¹ ^ 6) * Fintype.card S.Classes * S.siegelConst * (∏ v,
     (‖Φ v t‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)) * ∫⁻ e,
-    {e | ((S.latMiddle _).splitGram *ᵥ e) (𝔰.besselFrame 𝔰.top) - ratToPlaces T t ∈ L}.indicator f e
+    {e | ((S.latMiddle _).splitPairingMatrix *ᵥ e) (𝔰.besselFrame 𝔰.top) - ratToPlaces T t ∈ L}.indicator f e
     ∂F.floorQuadric 𝔰.top := fun hs ↦ if y0 : ∑ z ∈ s, (c z : ℝ≥0∞) = 0 then by simp [y0] else by
   obtain ⟨N0, ⟨_, d⟩⟩ := S.N_prime.pos, S.ϱ_le_k.dest
   set β := (t * star t - S.N ^ 2) / S.N
@@ -160,11 +160,11 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   (i : j) {R : Matrix _ _ ℂ} {ρ : _ → ℝ} {r} : let a (p : Fin 𝔰.ϱ → T₀) := padTuple (p · |>.1) t
   let ω p := Units.map (ratToPlaces T) ∘ a p
   let y i := r ^ 2 * ‖∑ p,
-    S.cosetAmplitude T (c i) (S.reduction (n i)) (c' i) (weylElem 𝔰.ϱ (a p) * γ i)‖ ^ 2
+    S.cosetAmplitude T (c i) (S.reduction (n i)) (c' i) (swapElem 𝔰.ϱ (a p) * γ i)‖ ^ 2
   let G := (∏ v, (‖Φ v t.1‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)
   (∀ i, R = .gram ℂ fun p ↦ ρ p • besselCorrelation volume (.toLp 2 <| S.besselFn ·) (S.ratToInf
-    (weylElem 𝔰.ϱ (a p) * γ i))) → (∀ p, ρ p * (F.headDensity 𝔰.ϱ (ω p) 1).toReal = r * √G) →
-    (∀ i p, S.IsIntegralOff T (S.termPosition (c i) (c' i) (weylElem 𝔰.ϱ (a p) * γ i))) → ∀ᶠ L in
+    (swapElem 𝔰.ϱ (a p) * γ i))) → (∀ p, ρ p * (F.headDensity 𝔰.ϱ (ω p) 1).toReal = r * √G) →
+    (∀ i p, S.IsIntegralOff T (S.termPosition (c i) (c' i) (swapElem 𝔰.ϱ (a p) * γ i))) → ∀ᶠ L in
     (𝓝 0).smallSets, IsOpen L ∧ IsCompact L ∧ 0 ∈ L → ∑ i, y i ≤ (1 + S.b⁻¹ ^ 6) * S.packetConst *
     (∑ p, ∑ q, R p q * (F.topKernel L Z (ω p) (ω q) / volume.real L / Z.massRatio.toReal)).re := by
   intro a ω y G hR w hw
@@ -214,7 +214,7 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   obtain ⟨⟨rfl, f⟩, q, e⟩ := by simpa [g, funext_iff] using And.intro e (q.trans q'.symm)
   have x := unitriGroup_inf_floorGroup_last.le (inv_mul_mem_of_orbitPoint_eq (hu i) (hu k)
     (by simpa [funext_iff, Unique.forall_iff, orbitPoint, floorGroup_apply (hu
-    _), e, frameGram, splitGram, mul_apply, middleGram] using (hs k ▸ hs i :)))
+    _), e, framePairingMatrix, splitPairingMatrix, mul_apply, middlePairingMatrix] using (hs k ▸ hs i :)))
   obtain ⟨z, ⟨m⟩⟩ := eq_and_mem_classUnip_of_besselS (mem_unitriGroup_of_mem_floorGroup x)
     (by simpa [termPosition, q, mul_assoc] using
     (hF.mem_principalLevel_iff (x := _⁻¹ * _).2 ⟨mul_mem (inv_mem (ho i)) (ho k), by simpa⟩))
@@ -266,8 +266,9 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
   obtain ⟨rfl, ⟨i, e⟩, o⟩ := a.eq_of_not_lt' b, hF.1.floorForm_top_eq_integral Z p q ξ,
     L.2.measurableSet
   have ⟨I, s⟩ := integral_skew_product (volume.map_sub_left_eq_self <|
-    (S.latMiddle _).frameGram ·⁻¹.1 𝔰.top 𝔰.top) (i.mul_prod (((by fun_prop : ContinuousOn
-    (P.ψ <| -ξ * ·) L).integrableOn_compact hl).integrable_indicator o)) (by fun_prop [frameGram])
+    (S.latMiddle _).framePairingMatrix ·⁻¹.1 𝔰.top 𝔰.top) (i.mul_prod (((by
+                                                                   fun_prop : ContinuousOn
+    (P.ψ <| -ξ * ·) L).integrableOn_compact hl).integrable_indicator o)) (by fun_prop [framePairingMatrix])
   refine (fun k ↦ ⟨((I.congr k).div_const _).div_const _, .symm ⟨fun u ↦ ?_, ?_⟩⟩)
     (P.ae_isUnit.mono fun | _, ⟨t, rfl⟩ => ?_)
   any_goals simp_rw [← integral_congr_ae k, s, integral_const_mul, integral_mul_const, ← e]
@@ -275,7 +276,7 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
     Er a u (by left; rfl)]
   iterate 2 simp +contextual [norm_indicator_eq_indicator_norm, o, Pi.one_def, finHeadWeight,
     Measure.real, toReal_eq_zero_iff, hl.measure_ne_top, L.2.measure_ne_zero _ ⟨0, L.zero_mem⟩]
-  erw [topKernel, ← integral_indicator (o.preimage (by fun_prop [frameGram]))]
+  erw [topKernel, ← integral_indicator (o.preimage (by fun_prop [framePairingMatrix]))]
   simp [← integral_const_mul, Set.indicator, mul_sub, mul_right_comm _ _ (P.ψ _),
     ← P.ψ.map_add_eq_mul, correlation, Level.headDensity, prod_range, ne_of_lt]
   grw [ite_eq_left zero_le, ofReal_div_of_pos (by bound), IntermediateGroup.massRatio,
@@ -290,4 +291,4 @@ lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMTyp
     mul_eq_top]
   ring; rfl
   simp [Level.floorZeroForm, enorm_integral_phase_eq_upperPairing, formModulus, descConv.eq_1,
-    weylRatio, ← formIntegrandOne_eq Γ C, formIntegrandOne, ← sq, mul_pow]
+    swapRatio, ← formIntegrandOne_eq Γ C, formIntegrandOne, ← sq, mul_pow]

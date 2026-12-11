@@ -20,8 +20,8 @@ abbrev Shape.Form.besselH := T.GT 𝔰.n
 abbrev Shape.Form.besselS := T.unitriGroup 𝔰.n
 export Shape.Form (besselH besselS)
 
-instance [h : IsHermUnit T] : IsHermUnit T.splitGram :=
-  ⟨by simp [splitGram, h.1], .of_mul_eq_one _ (splitGram_mul h.2.mul_val_inv)⟩
+instance [h : IsHermUnit T] : IsHermUnit T.splitPairingMatrix :=
+  ⟨by simp [splitPairingMatrix, h.1], .of_mul_eq_one _ (splitPairingMatrix_mul h.2.mul_val_inv)⟩
 
 attribute [local simp] FI.level entrywise
 

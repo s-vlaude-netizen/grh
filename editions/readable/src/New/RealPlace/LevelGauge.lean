@@ -9,7 +9,7 @@ This file: Invariant measure as a tower of big cells; definitions of level, gaug
 pairing kernels.
 
 Letters: H_l is `Shape.Form.GT`, Q_l is `Shape.Form.unitriGroup`, 𝒩_{<l} is
-`Shape.Form.unipotentBelow`, η_l is `Place.heisenbergMeasure`, w_p is `weylElem`, f is the frame
+`Shape.Form.unipotentBelow`, η_l is `Place.heisenbergMeasure`, w_p is `swapElem`, f is the frame
 (e₁, …, e_ϱ, z); the module md, the character ψ and the Plancherel constant c are fields of
 `Place`. -/
 
@@ -18,7 +18,7 @@ noncomputable section
 
 open Matrix MeasureTheory Measure FI ENNReal Fintype Place TraceOne Function Filter
 variable {A} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P : Place A] (ι)
-  [Fintype ι] {𝔰 : Shape} (T : 𝔰.Form A) (m) [IsHermUnit T.splitGram] {l i j}
+  [Fintype ι] {𝔰 : Shape} (T : 𝔰.Form A) (m) [IsHermUnit T.splitPairingMatrix] {l i j}
 
 /-- A level: a basis of V_ϱ, measures θ on H_ϱ and μH on H_{ϱ+1}, a hermitian unit g, an open
 ball 𝔅 in V, a compact box Bx, measurable positions Cm. -/
@@ -41,9 +41,9 @@ namespace Level
 
 attribute [instance] sFinite_theta sFinite_measureH neZero_measureH
 
-/-- The measure θ_l of floor l: the law of w_l(c)⁻¹ν under `Place.weylLaw` and η_l for l < ϱ; θ,
+/-- The measure θ_l of floor l: the law of w_l(c)⁻¹ν under `Place.swapLaw` and η_l for l < ϱ; θ,
 μH for l = ϱ, ϱ+1; the unit mass at 1 beyond. -/
-def floorMeasure l := if l < 𝔰.ϱ then weylLaw l ∗ₘ heisenbergMeasure l else if l =
+def floorMeasure l := if l < 𝔰.ϱ then swapLaw l ∗ₘ heisenbergMeasure l else if l =
   𝔰.ϱ then F.θ else if l = 𝔰.n then F.measureH else dirac 1
 
 instance : SFinite (F.floorMeasure l) := by fun_cases floorMeasure <;> infer_instance
@@ -96,9 +96,9 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
   (F.floorQuadric b) := ⟨by fun_prop, b.lastCases
   (by simp [floorMeasure, theta_spec]) fun a ↦ ext_of_lintegral _ fun Φ _ ↦ by
   rw [← ((isDisintegration_quadricMeasure (IsHermitian.submatrix ‹IsHermUnit _›.1 (·.1))).map _
-    ((gram_inclMatrix (![.inl a, eStar a] ⊕ᵥ @Subtype.val _ (a + 1 ≤ floorOf ·)) 1).trans _)).unique
+    ((pairingMatrix_inclMatrix (![.inl a, eStar a] ⊕ᵥ @Subtype.val _ (a + 1 ≤ floorOf ·)) 1).trans _)).unique
     (F.isDisintegration_floorVolume _ (map_inclMatrix_eq_floorVolume _ _ _))]
-  any_goals simp [gram_inclMatrix, ← ext_iff]; grind
+  any_goals simp [pairingMatrix_inclMatrix, ← ext_iff]; grind
   simp (disch := with_unfolding_all fun_prop) [floorMeasure, heisenbergMeasure, lintegral_map,
     mconv, lintegral_prod, lintegral_withDensity_eq_lintegral_mul, volume_eq_prod]
   rw [lintegral_congr_of_ae_imp ae_isUnit]; rintro _ ⟨t, rfl⟩
@@ -107,7 +107,7 @@ lemma measurePreserving_orbitPoint : MeasurePreserving (orbitPoint b) (F.floorMe
     heisenbergElem_inv, ← mulVec_mulVec, -mulVec_single]
   congr! 3; rw [lintegral_sub_left_eq_self (Φ <| heisenbergElem a ⟨_, ·⟩ |>.1.1 *ᵥ _)]
   congr!; simp [↓heisenbergElem_mulVec, flatChart, inclMatrix_val_mulVec, -inverse_star_unit,
-    floorWeyl, weylOn, level, ← Pi.single_apply, col_apply', ↓splitGram_col, ← gram_inclMatrix]
+    floorSwap, swapOn, level, ← Pi.single_apply, col_apply', ↓splitPairingMatrix_col, ← pairingMatrix_inclMatrix]
   simp [funext_iff, inclMatrix, mulVec_apply_eq_sum, ← mulVec_smul, star_mulVec_dotProduct]
   grind [invOf_mul_self, Matrix.mul_assoc]⟩
 
@@ -122,7 +122,7 @@ lemma measurePreserving_mulVec_orbitPoint (hs : s ∈ GT b) : MeasurePreserving 
 lemma ae_floorMeasure_mem : ∀ᵐ x ∂F.floorMeasure l, x ∈ GT l := by
   fun_cases floorMeasure <;> simp [theta_spec, measureH_spec,
     ae_mem_mconv _ (eventually_and.1 ae_mem_floorUnipotent).1 measurableSet_floorGroup,
-    ae_map_iff measurable_floorWeyl.fun_inv.aemeasurable, measurableSet_floorGroup, *]
+    ae_map_iff measurable_floorSwap.fun_inv.aemeasurable, measurableSet_floorGroup, *]
 
 @[congr] lemma lintegral_floorMeasure_congr {μ} (e : F.floorMeasure l = μ) (h : ∀ σ ∈ GT l, f σ =
   Φ σ) : lintegral (F.floorMeasure l) f = lintegral μ Φ :=
@@ -133,17 +133,17 @@ lemma ae_floorMeasure_mem : ∀ᵐ x ∂F.floorMeasure l, x ∈ GT l := by
 lemma upperMeasure_eq_succ_mconv : F.upperMeasure l = F.upperMeasure (l + 1) ∗ₘ F.floorMeasure
   l := by grind [descConv.eq_def, floorMeasure, mconv_dirac_one]
 
-lemma descConv_floorMeasure_succ (h : l < 𝔰.ϱ) : descConv F.floorMeasure l (i + 1) = (weylLaw l ∗ₘ
+lemma descConv_floorMeasure_succ (h : l < 𝔰.ϱ) : descConv F.floorMeasure l (i + 1) = (swapLaw l ∗ₘ
   descConv F.floorMeasure (l + 1) i) ∗ₘ heisenbergMeasure l := by rw [descConv, floorMeasure,
   ite_eq_left h, ← mconv_assoc, mconv_comm_of_ae ((ae_descConv_mem ae_floorMeasure_mem).mono fun s k
   ↦ by simp (disch := first | fun_prop | lia) [dirac_mconv, mconv_dirac, Measure.map_map,
-  comp_def, floorWeyl, (commute_weylOn _ k).inv_left.eq])]
+  comp_def, floorSwap, (commute_swapOn _ k).inv_left.eq])]
 
 /-- For j ≤ ϱ and measurable Φ ≥ 0, ∫ Φ(w_q⁻¹w_p x) dθ(x) = ∏_{a=1}^{j}
 md(p_a/q_a)^{|κ|+2(ϱ−a+1)} ∫ Φ dθ, where θ = θ_{ϱ+1} ∗ ⋯ ∗ θ₀ and w_p, w_q have length j. -/
-lemma lintegral_weylRatio_mul {p q} : j ≤ 𝔰.ϱ → Measurable Φ → ∫⁻ x, Φ (weylRatio j p q *
+lemma lintegral_swapRatio_mul {p q} : j ≤ 𝔰.ϱ → Measurable Φ → ∫⁻ x, Φ (swapRatio j p q *
   x) ∂F.upperMeasure 0 = (∏ a ∈ .range j, md (p a / q a).1 ^ (𝔰.k + 2 * (𝔰.ϱ - a))) * ∫⁻ x,
-  Φ x ∂F.upperMeasure 0 := j.rec (by simp [weylRatio]) fun j ih hj _ ↦ by
+  Φ x ∂F.upperMeasure 0 := j.rec (by simp [swapRatio]) fun j ih hj _ ↦ by
   rw [Finset.prod_range_succ_comm, mul_assoc, ← ih, upperMeasure, (by lia : _ - 0 =
     j + (𝔰.ϱ - j + 2)), descConv_add, descConv_floorMeasure_succ, mconv_assoc, mconv_assoc]
   repeat rw [lintegral_mconv, lintegral_map, lintegral_withDensity_eq_lintegral_mul]
@@ -151,7 +151,7 @@ lemma lintegral_weylRatio_mul {p q} : j ≤ 𝔰.ϱ → Measurable Φ → ∫⁻
     ← lintegral_const_mul, ← lintegral_const_mul, lintegral_congr_of_ae_imp ae_isUnit]
   all_goals first | fun_prop | lia | simp [mul_pow, ← mul_assoc]
   congr! 5; grind [=_ pow_succ']; ext
-  simp [coe_weylRatio, floorWeyl, weylOn, division_def, Ring.mul_inverse_rev]
+  simp [coe_swapRatio, floorSwap, swapOn, division_def, Ring.mul_inverse_rev]
   grind [Units.inv_mul, =_ star_mul, oppositeIndex_spec]
 
 /-- Let the subgroup S contain H_l, and let f ≥ 0 be measurable and left invariant under Q_{l+1}
@@ -226,10 +226,10 @@ lemma lintegral_mul_left_eq_of_factor (e : F.groupMeasure = ρ ∗ₘ ν) (a : �
 /-- Let 𝖬 be a Haar measure, j ≤ ϱ+2, and w_p the Weyl element of length j. For measurable left
 H_j-invariant Φ ≥ 0, ∫ Φ(w_p⁻¹g) d𝗆_j(g) = ∫ Φ(g) d𝗆_j(g). -/
 lemma lintegral_stackMeasure_mul_left p (hΦ : Measurable Φ) (hi : (GT j).FixesLeft Φ) (hj : j ≤
-  𝔰.ϱ + 2 := by lia) : ∫⁻ g, Φ ((weylElem j p)⁻¹ * g) ∂F.stackMeasure 0 j = ∫⁻ g,
+  𝔰.ϱ + 2 := by lia) : ∫⁻ g, Φ ((swapElem j p)⁻¹ * g) ∂F.stackMeasure 0 j = ∫⁻ g,
   Φ g ∂F.stackMeasure 0 j := by apply (lintegral_mul_left_eq_of_factor (Nat.add_sub_of_le hj ▸
   descConv_add ..) ae_stackMeasure_mem _ (mconv_comm_of_ae (ae_stackMeasure_mem.mono
-  _)).symm) <;> simp_all [stackMeasure_mconv_dirac, commute_weylElem, Commute.eq]
+  _)).symm) <;> simp_all [stackMeasure_mconv_dirac, commute_swapElem, Commute.eq]
 
 variable (F) (j : ℕ) (k : T.G → T.G → ℂ) (w x g y : T.G) (K : ℝ≥0∞)
 
@@ -292,12 +292,12 @@ structure Gauge extends Size T where
   md_le j (u : Aˣ) : ↑u ∈ ofSize j → P.md u ≤ Λ ^ j
   volume_le j : volume (ofSize j) ≤ Λ ^ (j + 1)
   fib σ [Fintype σ] j : m ≤ card σ → card σ ≤ m + 𝔰.ϱ → quadricMeasure
-    (hyperbolicGram σ (0 : Matrix _ Empty A)) 0 (Size.vecsOfSize j) ≤ Λ ^ (99 * 𝔰.n * (j + 1))
+    (hyperbolicPairingMatrix σ (0 : Matrix _ Empty A)) 0 (Size.vecsOfSize j) ≤ Λ ^ (99 * 𝔰.n * (j + 1))
   com : ∀ x ∈ F.boxSet, ∀ y ∈ F.positions, ∀ v : Matrix (Fin 𝔰.ϱ) _ A, let W := {w | v *ᵥ w = 0 ∧
                (x⁻¹.1.1 *ᵥ F.orthonormalPart *ᵥ w, (x * y)⁻¹.1.1 *ᵥ F.orthonormalPart *ᵥ w) ∈
       F.closePairs}; ∃ φ, Measurable φ ∧ (∀ u, (volume ((star u ⬝ᵥ ·) '' W))⁻¹ ≤ φ u ∧
       volume {c : A | ∀ w ∈ W, ∃ z ∈ F.closePairs, ∃ z' ∈ F.closePairs, star (c • u) ⬝ᵥ w =
-      F.g⁻¹ * (star z.1 ⬝ᵥ T.splitGram *ᵥ z'.1 - star z.2 ⬝ᵥ T.splitGram *ᵥ z'.2)} ≤
+      F.g⁻¹ * (star z.1 ⬝ᵥ T.splitPairingMatrix *ᵥ z'.1 - star z.2 ⬝ᵥ T.splitPairingMatrix *ᵥ z'.2)} ≤
       φ u) ∧ ∀ j, ∫⁻ u in toSize.vecsOfSize j, φ u ^ F.volumeExponent ≤ Λ ^ (99 * 𝔰.n * (j + 1))
 
 @[simp] lemma Gauge.one_le_Lambda (Γ : Gauge F) : 1 ≤ Γ.Λ :=

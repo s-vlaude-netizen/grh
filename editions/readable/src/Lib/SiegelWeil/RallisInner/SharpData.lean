@@ -117,10 +117,10 @@ lemma exists_graph_eq_of_zeroTerm_ne_zero {a b f g f'} (hf : IsClean f) L (h :
   ∃ δ, (graphSplitting S δ⁻¹).lagrangian = L := by
   obtain ⟨⟨_, D⟩, rfl⟩ := L.completeSplitting
   have e := D.k.fromRows_toRows.symm; generalize toRows₁ _ = K, toRows₂ _ = K' at e
-  obtain ⟨k, rfl⟩ := by simpa [e, add_neg_eq_zero, ← two_mul] using And.intro D.gram_kk D.card_eq
+  obtain ⟨k, rfl⟩ := by simpa [e, add_neg_eq_zero, ← two_mul] using And.intro D.pairingMatrix_kk D.card_eq
   obtain ⟨B, o : K' * B = 1⟩ := ((mulLeftLinearMap n E K').linearEquivOfInjective
     (.of_ker _ fun c (i : K' * c = 0) ↦ by
-    suffices K * c = 0 by simpa [*] using congr($D.gram_lk * c).symm
+    suffices K * c = 0 by simpa [*] using congr($D.pairingMatrix_lk * c).symm
     obtain hs | ⟨A, Ψ, w, f, hA, _, hy, rfl⟩ := hf
     exacts [ext_col fun j ↦ eq_zero_of_isotropic_of_definite hs _ (by
       simpa [i, ← cᴴ.mul_assoc, ← conjTranspose_mul] using! congr((cᴴ * $k * c) j j)), by_contra
@@ -490,7 +490,7 @@ lemma exists_hasSum_vacuumCoeff_at_place {ν l ψ k} (hν : ν.HasWeight l ψ) (
     0 := mem_intGL_iff_det.trans (by simp [← @WithZero.exp_eq_one ℤ, -Matrix.det_unique]; aesop)
   if h : _ then ⟨Unit, 1, fun g ↦ by simpa [m, self_eq_neg, localLevel] using congr((Valued.v
     $(g.atPlace_star h).det).log), by simp [vacuumCoeff, finMultiplier_eq_one_of_mem, irrefl,
-    HeckeChar.atUnif, hk.ne_zero, realZetaCoeff, *, (hν.exists_baseChange_finPart_locIdele ..).2,
+    IdeleClassChar.atUnif, hk.ne_zero, realZetaCoeff, *, (hν.exists_baseChange_finPart_locIdele ..).2,
     MulChar.one_apply, w.one_lt_q.ne']⟩ else ⟨ℤ, (⟨_, atSplit_mem_supportedOn h <| diagGL fun _ ↦
     uniformizer w ^ ·⟩), by simp [m, localLevel, add_eq_zero_iff_eq_neg, -Matrix.det_unique], by
     have d (z : ℤ) := by apply glMultiplier_eq_pow_of_local (b := locGL w (diagGL fun () ↦
@@ -503,9 +503,9 @@ lemma exists_hasSum_vacuumCoeff_at_place {ν l ψ k} (hν : ν.HasWeight l ψ) (
     erw [vacuumCoeff, finMultiplier, glMultiplier_mul (by grind [evalAt_star_locGL,
       evalAt_locGL_of_ne]), G.det_of_supportedOn, detOn_eq_prod _ {w}, Finset.prod_singleton,
       ((hν.mul_upsilonU1_pow k).charUnramifiedAt _ _).apply_locFullIdele] <;> simp [*,
-      ↓hν.atUnif_star, ← map_inv, Pi.inv_def, ← zpow_neg, HeckeChar.atUnif, HeckeChar.finPart,
+      ↓hν.atUnif_star, ← map_inv, Pi.inv_def, ← zpow_neg, IdeleClassChar.atUnif, IdeleClassChar.finPart,
       glMultiplier_star]; cases ‹ℤ› <;> simp [zpow_add_one₀, mul_pow, div_pow, add_nonneg,
       ← Circle.coe_inv_eq_conj, w.q_eq_sqrt_sq] <;> field
     simp [*, hν.atUnif_star, Ne.symm]
-    grind [norm_one, q_star, HeckeChar.norm_atUnif, hν.atUnif_star,
+    grind [norm_one, q_star, IdeleClassChar.norm_atUnif, hν.atUnif_star,
       realZetaCoeff_factor_mul h (w.q ^ k)⁻¹]⟩

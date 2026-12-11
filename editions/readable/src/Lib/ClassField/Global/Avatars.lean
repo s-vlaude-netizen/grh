@@ -52,15 +52,15 @@ variable [Algebra K Ω] [MulSemiringAction Γ Ω] [IsProGalois Γ K Ω] {C} [Gro
 /-- Let χ kill all complex conjugations, the inertia groups off S, and let nχ kill the
 decomposition groups at S. Then χ∘Art kills the principal finite ideles and the ideles that
 are n-th powers at S and units off S. -/
-lemma QZChar.sup_le_ker_abelianLift_artinMap n χ (hc : ∀ {c}, IsComplexConj c → χ.1 c = 0) (h :
+lemma QZChar.sup_le_ker_abelianLift_reciprocityMap n χ (hc : ∀ {c}, IsComplexConj c → χ.1 c = 0) (h :
   ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), n • χ.1 g = 0) (h' : ∀ w ∉ S,
   ∀ g ∈ inertiaGroup Γ (placeOver w), χ.1 g = 0) : principalIdele.range ⊔ idelesPowAt S n ⊓
-  idelesUnitOff S ≤ (abelianLift χ).ker.comap (artinMap Γ) :=
-  sup_le (range_subset_iff.2 (char_artinMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
-  .trans (abelianLift_artinMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
+  idelesUnitOff S ≤ (abelianLift χ).ker.comap (reciprocityMap Γ) :=
+  sup_le (range_subset_iff.2 (char_reciprocityMap_principalIdele_eq_one _ · @hc)) fun _ a ↦
+  .trans (abelianLift_reciprocityMap_eq_finprod ..) (finprod_eq_one_of_forall_eq_one fun v ↦ by_cases
   (mem_iInf.1 a.1 ⟨_, ·⟩ |>.choose_spec ▸ (map_pow ((abelianLift χ).comp _) ..).trans
-  (((v.isPlaceOver_placeOver.range_abelianLift_artinAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
-  ‹_› _ k)) ((v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
+  (((v.isPlaceOver_placeOver.range_abelianLift_reciprocityAt χ).le ⟨_, rfl⟩).elim fun _ ⟨k, e⟩ ↦ e ▸ h _
+  ‹_› _ k)) ((v.isPlaceOver_placeOver.reciprocityAt_units_trivial_iff_unramified χ).2 (h' _ ‹_›) _ <|
   mem_idelesUnitOff.1 a.2 _ ·))
 
 /-- Let K^× and the ideles that are units outside S generate the finite ideles. A continuous
@@ -71,29 +71,29 @@ lemma QZChar.eq_zero_of_unramified_off (hd : principalIdele.range ⊔ idelesUnit
   IsComplexConj c → z.1 c = 0) (h : ∀ w ∈ S, ∀ g ∈ decompGroup Γ (placeOver w), z.1 g = 0) (h' :
   ∀ w ∉ S, ∀ g ∈ inertiaGroup Γ (placeOver w), z.1 g = 0) g : z.1 g =
   0 := eq_zero_of_forall_hom_eq_zero fun u ↦ congr(abelianLift (pairMapZ1 (.id _) u.toIntLinearMap
-  (by simp) z) $((artinMap_surjective Γ g).choose_spec)).symm.trans
-  (by apply sup_le_ker_abelianLift_artinMap S 1 <;> simp_all [inf_of_le_right, LE.le] <;> grind)
+  (by simp) z) $((reciprocityMap_surjective Γ g).choose_spec)).symm.trans
+  (by apply sup_le_ker_abelianLift_reciprocityMap S 1 <;> simp_all [inf_of_le_right, LE.le] <;> grind)
 
 /-- Let nχ = 0, χ(Art x) = 0, χ unramified at distinct w_j with Frobenii φ_j. At each other v
 let χ(Art_v x) = 0, or χ be unramified and x/r^n a unit for some inertia-fixed r ∈ Ω^×. Then
 ∑_j ord_{w_j}(x)χ(φ_j) = 0. -/
 lemma sum_ord_smul_frob_eq_zero {n : ℕ} {χ} (hn : n • χ = 0) {x} (hc : abelianLift χ
-  (artinMap Γ (principalIdele x)) = 1) {J} [Fintype J] {w} (i : @Injective J (FinPlace K) w) {A :
+  (reciprocityMap Γ (principalIdele x)) = 1) {J} [Fintype J] {w} (i : @Injective J (FinPlace K) w) {A :
   J → ClosurePlace} {s : J → Γ} (hA : ∀ j, IsPlaceOver (A j) (w j) ∧
   IsFrob (A j) (w j).q (s j) ∧ inertiaGroup Γ (A j) ≤ ker χ) (h : ∀ v ∉ range w,
-  let B := placeOver v; abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) = 1 ∨ (∃ r, B
+  let B := placeOver v; abelianLift χ (reciprocityAt Γ v (ideleAt v (principalIdele x))) = 1 ∨ (∃ r, B
     ((ofBase Γ Ω (.ofMul x)).1 - n • r).toMul.1 = 1 ∧ ∀ g ∈ inertiaGroup Γ B, unitsRep g r = r) ∧
     inertiaGroup Γ B ≤ ker χ) : ∑ j, -((w j).valuation K x).log • χ.1 (s j) = 0 := by
-  rw [abelianLift_artinMap_eq_finprod,
+  rw [abelianLift_reciprocityMap_eq_finprod,
     finprod_eq_prod_of_mulSupport_subset _ (mulSupport_subset_iff'.2 fun v _ ↦
     (h v (by aesop)).rec id fun ⟨⟨_, a, h⟩, c⟩ ↦ ?_) (s := .map ⟨w, i⟩ ⊤)] at hc
-  simp_all [(hA _).1.abelianLift_artinAt_of_unramified χ (hA _).2.2 (hA _).2.1, ← toAdd_eq_zero]
+  simp_all [(hA _).1.abelianLift_reciprocityAt_of_unramified χ (hA _).2.2 (hA _).2.1, ← toAdd_eq_zero]
   obtain ⟨⟨k, e⟩, _, F⟩ := v.isPlaceOver_placeOver.ordRat_int_of_inertia_fixed h,
     v.isPlaceOver_placeOver.exists_isFrob Γ
   simp [↓← v.isPlaceOver_placeOver.ordRat_eq_zero_iff, e,
     v.isPlaceOver_placeOver.ordRat_ofBase] at a
   norm_cast at a
-  simpa [v.isPlaceOver_placeOver.abelianLift_artinAt_of_unramified _ c F, mul_zsmul',
+  simpa [v.isPlaceOver_placeOver.abelianLift_reciprocityAt_of_unramified _ c F, mul_zsmul',
     a] using! congr(k • $hn.1 _)
 
 /-- Let A lie over v, x ∈ K^× be an n-th power in K_v, and r^n = x. Every g in the decomposition
@@ -113,7 +113,7 @@ for K totally complex, finite S ⊃ {v ∣ n} generating the class group, an ide
 lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n g = 1) : ∃ κ : _ →+ _,
   (∀ x a, n • a = ↑x → ∀ g, (rootPowHom Ω n).1 ((κ x).1 g) = unitsRep g a - a) ∧ ∀ [IsTotallyComplex
   K] {S}, S.Finite → principalIdele.range ⊔ idelesUnitOff S = ⊤ → (∀ v, ↑n ∈ v.1 → v ∈ S) → ∀ a,
-  (∀ u : S.unit K, abelianLift (ofZModCocycle n (κ (ofBase Γ Ω (.ofMul u.1)))) (artinMap Γ a) = 1) →
+  (∀ u : S.unit K, abelianLift (ofZModCocycle n (κ (ofBase Γ Ω (.ofMul u.1)))) (reciprocityMap Γ a) = 1) →
   a ∈ principalIdele.range ⊔ idelesPowAt S n ⊓ idelesUnitOff S := by
   obtain ⟨i, z⟩ := (rootPowHom Ω n).2.1, isPrimitiveRoot_rootPowHom_one Ω n
   choose r κ R H using exists_kummer_cocycle e
@@ -140,10 +140,10 @@ lemma exists_kummer_chars {n : ℕ} [NeZero n] (e : ∀ g : Γ, cycCharMod Ω n 
     hd principalIdele_mem_idelesUnitOff ▸ relIndex_dvd_index_of_normal ..), q.1⟩
   have := FiniteIndex.mk (right_ne_zero_of_mul (pos_of_mem_divisors d).ne')
   exact (eq_one_iff a).1 (eq_zero_of_forall_hom_eq_zero ((Injective.bijective_of_nat_card_le (f :=
-    fun q ↦ (lift _ ((abelianLift _).comp _) (sup_le_ker_abelianLift_artinMap S n
+    fun q ↦ (lift _ ((abelianLift _).comp _) (sup_le_ker_abelianLift_reciprocityMap S n
     (ofZModCocycle n (κ (o q.out))) (·.false_of_isTotallyComplex.rec) (by simp [← map_nsmul])
     (by simp_all [I _ ·]))).toAdditiveLeft) (fun _ _ E ↦ Quotient.out_equiv_out.1 (leftRel_apply.2
-    (P _ (artinMap_surjective Γ · |>.elim fun y ↦
+    (P _ (reciprocityMap_surjective Γ · |>.elim fun y ↦
     (by simpa [·, neg_add_eq_zero, o, ofZMod_injective.eq_iff] using congr($E <| .ofMul y))))))
     ((card_hom_QZ _).trans_le (le_of_mul_le_mul_left (((divisor_le d).trans
     (by grw [q.2, p.2, ← le_of_dvd (by lia) (z.2 (.card _) (by simpa [o, ← hx.symm] using! congr((o
@@ -155,16 +155,17 @@ variable (Γ)
 /-- Existence theorem: for K totally complex, a continuous homomorphism θ from the finite ideles
 to a group C with a T₁ topology, trivial on K^×, is μ∘Art for a continuous homomorphism μ: Γ
 → C. -/
-lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h : Continuous θ) (h' :
-  ∀ x, θ (principalIdele x) = 1) : ∃ μ : Γ →* C, Continuous μ ∧ ∀ x (g : Γ), artinMap Γ x = g →
+lemma exists_comp_reciprocityMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h : Continuous θ) (h' :
+  ∀ x, θ (principalIdele x) = 1) : ∃ μ : Γ →* C, Continuous μ ∧ ∀ x (g : Γ), reciprocityMap Γ x = g →
   μ g = θ x := by
-  have s := artinMap_surjective Γ
-  refine (((artinMap Γ).liftOfSurjective s).symm.surjective ⟨θ, fun a ha ↦ by_contra ((ker_mk' θ.ker
+  have s := reciprocityMap_surjective Γ
+  refine (((reciprocityMap Γ).liftOfSurjective s).symm.surjective ⟨θ, fun a ha ↦ by_contra ((ker_mk' θ.ker
     ▸ exists_apply_ne_zero_of_notMem_ker _ a) ⟨h.1 {1}ᶜ (by simp)⟩ · |>.elim fun ψ H ↦
     H.2 ?_)⟩).rec ?_
   rintro μ ⟨⟩
-  use μ.comp (mk' _), ((((artinMap Γ).isOpenMap_of_sigmaCompact s continuous_artinMap).isQuotientMap
-    continuous_artinMap s).continuous_iff.2 h).comp continuous_mk, by aesop
+  use μ.comp (mk' _), ((((reciprocityMap Γ).isOpenMap_of_sigmaCompact s continuous_reciprocityMap).isQuotientMap
+    continuous_reciprocityMap s).continuous_iff.2 h).comp continuous_mk, by
+                                                                      aesop
   obtain ⟨h, _, hr⟩ := (H.1 _ <| h' ·), NeZero.mk (finiteIndex_idele_subgroup_of_isOpen (ker ψ) out
     (by tauto)).1, by simpa using (ker ψ).pow_index_mem
   generalize (ker ψ).index = n at *
@@ -180,28 +181,31 @@ lemma exists_comp_artinMap [IsTotallyComplex K] [T1Space C] (θ : _ →* C) (h :
     ((exists_kummer_chars E).choose_spec.2 t.1 (by tauto) (by tauto) a (by aesop))
   let U := ker χ
   obtain ⟨_, _, x, y, p, ⟨⟩⟩ := isTotallyComplex_of_algebra K (fixedFieldOf U),
-    U.quotient_finite_of_isOpen out, (char_artinMap_eq_one_iff χ a).1 (by aesop)
+    U.quotient_finite_of_isOpen out, (char_reciprocityMap_eq_one_iff χ a).1 (by
+                                                                          aesop)
   let ρ := comap ⟨_, (continuous_adeleNorm K (fixedFieldOf U)).units_map _⟩ ψ
   simpa [ψ.2.2, h] using! ((ker ρ).comap_map_eq_self (ih _ (e ▸ relIndex_mul_index (K := U) f.1 ▸
     lt_mul_of_one_lt_right card_pos (one_lt_index_of_ne_top (f.2 <| ·.ge ⟨⟩))) U · · ρ (by simp [ρ,
     QZChar.comap, map_adeleNorm_principalIdele, h]) (by tauto) rfl)).le (mem_comap.2
-    ((artinMap U y).out_eq ▸ ((((ker ρ).map _).comap (mk' _)).mem_map_iff_mem U.subtype_injective).1
+    ((reciprocityMap U y).out_eq ▸ ((((ker ρ).map _).comap (mk' _)).mem_map_iff_mem U.subtype_injective).1
     (closure_minimal ((Normal.quotient_commutative_iff_commutator_le.1
     (((expUnit.comp (kerLift _)).rangeRestrict.comp
     (map _ _ (.id _) (commutator_le_left U ⊤))).isMulCommutative_of_isCyclic_of_ker_le_center
     (Quot.ind fun _ h ↦ (upperCentralSeriesStep_eq_comap_center _).le fun _ ↦
     commutator_mem_commutator (expUnit_eq_one_iff.1 congr($h)) ⟨⟩))).trans (commutator_le.2 fun k h
     g _ ↦ let := ((MulSemiringAction.toAlgHom K Ω g⁻¹).restrictNormal (fixedFieldOf U)).toAlgebra
-    (artinMap_surjective U ⟦⟨k, h⟩⟧).elim fun y hy ↦ by exact ⟨_ / MulAut.conjNormal g ⟨k, h⟩,
+    (reciprocityMap_surjective U ⟦⟨k, h⟩⟧).elim fun y hy ↦ by
+                                                        exact ⟨_ / MulAut.conjNormal g ⟨k, h⟩,
       ⟨_, (toHom ρ).div_mem_ker_iff.2 congr(ψ.1 $(by bound)),
-      (map_div ..).trans (congrArg₂ _ hy (artinMap_adeleNorm hy _ (AlgHom.restrictNormal_commutes _
+      (map_div ..).trans (congrArg₂ _ hy (reciprocityMap_adeleNorm hy _ (AlgHom.restrictNormal_commutes _
       _ · |>.symm) (by simp [U.smul_def, mul_smul])))⟩, by simp [div_eq_mul_inv]; group⟩))
-    (isClosed_of_isOpen _ (.trans ((artinMap U).isOpenMap_of_sigmaCompact
-    (artinMap_surjective U) continuous_artinMap _ out) out)) ((eq_one_iff _).1 ((artinMap_adeleNorm
-    (artinMap U y).out_eq.symm).symm.trans (by simp_all [artinMap_principalIdele]))))))
+    (isClosed_of_isOpen _ (.trans ((reciprocityMap U).isOpenMap_of_sigmaCompact
+    (reciprocityMap_surjective U) continuous_reciprocityMap _ out) out)) ((eq_one_iff _).1 ((reciprocityMap_adeleNorm
+    (reciprocityMap U y).out_eq.symm).symm.trans (by
+                                               simp_all [reciprocityMap_principalIdele]))))))
 
 variable [IsTotallyComplex K] {K'} [Field K'] [EmbeddedNumberField K'] {p : ℕ} [Fact p.Prime]
-  [PadicIso p] [IsTotallyComplex K'] (θ : AlgHeckeChar K')
+  [PadicIso p] [IsTotallyComplex K'] (θ : AlgIdeleClassChar K')
 
 /-- Let K be totally complex and let the ideles that are m-th powers at all places of S have
 finite index I. Then some finitely many p_i in Γ and n_i ≥ 2 with ∏n_i ∣ h_K·I detect each
@@ -212,18 +216,19 @@ lemma exists_detecting_points_hom m (h : (idelesPowAt S m).index ≠ 0) : ∃ (�
   ∀ {B} [AddCommGroup B] {x : Γ → B}, IsLocallyConstant x → (∀ g h, x (g * h) = x g + x h) →
   m • x = 0 → (∀ v ∉ S, ∀ g ∈ inertiaGroup Γ (placeOver v), x g = 0) → (∀ i, n i • x (p i) = 0) ∧
   ((∀ i, x (p i) = 0) → x = 0) := by
-  have d : ((principalIdele.range ⊔ idelesPowAt S m ⊓ idelesUnitOff S).map (artinMap Γ)).index ∣
+  have d : ((principalIdele.range ⊔ idelesPowAt S m ⊓ idelesUnitOff S).map (reciprocityMap Γ)).index ∣
     classNumber K * (idelesPowAt S m).index := by grw [index_map_dvd, ← relIndex_mul_index,
     relIndex_sup_left, mul_comm, index_dvd_of_le (exists_idele_classGroup_hom.choose_spec.trans_le
     (sup_le_sup _ (idelesUnitOff_mono _))), relIndex_dvd_of_le_left _ le_sup_right, index_ker,
     inf_relIndex_right, relIndex_dvd_index_of_normal,
-    card_subgroup_dvd_card] <;> simp [artinMap_surjective, classNumber]
+    card_subgroup_dvd_card] <;> simp [reciprocityMap_surjective, classNumber]
   let ⟨ι, F, n, hn, ⟨ε⟩⟩ := @CommGroup.equiv_prod_multiplicative_zmod_of_finite _ _
     (finite_of_card_ne_zero (ne_zero_of_dvd_ne_zero (by simpa [classNumber]) d))
   let p i := (ε.symm (mulSingle i (.ofAdd 1))).out.out
   use ι, F, p, n, hn, by simp_all [index, card_congr ε.1, card_pi, Multiplicative], fun q _ _ _ ↦
     have H (f : _ →+ _) := (ker_mk' _).trans_le (map_le_iff_le_comap.2
-      (sup_le_ker_abelianLift_artinMap S m ⟨_, (q.comp f).continuous, by simp [*]⟩
+      (sup_le_ker_abelianLift_reciprocityMap S m ⟨_, (q.comp f).continuous, by
+                                                                         simp [*]⟩
       (·.false_of_isTotallyComplex.rec) (by simp_all [← map_nsmul, funext_iff]) (by grind)))
     ⟨fun g ↦ eq_zero_of_forall_hom_eq_zero ?_, fun h ↦ funext fun g ↦
       eq_zero_of_forall_hom_eq_zero ?_⟩
@@ -236,27 +241,28 @@ lemma exists_detecting_points_hom m (h : (idelesPowAt S m).index ≠ 0) : ∃ (�
 image Art x in Gal(Ω/K')^ab.
 
 Known result: ℓ-adic avatar of an algebraic Hecke character and its local behaviour. -/
-lemma exists_avatar : ∃ av : AlgHeckeChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ, Continuous (av θ) ∧ ∀ x g,
-  artinMap _ x = ⟦g⟧
+lemma exists_avatar : ∃ av : AlgIdeleClassChar K' →* Gal(Ω/K') →* _ˣ, ∀ θ, Continuous (av θ) ∧ ∀ x g,
+  reciprocityMap _ x = ⟦g⟧
   → (av θ g).1 = ιℓ (θ.1.1 x) * ∏ σ, adeleExtension (ιℓ.toRingHom.comp σ) x ^ θ.1.2.toAdd σ := by
-  choose μ h using fun θ : AlgHeckeChar K' ↦ exists_comp_artinMap Gal(Ω/K') ((Units.map ιℓ).comp
+  choose μ h using fun θ : AlgIdeleClassChar K' ↦ exists_comp_reciprocityMap Gal(Ω/K') ((Units.map ιℓ).comp
     θ.1.1 * ∏ σ, Units.map (adeleExtension (ιℓ.toRingHom.comp σ)).1 ^ θ.1.2.toAdd σ) (.mul
     (.of_isOpen_ker _ (isOpen_mono (by aesop_cat) θ.2.1)) (by
    eta_expand; simpa using continuous_finsetProd _ fun _ _ ↦ (continuous_adeleExtension
      _).units_map.zpow _)) (by
     simp [Units.ext_iff, θ.2.2, inv_mul_cancel₀, Finset.prod_ne_zero_iff, zpow_ne_zero])
-  use .mk' μ fun a b ↦ by ext; simp [(h _).2 _ _ (artinMap_surjective ..).choose_spec,
+  use .mk' μ fun a b ↦ by ext; simp [(h _).2 _ _ (reciprocityMap_surjective ..).choose_spec,
     zpow_add, field], by simpa [Units.ext_iff] using h
 /-- The p-adic avatar: a chosen homomorphism sending the algebraic Hecke character (θ, n) to the
 continuous character μ of Gal(Ω/K') with μ(Art x) = ι(θ(x)) ∏_σ (ισ)(x_p)^{n_σ}. -/
-def AlgHeckeChar.avatar := exists_avatar (K' := K').choose
-@[fun_prop] lemma AlgHeckeChar.continuous_avatar : Continuous (avatar θ) := by grind [avatar]
+def AlgIdeleClassChar.avatar := exists_avatar (K' := K').choose
+@[fun_prop] lemma AlgIdeleClassChar.continuous_avatar : Continuous (avatar θ) := by
+                                                                               grind [avatar]
 
 /-- Let A lie over v, with v ∤ p or n_σ = 0 whenever ιℓ∘σ induces v. If g in the decomposition
 group D of A has class Art_v(x) in D^ab, the avatar of (θ, n) at g is ιℓ(θ(x)), x an idele
 at v. -/
-lemma AlgHeckeChar.avatar_localArtin {A v} (h : IsPlaceOver A v) (hv : ↑p ∉ v.1 ∨ ∀ σ, inducedPrime
-  σ = v → θ.1.2.toAdd σ = 0) {x g} (hg : localArtin Gal(Ω/K') A v x = ⟦g⟧) : (avatar θ g).1 =
+lemma AlgIdeleClassChar.avatar_localReciprocity {A v} (h : IsPlaceOver A v) (hv : ↑p ∉ v.1 ∨ ∀ σ, inducedPrime
+  σ = v → θ.1.2.toAdd σ = 0) {x g} (hg : localReciprocity Gal(Ω/K') A v x = ⟦g⟧) : (avatar θ g).1 =
   ιℓ (θ.1.1 (locIdele v x)) := by erw [(exists_avatar.choose_spec θ).2 (locIdele v x),
   Finset.prod_eq_one fun σ _ ↦ by by_cases inducedPrime σ = v <;> subst_vars <;> simp_all
-  [adeleExtension, -RingEquiv.toRingHom_eq_coe]] <;> simp [h.artinAt_eq_of_localArtin_eq hg]
+  [adeleExtension, -RingEquiv.toRingHom_eq_coe]] <;> simp [h.reciprocityAt_eq_of_localReciprocity_eq hg]

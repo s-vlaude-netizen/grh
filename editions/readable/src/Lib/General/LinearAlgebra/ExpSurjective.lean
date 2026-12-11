@@ -169,9 +169,9 @@ noncomputable abbrev diagTorusK t :=
 @[fun_prop] lemma continuous_diagTorus : Continuous (diagTorus ε) :=
   continuous_U_iff_matrix.2 (by fun_prop)
 
-instance : IsProbabilityMeasure (haarK ε) := ⟨haarMeasure_self⟩
+instance : IsProbabilityMeasure (invariantMeasureK ε) := ⟨haarMeasure_self⟩
 
-deriving instance IsHaarMeasure, IsMulRightInvariant for haarK
+deriving instance IsHaarMeasure, IsMulRightInvariant for invariantMeasureK
 
 include hx
 

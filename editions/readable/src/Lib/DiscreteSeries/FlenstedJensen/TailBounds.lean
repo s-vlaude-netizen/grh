@@ -22,7 +22,7 @@ lemma norm_dsCoeff_sub_le : ‖l.dsCoeff (x * g :) - l.dsCoeff x‖ ≤ 100 *
   let c (t : ℝ) : USign ε :=
     of IsHermInvolution.isUnit (1 + t • A * (1 - ((t - 1) * 2⁻¹) • A)⁻¹ʳ) (by
     unfold inverse; split <;> [nth_rw 1 3 [← ‹IsUnit _›.mul_val_inv]; simp]
-    rw [← add_mul, gram_mul, gram_inv_of_gram_eq]
+    rw [← add_mul, pairingMatrix_mul, pairingMatrix_inv_of_pairingMatrix_eq]
     simp [A, mem_U.1]; module)
   refine (forall₂_and.1 ?_).elim
     (by simpa [A, c] using (convex_Icc ..).norm_image_sub_le_of_norm_deriv_le (f :=

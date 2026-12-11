@@ -17,7 +17,7 @@ E_u^× for u ∈ S and on local units where N u is not prime.
 Known result: Grunwald–Wang theorem in prime exponent. -/
 lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.Finite S)
     (ψ : _ →* _) (c : ψ.ker.IsOpen) (t : ∀ a, ψ a ^ p = 1) : ∃ χ, p • χ = 0 ∧ ∀ u x, u ∈ S ∨
-    ¬u.q.Prime ∧ Valued.v x.1 = 1 → QZChar.abelianLift χ (artinMap Gal(Ω/E) (locIdele u x)) =
+    ¬u.q.Prime ∧ Valued.v x.1 = 1 → QZChar.abelianLift χ (reciprocityMap Gal(Ω/E) (locIdele u x)) =
   ψ (locIdele u x) := by
   obtain ⟨_, T, f, _, -, g⟩ := Fact.mk hp, exists_sup_idelesUnitOff_eq_top hS
   let N := (@powMonoidHom (T.unit E) _ p).range
@@ -38,14 +38,14 @@ lemma grunwald [NumberField.IsTotallyComplex E] {p S} (hp : p.Prime) (hS : Set.F
     obtain ⟨⟨_, y, ⟨⟩⟩, e⟩ := QuotientGroup.mk_out_eq_mul N ⟨x, by aesop⟩
     exact by_contra fun _ ↦ (K ⟨_, e ▸ by simpa [t]⟩).2 ((H _).smul_root_eq_of_local_pow
       (congr($e.1 ∈ (R _).comap _).mpr (mul_mem (b ..) (by simp [R]))) (hr _) _ (F _).1.1 (K _).1))
-  have ⟨μ, C, h⟩ := exists_comp_artinMap Gal(Ω/E) θ (.of_isOpen_ker _ ((_ ⊓ _ ⊓ iInf R).isOpen_mono
+  have ⟨μ, C, h⟩ := exists_comp_reciprocityMap Gal(Ω/E) θ (.of_isOpen_ker _ ((_ ⊓ _ ⊓ iInf R).isOpen_mono
     (by simp_all [LE.le]) ((c.inter (isOpen_idelesUnitOff T)).and
     (coe_iInf.substr (isOpen_iInter_of_finite fun q ↦ (isOpen_of_forall_pow_mem hp.ne_zero
     (MonoidHom.mem_range.2 ⟨·, rfl⟩)).preimage_of_continuous))))) (k ⟨·, rfl⟩)
   use ⟨μ, C, μ.2⟩,
-    Subtype.ext (funext (artinMap_surjective _ ⟦·⟧ |>.elim (congr($(h · _ ·) ^ p).trans
+    Subtype.ext (funext (reciprocityMap_surjective _ ⟦·⟧ |>.elim (congr($(h · _ ·) ^ p).trans
     (sup_le (c := (θ ^ p).ker) (by simp_all [LE.le]) (by simpa [t] using hB ⟨· ^ p, by simp [R,
-    pow_mem ·]⟩) (g.ge ⟨⟩))))), fun w x _ ↦ .trans (by rcases _ : artinMap _ _; tauto) (hB ⟨locIdele
+    pow_mem ·]⟩) (g.ge ⟨⟩))))), fun w x _ ↦ .trans (by rcases _ : reciprocityMap _ _; tauto) (hB ⟨locIdele
     w x, by simpa +contextual [← and_forall_ne w, R, show ∀ q, v q ≠ w by grind] using by tauto⟩)
 
 variable [NumberField.IsCMField E] (χ : QZChar Gal(Ω/E))
@@ -54,7 +54,7 @@ variable [NumberField.IsCMField E] (χ : QZChar Gal(Ω/E))
 abbrev QZChar.symmetrise := χ + comap ⟨_, continuous_conjGal⟩ χ
 /-- For a ℚ/ℤ-valued character χ of Gal(Ω/E), the character exp(2πi χ∘Art) of the finite ideles
 of E. -/
-abbrev QZChar.ideleChar := QZ.expUnit.comp ((abelianLift χ).comp (artinMap _))
-lemma QZChar.abelianLift_symmetrise a : abelianLift (symmetrise χ) (artinMap _ a) =
-  abelianLift χ (artinMap _ a) * abelianLift χ (artinMap _ (star a)) := by
-  rcases h : artinMap _ a; exact artinMap_star _ h ▸ rfl
+abbrev QZChar.ideleChar := QZ.expUnit.comp ((abelianLift χ).comp (reciprocityMap _))
+lemma QZChar.abelianLift_symmetrise a : abelianLift (symmetrise χ) (reciprocityMap _ a) =
+  abelianLift χ (reciprocityMap _ a) * abelianLift χ (reciprocityMap _ (star a)) := by
+  rcases h : reciprocityMap _ a; exact reciprocityMap_star _ h ▸ rfl

@@ -43,7 +43,7 @@ K-dominant weight ν. Then ∫_K conj(m_ν(k)) φ(π(k)ιv) dk = c_ν φ(ιv), c
 every continuous linear functional φ. -/
 lemma HCParam.IsKHighest.integral_conj_weightMinors_smul {h} {ν : HCParam ε} (hx :
   l.IsKHighest ρ ν v) [hg : l.HasGap h] (hν : IsKDominant ε (-l) ν) (φ :
-  _ →L[ℂ] ℂ) : ∫ k, conj (weightMinors ν k) * φ (π k (ι v)) ∂haarK ε = ν.kTypeNormSq * φ (ι v) := by
+  _ →L[ℂ] ℂ) : ∫ k, conj (weightMinors ν k) * φ (π k (ι v)) ∂invariantMeasureK ε = ν.kTypeNormSq * φ (ι v) := by
   simpa [mul_comm] using (isHolOfWeight_coeffMap hg.neg.1 (fun _ ↦ by simpa) (fun _ ↦
     hd.isCoeffMap φ) (.mkPiAlgebra ..)).integral_mul_conj_weightMinors hg.neg.1 hν
 
@@ -109,7 +109,7 @@ lemma integratedRep_eq_zero_of_notMem_rootCone {ν} (hv : l.IsKHighest ρ ν v) 
   rcases (hv.integral_conj_weightMinors_smul hu hd hν <| B ·),
     (integral_conj_weightMinors_mul_dsCoeff hg y · hν (.inr q) |>.trans
     (ite_eq_right (q <| by simp [·, rootCone]))), fun w ↦ (_root_.integral_conv (y * ·.1)⁻¹ (ν :=
-      haarK ε)
+      invariantMeasureK ε)
     (k := (conj <| weightMinors ν ·)) integrable_of_compactSpace
     (hg.integrable_norm_pow_smul l.dsGenerator 0) (F := (B w <| π ·⁻¹ (ι v)))
     (.of ⟨_, fun g ↦ by grw [← e, norm_inner_le_norm, u]⟩)).elim (·.symm.trans)
@@ -122,7 +122,7 @@ include hv in lemma re_integratedRep_dsKernel_pos (hp : ∀ z, z.1.1.PosDef →
   simp [← integral_conj, hu.3, rep_apply_apply, -map_mul] at *
   refine (integral_skew_product (fun q ↦ ((measurePreserving_mul_right _ q.2).mul_left _ q.1⁻¹).2)
     (((B (ι v)).integrable_comp (integrable_smul_rep hu hg.integrable_norm_pow_smul_dsKernel
-    (ι v))).comp_snd ((haarK ε).prod (haarK ε)))).elim (re_integral_pos · (fun g ↦
+    (ι v))).comp_snd ((invariantMeasureK ε).prod (invariantMeasureK ε)))).elim (re_integral_pos · (fun g ↦
     ?_) |>.trans_eq <| by simp [↓·, map_integratedRep hu hg.integrable_norm_pow_smul_dsKernel])
   obtain ⟨κ, z, hz, ⟨⟨⟩⟩⟩ := exists_polar g
   have P (u : USign ε) := hz.conjTranspose_mul_mul_same (mulVec_injective_of_invertible u)

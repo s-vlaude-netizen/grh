@@ -80,9 +80,10 @@ lemma conjAtSplit_dualComponent (h' : 𝔑 ∉ (star w.1).1) {κ} (hκ : κ ∈ 
   evalAt_conjAtSplit _⟩, by grind [star_star, evalAt_conjAtSplit_of_ne, one_mem (levelGU n 𝔑)]⟩),
   commute_conjAtSplit ⟨mul_mem (by simp) hκ.1, by simp⟩⟩
 
-lemma mem_heckeAlgebra (h' : 𝔑 ∉ (star w.1).1) {D b} (hb : b ∈ spanOn k D) (hr : ∀ g ∈ D,
+lemma mem_doubleCosetAlgebra (h' : 𝔑 ∉ (star w.1).1) {D b} (hb : b ∈ spanOn k D) (hr : ∀ g ∈ D,
   g ∈ GUPlus E n ∧ ∀ d, (∀ m, Commute d (conjAtSplit w m)) → Commute d g) (h : b ∈ fixedToEigen
-  (levelGU n 𝔑) (conjAtSplit w)) : b ∈ heckeAlgebra n k 𝔑 := ⟨Submodule.span_mono (by aesop_cat) hb,
+  (levelGU n 𝔑) (conjAtSplit w)) : b ∈ doubleCosetAlgebra n k 𝔑 := ⟨Submodule.span_mono (by
+                                                                                      aesop_cat) hb,
   fun _ _ _ π v l κ ↦ (conjAtSplit_dualComponent h' κ.2).elim fun c e ↦
   .trans (by simpa [l κ, l ⟨_, inv_mem c⟩] using congr(π.asAlgebraHom $(Commute.span_right
                (fun | _, ⟨_, i, rfl⟩ => ((hr _ i).2 _ e).map _) _ hb) v)) (h l ⟨_, c⟩)⟩
@@ -139,7 +140,7 @@ lemma asAlgebraHom_tau : π.asAlgebraHom (heckeSum n k s.1 s.2) x =
 
 /-- For a safe split place w and j in ℕ, the element τ_{w,j} as a member of the Hecke algebra of
 level K(𝔑) over k. -/
-def tauHecke : heckeAlgebra n k 𝔑 := ⟨_, mem_heckeAlgebra (s.1.2.2.2 _ (below_star _))
+def tauHecke : doubleCosetAlgebra n k 𝔑 := ⟨_, mem_doubleCosetAlgebra (s.1.2.2.2 _ (below_star _))
   tau_mem_spanOn (by simp [heckeIsogeny_mem_GUPlus]; simp_all [heckeIsogeny, commute_scalar_GL])
   fun _ _ _ π _ h ↦ (asAlgebraHom_tau s h).symm.subst (map_mem_levelSpace_of_commute
   ((isBiInvariant_basicDoubleCoset _).heckeFun_mem (SafePlace.mem_levelSpace_conjAtSplit s h) ⟨_,
@@ -177,7 +178,7 @@ lemma Model.exists_commuting_tau_ops {E : Type} [Field E] [CMBase E]
     u i ·) (b * (L.map tauHecke).prod.1) = cosetSum (Ψ <| u i · ∘ₗ (L.map t).prod) b := by
   intro u
   refine .imp (fun t ht ↦ (fun K ↦ ⟨fun s s' ↦ have A L := K.2 k L _ (OneMemClass.one_mem
-      (heckeAlgebra _ _ 𝔑)).1; ((A [s, s']).and (A [s', s])).exists.elim fun i ⟨a, b⟩ ↦ (cancel_left
+      (doubleCosetAlgebra _ _ 𝔑)).1; ((A [s, s']).and (A [s', s])).exists.elim fun i ⟨a, b⟩ ↦ (cancel_left
       (hi i)).1 (by simpa [asAlgebraHom_tauHecke_comm s, ↓single_one_mem_levelSpace, by
                       simpa using b (.id _)] using (a (.id _)).symm), K⟩) ⟨ht, fun k _ L ↦ L.rec (by
     simp [End.one_eq_id]) fun s L ih b ↦ closure_induction (by simp) (fun _ _ _ _ ↦ (·.mp <| ·.mono

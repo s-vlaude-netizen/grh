@@ -32,20 +32,20 @@ def SmoothForm (e : Γ →* G) (ρ : Representation ℂ Γ W) := (smoothFunction
 /-- If the sizes fit κ (`FitsRanks`), then for complex n'_τ×n_τ matrices w_τ, z_τ: S_κ(w)* G'
 S_κ(z) = ∏_τ det(w_τ* z_τ)^{d_τ} · G S_κ(w*z), with G', G the Gram matrices for n', n and
 d_τ given by `schurDetExp`. -/
-lemma PolyRep.schur_conjTranspose_weylGram_schur (hF : FitsRanks n n' κ) (w z : ∀ τ,
-  Matrix (n' τ) (n τ) ℂ) : (schur κ w)ᴴ * ((weylGram n' κ).map (@Int.cast ℂ _) * schur κ z) = (∏ τ,
-  ((w τ)ᴴ * z τ).det ^ schurDetExp n n' κ τ) • (weylGramOver * schur κ fun τ ↦ (w τ)ᴴ * z τ) :=
+lemma PolyRep.schur_conjTranspose_highestWeightRepPairingMatrix_schur (hF : FitsRanks n n' κ) (w z : ∀ τ,
+  Matrix (n' τ) (n τ) ℂ) : (schur κ w)ᴴ * ((highestWeightRepPairingMatrix n' κ).map (@Int.cast ℂ _) * schur κ z) = (∏ τ,
+  ((w τ)ᴴ * z τ).det ^ schurDetExp n n' κ τ) • (highestWeightRepPairingMatrixOver * schur κ fun τ ↦ (w τ)ᴴ * z τ) :=
   ext_iff_mulVec.2 (by simp [conjTranspose, hF, transpose_map, vecMul_schur_eq_iff,
-  nablaCombination_weylGramOver_mulVec, rowSubst_rowSubst, ← mulVec_mulVec,
+  nablaCombination_highestWeightRepPairingMatrixOver_mulVec, rowSubst_rowSubst, ← mulVec_mulVec,
   mulVec_transpose, ↓← det_transpose (_ᴴ * _)])
 
 /-- If the sizes fit κ (`FitsRanks`), there are reals ρ_{τ,i} ≥ 0 with ∑_{i<|n_τ|} ρ_{τ,i} ≤
 ∑_{a,b}|z_τ(a,b)|² and ‖S_κ(z)ξ‖² ≤ ∏_τ∏_{i<|n_τ|} ρ_{τ,i}^{λ(τ,i)}·‖ξ‖² for all ξ, where
 λ(τ,i) = ∑_{i<h<|n'_τ|} κ_τ(h) and the norms come from the Gram matrices. -/
-lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (n τ) ℂ) : ∃ ρ :
-  Φ → ℕ → NNReal, (∀ τ, (range (rankAt n τ)).sum (ρ τ) ≤ ∑ a, ∑ b, ‖z τ a b‖ ^ 2) ∧ ∀ ξ, weylNormSq
+lemma highestWeightRepNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (n τ) ℂ) : ∃ ρ :
+  Φ → ℕ → NNReal, (∀ τ, (range (rankAt n τ)).sum (ρ τ) ≤ ∑ a, ∑ b, ‖z τ a b‖ ^ 2) ∧ ∀ ξ, highestWeightRepNormSq
     (schur κ z *ᵥ ξ) ≤
-  (∏ τ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) * weylNormSq ξ := by
+  (∏ τ, ∏ i ∈ range (rankAt n τ), ρ τ i ^ diagramWeight (rankAt n') κ (τ, i)) * highestWeightRepNormSq ξ := by
   let := Prop.linearOrder
   have hA τ := (z τ).posSemidef_conjTranspose_mul_self
   choose d h2 using (NNReal.canLift.1 _ <| hA · |>.eigenvalues_nonneg ·)
@@ -55,11 +55,11 @@ lemma weylNormSq_schur_le (hF : FitsRanks n n' κ) (z : ∀ τ, Matrix (n' τ) (
     (Eq a) (by simp) (by simp_all [prod_range_succ', mul_comm]; grind [mul_le_mul']))⟩
   use ρ, (hρ · ▸ by simpa [← real_le_real, h2, conj_mul'] using
     (hA _).1.trace_eq_sum_eigenvalues.ge.trans_eq sum_comm)
-  have k (M : ℝ) (c : ℂ) h ξ := (Commute.mul_nonneg weylGram_posDef.posSemidef.nonneg (b :=
+  have k (M : ℝ) (c : ℂ) h ξ := (Commute.mul_nonneg highestWeightRepPairingMatrix_posDef.posSemidef.nonneg (b :=
     M • 1 - c • schur κ fun τ ↦ diagonal (ofReal ∘ (hA τ).1.eigenvalues)) h (by
-    simp [commute_iff_eq, mul_sub, sub_mul, weylGram_mul_schur]; simp [schur_diagonal_eq_prod])
+    simp [commute_iff_eq, mul_sub, sub_mul, highestWeightRepPairingMatrix_mul_schur]; simp [schur_diagonal_eq_prod])
     ).posSemidef.re_dotProduct_nonneg (schur κ (star (hA · |>.1.eigenvectorUnitary.1)) *ᵥ ξ)
-  simp [weylNormSq, star_mulVec_dotProduct, schur_conjTranspose_weylGram_schur, hF, mul_assoc,
+  simp [highestWeightRepNormSq, star_mulVec_dotProduct, schur_conjTranspose_highestWeightRepPairingMatrix_schur, hF, mul_assoc,
     ← star_eq_conjTranspose (star _), mul_sub,
     sub_mul, ← by simpa [mul_assoc] using (hA · |>.1.spectral_theorem)] at k ⊢; apply k
   simp [schur_diagonal_eq_prod, ← diagonal_one, le_iff, ← diagonal_smul, ← h2,

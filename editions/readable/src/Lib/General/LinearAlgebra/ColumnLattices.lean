@@ -69,11 +69,12 @@ lemma unitaryLevel_one_le_normalizer {y} : y ∈ unitaryLevel R 1 J → x ∈ un
 lemma mem_besselU : x ∈ T.besselU ↔ ∀ i j, FI.level j ≤ FI.level i → x.1 i j =
   (1 : Matrix ..) i j := .rfl
 
-attribute [local simp] IsIntMatrix splitGram IsUnimodular unitaryLevel mem_intGL
+attribute [local simp] IsIntMatrix splitPairingMatrix IsUnimodular unitaryLevel mem_intGL
 section
 omit [StarRing A]
 lemma IsIntMatrix.neg : IsIntMatrix R M → IsIntMatrix R (-M) := by simp
-lemma splitGram_mul {T'} : T * T' = 1 → T.splitGram * T'.splitGram = 1 := by aesop
+lemma splitPairingMatrix_mul {T'} : T * T' = 1 → T.splitPairingMatrix * T'.splitPairingMatrix = 1 := by
+                                                                             aesop
 end
 lemma unitaryLevel_one : unitaryLevel R 1 J = (intGL n R).subgroupOf _ := by aesop
 
@@ -93,8 +94,9 @@ lemma IsUnimodular.mem_unitaryLevel [IsStarStable R] (H : IsUnimodular R J) (hu 
 
 /-- If the Gram matrix T on V_ϱ is hermitian and invertible over the subring R, then so is the
 Gram matrix of the whole space obtained by adding ϱ hyperbolic planes. -/
-lemma IsUnimodular.splitGram : IsUnimodular R T → IsUnimodular R T.splitGram :=
-  .imp (by simp) fun ⟨u, _⟩ ↦ ⟨⟨_, _, splitGram_mul u.3, splitGram_mul u.4⟩, by aesop⟩
+lemma IsUnimodular.splitPairingMatrix : IsUnimodular R T → IsUnimodular R T.splitPairingMatrix :=
+  .imp (by simp) fun ⟨u, _⟩ ↦ ⟨⟨_, _, splitPairingMatrix_mul u.3, splitPairingMatrix_mul u.4⟩, by
+                                                                                aesop⟩
 
 end
 

@@ -13,15 +13,15 @@ B_dR. -/
 def Lift.phiInvToBdR a := (algebraMap _ BdR).comp
     (MulSemiringAction.toRingHom _ Ainf (φ ^ a)⁻¹)
 
-variable [k : Lift.KummerChart Γ] {a : ℕ} {r : Ainf} {n : ℤ} (g : k.galMonoid) {x : BdR}
+variable [k : Lift.RootTowerChart Γ] {a : ℕ} {r : Ainf} {n : ℤ} (g : k.galMonoid) {x : BdR}
 /-- The subfield 𝒦_a of B_dR generated over the fixed field K' of Γ' by the images of S_B and
 φ^{−a}S. -/
-def Lift.KummerChart.valueField a := IntermediateField.adjoin (localFieldOf Γ')
+def Lift.RootTowerChart.valueField a := IntermediateField.adjoin (localFieldOf Γ')
     (.range fun x : k.bicommutant × k.S ↦ algebraMap _ _ x.1 * phiInvToBdR a x.2)
 
 attribute [-simp] LinearMap.map_smul_of_tower map_smul
 
-omit [Lift.KummerChart Γ] in
+omit [Lift.RootTowerChart Γ] in
 @[simp] lemma Lift.phiInvToBdR_eq_zero_iff : phiInvToBdR a r = 0 ↔ r = 0 := by simp [phiInvToBdR,
   inv_smul_eq_iff]
 
@@ -29,7 +29,7 @@ lemma Lift.smul_mem_hodgeFil [ThePrime a] {x} (g : Gp a) (h : x ∈ hodgeFil n) 
   g • x ∈ hodgeFil n := (mem_hodgeFil.1 h).choose_spec ▸ by simp [↓smul_mul', ↓smul_tUnit_zpow,
   smul_of_tower_mem, mem_hodgeFil]
 
-namespace Lift.KummerChart
+namespace Lift.RootTowerChart
 instance : MulSemiringAction k.galMonoid BdR :=
   .compHom _ ((toGp.comp snd).domRestrict _)
 
@@ -65,7 +65,7 @@ lemma valueField_zero_le : valueField 0 ≤ valueField a := IntermediateField.gc
   e⟩ ↦ ⟨(_ * ⟨_, k.ainfToBPlus_mem_bicommutant _⟩, 1), by simpa [phiInvToBdR] using! e⟩
 
 /-- An element x of B_dR fixed by all of Γ' lies in B_dR^+ and in the field 𝒦₀
-(`Lift.KummerChart.valueField`). -/
+(`Lift.RootTowerChart.valueField`). -/
 lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.1 • x) : x ∈ hodgeFil 0 ∧
   x ∈ valueField 0 := (BdR.exists_sub_mem_of_smul_sub_mem _ ⊥ (sub_eq_zero.2 <| h · |>.symm)).rec
   fun _ e ↦ sub_eq_zero.1 e ▸ ⟨algebraMap_mem_hodgeFil_zero, IntermediateField.algebraMap_mem ..⟩
@@ -73,7 +73,7 @@ lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.1 • x) : x ∈ hodg
 @[simp] lemma coord₀_one : k.coord₀ 1 = 1 := k.coord₀_coe 1
 
 /-- Let f: A_inf → S be S-linear, r_l in A_inf and v_l in the field 𝒦_a
-(`Lift.KummerChart.valueField`), finitely many. A B_dR^+-submodule of B_dR that contains ∑
+(`Lift.RootTowerChart.valueField`), finitely many. A B_dR^+-submodule of B_dR that contains ∑
 φ^{−a}(r_l) v_l also contains ∑ φ^{−a}(f(r_l)) v_l. -/
 lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r : ι → _) (hv : ∀ l,
   v l ∈ valueField a) {W : Submodule BdRPlus _} (h : ∑ l, phiInvToBdR a (r l) * v l ∈ W) : ∑ l,
@@ -92,7 +92,7 @@ lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r :
   convert smul_mem _ u h; with_unfolding_all simpa [↓mul_comm _ (v _), ← hw, ← e, sum_mul,
     ← mul_sum, sum_sigma', smul_def', commutes u, mul_assoc] using! congr(algebraMap _ BdR $E)
 
-/-- Let x in B_dR^+ lie in the field 𝒦_a (`Lift.KummerChart.valueField`) and g, t_1, …, t_m in Γ'.
+/-- Let x in B_dR^+ lie in the field 𝒦_a (`Lift.RootTowerChart.valueField`) and g, t_1, …, t_m in Γ'.
 If φ^a(E) divides (g − 1)∑ t_l s for all s in S, then (g − 1)∑ t_l x lies in tB_dR^+. -/
 lemma smul_sub_mem_hodgeFil_of_valueField (g : galMonoid) {m} (t : Fin m → galMonoid) (hx :
   x ∈ valueField a) (h : x ∈ hodgeFil 0) (hg : ∀ s : k.S, (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l,

@@ -23,13 +23,13 @@ lemma Data.norm_mul_gProd_pow_mem_modulus {ϑ c} : ↑(ϑ.levelNorm * D.gProd ^ 
   absNorm_mem _)
 
 /-- One c ≠ 0, depending on j, makes every y = conj(c·`Data.lineMultiplier` ϑ j i h) integral at h
-(`weylGauge` ≤ 1) for all ι: ℂ → ℂ_p, p prime to N(Q); if Q = ∅, all Aut(ℂ)-conjugates have squared
+(`highestWeightRepGauge` ≤ 1) for all ι: ℂ → ℂ_p, p prime to N(Q); if Q = ∅, all Aut(ℂ)-conjugates have squared
 norm ≤ exp(rB₀).
 
 Twisted theta forms lie on one line. -/
 lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, let y := star (c •
     lineMultiplier ϑ j i h); (∀ p [Fact p.Prime] [PadicPlace p], p.Coprime ϑ.levelNorm →
-    weylGauge _ 0 h y ≤ 1) ∧ (ϑ.Q = ∅ → ∀ φ : ℂ ≃+* ℂ, weylNormSq (φ ∘ y) ≤ .exp (D.r * D.B₀)) := by
+    highestWeightRepGauge _ 0 h y ≤ 1) ∧ (ϑ.Q = ∅ → ∀ φ : ℂ ≃+* ℂ, highestWeightRepNormSq (φ ∘ y) ≤ .exp (D.r * D.B₀)) := by
   have ⟨n, d, H, H₀, H₁, hQ⟩ := exists_denom_linePolyCoords j
   grw [(card_detIndex j _).2, sum_const, smul_eq_mul] at d; have g :=
     d.trans (D.nat_le_of_hasLogBound (B := D.gProd))
@@ -52,8 +52,8 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
     (Kf D.E D.CarrierIndex) fun w ↦ stdClassSum (Kf D.E (Fin D.m)) fun v ↦ star
     ((_ * conj _ : ℂ) • c₂ • modKernelBilin _ _ _ _ _ (1, _) (1, h) _ ∘ (H • linePolyCoords j i)))]
   use fun p _ _ hp ↦ ?_, fun _ φ ↦ let σ := starRingAut.trans φ; by
-    grw (transparency := default) [weylNormSq_comp_smul, (sqrt_le_iff.1 (sqrt_weylNormSq_classSum_le
-      φ fun u ↦ sqrt_weylNormSq_classSum_le _ fun v ↦ sqrt_weylNormSq_le_of_dual σ fun w k ↦ by
+    grw (transparency := default) [highestWeightRepNormSq_comp_smul, (sqrt_le_iff.1 (sqrt_highestWeightRepNormSq_classSum_le
+      φ fun u ↦ sqrt_highestWeightRepNormSq_classSum_le _ fun v ↦ sqrt_highestWeightRepNormSq_le_of_dual σ fun w k ↦ by
     simp_rw [dotProduct_smul, dotProduct, Function.comp, ← smul_eq_mul (w _), ← map_smul, ← map_sum]
     rw [smul_eq_mul, map_mul, map_mul]
     refine norm_mul_le_of_le (norm_mul_le_of_le ((K₀ v u ?_).2 ?_ ?_ ?_ ?_ _ 1 1 ?_ ?_) ((K₁ h
@@ -61,7 +61,7 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
       _ ↦ by rw [lPlusDatum]; split; simpa using! norm_sum_le_of_le univ fun _ _ ↦
       ((σ.toRingHom.compAddChar _).norm_apply _).le; simp) fun z hz ↦ by
       specialize k ((H : ℂ) • eval z ∘ linePolyCoords j i); grw (transparency :=
-        default) [weylNormSq_comp_smul, (weylNormSq_linePolyCoords_le j _ _ σ z).2 ⟨fun τ a b ↦
+        default) [highestWeightRepNormSq_comp_smul, (highestWeightRepNormSq_linePolyCoords_le j _ _ σ z).2 ⟨fun τ a b ↦
         (hY (.comp σ (Φ τ)) ..).trans (by simpa using D.le_of_hasLogBound), hz⟩, (card_detIndex j
         _).2] at k; simpa [dotProduct] using k; use D.le_of_hasLogBound) <;> simp +contextual
       [smul_sum, smul_comm (_ ^ n), -aeval_eq_bind₁, apply_ite, *,
@@ -74,17 +74,18 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
   swap; ext l; simp [Y, -Pi.single_apply, inv_mul_cancel_comm, ← Pi.evalAlgHom_apply ℂ _ l (_ • _),
     lineMultiplier, bigChar, E, carrierXi, mul_classSum,
     map_classSum, ↓← Int.cast_smul_eq_zsmul ℂ H, modKernelI]; ac_rfl
-  iterate 2 apply weylGauge_classSum_le_one _ (card_classAut_dvd_chosenGroupOrder (by simpa using
+  iterate 2 apply highestWeightRepGauge_classSum_le_one _ (card_classAut_dvd_chosenGroupOrder (by
+                                                                                      simpa using
     D.nat_le_of_hasLogBound) le_rfl); intro
   rename_i w _; let ι := ιₚ.comp conj
   choose γ hγ _ using fun {n} [Fintype n] ↦ (exists_mul_mem_integralAbove p · 1 (stdSpace D.E n))
-  erw [one_smul, star_smul, weylGauge_smul]; use mul_le_one₀ (by
+  erw [one_smul, star_smul, highestWeightRepGauge_smul]; use mul_le_one₀ (by
     simpa [modKernel_embFin_mul (twistedChi_hasWeight ..) .one, by simpa using
       (modKernel_embFin_mul (L := Fin j) .one e.2 · · 1 1 (γ h)
       1)] using! norm_mul_le_of_le (@(K₀ _ _ (by simp)).1 p _ ⟨ι⟩ hp (hγ _) (hγ _)
     (by simp)) ((K₁ _ (by simp)).1 _ hp (by simp) (hγ h) (by simp))) (norm_nonneg _) ?_
-  erw [← (?_ : (stdSpace ..).weightRep _ 0 _⁻¹ _ = star _), ← weylGauge_embFin,
-    Representation.self_inv_apply, weylGauge_le_one_iff _ (hγ _)]
+  erw [← (?_ : (stdSpace ..).weightRep _ 0 _⁻¹ _ = star _), ← highestWeightRepGauge_embFin,
+    Representation.self_inv_apply, highestWeightRepGauge_le_one_iff _ (hγ _)]
   use fun l ↦ @(K₂ _ _ _ (hQ i (D.shortRows i * (γ _).1.1ᵀ) l).1).1 p _ ⟨ι⟩ hp
     (sum_mem_integralAbove 1 1 (by simp) (sum_mem_integralAbove _ _ (hγ i.1.out) (hγ w))) (hγ h)
     ((hQ ..).2 _ fun τ x y ↦ let σ := ι.comp (Φ τ); by simpa [← Matrix.map_mul,
@@ -92,7 +93,7 @@ lemma Data.lineMultiplier_integral_and_small : ∃ c ≠ (0 : ℂ), ∀ i ϑ h, 
       (hγ i.1.out)).isIntMatrix.mul (N :=
       .map _ (adeleExtension σ)) (norm_adeleExtension_le_one _ <| hL · ·) y x))
   apply star_injective ((map_weightRep conj ..).trans _); ext
-  simp [weylRep, mulVec_eq_sum, RingHom.comp, @starRingEnd_apply D.E, ← modKernelBilin_apply,
+  simp [highestWeightRep, mulVec_eq_sum, RingHom.comp, @starRingEnd_apply D.E, ← modKernelBilin_apply,
     -zsmul_eq_mul, mul_left_comm _ c₂, ← mul_sum, ← smul_sum, -coe_units_inv]
   simp_rw [← smul_eq_mul (schur ..), ← map_smul, ← map_sum]
   congr 2; apply (modKernel_embFin_mul e.1 e.1 ..).trans

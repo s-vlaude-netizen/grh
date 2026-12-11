@@ -10,7 +10,7 @@ noncomputable section
 open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory LinearMap
   Fintype LevelPlaces AuxPair
 variable {P} {D : Data P} (j : D.LiftIndex)
-seal Subgroup.one levelSpace weylGauge
+seal Subgroup.one levelSpace highestWeightRepGauge
 
 /-- The hook number (`hookNumber`) of the weight k⁻ of the auxiliary pair `Data.untwistedAuxPair`,
 taken in the rank of V° at every infinite place. -/
@@ -21,7 +21,7 @@ k⁻ of the j-th auxiliary pair, later normed by their Gram matrix. -/
 @[implicit_reducible] def SmallFormValues :=
   WeylIndex D.SmallIndex (untwistedAuxPair j).colsMinus → ℂ
 
-instance : NormedAddCommGroup (SmallFormValues j) := Matrix.toNormedAddCommGroup _ weylGram_posDef
+instance : NormedAddCommGroup (SmallFormValues j) := Matrix.toNormedAddCommGroup _ highestWeightRepPairingMatrix_posDef
 
 instance : InnerProductSpace ℂ (SmallFormValues j) := .ofCore (F := _ → ℂ) _
 
@@ -111,25 +111,25 @@ lemma inner_adjoint_comparisonForm {κ} (e : ∀ i g, D.fNatural j i g =
   simpa [tableTheta, mul_assoc] using! (integral_mul_sum_const_mul (c := 1) fun _ ↦ k ..).symm
 
 /-- Let p be prime to the norm N(Q) of the twist ϑ and φ a p-adic place. If each conj ζ(a) is
-integral (`weylGauge` ≤ 1) at its class representative for φ∘conj, then the form `comparisonForm` ζ
+integral (`highestWeightRepGauge` ≤ 1) at its class representative for φ∘conj, then the form `comparisonForm` ζ
 is integral at φ. -/
 lemma comparisonForm_mem_integralForms ζ p [Fact p.Prime] (φ : PadicPlace p) (q : p.Coprime
-  ϑ.levelNorm) (hζ : ∀ a, weylGauge (ι := ⟨φ.ιₚ.comp conj⟩) _ 0 a.2.out (star (ζ a)) ≤ 1) :
+  ϑ.levelNorm) (hζ : ∀ a, highestWeightRepGauge (ι := ⟨φ.ιₚ.comp conj⟩) _ 0 a.2.out (star (ζ a)) ≤ 1) :
   comparisonForm j ϑ ζ ∈ LevelForm.integralForms φ := by
   simp_rw [comparisonForm_apply, classSum, finsum_eq_sum_of_fintype, smul_sum]
   refine sum_mem fun b _ ↦ sum_mem fun _ _ _ ↦ ?_
   simp [↓classAut_rowFixingLevel_eq_bot j ϑ b.1.1]
-  grw (transparency := default) [weylGauge_smul, weylGauge_deltaForm_le isOfFinOrder_level_char,
-    weylGauge_mul, (splittingV j ϑ).weylGauge_cartanProduct_le (M := D.gProd)
+  grw (transparency := default) [highestWeightRepGauge_smul, highestWeightRepGauge_deltaForm_le isOfFinOrder_level_char,
+    highestWeightRepGauge_mul, (splittingV j ϑ).highestWeightRepGauge_cartanProduct_le (M := D.gProd)
     (D.ideal_untwistedModulus_eq_span.ge (by simp [← piGBar_mul_star, Ideal.mul_mem_right]))
     (glueLattice ..).2, ((lineScale j).2.2
-    ..).1 _ q, hζ] <;> simp [Kf_le_localLevel _, mul_inv_le_one]; simp [weylGauge]
+    ..).1 _ q, hζ] <;> simp [Kf_le_localLevel _, mul_inv_le_one]; simp [highestWeightRepGauge]
 
 /-- At the trivial twist, for every table ζ and automorphism σ of ℂ: 𝖧·‖gl ζ‖²_σ ≤ exp(2rB₀)·∑_a
 ‖σζ_a‖², with 𝖧 the hook number (`hookNumber`) of the weight of the table vectors on V° and
 gl = `comparisonForm`. -/
 lemma normSqAt_comparisonForm_le ζ σ : smallHookNumber j * (comparisonForm j 1 ζ).normSqAt σ ≤
-  exp (2 * (D.r * D.B₀)) * ∑ a, weylNormSq (σ ∘ ζ a) := by
+  exp (2 * (D.r * D.B₀)) * ∑ a, highestWeightRepNormSq (σ ∘ ζ a) := by
   rw [two_mul, exp_add, mul_assoc]; set S := exp _ * Finset.sum ..
   obtain ⟨_, M, g, this⟩ := (by simp [S, exp_pos, Finset.sum_nonneg] : 0 ≤ S),
     NeZero.pos D.chosenGroupOrder, NeZero.pos D.gProd, rank_bounds_card_bigIndex j
@@ -140,8 +140,8 @@ lemma normSqAt_comparisonForm_le ζ σ : smallHookNumber j * (comparisonForm j 1
     (by simp [← piGBar_mul_star])).trans h)).trans (exp_le_exp.2 (D.le_of_hasLogBound (G := D.b)))
   simp [comparisonForm_apply, LevelForm.normSqAt, ← mul_classSum, -classSum]
   grw [← exp_log (Int.cast_pos.2 hookNumber_pos), classSum_le_card_mul_sq fun _ ↦
-    (sqrt_weylNormSq_sum_le ..).trans (sum_le_card_nsmul _ _ _ fun _ _ ↦
-    (sqrt_weylNormSq_classSum_le σ (B := √(D.chosenGroupOrder ^ 2 * S)) fun _ ↦
+    (sqrt_highestWeightRepNormSq_sum_le ..).trans (sum_le_card_nsmul _ _ _ fun _ _ ↦
+    (sqrt_highestWeightRepNormSq_classSum_le σ (B := √(D.chosenGroupOrder ^ 2 * S)) fun _ ↦
     sqrt_le_sqrt ?_).trans (by grw [c (by
     with_unfolding_all use Modulus.principalLevel_le_levelOfSubgroup
                          (D.ideal_untwistedModulus_eq_span.ge (by simp))) (by lia)]))]
@@ -157,9 +157,10 @@ lemma normSqAt_comparisonForm_le ζ σ : smallHookNumber j * (comparisonForm j 1
     reducedHalfGap, Nat.sub_le, Nat.sub_le]
   simpa using D.le_of_hasLogBound; any_goals first | positivity | simp [*, twist_one_spec] <;> lia
   simp [DividedSplitting.productForm]
-  grw (transparency := default) [weylNormSq_deltaForm_le isOfFinOrder_level_char, map_cartanProduct
-    (f := σ.toRingHom), weylNormSq_cartanProduct, ((lineScale j).2.2 ..).2 rfl, single_le_sum (f :=
-    (weylNormSq <| σ ∘ ζ ·)) (by simp), Nat.le_of_dvd M (card_classAut_dvd_chosenGroupOrder ..)] <;>
+  grw (transparency := default) [highestWeightRepNormSq_deltaForm_le isOfFinOrder_level_char, map_cartanProduct
+    (f := σ.toRingHom), highestWeightRepNormSq_cartanProduct, ((lineScale j).2.2 ..).2 rfl, single_le_sum (f :=
+    (highestWeightRepNormSq <| σ ∘ ζ ·)) (by
+                                 simp), Nat.le_of_dvd M (card_classAut_dvd_chosenGroupOrder ..)] <;>
     simp [this, (splittingV j 1).low, HasColumnsBelow]; lia
 
 set_option backward.isDefEq.respectTransparency false in
@@ -201,9 +202,9 @@ lemma exists_comparison_forms : ∃ (γ : _ → ℂ) (A : Tables j →ₗ[ℂ] D
     →ₗ[ℂ] _), (∀ ϑ, γ ϑ ≠ 0 ∧ ‖γ ϑ / γ 1‖ ^ 2 = heckeValueProd j ϑ / heckeValueProd j 1) ∧
   (∀ ϑ : D.Twist, (D.goodLift ϑ j).adjoint ∘ₗ gl ϑ = γ ϑ • A) ∧ Function.Surjective A ∧ (∀ (ϑ :
   D.Twist) y, AuxPair.IsTested _ D.e₀ (D.goodLift ϑ j).rangeᗮ (gl ϑ (A.adjoint y))) ∧
-  (∀ ϑ ζ l [Fact l.Prime] (φ : PadicPlace l), l.Coprime ϑ.levelNorm → (∀ a, weylGauge (ι :=
+  (∀ ϑ ζ l [Fact l.Prime] (φ : PadicPlace l), l.Coprime ϑ.levelNorm → (∀ a, highestWeightRepGauge (ι :=
   ⟨φ.ιₚ.comp conj⟩) _ 0 a.2.out (star (ζ a)) ≤ 1) → gl ϑ ζ ∈ LevelForm.integralForms φ) ∧ ∀ ζ σ,
-  smallHookNumber j * (gl 1 ζ).normSqAt σ ≤ exp (2 * (D.r * D.B₀)) * ∑ a, weylNormSq (σ ∘ ζ a) := by
+  smallHookNumber j * (gl 1 ζ).normSqAt σ ≤ exp (2 * (D.r * D.B₀)) * ∑ a, highestWeightRepNormSq (σ ∘ ζ a) := by
   choose _ κ hn e using cosetKernelSum_eq_fNatural (a := D.CarrierIndex ⊕ BigIndex j) j
   replace e ϑ i g := e ϑ (.fromCols 1 0) i g ((splittingV j ϑ).stackOverGenScalar i.1)
     (by erw [Matrix.fromCols_mul_fromRows, Matrix.zero_mul]; simp)

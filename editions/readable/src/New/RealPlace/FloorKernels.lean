@@ -12,7 +12,7 @@ open MeasureTheory Measure ProbabilityTheory Set
 attribute [-simp] Subtype.forall
 attribute [local simp] ite_eq_right mul_assoc
 variable {R ι} {𝔰 : Shape} [CommRing R] [StarRing R] [TopologicalSpace R] [MeasureSpace R] [Place R]
-  [Fintype ι] {m j l K} {T : 𝔰.Form R} [IsHermUnit T.splitGram] {F :
+  [Fintype ι] {m j l K} {T : 𝔰.Form R} [IsHermUnit T.splitPairingMatrix] {F :
   Level ι T m} {x g y s k d} (hk : F.IsPairingKernel j k d)
 
 lemma exists_ne_zero_of_pivotModulus (h : F.pivotModulus l k g y ≠ 0) : ∃ x ∈ GT l,

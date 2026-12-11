@@ -25,7 +25,7 @@ lemma casimir_dsCoeffSmooth {l : @HCParam n ε} [hg : l.HasGap h] :
     exists_contDiff_eventuallyEq hF.restrictScalars.contDiffAt, hg.neg.signs_one
   let f : SmoothU ε _ := ⟨_, ⟨_, d⟩, rfl⟩
   have ⟨L, ψ⟩ : ∃ L : StrongDual ℂ _, l.dsCoeffSmooth.1 =ᶠ[_] L ∘ f.1 :=
-    ⟨l.lowestKType.kTypeNormSq⁻¹ • strongIntegral (haarK ε)
+    ⟨l.lowestKType.kTypeNormSq⁻¹ • strongIntegral (invariantMeasureK ε)
     (evalCLM ℂ), .mono (continuous_mat.tendsto _ (e.and (e'.and (tendsto_id.const_mul _
     (isAccretive_blockDiagPart_inv_mul g).2.setOf_mem_nhds)))) (by simp +contextual [f,
     strongIntegral_eval, dsCoeff_eq_flenstedJensen hg (blockDiagPart_mem g), flenstedJensen,

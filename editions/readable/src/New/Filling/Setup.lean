@@ -71,11 +71,11 @@ abbrev g := S.levelPrime 0 * S.levelPrime 1
 
 /-- For a commutative ring R, the diagonal Gram matrix over R of X₀ ⊕ Ez in the standard basis:
 1 on κ and −N at z. -/
-abbrev ratMiddle := 𝔰.middleGram (S.N : R)
+abbrev ratMiddle := 𝔰.middlePairingMatrix (S.N : R)
 
 /-- For a commutative ring R, the Gram matrix over R of X₀ ⊕ Ez in the lattice basis, where
 e_{k₀} is replaced by e_{k₀}/π̄ + z/N. -/
-abbrev latMiddle := latMiddleGram 𝔰 (S.N : R)
+abbrev latMiddle := latMiddlePairingMatrix 𝔰 (S.N : R)
 
 /-- For a commutative ring R with involution, the unitary group over R of the form made of ϱ
 hyperbolic pairs and the middle Gram matrix `Filling.ratMiddle`. -/
@@ -104,7 +104,7 @@ omit σ
 
 /-- For a rational element γ of the unitary group, the matrix Z(γ) = (h(f_j, γf_l)) of products
 between the frame and its image under γ. -/
-abbrev frameProducts (γ : S.G E) := (S.ratMiddle E).frameGram γ
+abbrev frameProducts (γ : S.G E) := (S.ratMiddle E).framePairingMatrix γ
 
 /-- The subgroup K of the finite adelic unitary group (lattice basis) of elements that are
 integral invertible matrices over the profinite completion of the ring of integers. -/
@@ -132,11 +132,12 @@ inverse of the scale of e_a on e*_a. -/
 def basisScale : 𝔰.BesselIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
     ((1 ⊕ᵥ fun _ ↦ s 𝔰.ϱ) ⊕ᵥ (s ·)⁻¹)
 
-attribute [local simp] zero_lt_iff forall_fin_succ' splitGram middleGram pow_mul' fieldEq
+attribute [local simp] zero_lt_iff forall_fin_succ' splitPairingMatrix middlePairingMatrix pow_mul' fieldEq
   discr_ne_zero
 
-lemma map_splitGram_ratMiddle {R'} [CommRing R'] (f : R →+* R') : (S.ratMiddle R).splitGram.map f =
-  (S.ratMiddle _).splitGram := by aesop
+lemma map_splitPairingMatrix_ratMiddle {R'} [CommRing R'] (f : R →+* R') : (S.ratMiddle R).splitPairingMatrix.map f =
+  (S.ratMiddle _).splitPairingMatrix := by
+                                  aesop
 
 /-- The additive character x ↦ ψ_f(−x/ϖ) of the finite adeles of E, with values in ℂ. -/
 def selfDualChar := (Circle.coeHom.compAddChar (ψf E)).mulShift ↑(-S.ϖ.val⁻¹)
@@ -184,8 +185,9 @@ lemma frameScaleProd_pos : 0 < S.frameScaleProd := prod_pos (by simp [prod_pos])
 normalised basis at v. -/
 def basisScaleGL := diagGL (.mk0 _ <| S.basisScale_ne_zero v ·)
 
-lemma gram_basisScaleGL : (S.basisScaleGL v).1ᴴ * (S.ratMiddle ℂ).splitGram * (S.basisScaleGL v).1 =
-  (𝔰.middleGram 1).splitGram := by simp_all [basisScaleGL, basisScale, ← ext_iff, ← ofReal_pow]
+lemma pairingMatrix_basisScaleGL : (S.basisScaleGL v).1ᴴ * (S.ratMiddle ℂ).splitPairingMatrix * (S.basisScaleGL v).1 =
+  (𝔰.middlePairingMatrix 1).splitPairingMatrix := by
+                                   simp_all [basisScaleGL, basisScale, ← ext_iff, ← ofReal_pow]
 
 /-- The invertible matrix over the finite adeles whose columns are the lattice basis of V
 (e_{k₀} replaced by e_{k₀}/π̄ + z/ππ̄) in the standard basis. -/
@@ -194,21 +196,21 @@ abbrev latBasis := besselLatticeBasis 𝔰 S.piBar
 /-- The isomorphism from the finite adelic unitary group in the standard basis to that in the
 lattice basis, given by conjugation with the change of basis matrix. -/
 def toLatBasis : S.G (𝔸f E) ≃* S.GFin :=
-  (U.conj _ (gram_besselLatticeBasis _ _ S.piBar_mul_star)).symm
+  (U.conj _ (pairingMatrix_besselLatticeBasis _ _ S.piBar_mul_star)).symm
 
 /-- The homomorphism from the rational unitary group to the adelic unitary group induced
 entrywise by the diagonal map from E to its adeles. -/
-def ratToAdelic : S.G E →* S.G (𝔸 E) := U.map toAdele (h := map_splitGram_ratMiddle ..)
+def ratToAdelic : S.G E →* S.G (𝔸 E) := U.map toAdele (h := map_splitPairingMatrix_ratMiddle ..)
 
 /-- The homomorphism from the adelic unitary group to the product of copies of G₁, taking each
 infinite component and conjugating by the diagonal rescaling matrix there. -/
 def adelicToInf : S.G (𝔸 E) →* type_of% y := .pi fun v ↦ .comp
-  (U.conj _ (S.gram_basisScaleGL v)).symm (U.map (evalInf v) (h := map_splitGram_ratMiddle ..))
+  (U.conj _ (S.pairingMatrix_basisScaleGL v)).symm (U.map (evalInf v) (h := map_splitPairingMatrix_ratMiddle ..))
 
 /-- The homomorphism from the adelic unitary group to the finite adelic unitary group in the
 lattice basis: take the finite part, then change basis. -/
 def adelicToFin : S.G (𝔸 E) →* S.GFin :=
-  .comp S.toLatBasis (U.map (.snd ..) (h := map_splitGram_ratMiddle ..))
+  .comp S.toLatBasis (U.map (.snd ..) (h := map_splitPairingMatrix_ratMiddle ..))
 
 /-- The homomorphism sending a rational element of the unitary group to its tuple of rescaled
 images in G₁ at all infinite places. -/
@@ -372,12 +374,12 @@ def amplitudeSum := ∑' γ : ↥(T ∩ S.termsOver c s c'), S.amplitude c c' γ
 lemma abs_kappa_eq : |S.kappa v| = S.g * ‖Φ v S.ϖ‖ / (2 * π) :=
   by simpa [abs_of_pos pi_pos] using congr(‖$(S.coe_kappa v)‖)
 
-@[simp] lemma realFrameGram_ratToInf : ∀ a b, realFrameGram (S.ratToInf γ v) a b =
+@[simp] lemma realFramePairingMatrix_ratToInf : ∀ a b, realFramePairingMatrix (S.ratToInf γ v) a b =
   ↑(S.kappa v ^ (𝔰.ϱ - a) * S.kappa v ^ (𝔰.ϱ - b) /
-  S.N) * Φ v (S.frameProducts γ a b) := by simp [frameGram, mul_apply, basisScale, ← ofReal_pow]
+  S.N) * Φ v (S.frameProducts γ a b) := by simp [framePairingMatrix, mul_apply, basisScale, ← ofReal_pow]
 
-lemma det_submatrix_realFrameGram_ratToInf {n} [Fintype n] (e : n → _) :
-  ((realFrameGram (S.ratToInf γ v)).submatrix e e).det = (∏ a, delta% S.frameScaleSq v (e a)) * Φ v
+lemma det_submatrix_realFramePairingMatrix_ratToInf {n} [Fintype n] (e : n → _) :
+  ((realFramePairingMatrix (S.ratToInf γ v)).submatrix e e).det = (∏ a, delta% S.frameScaleSq v (e a)) * Φ v
   ((S.frameProducts γ).submatrix e e).det := by simp [det_apply, sq,
   mul_sum, mul_smul_comm, prod_pow_eq_pow_sum, Equiv.sum_comp _ (𝔰.ϱ - e ·)]
 

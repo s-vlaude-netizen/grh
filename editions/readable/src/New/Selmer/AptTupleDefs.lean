@@ -58,7 +58,7 @@ structure IsRow extends IsColumn D t J ∅ R, IsRowType D (Fintype.card n) t J w
     PadicAlgCl ℓ), (R γ).1 = y • 1 ∧
     ∀ᵉ (a) (j ∈ Set.Icc 1 (4 * Fintype.card n + 2)), ‖(y ^ ℓ ^ a) ^ j - 1‖ = 1
 
-open Polynomial Fintype Set AlgHeckeChar AutChar
+open Polynomial Fintype Set AlgIdeleClassChar AutChar
 variable {ℓ : _} [ThePrime ℓ] {P : _} {D : Data P} [PadicIso ℓ] {r} {n : _} {m} [Fintype r] [Fintype
   n] [Fintype m] (O : AuxPair D.E r n) (k) (J : _) (c : ∀ i, (ResField (O.chosenPlace i))[X]) (S :
   _) (z) (R : _)
@@ -73,10 +73,10 @@ rank of W. -/
 lemma chiOneInv_spec {O : AuxPair D.E r n} {w : FinPlace _} {A : ClosurePlace} (a :
   IsPlaceOver A w) (l : ↑ℓ ∉ w.1) k {s} (h :
   IsFrob A (w.q ^ k) s⁻¹) : chiOneInv O s = ιℓ (O.a.frobValue r w)⁻¹ ^ k := by
-  choose z _ e using a.exists_localArtin_eq h k
-  simp [avatar_localArtin _ a _ e, ↓CharUnramifiedAt.apply_locIdele_eq_zpow _ z, *, frobValue,
+  choose z _ e using a.exists_localReciprocity_eq h k
+  simp [avatar_localReciprocity _ a _ e, ↓CharUnramifiedAt.apply_locIdele_eq_zpow _ z, *, frobValue,
     spaceChar, HasWeight.toAlgebraic,
-    HeckeChar.atUnif, ↓HasWeight.charUnramifiedAt_toAlgebraic]; ring
+    IdeleClassChar.atUnif, ↓HasWeight.charUnramifiedAt_toAlgebraic]; ring
 
 /-- The normalised representation: R twisted by the character `chiOneInv`. -/
 abbrev normalisedRep := twistByChar (m := n) (chiOneInv O) R

@@ -127,7 +127,7 @@ variable {E K₀ ℓ} [Field E] [EmbeddedNumberField E] [Field K₀] [NumberFiel
 open Polynomial Units Fintype Matrix Metric Filter Submodule
 /-- Base change ω ∘ N to E of an algebraic Hecke character ω of K₀; its exponent at an embedding
 σ of E is that of ω at σ|K₀. -/
-def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHeckeChar E :=
+def AlgIdeleClassChar.baseChange [Algebra K₀ E] (ω : AlgIdeleClassChar K₀) : AlgIdeleClassChar E :=
   ⟨(ω.1.1.comp (Units.map (adeleNorm ..)), .ofAdd (ω.1.2.toAdd <| ·.comp (algebraMap ..))),
   ω.2.1.preimage_of_continuous, fun x ↦ by
   simp [map_adeleNorm_principalIdele, ω.2.2]
@@ -142,7 +142,7 @@ def AlgHeckeChar.baseChange [Algebra K₀ E] (ω : AlgHeckeChar K₀) : AlgHecke
 /-- Twisting by an algebraic Hecke character ω of E of type n: for continuous ρ, some continuous
 ρ' inherits `SphericalClause` at each w where ω is unramified and n = d at the embeddings
 inducing w; jumps shift by −n, eigenvalues t_j c^(−j) become t_j, c = ω(ϖ_w). -/
-lemma exists_twist_algHeckeChar [PadicIso ℓ] [CMType E] (ω : AlgHeckeChar E) (d : ℕ) {ρ :
+lemma exists_twist_algIdeleClassChar [PadicIso ℓ] [CMType E] (ω : AlgIdeleClassChar E) (d : ℕ) {ρ :
   PadicRep _ ℓ} (hρ : Continuous ρ.rep) : ∃ ρ' : PadicRep _ ℓ, Continuous ρ'.rep ∧ ∀ w,
   (∀ σ, inducedPrime σ = w → ω.1.2.toAdd σ = d) → CharUnramifiedAt ω.1.1 w → let c :=
     (ω.1.1 (locIdele w (uniformizer w))).1; ∀ {R J q a t}, SphericalClause ρ.rep R J w

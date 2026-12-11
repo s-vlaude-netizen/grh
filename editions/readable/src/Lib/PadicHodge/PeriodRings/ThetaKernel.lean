@@ -37,7 +37,7 @@ open Ideal Witt Function RingHom PadicComplex Pi OFlat NeZero Fact SModEq IsUltr
 /-- Artin–Schreier–Witt equations: if k is a non-zero perfect, absolutely integrally closed ring
 of characteristic p, then for all a, s in W(k) the equation φ(y) − sy = a has a solution y
 in W(k), φ the Frobenius. -/
-lemma Witt.artin_schreier_witt [Nontrivial k] [h : IsAIC k] s a : ∃ y : WittVector p k,
+lemma Witt.reciprocity_schreier_witt [Nontrivial k] [h : IsAIC k] s a : ∃ y : WittVector p k,
   frobenius y - s * y = a := frobenius_eq_map_frobenius p (R :=
   k) ▸ exists_map_sub_mul_map_eq _ 1 s (h.exists_pow_sub_mul_eq p _)
 
@@ -207,7 +207,7 @@ lemma Ainf.mem_radical_of_not_isUnit (h : ¬IsUnit a) (hδ : ¬↑p ∣ δ) : a 
   δ}) := by simp_all [radical, exists_dvd_pow, ↓isUnit_iff_isUnit_constantCoeff]
 
 lemma Ainf.exists_frobEnd_sub_xi_pow_mul_eq n x : ∃ c, frobEnd c - xi ^ n * c =
-  x := by simp [frobEnd_eq_frobenius, artin_schreier_witt, isAIC]
+  x := by simp [frobEnd_eq_frobenius, reciprocity_schreier_witt, isAIC]
 
 /-- Let a, c be non-units of A_inf and δ, y ∈ A_inf with δ not divisible by p. If for every m
 there is x with y − δx ∈ (a, c)^m, then δ divides y. -/

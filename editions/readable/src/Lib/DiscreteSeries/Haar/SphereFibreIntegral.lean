@@ -5,7 +5,7 @@ import Lib.DiscreteSeries.Haar.HaarColumnChart
 
 This file: Integrating one row and column of the Cayley density gives sphere volume. -/
 
-open Matrix MeasureTheory Real Complex Fintype Haar Subtype
+open Matrix MeasureTheory Real Complex Fintype InvariantMeasure Subtype
 
 /-- For J = 1, integrating Cayley's density `cayleyDensity` over the coordinates θ of row and column
 k₀, the complementary block η being fixed, gives 2πⁿ/(n−1)! times the density of η in size

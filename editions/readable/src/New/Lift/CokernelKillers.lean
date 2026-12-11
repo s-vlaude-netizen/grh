@@ -5,9 +5,9 @@ import New.Lift.HodgeExpansion
 This file: Low and far weight windows, gap condition, sum of valuations over two intervals.
 Annihilators p^κ E^s of cokernels of Kisin modules on crystalline extensions. S ⊂ A_inf is the
 power series ring of the Kummer chart, z its variable, E = z^e·(unit) + p; a letter is a unit of
-the field with p^f elements (`Lift.KummerChart.Letter`). -/
+the field with p^f elements (`Lift.RootTowerChart.Letter`). -/
 noncomputable section
-open Finset Int Ideal Submodule Lift.KummerChart.JumpLattice
+open Finset Int Ideal Submodule Lift.RootTowerChart.JumpLattice
 
 namespace Lift
 
@@ -36,18 +36,18 @@ lemma sum_twoWindows_le {n p d} {c : ℤ} (m H : ℕ) (e : n ≤ p * m) (hH : |c
 
 end Lift
 
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O} {S :
-  Lift.KummerChart.PairingSide O} {r l : ℕ} {i : Lift.KummerChart.Letter} {a c n κ : ℕ} {f :
-  k.S} {s : Ainf} {L : Lift.KummerChart.JumpLattice O}
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.RootTowerChart Γ} {O} {S :
+  Lift.RootTowerChart.PairingSide O} {r l : ℕ} {i : Lift.RootTowerChart.Letter} {a c n κ : ℕ} {f :
+  k.S} {s : Ainf} {L : Lift.RootTowerChart.JumpLattice O}
 
-lemma Lift.KummerChart.JumpLattice.tau_pow_smul_mem_ainfLattice_of_chi (c : ℕ) {x i} (hx :
+lemma Lift.RootTowerChart.JumpLattice.tau_pow_smul_mem_ainfLattice_of_chi (c : ℕ) {x i} (hx :
   x ∈ L.withExponents i (stdExponent 0)) (hc : ∀ g x, L.ρ g x =
   χ g ^ (c : ℤ) • x := by simp) : tau ^ c • x ∈ L.ainfLattice := pow_mem_of_pow_mem
   (L.ainfLattice.comap (.toSpanSingleton ..)) (frame_theorem.2.1 _
   (frobKisinAinf_zero.le (mem_withExponents_stdExponent_iff.1 hx).1)) (Nat.sInf_le (by
   simp [hasJumps_of_cyclotomicGp_zpow c _ _, *, Units.smul_def, Multiset.mem_replicate]))
 
-namespace Lift.KummerChart.PairingSide
+namespace Lift.RootTowerChart.PairingSide
 
 variable (S i) in
 /-- For c in C and a letter i, the image of 1⊗c in W(C^♭)⊗C under the projector to the letter i. -/
@@ -63,7 +63,7 @@ def liftIdeal (S : PairingSide O) (r l : ℕ) i :=
 the image of the extension's module of standard exponents of level 0. -/
 def KillsCokernel (S : PairingSide O) i (κ s : ℕ) := ↑(p ^ κ * k.E ^ s) ∈ S.liftIdeal 0 0 i
 
-/-- s lies in `Lift.KummerChart.PairingSide.liftIdeal` iff for some t in A_inf and every c in C, (s
+/-- s lies in `Lift.RootTowerChart.PairingSide.liftIdeal` iff for some t in A_inf and every c in C, (s
 − rt) times the letter-i part of 1⊗c lifts to an element of the extension with the standard
 exponents of level l at i. -/
 lemma mem_liftIdeal_iff : s ∈ S.liftIdeal r l i ↔ ∃ t, ∀ c, ∃ x ∈ S.extLattice.withExponents i
@@ -86,7 +86,7 @@ lemma mul_E_pow_mem_liftIdeal_one (H : s ∈ S.liftIdeal r 0 i) (hn : ∀ u ∈ 
   (by rintro ⟨⟩ <;> simp_all), by simp [*, frobEUnit_pow_smul]; module⟩)
 
 /-- Nakayama step: if p^c lies in the ideal J_l(i) taken modulo p^{c+1}
-(`Lift.KummerChart.PairingSide.liftIdeal`), then this ideal is contained in the ideal taken modulo
+(`Lift.RootTowerChart.PairingSide.liftIdeal`), then this ideal is contained in the ideal taken modulo
 0, of the multipliers that lift constants exactly. -/
 lemma liftIdeal_le_of_p_pow_mem (H : p.cast ^ c ∈ S.liftIdeal (p ^ (c + 1)) l i) :
   S.liftIdeal (p ^ (c + 1)) l i ≤ S.liftIdeal 0 l i := by
@@ -110,7 +110,7 @@ lemma p_pow_mul_z_pow_mem_liftIdeal_iff : p ^ c * k.z.1 ^ (p * a) ∈ S.liftIdea
   (k.letterFrob i) ↔ p ^ c * k.z.1 ^ a ∈ S.liftIdeal r 0 i := by
     simp [← phi_pow_mem_liftIdeal_iff 1, ↓phi_pow_smul_z, ↓smul_mul', ↓smul_pow']
 
-/-- If f in S lies in the ideal `Lift.KummerChart.PairingSide.liftIdeal` (modulus r, level l, letter
+/-- If f in S lies in the ideal `Lift.RootTowerChart.PairingSide.liftIdeal` (modulus r, level l, letter
 i), there is t in S such that (f − rt)y lifts to φ^{l*}N of the extension at i for every y in
 φ^{l*}N(C) at i. -/
 lemma exists_lift_of_mem_liftIdeal (H : ↑f ∈ S.liftIdeal r l i) : ∃ t, ∀ y ∈
@@ -122,7 +122,7 @@ lemma exists_lift_of_mem_liftIdeal (H : ↑f ∈ S.liftIdeal r l i) : ∃ t, ∀
   simp [↓S.projTriv.map_coordRetract ⟨x, _⟩ ⟨_, smul_mem _ s m.1⟩ q, coordRetract, eq_sub_of_add_eq'
     e, k.coord₀_coe, exists_coordRetract.choose_spec _ _ m, ↓← map_nsmul, mul_comm]; rfl⟩
 
-/-- If f in S lies in the level-one ideal `Lift.KummerChart.PairingSide.liftIdeal` at the letter i
+/-- If f in S lies in the level-one ideal `Lift.RootTowerChart.PairingSide.liftIdeal` at the letter i
 and zτE(s + βf) = α(gf − f) with g in Γ' and s, α, β in A_inf, then s lies in the same ideal
 (τ = [ε^{1/p}] − 1; Γ' is the subgroup of the chart). -/
 lemma mem_liftIdeal_of_derivation α β (g : k.galMonoid) (H : ↑f ∈ S.liftIdeal r 1 i) (e : k.zTau *
@@ -139,7 +139,7 @@ lemma mem_liftIdeal_of_derivation α β (g : k.galMonoid) (H : ↑f ∈ S.liftId
     zTauUnit_smul, smul_comm _ α, smul_sub, constantAt, gal_smul_letterProj]; module)) congr(-($e +
     r * α * $hv) • S.constantAt i c))⟩⟩
 
-/-- For the ideals J_l = `Lift.KummerChart.PairingSide.liftIdeal` with one modulus r: if p^c z^n
+/-- For the ideals J_l = `Lift.RootTowerChart.PairingSide.liftIdeal` with one modulus r: if p^c z^n
 lies in J_1 at the letter i^p, pa ≤ n and c + v_p(n!) ≤ κ + v_p((pa)!), then p^κ z^a lies in J_0 at
 i. -/
 lemma mem_liftIdeal_zero_of_mem_one c κ (hm : p * a ≤ n) (H :
@@ -152,9 +152,9 @@ lemma mem_liftIdeal_zero_of_mem_one c κ (hm : p * a ≤ n) (H :
   erw [padicValNat.mul (by simp) (by positivity), ← add_assoc] at e
   exact ih _ (mem_liftIdeal_of_derivation α β ⟨_, t, rfl⟩ H (by simp_all; grobner)) e
 
-/-- If p^c z^a E^n lies in the level-one ideal `Lift.KummerChart.PairingSide.liftIdeal` at the
+/-- If p^c z^a E^n lies in the level-one ideal `Lift.RootTowerChart.PairingSide.liftIdeal` at the
 letter i, then so does p^b z^κ whenever b ≥ c + dn + v_p(n!) and κ ≥ a + n, where
-d = `Lift.KummerChart.differentExp`. -/
+d = `Lift.RootTowerChart.differentExp`. -/
 lemma mem_liftIdeal_of_mul_E_pow {b} (H : ↑(p ^ c * k.z ^ a * k.E ^ n) ∈ S.liftIdeal r 1 i) (e :
   c + k.differentExp * n + padicValNat p
   n.factorial ≤ b ∧ a + n ≤ κ) : p ^ b * k.z.1 ^ κ ∈ S.liftIdeal r 1 i := by
@@ -170,7 +170,7 @@ lemma mem_liftIdeal_of_mul_E_pow {b} (H : ↑(p ^ c * k.z ^ a * k.E ^ n) ∈ S.l
   grobner
 
 /-- If all allowed jumps are ≤ n, then for each κ some power z^a with (p − 1)a ≤ e(n + κ) lies,
-at every letter, in the level-zero ideal `Lift.KummerChart.PairingSide.liftIdeal` of modulus p^κ. -/
+at every letter, in the level-zero ideal `Lift.RootTowerChart.PairingSide.liftIdeal` of modulus p^κ. -/
 lemma exists_z_pow_mem_liftIdeal (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) κ : ∃ a, (∀ i, k.z.1 ^ a ∈
   S.liftIdeal (p ^ κ) 0 i) ∧ a * p ≤ k.e * (n + κ) + a := (exists_minimal_of_wellFoundedLT _
   (radical_le_radical_iff.2 (Ideal.span_le.2 (Set.pair_subset ⟨κ, by simp⟩ ⟨_, mem_iInf.2 fun _ ↦

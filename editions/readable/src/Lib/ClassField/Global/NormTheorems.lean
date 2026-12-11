@@ -14,18 +14,20 @@ variable (Γ : Type) {K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [Em
 
 /-- The global Artin map from the finite ideles of the number field K to the abelianisation of
 its absolute Galois group Γ is surjective. -/
-lemma artinMap_surjective : Surjective (artinMap Γ) :=
-  Quot.ind (let H := idelesUnitOff ∅ ⊔ (artinMap Γ).ker
+lemma reciprocityMap_surjective : Surjective (reciprocityMap Γ) :=
+  Quot.ind (let H := idelesUnitOff ∅ ⊔ (reciprocityMap Γ).ker
   have := finiteIndex_idele_subgroup_of_isOpen H (isOpen_mono le_sup_left (isOpen_idelesUnitOff _))
-    fun _ ↦ mem_sup_right ∘ artinMap_principalIdele
+    fun _ ↦ mem_sup_right ∘ reciprocityMap_principalIdele
   mem_of_forall_abelianLift (H :=
-    (artinMap Γ).range) (image_univ.subst (by simpa [H, univ_eq_iUnion_smul H,
+    (reciprocityMap Γ).range) (image_univ.subst (by
+                                              simpa [H, univ_eq_iUnion_smul H,
     image_iUnion, image_smul_distrib, ← coe_map, Subgroup.map_sup] using! (isCompact_iUnion fun _ ↦
     (isCompact_idelesUnitOff_empty.image_auto _).smul _).isClosed)) ⟦·⟧ fun ψ e ↦ let U := ker ψ
     (U.index_eq_one.1 (by
       rcases (@hasPrimeDensity_const K _ _ U.index).re_le_re (hasPrimeDensity_card_degree_one
         (fixedFieldOf U) 1), (have O := FinPlace.isPlaceOver_placeOver ·
-        have D := (O.artinAt_trivial_iff_decompGroup_le ψ).1 (by simp [e, ← artinMap_locIdele])
+        have D := (O.reciprocityAt_trivial_iff_decompGroup_le ψ).1 (by
+                                                                 simp [e, ← reciprocityMap_locIdele])
         And.intro (O.split_completely D) (relIndex_eq_one.2 D ▸ O.ncard_above_mul_relIndex U))
       simp_all [U, ← finrank_fixedFieldOf, and_iff_left_of_imp, finrank_pos.ne',
         le_iff_lt_or_eq])).ge ⟨⟩)
@@ -50,24 +52,24 @@ lemma hasse_norm [IsCyclic Gal(L/K)] (x : Kˣ) (H : ∀ v : FinPlace K,
   cases exists_char_of_isCyclic ‹_›
   exact (cyclicClass_eq_zero_iff_norm (J :=
     ‹_›) x).1 (h.exists_resH2_cyclicClass_eq_zero.choose_spec.elim (albert_brauer_hasse_noether _
-    (·.abelianLift_artinAt_eq_one_iff.1 (abelianLift_artinAt_of_mem_closure (H _))) _))
+    (·.abelianLift_reciprocityAt_eq_one_iff.1 (abelianLift_reciprocityAt_of_mem_closure (H _))) _))
 
 omit [IsGalois K L] in
-lemma index_ker_char_artinMap : ((abelianLift χ).comp (artinMap Γ)).ker.index = finrank K L :=
+lemma index_ker_char_reciprocityMap : ((abelianLift χ).comp (reciprocityMap Γ)).ker.index = finrank K L :=
   eq_fixingSubgroup_of_isProGalois (J := J).2 ▸ ((abelianLift χ).ker.index_comap_of_surjective
-  (artinMap_surjective _)).trans (index_comap_of_surjective _ (mk'_surjective _)).symm
+  (reciprocityMap_surjective _)).trans (index_comap_of_surjective _ (mk'_surjective _)).symm
 
 /-- Let L/K be the extension cut out by the character χ. A finite idele a has χ(Art a) trivial
 exactly when a is a totally positive element of K^× times the norm of a finite idele of L. -/
-lemma char_artinMap_eq_one_iff a : abelianLift χ (artinMap Γ a) = 1 ↔ ∃ x y, IsTotallyPositive x.1 ∧
+lemma char_reciprocityMap_eq_one_iff a : abelianLift χ (reciprocityMap Γ a) = 1 ↔ ∃ x y, IsTotallyPositive x.1 ∧
   a = principalIdele x * .map (adeleNorm K L) y := (second_inequality L (isOpen_of_mem_nhds ((⨅ φ :
   K →+* ℝ, (Units.posSubgroup ℝ).comap (Units.map φ)).map principalIdele ⊔ _)
-  ((eventually_artinAt_eq_one χ).mono fun a ⟨m, t⟩ ↦ mem_sup_right (map_le_range _ _
+  ((eventually_reciprocityAt_eq_one χ).mono fun a ⟨m, t⟩ ↦ mem_sup_right (map_le_range _ _
   (mem_of_locIdele_mem (isCompact_idelesUnitOff_empty.image_auto _).isClosed
   ((FinPlace.comap_surjective _).forall.2
-  ((exists_localNorm_of_abelianLift_artinAt (t _)).imp' _ fun y e ↦ ⟨locIdele_mem_idelesUnitOff
+  ((exists_localNorm_of_abelianLift_reciprocityAt (t _)).imp' _ fun y e ↦ ⟨locIdele_mem_idelesUnitOff
   (by simpa [mem_idelesUnitOff.1 m, ideleAt, le_antisymm_iff] using congr(‖$e.1‖ = 1)), e ▸
   adeleNorm_locIdele · y⟩)))))) (mem_sup_left ⟨·, mem_iInf.2 ·, rfl⟩) (mem_sup_right ⟨·, rfl⟩)).rec
   fun _ k ↦ by simpa [mem_sup, eq_comm] using! (congr(a ∈ $(eq_of_le_of_not_lt
-  (by simpa [LE.le] using (by simp [artinMap_principalIdele (x := ·) ·]))
-  (((index_ker_char_artinMap ..).trans_ge k.1).not_gt <| index_strictAnti ·))))
+  (by simpa [LE.le] using (by simp [reciprocityMap_principalIdele (x := ·) ·]))
+  (((index_ker_char_reciprocityMap ..).trans_ge k.1).not_gt <| index_strictAnti ·))))

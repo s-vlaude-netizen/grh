@@ -70,7 +70,7 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
     (.prodMap ⟨.of_subsingleton 1, by simp⟩ .id)) ((fun g ↦ φ (e g) * Φ g * (B g / B 1)) ∘ t) (by
     simp_intro h [mul_nonneg_iff_pos_imp_nonneg, Φ]; by_contra! ⟨a, b, l⟩
     have ⟨d, hd, ed⟩ := (fun x ↦ witt_Ohat_of_orthonormal (X :=
-      inclMatrix _ (o ∘ .inl)) x ((U.gram_invariant (t h).2 ..).trans x))
+      inclMatrix _ (o ∘ .inl)) x ((U.pairingMatrix_invariant (t h).2 ..).trans x))
       (by simp) (by simp) (by simpa [vacuumFn, η, y] using b)
     have k : η ((t h).1, d) = η (t h) := by simp [η, y, Prod.ext_iff] at ed ⊢; tauto
     exact a.ne' (z _ ⟨(_, d), ⟨⟨⟨⟩, hd⟩, (fx k ▸ l).not_gt⟩, by simp [e, k]⟩))

@@ -113,7 +113,7 @@ lemma Data.short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projected
   choose Ψ G S using D.seesaw.choose_spec
   refine ⟨q, q0, _, rfl, ⟨_, fun φ k l _ _ ↦ ⟨φ.1.2, k.1 l⟩, D.span_short_ramifiedColumns,
     fun φ k s σ ↦ (map_smul (D.projectedPoincare s) .. ▸ normSqAt_goodProjTranslate_le
-    (S .. ▸ weylNormSq_Bmu_le (B := 2 * log q + D.budget)
+    (S .. ▸ highestWeightRepNormSq_Bmu_le (B := 2 * log q + D.budget)
     (G 1) (by simpa [two_mul, exp_add, exp_log, q0, sq] using k.2 σ ·) ·)).trans (by
     grw [e, heightPerRow_le, Int.floor_le]
     simp [sub_mul, -mem_filter, -union_singleton]
@@ -125,8 +125,8 @@ lemma Data.short_forms : ∃ q > (0 : ℚ), ∃ B, B = (q : ℂ) • D.projected
     ((q : ℂ) • D.projectedPoincare · |>.restrictScalars embValRing)) (fun s ↦ b.1.comap
     (D.ramifiedColumns.subtype.restrictScalars _) le_rfl fun φ _ h ↦ congr($((D.Θ ϑ).map_smul ..) ∈
     integralForms ι).mpr (goodProjTranslate_mem_integralForms ι (fun g ↦ by
-    erw [weylGauge_smul, congr($(S ..).1 g)]
-    simpa [v, weylGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
+    erw [highestWeightRepGauge_smul, congr($(S ..).1 g)]
+    simpa [v, highestWeightRepGauge_smul, ← Int.floor_neg] using (b.2 _ _ (G ϑ) c _ h φ.2).2 g) s)) t _ y
     fun k ↦ subset_span (.inl (Set.image2_subset_left (by exact fun _ ↦ (· l)) (h k)))).imp
     fun u ⟨k, h⟩ ↦ ⟨?_, h⟩⟩⟩
   · apply (Valuation.valuationSubring.integers _).le_of_dvd at k

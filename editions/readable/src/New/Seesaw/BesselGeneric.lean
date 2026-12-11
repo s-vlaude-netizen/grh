@@ -86,7 +86,7 @@ lemma Filling.Fits.poincare_bessel_normal_form ψ [S.IsAdmissible] {n} (hn :
     (h.mem_unipotent_iff.1.1 (mul_mem r hn)), dotProduct_smul, ← coe_map_conj_inv_eq_transpose]
   rw [unipotentChar_eq_of_mem_principalLevel (one_mem _) (A (mul_mem r hn)) (a.2 * η)
     (by simpa using! inv_mem l), map_mul h.adelicEquiv, simpleRootSum_mul] <;> simp_all [mul_add,
-    AddChar.map_add_eq_mul, Space.weightRep, weylRep, ←
+    AddChar.map_add_eq_mul, Space.weightRep, highestWeightRep, ←
     map_mul, -map_neg, -map_inv, (stdSpace ..).ratEmbed.map_inv, h.mem_unipotent_iff]
   simpa [↓finiteEquiv_eq_adelicToFin, adelicToFin_adelicEquiv_inclX, eq_mul_inv_of_mul_eq e] using!
     mul_mem (IsAdmissible.columnLevel_eq.le k.2).out (mul_mem
@@ -117,5 +117,5 @@ lemma Filling.Fits.isGeneric_poincare ψ [S.IsAdmissible] (hjc : WeilData.j * Y.
     ← stdAddChar_half (E := E), ← hjc] <;>
     simp [h.mem_unipotent_iff.1.1 hn, Y.c.2, div_eq_inv_mul, mul_add]
   rcases 𝔰 with ⟨_ | _⟩ <;> simp [Grading.shift, besselCharMatrix, ← Matrix.ext_iff, h.index_eq,
-    Shape.besselIndexEquiv, splitGram, middleGram, besselFrame,
+    Shape.besselIndexEquiv, splitPairingMatrix, middlePairingMatrix, besselFrame,
     Fin.forall_fin_succ', ← Fin.castSucc_succ]; clear * -; grind (splits := 20) [map_natCast]

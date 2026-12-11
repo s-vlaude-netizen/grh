@@ -16,7 +16,7 @@ namespace Filling
 
 attribute [-instance] NumberField.IsCMField.of_isAbelianGalois
 
-attribute [-simp] Filter.eventually_atTop splitGram_eq_ite_oppositeIndex coe_units_inv
+attribute [-simp] Filter.eventually_atTop splitPairingMatrix_eq_ite_oppositeIndex coe_units_inv
   Nat.card_eq_fintype_card Nat.cast_mul
   Sum.forall Unitary.mul_star_self_of_mem inv_mul_cancel₀ star_ofNat
 
@@ -36,7 +36,7 @@ variable {𝔰 : Shape} (S : Filling E 𝔰) (T : Finset (FinPlace E)) [T.StarSt
 /-- The homomorphism from the finite adelic unitary group (lattice basis) to the unitary group
 over the product of the completions at T, taking components at T. -/
 def toPlaces :=
-  U.map (evalPlaces T) (star_evalPlaces T · |>.symm) (S.map_splitGram_latMiddle _)
+  U.map (evalPlaces T) (star_evalPlaces T · |>.symm) (S.map_splitPairingMatrix_latMiddle _)
 
 /-- F is a standard level on ∏_{w∈T} E_w (3ϱ+6 further hyperbolic pairs, orthonormal part of
 size |κ| − 6ϱ − 13) with modulus g, and P has the character `Filling.charOnPlaces`. -/
@@ -65,9 +65,9 @@ lemma exists_places_integralOff (T₀ : Finset Eˣ) : ∃ᶠ T in .atTop, T.Star
 
 variable {S : Filling E 𝔰} {T : Finset (FinPlace E)} [T.StarStable] {x : S.GFin}
 
-lemma ratToInf_weylElem_mul {σ p} v : S.ratToInf (weylElem 𝔰.ϱ p * σ) v = weylElem 𝔰.ϱ (fun i ↦
+lemma ratToInf_swapElem_mul {σ p} v : S.ratToInf (swapElem 𝔰.ϱ p * σ) v = swapElem 𝔰.ϱ (fun i ↦
   unitOrOne (S.frameScaleSq v i * Φ v (p i))) * S.ratToInf σ v := by simp; ext i (_ | (_ | _) | _)
-  <;> simp [weylElem, weylOn, FI.level, basisScale, frameScaleSq, unitOrOne, two_mul,
+  <;> simp [swapElem, swapOn, FI.level, basisScale, frameScaleSq, unitOrOne, two_mul,
   pow_add, Nat.add_sub_assoc] <;> split <;> simp [field, ← Complex.ofReal_pow, *]
 
 /-- Every element y of the unitary group over the completions at T is the projection of a finite
@@ -77,7 +77,7 @@ lemma exists_toPlaces_eq y : ∃ x, S.toPlaces T x = y ∧ S.IsIntegralOff T x �
   x ∈ besselH) := let f : GL 𝔰.BesselIndex _ →* _ :=
     unitsMapNonUnital ⟨⟨(Matrix.map · (adeleOfLocal T)), by simp⟩, by simp, by aesop⟩
   ⟨⟨f y, have ⟨z, k⟩ := add_left_surjective 1 y.1.1
-    by simpa [mem_U, ← k, ← S.map_splitGram_latMiddle (evalPlaces T), mul_add, add_mul, add_assoc,
+    by simpa [mem_U, ← k, ← S.map_splitPairingMatrix_latMiddle (evalPlaces T), mul_add, add_mul, add_assoc,
       f, ← ext_iff, mul_apply, adeleOfLocal_evalPlaces_mul, adeleOfLocal_star,
       mul_comm (star _), -Fintype.sum_sum_type] using! congr(Matrix.map $(mem_U.1 y.2) (adeleOfLocal
       T))⟩, by ext : 3; show evalPlaces T (_ + adeleOfLocal T _) = _; simp, mem_intGL.2
@@ -138,35 +138,35 @@ lemma exists_isFillingLevel [WeilData E]
       Pi.le_def, Measure.real_def, volume_O, ← integral_indicator, indicator_apply,
       AddChar.map_add_eq_mul, add_mul, apply_ite ofReal, apply_ite enorm] <;> grind
       [IsStarStable.star_mem, star_star]⟩) ⟨b, neg_mem a, a, rfl, n⟩ d (congrFun rfl)
-  have ⟨k, l, h⟩ := exists_orthonormal_Ô (E := E) S.isUnimodular_latMiddle.splitGram
+  have ⟨k, l, h⟩ := exists_orthonormal_Ô (E := E) S.isUnimodular_latMiddle.splitPairingMatrix
   let c := U.conj k h; have t : Continuous c := .subtype_mk (by fun_prop) _
   refine ⟨P, .imp (fun F h ↦ .mk (toIsStdLevel :=
     ⟨h.1, ⟨by grw [idealZeta_locProd_le, idealZeta_intAdeles_pow_le _ S.degree_le], by simp; lia⟩,
     Measure.haar.inv, { toIsMulLeftInvariant := ?_ }, inferInstance⟩) rfl h.2)
     (P.exists_isLatticeLevel (by simp) (by simp [gIdele_val]) (by simp; omega))⟩
-  simpa using (map_restrict_haar_eq (Z := Gf ..) volume _ ((S.toPlaces T).comp c.toMonoidHom)
+  simpa using (map_restrict_invariantMeasure_eq (Z := Gf ..) volume _ ((S.toPlaces T).comp c.toMonoidHom)
     ((U.continuous_map : Continuous (S.toPlaces T)).comp t).measurable
     ((isOpen_intGL (isOpen_integralOff T)).preimage_val.preimage t ).measurableSet
     (exists_toPlaces_eq · |>.elim fun g h ↦ ⟨c.symm g, by simp [mul_mem_cancel_left,
     mul_mem_cancel_right, h]⟩) P.measurableSet_unitaryLevel (C := Kf E 𝔰.BesselIndex)
     (Set.ext fun g ↦ (and_comm.trans mem_latStabilizer_iff.symm).trans (le_normalizer l _).symm)).2
 
-attribute [local simp] classBasis coe_termPosition besselLatticeBasis frameGram entrywise
+attribute [local simp] classBasis coe_termPosition besselLatticeBasis framePairingMatrix entrywise
   toBesselH in
 lemma termPosition_floorGroup_spec {σ} (u :
   σ ∈ GT 𝔰.ϱ) c c' : let L := S.termPosition c c' σ; let φ := algebraMap E (𝔸f E)
     let ω j := σ.1.1 (𝔰.indexX₀ j) 𝔰.z
     let t := S.frameProducts σ 𝔰.top 𝔰.top; L ∈ GT 𝔰.ϱ ∧ orbitPoint 𝔰.top L⁻¹ = tailVector S.piBar
       (φ t) (c.out⁻¹.1.1 *ᵥ φ ∘ ω) ∧ S.N * star ω ⬝ᵥ ω = t * star t - S.N ^ 2 ∧ ∀ p,
-      S.termPosition c c' (weylElem 𝔰.ϱ p * σ) = weylElem 𝔰.ϱ (Units.map φ ∘ p) * L := by
+      S.termPosition c c' (swapElem 𝔰.ϱ p * σ) = swapElem 𝔰.ϱ (Units.map φ ∘ p) * L := by
   have := floorGroup_apply u; simp [Sum.forall] at this
   refine ⟨by simp [mem_floorGroup, Sum.forall, this], ?_, ?_, ?_⟩
   · simp [orbitPoint, tailVector, ← mulVec_mulVec, -mulVec_single, -besselLatticeBasis]
-    congr; simp [funext_iff, Sum.forall, splitGram, middleGram, mulVec, ← piBar_mul_star,
+    congr; simp [funext_iff, Sum.forall, splitPairingMatrix, middlePairingMatrix, mulVec, ← piBar_mul_star,
       ← mul_assoc, ← star_mul, this]
   · have := congr(diag $(σ.2) 𝔰.z)
-    simp_all [middleGram, splitGram]; grind
-  simp [Subtype.ext_iff, ← mul_assoc, Units.ext_iff, Sum.forall, weylElem, weylOn]
+    simp_all [middlePairingMatrix, splitPairingMatrix]; grind
+  simp [Subtype.ext_iff, ← mul_assoc, Units.ext_iff, Sum.forall, swapElem, swapOn]
   bound
 
 /-- Suppose all terms over (c,s,c') have nonzero leading minors and the block `Filling.termsOfLink`
@@ -175,27 +175,27 @@ lemma termPosition_floorGroup_spec {σ} (u :
 lemma exists_hasSum_cosetAmplitude [WeilData E] [S.IsAdmissible] {π : Side} {c s c' Λ} (h :
   S.amplitudeSum (S.termsOfLink Λ) c s c' ≠ 0) (hs : ∀ γ ∈ S.termsOver c s c', ∀ l, leadingMinor
   (S.frameProducts γ) l ≠ 0) : ∃ (t : Eˣ) (σ : S.G E), ∃ k, (σ ∈ GT 𝔰.ϱ ∧ S.frameProducts σ 𝔰.top
-  𝔰.top = t ∧ (∀ v, S.N ^ 2 < ‖Φ v t.1‖ ^ 2) ∧ S.reduction k = s ∧ Λ = link (weylElem 𝔰.ϱ 1 * σ)) ∧
+  𝔰.top = t ∧ (∀ v, S.N ^ 2 < ‖Φ v t.1‖ ^ 2) ∧ S.reduction k = s ∧ Λ = link (swapElem 𝔰.ϱ 1 * σ)) ∧
   ∃ L, HasSum L (S.amplitudeSum (S.termsOfLink Λ) c s c') ∧ ∀ p : Fin 𝔰.ϱ → _, Filter.Tendsto
-  (fun T ↦ S.cosetAmplitude T c s c' (weylElem 𝔰.ϱ (padTuple p t) * σ)) .atTop (nhds (L p)) := by
+  (fun T ↦ S.cosetAmplitude T c s c' (swapElem 𝔰.ϱ (padTuple p t) * σ)) .atTop (nhds (L p)) := by
   obtain ⟨γ₀, ⟨h₀, l⟩, h⟩ := not_isEmpty_iff.1 (h ∘ by apply @tsum_empty)
   obtain ⟨v, m, v', n, r, σ, hσ, e⟩ := exists_big_cell_decomp (hs _ h)
-  have L p : Λ = link (weylElem 𝔰.ϱ p * σ) :=
+  have L p : Λ = link (swapElem 𝔰.ϱ p * σ) :=
     l ▸ by simp [link_besselU_mul, link_big_cell_eq_iff, *]
   have T := e ▸ hs _ h ⊤
-  simp [-sub_eq_zero, frameDisc_frameGram_besselU_mul, ↓leadingMinor_frameGram_besselU_mul,
-    ↓frameDisc_weylElem_mul hσ, ↓frameGram_weylElem_mul hσ, leadingMinor, *] at T h₀
+  simp [-sub_eq_zero, frameDisc_framePairingMatrix_besselU_mul, ↓leadingMinor_framePairingMatrix_besselU_mul,
+    ↓frameDisc_swapElem_mul hσ, ↓framePairingMatrix_swapElem_mul hσ, leadingMinor, *] at T h₀
   let t := Units.mk0 _ T.2
   let δ (i : (Fin 𝔰.ϱ → _) × besselU × besselU) :=
-    i.2.1.1 * (weylElem 𝔰.ϱ (padTuple i.1 t) * σ) * i.2.2.1⁻¹
+    i.2.1.1 * (swapElem 𝔰.ϱ (padTuple i.1 t) * σ) * i.2.2.1⁻¹
   have A : HasSum ((S.termsOfLink Λ ∩ S.termsOver c s c').indicator (S.amplitude c c') ∘ δ) _ :=
     (Injective.hasSum_iff (fun _ _ ↦
     (by simpa [Prod.ext_iff, funext_iff, padTuple] using big_cell_unique hσ ·))
     fun γ n ↦ ite_eq_right fun o ↦ ?_).2 (hasSum_subtype_iff_indicator.1
       (summable_amplitude ..).hasSum)
   · have D i : δ i ∈ S.termsOfLink Λ := by simp [δ, termsOfLink]; rw [← inv_inv i.2.1.1, termDisc,
-      frameDisc_frameGram_besselU_mul, link_besselU_mul,
-      frameDisc_weylElem_mul] <;> simp [Finset.prod_eq_zero_iff, ← L, *]
+      frameDisc_framePairingMatrix_besselU_mul, link_besselU_mul,
+      frameDisc_swapElem_mul] <;> simp [Finset.prod_eq_zero_iff, ← L, *]
     refine ⟨t, σ, _, ⟨hσ, rfl, fun v ↦ by simpa [mul_conj', sq] using! (((map_ne_zero (Φ v)).2
       h₀.2).lt_of_le' ((termPosition_floorGroup_spec hσ c
       c').2.2.1 ▸ by simp [dotProduct, conj_mul']; positivity)).1,
@@ -206,7 +206,7 @@ lemma exists_hasSum_cosetAmplitude [WeilData E] [S.IsAdmissible] {π : Side} {c 
   obtain ⟨w, hw, w', hw', p, τ, hτ, rfl⟩ := exists_big_cell_decomp (hs _ o.2)
   cases (link_big_cell_eq_iff hτ hσ).1 (L 1 ▸ link_besselU_mul hw hw' ▸ o.1.2)
   exact n ⟨((p ·), ⟨w, hw⟩⁻¹,
-    ⟨w', hw'⟩⁻¹), by simp [δ]; ext; simp [weylElem, weylOn, padTuple]; grind⟩
+    ⟨w', hw'⟩⁻¹), by simp [δ]; ext; simp [swapElem, swapOn, padTuple]; grind⟩
 
 lemma tailVector_evalPlaces t (x : 𝔰.κ → _) : tailVector (S.piBar.map (evalPlaces T)) (evalPlaces T
   t) (evalPlaces T ∘ x) = evalPlaces T ∘ tailVector S.piBar t x := funext (by simp [Sum.forall,
@@ -254,7 +254,7 @@ a subgroup B, and carried by T-components of elements of B integral off T. Then 
 ∩ K in Gq|·μ(K(g)) = μ(K), both groups read at T. -/
 lemma IsFillingLevel.card_reducedImage_mul {B μ} [SFinite μ] (a : ∀ᵐ z ∂μ, ∃ x ∈ B, S.toPlaces T x =
   z ∧ S.IsIntegralOff T x) (r : ∀ x ∈ B, μ ∗ₘ .dirac (S.toPlaces T x) = μ) : Nat.card
-  (S.reducedImage B) * μ F.congGroup = μ (unitaryLevel P.R 1 (S.latMiddle _).splitGram) := by
+  (S.reducedImage B) * μ F.congGroup = μ (unitaryLevel P.R 1 (S.latMiddle _).splitPairingMatrix) := by
   choose k c b using fun s : S.reducedImage B ↦ s.2
   refine .trans ?_ ((measure_iUnion (fun s t n ↦ disjoint_left.2 fun z u v ↦ n (by
     ext1; simpa [← b, hF.reduction_eq_iff] using mul_mem (inv_mem u.out) v)) fun s ↦
@@ -298,8 +298,8 @@ archimedean `besselCorrelation` at γ, equals κ_ϱ(p,1)·M(K(g))·`Filling.cose
 c'), cut off at T. -/
 lemma IsFillingLevel.correlation_smul_eq_cosetAmplitude [S.IsAdmissible] [Side] {σ p c c'} {Z :
   F.IntermediateGroup} {k : S.latStabilizer} (u : σ ∈ GT 𝔰.ϱ) (o : S.IsIntegralOff T
-  (S.termPosition c c' (weylElem 𝔰.ϱ p * σ))) {a b : Z.Cosets} (e : (S.toPlaces T k)⁻¹ * a.out.1 *
-  b.out.1⁻¹ ∈ F.congGroup) : let q := Units.map (ratToPlaces T) ∘ p; let γ := weylElem 𝔰.ϱ p * σ
+  (S.termPosition c c' (swapElem 𝔰.ϱ p * σ))) {a b : Z.Cosets} (e : (S.toPlaces T k)⁻¹ * a.out.1 *
+  b.out.1⁻¹ ∈ F.congGroup) : let q := Units.map (ratToPlaces T) ∘ p; let γ := swapElem 𝔰.ϱ p * σ
     F.correlation Z q (S.toPlaces T (S.termPosition c c' σ))⁻¹ (a, b) • besselCorrelation volume
       (.toLp 2 <| S.besselFn ·) (S.ratToInf γ) = (F.headDensity 𝔰.ϱ q 1).toReal •
       F.groupMeasure.real F.congGroup • S.cosetAmplitude T c (S.reduction k) c' γ := by
@@ -332,9 +332,9 @@ lemma IsFillingLevel.correlation_smul_eq_cosetAmplitude [S.IsAdmissible] [Side] 
     S.besselKernel (δ x) y) 0
   let g x := (((S.toPlaces T (S.termPosition c c x.1) * ·) ⁻¹' F.congGroup) ×ˢ univ).indicator
     fun w ↦ h x (S.ratToInf x.1 * w.2)
-  rw [Level.correlation, show weylElem 𝔰.ϱ q * _ = S.toPlaces T (S.termPosition c c'
-    γ) by simp [γ, termPosition_floorGroup_spec u c]; ext : 3; simp [toPlaces, U.map, weylElem,
-    weylOn, apply_ite (evalPlaces T), -star_algebraMap_finAdele, -Units.val_inv_eq_inv_val]; rfl,
+  rw [Level.correlation, show swapElem 𝔰.ϱ q * _ = S.toPlaces T (S.termPosition c c'
+    γ) by simp [γ, termPosition_floorGroup_spec u c]; ext : 3; simp [toPlaces, U.map, swapElem,
+    swapOn, apply_ite (evalPlaces T), -star_algebraMap_finAdele, -Units.val_inv_eq_inv_val]; rfl,
     PiLp.smul_apply, smul_assoc, cosetAmplitude, ← tsum_const_smul'',
     tsum_congr (g := (∫ w, g · w ∂F.groupMeasure.prod volume)) fun x ↦ by
     rw [integral_indicator ((measurable_const_mul _ P.measurableSet_unitaryLevel).prod .univ),

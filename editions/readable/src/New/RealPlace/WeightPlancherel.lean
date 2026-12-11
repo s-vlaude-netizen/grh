@@ -13,7 +13,7 @@ attribute [local simp] AddChar.map_add_eq_mul IsHermUnit.conjTranspose_eq mulVec
   indicator_apply_le' ascConv heisenbergElem_mulVec mul_add mul_assoc star_mulVec_dotProduct
 
 variable {A ι} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P : Place A]
-  {𝔰 : Shape} [Fintype ι] {m j} {T : 𝔰.Form A} [IsHermUnit T.splitGram] {F : Level ι T m} (Γ :
+  {𝔰 : Shape} [Fintype ι] {m j} {T : 𝔰.Form A} [IsHermUnit T.splitPairingMatrix] {F : Level ι T m} (Γ :
   Gauge F) {x t q : T.G} {b : Fin 𝔰.n} (a : Fin 𝔰.ϱ) {k d p}
 
 lemma Gauge.floorMassLe_of_chart {f K} (hi : (unitriGroup (b + 1)).FixesLeft f) (h : ∀ g ∈ F.boxSet,
@@ -92,7 +92,7 @@ measurable, left Q_b-invariant, zero off points near at b. Over g with w_p g nea
 ∫Φ(g)/℘_j(w_p g, w_p gx) d(η_{<j} ∗ ρ) ≤ Λ^{10⁶(ϱ+1)³} ∏_{a<j} fl_a(p_{a+1}⁻¹) ∫Φ dρ. -/
 lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.ϱ) (hp : Γ.IsHead j p) (o :
   x ∈ F.positions) (n : j ≤ b) (k : (unitriGroup b).FixesLeft Φ ∧ ∀ g, ¬F.IsNear b g → Φ g = 0) (l :
-  Measurable Φ) : ∫⁻ g, Φ g * F.invWeight j x (weylElem j p * g) ∂ascConv heisenbergMeasure j ∗ₘ ρ ≤
+  Measurable Φ) : ∫⁻ g, Φ g * F.invWeight j x (swapElem j p * g) ∂ascConv heisenbergMeasure j ∗ₘ ρ ≤
   (∏ a ∈ .range j, F.floorModulus a (p a)⁻¹) * Γ.globalConst * ∫⁻ g, Φ g ∂ρ := by
   rw [lintegral_mconv_symm, mul_comm, ← lintegral_mul_const]; gcongr
   rw [lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow fun ν
@@ -102,7 +102,7 @@ lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.�
   grw [← (ascConv_heisenbergMeasure_invariant l).1, lintegral_mconv_dirac,
     lintegral_eq_of_dirac_mconv_eq (ascConv_heisenbergMeasure_dirac_comm _ k), globalConst,
     pow_three, ← Nat.mul_le_mul_left _ hj.step]
-  simp [weylElem_mul_left_comm, k, pow_mul]
+  simp [swapElem_mul_left_comm, k, pow_mul]
   refine j.rec (by simp [invWeight, floorWeight]) (fun a ih hj hp ↦ ?_) hj hp
   lift a to Fin 𝔰.ϱ using hj
   grw [ascConv_heisenbergMeasure_succ, lintegral_mconv_symm, Finset.prod_range_succ, pow_succ,
@@ -119,14 +119,14 @@ lemma Gauge.lintegral_mul_invWeight_le {b Φ ρ} [SFinite ρ] (hj : j ≤ 𝔰.�
   grw [invWeight, indicator_le_self .., floorWeight_succ, ENNReal.mul_inv, ENNReal.inv_pow, ← (h
     _).1, ← show invWeight .. = (floorWeight ..)⁻¹ from ite_eq_left
       ((mem_of_indicator_ne_zero n).imp (by grind))]; gcongr
-  simp [weylElem_succ, weylElem_mul_left_comm,
+  simp [swapElem_succ, swapElem_mul_left_comm,
     Subgroup.mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]
   rintro _ ⟨u, ⟨k, c⟩, rfl⟩
-  use (weylElem a.succ p * (P.heisenbergElem a t * ν)).1.1 *ᵥ F.orthonormalPart *ᵥ u,
+  use (swapElem a.succ p * (P.heisenbergElem a t * ν)).1.1 *ᵥ F.orthonormalPart *ᵥ u,
     ⟨by simpa using c, ?_⟩ <;> simp [-mulVec_add, ← mulVec_mulVec, -fromRows_mulVec, funext (g :=
     F.orthonormalPart *ᵥ u) (Sum.rec (by simpa [↓mulVec_mulVec] using! (congrFun k)) fun i ↦
     unipotentBelow_mulVec_apply l (by simp) _ (by
-      revert i; simp [level]; lia))] <;> simp [mulVec_apply_eq_sum, weylElem, weylOn, level]; lia
+      revert i; simp [level]; lia))] <;> simp [mulVec_apply_eq_sum, swapElem, swapOn, level]; lia
   repeat first | fun_prop | simp
 
 /-- Let t ∈ H_b, q ∈ t𝒩_{<b}, qx of size j, f(σ) = k_{b+1}(σx, σy), k a kernel
@@ -137,7 +137,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
   F.IsPairingKernel b k d) y (hq : t⁻¹ * q ∈ unipotentBelow b
   := by simp) : let f σ := F.upperPairing (b + 1) k (σ * x) (σ * y); (∀ᵐ σ ∂F.floorMeasure b,
     f σ ≠ 0 → t.1.1 *ᵥ orbitPoint b σ ∈ Γ.vecsOfSize (j + 6)) ∧ ∀ (ξ : Aˣ) y {q i M},
-    Γ.HasFibreBound b q i M → ∫⁻ v in Γ.vecsOfSize i, ‖∫ σ, ψ (ξ * star (v + y) ⬝ᵥ T.splitGram *ᵥ
+    Γ.HasFibreBound b q i M → ∫⁻ v in Γ.vecsOfSize i, ‖∫ σ, ψ (ξ * star (v + y) ⬝ᵥ T.splitPairingMatrix *ᵥ
     t *ᵥ orbitPoint b σ) * f σ ∂F.floorMeasure b‖ₑ ^ 2 ∂q ≤ M * (Γ.Λ ^ (99 * 𝔰.n * (j + 12)) *
     ((P.c / P.md ξ) ^ card ι * ∫⁻ σ, ‖f σ‖ₑ ^ 2 ∂F.floorMeasure b)) := by
   intro f
@@ -154,7 +154,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
     (ae_floorMeasure_mem.mono (by simp +contextual [r, indicator, not_imp_comm, *])))).trans
     (((measurePreserving_mulVec_orbitPoint b ht).hasLaw.identDistrib (.comp {map_eq := o} {map_eq :=
     rfl})).comp this)
-  let g v (z : _ × _) := ψ (ξ * star (F.floorBasis b *ᵥ v + y) ⬝ᵥ T.splitGram *ᵥ z.1) * z.2
+  let g v (z : _ × _) := ψ (ξ * star (F.floorBasis b *ᵥ v + y) ⬝ᵥ T.splitPairingMatrix *ᵥ z.1) * z.2
   have J v := H.comp (u := g v) (by fun_prop)
   have i v := (J v).integrable_snd
     (hk.upperPairing_eq_integral_succ.1.bdd_mul (c := 1) (by fun_prop) (by simp))
@@ -179,7 +179,7 @@ lemma Gauge.amplitude_support_and_plancherel (ht : t ∈ GT b) (h : Γ.HasMatSiz
   rw [enorm_le_iff_norm_le, ← ge_iff_le, ← one_mul ‖_‖,
     ← norm_psi (ξ * star v ⬝ᵥ (![a.1, 0] ⊕ᵥ (0 ⊕ᵥ (0 ⊕ᵥ a.2)))), ← norm_mul]
   simp [← integral_const_mul]; congr! 5; generalize e : K _ = k; cases e ▸ c _
-  simp [g, r, F.gram_floorBasis]
+  simp [g, r, F.pairingMatrix_floorBasis]
   simp [fromBlocks_mulVec, dotProduct]; grobner
 
 /-- Plancherel on 𝒩_a. For a kernel k twisted by d with (fw(dsd⁻¹) − fw(s^ε))/g = ξ·fw(s) on

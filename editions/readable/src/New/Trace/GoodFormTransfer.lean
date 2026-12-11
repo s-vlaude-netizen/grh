@@ -23,15 +23,15 @@ attribute [local instance high] Finite.linearMap Finite.map
   FiniteDimensional.finiteDimensional_submodule in
 /-- Assume `HasGap` for the signatures s, s' of V, V'. If a, a' times the series with terms
 `Data.rallisTerm` converge to B(z, y) on V and B'(z, y) on V' for all z, y, one p in
-`Data.heckeAlgebra` has B = a⟨z, py⟩ and B' = a'⟨z, py⟩. -/
+`Data.doubleCosetAlgebra` has B = a⟨z, py⟩ and B' = a'⟨z, py⟩. -/
 lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y,
   HasSum (a * D.rallisTerm ϑ j V z y ·) (B z y))
-  (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.heckeAlgebra,
+  (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.doubleCosetAlgebra,
   (∀ z y, B z y = a * inner ℂ z (p.1 V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.1 V' y) := by
   let Φ {s} V : End ℂ (@D.principalForms _ s V) →ₗ[ℂ] _ := .pi fun z ↦ .pi (innerₛₗ ℂ z ∘ₗ applyₗ ·)
   simp_rw [← Pi.hasSum] at *
   refine ((h.prodMk h').tsum_eq ▸ tsum_mem (((proj V ∘ₗ proj s).prod (proj V' ∘ₗ proj s') ∘ₗ
-    D.heckeAlgebra.val.toLinearMap).range.map ((a • Φ V).prodMap
+    D.doubleCosetAlgebra.val.toLinearMap).range.map ((a • Φ V).prodMap
     (a' • Φ V'))).closed_of_finiteDimensional fun i ↦ ?_).elim (by rintro _ ⟨⟨p, ⟨⟩⟩, ⟨⟩⟩; tauto)
   have f {s V} (y : @D.principalForms _ s V) := by simpa using (y.2 ·)
   let r := cosetRep i
@@ -49,7 +49,7 @@ lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z
 include o o'
 
 /-- For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of
-principal level g (by `HasGap`), each p in `Data.heckeAlgebra` has the same trace on the good forms
+principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebra` has the same trace on the good forms
 of V and of V'.
 
 Good forms on different unitary groups have equal traces. -/
@@ -89,7 +89,7 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
     m.irreducible_iff_irreducible_map_fraction_map.1 (m.irreducible_of_irreducible_map _ _ hi)
 
 /-- For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of
-principal level g (by `HasGap`), each p in `Data.heckeAlgebra` has the same determinant on the good
+principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebra` has the same determinant on the good
 forms of V and of V'. -/
 lemma det_heckeOnGood_eq p : (D.heckeOnGood V p).det = (D.heckeOnGood V' p).det := by
   simp [← det_toMatrix (finBasis ℂ (D.goodForms V)),

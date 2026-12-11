@@ -10,7 +10,7 @@ open AddSubgroup Fin DoubleCoset ENNReal Finset Fintype LinearMap MatMul Matrix 
 attribute [-simp] Nat.cast_mul
 
 attribute [local simp] frameVolume_mul_left Filling.minorNorm Filling.basisScale prod_eq_zero_iff
-  Subgroup.mem_sup_left realFrameGram_mul_invariant div_pow mul_pow unipotentOf_mem_besselU0
+  Subgroup.mem_sup_left realFramePairingMatrix_mul_invariant div_pow mul_pow unipotentOf_mem_besselU0
 
 variable {E} [Field E] [CMType E] [StablyUnram E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] {j :
   Fin (𝔰.ϱ + 2)} {c s c' γ} (hk : γ ∈ S.termsOver c s c') (h : S.HasLevel j γ)
@@ -25,16 +25,16 @@ frame. -/
 lemma Filling.terms_of_class_spec δ (m : δ ∈ doubleCoset γ (S.classUnip₀ c) (S.classUnip₀ c')) :
     S.HasLevel j δ ∧ S.frameProducts δ = S.frameProducts γ ∧ δ ∈ S.termsOver c s c' ∧ ∀ i,
   (frameMiddle (S.termPosition c c' δ) - frameMiddle (S.termPosition c c' γ))ᴴ.col
-  i ∈ S.gIdele • colLattice (Ô E) (xRows ((S.latMiddle _).frameGram (S.termPosition c c' γ)))ᴴ := by
+  i ∈ S.gIdele • colLattice (Ô E) (xRows ((S.latMiddle _).framePairingMatrix (S.termPosition c c' γ)))ᴴ := by
   obtain ⟨u, ⟨U, hu⟩, x, ⟨X, hx⟩, rfl⟩ := mem_doubleCoset.1 m
-  refine ⟨(isStable_hasLevel j _ (inv_mem hu.1) _ hx.1 _).2 h, (frameGram_inv_mul_mul (inv_mem hu.1)
+  refine ⟨(isStable_hasLevel j _ (inv_mem hu.1) _ hx.1 _).2 h, (framePairingMatrix_inv_mul_mul (inv_mem hu.1)
     hx.1).trans (by simp_all [mem_besselU0_iff.1]), by simpa using termsOver.mul (.mul U.2 hk) X.2,
     fun i ↦ ⟨_, ⟨_, (star_mem_Ô <| (S.principalLevel_eq_unitaryLevel.le (x :=
     termPosition ..) U.2).2 (.inr (.inl i)) <| eStar ·), rfl⟩, ?_⟩⟩
   rw [frameMiddle, show frameImage _ = frameImage (S.termPosition c c u * S.termPosition c c' γ) by
     simp [↓frameImage_termPosition, coe_termPosition,
       classCoord, ↓frameImage_mul_of_mem_besselU0 hx, ↓frameImage_mul]]
-  simp [funext_iff, mul_apply, mulVec_eq_sum, frameGram, splitGram, apply_inr_of_mem_besselU
+  simp [funext_iff, mul_apply, mulVec_eq_sum, framePairingMatrix, splitPairingMatrix, apply_inr_of_mem_besselU
     (hu.1.termPosition_mem_besselU c), show star S.gIdele = S.gIdele by ext; simp [gIdele],
     ← Units.smul_def, mul_comm]
 
@@ -50,7 +50,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   (S.b ^ 4 * S.g)⁻¹ ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * (S.xRowsIndex j (S.termPosition c c'
   γ) / √(S.minorNorm j γ)) ^ (𝔰.k + 1))) := S.of_size_bounds fun g τ b t _ _ N ν o _ _ ↦ by
   have D v : _ = _ * Φ v (leadingMinor (S.frameProducts γ) j) :=
-    det_submatrix_realFrameGram_ratToInf ..
+    det_submatrix_realFramePairingMatrix_ratToInf ..
   let e : IndexBelow j ↪ Fin j := ⟨fun i ↦ ⟨i, i.2⟩, id fun _ ↦ by grind⟩
   let R v := diagonal fun i : IndexBelow j ↦ π * S.g / (S.b * S.basisScale v (.inl i))
   let s (x : _ → Matrix _ (IndexBelow j) ℂ) v :=
@@ -70,7 +70,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
     S.schurWeight c' · (u * s x * y)) _ fun B (hB : ∀ ⦃_⦄, _) p₀ i r ↦ ?_]
   choose! l _ M using fun p h ↦ (G _ (hB i)).exists_frameImage_toRows₂_eq_add (.subtype (·.1 < ↑j))
     (by simp) (G _ (hB h)) (by simp [*])
-    (Submodule.mem_sup_left <| by simpa [*, frameGram_termPosition, Pi.sub_def] using! r p h _ i ·)
+    (Submodule.mem_sup_left <| by simpa [*, framePairingMatrix_termPosition, Pi.sub_def] using! r p h _ i ·)
   let L (l : type_of% (l p₀)) v := l.map (Φ v · * (S.b / π))
   choose K _ iK hK using fun v ↦ exists_kernel_frameVolume_le (hy v).2 e (R v) (by simp [R, o.ne'])
     ((D v).trans_ne (by simp [h.2]))

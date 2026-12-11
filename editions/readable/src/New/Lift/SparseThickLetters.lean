@@ -18,13 +18,13 @@ Rank-free exponents killing cup products for two sizes and sparse thick letters.
 
 namespace Lift
 
-open KummerChart JumpLattice WittVector Submodule FrobGroup Module Finset Polynomial LinearMap
+open RootTowerChart JumpLattice WittVector Submodule FrobGroup Module Finset Polynomial LinearMap
   PairingSide algebraMap
 variable {p : outParam ℕ} [ThePrime p] (Γ : outParam (GroupOverGp p))
 
 /-- A tame Kummer chart: Γ' is normal, p ∤ e, j(Γ') fixes some ϖ with ϖ^e = p, and some s in
 inertia has s^k z = ξ^k z, ξ ∈ Λ of order e modulo p. -/
-class TameChart extends KummerChart Γ where
+class TameChart extends RootTowerChart Γ where
   (zetaE : WittFq f) (tameGen : Γ) primitive : IsPrimitiveRoot (zetaE.coeff 0) e
   tameGen_pow_smul_z k : toGp (tameGen ^ k) • chart.z.1 = ↑(zetaE ^ k) * chart.z
   (isWeilPair_tameGen : IsWeilPair (toGp tameGen) 0) fixesLambda_tameGen_pow k :
@@ -39,7 +39,7 @@ variable [Γ] {d : TameChart Γ} {O} {L : d.JumpLattice O} {n m : ℕ} {q : ℤ_
 
 /-- For a tame chart and q = ∑ a_k X^k in Z_p[X]: if q(β_{s,0}) = 0 on B ⊗ L (β = `linearFrob`,
 s = `tameGen`), then ∑ a_k s^k
-maps the Kisin module N into z·M, with M = `Lift.KummerChart.JumpLattice.kisinAinf`. -/
+maps the Kisin module N into z·M, with M = `Lift.RootTowerChart.JumpLattice.kisinAinf`. -/
 lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 0) {x} (hx : x ∈ L.kisinModule) :
     ∃ y ∈ L.kisinAinf, d.z.1 • y = ∑ k ∈ range (q.natDegree + 1), q.coeff k • inr (d.tameGen ^ k) • x :=
     have n g := (d.normal.1 · · g)
@@ -77,7 +77,7 @@ lemma aeval_linearFrob_extLattice_eq_zero :
 
 /-- Tame chart; S a side with jumps ≤ n, and a monic q over Z_p kills (s, 0) on Y. If e ≤ p^m, m(deg
 q + 1) ≤ κ and n + κ + 2 < p, then p^κ kills the cokernel
-(`Lift.KummerChart.PairingSide.KillsCokernel`) at every letter. -/
+(`Lift.RootTowerChart.PairingSide.KillsCokernel`) at every letter. -/
 lemma killsCokernel_of_isKilledBy (hn : ∀ i, ∀ u ∈ S.U i, u ≤ n) (hq : q.Monic) (hm : d.e ≤
   p ^ m) {κ i} (hp : n + κ + 2 < p) (hc : m * (q.natDegree + 1) ≤ κ) : S.KillsCokernel i κ 0 := by
   obtain ⟨⟨ν, h₀, hν⟩, M⟩ := exists_z_pow_mem_liftIdeal hn κ.succ, hq.mul (monic_X_sub_C 1)
@@ -158,10 +158,10 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
     (isWeilPair_zero_iff.2 i.1) (by simp [FixesLambda, *, pow_mem]) ϖ (·.2.2)
     hϖ (n ∘ (.trans · he)) (this.comap _), rfl⟩
 
-namespace Lift.KummerChart.PairingSide
+namespace Lift.RootTowerChart.PairingSide
 
 open Finset
-variable {p} [j : ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {S S' :
+variable {p} [j : ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} {S S' :
   PairingSide O} (h : S.SidePairing S') {cut T : Letter → Prop} [DecidablePred T] {ε :
   Letter → ℤˣ} {s β : Letter → ℕ} {η V W X κ b n J s₀ G e K : ℕ} (hW : V + 4 * η ≤ W) (hU : ∀ i,
   IsInJumpWindow η (-ε i) (β i) V (S.U i) ∧ IsInJumpWindow η (ε i) (β i) V (S'.U i)) (hX :
@@ -173,7 +173,7 @@ variable {p} [j : ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {S S
 include hs hz hy hδ h₈ hX hκ hK
 
 /-- Let the jump sets of S be bounded by β_i + W ≤ 2b − s_i. Under size inequalities, p^κE^{s_i}
-kills (`Lift.KummerChart.PairingSide.KillsCokernel`) at each cut letter i, where either s_i = 0 and
+kills (`Lift.RootTowerChart.PairingSide.KillsCokernel`) at each cut letter i, where either s_i = 0 and
 β + W ≤ G at i^{p^t}, 1 ≤ t ≤ J, or the chart is unramified, p ≥ 5, s_i < β_i, s₀ ≤ κ + s_i. -/
 lemma killsCokernel_at_cut (w : ∀ i n, β i + W ≤ n → ∀ u ∈ S.U i, u ≤ n) i (c : cut i) :
   S.KillsCokernel i κ (s i) := by

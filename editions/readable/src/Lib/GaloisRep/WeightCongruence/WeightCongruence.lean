@@ -72,16 +72,16 @@ lemma stoneWeierstrass_ultrametric (N : Submodule k C(X, k)) φ (h : ∀ a, ∃ 
 
 /-- Let k ⊃ ℚ_l be algebraically closed and ultrametric, X compact, z: X → ∏_τ GL_N(k)
 continuous with entries in one finite extension L of ℚ_l. Every continuous φ factoring
-through z is a uniform limit of combinations of matrix coefficients of `weylRep` at z, for
+through z is a uniform limit of combinations of matrix coefficients of `highestWeightRep` at z, for
 weights with λ_{τ,j} + N − j free at each τ.
 
 Known result: Density of algebraic vectors, congruences to supercuspidal types; limits of
 eigensystems. -/
-lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] k] [a : IsAlgClosed k]
+lemma mem_uniformClosure_highestWeightRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] k] [a : IsAlgClosed k]
     [Fintype Φ] (z : C(X, Φ → GL _ k)) (L : IntermediateField ℚ_[l] k) [Module.Finite ℚ_[l] L] (hL :
   ∀ γ τ i j, z γ τ i j ∈ L) {φ} (hφ : Continuous φ) (hi : φ.FactorsThrough z) :
   φ ∈ uniformClosure {ψ | ∃ κ e, ∃ β ξ : WeylIndex (Fin N) κ → k, (∀ τ, FreeInts fun j : Fin
-  N ↦ -∑ h ∈ Ioo ↑j N, (κ τ h + 1)) ∧ ψ = fun γ ↦ β ⬝ᵥ weylRep κ e (z γ) *ᵥ ξ} := by
+  N ↦ -∑ h ∈ Ioo ↑j N, (κ τ h + 1)) ∧ ψ = fun γ ↦ β ⬝ᵥ highestWeightRep κ e (z γ) *ᵥ ξ} := by
   have f (y : Fin N → ℕ) (l : ∀ i, ∀ j > i, y j < y i / (N + 1) ^ 2) : FreeInts (-y ·) := fun d o ↦
     StrictAntiOn.injOn (α := Lex _) (by
     rintro (α : _ →₀ ℕ) rfl (β : _ →₀ ℕ) (_ : _ = _) (⟨j, H⟩ : α.Lex _ _ β)
@@ -118,7 +118,7 @@ lemma mem_uniformClosure_weylRep_coeff {l N Φ} [Fact l.Prime] [Algebra ℚ_[l] 
       sum_le_card_nsmul, smul_eq_mul, mul_lt_mul_iff_left₀]
     any_goals grind [Nat.card_Ioo]
     simp +contextual (disch := grind) [κ, ite_eq_right, pow_lt_pow_right₀],
-    funext (by simp [E, ← h, weylRep,
+    funext (by simp [E, ← h, highestWeightRep,
     mulVec, dotProduct, mul_sum, Units.smul_def, sum_mul, mul_assoc, linearCombination_apply])⟩
 
 open RingHomClass IntermediateField Polynomial Filter Topology Metric Units
@@ -134,12 +134,12 @@ place induced by x ↦ ιΦ_v(x̄), read in GL_n(Q̄_l). -/
 
 /-- The ι-semilinear map sending f to the l-adic function g ↦ M ρ_{κ'}(z(g))⁻¹ ι(f(g)), with z =
 `padicComponents`, viewed as a function of g and a coordinate. -/
-def padicModel M := (⟨⟨fun f x ↦ (M *ᵥ weylRep κ'.1 κ'.2 (padicComponents x.1)⁻¹ *ᵥ ιℓ ∘ f x.1)
+def padicModel M := (⟨⟨fun f x ↦ (M *ᵥ highestWeightRep κ'.1 κ'.2 (padicComponents x.1)⁻¹ *ᵥ ιℓ ∘ f x.1)
   x.2, by aesop⟩, by simp [_root_.funext_iff, entrywise, mul_sum, mul_left_comm]⟩ :
   (Gf E n → _) →ₛₗ[toRingHom ιℓ] _ × WeylIndex n κ.1 → _)
 
 lemma padicComponents_embFin γ x : ιℓ ∘ (stdSpace E n).weightRep κ.1 κ.2 γ x =
-  weylRep _ κ.2 (padicComponents (stdEmbFin γ)) *ᵥ ιℓ ∘ x := by
+  highestWeightRep _ κ.2 (padicComponents (stdEmbFin γ)) *ᵥ ιℓ ∘ x := by
   convert! map_weightRep ιℓ.toRingHom ..
   ext; simpa [padicComponents_toFun, Gf.atPlace] using! adeleExtension_algebraMap ..
 
@@ -154,7 +154,7 @@ lemma exists_padic_field_of_form_values {κ f} (hf : f ∈ (stdSpace E n).forms 
   obtain ⟨_, _, k, rfl⟩ := exists_eq_map_mul_rep_mul stdEmbFin (Kf .. ⊓ rightStab f) (·.out_eq) g
   rw [k.2.2, hf.2,
     stdSpace_weightRep_apply]; apply ((adjoin ..).toSubring.comap ιℓ.toRingHom).sum_mem fun _ _ ↦
-    mul_mem (weylRep_entry_mem ..) _ <;> simp [mem_intGL, ← map_inv] <;> bound
+    mul_mem (highestWeightRep_entry_mem ..) _ <;> simp [mem_intGL, ← map_inv] <;> bound
 
 variable {ℓ} [ThePrime ℓ] {E n : _} {H} [Field E] [EmbeddedNumberField E] [Fintype n] [Group H]
   [TopologicalSpace H] {P : FinPlace E → _} {j} {ρ : H →* GL n (PadicAlgCl ℓ)}
@@ -214,12 +214,12 @@ lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a =
   _ →ₗ[PadicAlgCl l] _ → _, (∀ φ r, (∀ z, ‖φ z‖ ≤ r) → ∀ z, ‖T φ z‖ ≤ r) ∧
   ∀ {κ' f} M P, let F := padicModel (n := Fin N) κ κ' M f
   HasHeckePolyAt f w hw P → (∀ g : GL (Fin N) _, let z := padicComponents (atSplit hw g)
-    weylRep κ.1 κ.2 z * M * weylRep κ'.1 κ'.2 z⁻¹ = M) → T F = (a * ιℓ (P.coeff j)) • F :=
+    highestWeightRep κ.1 κ.2 z * M * highestWeightRep κ'.1 κ'.2 z⁻¹ = M) → T F = (a * ιℓ (P.coeff j)) • F :=
   let s U : Gf E (Fin N) := atSplit hw (transposeGL (basicCosetRep U))
-  let Y := Option.elim' 1 fun (U, a, b) ↦ weylRep κ.1 κ.2 (padicComponents (s U)) a b
+  let Y := Option.elim' 1 fun (U, a, b) ↦ highestWeightRep κ.1 κ.2 (padicComponents (s U)) a b
   have ⟨y, hT⟩ := Finite.exists_max (‖Y ·‖)
   have := (norm_pos 1).trans_le (hT none)
-  ⟨-(Y y)⁻¹, by aesop, by cases y <;> aesop (add simp [weylRep, padicComponents_atSplit]),
+  ⟨-(Y y)⁻¹, by aesop, by cases y <;> aesop (add simp [highestWeightRep, padicComponents_atSplit]),
     (_ : ℤ) • -(Y y)⁻¹ • ∑ U ∈ _, .pi fun (g, i) ↦ ∑ b, Y (U, i, b) • .proj (g * s U, b),
     fun φ r H z ↦ (IsUltrametricDist.norm_zsmul_le ..).trans (by
     simp [field, ← sum_product', (exists_norm_finsetSum_le ..).elim
@@ -245,29 +245,29 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
   d.1 ∈ rightStab f.1 ∧ θ d = 1) {D} (hD : ∀ ν,
   ∀ φ ∈ levelSpace ((stdSpace ..).formTranslation ν) K θ, (∀ τ ∉ T, ν.1 τ = κ.1 τ ∧ ν.2 τ =
   κ.2 τ) → (∀ τ ∈ T, FreeInts fun j : Fin N ↦ -∑ h ∈ .Ioo ↑j N, (ν.1 τ h + 1)) → ∀ M, (∀ z : _ →
-  GL (Fin N) (PadicAlgCl l), (∀ τ ∈ T, z τ = 1) → weylRep κ.1 κ.2 z * M * weylRep ν.1 ν.2 z⁻¹ = M) →
+  GL (Fin N) (PadicAlgCl l), (∀ τ ∈ T, z τ = 1) → highestWeightRep κ.1 κ.2 z * M * highestWeightRep ν.1 ν.2 z⁻¹ = M) →
   padicModel κ ν M φ ∈ span (PadicAlgCl l) D) : padicModel κ κ 1 f.1 ∈ uniformClosure D := by
   have A := exists_transporter stdRatPoints Fact.out .rfl K
   let s c g := (A c g).choose
   let u c k := (ιℓ (θ k), ιℓ (θ k⁻¹) • ιℓ ∘ f.1 (c * k))
   have hu c : Continuous (u c) := (isLocallyConstant_of_eventually_mul ((n.and (IsOpen.mem_nhds
     (.preimage_val f.2.1) (by simp))).mono (by simp +contextual [u, ← mul_assoc]))).continuous
-  let R c k := (u c k).1 • weylRep κ.1 κ.2 (Tᶜ.mulIndicator (padicComponents (c * k.1)⁻¹))
+  let R c k := (u c k).1 • highestWeightRep κ.1 κ.2 (Tᶜ.mulIndicator (padicComponents (c * k.1)⁻¹))
   let q {c g} (γ : s c g) : K := ⟨_, (((A ..).choose_spec.1 _).1 γ.2).2⟩
   let L c y := LinearMap.pi fun x : _ × _ ↦
     dotProductEquiv _ _ ((R c · x.2 y) ∘ q) ∘ₗ .funLeft _ _ (@q c x.1)
-  let Φ c k := weylRep _ κ.2 (T.mulIndicator (padicComponents (c * k.1)⁻¹)) *ᵥ (u c k).2
+  let Φ c k := highestWeightRep _ κ.2 (T.mulIndicator (padicComponents (c * k.1)⁻¹)) *ᵥ (u c k).2
   have a c g γ : R c (@q c g γ) *ᵥ Φ c (q γ) = (padicModel _ κ 1 f ⟨g, ·⟩) := by
     simp +contextual [Φ, R, u, q, padicModel, mul_assoc, (f.2.2 · g), padicComponents_embFin,
-      ← (weylRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]
+      ← (highestWeightRep ..).map_mul, Pi.mul_def, Pi.inv_def, ((Group.isUnit _).map θ).ne_zero]
   convert sum_mem (t := .univ) fun (c : StdClasses K) _ ↦ (fun c ↦ smul_mem _ (s c
     c).card.cast⁻¹ (sum_mem (t := .univ) fun y _ ↦ (?_ : L c y (Φ c · y) ∈ uniformClosure D))) c.out
   simp [L, s, ↓(A ..).choose_spec.2, dotProduct, sum_comm, ← mulVec_apply_eq_sum, *, -mem_classAut,
     -MonoidHom.coe_range, _root_.funext_iff, HasFiniteType.finite_aut, DoubleCoset.out_eq',
     Nat.card_pos.ne']
-  have : Continuous fun k ↦ ((R c k · y), Φ c k y) := by dsimp [R, Φ, weylRep]; fun_prop
+  have : Continuous fun k ↦ ((R c k · y), Φ c k y) := by dsimp [R, Φ, highestWeightRep]; fun_prop
   have ⟨_, p, H⟩ := (isCompact_range this.fst).isBounded.exists_pos_norm_le
-  refine mem_uniformClosure.2 fun ε o ↦ (mem_uniformClosure.1 (mem_uniformClosure_weylRep_coeff
+  refine mem_uniformClosure.2 fun ε o ↦ (mem_uniformClosure.1 (mem_uniformClosure_highestWeightRep_coeff
     (.mk fun k (τ : T) ↦ padicComponents (c * k.1)⁻¹ τ) _ (fun _ τ _ _ ↦
     mem_of_le_of_mem (le_iSup _ τ) ((exists_placeOfEmb_extension _).choose_spec.2.2.1 _))
     this.snd (mul_left_surjective · |>.forall.2 fun d h ↦ by
@@ -277,9 +277,9 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
     (norm_mul_le_of_le ((norm_le_pi_norm ..).trans (H _ ⟨_, rfl⟩)) (h _)).trans_eq (by field))
   rintro _ ⟨a, b, β, ξ, he, rfl⟩
   let e {α} := Equiv.piEquivPiSubtypeProd (· ∈ T) α
-  have H μ {p} (h : e μ = p) : ∃ σ : _ ≃ _, ∀ η (z : type_of% (padicComponents c)), weylRep μ η z =
-      (weylRep p.1 (e η).1 (z ·) ⊗ₖ weylRep p.2 (e η).2 (z ·)).submatrix σ σ := h ▸ ⟨e, by
-    simp [← ext_iff, weylRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ :=
+  have H μ {p} (h : e μ = p) : ∃ σ : _ ≃ _, ∀ η (z : type_of% (padicComponents c)), highestWeightRep μ η z =
+      (highestWeightRep p.1 (e η).1 (z ·) ⊗ₖ highestWeightRep p.2 (e η).2 (z ·)).submatrix σ σ := h ▸ ⟨e, by
+    simp [← ext_iff, highestWeightRep, @schur_apply_eq_prod (Subtype.{1} _), schur_apply_eq_prod (κ :=
       μ), ← prod_subtype_mul_prod_subtype (· ∈ T), mul_smul_mul_comm]; tauto⟩
   obtain ⟨⟨ρ, G⟩, σ, H⟩ := H _ (e.apply_symm_apply (a, (e κ.1).2)), H κ.1 rfl
   let M := (vecMulVec (col 1 (σ y).1) β ⊗ₖ 1).submatrix σ ρ
@@ -289,5 +289,5 @@ lemma padicModel_mem_uniformClosure {K} (hK : IsLevel (n := Fin N) K) {θ : K �
   ext; refine (map_sum (.proj _ ∘ₛₗ padicModel _ (_, _) M ∘ₛₗ .const ∘ₛₗ .applyₗ _) ..).trans
     ((sum_coe_sort ..).symm.trans congr(∑ γ, $((dite_eq_left (q γ).2).symm ▸ ?_)))
   simp [padicModel, Function.comp_def _ (_ ∘ _), padicComponents_embFin (_, _),
-    ← map_mul, -mulVec_single, ← (weylRep _ _ _).mul_assoc, M.mul_assoc]; simp [M, *, ← Pi.one_def,
+    ← map_mul, -mulVec_single, ← (highestWeightRep _ _ _).mul_assoc, M.mul_assoc]; simp [M, *, ← Pi.one_def,
     -mulVec_mulVec, mul_assoc, q, R, vecMulVec_mulVec, ← replicateCol_mulVec]; split <;> ring

@@ -35,13 +35,13 @@ section
 variable [WeilData E] (γ : U V.J)
 lemma Space.theta_omega_ratEmbed_of_mul_k (D :
   V.Splitting (stdSpace E Empty) p) (a : GL p E)
-  (h : γ.1.1 * D.k = D.k * a.1) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfGram _
-  (D.gram_eq_hypSum ▸ U.gram_invariant γ ..) D.card_eq).hasSum_theta_mixedTerm _).unique (by
+  (h : γ.1.1 * D.k = D.k * a.1) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfPairingMatrix _
+  (D.pairingMatrix_eq_hypSum ▸ U.pairingMatrix_invariant γ ..) D.card_eq).hasSum_theta_mixedTerm _).unique (by
   convert D.hasSum_theta_mixedTerm f using 3; simp [mixedTerm]
   erw [D.zeroTerm_congr, lAdelic, ← ratMap_mul_toAdele, ← mulVec_mulVec, ← V.ω_ϱ (V.ratEmbed γ),
     D.zeroTerm_omega 1 _ (.trans (ratMap_mul_toAdele ..) _)
     _ congr($(a.map_det toAdele))] <;> simp_all [chiAdelic, upsilon_toAdele, lAdelic, kAdelic,
-    ideleAbs_toAdele, ← Matrix.mul_assoc, splittingOfGram] <;> ext _ ⟨⟩)
+    ideleAbs_toAdele, ← Matrix.mul_assoc, splittingOfPairingMatrix] <;> ext _ ⟨⟩)
 /-- The theta functional is invariant under rational points: θ(ω(γ)f) = θ(f) for every γ in the
 rational unitary group of V and every f in 𝒮(V). -/
 lemma Space.theta_omega_ratEmbed f
@@ -54,8 +54,9 @@ lemma Space.theta_omega_ratEmbed f
       use -fromRows (a i).2 (z.1 • (a i).2), fromRows (![1, γ] i) 1, 0, ?_, ?_,
         .trans ?_ (a i).3 <;> simp [*, W, sub_mul, two_mul, smul_smul, ← Algebra.smul_def,
         neg_add_eq_sub, mem_U.1, ← ext_iff]
-    have ⟨u, hu⟩ := W.witt (.of_isUnit_gram ((D 1).gram_eq_hypSum ▸ isUnit_J _)) (.of_isUnit_gram
-      ((D 0).gram_eq_hypSum ▸ isUnit_J _)) (by simp)
+    have ⟨u, hu⟩ := W.witt (.of_isUnit_pairingMatrix ((D 1).pairingMatrix_eq_hypSum ▸ isUnit_J _)) (.of_isUnit_pairingMatrix
+      ((D 0).pairingMatrix_eq_hypSum ▸ isUnit_J _)) (by
+                                               simp)
     simp [fromCols_ext_iff] at hu; rw [← θ_ϱ, rho_boxProd]; set y := ϱ V.neg _ _
     have := theta_omega_ratEmbed_of_mul_k (u * U.sum rfl (γ, 1)) (D 0).symm 1 (by
       erw [Matrix.mul_assoc, fromBlocks_mul_fromRows]; aesop) (boxProd signs_comp_refl f y)
@@ -230,7 +231,7 @@ lemma zeroTerm_homSource_congr {D' : V.Splitting _ q} (hk : D'.kᴴ * V.J * D.k 
   (D'.homSource T).zeroTerm = (D.homSource T).zeroTerm := by apply zeroTerm_congr <;> simp [*]
 
 lemma zeroTerm_homSource_comp f : ((D.comp D').homSource T).zeroTerm f = (D'.homSource T).zeroTerm
-  ((D.homSource T).zeroTerm f) := by have := (D.comp D').gram_kk; convert zeroTerm_comp ..; apply
+  ((D.homSource T).zeroTerm f) := by have := (D.comp D').pairingMatrix_kk; convert zeroTerm_comp ..; apply
   zeroTerm_congr <;> simp_all [comp, ← ext_iff]
 
 section

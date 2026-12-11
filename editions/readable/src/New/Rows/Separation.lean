@@ -172,7 +172,7 @@ lemma mul_fNatural_mem_rapidOfLevel_and_hol i : F * fNatural j i ∈ rapidOfLeve
     (goodForms_mem_rapidOfLevel F) _ _ _ ((auxPair ..).tame_eq_one · <|
       places_levelModulus.ge.mt ·), (.sum _ fun _ ↦ isAdelicHol_pairTheta
     (mem_holomorphicData_of_highestVector (e' := 0) (_ ∘ₗ _) (by simp [Injective, Fin.val_inj]) (by
-      intros; erw [realPairWeil_fockLetters, star_mulVec]; simp [letterPoly, weylRep,
+      intros; erw [realPairWeil_fockLetters, star_mulVec]; simp [letterPoly, highestWeightRep,
         ← mulVec_transpose, comp_def, conjTranspose_transpose])
       (letterPoly_highestVector_holomorphic isPosFirstOrder_orderW (paramW_lt_of_orderW_lt 1)
       (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsPlus_eq_zero).2) ·)⟩

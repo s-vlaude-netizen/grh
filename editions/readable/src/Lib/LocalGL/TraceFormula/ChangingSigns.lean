@@ -24,7 +24,7 @@ lemma finite_isSignedFrame_classes {E n} [Field E] [CMBase E] [Fintype n] {V} (h
       cfc_id', ← cfc_star, finite_real_spectrum.continuousOn, h] using ((cfc_unitary_iff
       (fun x ↦ √|x⁻¹| * x * √|x⁻¹|) B.1).2 (by grind [star_trivial, Units.zero_notMem_spectrum]))⟩
   choose! g G using (@_root_.id <| ∃ x, IsFrameFor · x ∧ @QuotientGroup.mk _ _ V x = ·)
-  refine (exists_finite_gram (Units.isClosedEmbedding_embedProduct.isCompact_preimage
+  refine (exists_finite_pairingMatrix (Units.isClosedEmbedding_embedProduct.isCompact_preimage
     (isCompact_closedBall_prod_integral.matrix.prod
     (isCompact_closedBall_prod_integral.matrix.image_auto .op)))).elim fun _ ⟨_, hF, hC, H⟩ ↦
     (hF.image2 (⟦g ·.2 ·⟧) (finite_quotient_image_of_isCompact hV (hC.image_auto (·.1)))).subset
@@ -87,12 +87,12 @@ lemma exists_eigenbasis_diag_form {ν β} (h : IsEllipticSimilitude ν y β) w (
     σ.toEmbedding.trans _) (isRoot_numberedRoots h.1.separable _ <| σ ·)
   refine ⟨k, .imp (fun d b ↦ ⟨b, fun q ↦ ?_, fun t ht ↦ ?_⟩) ⟨_, .symm (IsDiag.diagonal_diag fun i
     j ↦ by grind [map_eq_zero, σ.injective, by simpa [roots_eq_map_numberedRoots h.1.separable]
-    using h.2, by simpa [↓gram_mul, B, g, ← map_conjTranspose_mul_mul, h.2, -mul_assoc]
+    using h.2, by simpa [↓pairingMatrix_mul, B, g, ← map_conjTranspose_mul_mul, h.2, -mul_assoc]
     using congr(($aᴴ * B * $a) i j)])⟩⟩
   erw [← k.isUnit.posDef_star_left_conjugate_iff, ← mul_assoc, mul_assoc, ← aeval_semiconj a,
     aeval_algHom_apply, ← mul_assoc, b]; simp
   choose c hc using (CStarAlgebra.nonneg_iff_eq_star_mul_self.1 <| ht · |>.le)
-  use k * diagGL fun i ↦ .mk0 (t i / c i) ?_, gram_mul_of_gram_eq b ?_ <;>
+  use k * diagGL fun i ↦ .mk0 (t i / c i) ?_, pairingMatrix_mul_of_pairingMatrix_eq b ?_ <;>
     simp_all [signMatrix, ← mul_assoc g, ← a, ← map_inv] <;> grind
 
 attribute [local grind] IsEllipticSimilitude Multiset.mem_map HasSignType roots_map_conjugate
@@ -123,7 +123,7 @@ lemma exists_hasSignType_mul_iff (η : Z → InfinitePlace E → n → _) (hη :
     (toFinGL y).1).1, by simp [LE.le, ker, dvd_def, ← e, ← charpoly_map, aeval_self_charpoly]⟩
   simp [liftOfRightInverse, RingHom.ext_iff] at K
   use υ⁻¹.map ψ, by simp [← K, *], fun ν ε F x ↦ .symm (d.unit.mulRight.exists_congr
-    fun β ↦ .trans (and_congr_right fun h ↦ congr($(gram_mul_of_gram_eq ?_ rfl) ∈ F).to_iff.and ?_)
+    fun β ↦ .trans (and_congr_right fun h ↦ congr($(pairingMatrix_mul_of_pairingMatrix_eq ?_ rfl) ∈ F).to_iff.and ?_)
     (and_congr_left'
     (by rw [IsEllipticSimilitude, IsEllipticSimilitude, ← d.mul_left_inj]; simp [aeval_semiconj])))
   have a := congr((toFinGL y).1ᴴ * β.map (algebraMap ..) * $(hev (C ν.cast - X * c) ▸ K _))

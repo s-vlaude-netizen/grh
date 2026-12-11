@@ -19,7 +19,7 @@ character ψ and a Plancherel constant c. -/
 class Place extends IsTopologicalRing A, ContinuousStar A, LocallyCompactSpace A, PolishSpace A,
     BorelSpace A, (@volume A _).IsAddHaarMeasure, TraceOne A where
   (skewUnit : Aˣ) (skewMeasure : Measure (skewAdjoint A)) (md : A →* ℝ≥0∞) (ψ : AddChar A ℂ) (c)
-  [haar : IsAddHaarMeasure skewMeasure] (continuous_psi : Continuous ψ) (measurable_md :
+  [invariantMeasure : IsAddHaarMeasure skewMeasure] (continuous_psi : Continuous ψ) (measurable_md :
     Measurable md) star_skewUnit : star skewUnit.1 = -skewUnit
   measurePreserving_split :
     MeasurePreserving (fun p ↦ τ * skewUnit⁻¹ * p.1 + p.2) (skewMeasure.prod skewMeasure)
@@ -93,13 +93,13 @@ lemma measurePreserving_pair_sumElim : MeasurePreserving fun r :
 
 /-- The Gram matrix of a hyperbolic plane plus the form T: block diagonal with blocks (0 1; 1 0)
 and T. -/
-abbrev planeSumGram := fromBlocks !![0, 1; 1, 0] 0 0 T
+abbrev planeSumPairingMatrix := fromBlocks !![0, 1; 1, 0] 0 0 T
 
 instance : BorelSpace (U T) := inferInstance
 
 namespace Place
 
-attribute [instance] haar
+attribute [instance] invariantMeasure
 
 instance : SigmaFinite P.skewMeasure := inferInstance
 
@@ -163,7 +163,7 @@ lemma map_skewMeasure_mul_unit (h : star u.1 = u) : skewMeasure.map (skewPart <|
   ⟨P.skewUnit * Γ, by simp [skewAdjoint, star_skewUnit, e]⟩
 
 lemma form_flatChart (hT : Tᴴ = T) {p} (h : IsUnit p.1.1) :
-  star (flatChart T b p) ⬝ᵥ planeSumGram T *ᵥ flatChart T b p =
+  star (flatChart T b p) ⬝ᵥ planeSumPairingMatrix T *ᵥ flatChart T b p =
   skewUnit⁻¹.1 * b := by simp [flatChart, fromBlocks_mulVec, star_sumElim, inverse_star]; grind
 
 /-- Let S be a set of skew elements and u a unit with u(τδ⁻¹β + β') in C for all β, β' in S − S.
@@ -203,7 +203,7 @@ lemma IsDisintegration.map {l M} {J : Matrix κ κ A} {L : Matrix ι κ A} (h :
 /-- For T hermitian, the flat chart measures δ_Γ form a disintegration of the volume along h(v,
 v), for the form made of a hyperbolic pair and T. -/
 lemma isDisintegration_quadricMeasure (hT : Tᴴ = T) :
-  IsDisintegration volume (planeSumGram T) (quadricMeasure T) := by
+  IsDisintegration volume (planeSumPairingMatrix T) (quadricMeasure T) := by
   obtain ⟨⟨g, i, e⟩, u : ∀ᵐ p : A × (ι → A), _⟩ := P.exists_locallyIntegrable_bound,
     quasiMeasurePreserving_fst.ae ae_isUnit
   constructor <;> intro f c <;> simp (disch := fun_prop) [lintegral_map, lintegral_prod]

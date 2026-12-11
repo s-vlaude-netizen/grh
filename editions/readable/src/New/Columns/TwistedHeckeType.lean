@@ -119,7 +119,7 @@ lemma Data.gaugeLe_Bmu_at_N {P} (D : Data P) [PadicPlace D.N] (l := D.isSplitLev
     _) ∘ₗ l.name (lastColDatum lastBasisVector)) (fun j x _ a b hb ↦ ?_) _ (φ := ⟨_, hφ.1⟩)
     (fun x _ _ h _ _ _ ↦ by simpa [Kernel.ω_ω] using name_lastColDatum_mem_raises _ _ x h ..) hφ.2 g
   · have := by simpa [*, smul_comm _ t, ← Ψ.smul_sum] using H.chain_at_N φ
-    simp [weylGauge_smul, @id (_ = 2 * (_ + 1)) D.m_eq_two_mul_varrho_add_two ▸ this] at *
+    simp [highestWeightRepGauge_smul, @id (_ = 2 * (_ + 1)) D.m_eq_two_mul_varrho_add_two ▸ this] at *
     grw [b, h.1]; simp [← rpow_add, NeZero.pos]; grind
   obtain ⟨⟨A, r, e⟩, B, s, f⟩ := D.atPlaces_conj_mem_mirabolic a,
     D.atPlaces_conj_mem_mirabolic ⟨b, hb⟩⁻¹; ext1
@@ -197,14 +197,14 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     (.restrict ((Φ τ).comp conj) _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2) ·, · ▸
     rfl⟩) else ⟨1, ext (by simp [by simpa using hψ (ite_eq_right h) 0])⟩ : ∃ m : GL _ _,
     schur (fun () ↦ D.κ τ) (fun _ ↦ (γ b).1.1.map (Φ τ ∘ conj)) = schur _ fun _ ↦ m.1.map c)
-  convert T.hasType_twisted_hecke hp big f o g⁻¹ ((weylRep _ 0).toHomUnits ∘ m) (.trans
+  convert T.hasType_twisted_hecke hp big f o g⁻¹ ((highestWeightRep _ 0).toHomUnits ∘ m) (.trans
     (.piEquivPiSubtypeProd Q _) (.prodCongr (t.piCongr fun s ↦ (ψ (ite_eq_left ((hS _).1 (t
     s).2).1)).symm.trans (.piUnique _)).symm (.refl _))) ?_ (fun F ↦ eq_of_eq_on_class_reps hρ ?_) _
-  refine le_antisymm (fun φ H ↦ ⟨fun c ↦ (⟨_, (weylGauge_le_one_iff _ (r1 c)).1
+  refine le_antisymm (fun φ H ↦ ⟨fun c ↦ (⟨_, (highestWeightRepGauge_le_one_iff _ (r1 c)).1
     (by simpa using H.2 _) ·⟩), ε.3 φ⟩) fun | _, ⟨F, rfl⟩ => ⟨by simp, fun g ↦ ?_⟩
   choose c γ k _ using exists_eq_map_mul_rep_mul _ _ hρ g
-  simp [levelSpace_smoothFormRep_apply (f F).2, weylGauge_mul, -mul_assoc, ↓weylGauge_embFin,
-    weylGauge_le_one_iff, mem_localLevel, *]; use (F c · |>.2)
+  simp [levelSpace_smoothFormRep_apply (f F).2, highestWeightRepGauge_mul, -mul_assoc, ↓highestWeightRepGauge_embFin,
+    highestWeightRepGauge_le_one_iff, mem_localLevel, *]; use (F c · |>.2)
   simp [finrank_levelSpace_smoothFormRep D.classAut_columnLevel_eq_bot]
   simp_intro b b' h
   use (eq_and_eq_one_of_doubleCoset_rep hρ ((map_eq_one_iff _ Fact.out).1 <|
@@ -219,7 +219,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     P) _ ((mem_sphericalAt_iff hl).1 (levelSpace_anti hv (f
     F).2)) univ (δ x) (fun z h ↦ ?_) (by simp [δ, ← hP]) _).2] <;> simp [δ, *, -hM, -map_mul]
   congr with b; erw [G (x, b)]
-  simp [levelSpace_smoothFormRep_apply (f F).2, stdSpace_weightRep_apply, weylRep, lastEntry,
+  simp [levelSpace_smoothFormRep_apply (f F).2, stdSpace_weightRep_apply, highestWeightRep, lastEntry,
     mulVec, dotProduct, ← mul_assoc, hε]
   congr! 2; rw [pow_mul', ← prod_const, prod_filter, ← prod_pow, schur_apply_eq_prod .refl,
     schur_apply_eq_prod .refl, ← prod_subtype_mul_prod_subtype Q, ← t.prod_comp, ← mul_rotate',

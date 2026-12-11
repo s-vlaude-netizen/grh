@@ -23,16 +23,17 @@ attribute [local simp] BlockTriangular coe_ratToFin GT unipotentChar toLatBasis 
 
 attribute [-simp] Sum.forall
 
-attribute [local aesop simp] selfDualChar gIdele splitGram middleGram latMiddleGram
+attribute [local aesop simp] selfDualChar gIdele splitPairingMatrix middlePairingMatrix latMiddlePairingMatrix
   besselLatticeBasis FI.level
 
-lemma map_splitGram_latMiddle : (S.latMiddle R).splitGram.map f =
-  (S.latMiddle _).splitGram := by aesop
+lemma map_splitPairingMatrix_latMiddle : (S.latMiddle R).splitPairingMatrix.map f =
+  (S.latMiddle _).splitPairingMatrix := by
+                                  aesop
 
 lemma _root_.Membership.mem.map_mem_unitriangularOn {r h} {H : Subgroup (GL 𝔰.BesselIndex _)} {γ} :
     γ ∈ (agreeWithOneOn r _ h).subgroupOf H → .map f γ.1 ∈ agreeWithOneOn r _ h := by aesop
 
-instance : IsHermUnit (S.ratMiddle E) := ⟨by aesop, by simp [isUnit_iff_isUnit_det, middleGram]⟩
+instance : IsHermUnit (S.ratMiddle E) := ⟨by aesop, by simp [isUnit_iff_isUnit_det, middlePairingMatrix]⟩
 
 variable {c s c' t c'' x} {γ δ : S.G E} (u)
 
@@ -110,13 +111,13 @@ lemma isUnimodular_latMiddle {R} :
 instance : IsHermUnit (S.latMiddle F) :=
   S.isUnimodular_latMiddle (R := ⊤).rec (⟨·, ·.imp (by simp)⟩)
 end
-lemma transpose_splitGram : (S.latMiddle F).splitGramᵀ = (S.latMiddle F).splitGram :=
+lemma transpose_splitPairingMatrix : (S.latMiddle F).splitPairingMatrixᵀ = (S.latMiddle F).splitPairingMatrix :=
   .trans (by rfl) conjTranspose_eq
 
 /-- The automorphism s ↦ J⁻¹s⁻ᵀJ of the general linear group over F if b is true, else the
 identity; J is the Gram matrix in the lattice basis. -/
 def idOrInvAdjoint b :=
-  cond b (MulAut.conj (isUnit (J := (S.latMiddle F).splitGram)).unit⁻¹ * invTransposeGL) 1
+  cond b (MulAut.conj (isUnit (J := (S.latMiddle F).splitPairingMatrix)).unit⁻¹ * invTransposeGL) 1
 
 /-- For a chosen place w above q₀ or q₁ and a Boolean, the ring homomorphism from the integral
 finite adeles to the residue field at w: reduction modulo w, preceded by conjugation if the
@@ -128,9 +129,9 @@ w to J⁻¹s⁻ᵀJ (case b true); for b false both sides are s. -/
 lemma intGL_map_reduceAboveG (k : S.latStabilizer) i w b : map (S.reduceAboveG (⟨i, w⟩, b))
   ⟨k, k.2⟩ = S.idOrInvAdjoint b (S.reduction k i w) := b.rec rfl (k.rec fun k ⟨g, e⟩ ↦ by
   obtain ⟨g, -, ⟨⟩⟩ :=
-    U.mem_range_map (by simp) (Ô E).subtype_injective isUnit (S.map_splitGram_latMiddle _) congr($e)
-  simpa [idOrInvAdjoint, mul_assoc, eq_inv_mul_iff_mul_eq, Units.ext_iff, map_splitGram_latMiddle,
-    transpose_splitGram, -coe_units_inv]
+    U.mem_range_map (by simp) (Ô E).subtype_injective isUnit (S.map_splitPairingMatrix_latMiddle _) congr($e)
+  simpa [idOrInvAdjoint, mul_assoc, eq_inv_mul_iff_mul_eq, Units.ext_iff, map_splitPairingMatrix_latMiddle,
+    transpose_splitPairingMatrix, -coe_units_inv]
     using! congr($(U.form_mul_inv_eq g)ᵀ.map (reduceAt w)).symm)
 
 lemma gIdele_val : S.gIdele.1 = S.g := by simp [gIdele]

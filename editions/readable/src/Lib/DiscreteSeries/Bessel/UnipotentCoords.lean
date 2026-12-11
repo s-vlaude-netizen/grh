@@ -19,14 +19,14 @@ variable (𝔰 : Shape)
 
 /-- The complex unitary group G₁ of the whole space, for the form with ϱ hyperbolic planes, Gram
 matrix 1 on X₀ and −1 at z. -/
-abbrev Shape.G₁ := (𝔰.middleGram (1 : ℂ)).G
+abbrev Shape.G₁ := (𝔰.middlePairingMatrix (1 : ℂ)).G
 
 /-- The space of complex n×n matrices, where n = ϱ + 1 is the length of a frame. -/
 abbrev Shape.FrameMat := Matrix (Fin (𝔰.ϱ + 1)) (Fin (𝔰.ϱ + 1)) ℂ
 
 /-- The complex Gram matrix J₁ of the whole space in the standard basis: ϱ hyperbolic planes, 1
 on X₀ and −1 at z; G₁ is its unitary group. -/
-abbrev Shape.J₁ := (𝔰.middleGram (1 : ℂ)).splitGram
+abbrev Shape.J₁ := (𝔰.middlePairingMatrix (1 : ℂ)).splitPairingMatrix
 
 /-- The complex matrix whose columns are the frame vectors e₁, …, e_ϱ, z in the standard basis. -/
 abbrev Shape.frameCols := inclMatrix ℂ 𝔰.besselFrame
@@ -61,7 +61,7 @@ def frameVector : EuclideanSpace ℂ 𝔰.BesselIndex := .toLp 2 (y⁻¹.1 · (�
 
 /-- For y∈G₁, the (ϱ+1)×(ϱ+1) complex matrix Z(y) of products h(f_j, y f_l) of the frame with
 its translate. -/
-abbrev realFrameGram := (𝔰.middleGram 1).frameGram y.1.1
+abbrev realFramePairingMatrix := (𝔰.middlePairingMatrix 1).framePairingMatrix y.1.1
 
 /-- The continuous ℝ-linear map sending a matrix M to its entries M(e_a, i) at the positions (a,
 i) satisfying p, together with the imaginary parts of the entries M(e_a, e*_a). -/
@@ -100,7 +100,7 @@ def unitriMatrix (x : UpperEntries j) := of fun a b ↦ dite (a < b) (x ⟨(a, b
   Continuous (@unitriMatrix j) := by unfold unitriMatrix; continuity
 
 instance isHermInvolution_J₁ : IsHermInvolution 𝔰.J₁ := by constructor <;> apply
-  ext <;> simp [eq_comm, splitGram, middleGram, mul_apply]
+  ext <;> simp [eq_comm, splitPairingMatrix, middlePairingMatrix, mul_apply]
 
 instance : IsHermUnit 𝔰.J₁ := ⟨IsHermInvolution.isHermitian, IsHermInvolution.isUnit⟩
 
@@ -149,27 +149,27 @@ variable {𝔰 : Shape} {s u : 𝔰.G₁} {l m n o : Type} [Fintype n] {e : m �
 lemma conjTranspose_inclMatrix_mul (M : Matrix _ l ℂ) : (inclMatrix ℂ e)ᴴ * M =
   M.submatrix e id := by aesop
 
-lemma inclMatrix_gram_eq_zero : (∀ i j, e' i ≠ e j) →
+lemma inclMatrix_pairingMatrix_eq_zero : (∀ i j, e' i ≠ e j) →
   (inclMatrix ℂ e')ᴴ * inclMatrix ℂ e = 0 := by aesop
 
-lemma inclMatrix_gram_eq_one : (∀ i j, e i = e j → i = j) →
+lemma inclMatrix_pairingMatrix_eq_one : (∀ i j, e i = e j → i = j) →
   (inclMatrix ℂ e)ᴴ * inclMatrix ℂ e = 1 := by aesop
 
 variable [Fintype m]
 
 lemma mul_mul_eq_of_mul_eq {C} : A * B = C → A * (B * M) = C * M := by aesop
 
-lemma inclMatrix_gram_mul_eq_zero : (∀ i j, e' i ≠ e j) →
+lemma inclMatrix_pairingMatrix_mul_eq_zero : (∀ i j, e' i ≠ e j) →
   (inclMatrix ℂ e')ᴴ * (inclMatrix ℂ e * M) = 0 := by aesop
 
-lemma inclMatrix_gram_mul_eq_self (h : ∀ i j, e i = e j → i = j) : (inclMatrix ℂ e)ᴴ *
-  (inclMatrix ℂ e * M) = M := by simp [↓mul_mul_eq_of_mul_eq (inclMatrix_gram_eq_one h)]
+lemma inclMatrix_pairingMatrix_mul_eq_self (h : ∀ i j, e i = e j → i = j) : (inclMatrix ℂ e)ᴴ *
+  (inclMatrix ℂ e * M) = M := by simp [↓mul_mul_eq_of_mul_eq (inclMatrix_pairingMatrix_eq_one h)]
 
 lemma J₁_eq : 𝔰.J₁ = 𝔰.isotropicCols * 𝔰.dualColsᴴ + 𝔰.dualCols * 𝔰.isotropicColsᴴ +
   𝔰.definiteCols * 𝔰.definiteColsᴴ - 𝔰.zCol * 𝔰.zColᴴ := by aesop
 
-attribute [local simp] FI.level Fin.ne_of_gt J₁_eq inclMatrix_gram_mul_eq_zero
-  inclMatrix_gram_mul_eq_self mem_besselU mem_besselU0_iff unitriMatrix
+attribute [local simp] FI.level Fin.ne_of_gt J₁_eq inclMatrix_pairingMatrix_mul_eq_zero
+  inclMatrix_pairingMatrix_mul_eq_self mem_besselU mem_besselU0_iff unitriMatrix
 
 /-- For q = (a, b), a complex ϱ×κ, b real ϱ×ϱ: the isometry 1 + XaWᴴ − WaᴴDᴴ + X(sk b − ½aaᴴ)Dᴴ,
 where X, W, D have columns e_i, x_i, e*_i and sk = `skewOfReal`. -/
@@ -218,7 +218,7 @@ lemma exists_mul_unipotentOf_dualCols_eq {B} (a : (s.1.1 * 𝔰.frameCols)ᴴ * 
   castSucc) (b : Bᴴ * 𝔰.J₁ * B = 0) : ∃ q, (s * unipotentOf q).1.1 * 𝔰.dualCols = B := by
   obtain ⟨B, rfl⟩ : ∃ C, B = s.1.1 * C := ⟨s⁻¹.1.1 * B, by simp⟩
   use (-Bᴴ * 𝔰.definiteCols, skewCoords (skewAdjointPart ℝ B.toRows₁)); convert! Matrix.mul_assoc ..
-  simp_all [↓U.gram_invariant, -map_sub]; grind
+  simp_all [↓U.pairingMatrix_invariant, -map_sub]; grind
 
 lemma exists_embedH_eq_of_fix_frameCols (H : s.1.1 * 𝔰.frameCols = 𝔰.frameCols) : ∃ q h,
   s * unipotentOf q = embedH h := (@exists_mul_unipotentOf_dualCols_eq _ s 𝔰.dualCols
@@ -232,13 +232,13 @@ lemma mem_besselU0_iff_unipotentOf : u ∈ besselU0 ↔ ∃ q, u = unipotentOf q
 
 /-- The measure on 𝖴⁰ that is the image of Lebesgue measure on the parameter space
 `Shape.UnipotentParams` under the parametrisation `unipotentOf`. -/
-def Shape.besselHaar₀ := volume.map (β := besselU0) (⟨_, @unipotentOf_mem_besselU0 𝔰 ·⟩)
+def Shape.besselInvariantMeasure₀ := volume.map (β := besselU0) (⟨_, @unipotentOf_mem_besselU0 𝔰 ·⟩)
 
 /-- The measure on 𝖴 that is the image of dx du under (x, u) ↦ u·x̃, with x unitriangular, x̃
-its lift, dx Lebesgue measure and du = `Shape.besselHaar₀`. -/
-def Shape.besselHaar := (volume.prod 𝔰.besselHaar₀).map (β := besselU) fun q ↦
+its lift, dx Lebesgue measure and du = `Shape.besselInvariantMeasure₀`. -/
+def Shape.besselInvariantMeasure := (volume.prod 𝔰.besselInvariantMeasure₀).map (β := besselU) fun q ↦
   ⟨_, mul_mem q.2.2.1 (liftUnitri_mem_besselU q.1)⟩
 
 /-- The measure on G₁ that computes integrals over 𝖴\G₁: Haar measure weighted by a chosen
-cutoff for the measure `Shape.besselHaar` on 𝖴. -/
-abbrev besselQuotMeasure : Measure 𝔰.G₁ := orbitMeasure 𝔰.besselHaar volume
+cutoff for the measure `Shape.besselInvariantMeasure` on 𝖴. -/
+abbrev besselQuotMeasure : Measure 𝔰.G₁ := orbitMeasure 𝔰.besselInvariantMeasure volume

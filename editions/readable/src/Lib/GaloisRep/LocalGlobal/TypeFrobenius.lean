@@ -10,8 +10,8 @@ attribute [local simp] algebraMap_eq_smul_one prod_eq_zero_iff mulSingle_apply e
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E]
   [Algebra E Ω] [Fintype n] [Nonempty n] {V : Space E n 1} {κ} [V.IsStd] [WeilData E] {w :
   FinPlace E} {hw : star w ≠ w} {A : ClosurePlace} (hA : IsPlaceOver A w) {ϖ u} {s τ :
-  decompGroup Gal(Ω/E) A} (hϖ : v ϖ.1 = .exp (-1)) (eϖ : localArtin Gal(Ω/E) A w ϖ = s) (hφ :
-  IsFrob A w.q s.1⁻¹) (hu : v u.1 = 1) (e : localArtin Gal(Ω/E) A w u = τ) (hτ :
+  decompGroup Gal(Ω/E) A} (hϖ : v ϖ.1 = .exp (-1)) (eϖ : localReciprocity Gal(Ω/E) A w ϖ = s) (hφ :
+  IsFrob A w.q s.1⁻¹) (hu : v u.1 = 1) (e : localReciprocity Gal(Ω/E) A w u = τ) (hτ :
   ↑τ ∈ inertiaGroup Gal(Ω/E) A) (hℓ : ↑ℓ ∉ w.1) {x : Isotypic V κ} {y} (hy : y ∈ x.1)
 
 include hA hϖ eϖ hφ hu e hτ hℓ hy

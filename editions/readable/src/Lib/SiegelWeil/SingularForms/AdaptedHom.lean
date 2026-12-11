@@ -57,7 +57,7 @@ lemma iwasawa_of_witt {wt : p → ℕ} {S} [CommRing S] [StarRing S] {A : Matrix
   H.kAdelic.map f * b.1 := by choose b _ p using (fun g : U A ↦ @hP (g⁻¹.1.1 * H.kAdelic.map f)
   ⟨H.kCoord.map f * g.1.1, by simp [← Matrix.map_mul]⟩); refine ((hW (p 1) (p
   u) ?_ ?_).imp fun κ ⟨c, e⟩ ↦ ⟨c, b u * (b 1)⁻¹, by bound, by simpa using! congr(u.1.1 * $e * (b
-  1).2)⟩) <;> rw [gram_mul, U.gram_invariant, ← hA, ← Matrix.map_mul] <;> simp
+  1).2)⟩) <;> rw [pairingMatrix_mul, U.pairingMatrix_invariant, ← hA, ← Matrix.map_mul] <;> simp
 
 /-- Iwasawa decomposition: for g in G(W) there are κ in K_∞K₀ and b in GL_p(𝔸), block upper
 triangular for the ordering wt, with gκk = kb for the isotropic frame k, and gκ a unipotent
@@ -133,7 +133,7 @@ lemma map_conjugate_selfAdjoint {a : GL Unit (𝔸 E)} μ [IsAddHaarMeasure μ] 
   μ.map (β := selfAdjoint _) (⟨_, .conjugate ·.2 a.1⟩) = ENNReal.ofReal (ideleAbs a.det)⁻¹ • μ := by
   have := prod.instIsAddHaarMeasure μ μ; ext
   rw [← (ENNReal.pow_right_strictMono two_ne_zero).injective.eq_iff, sq, ← prod_prod, map_prod_map,
-    map_haar_eq_smul_of_semiconj (μ.prod μ) (.mk ⟨⟨fun (p, q) ↦
+    map_invariantMeasure_eq_smul_of_semiconj (μ.prod μ) (.mk ⟨⟨fun (p, q) ↦
     toAdele (2⁻¹ : E) • (toAdele (j⁻¹ : E) • q + p), fun z ↦ (⟨_, .add_star_self z⟩,
     ⟨_, .add_star_self (toAdele (j : E) • z)⟩), ?_, ?_⟩, ?_⟩) ?_ (volume_map_mul_mul_adele
     _ (star a))] <;> first | fun_prop | (repeat intro); simp [Subtype.ext_iff, sq, mul_mul_mul_comm

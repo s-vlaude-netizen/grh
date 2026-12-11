@@ -107,76 +107,81 @@ lemma IsPlaceOver.split_completely (H : decompGroup Γ A ≤ U) (u : FinPlace L)
 
 /-- For A lying over v and a character χ of Γ, the image of K_v^× under χ∘Art_v equals the image
 under χ of the decomposition group of A. -/
-lemma IsPlaceOver.range_abelianLift_artinAt : ((abelianLift χ).comp (artinAt Γ v)).range =
+lemma IsPlaceOver.range_abelianLift_reciprocityAt : ((abelianLift χ).comp (reciprocityAt Γ v)).range =
   (decompGroup Γ A).map (toHom χ) :=
-  le_antisymm (fun _ ⟨_, e⟩ ↦ e ▸ ⟨_, by simp, congr(abelianLift χ $((h.artinAt_eq_of_localArtin_eq
-  (Quot.out_eq _).symm).symm))⟩) (Set.forall_mem_image.2 (h.denseRange_localArtin.exists_mem_open
-  ((continuous_abelianLift _).1 {_} ⟨⟩) ⟨⟦⟨·, ·⟩⟧, rfl⟩ |>.imp (h.abelianLift_artinAt χ · ▸ ·)))
+  le_antisymm (fun _ ⟨_, e⟩ ↦ e ▸ ⟨_, by simp, congr(abelianLift χ $((h.reciprocityAt_eq_of_localReciprocity_eq
+  (Quot.out_eq _).symm).symm))⟩) (Set.forall_mem_image.2 (h.denseRange_localReciprocity.exists_mem_open
+  ((continuous_abelianLift _).1 {_} ⟨⟩) ⟨⟦⟨·, ·⟩⟧, rfl⟩ |>.imp (h.abelianLift_reciprocityAt χ · ▸ ·)))
 
-lemma IsPlaceOver.artinAt_trivial_iff_decompGroup_le : (∀ x, abelianLift χ (artinAt Γ v x) = 1) ↔
+lemma IsPlaceOver.reciprocityAt_trivial_iff_decompGroup_le : (∀ x, abelianLift χ (reciprocityAt Γ v x) = 1) ↔
   decompGroup Γ A ≤ ker χ := by
-  simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_artinAt, SetLike.ext'_iff]
+  simp [← Subgroup.map_eq_bot_iff, ← h.range_abelianLift_reciprocityAt, SetLike.ext'_iff]
 
-lemma IsPlaceOver.artinAt_units_trivial_iff_unramified :
-  (∀ x, Valued.v x.1 = 1 → abelianLift χ (artinAt Γ v x) = 1) ↔ inertiaGroup Γ A ≤ ker
-  χ := ⟨fun H g a ↦ (h.exists_localArtin_eq (inv_mem a) 0).elim fun x ⟨b, e⟩ ↦
-  (h.artinAt_eq_of_localArtin_eq e ▸ H x b :), fun H _ a ↦ (h.exists_inertia_eq_localArtin a).elim
-  fun _ e ↦ (h.artinAt_eq_of_localArtin_eq e.2).substr (by tauto)⟩
+lemma IsPlaceOver.reciprocityAt_units_trivial_iff_unramified :
+  (∀ x, Valued.v x.1 = 1 → abelianLift χ (reciprocityAt Γ v x) = 1) ↔ inertiaGroup Γ A ≤ ker
+  χ := ⟨fun H g a ↦ (h.exists_localReciprocity_eq (inv_mem a) 0).elim fun x ⟨b, e⟩ ↦
+  (h.reciprocityAt_eq_of_localReciprocity_eq e ▸ H x b :), fun H _ a ↦ (h.exists_inertia_eq_localReciprocity a).elim
+  fun _ e ↦ (h.reciprocityAt_eq_of_localReciprocity_eq e.2).substr (by
+                                                           tauto)⟩
 
 /-- Let A lie over v, χ be trivial on the inertia group of A and φ an arithmetic Frobenius at A.
 Then χ(Art_v x) = −ord_v(x)·χ(φ) for x ∈ K^×. -/
-lemma IsPlaceOver.abelianLift_artinAt_of_unramified (c : inertiaGroup Γ A ≤ ker χ) {φ} (hφ :
-  IsFrob A v.q φ) x : abelianLift χ (artinAt Γ v (ideleAt v (principalIdele x))) =
-  .ofAdd (-(-(v.valuation K x).log • χ.1 φ)) := (h.exists_localArtin_eq (inv_inv φ ▸ hφ) 1).elim
-  fun z F ↦ by simpa [h.artinAt_eq_of_localArtin_eq F.2, mul_inv_eq_one] using
-  ((h.artinAt_units_trivial_iff_unramified χ).2 c (_ * z ^ (_ : ℤ))
+lemma IsPlaceOver.abelianLift_reciprocityAt_of_unramified (c : inertiaGroup Γ A ≤ ker χ) {φ} (hφ :
+  IsFrob A v.q φ) x : abelianLift χ (reciprocityAt Γ v (ideleAt v (principalIdele x))) =
+  .ofAdd (-(-(v.valuation K x).log • χ.1 φ)) := (h.exists_localReciprocity_eq (inv_inv φ ▸ hφ) 1).elim
+  fun z F ↦ by simpa [h.reciprocityAt_eq_of_localReciprocity_eq F.2, mul_inv_eq_one] using
+  ((h.reciprocityAt_units_trivial_iff_unramified χ).2 c (_ * z ^ (_ : ℤ))
     (by simp_all [ideleAt, WithZero.exp_neg, -WithZero.inv_exp]))
 
 omit h
 
 open _root_.Set in
-lemma QZChar.eventually_artinAt_eq_one : ∀ᶠ a in nhds 1, a ∈ idelesUnitOff ∅ ∧ ∀ v,
-  abelianLift χ (artinAt Γ v (ideleAt v a)) = 1 := .mono (((isOpen_idelesUnitOff _).inter
+lemma QZChar.eventually_reciprocityAt_eq_one : ∀ᶠ a in nhds 1, a ∈ idelesUnitOff ∅ ∧ ∀ v,
+  abelianLift χ (reciprocityAt Γ v (ideleAt v a)) = 1 := .mono (((isOpen_idelesUnitOff _).inter
   (Finite.isOpen_biInter (finite_ramified (isOpen_ker χ)) fun v _ ↦ (continuous_iff_isOpen_ker.1
   (continuous_hom_locField_units _) χ).preimage_of_continuous)).mem_nhds (by simp)) fun a ⟨h, H⟩ ↦
-  ⟨h, fun v ↦ by_cases (fun n ↦ (v.isPlaceOver_placeOver.artinAt_units_trivial_iff_unramified χ).2
+  ⟨h, fun v ↦ by_cases (fun n ↦ (v.isPlaceOver_placeOver.reciprocityAt_units_trivial_iff_unramified χ).2
   (n _ v.isPlaceOver_placeOver) _ (mem_idelesUnitOff.1 h _ id)) (mem_iInter₂.1 H _)⟩
 
 /-- For every character χ of Γ and finite idele a, χ(Art a) is the finitely supported product
 over the finite places v of χ(Art_v a_v). -/
-@[local simp] lemma abelianLift_artinMap_eq_finprod : ∀ χ a, abelianLift χ (artinMap Γ a) = ∏ᶠ v,
-  abelianLift χ (artinAt Γ v (ideleAt
+@[local simp] lemma abelianLift_reciprocityMap_eq_finprod : ∀ χ a, abelianLift χ (reciprocityMap Γ a) = ∏ᶠ v,
+  abelianLift χ (reciprocityAt Γ v (ideleAt
   v a)) := have s χ a := (finite_ramified (isOpen_ker χ)).mp (.mono (finite_idele_val_ne_one a)
-    fun v e n ↦ ((FinPlace.isPlaceOver_placeOver v).artinAt_units_trivial_iff_unramified χ).2
+    fun v e n ↦ ((FinPlace.isPlaceOver_placeOver v).reciprocityAt_units_trivial_iff_unramified χ).2
     (n _ (FinPlace.isPlaceOver_placeOver v)) (ideleAt v a) e)
   Classical.epsilon_spec (exists_hom_abelianLift_eq (.mk' (fun a ↦ .mk' _ fun χ ξ ↦
     .symm ((finprod_mul_distrib _ (s ξ a.toMul)).symm.trans (finprod_congr
-    (by rcases artinAt _ · _; rfl)))) (by aesop (add simp (finprod_mul_distrib (s ..) (s ..))))))
+    (by rcases reciprocityAt _ · _; rfl)))) (by
+                                          aesop (add simp (finprod_mul_distrib (s ..) (s ..))))))
 
 /-- The global Artin map from the finite ideles of K to the abelianisation of Γ is continuous. -/
-@[fun_prop] lemma continuous_artinMap : Continuous (artinMap Γ) := continuous_iff_isOpen_ker.2
-  fun χ ↦ isOpen_of_mem_nhds _ ((nhds 1).3 (eventually_artinAt_eq_one χ) (by aesop_cat))
+@[fun_prop] lemma continuous_reciprocityMap : Continuous (reciprocityMap Γ) := continuous_iff_isOpen_ker.2
+  fun χ ↦ isOpen_of_mem_nhds _ ((nhds 1).3 (eventually_reciprocityAt_eq_one χ) (by
+                                                                             aesop_cat))
 
 /-- The global Artin map sends the idele with the single component x at v to the local Artin
 symbol Art_v x. -/
-@[simp] lemma artinMap_locIdele v x : artinMap Γ (locIdele v x) = artinAt Γ v x :=
+@[simp] lemma reciprocityMap_locIdele v x : reciprocityMap Γ (locIdele v x) = reciprocityAt Γ v x :=
   abelianization_ext (by simp_all [finprod_eq_single _ v])
 
 omit [MulSemiringAction Γ Ω] G
 
 /-- Norm compatibility: let j: Ω → Ω extend K → L, and g ∈ Gal(Ω/K), g' ∈ Gal(Ω/L) satisfy jg =
 g'j. If Art_L y is the class of g', then Art_K of the norm of y is the class of g. -/
-lemma artinMap_adeleNorm {L} [Field L] [EmbeddedNumberField L] [Algebra K L] [MulSemiringAction Γ Ω]
+lemma reciprocityMap_adeleNorm {L} [Field L] [EmbeddedNumberField L] [Algebra K L] [MulSemiringAction Γ Ω]
   [G : IsProGalois Γ K Ω] {Γ'} [Group Γ'] [TopologicalSpace Γ'] [MulSemiringAction Γ' Ω]
-  [IsProGalois Γ' L Ω] {y} {g : Γ} {g' : Γ'} (hy : artinMap Γ' y = g') (j : Ω →+* Ω := 1) (hj : ∀ x,
+  [IsProGalois Γ' L Ω] {y} {g : Γ} {g' : Γ'} (hy : reciprocityMap Γ' y = g') (j : Ω →+* Ω := 1) (hj : ∀ x,
   j (algebraMap K Ω x) = algebraMap L Ω (algebraMap K L x) := by simp) (h : ∀ z, j (g • z) =
-  g' • j z := by tauto) : artinMap Γ (y.map (adeleNorm K L)) = g := (exists_galois_restrict ..).elim
+  g' • j z := by tauto) : reciprocityMap Γ (y.map (adeleNorm K L)) = g := (exists_galois_restrict ..).elim
   fun φ hφ ↦ G.faithful.1 (j.injective <| h _ ▸ hφ _ ·) ▸ abelianization_ext fun χ ↦ .trans
   (mem_of_locIdele_mem (H := ((abelianLift χ).comp (.comp ..)).eqLocus ((abelianLift (comap φ
   _)).comp _)) (by apply isClosed_eq <;> simp <;> fun_prop) (FinPlace.isPlaceOver_placeOver · |>
-  fun h ↦ congr(id $(by simpa [adeleNorm_locIdele, h.artinAt_eq_of_localArtin_eq (Quotient.out_eq
-  _).symm] using! (congrArg _ (IsPlaceOver.artinAt_eq_of_localArtin_eq (by simp [hj ·,
-  val_comap_lt_one, ← h _]) ((h.localArtin_adeleNorm _ j hφ hj).1 (by simp)))))))) (congrArg _ hy)
+  fun h ↦ congr(id $(by simpa [adeleNorm_locIdele, h.reciprocityAt_eq_of_localReciprocity_eq (Quotient.out_eq
+  _).symm] using! (congrArg _ (IsPlaceOver.reciprocityAt_eq_of_localReciprocity_eq (by
+                                                                           simp [hj ·,
+  val_comap_lt_one, ← h _]) ((h.localReciprocity_adeleNorm _ j hφ hj).1 (by
+                                                                      simp)))))))) (congrArg _ hy)
 
 @[local simp] lemma map_adeleNorm_principalIdele {K L : Type} [Field K] [NumberField K] [Field L]
   [NumberField L] [Algebra K L] x : (principalIdele x).map (adeleNorm K L) =
@@ -193,24 +198,24 @@ variable {Γ K L : Type} [Group Γ] [TopologicalSpace Γ] [Field K] [NumberField
 
 /-- Let the continuous character χ : Γ → ℚ/ℤ cut out the finite extension L of K. If u ∈ K_v^×
 is a limit in K_v of norms from L to K, then χ vanishes on the local Artin symbol Art_v(u). -/
-lemma abelianLift_artinAt_of_mem_closure {v : FinPlace K} {u} (h : u.1 ∈ _root_.closure
+lemma abelianLift_reciprocityAt_of_mem_closure {v : FinPlace K} {u} (h : u.1 ∈ _root_.closure
     (.range (algebraMap K _ <| Algebra.norm K (S := L) ·)) := by exact adeleNorm_mem_closure) :
-  abelianLift χ (artinAt Γ v u) = 1 := Units.isOpenMap_val.preimage_closure_subset_closure_preimage
+  abelianLift χ (reciprocityAt Γ v u) = 1 := Units.isOpenMap_val.preimage_closure_subset_closure_preimage
   h _ ⟨⟨((continuous_abelianLift χ).comp (continuous_hom_locField_units _)).1 {1}ᶜ ⟨⟩⟩, fun w ⟨z,
   e⟩ ↦ (Units.ext e : ideleAt v (principalIdele (.map (Algebra.norm K) (.mk0 z (by simpa [·] using
-  e.symm)))) = w) ▸ v.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.2
+  e.symm)))) = w) ▸ v.isPlaceOver_placeOver.abelianLift_reciprocityAt_eq_one_iff.2
   (congrArg _ ((cyclicClass_eq_zero_iff_norm _).2 ⟨_, rfl⟩))⟩
 
-@[simp] lemma abelianLift_artinMap_adeleNorm y :
-  abelianLift χ (artinMap Γ (.map (adeleNorm K L) y)) = 1 := abelianLift_artinMap_eq_finprod χ _
-  ▸ finprod_eq_one_of_forall_eq_one fun _ ↦ abelianLift_artinAt_of_mem_closure
+@[simp] lemma abelianLift_reciprocityMap_adeleNorm y :
+  abelianLift χ (reciprocityMap Γ (.map (adeleNorm K L) y)) = 1 := abelianLift_reciprocityMap_eq_finprod χ _
+  ▸ finprod_eq_one_of_forall_eq_one fun _ ↦ abelianLift_reciprocityAt_of_mem_closure
 
 /-- Let L be the field cut out by the character χ, w a finite place of L above v. Every x in
 K_v^× with χ(Art_v x) trivial is the local norm of an element of L_w^×. -/
-lemma exists_localNorm_of_abelianLift_artinAt {w : FinPlace L} {x} (hx : abelianLift χ (artinAt Γ _
-  x) = 1) : ∃ y, localNorm K w y = x := w.isPlaceOver_placeOver.localArtin_adeleNorm (ker χ).subtype
+lemma exists_localNorm_of_abelianLift_reciprocityAt {w : FinPlace L} {x} (hx : abelianLift χ (reciprocityAt Γ _
+  x) = 1) : ∃ y, localNorm K w y = x := w.isPlaceOver_placeOver.localReciprocity_adeleNorm (ker χ).subtype
   (hj := IsScalarTower.algebraMap_apply K L Ω).2 (by aesop)
-  (w.isPlaceOver_placeOver.isPlaceOver_below.abelianLift_artinAt χ x ▸ hx)
+  (w.isPlaceOver_placeOver.isPlaceOver_below.abelianLift_reciprocityAt χ x ▸ hx)
 
 /-- Let f : E → G be a homomorphism to a commutative group, J, N subgroups of G with f(E)·J = G,
 and U = f⁻¹J. Then [G : f(E)(N ∩ J)] · [U : U ∩ f⁻¹N] = [J : J ∩ N]. -/
@@ -251,11 +256,11 @@ lemma albert_brauer_hasse_noether α (h : ∀ {A : ClosurePlace} {v : FinPlace K
       (w.comap _).3,
     Ideal.ramificationIdx'_eq_ramificationIdx] using (w.below K).valuation_liesOver L (K := K) w
   let t := MonoidHom.pi fun v : S ↦
-    ((abelianLift χ).comp (artinAt Γ v.1)).rangeRestrict.comp (ideleAt _)
-  have N y : t (.map (adeleNorm K L) y) = 1 := by ext; use abelianLift_artinAt_of_mem_closure
+    ((abelianLift χ).comp (reciprocityAt Γ v.1)).rangeRestrict.comp (ideleAt _)
+  have N y : t (.map (adeleNorm K L) y) = 1 := by ext; use abelianLift_reciprocityAt_of_mem_closure
   obtain ⟨⟨S, rfl⟩, ⟨_, eT⟩, ⟨_, eS⟩, C⟩ := F.exists_finset_coe, dirichlet_unit_theorem T,
     dirichlet_unit_theorem F, second_inequality L ((principalIdele.range ⊔ t.ker ⊓ idelesUnitOff
-    S).isOpen_of_mem_nhds ((eventually_artinAt_eq_one χ).mono fun _ h ↦ mem_sup_right
+    S).isOpen_of_mem_nhds ((eventually_reciprocityAt_eq_one χ).mono fun _ h ↦ mem_sup_right
     ⟨by ext; apply h.2, by simp_all⟩)) (fun _ _ ↦ mem_sup_left ⟨_, rfl⟩) fun y ↦ by
     refine mem_comap.1 ((comap_map_eq_self (g₂ ▸ sup_le ?_ ?_)).le ⟨_, ?_, apply_invFun_apply⟩) <;>
       simp +contextual [*, LE.le, mem_sup_left, mem_sup_right, v_adeleNorm_eq_one]
@@ -283,12 +288,12 @@ lemma albert_brauer_hasse_noether α (h : ∀ {A : ClosurePlace} {v : FinPlace K
     mul_assoc, ← Nat.card_coe_set_eq, card_preimage_eq_sum_card_image_eq fun _ _ ↦ T.subset (by
     aesop_cat), ← sum_attach, ← prod_pow, ← prod_pow_eq_pow_sum, univ_eq_attach, ← prod_mul_distrib,
     prod_eq_pow_card fun v _ ↦ ?_, card_attach]
-    rw [v.1.isPlaceOver_placeOver.range_abelianLift_artinAt, ← relIndex_ker,
+    rw [v.1.isPlaceOver_placeOver.range_abelianLift_reciprocityAt, ← relIndex_ker,
       ← v.1.isPlaceOver_placeOver.ncard_above_mul_relIndex (ker χ)] at *
     cases Nat.prime_mul_iff.1 l.1 <;> simp [*, L, Nat.Prime.pos, ← Set.coe_ofPred _]))).trans_le
     (relIndex_mul_index_sup G principalIdele_mem_idelesUnitOff ▸ mul_le_mul_right C.2.1 _)) l.1.pos
   exact (cyclicClass_eq_zero_iff_norm _).2 ((not_and_not_right.1 (E.not_gt <|
     @index_strictAnti _ _ _ _ · ⟨(by simp [relIndex, ·, l.1.one_lt, ne'] at key)⟩)
     (comap_mono (by simp [LE.le, ← map_adeleNorm_principalIdele, N])) (x := ⟨x, (m · · |>.2)⟩) (by
-    ext v; apply v.1.isPlaceOver_placeOver.abelianLift_artinAt_eq_one_iff.2
+    ext v; apply v.1.isPlaceOver_placeOver.abelianLift_reciprocityAt_eq_one_iff.2
       (h v.1.isPlaceOver_placeOver))).elim (⟨·, ·.2⟩))

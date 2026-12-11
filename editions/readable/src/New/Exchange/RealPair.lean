@@ -78,8 +78,9 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   have P x (h : σ (z ∘ x) ≠ 0) v : ∃ c, S ((z ∘ x) v) * x₀ * c = x v ∧ cᴴ * signMatrix t' * c =
     (x v)ᴴ * J * x v := have ⟨⟨_, e⟩, _⟩ := sσ (subset_closure h) v
     (Matrix.mul_assoc ..).symm.trans (congr($e * _).trans (mul_nonsing_inv_cancel_right _ _ (by
-    simp_all [z, gram_mul (x v), -conjTranspose_mul]))) ▸ ⟨_, rfl, by rw [gram_mul _ J,
-      U.gram_invariant, g₁]⟩
+    simp_all [z, pairingMatrix_mul (x v), -conjTranspose_mul]))) ▸ ⟨_, rfl, by
+                                                                      rw [pairingMatrix_mul _ J,
+      U.pairingMatrix_invariant, g₁]⟩
   have ⟨κ, Λ', r, e', l'⟩ := exists_rapid_with_realSlice D V' ((fun x ↦ σ (x₀ * x ·) * ‖∏ w,
     (x w).det ^ (j + M w)‖ ^ 2) ∘ cuL) (.mul (by fun_prop) (.norm_sq ℂ
     (by simp [det_apply]; fun_prop))) hv ((kσ.image_auto
@@ -105,11 +106,11 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
   refine ⟨_, _, e', stdExchange_of_periods _ D D₁ _ _ hn (fun h ↦ (rσ ⟨z ∘ (h⁻¹ · |>.1.1 * x₀),
     rfl⟩).1) ((Continuous.tendsto (by fun_prop) 1).eventually_ne (by simp_all [comp_def, z,
     eg.eq_of_nhds])) R r (fun 𝔠 h ↦ ?_) (.inl fun x e w ↦ (P (atRealPlace x) (e <|
-    (l (atRealPlace x)).trans <| by simp [τ, ·]) w).imp (by simp [↓← gram_map_real, J]))⟩
+    (l (atRealPlace x)).trans <| by simp [τ, ·]) w).imp (by simp [↓← pairingMatrix_map_real, J]))⟩
   lift μ to type_of% M using (𝔠.weight_pos · |>.le)
   generalize hy : z ∘ _ = y
   choose! c ec hc using hy ▸ P _
-  choose! u hu using (exists_U_coe_eq <| hc · · |>.trans (g₁ ▸ U.gram_invariant ..))
+  choose! u hu using (exists_U_coe_eq <| hc · · |>.trans (g₁ ▸ U.pairingMatrix_invariant ..))
   choose! q hq using fun o v ↦ (mem_range_sum (signMatrix_sum ..) (g := h v * k (y v) * U.sum
     (signMatrix_sum ..) (u v, 1)).2 isUnit).2 (by simpa [hu o, x₀, U.sum,
              ← fromCols_fromRows_eq_fromBlocks] using congr((h v).1.1 * $(ec o v)))
@@ -119,8 +120,8 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
     x by ext; simp [x, x₀, ↓mul_apply, Prod.fst_sum, U.sum, blockGL], show τ _ x = τ y x by
     by_cases! i : ∀ y, σ (w y x) = 0; simp [τ, i]; congr 1
     simp_rw [← hy, comp_def, z,
-      (by simpa only [w, U.gram_invariant] using sσ (subset_closure i.choose_spec) ·
-      |>.2.1), x, gram_mul (_ * _), U.gram_invariant (J := J), g₁, eg.eq_of_nhds]
+      (by simpa only [w, U.pairingMatrix_invariant] using sσ (subset_closure i.choose_spec) ·
+      |>.2.1), x, pairingMatrix_mul (_ * _), U.pairingMatrix_invariant (J := J), g₁, eg.eq_of_nhds]
     simp [-val_map_apply]]
   by_cases o : σ y = 0; simp [τ, o]
   simp +zetaDelta [𝔠.hasWeight.baseChange_apply_inf, ideleAbs_eq_prod_of_v_eq_one, ← conj_mul',

@@ -41,7 +41,7 @@ omit [Nonempty n] [V.IsStd] [WeilData E] in
 /-- Testing on eigenvectors. Let ρ(Γ) consist of operators at w, g = f(· − k) − i·f, W = ∑_γ
 g(c(γ))ρ(γ), b = B∘W. If r(x)z = s(x)Bz via ι for all nonzero z of a system x on which Γ
 acts by ψ∘c, ψ(k) ≠ i, then W·r = b·s. -/
-lemma BaseLevel.weightedSum_ext {j} {r s : D.heckeAlgebra Q.w} {Γ} [Group Γ] [Fintype Γ] {ρ :
+lemma BaseLevel.weightedSum_ext {j} {r s : D.doubleCosetAlgebra Q.w} {Γ} [Group Γ] [Fintype Γ] {ρ :
   Γ →* D.integralEnd Q.w} {c g b} k i (B : _ →ₗ[ℂ] _) (hρ : ∀ g, ρ g ∈ D.localOps Q j) (hb : ∀ y,
   b.1 y = B ((weightedSum ρ c g).1 y)) (f : ZMod (ℓ ^ ν) → ℂ) (h : ∀ x (ψ : AddChar _ ℂ) z,
   z.1 ∈ x.1.1 → (∀ g, (ρ g).1 z = ψ (c g).toAdd • z) → z.1 ≠ 0 → ψ k ≠ i → ιℓ.symm (r.1 x) • z.1 =
@@ -63,10 +63,10 @@ include hN
 /-- Let N_x(g) be a(g) times the Galois representation of x, for a character a with values in O.
 Each coefficient of the characteristic polynomial of N_x(g), as a function of the system x,
 lies in the Hecke algebra of level L. -/
-lemma BaseLevel.charpoly_mem_heckeAlgebra g i :
-  (N ·.1 g |>.1.charpoly.coeff i) ∈ D.heckeAlgebra L := by
+lemma BaseLevel.charpoly_mem_doubleCosetAlgebra g i :
+  (N ·.1 g |>.1.charpoly.coeff i) ∈ D.doubleCosetAlgebra L := by
   simp_rw [hN, charpoly_smul_coeff]
-  refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_heckeAlgebra.mem_of_tendsto
+  refine mul_mem (pow_mem (algebraMap_mem _ (a g)) _) (isClosed_doubleCosetAlgebra.mem_of_tendsto
     (tendsto_pi_nhds.2 (·.2.elim fun _ ⟨m, h⟩ ↦ (Isotypic.attached_galRep m.1
     h).tendsto_charpoly_coeff ..)) (Filter.mem_inf_of_left (eventually_mostFrobenii
     (D.eventually_isOffLevel (L := L)) fun w ⟨_, _, k, h⟩ ↦ ?_)))
@@ -79,10 +79,10 @@ lemma BaseLevel.charpoly_mem_heckeAlgebra g i :
 /-- The member x ↦ tr(P(N_x(h)) N_x(g)) of the Hecke algebra, where N_x is the Galois
 representation of the system x twisted by the O-valued character a. -/
 noncomputable def BaseLevel.traceElem (P : EllAdicIntegers[X]) (h g : Gal(Ω/E)) :
-  D.heckeAlgebra L := ⟨fun x ↦ (aeval (N x h).1 P *
+  D.doubleCosetAlgebra L := ⟨fun x ↦ (aeval (N x h).1 P *
   (N x g).1).trace, by simpa [aeval_eq_sum_range, Finset.sum_mul, Finset.sum_fn, neg_def, ←
-  Matrix.trace_eq_neg_charpoly_coeff] using (sum_mem fun k _ ↦ (heckeAlgebra L).smul_mem
-  (neg_mem (charpoly_mem_heckeAlgebra hN (h ^ k * g) (card n - 1))) (P.coeff k))⟩
+  Matrix.trace_eq_neg_charpoly_coeff] using (sum_mem fun k _ ↦ (doubleCosetAlgebra L).smul_mem
+  (neg_mem (charpoly_mem_doubleCosetAlgebra hN (h ^ k * g) (card n - 1))) (P.coeff k))⟩
 
 include hQ ha
 
@@ -104,8 +104,8 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
   intro ρ
   set θ := Q.frobData j
   obtain ⟨⟨ε, _, q, A, U⟩, ⟨_, _, l, W⟩, ϖ, vϖ, s⟩ :=
-    θ.isPlaceOver.exists_localArtin_eq_tameGenerator, hQ j,
-    θ.isPlaceOver.exists_localArtin_eq θ.isFrob 1
+    θ.isPlaceOver.exists_localReciprocity_eq_tameGenerator, hQ j,
+    θ.isPlaceOver.exists_localReciprocity_eq θ.isFrob 1
   let p := X * e - (Q.w j).q ^ t.pred • e
   choose K b lg d γ hK hu hγ bu using exists_line_stabilizer_log (card n) (Q.dvd_q_sub_one j) A
   let π := localFormRep V κ (Q.apart.2 j j); let ρ' := ρ.comp K.subtype; let G :=
@@ -150,7 +150,8 @@ lemma BaseLevel.exists_tie j {e t} (ht : t ≠ 0) T (H : ∀ x, x.1 ∈ D.Eigens
     simpa [G, p, e.map_comp] using (chain_lemma ⟨hF, by tauto⟩ hK (h.2 <| by simp [·]) i o vϖ).2 _
       (((isUnit _).map a).map _).ne_zero _ _ (succ_pred ht ▸ H ξ x.2 h.1 :) _ (k1 1 _)
   intro h g u
-  let P g : _ →+ D.heckeAlgebra Q.w := .mk' (traceElem hN · θ.frob g) (by simp [traceElem, add_mul,
+  let P g : _ →+ D.doubleCosetAlgebra Q.w := .mk' (traceElem hN · θ.frob g) (by
+                                                                          simp [traceElem, add_mul,
     add_def])
   let r := P (θ.isPlaceOver.tameGenerator * g) - P g
   rw [(congr(σ (heckeAction $(by ext; simp [r, P, traceElem, sub_mul]))) : u =
@@ -189,7 +190,7 @@ with an integral base form where p(b) ≠ 0.
 Deformed trace at one auxiliary level bounds the denominator. -/
 lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → PadicAlgCl ℓ) (p :
   EllAdicIntegers[X]) (𝓧 : Set (D.Eigensystem Q.w)) (π : 𝓧) e {t} (ht : t ≠ 0) (he :
-  ∀ j (x : D.Eigensystem Q.w), x.1 ∈ D.Eigensystem ![] → aeval (b x) p ≠ 0 → (∀ u : D.heckeAlgebra
+  ∀ j (x : D.Eigensystem Q.w), x.1 ∈ D.Eigensystem ![] → aeval (b x) p ≠ 0 → (∀ u : D.doubleCosetAlgebra
   Q.w, u.1 x = 0 → ‖u.1 π‖ < 1) → HasRootString (x.1.heckePolyAt (Q.w j)) ((e j).map (algebraMap
   EllAdicIntegers ℂ)) (Q.w j).q (algebraMap EllAdicIntegers ℂ (a (Q.frobData j).frob))⁻¹ t) (hν :
   (2 * (card n)! : ℕ) * (p.coeff 0 * c ^ 2) ^ (card J + 1) ∣ ℓ ^ ν) {m γ} (rib : ∀ S 𝒥,
@@ -199,18 +200,18 @@ lemma BaseLevel.exists_diagOp_mem_ellIntegralForms (b : D.Eigensystem Q.w → Pa
   γ ∧ ∀ l ∈ D.formsOfLevel ![], ∀ d : ℕ, d • l ∈ ellIntegralForms → ∀ y ∈ D.formsOfLevel ![],
   (∀ s, (∀ x ∈ 𝓧, s x = 0) → diagOp s y = 0) → (∀ s, (∀ x, aeval (b x) p = 0 → s x = 0) →
   diagOp s l = diagOp s y) → d • c • diagOp s y ∈ ellIntegralForms := by
-  choose u u₀ u₁ using @Subtype.prop _ (∃ u : heckeAlgebra _, u.1 · = 0 ∧ 1 ≤ ‖u.1 π.1‖)
+  choose u u₀ u₁ using @Subtype.prop _ (∃ u : doubleCosetAlgebra _, u.1 · = 0 ∧ 1 ≤ ‖u.1 π.1‖)
   set k := _ + 1; let ψ := AlgHom.pi fun x : Eigensystem _ ↦ MvPolynomial.mapAlgHom (σ := J)
-    ((evalAlgHom _ _ x).comp (D.heckeAlgebra Q.w).val)
+    ((evalAlgHom _ _ x).comp (D.doubleCosetAlgebra Q.w).val)
   obtain ⟨_, ⟨⟨β, hβ⟩, ⟨_, f, rfl⟩, ⟨F, hI, hf⟩, h₅, rfl⟩, hP⟩ := rib ψ.range ⟨(span _ {z :
-    MvPolynomial J (D.heckeAlgebra Q.w) | ∃ g, z = ℓ ^ ν • .C (traceElem hN 1 1 g) ∨ ∃ j, z =
+    MvPolynomial J (D.doubleCosetAlgebra Q.w) | ∃ g, z = ℓ ^ ν • .C (traceElem hN 1 1 g) ∨ ∃ j, z =
     .C (traceElem hN (X - 1) (Q.frobData j).isPlaceOver.tameGenerator g) - .X j * .C
     (traceElem hN ((X - 1) * e j) (Q.frobData j).frob g)}).1.map ψ, by
     rintro ⟨_, a, rfl⟩ _ ⟨b, h, rfl⟩; use a * b, smul_mem _ a h, map_mul ..⟩ (by refine ⟨(⟨.X ·,
-    ?_⟩), (⟨.C ⟨_, charpoly_mem_heckeAlgebra hN · ·⟩, ?_⟩), fun g ↦
+    ?_⟩), (⟨.C ⟨_, charpoly_mem_doubleCosetAlgebra hN · ·⟩, ?_⟩), fun g ↦
     ⟨⟨_, subset_span ⟨g, .inl rfl⟩, ?_⟩, (⟨_, subset_span ⟨g, .inr ⟨·, rfl⟩⟩, ?_⟩)⟩⟩ <;> simp [ψ,
     traceElem, map_pow, Algebra.smul_def, funext_iff])
-  lift b to D.heckeAlgebra Q.w using (funext
+  lift b to D.doubleCosetAlgebra Q.w using (funext
     (by simpa [ψ] using congr($hβ · |>.constantCoeff))).subst β.constantCoeff.2
   obtain rfl : F = .C b * f := by ext; simpa [ψ, mul_comm (f.map _)] using! congr(($hf _).coeff _)
   set o : J →₀ ℕ := Finset.sum ..

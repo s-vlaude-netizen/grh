@@ -26,7 +26,7 @@ lemma isTameType_of_roots {N r K M} (b : card M ≤ N) (k : ∀ y ∈ M, ∃ a �
     choose f hf hx using k y c
     obtain ⟨a, rfl : wittToQpBar _ = _⟩ := exists_flatFq_root (f := f.toPNat hf.1) _ _ fun _ ↦ hx
     grw [algHom_eq _ wittToQpBar_injective, natDegree_le,
-      KummerChart.JumpLattice.finrank_wittFq]; use monic (.of_finite ..), hf.2
+      RootTowerChart.JumpLattice.finrank_wittFq]; use monic (.of_finite ..), hf.2
   ⟨h _ (k · · |>.elim fun a h ↦ by rw [(Finset.dvd_lcm (mem_Icc.2 h.1)).choose_spec]; simp [pow_mul,
     h]), _, monic_multiset_prod_of_monic _ _ (H · · |>.1), by grw [natDegree_multiset_prod_le,
     sum_le_card_nsmul, ← b] <;> aesop, h _ (by aesop (add simp map_multiset_prod))⟩

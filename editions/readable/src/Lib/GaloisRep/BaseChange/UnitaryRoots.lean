@@ -44,10 +44,11 @@ lemma IsStep.exists_selfAdjoint_of_norm [NumberField E] [IsCMField E] [Algebra E
     prod_range] using! hN)))).imp ((@exists_eq_principalIdele_mul_norm K _ {}).1 (t :=
     principalIdele · * u.map _) · 1 (by simp)), exists_char_of_isCyclic (isCyclic_of_prime_card
     (card_aut_eq_finrank E E')), exists_char_of_isCyclic ‹_›
-  obtain ⟨c, s, -, ⟨⟩⟩ := (char_artinMap_eq_one_iff ψ w).1 ((artinMap _ w).exists_rep.elim
+  obtain ⟨c, s, -, ⟨⟩⟩ := (char_reciprocityMap_eq_one_iff ψ w).1 ((reciprocityMap _ w).exists_rep.elim
     fun f r ↦ r ▸ eq_fixingSubgroup_of_isProGalois (J := j).1.ge fun ⟨_, _, rfl⟩ ↦ hL.ge.trans
     (AlgHom.adjoin_le_equalizer ⟨f.toRingHom.comp _, (eq_fixingSubgroup_of_isProGalois (J := i).1.le
-    (artinMap_adeleNorm (g := f.restrictScalars E) r.symm 1 (by tauto) ▸ (char_artinMap_eq_one_iff
+    (reciprocityMap_adeleNorm (g := f.restrictScalars E) r.symm 1 (by
+                                                                tauto) ▸ (char_reciprocityMap_eq_one_iff
     ..).2 (by simpa [← (((adeleNorm E K).comp (adeleNorm K L)).ext adeleNorm_adeleNorm),
     isTotallyPositive_of_isTotallyComplex, ← hμ.apply_norm_eq_one_iff, hμ.apply_principal,
     map_adeleNorm_principalIdele, units_map_adeleNorm_star, eq_inv_mul_of_mul_eq e] using
@@ -108,13 +109,14 @@ lemma U.hasse_principle_coboundary [IsCMField E']
     exists_gl_map_eq_of_fixed (RingHom.injective _) (galois_descent_prime hσ) (g :=
     star g * 1 * g) (by ext1; simpa [star, conjTranspose_map _ (map_star_CM _),
     ← inv_val_eq_conjTranspose, mul_assoc, -RingHom.coe_coe] using congr($hgᴴ * $hg))
-  choose l hl using Space.landherr ⟨J, _, gram_mkAdelicGL (fun w ↦ gram_inv_of_gram_eq (x :=
+  choose l hl using Space.landherr ⟨J, _, pairingMatrix_mkAdelicGL (fun w ↦ pairingMatrix_inv_of_pairingMatrix_eq (x :=
     g.map _) (by simpa [entrywise] using congr($hJ.symm.1.map (ComplexEmbedding.lift _ (Φ w)))))
-    (gram_inv_of_gram_eq (Matrix.map_injective (adeleMap_injective (algebraMap _ E'))
-    (by simpa [← hy, ↓map_conjTranspose_mul_mul, adeleMap_star] using (gram_mul_of_gram_eq u⁻¹.2
+    (pairingMatrix_inv_of_pairingMatrix_eq (Matrix.map_injective (adeleMap_injective (algebraMap _ E'))
+    (by simpa [← hy, ↓map_conjTranspose_mul_mul, adeleMap_star] using (pairingMatrix_mul_of_pairingMatrix_eq u⁻¹.2
     (y := g.map a) (by simpa [entrywise, a] using congr($hJ.symm.1.map a))))))⟩ (stdSpace E n)
   use ⟨g * l.map (algebraMap ..),
-    gram_mul_of_gram_eq congr($hJ.symm) (by simp [← map_conjTranspose_mul_mul, map_star_CM,
+    pairingMatrix_mul_of_pairingMatrix_eq congr($hJ.symm) (by
+                                            simp [← map_conjTranspose_mul_mul, map_star_CM,
     hl])⟩, eq_inv_mul_of_mul_eq (by ext; simp_all [map, ← mul_assoc, comp_def])
 
 omit hσ

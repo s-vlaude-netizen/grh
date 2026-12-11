@@ -9,39 +9,40 @@ noncomputable section
 
 namespace Lift
 
-open KummerChart Topology crysCocycles FrobGroup Submodule IsLocallyConstant Finset
-variable {p} [ThePrime p] [Γ : GroupOverGp p] [k : KummerChart Γ] {O}
+open RootTowerChart Topology crysCocycles FrobGroup Submodule IsLocallyConstant Finset
+variable {p} [ThePrime p] [Γ : GroupOverGp p] [k : RootTowerChart Γ] {O}
 
-/-- One side of a pairing: a lattice datum Y (`Lift.KummerChart.JumpLattice`) with 0 in every jump
+/-- One side of a pairing: a lattice datum Y (`Lift.RootTowerChart.JumpLattice`) with 0 in every jump
 set U_i, a lattice C, and an O-linear map α: C → Z_f(Y), the crystalline cocycles. -/
-structure KummerChart.PairingSide (O : Coeffs) extends kerLattice :
+structure RootTowerChart.PairingSide (O : Coeffs) extends kerLattice :
   JumpLattice O where (C : GalLattice O Γ) (α : C →ₗ[O] crysCocycles ρ) zero_mem i : 0 ∈ U i
 
 variable {k} (S S' : PairingSide O)
 
 /-- For a side S, the lattice datum formed by the extension of the trivial lattice C by Y given
 by the cocycles of S, with ζ and the jump sets of S. -/
-abbrev KummerChart.PairingSide.extLattice := JumpLattice.mk ⟨_,
+abbrev RootTowerChart.PairingSide.extLattice := JumpLattice.mk ⟨_,
   extensionRep S.α⟩ S.U _ ⟨isAdmissible_extensionRep _ S.inClass.1, fun _ _ n ↦ by
   simpa [or_iff_not_imp_left] using S.inClass.2.1 _ _ ∘ ne_bot_of_le_ne_bot n ∘ jump_extension_le
     _, nofun⟩ (insert_subset (S.zero_mem _) <| S.embJumps_subset ·)
 
 /-- For a side S, the lattice datum formed by C with trivial action of Γ, with ζ and jump set
 {0} at every letter. -/
-abbrev KummerChart.PairingSide.trivLattice : JumpLattice O :=
+abbrev RootTowerChart.PairingSide.trivLattice : JumpLattice O :=
   ⟨⟨S.C, 1⟩, fun _ ↦ {0}, _, .of_cyclotomic_pow 0, by simp⟩
 
 /-- The projection from the extension of C by Y onto the trivial lattice C, as an equivariant
 map of lattice data. -/
-abbrev KummerChart.PairingSide.projTriv : S.extLattice.Hom S.trivLattice := ⟨.snd .., by tauto⟩
+abbrev RootTowerChart.PairingSide.projTriv : S.extLattice.Hom S.trivLattice := ⟨.snd .., by
+                                                                                         tauto⟩
 
 /-- For a side S with extension Ỹ = Y ⊕ C, the W(C^♭)-linear map W(C^♭) ⊗ Ỹ → W(C^♭) ⊗ Y induced
 by the projection to the first summand. -/
-abbrev KummerChart.PairingSide.wittFst := S.extLattice.wittMap S.kerLattice (.fst ..)
+abbrev RootTowerChart.PairingSide.wittFst := S.extLattice.wittMap S.kerLattice (.fst ..)
 
 /-- For two sides S, S', the lattice datum Y ⊗_O Y' with the element ζ and, at each letter i,
 the sumset U(i) + U'(i) of their integer sets. -/
-abbrev KummerChart.PairingSide.tensorLattice := JumpLattice.mk _ (fun i ↦ (S.U i).image₂ (· + ·)
+abbrev RootTowerChart.PairingSide.tensorLattice := JumpLattice.mk _ (fun i ↦ (S.U i).image₂ (· + ·)
   (S'.U i)) _ (S.inClass.tensor S'.inClass) (by grw [S.embJumps_subset ·, S'.embJumps_subset ‹_›])
 
 variable {S S' e} (P : Pairing S.toGalLattice S'.toGalLattice) (n : FrobGroup Γ)
@@ -88,12 +89,12 @@ lemma Pairing.ScaledCupBounds.of_isSafe {e₁ e₂ e₃ c c'} x w x' (he : e₁ 
   P.ScaledCupBounds e c c' := by
   intro _ hj; let B y := p ^ e₃ • P.wittPairing (S.wittFst y)
   have V {T : PairingSide O} {c} h := eventually_eq_pow_smul T.inClass.isPotCrys (c := c) h P.m
-  obtain ⟨⟨z, h₀, C⟩, ⟨r, o⟩, u, _, Z, X, _⟩ := TateTwist.smallPart_spec (V <|
+  obtain ⟨⟨z, h₀, C⟩, ⟨r, o⟩, u, _, Z, X, _⟩ := CyclotomicTwist.smallPart_spec (V <|
     coboundary_mem ·) (B x), pow_dvd_pow p he, nearOne_le, isLocalGalois_localFieldOf hj,
     apply_mul (S.α c).2, apply_mul (S'.α c').2, @smul_comm.{0,0,0} (FrobGroup Γ)
   choose y hd using (z (B w (S'.wittFst (φ • x' - x')))).2.1
   have N := (V (S'.α c').2).and ((V (S.α c).2).and
-    ((C (S'.wittFst x')).and ((TateTwist.smallPart_spec (Quot.ind fun c ↦
+    ((C (S'.wittFst x')).and ((CyclotomicTwist.smallPart_spec (Quot.ind fun c ↦
     (eventually_eq_pow_smul (isAdmissible_of_cyclotomicGp_zpow 1 (ρ := charRep ..) (by simp; tauto))
     (coboundary_mem c) _).mono fun _ ⟨w, h⟩ ↦ ⟨w, congr($h)⟩) .id).2.2 y)))
   rw [nearOne_eq_nhds_one hj] at *

@@ -56,7 +56,7 @@ lemma isIntMatrix_scaleAt_sub_one {κ} [Fintype κ] (p : (𝔸f E)ˣ) o (hp : �
 
 lemma inclHFin_mem_latStabilizer : S.inclHFin k ∈ S.latStabilizer ↔ ↑k ∈ congruenceGL
   (Ô E ∙ ↑S.piBar) fun () ↦ 𝔰.k₀ := .trans ⟨(·.isIntMatrix.sub .one), by simp_all [latStabilizer,
-  ← unitaryLevel_one, S.isUnimodular_latMiddle.splitGram.mem_unitaryLevel, -IsIntMatrix]⟩
+  ← unitaryLevel_one, S.isUnimodular_latMiddle.splitPairingMatrix.mem_unitaryLevel, -IsIntMatrix]⟩
   ((S.forall_inclHFin_sub_one_iff _ (by simp)).trans ⟨fun h ↦
   (S.isIntMatrix_middleBaseChange_mul.2.1 (by
     simpa +contextual [Matrix.mul_assoc, ← star_mul, -Matrix.diagonal, -IsIntMatrix] using

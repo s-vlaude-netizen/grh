@@ -60,7 +60,7 @@ lemma detPeriod_insert {𝔪' : Modulus E} [h : α.HasWeight (-c ·) ψ] (hψ : 
     (𝔪.charOfTamePart ψ ·.det) P) (by grind [modDatum, projOn_integrated, projOn_name_vacElem])
     _).1.trans (c := modDatum _ _ _ (𝔪'.charOfTamePart ψ ·.det) P) (by
     simp [modDatum, integrated_name]
-    erw [inv_mul_cancel₀ (by simp [AutChar.frobValue, HeckeChar.atUnif]),
+    erw [inv_mul_cancel₀ (by simp [AutChar.frobValue, IdeleClassChar.atUnif]),
       ← name_union (S := {v}) _ d (by simpa)
       (hΨ := Set.range_const (ι := Unit) ▸ isSchwartzBruhat_residueDatum _ (by simpa)), l, l]
     simp +unfoldPartialApp [residueDatum, hS, Pi.mul_def, ← ite_and, finprod_eq_prod_of_fintype,
@@ -86,13 +86,13 @@ variable {E n : Type} [Field E] [CMType E] [Fintype n] {κ} {e :
 /-- All values φ(g) are integral for Weyl's lattice at g at every p-adic embedding, and all
 their conjugates under Aut(ℂ) have squared norm at most B. -/
 def IsShort B (φ : AlgForm n κ e) := (∀ p [Fact p.Prime] [PadicPlace p], GaugeLe 1 1 φ) ∧
-  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ φ.1 g) ≤ B
+  ∀ (σ : ℂ ≃+* ℂ) g, highestWeightRepNormSq (σ ∘ φ.1 g) ≤ B
 
 lemma IsShort.sub_translate {B k} {φ : AlgForm n κ e} (h : IsShort B φ) (hk : k ∈ Kf ..) : IsShort
   (4 * B) (φ - algFormRep _ _ k φ) := ⟨fun p _ _ ↦ ((integralFormsAt ⊤ 1).sub_mem ⟨⟨⟩, h.1 p⟩
-  ⟨⟨⟩, fun g ↦ by simpa [weylGauge_mul, Kf_le_localLevel hk] using h.1 p (g * k)⟩).2, fun σ g ↦ by
-  have := weylNormSq_nonneg (σ ∘ (φ.1 g + φ.1 (g * k)))
-  simp [weylNormSq, mulVec_sub] at *
+  ⟨⟨⟩, fun g ↦ by simpa [highestWeightRepGauge_mul, Kf_le_localLevel hk] using h.1 p (g * k)⟩).2, fun σ g ↦ by
+  have := highestWeightRepNormSq_nonneg (σ ∘ (φ.1 g + φ.1 (g * k)))
+  simp [highestWeightRepNormSq, mulVec_sub] at *
   linarith! [h.2 σ g, h.2 σ (g * k)]⟩
 
 open Norms.L2Operator in
@@ -106,22 +106,23 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
   ⊤ := top_unique fun φ _ ↦ (freeLevelEquiv _ _ 1 free).3 φ ▸ sum_mem fun c _ ↦ by
   choose Y b hZ using exists_short_basis_stdSpace (n := n) h
   let A {R} [NormedField R] (f : ℂ →+* R) := (∏ τ, ((Y (c.out ^ e τ)).map
-    (weightEmbedding f τ)).det) • weylRep κ 0 ((Y c.out).map <| weightEmbedding f ·)
+    (weightEmbedding f τ)).det) • highestWeightRep κ 0 ((Y c.out).map <| weightEmbedding f ·)
   use (ker_mkQ _).le ((A (.id _)).mulVecLin.range_le_ker_iff (g := mkQ _ ∘ₗ deltaForm ..).2
-    (PolyRep.ext_weylEval 0 (fun y o _ ↦ (ker_mkQ _).ge (subset_span ?_))
+    (PolyRep.ext_highestWeightRepEval 0 (fun y o _ ↦ (ker_mkQ _).ge (subset_span ?_))
     ((Set.Ioi_infinite 0).preimage (⟨_, Complex.isPrimitiveRoot_exp · ·.ne' |>.eq_orderOf.symm⟩)))
     (mulVec_surjective_iff_isUnit.2 (((Group.isUnit _).map _).smul _) _))
-  have m {R} [NormedField R] (f : ℂ →+* R) : f ∘ (A (.id _) *ᵥ weylEval n κ y) =
-    A f *ᵥ weylEval n κ (f ∘ y)
-    ∧ ∀ x, ‖f _‖ ≤ 1 := ⟨by simp [funext_iff, A, Units.smul_def, f.map_det, weylRep_map, weylEval,
+  have m {R} [NormedField R] (f : ℂ →+* R) : f ∘ (A (.id _) *ᵥ highestWeightRepEval n κ y) =
+    A f *ᵥ highestWeightRepEval n κ (f ∘ y)
+    ∧ ∀ x, ‖f _‖ ≤ 1 := ⟨by simp [funext_iff, A, Units.smul_def, f.map_det, highestWeightRep_map, highestWeightRepEval,
     mulVec_apply_eq_sum, map_eval], fun x ↦ (f.isOfFinOrder (by simpa using o x)).norm_eq_one.le⟩
   use fun p _ _ g ↦ ?_, fun σ g ↦ ?_
-  grw [mul_one, weylGauge_deltaForm_le (by simp)]; erw [weylGauge, (m _).1]; simp [weylRep,
+  grw [mul_one, highestWeightRepGauge_deltaForm_le (by
+                                           simp)]; erw [highestWeightRepGauge, (m _).1]; simp [highestWeightRep,
     Units.smul_def, A,
     -map_inv, norm_smul, ← mul_assoc, ← prod_mul_distrib, ← map_zpow, -coe_units_zpow]
   grw [Finset.prod_le_one₀ (by bound) fun τ ↦ ?_, norm_schur_mulVec_le .refl fun τ ↦ by
     simpa [mul_apply] using (norm_adeleExtension_le_one (weightEmbedding ιₚ τ) <| b c.out · ·)]
-  simpa [pi_norm_le_iff_of_nonneg, weylEval, ← map_nablaBasis (Int.castRingHom ℂ_[p]),
+  simpa [pi_norm_le_iff_of_nonneg, highestWeightRepEval, ← map_nablaBasis (Int.castRingHom ℂ_[p]),
     -map_nablaBasis] using! fun _ ↦ eval₂_mem (s := NormedField.valuation.integer) (by simp) (m _).2
   simpa [mul_comm, ↓RingHom.map_det, Function.comp_def, -coe_units_zpow] using!
     norm_adeleExtension_le_one (weightEmbedding ιₚ τ) (b _).det_mem
@@ -129,11 +130,13 @@ lemma span_isShort_eq_top [Nonempty n] (free : ∀ g, classAut stdRatPoints K g 
   have r : Fintype.card n ≤ R :=
     Nat.mono_cast (Nat.le_of_dvd Fin.pos' (by simp [sq, Dvd.dvd.mul_left]))
   have : 1 ≤ R := Nat.one_le_cast.2 Fin.pos'
-  choose ρ hρ H using weylNormSq_schur_le (κ := κ) .refl (PolyRep.squarePart (PolyRep.rowPos n) _)
-  grw [weylNormSq_deltaForm_le (by simp)]; erw [free, (m σ.toRingHom).1, smul_mulVec,
-    weylNormSq_smul]; simp [weylRep]
-  grw [schur_mulVec_weylEval_of_detExp_zero .refl (by simp), ← PolyRep.schur_squarePart_mulVec, H,
-    PolyRep.weylNormSq_weylEval_permArray, ← hB, ← hM]
+  choose ρ hρ H using highestWeightRepNormSq_schur_le (κ := κ) .refl (PolyRep.squarePart (PolyRep.rowPos n) _)
+  grw [highestWeightRepNormSq_deltaForm_le (by
+                                   simp)]; erw [free, (m σ.toRingHom).1, smul_mulVec,
+    highestWeightRepNormSq_smul]; simp [highestWeightRep]
+  grw [schur_mulVec_highestWeightRepEval_of_detExp_zero .refl (by
+                                                      simp), ← PolyRep.schur_squarePart_mulVec, H,
+    PolyRep.highestWeightRepNormSq_highestWeightRepEval_permArray, ← hB, ← hM]
   simp [pow_add, ← FitsRanks.refl.sum_diagramWeight_eq_boxes, ← prod_pow_eq_pow_sum, pow_mul,
     ← prod_pow, prod_prod_type, prod_range]
   erw [← prod_const]; gcongr
@@ -316,9 +319,10 @@ lemma IsGoodDatum.gaugeLe_chain (H : IsGoodDatum ϑ Ψ) (hQ : p.Coprime ϑ.level
   GaugeLe (d 0) 1 φ.1) : GaugeLe (d _) (p ^ ∑ j ∈ .range D.m,
   r j) (chainComb ϑ Ψ (fun x j ↦ t j (translateDatum x j)) D.m φ) := (exists_chain_eq_sum
   (by simpa +contextual [*] using H.joint_invariant · · <| · ∘ₗ TensorChain.map ..)
-  (fun j g ↦ weylGauge _ (D.lastEntry j) (g * d j)) (by simp) h hφ · |>.rec fun _ b ↦ b.2 ▸ by
-    repeat grw [weylGauge_sum_le]; bound; intros
-    grw [weylGauge_smul, b.1, ← one_nsmul (Ψ _), nsmul_eq_mul, H.integral _ _ hQ] <;>
+  (fun j g ↦ highestWeightRepGauge _ (D.lastEntry j) (g * d j)) (by
+                                                        simp) h hφ · |>.rec fun _ b ↦ b.2 ▸ by
+    repeat grw [highestWeightRepGauge_sum_le]; bound; intros
+    grw [highestWeightRepGauge_smul, b.1, ← one_nsmul (Ψ _), nsmul_eq_mul, H.integral _ _ hQ] <;>
       simp [Real.rpow_nonneg, Real.rpow_sum_of_pos, NeZero.pos, *])
 
 lemma norm_star_piG_le_one :

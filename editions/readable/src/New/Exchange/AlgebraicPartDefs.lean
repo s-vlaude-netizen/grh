@@ -80,7 +80,7 @@ lemma LevelPlaces.LevelForm.inner_eq_petersson {s} (V : Space E n s) {κ e l} [i
   (WeylIndex n κ) * V.petersson (ofAlgForm l s φ.1) (ofAlgForm l s φ'.1) := by
   erw [petersson,
     integral_mul_eq_classIntegral h (Kf ..) (isForm_ofAlgForm h _).conj.1 _ (star_ofAlgForm i.1)]
-  simp [mul_assoc, -Fintype.card_pi, gramForm_apply, ← toLinearMap₂'_apply']; rfl'
+  simp [mul_assoc, -Fintype.card_pi, pairingMatrixForm_apply, ← toLinearMap₂'_apply']; rfl'
 /-- For a non-empty index set n, an embedding of the one-point set into n, chosen once: a choice
 of one basis index. -/
 def chosenIndexEmb [h : Nonempty n] : Unit ↪ n := (h.map .punit).some
@@ -108,7 +108,7 @@ finite points (g, h) of U(1) × U(n). -/
 def LValueData.kernelValue c f g h :=
   schurJet X.auxPair.κ (jetSeries _ c (X.auxPair.pairThetaKernel.ω ((1, g), 1, h) f)) *ᵥ 1
 
-attribute [local simp] Kernel.ω_ω LValueData.kernelValue AuxPair.κ detPow mixedWeight weylRep
+attribute [local simp] Kernel.ω_ω LValueData.kernelValue AuxPair.κ detPow mixedWeight highestWeightRep
   rep_apply_apply
 
 omit [WeilData E] in
@@ -162,21 +162,21 @@ the auxiliary pair data of X attach to η by renaming each variable c to the var
 (c.1, c.2.1) and column 0. -/
 lemma LValueData.toPoly_eq_rename_harmonicPoly η : toPoly _ _ η =
   rename (fun c ↦ (⟨c.1, c.2.1⟩, 0)) (X.auxPair.harmonicPoly η) :=
-  congr($(ext_schur_weylEval (rowPos _) (L' := (rename _).toLinearMap ∘ₗ _) fun g ↦ by
+  congr($(ext_schur_highestWeightRepEval (rowPos _) (L' := (rename _).toLinearMap ∘ₗ _) fun g ↦ by
   have := (mixedCartan n X.auxPair.colsPlus 0).intertwines g
   simp_all [harmonicPoly, -mulVec_mulVec, MixedCartanEmbedding.top, letterPoly,
-    weylKernel, ↓rowSubst_highestPoly, rowSubst, fockLetters, X.one_lt_card]) η)
+    highestWeightRepKernel, ↓rowSubst_highestPoly, rowSubst, fockLetters, X.one_lt_card]) η)
 lemma LValueData.harmonicPoly_eq_schurCoeffPoly η : X.auxPair.harmonicPoly η =
-  schurCoeffPoly (η ᵥ* weylGramOver) 1 := funext fun z ↦ by
+  schurCoeffPoly (η ᵥ* highestWeightRepPairingMatrixOver) 1 := funext fun z ↦ by
   simpa +contextual [eval_schurCoeffPoly X.isLiftWeight, eval_rename, show minor (h := 1) ℂ _ =
-    _ from det_unique _, weylEval, entrywise, nablaBasis_eq_one, weylGram_isSymm.apply,
-    ← mulVec_transpose] using! (schur_mulVec_weylEval X.isLiftWeight.1 (z ⟨·, ·, ·⟩) 1 ▸
+    _ from det_unique _, highestWeightRepEval, entrywise, nablaBasis_eq_one, highestWeightRepPairingMatrix_isSymm.apply,
+    ← mulVec_transpose] using! (schur_mulVec_highestWeightRepEval X.isLiftWeight.1 (z ⟨·, ·, ·⟩) 1 ▸
     X.toPoly_eq_rename_harmonicPoly η ▸ eval_toPoly .. :).trans (dotProduct_comm ..)
 end
 lemma LValueData.theta_pairWeil_fockDatum η y g h :
-  θ _ (X.auxPair.pairThetaKernel.ω ((x, g), y, h) (X.auxPair.fockDatum η)) = gramForm (star η)
+  θ _ (X.auxPair.pairThetaKernel.ω ((x, g), y, h) (X.auxPair.fockDatum η)) = pairingMatrixForm (star η)
   (conjWeylRep _ X.auxPair.detExp y⁻¹ (X.kernelForm g h)) := by
-  erw [pairWeil_integrated_all, gramForm_apply, mulVec_mulVec, dotProduct_mulVec,
+  erw [pairWeil_integrated_all, pairingMatrixForm_apply, mulVec_mulVec, dotProduct_mulVec,
     dotProduct_schurJet_mulVec]
   simp [harmonicPoly_eq_schurCoeffPoly, realPairWeil_schurCoeffPoly X.isLiftWeight]
 
@@ -194,7 +194,7 @@ lemma LValueData.kernelForm_of_jetDeg_eq_zero g h (k : X.jetDeg = 0) i : X.kerne
 
 lemma LValueData.theta_eq_inner_kernelForm y g' : X.auxPair.θ y (x, g') =
   inner ℂ (X.kernelForm g') y := by simp [inner, innerAt_eq_stdClassSum,
-  AuxPair.θ, conjKernel, pairTheta, X.theta_pairWeil_fockDatum, conj_gramForm]
+  AuxPair.θ, conjKernel, pairTheta, X.theta_pairWeil_fockDatum, conj_pairingMatrixForm]
 /-- Adjointness: for a form Ξ' and a finite point z of U(I₁), the inner product of
 `LValueData.trivialLift` with Ξ' is the class sum over U(I₁), at principal level at the places of M,
 of u ↦ (θΞ')(1, uz), θ the descent `AuxPair.θ`. -/

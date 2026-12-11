@@ -104,7 +104,7 @@ lemma Filling.exists_basis_matrix (L : Submodule R _) : ∃ x : Matrix n (Fin (M
 variable [StarRing R] (hz : ∃ z : R, IsUnit (z - star z)) {J : Matrix n n R} (hJ : Jᴴ = J)
   (hJ' : IsUnit J) (hX : HasLeftInv X) (hY : HasLeftInv Y) (h : Xᴴ * J * X = Yᴴ * J * Y)
 
-lemma HasLeftInv.of_isUnit_gram : IsUnit (Xᴴ * J * X) → HasLeftInv X :=
+lemma HasLeftInv.of_isUnit_pairingMatrix : IsUnit (Xᴴ * J * X) → HasLeftInv X :=
   (⟨_, (Matrix.mul_assoc ..).trans ·.unit.4⟩)
 
 include hz hJ hJ' hX hY h
@@ -143,7 +143,7 @@ open Matrix Fin Sum Function FI
 variable {A} [CommRing A] {𝔰 : Shape} {T : 𝔰.Form A} [StarRing A] {x x' γ : T.G} {m n}
   (hx' : x' ∈ besselU)
 
-attribute [local simp] forall_fin_succ' level frameMatrix mem_besselU Matrix.mul_apply frameGram
+attribute [local simp] forall_fin_succ' level frameMatrix mem_besselU Matrix.mul_apply framePairingMatrix
 
 @[simp] lemma besselFrame_castSucc a : 𝔰.besselFrame a.castSucc = inl a := by simp [besselFrame]
 
@@ -171,7 +171,7 @@ form the identity matrix is 1. -/
 lemma eq_one_of_mem_besselU_of_fix {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) A} (h : x'.1.1 * B = B)
     (e : B.toRows₂.toRows₂ = 1) : x' = 1 := by
   have b a := congrFun₂ x'.2 (eStar a)
-  ext : 2; simp_all [↓← ext_iff, splitGram, apply_ite star,
+  ext : 2; simp_all [↓← ext_iff, splitPairingMatrix, apply_ite star,
     apply_inr_of_mem_besselU hx', -mem_besselU]
 
 lemma submatrix_mul_besselFrame (M : Matrix m _ A) (e : n → m) :
@@ -181,7 +181,7 @@ lemma submatrix_mul_besselFrame (M : Matrix m _ A) (e : n → m) :
 lemma frameMatrix_mul : frameMatrix (x * x') = frameMatrix x * frameMatrix x' :=
   submatrix_mul_besselFrame hx' ..
 
-lemma frameGram_inv_mul_mul (hx : x ∈ besselU) : T.frameGram (x'⁻¹ * γ * x).1 =
-  (frameMatrix x')ᴴ * T.frameGram γ * frameMatrix x
+lemma framePairingMatrix_inv_mul_mul (hx : x ∈ besselU) : T.framePairingMatrix (x'⁻¹ * γ * x).1 =
+  (frameMatrix x')ᴴ * T.framePairingMatrix γ * frameMatrix x
   := by simpa [submatrix_mul_besselFrame hx, ← mul_assoc, ← U.form_mul_inv_eq]
-  using congr($(submatrix_mul_besselFrame hx' (T.splitGram * γ.1.1)ᴴ _)ᴴ * _)
+  using congr($(submatrix_mul_besselFrame hx' (T.splitPairingMatrix * γ.1.1)ᴴ _)ᴴ * _)

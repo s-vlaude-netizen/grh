@@ -95,7 +95,7 @@ implies d∈ℤ/p^m(1)+S, S∩ℤ/p^m(1)=0; and for ρ trivial modulo p^m near 1
 linear and any v, L(hv−v)∈S for h near 1.
 
 Known result: Artin–Schreier–Witt resolution over the tilt. -/
-lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in nearOne Γ, ∃ w, ρ.ρ h y - y =
+lemma CyclotomicTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in nearOne Γ, ∃ w, ρ.ρ h y - y =
   p ^ m • w) (L : DiagTensor ρ →ₗ[WittCFlat] _) : let S := smallPart m
   (∀ d, p ^ m • d = 0 ∧ (∃ e, d = φ • e - e) ∧ (φ • d - d ∈ S → ∃ k, d - .mk 1 k ∈ S))
                   ∧ (∀ k, .mk 1 k ∈ S → k = 0) ∧ ∀ v, ∀ᶠ h in nearOne Γ, L (inr h • v - v) ∈ S := by
@@ -107,7 +107,8 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
     (.mk 1 (mk _ c) : type_of% (L 0)) = .mk _ 1 from includeRight.commutes, eq_zero_iff_dvd,
     phi_smul_wittCFlat,
     ← DiagTensor.mk.map_sub₂, mem_span_singleton, ← algebraMap_eq_smul_one, sub_eq_iff_eq_add]
-  use fun x ↦ ⟨(artin_schreier_witt 1 x).imp (by aesop), fun a _ ⟨w, _⟩ ↦ ?_⟩, fun _ _ ha h ↦ by
+  use fun x ↦ ⟨(reciprocity_schreier_witt 1 x).imp (by
+                                                 aesop), fun a _ ⟨w, _⟩ ↦ ?_⟩, fun _ _ ha h ↦ by
     erw [mem_wittMaxIdeal, ← wittVector_map_algebraMap (R := OFlat), ← map_dvd_iff (equiv p).symm,
       map_pow, map_natCast, ← sub_zero ((equiv p).symm _), pow_dvd_sub_iff_coeff_eq] at *
     peel h
@@ -117,7 +118,7 @@ lemma TateTwist.smallPart_spec {m} {ρ : Rep ℤ_[p] Γ} (h : ∀ y, ∀ᶠ h in
     erw [← M, DiagTensor.mk.map_smul₂]
     simpa [*, ← map_smul, ← DiagTensor.mk.map_smul₂] using! (·)))
     fun _ _ ↦ (·.mp <| ·.mono (by simp_all [add_sub_add_comm, add_mem]))
-  obtain ⟨⟨e, rfl⟩, w, rfl⟩ := a.exists_frobEnd_sub_xi_pow_mul_eq 0, artin_schreier_witt 1 w
+  obtain ⟨⟨e, rfl⟩, w, rfl⟩ := a.exists_frobEnd_sub_xi_pow_mul_eq 0, reciprocity_schreier_witt 1 w
   obtain ⟨c⟩ := exists_algebraMap_eq_of_frobenius_eq (toWittResidue e) (by simp_all [wittMaxIdeal,
     toWittResidue, frobEnd_eq_frobenius, WittVector.ext_iff])
   peel exists_algebraMap_eq_of_frobenius_eq (x - (p ^ m * w + ↑(e - c)) : WittCFlat) (by
@@ -128,7 +129,7 @@ end
 
 open WittVector Submodule Set FrobGroup Module Fintype Algebra
 variable {p} [ThePrime p] [Γ : GroupOverGp p] [k :
-  KummerChart Γ] {R X} [CommRing R] [AddCommGroup X] [Module R X] {Q : Submodule R X}
+  RootTowerChart Γ] {R X} [CommRing R] [AddCommGroup X] [Module R X] {Q : Submodule R X}
 
 instance : SMulCommClass ℤ_[p] Ainf WittCFlat := inferInstance
 
@@ -147,7 +148,7 @@ lemma mem_saturateBy_of_smul {M r s x} (d : r ∣ s) (h : s ∈ M) : r • x ∈
   obtain ⟨_, hr, _⟩ := hx
   induction hr using Submonoid.closure_induction_right generalizing x <;> grind [mul_smul, one_smul]
 
-namespace KummerChart
+namespace RootTowerChart
 
 /-- The letters of a Kummer chart: the multiplicative group of the field with p^f elements in
 O^♭. -/
@@ -224,29 +225,29 @@ on A_inf. -/
   L.Ambient := ⟨⟨_, smul_add m⟩, frobGroup_smul_smul m⟩
 
 /-- The A_inf-module of the x in A_inf[1/τ] ⊗ L with μ(φ^n x) in B_dR^+ for all n ≥ 1 and all μ
-in `Lift.KummerChart.JumpLattice.forms`. -/
+in `Lift.RootTowerChart.JumpLattice.forms`. -/
 def kisinAinf := saturateBy (.powers tau) L.ainfLattice ⊓ ⟨⟨⟨{x | ∀ n, ∀ μ ∈ L.forms, μ (φ ^ (n + 1)
   • x) ∈ hodgeFil 0}, by aesop⟩, by simp⟩, by simp_all [frobGroup_smul_smul, smul_of_tower_mem]⟩
 
-/-- The invariant functionals μ (`Lift.KummerChart.JumpLattice.forms`) whose restriction to 1 ⊗ L
+/-- The invariant functionals μ (`Lift.RootTowerChart.JumpLattice.forms`) whose restriction to 1 ⊗ L
 comes from a Z_p-linear map of L into the crystalline period ring B. -/
 def crysForms := {μ ∈ L.forms | ∃ l : _ →ₗ[ℤ_[p]] Bcris, ∀ t, μ (.mk 1 t) = algebraMap _ _ (l t)}
 
 /-- For an A_inf-submodule Q of W(C^♭) ⊗ L, the S-submodule of x in Q with μ(x) in the field 𝒦₀
-(`Lift.KummerChart.valueField` 0) for every Γ'-equivariant form μ. -/
+(`Lift.RootTowerChart.valueField` 0) for every Γ'-equivariant form μ. -/
 def valueFieldPoints (Q : Submodule Ainf L.Ambient) : Submodule k.S L.Ambient := ⟨⟨⟨{x ∈ Q | ∀ μ ∈
   forms, μ x ∈ valueField 0}, by aesop⟩, by simp⟩, fun s _ ↦ .imp (smul_mem _ _) (by
   simpa [phiInvToBdR, smul_def'] using! mul_mem (phiInvToBdR_mem_valueField s) <| · · ·)⟩
 
-/-- The Kisin module of L: the S-module of the x in `Lift.KummerChart.JumpLattice.kisinAinf` on
-which all Γ'-equivariant forms take values in the field 𝒦₀ (`Lift.KummerChart.valueField`). -/
+/-- The Kisin module of L: the S-module of the x in `Lift.RootTowerChart.JumpLattice.kisinAinf` on
+which all Γ'-equivariant forms take values in the field 𝒦₀ (`Lift.RootTowerChart.valueField`). -/
 abbrev kisinModule := valueFieldPoints L.kisinAinf
 
 /-- The A_inf-submodule φ^l(M) of W(C^♭) ⊗ L: the x with φ^{−l}x in M =
-`Lift.KummerChart.JumpLattice.kisinAinf`. -/
+`Lift.RootTowerChart.JumpLattice.kisinAinf`. -/
 def frobKisinAinf := L.kisinAinf.comap (semilinearAct (φ ^ l)⁻¹)
 
-/-- The module M = `Lift.KummerChart.JumpLattice.kisinAinf` with all φ^a E inverted: the x in W(C^♭)
+/-- The module M = `Lift.RootTowerChart.JumpLattice.kisinAinf` with all φ^a E inverted: the x in W(C^♭)
 ⊗ L that some finite product of the φ^a E multiplies into M. -/
 def kisinLocAinf := saturateBy (.closure (range (k.frobE · |>.1))) L.kisinAinf
 

@@ -34,7 +34,7 @@ def IsLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] A T f (P : _ → _ → Prop
 local unit with local Artin image s. Then (T^a)(x_χ) = χ(residue of u) for every character χ
 of k_w^×, x_χ = `charName` T χ. -/
 lemma IsTameExponent.pow_apply_charName {d} (h : IsTameExponent w A T f s a) {u} (hu :
-  Valued.v u.1 = 1) (b : localArtin _ A w u =
+  Valued.v u.1 = 1) (b : localReciprocity _ A w u =
   ⟦⟨s, d⟩⟧) χ : (T ^ a) ((charName T χ).1 : ResField w) = χ (residue _ ⟨u, hu.le⟩) := by
   obtain ⟨⟨c, q, _, ρ, π, z, t, o, _, p, r, _, e⟩, ⟨k, l⟩, x, g⟩ := h,
     w.q.sub_one_dvd_pow_sub_one f, algebraMap_ResField_surjective w (residue _ ⟨u, hu.le⟩)
@@ -42,7 +42,7 @@ lemma IsTameExponent.pow_apply_charName {d} (h : IsTameExponent w A T f s a) {u}
   grind [thetaChar_charName, card_ResField, =_ (thetaChar_apply_pow T w.one_lt_q · (by simp [q,
     ne_of_gt]) l e), algebraMap_pow_card_pred_eq_one, mem_ker, @o (t ^ k - x) (by
     simpa [*, div_pow, mem_centrePrime] using!
-      (c.localArtin_tame_symbol p hu b r).1 (residue_eq_iff_valuation_sub_lt_one.1 g.symm))]
+      (c.localReciprocity_tame_symbol p hu b r).1 (residue_eq_iff_valuation_sub_lt_one.1 g.symm))]
 
 /-- Let c be a label of degree r over the residue field k_w and x a root of c in K. Then
 x^{q_w^{r!} − 1} = 1, and x^{q_w^d − 1} = 1 for some d with 1 ≤ d ≤ r. -/

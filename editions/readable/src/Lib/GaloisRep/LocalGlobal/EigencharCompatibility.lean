@@ -38,11 +38,11 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A :
   ClosurePlace} (he : IsEigenform f.1 P) (hr : Attached P r) (hs : Antitone (‖ξ · (uniformizer
   w) |>.1‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k) s.1⁻¹)
-  (hx : localArtin Gal(Ω/E) A w x = s) (hv : v x.1 = .exp (-k)) : IsFiniteTypeAt r A ∧
+  (hx : localReciprocity Gal(Ω/E) A w x = s) (hv : v x.1 = .exp (-k)) : IsFiniteTypeAt r A ∧
   HasJumpsAt r A (jumps κ (card n)) ∧ PolyKillsAt r A s.1 (∏ i, (X - C (ιℓ (ξ i x)))) := by
   wlog k₀ : 0 < k generalizing s x k
   · obtain ⟨⟨⟩, φ, hφ, e⟩ := not_lt.1 k₀,
-      hA.exists_frob_inv_eq_localArtin (Γ := Gal(Ω/E)) (v_uniformizer w)
+      hA.exists_frob_inv_eq_localReciprocity (Γ := Gal(Ω/E)) (v_uniformizer w)
     have ⟨a, b, z⟩ := this _ _ 1 (by simpa) e (by simp) one_pos
     have G n h := (this (s * φ⁻¹ ^ n) (x * uniformizer w ^ n) n
       (by simpa using (hφ.pow n).mul_iff.2 hQ) (by simp_all) (by simp [*]) h).2.2
@@ -95,18 +95,18 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
     ((eq_one_iff x).2 (mem_zpowers _))), exists_baseChange_isIwahoriEigen hu hb (by simp [*]) H
   obtain ⟨⟨_, hr'⟩, n, rfl⟩ := (sphericalCompat_std u f'.2 he').1, Int.ofNat_dvd.1 (dvd_neg.1 ⟨_, by
     simpa [v_localNorm (absNorm_pow_inertiaDeg ..), *] using
-      congr(log (v $((exists_localNorm_of_abelianLift_artinAt X).choose_spec).1)).symm⟩)
-  rw [pow_mul, absNorm_pow_inertiaDeg, hA.artinAt_eq_of_localArtin_eq hx] at *
-  obtain ⟨⟨y, o, d⟩, a, b, c⟩ := B.exists_localArtin_eq (g := (stepField μ).fixingSubgroupEquiv
+      congr(log (v $((exists_localNorm_of_abelianLift_reciprocityAt X).choose_spec).1)).symm⟩)
+  rw [pow_mul, absNorm_pow_inertiaDeg, hA.reciprocityAt_eq_of_localReciprocity_eq hx] at *
+  obtain ⟨⟨y, o, d⟩, a, b, c⟩ := B.exists_localReciprocity_eq (g := (stepField μ).fixingSubgroupEquiv
     ⟨s, (·.2 ⟨s, X⟩)⟩) hQ n, (hS.exists_attached_descent hr' he' he).2.1 hr A
   have e := (div_mem_ker_iff _).1 (H.apply_eq_one_of_principal_unit (by simpa using
-    (hA.localArtin_tame_symbol (x := 1) (hA.isUniformiser_iff.2 (hA.exists_uniformiser
+    (hA.localReciprocity_tame_symbol (x := 1) (hA.isUniformiser_iff.2 (hA.exists_uniformiser
     Gal(Ω/E)).choose_spec.1) (by simp [v_localNorm (absNorm_pow_inertiaDeg ..), *])
-    ((div_mem_ker_iff _).2 (hx ▸ (B.localArtin_adeleNorm (AlgEquiv.restrictScalarsHom E)).1 d))
+    ((div_mem_ker_iff _).2 (hx ▸ (B.localReciprocity_adeleNorm (AlgEquiv.restrictScalarsHom E)).1 d))
     congr($(((DiscreteUnits.ofBase Gal(Ω/E) Ω _).1.exists_nsmul
     (FinPlace.q_bounds _).1.ne').choose_spec).1))))
   simp_rw [← by simpa using congr($e.2)] at hs ⊢
   exact (ih _ (m ▸ Finite.card_subtype_lt fun ⟨y, e⟩ ↦ h (congr(χ $e) ▸ hk _ ▸
-    abelianLift_artinAt_of_mem_closure (L := stepField μ))) hξ' he' hr' B _ _ _ ‹_› d o
+    abelianLift_reciprocityAt_of_mem_closure (L := stepField μ))) hξ' he' hr' B _ _ _ ‹_› d o
     (by nlinarith) hs (.trans (by rcongr; simp; simp [D, ↓← e, mem_zpowers_iff, ↓norm_localNorm])
     (index_ker ((mk' D).comp (localNorm E u))))).imp a (.imp (b _) ((c ⟨s, X, Y⟩).2 _))

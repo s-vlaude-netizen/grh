@@ -28,12 +28,12 @@ lemma exists_mFoldTwist_selmerLengthLe {P} (D : Data P) ℓ [ThePrime ℓ] (ι :
   obtain ⟨τ, rfl, rfl⟩ :=
     (j 1 ⟨.refl, D.nat_le_of_hasLogBound⟩).elim (exists_tameChar_invAvatar_eq · <| pow_one ψ ▸ ·.1)
   simp_rw [show ∀ n, τ.invAvatar ^ n = (τ.pow n).invAvatar by simp [MonoidHom.ext_iff,
-    Data.TameChar.pow, invAvatar_eq_of_artinMap_eq (artinMap_surjective ..).choose_spec]] at *
+    Data.TameChar.pow, invAvatar_eq_of_reciprocityMap_eq (reciprocityMap_surjective ..).choose_spec]] at *
   have N n hn w c (e : τ.ψ w ^ n = 1) : False := have ⟨σ, hw, H⟩ := (j n hn).2.2
     (hw ⟨w, c⟩).2.2.elim fun B ⟨b,
-      k⟩ ↦ have ⟨x, hx, j⟩ := b.exists_localArtin_eq (inv_mem b.tameGenerator.2) 0
-      by simpa [ellVal, ← k, invAvatar_eq_of_artinMap_eq (b.artinAt_eq_of_localArtin_eq j ▸
-        artinMap_locIdele ..), (τ.pow n).4.charUnramifiedAt e ((τ.pow n).5 _
+      k⟩ ↦ have ⟨x, hx, j⟩ := b.exists_localReciprocity_eq (inv_mem b.tameGenerator.2) 0
+      by simpa [ellVal, ← k, invAvatar_eq_of_reciprocityMap_eq (b.reciprocityAt_eq_of_localReciprocity_eq j ▸
+        reciprocityMap_locIdele ..), (τ.pow n).4.charUnramifiedAt e ((τ.pow n).5 _
         (τ.6 w c)) x hx] using (single_le_sum (by simp) (mem_univ ⟨w, c⟩)).trans H
   use ⟨⟨τ, by simpa using N 1 ⟨.refl, D.nat_le_of_hasLogBound⟩⟩, N⟩,
     fun ⟨n, hn⟩ ↦ have s@⟨s₁, s₂, _⟩ := j n hn

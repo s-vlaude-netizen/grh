@@ -95,7 +95,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
       ← Complex.exp_sum, mul_mul_mul_comm _ (Φ₀ _ : ℂ), @sum_comm _ _ κ, ← ofReal_pow, sum_mul,
       ← sum_neg_distrib, ← sum_add_distrib, NNReal.smul_def]; congr! 3; simp [← mul_sum]; ring!
     erw [← sourceTerm_eq_mixedTerm _ _ (replicateCol _ x), Matrix.one_mul, sourceTerm,
-      ← zeroTerm_homSource_congr _ _ D.gram_kk rfl, ← sourceTerm_zero, sourceTerm_varrho,
+      ← zeroTerm_homSource_congr _ _ D.pairingMatrix_kk rfl, ← sourceTerm_zero, sourceTerm_varrho,
       Z, show kCoord (D' β).symm = D.kCoord + star (toAdele (j⁻¹ * β.1)) • D.lCoord by
       simp [kCoord, lCoord, lAdelic, kAdelic, D', D.l.map_add, D.k.map_smulₛₗ _ toAdele]]
     simp; erw [N]; simp [mul_sub, ← map_mul, ← mul_assoc, div_eq_inv_mul]; ring

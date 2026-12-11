@@ -6,7 +6,7 @@ Lib.GaloisRep.Main.AvatarCompatibility).
 
 This file: Galois representations for eigenforms of any rank, compatible at spherical places. -/
 
-open NumberField Matrix Polynomial Filter Fintype Finset AlgHeckeChar AutChar Metric Classical Units
+open NumberField Matrix Polynomial Filter Fintype Finset AlgIdeleClassChar AutChar Metric Classical Units
 
 /-- For E with Weil data, every eigenform f on the definite U(n) has an attached ℓ-adic
 representation. If K_w fixes f, each attached one is unramified or crystalline at w, with
@@ -29,7 +29,7 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
       (Unitary.coe_mul_star_self 1)
     rcases a w, congrArg (w.valuation E) ((Φ _).injective (by simpa [c, mul_add] using (k.symm.trans
       congr($(div_eq_one.2
-      (Circle.ext (by simpa [θ, heckeCoeff, HasWeight.toAlgebraic, HeckeChar.finPart, abs_of_nonneg,
+      (Circle.ext (by simpa [θ, heckeCoeff, HasWeight.toAlgebraic, IdeleClassChar.finPart, abs_of_nonneg,
       Real.sqrt_eq_zero'] using! congr($e / ‖$e‖)))).1 ^ n))) : γ.1 ^ _ = 1)
     simp_all [coe_divStar, locFullIdele, ← map_inv, NeZero.ne]
   have N := (eventually_mostFrobenii h.2 fun y ↦ (· y.prime_q)).and (.all fun i ↦

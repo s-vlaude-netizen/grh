@@ -63,23 +63,23 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
     m.exists_isJointHarmonic).2.isPreJointHarmonic (staircase_harmonic_highest m.2.1 m.1.1
       (by tauto) (Pi.single 1 (κ w)) (by fin_cases · <;> simp_all [IsLiftWeight, FitsRanks])
       (by simp) (by simp [h'.lowestKType_eq, diagramWeight_apply, vacuumWeight])).isPreJointHarmonic
-  have ⟨β, e⟩ : ∃ c : ℂ, c • schurCoeffPoly (highestVector κ l' ᵥ* weylGramOver)
+  have ⟨β, e⟩ : ∃ c : ℂ, c • schurCoeffPoly (highestVector κ l' ᵥ* highestWeightRepPairingMatrixOver)
     (highestVector κ l) = jointHarmonic ea eb l l' 1 1 := ⟨_, MvPolynomial.funext (by
     rw [MvPolynomial.smul_eval, eval_schurCoeffPoly hκ ·, ← smul_eq_mul, mul_smul,
       ← dotProduct_smul]
-    erw [schur_mulVec_weylEval hκ.1, ← dotProduct_mulVec, ← PolyRep.eval_toPoly]
+    erw [schur_mulVec_highestWeightRepEval hκ.1, ← dotProduct_mulVec, ← PolyRep.eval_toPoly]
     simp [*, jointHarmonic, RingHom.map_det, Matrix.map, _root_.permArray, highestPoly, tableauPoly,
       ite_and,
-     apply_ite, weylKernel, AlgHom.map_det, rowSubst, minor]; congr! 4; apply det_transpose)⟩
+     apply_ite, highestWeightRepKernel, AlgHom.map_det, rowSubst, minor]; congr! 4; apply det_transpose)⟩
   let d := β / c ^ boxes κ (card n')
   use d / card (WeylIndex n κ); introv i
   choose J _ H using exists_level_pairWeil a b f.2; ext ⟨y, z⟩
-  let L := d • gramForm (highestVector κ l') ∘ₗ conjWeylRep κ ea y⁻¹
+  let L := d • pairingMatrixForm (highestVector κ l') ∘ₗ conjWeylRep κ ea y⁻¹
   rw [lift, integral_mul_eq_classIntegral h K ((pairThetaKer ..).isAutomorphic J
     (by erw [pairWeil_integrated_fin, H · ·]; simp) _) (L.comp <| k.jetMatrix
     <| k.ω ⟨·, z⟩ f), map_classIntegral L 1 (k.integrand_mem_smoothInvariants f φ z)]
   iterate 2 simp [L, algFormCoeff, Kernel.lift, field]
-  simp [← e, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, gramForm_apply, ← i,
+  simp [← e, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, pairingMatrixForm_apply, ← i,
     thetaKernel, star_highestVector, field, conjWeylRep,
     schurJet_jetSeries_eq_smul hκ c, ↓dotProduct_schurJet_mulVec, dotProduct_mulVec, -mulVec_mulVec]
 

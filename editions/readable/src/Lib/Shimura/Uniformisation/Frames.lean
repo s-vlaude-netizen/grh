@@ -42,7 +42,7 @@ for some unit ε of Ẑ. -/
 frame for cβ if and only if g is a frame for the scalar form c·1. -/
 lemma IsFrameFor.mul_iff {c : E} {g} : IsFrameFor β x → (IsFrameFor (c • β) (x * g) ↔ IsFrameFor
   (c • 1) g) | ⟨ε, h⟩ => (Equiv.mulLeft ε⁻¹).exists_congr' fun _ ↦ by
-               simpa [map_smul', gram_mul, -conjTranspose_mul, h, mul_smul, smul_comm c] using
+               simpa [map_smul', pairingMatrix_mul, -conjTranspose_mul, h, mul_smul, smul_comm c] using
                  ((ε.isUnit.map (Ô ℚ).subtype).map _).smul_left_cancel
 
 variable (E n)

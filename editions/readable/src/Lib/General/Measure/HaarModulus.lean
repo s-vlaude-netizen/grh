@@ -24,7 +24,7 @@ variable {n R A B Z G} [Fintype n] [Group Z] [MeasurableSpace Z] [MeasurableMul 
 /-- For μ bi-invariant on Z, η left invariant on G, π: Z → G a measurable homomorphism, O ⊂ Z
 measurable, each h having a preimage that preserves O on both sides: η(K)·π_*(μ|O) = μ(π⁻¹K ∩ O)·η⁻,
 η⁻ the inverted measure, and this measure is left invariant. -/
-@[to_additive] lemma map_restrict_haar_eq [MeasurableSpace G]
+@[to_additive map_restrict_addHaar_eq] lemma map_restrict_invariantMeasure_eq [MeasurableSpace G]
   [MeasurableMul₂ G] [MeasurableInv G] μ [SFinite μ]
   [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant] η [SFinite η] (π : Z →* G) {O K C}
   [η.IsMulLeftInvariant] (c : Measurable π) (o : MeasurableSet O) (s : ∀ h, ∃ g, (∀ x, (g * x ∈ O
@@ -54,7 +54,7 @@ variable [MeasurableSpace B] [BorelSpace B] (μ : Measure B) [μ.IsAddHaarMeasur
 /-- Let e : B → A be a topological group isomorphism, A Polish locally compact abelian, ψ
 measurable, e∘φ = ψ∘e. If ψ pushes a Haar measure ν of A to c·ν, then φ pushes every Haar
 measure μ of B to c·μ. -/
-lemma map_haar_eq_smul_of_semiconj (e : B ≃ₜ+ A) {ψ φ} (h : ∀ x, e (φ x) = ψ (e x)) {c : ℝ≥0∞}
+lemma map_invariantMeasure_eq_smul_of_semiconj (e : B ≃ₜ+ A) {ψ φ} (h : ∀ x, e (φ x) = ψ (e x)) {c : ℝ≥0∞}
     (hc : ν.map ψ = c • ν) (hψ : Measurable ψ := by fun_prop) : μ.map φ = c • μ := by
   simpa (disch := fun_prop) [map_map, ← h, smul_comm, ← Measure.map_smul, comp_def,
     ← isAddLeftInvariant_eq_smul] using congr((μ.map e).addHaarScalarFactor ν • map e.symm $hc)

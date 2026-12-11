@@ -17,9 +17,9 @@ variable (F) in
 noncomputable def sieveVector p := normCorrelation (cellChart 𝔰 𝔰.ϱ (p 𝔰.ϱ)) F p
 
 include hF
-attribute [local simp] weylRatio ContinuousLinearMap.inner_map_map_of_mem_unitary upperPairing
+attribute [local simp] swapRatio ContinuousLinearMap.inner_map_map_of_mem_unitary upperPairing
   Unitary.map_mem cellDensity sqrt_eq_zero' abs_of_pos normCorrelation embedH_mem_floorGroup
-  cellChart_mem weylElem_mul_left_comm
+  cellChart_mem swapElem_mul_left_comm
 
 /-- If F satisfies `IsCutBessel`, the normalised Bessel integral Ξ(p) = `sieveVector` F p is a
 continuous function of p. -/
@@ -46,7 +46,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
   let δ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
   obtain ⟨c, Γ, ⟨_, _, a⟩, ⟨_, _, d⟩, hW, b2, _, B, _, v, H, l⟩ := hF.isCut_complexLevel, hF.gauge,
     hF.isCut_complexLevel.1.1, (hF.isBesselFunction .full).1, hF.isBesselFunction .full,
-    hF.two_le_b, hF.k_eq, hF.isBesselFunction .cut, hF.haarRatio_spec
+    hF.two_le_b, hF.k_eq, hF.isBesselFunction .cut, hF.invariantMeasureRatio_spec
   choose _ _ x y _ using (hF.exists_gauge_isHead 𝔰.ϱ · · 0)
   refine ⟨fun i p q ↦ ite (i ≤ 𝔰.ϱ) (hF.formConst * hF.complexLevel.floorForm i p q
     F 1) ⟪sieveVector F p, sieveVector F q⟫_ℂ, ⟨by simp [wave], fun i p q ξ hi ↦
@@ -62,7 +62,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     obtain ⟨k, k', rfl⟩ := cartan_decomposition h e t
     simp [sieveVector, *, inner_besselCorrelation _ c F.2 (x p q)]
     nth_rw 2 [← integral_mul_left_eq_self _ (embedH k, embedH k)]; simp [mul_assoc, ← map_inv _ k',
-      -map_inv, B.3, weylElem_mul_left_comm]⟩
+      -map_inv, B.3, swapElem_mul_left_comm]⟩
   obtain h | rfl := hi.lt_or_eq
   simpa [h] using Γ.integral_floorForm_succ c ⟨i, h⟩ _ ξ (hF.lintegral_formMajorant_ne_top hi)
   -- the top floor is the integral of the products of two vectors with one last entry
@@ -73,7 +73,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
   by_cases! hl : ‖z.1‖ ≤ 1; simp [sieveVector, *]
   erw [← stackMeasure_top, (by simp [descConv_add] : _ ∗ₘ _ = hF.complexLevel.groupMeasure), v]
   simp [sieveVector, inner_besselCorrelation _ c F.2 (x p q) (y p q), prod_smul_left,
-    prod_smul_right, realFrameGram_cellChart hl,
+    prod_smul_right, realFramePairingMatrix_cellChart hl,
     mul_left_comm _ (wave _), ← mul_assoc _ _ (integral ..)]
   rw [← (measurePreserving_prod_mul_swap ..).hasLaw.integral_comp (by fun_prop)]
   norm_cast; congr 3
@@ -81,7 +81,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     ← sqrt_eq_rpow, mul_pow, posPart_def]; rw [toReal_ofReal (by positivity)]
   grind [formConst, toReal_ne_zero, Shape.openCellConst, 𝔰.openCellConst_pos, pow_right_comm]
   simp (disch := fun_prop) [formIntegrandOne, descConv, integral_map]
-  simp [mul_assoc, weylElem_mul_left_comm, B.3]
+  simp [mul_assoc, swapElem_mul_left_comm, B.3]
   -- the energy
   have K {B} h := by simpa using Γ.isPairingKernel_translatePairing (W' := B) c h 0 1 1
   obtain ⟨k, k', V⟩ := K c.1, @K W ⟨hW.1, by simpa using hW.2⟩, (⟨⟨by fun_prop, _,
@@ -93,7 +93,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     lintegral_mono fun x ↦ (?_ : _ ≤ ‖δ x‖ₑ ^ 2 + 2 * hF.complexLevel.formMajorant 0 p q F (F - W)
     x), lintegral_add_left, lintegral_const_mul', headDensity, prod_range_zero, one_mul, mul_add,
     mul_left_comm _ 2, v, lintegral_smul_measure, lintegral_le_of_forall_fin_meas_le
-    (hF.haarRatio ^ 2 * card I * (.ofReal deg⁻¹ * card I)) fun s hs h ↦ ?_, show _ * _ ≤
+    (hF.invariantMeasureRatio ^ 2 * card I * (.ofReal deg⁻¹ * card I)) fun s hs h ↦ ?_, show _ * _ ≤
     .ofReal deg⁻¹ by simpa [← toReal_le_toReal, field, formConst, mul_eq_top, le_of_lt, *] using l]
   any_goals first | finiteness | fun_prop | simp [Size.IsHead, Size.zero_one_mem_ofSize]
   obtain ⟨⟨D, d, f⟩, _⟩ := k'.exists_lintegral_le 0, Fact.mk h.lt_top; let β := s.indicator (star δ)

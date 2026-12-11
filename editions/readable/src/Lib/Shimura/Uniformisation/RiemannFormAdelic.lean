@@ -111,5 +111,5 @@ lemma fourierChar_polarisationForm {g a} (h : g.1ᴴ * β'.map (algebraMap ..) *
     𝐞 (polarisationForm _ β' (toRealVectors y) (toRealVectors z)) =
   ψf E (a * xiForm D'.ξ (frameCoords g y) (frameCoords g z)) := by
   simp [← ψf_eq, frameCoords, xiForm, star_mulVec_dotProduct]
-  simp [dotProduct, RingHom.map_mulVec, ← gram_inv_of_gram_eq h, mul_sum, mul_left_comm a]
+  simp [dotProduct, RingHom.map_mulVec, ← pairingMatrix_inv_of_pairingMatrix_eq h, mul_sum, mul_left_comm a]
   rfl

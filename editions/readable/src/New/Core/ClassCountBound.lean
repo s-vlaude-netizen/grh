@@ -24,7 +24,7 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
     (G g * cond k (X g) 1) i j) (shortBasisConst E n N ^ 3).cast_nonneg (fun g _ (k, i, j)
     ↦ ⟨?_, fun _ ↦ ?_⟩) fun g' _ g _ e ↦ Quotient.out_equiv_out.1 (rel_iff.2 ?_))) (by simp; ring)
   simp [G, mul_assoc]
-  have b {B} := (U.gram_invariant g.out⁻¹ _ B ▸ ((l _).isInt_conjTranspose.mul .one).mul · i j)
+  have b {B} := (U.pairingMatrix_invariant g.out⁻¹ _ B ▸ ((l _).isInt_conjTranspose.mul .one).mul · i j)
   obtain ⟨⟨⟩⟩ := k, b (l _), b (by simpa [A, mul_assoc, ↓val_inv] using IsIntMatrix.one.sub (o g
     g)) <;> simp_all [mul_apply, ← algebraMap_mem_Ô]
   obtain ⟨⟨⟩⟩ := k, Inhabited.mk i <;> simp_all [mul_apply, X, G] <;>
@@ -32,6 +32,6 @@ lemma Space.card_classes_le {E} [Field E] [CMType E] {N}
     grw [hY, hY]; try grw [hr]
     simp; ring_nf; gcongr <;> norm_num [NeZero.one_le]
   simp [funext_iff, ext_iff] at e
-  exact ⟨_, ⟨⟨_, gram_mul_of_gram_eq rfl (gram_inv_of_gram_eq e.1)⟩, rfl⟩, _, by
+  exact ⟨_, ⟨⟨_, pairingMatrix_mul_of_pairingMatrix_eq rfl (pairingMatrix_inv_of_pairingMatrix_eq e.1)⟩, rfl⟩, _, by
     simpa [mem_Kf, A, ↓val_inv, mul_assoc, (G _).mul_right_inj.1 (e.1 ▸ e.2)]
       using! IsIntMatrix.one.add ((o g g').sub (o g' g')), eq_mul_of_inv_mul_eq rfl⟩

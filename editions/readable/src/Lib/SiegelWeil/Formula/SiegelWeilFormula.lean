@@ -39,7 +39,8 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
   have key {C} (c : IsCompact C) ι : (atTop.comap (·.1 ι)).Tendsto (fun z : _ × C ↦ ℓ
     (normalisedTorus T P z.1 z.2.1)) (nhds 0) := by
     obtain ⟨⟨_, _, _, D₁, e⟩, ⟨R, hR⟩, Ω, hΩ, H⟩ := S.exists_splitting (.of_ne_zero (ne_of_apply_ne
-      (_ ⬝ᵥ ·) (congr($P.gram_lk ι ι).trans_ne (by simp)))) congr(submatrix $P.gram_kk _ _),
+      (_ ⬝ᵥ ·) (congr($P.pairingMatrix_lk ι ι).trans_ne (by
+                                                   simp)))) congr(submatrix $P.pairingMatrix_kk _ _),
       c.isBounded.exists_norm_le,
       IsCovolOneLattice.exists_compact_cover (_root_.ratVectors E (m × Unit))
     choose τ hσ using exists_lagrangian_equiv_containing T D₁

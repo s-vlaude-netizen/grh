@@ -72,11 +72,11 @@ lemma trivialLift_apply h : trivialLift H ϑ h = ∑ c : StdClasses (n :=
 
 /-- If the prime l is coprime to the norm of every place in Q(ϑ), then
 `Data.Pair.denomBound` times the jet
-`Data.Pair.pointKernel` at (g, h) is integral at h: its gauge `weylGauge` for any embedding j of ℂ
+`Data.Pair.pointKernel` at (g, h) is integral at h: its gauge `highestWeightRepGauge` for any embedding j of ℂ
 in ℂ_l is at most 1. -/
-lemma weylGauge_pointKernel_le_one {l} [Fact l.Prime] {j : PadicPlace l} g h (hl :
-  l.Coprime ϑ.levelNorm) : weylGauge _ 0 h ((p.denomBound : ℂ)
-  • pointKernel H ϑ g h) ≤ 1 := by simpa +contextual [weylGauge, weylRep, schur_eq_one] using!
+lemma highestWeightRepGauge_pointKernel_le_one {l} [Fact l.Prime] {j : PadicPlace l} g h (hl :
+  l.Coprime ϑ.levelNorm) : highestWeightRepGauge _ 0 h ((p.denomBound : ℂ)
+  • pointKernel H ϑ g h) ≤ 1 := by simpa +contextual [highestWeightRepGauge, highestWeightRep, schur_eq_one] using!
   (mem_raises_of_dvd (pointDatum H ϑ) (hκ := isLiftWeight _) (ha := a_hasWeight _) (hb :=
   b_hasWeight _) (K := ⊤) (smul_vacuumDatum_mem_standardData norm_mul_gProd_pow_mem_modulus
   (by grind [AuxPair.levelIndicator, one_mem, zero_mem]) hl) norm_star_piG_le_one
@@ -93,8 +93,8 @@ lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let 
   ⟨_ × _, _, fun x ↦ G.det (s := 1) ((1, g x.2) / (1, g x.1)), _, fun x l _ hl j ↦
     (@embValRing _ _ ⟨j⟩).1.mul_mem (smul_classSum_mem _ (D.card_classAut_dvd_chosenGroupOrder (K :=
     (lValueData H ϑ).auxPair.levelGroup) (H.1.trans_le D.nat_le_of_hasLogBound) levelOf_le_Kf)
-    (gramForm_mem_embValRing _ (weylGauge_pointKernel_le_one H (ϑ.pow 0) (g x.2) _ hl) <|
-    weylGauge_pointKernel_le_one H _ (g x.1) · hl))
+    (pairingMatrixForm_mem_embValRing _ (highestWeightRepGauge_pointKernel_le_one H (ϑ.pow 0) (g x.2) _ hl) <|
+    highestWeightRepGauge_pointKernel_le_one H _ (g x.1) · hl))
     (by simp [hl.norm_natCast_eq_one, -Nat.cast_prod] : ‖j (ϑ.levelNorm ^ (card n - 1))⁻¹‖ ≤ 1), by
   rintro ⟨⟩ rfl
   rw [sum_prod_type]; simp [intAlgPart, ← coe_algebraMap, ← inner_self_eq_norm_sq_to_K, inner,

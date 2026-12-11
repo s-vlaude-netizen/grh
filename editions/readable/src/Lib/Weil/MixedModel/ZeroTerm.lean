@@ -45,7 +45,7 @@ variable {E : Type*} [Field E] [CMType E] {n n₁ : Type*} [Fintype n] {s : n �
 lemma Space.ratMap_mulVec_vecAtPoint i y : V.ratMap V₁ i *ᵥ V₁.vecAtPoint y =
   V.vecAtPoint (i *ᵥ y) := by simp
 
-lemma Space.gram_at_point_eq_map {a b} (A : Matrix n a E) (B : Matrix n b E) :
+lemma Space.pairingMatrix_at_point_eq_map {a b} (A : Matrix n a E) (B : Matrix n b E) :
   (V.x⁻¹.1 * A.map toAdele)ᴴ *
   stdForm E s * (V.x⁻¹.1 * B.map toAdele) = (Aᴴ * V.J * B).map toAdele := by simp [map_J]
 
@@ -57,12 +57,12 @@ variable [WeilData E] {n₀ p q : Type*} [Fintype n₀] [Fintype p] {s₀ : n₀
 isometry i from V₀ orthogonal to both, and rk V = rk V₀ + 2p. -/
 structure Space.Splitting p [Fintype p] where
   (k l : Matrix n p E) i : Matrix n _ E
-  gram_kk : kᴴ * V.J * k = 0
-  gram_ll : lᴴ * V.J * l = 0
-  gram_lk : lᴴ * V.J * k = 1
-  gram_ii : iᴴ * V.J * i = V₀.J
-  gram_ik : iᴴ * V.J * k = 0
-  gram_il : iᴴ * V.J * l = 0
+  pairingMatrix_kk : kᴴ * V.J * k = 0
+  pairingMatrix_ll : lᴴ * V.J * l = 0
+  pairingMatrix_lk : lᴴ * V.J * k = 1
+  pairingMatrix_ii : iᴴ * V.J * i = V₀.J
+  pairingMatrix_ik : iᴴ * V.J * k = 0
+  pairingMatrix_il : iᴴ * V.J * l = 0
   protected card_eq : card n = card n₀ + 2 * card p
 
 variable (p) in
@@ -74,7 +74,7 @@ variable {V V₀ g} (D : V.Splitting V₀ p) {a : Matrix p p (𝔸 E)} (c : Matr
 
 /-- The splitting of V whose l, k, i are the three column blocks of a matrix M, when M*JM is the
 Gram matrix of hyperbolic space plus V₀ and ranks agree. -/
-def splittingOfGram (M : Matrix n _ E) (h : Mᴴ * V.J * M = (hypSum p V₀).J)
+def splittingOfPairingMatrix (M : Matrix n _ E) (h : Mᴴ * V.J * M = (hypSum p V₀).J)
     (c : card n = card n₀ + 2 * card p) : V.Splitting V₀ p := by
   use M.toCols₁.toCols₂, M.toCols₁.toCols₁, M.toCols₂ <;> ext <;> apply congrFun₂ h
 
@@ -96,19 +96,21 @@ section
 
 omit [WeilData E]
 
-lemma gram_kl : D.kᴴ * V.J * D.l = 1 := by simpa [conjTranspose_J] using congr($D.gram_lkᴴ)
+lemma pairingMatrix_kl : D.kᴴ * V.J * D.l = 1 := by
+                                           simpa [conjTranspose_J] using congr($D.pairingMatrix_lkᴴ)
 
-lemma gram_ki : D.kᴴ * V.J * D.i = 0 := by simpa [conjTranspose_J] using congr($D.gram_ikᴴ)
+lemma pairingMatrix_ki : D.kᴴ * V.J * D.i = 0 := by
+                                           simpa [conjTranspose_J] using congr($D.pairingMatrix_ikᴴ)
 
 /-- The splitting of V obtained from a given one by exchanging the two isotropic frames k and l
 and keeping the embedding i. -/
-def symm := mk _ _ _ D.gram_ll D.gram_kk D.gram_kl D.gram_ii D.gram_il D.gram_ik D.card_eq
+def symm := mk _ _ _ D.pairingMatrix_ll D.pairingMatrix_kk D.pairingMatrix_kl D.pairingMatrix_ii D.pairingMatrix_il D.pairingMatrix_ik D.card_eq
 
-lemma gram_li : D.lᴴ * V.J * D.i = 0 := D.symm.gram_ki
+lemma pairingMatrix_li : D.lᴴ * V.J * D.i = 0 := D.symm.pairingMatrix_ki
 
 end
 
-attribute [simp high] gram_kk gram_ll gram_lk gram_kl gram_ii gram_ik gram_il gram_ki gram_li
+attribute [simp high] pairingMatrix_kk pairingMatrix_ll pairingMatrix_lk pairingMatrix_kl pairingMatrix_ii pairingMatrix_ik pairingMatrix_il pairingMatrix_ki pairingMatrix_li
 
 /-- For a splitting, the adelic p×n matrix l*ε (l the adelic frame, ε the standard form), which
 sends la + ιw + kb to b. -/
@@ -129,8 +131,8 @@ zero. -/
 @[simp] lemma coord_mul_frame : (D.kCoord * D.kAdelic = 1 ∧ D.kCoord * D.lAdelic = 0 ∧ D.kCoord *
   D.iAdelic = 0) ∧ (D.lCoord * D.kAdelic = 0 ∧ D.lCoord * D.lAdelic = 1 ∧ D.lCoord * D.iAdelic =
   0) ∧ D.iCoord * D.kAdelic = 0 ∧ D.iCoord * D.lAdelic = 0 ∧ D.iCoord * D.iAdelic = 1 := by
-  simp [kCoord, lCoord, iCoord, kAdelic, lAdelic, iAdelic, ← V.gram_point]
-  simp [← Matrix.mul_assoc, ← Matrix.map_mul, gram_point]
+  simp [kCoord, lCoord, iCoord, kAdelic, lAdelic, iAdelic, ← V.pairingMatrix_point]
+  simp [← Matrix.mul_assoc, ← Matrix.map_mul, pairingMatrix_point]
 
 omit [WeilData E] in
 @[local simp] lemma conjTranspose_coord : D.kCoordᴴ = stdForm E s * D.lAdelic ∧
@@ -195,7 +197,7 @@ def comp [Fintype q] (D' : V₀.Splitting V₁ q) : V.Splitting V₁ (p ⊕ q) :
   use D.k.fromCols (D.i * D'.k), D.l.fromCols (D.i * D'.l), D.i * D'.i <;>
   simp +arith [D.card_eq, D'.card_eq, ← Matrix.mul_assoc] <;> simp
 
-lemma gram_eq_hypSum : let M := (D.l.fromCols D.k).fromCols D.i; Mᴴ * V.J * M =
+lemma pairingMatrix_eq_hypSum : let M := (D.l.fromCols D.k).fromCols D.i; Mᴴ * V.J * M =
     (hypSum p V₀).J := by aesop
 
 /-- For adelic c (n₀×p) and hermitian b (p×p), the element of G with k ↦ k, ι ↦ ι + kc*ε₀, l ↦ l
@@ -259,8 +261,9 @@ variable (g : G E s) (t : GL p (𝔸 E))
 def frameAt := g⁻¹.mat * ((D.lAdelic * t⁻¹.1ᴴ).fromCols (D.kAdelic * t.1)).fromCols D.iAdelic
 
 omit [WeilData E] in
-lemma gram_frameAt : (D.frameAt g t)ᴴ * stdForm E s * D.frameAt g t =
-  fromBlocks (fromBlocks 0 1 1 0) 0 0 (stdForm E s₀) := (U.gram_invariant ..).trans (by aesop)
+lemma pairingMatrix_frameAt : (D.frameAt g t)ᴴ * stdForm E s * D.frameAt g t =
+  fromBlocks (fromBlocks 0 1 1 0) 0 0 (stdForm E s₀) := (U.pairingMatrix_invariant ..).trans (by
+                                                                                        aesop)
 
 /-- g in G is adapted to t in GL_p(𝔸): the matrix g⁻¹(l t*⁻¹, kt, ι) has orthonormal columns at
 every infinite place and integral finite entries. -/
@@ -273,7 +276,7 @@ lemma exists_isAdapted_and_frame_eq : ∃ g, D.IsAdapted g t ∧ ∃ e : _ ≃ n
   D.frameAt 1 t * fromBlocks (o := n₀) (hypSpace E p).x.1 0 0 1 = g.mat.submatrix id e :=
   let m := D.frameAt 1 t * (hypSpace E p).x.1.fromBlocks (o := n₀) 0 0 1
   have h : mᴴ * stdForm E s * m = stdForm E (hypSigns p ⊕ᵥ s₀) := by
-    simp [m, ↓gram_mul, ↓gram_frameAt, ← stdForm_sum, ← (hypSpace ..).3]
+    simp [m, ↓pairingMatrix_mul, ↓pairingMatrix_frameAt, ← stdForm_sum, ← (hypSpace ..).3]
   have e := equivOfCardEq (by simp +arith [D.card_eq])
   let M := m.map (evalInf Classical.ofNonempty)
   have H : Mᴴ * signMatrix s * M = signMatrix (hypSigns p ⊕ᵥ s₀) := by
@@ -292,7 +295,7 @@ attribute [local simp] kAdelic lAdelic iAdelic kCoord iCoord lCoord mem_Γ_iff_r
 omit [WeilData E] in
 lemma levi_mem_Γ a {g₀} : g₀ ∈ V₀.Γ → D.levi (.map toAdele a, g₀) ∈ V.Γ
   | ⟨_, h⟩ => h ▸ by simp [-coe_units_inv, mat_ratEmbed, ← map_inv, ← Matrix.mul_assoc]
-                     simp [↓ ← map_J_inv, ← Matrix.map_mul, ← map_add, ← V.gram_point]
+                     simp [↓ ← map_J_inv, ← Matrix.map_mul, ← map_add, ← V.pairingMatrix_point]
 
 attribute [-simp] Matrix.one_apply coe_units_inv in
 /-- The unipotent element `Space.Splitting.radicalElt` with parameters x₀⁻¹c and b, for c a matrix
@@ -302,7 +305,7 @@ lemma radicalElt_mem_Gamma (c : Matrix n₀ p E) {b} : b ∈ ratMatrices E p p �
   D.radicalElt (V₀.x⁻¹.1 * c.map toAdele) b ∈ V.Γ
   | ⟨_, h⟩ => by simp [← h, ↓ ← map_J]
                  simp [← Matrix.map_mul, ← map_add, ← map_sub, ← map_mul, coe_units_inv,
-                   ← Matrix.map_one toAdele, ← V₀.gram_point]
+                   ← Matrix.map_one toAdele, ← V₀.pairingMatrix_point]
 
 omit [WeilData E] in
 lemma kAdelic_mulVec_mem_ratVectors {b} : b ∈ _root_.ratVectors E p →
@@ -440,7 +443,7 @@ omit [WeilData E] in
 omit [WeilData E] in
 lemma adjoint_mulVec_finFrameVector : ((D.frameAt g t).map snd)ᴴ *ᵥ D.finFrameVector g t a w b = b
   ⊕ᵥ a ⊕ᵥ w := by simpa [finFrameVector, stdForm, fromBlocks_mulVec, ↓Matrix.map_mul, -frameAt]
-  using! congr(.map $(D.gram_frameAt ..) (snd _ _) *ᵥ _)
+  using! congr(.map $(D.pairingMatrix_frameAt ..) (snd _ _) *ᵥ _)
 
 omit [WeilData E] in
 lemma exists_eq_finFrameVector y : ∃ a w b, y =

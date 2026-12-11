@@ -21,7 +21,7 @@ variable {E} [Field E] [CMType E] {ψ} {m : (E →+* ℂ) → ℤ} {k}
 
 /-- For ψ a character of finite ideles of type m(Φ_w) − m(Φ̄_w), with m(Φ_w) + m(Φ̄_w) = k
 constant, the algebraic Hecke character ψ|·|^{k/2} of infinity type m. -/
-def IsHeckeOfType.toAlgebraic : AlgHeckeChar E :=
+def IsHeckeOfType.toAlgebraic : AlgIdeleClassChar E :=
   ⟨(ψ * .toHomUnits ⟨⟨(finIdeleAbs · |>.sqrt), by simp⟩, id (by
   simp [finIdeleAbs])⟩ ^ k, .ofAdd m), (_ ⊓ idelesUnitOff ∅).isOpen_mono (by aesop_cat (add simp
   [finIdeleAbs, ideleAbs_eq_prod_of_v_eq_one])) (H.1.and (isOpen_idelesUnitOff _)), fun x ↦ by
@@ -33,18 +33,18 @@ def IsHeckeOfType.toAlgebraic : AlgHeckeChar E :=
   ψ (locIdele w x) * √w.q ^ (k * (Valued.v x.1).log) := by simp [toAlgebraic,
   norm_locField_eq_q_zpow, sqrt_eq_rpow, zpow_mul', ← rpow_zpow_comm]
 
-variable {n e} (χ : HeckeChar E) (ν : AutChar E)
+variable {n e} (χ : IdeleClassChar E) (ν : AutChar E)
 
 /-- If the unitary Hecke character χ is z ↦ ∏_w (z_w/|z_w|)^{n_w} at infinity, its finite part
 has type n: open kernel, and inverse to ∏_w (Φ_w x/|Φ_w x|)^{n_w} on E^×. -/
-lemma HeckeChar.isHeckeOfType_finPart (h : ∀ z, χ.1 (.map (.inl ..) z) = ∏ w,
+lemma IdeleClassChar.isHeckeOfType_finPart (h : ∀ z, χ.1 (.map (.inl ..) z) = ∏ w,
   (z.1 w / ‖z.1 w‖) ^ n w) : IsHeckeOfType χ.finPart n := ⟨χ.finPart.ker.isOpen_of_mem_nhds
   ((char_eventually_eq_one _ (χ.1.comp ⟨_, .units_map _ (.prodMk_right
   _)⟩).2).mono fun _ h ↦ by ext; congrm $h), fun x ↦ by simpa [h, Circle.ext_iff] using! χ.2 (.map
   (.inr ..) (principalIdele (K := E) x) * .map (.inl ..) (x.map (.pi _))) (by aesop)⟩
 
 lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) : CharUnramifiedAt
-  υ.finPart v := by simp_all [CharUnramifiedAt, HeckeChar.finPart, upsilon_eq_atUnif_zpow v]
+  υ.finPart v := by simp_all [CharUnramifiedAt, IdeleClassChar.finPart, upsilon_eq_atUnif_zpow v]
 
 /-- The partial Hecke L-function of the character x ↦ ν(x/x̄) of E, without the Euler factors at
 S ∪ S̄. -/
@@ -77,7 +77,7 @@ lemma charUnramifiedAt : CharUnramifiedAt ν.baseChange.finPart w :=
 ν(x/x̄) takes mutually inverse values at the chosen uniformisers at w̄ and at w. -/
 lemma atUnif_star : ν.baseChange.atUnif (star w) = (ν.baseChange.atUnif w)⁻¹ := by
   simpa [star_locIdele, (h.charUnramifiedAt b (by rwa [star_star])).apply_locIdele_eq_zpow
-    (.map _ _), HeckeChar.atUnif] using
+    (.map _ _), IdeleClassChar.atUnif] using
     (congr($(congr(ν.1 $(Subtype.ext (Prod.ext (star_mul_star ..) (star_mul' ..)).symm)).trans
     (map_inv ..)).1) : (ν.baseChange.finPart (star _)).1 = ν⁻¹.baseChange.atUnif w)
 

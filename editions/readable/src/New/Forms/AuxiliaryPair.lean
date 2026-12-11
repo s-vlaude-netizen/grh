@@ -100,7 +100,7 @@ at conj(ρ(y)ξ), ρ = `conjWeylRep`. -/
 lemma AuxPair.realPairWeil_harmonicPoly {γ'} y ξ : realPairWeil (s := O.signs) (s' := 1) (fun _ ↦
   negCount O.signs) γ' (1, y) (O.harmonicPoly (star ξ))
   = O.harmonicPoly (star (conjWeylRep _ O.detExp y ξ)) := by
-  erw [star_mulVec, weylRep_map, ← mulVec_transpose]
+  erw [star_mulVec, highestWeightRep_map, ← mulVec_transpose]
   simp [harmonicPoly, conjTranspose_transpose, Function.comp_def,
     MixedCartanEmbedding.intertwines, -mulVec_mulVec]
   open Calc in rw [pi_eq_sum_univ' (_ *ᵥ _)]
@@ -121,7 +121,7 @@ lemma AuxPair.FitsParams.exists_isJointHarmonic {l} (h : O.FitsParams l) : ∃ �
   exact (fun S ↦ (fun J ↦ ⟨_, fun w ↦ ⟨p w, funext (J w) ▸ S w⟩, by
     simp [*, ← (hcParameter_strictAnti.injective <| u _ _ ▸ t.eq_hcParameter · ·), harmonicPoly,
       highestVector, MixedCartanEmbedding.top]
-    simp [letterPoly, weylKernel, highestPoly, permArray, Matrix.map, tableauPoly, minor,
+    simp [letterPoly, highestWeightRepKernel, highestPoly, permArray, Matrix.map, tableauPoly, minor,
       AlgHom.map_det, rowSubst, ite_and, fockLetters, apply_ite, sum_filter], J⟩) fun w a ↦
     (p w).exists_isJointHarmonic.elim fun _ J ↦ by
     rw [← @Int.cast_inj ℂ, ← smul_left_inj J.2.1, ← J.2.2.1.1, (J.unique J.2.isPreJointHarmonic

@@ -41,10 +41,10 @@ variable {P} (D : Data P)
 lemma Data.card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
 /-- An orthonormal frame with the signs of Y₀ (`Data.signsY` 0). -/
 instance Data.unitarySignFrameY : Frame _ (D.signsY 0 ·) := Nonempty.some <|
-  have ⟨_, a, b⟩ := exists_frame_gradedGram D.shape.besselIndexEquiv (.id ℂ) one_pos
+  have ⟨_, a, b⟩ := exists_frame_gradedPairingMatrix D.shape.besselIndexEquiv (.id ℂ) one_pos
     ((D.card_neg_gridSigns false 0 0).trans (by grind)); ⟨@.mk _ _
-    ⟨(.mkOfMulEqOne _ _ (b rfl))⁻¹, by convert! a; simp [← ext_iff, gradedGram,
-    Shape.besselIndexEquiv, splitGram, middleGram, Fin.rev]; lia⟩ ⟨b rfl, Units.inv_mul _⟩⟩
+    ⟨(.mkOfMulEqOne _ _ (b rfl))⁻¹, by convert! a; simp [← ext_iff, gradedPairingMatrix,
+    Shape.besselIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia⟩ ⟨b rfl, Units.inv_mul _⟩⟩
 
 /-- For every infinite place v there is a Bessel system on G₁ with the formal degree and the
 reproducing property of the parameter ς(v) (doubled: `Data.paramW` v) and the U(X₀)-type with column
@@ -66,7 +66,7 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     diagramWeight_apply, sum_eq_ite 1, Pi.zero_apply] at * <;> grind [κ, (h ()).1, decrPosition]
   obtain ⟨d1, ⟨p, q⟩, ⟨_, ⟨B, rfl⟩, hG⟩, K, ⟨dq⟩, _, _, x, hR, T⟩ := _root_.formalDegree_pos hg,
     exists_equiv_decrPosition (h ()).1,
-    CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.1 (weylGram_posDef.isStrictlyPositive
+    CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.1 (highestWeightRepPairingMatrix_posDef.isStrictlyPositive
     (n := WeylIndex D.shape.κ w)), isIdempotentKernel_psiInFrame (p := D.unitarySignFrameY.1) hg,
     Orbital.harish_chandra_degree_and_orbital (hg.mono D.le_of_hasLogBound),
     D.shape.besselGraphMeasure_isMulRightInvariant, D.shape.besselGraphMeasure_finiteOnCompacts,
@@ -78,13 +78,13 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
   let rep : U (1 : Matrix D.shape.κ _ ℂ) →* unitaryGroup _ ℂ := .mk' (fun h ↦ ⟨φ (schur w fun _ ↦
     h), by simpa [mem_unitaryGroup_iff', φ, hG, star, ← U.inv_val_eq_conjTranspose,
     conjTranspose_nonsing_inv, mul_assoc]
-    using congr(B.1ᴴ⁻¹ * $(PolyRep.schur_conjTranspose_weylGram_schur .refl (κ := w) (fun _ ↦ h.1.1)
+    using congr(B.1ᴴ⁻¹ * $(PolyRep.schur_conjTranspose_highestWeightRepPairingMatrix_schur .refl (κ := w) (fun _ ↦ h.1.1)
              fun _ ↦ h) * B⁻¹)⟩) (by simp [schur_mul_left])
   obtain ⟨Y, hS⟩ := exists_isBesselFunction (rep := rep) (by simp [rep, φ]; fun_prop) (v :=
     .toLp ..) (fun k ↦ (dotProduct_comm (_ *ᵥ B.1 *ᵥ highestVector w u) (star (_ *ᵥ _))).trans (by
-    simpa [weylRep, hG, q, rep, φ, ↓star_mulVec, ↓star_highestVector, highestVector,
+    simpa [highestWeightRep, hG, q, rep, φ, ↓star_mulVec, ↓star_highestVector, highestVector,
       dotProduct_mulVec, mul_assoc, dsCoeff_of_mem_maxCompactU (h.hasGap () 0) (k := ⟨k, _⟩) k.2,
-      _root_.funext (h.lowestKType_eq _)] using! weylRep_coeff_eq_prod_weightMinors (κ := w) (e :=
+      _root_.funext (h.lowestKType_eq _)] using! highestWeightRep_coeff_eq_prod_weightMinors (κ := w) (e :=
       0) (fun _ ↦ p) _)) hg D.le_of_hasLogBound (T.laplace_method (β := D.b ^ 3) _ hg (h.hasGap ..)
     D.le_of_hasLogBound hL (L · |>.2) D.le_of_hasLogBound (ck ▸ D.le_of_hasLogBound) (ck ▸
     D.le_of_hasLogBound) (isProperMap_fst_besselPairHom x) (.subtype_mk (by simp; fun_prop) _) fun s
@@ -101,11 +101,11 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     lt_tsub_iff_right.2 (ck.ge.trans_lt' D.nat_lt_of_hasLogBound),
     ck.ge.trans' D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.le_of_hasLogBound⟩ d1 ((k _
     le_rfl).elim fun _ j ↦ by simpa [j] using (j.2 []).2.2) ?_).choose_spec⟩, dq, ⟨star B, (star
-    B)⁻¹.1, by simp [s.3, rep, φ, w, ← mul_assoc, hG ▸ weylGram_mul_schur _, ← star_mul]⟩,
+    B)⁻¹.1, by simp [s.3, rep, φ, w, ← mul_assoc, hG ▸ highestWeightRepPairingMatrix_mul_schur _, ← star_mul]⟩,
     fun y i ↦ by simpa [← integral_comp_frameEquiv (p := D.unitarySignFrameY.1), K.3] using!
     (eval_integral_piLp (s.integrable_smul K.2.comp_inv y).eval_piLp i).symm.trans congr($fx y i)
   rify at hL
-  simp [-prod_mul_distrib, Shape.bandConst, dq, volU, ↓card_rowIndex, ck]; rw [weylDimensionPoly,
+  simp [-prod_mul_distrib, Shape.bandConst, dq, volU, ↓card_rowIndex, ck]; rw [highestWeightRepDimensionPoly,
     card_rowIndex]; field_simp
   grw [le_abs_self (∏ _, _), abs_prod, (abs_prod ..).le, (abs_div ..).le, abs_sub, hL, hL, abs_two,
     (D.le_of_hasLogBound : _ / 2 ≤ D.b ^ 3), filter_subset, ← Nat.factorial_le bot_le,

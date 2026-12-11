@@ -114,7 +114,7 @@ lemma exists_lagrange_weights {M} {x : Fin M → ℤ} (hx : StrictAnti x) : ∃ 
 variable {n : _} [Fintype n]
 
 /-- A frame for the complex matrix J with signs ε: an invertible matrix p with pᴴJp = diag(ε). -/
-class SignFrame (J ε : outParam _) where (p : GL n ℂ) (gram_eq : p.1ᴴ * J * p.1 = signMatrix ε)
+class SignFrame (J ε : outParam _) where (p : GL n ℂ) (pairingMatrix_eq : p.1ᴴ * J * p.1 = signMatrix ε)
 
 variable {ε : _} {A J} {l : @HCParam n ε} [p : SignFrame J ε] [IsHermInvolution J]
 
@@ -130,7 +130,8 @@ omit [IsHermInvolution J] in
   Continuous l.psiInFrame := by fun_prop [HCParam.psiInFrame]
 
 lemma measurePreserving_frameEquiv : MeasurePreserving (frameEquiv (p := p)) :=
-  measurePreserving_haarU _ p.1 1 _ (by simp [p.2]) (by tauto)
+  measurePreserving_invariantMeasureU _ p.1 1 _ (by
+                                        simp [p.2]) (by tauto)
 
 lemma integral_comp_frameEquiv {E} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : USign ε → E) :
     ∫ g, f (frameEquiv g) = ∫ g, f g :=

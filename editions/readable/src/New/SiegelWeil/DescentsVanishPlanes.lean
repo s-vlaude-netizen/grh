@@ -83,7 +83,7 @@ lemma descentsVanish_add_planes (hY : V.IsAutomorphic Y) {w} (hw :
   constructor; rintro _ ⟨g, ⟨⟩⟩
   choose! ξ h1 i e using W'.exists_short_isotropic
   choose! γ hγ using fun l ↦ W'.witt (.of_ne_zero (h1 l <| ext_col fun () ↦ ·)) ⟨_,
-    D'.gram_lk⟩ (D'.gram_kk ▸ i l)
+    D'.pairingMatrix_lk⟩ (D'.pairingMatrix_kk ▸ i l)
   have b := ae_of_all V.quotMeasure fun h ↦ norm_mul_le_of_le (by
     simpa only [height, (V.move h).firstMinimum_le_one.antisymm one_le_firstMinimum, pow_zero,
       mul_one] using (exists_norm_name_le χ 1 disjoint_bot_left (Ψ :=
@@ -93,7 +93,7 @@ lemma descentsVanish_add_planes (hY : V.IsAutomorphic Y) {w} (hw :
       .default) [varrho_pairWeil, norm_sub_le, Θ.swap.theta_rat_mul, h₀, Θ.swap.theta_rat_mul,
       h₀] <;> simp [Γ, add_mul]) fun l ↦ (u h).rec fun Y u ↦ ⟨_, _, _, _, u,
       fun j ↦ by simpa [baseLattice, ↓move_vecAtPoint, ← hγ l, ← replicateCol_mulVec, col_apply', ←
-      mat_mul, ← ratEmbed_mulVec_vecAtPoint, archCoords] using e l j, le_rfl, .inr D'.gram_kk,
+      mat_mul, ← ratEmbed_mulVec_vecAtPoint, archCoords] using e l j, le_rfl, .inr D'.pairingMatrix_kk,
       fun z φ ↦ congr($(by simp [← vecAtPoint_hom]) - θ _ $(by simp [← zeroTerm_rho_kAdelic
       (matToVec (V.dualFrame.1 * V.coordMatrix 1 z)) φ, ↓homSource_kAdelic,
       -transpose_mul, ratMap, W'.map_J])), .inr fun φ B H ↦ cov fun b ↦ by

@@ -20,7 +20,7 @@ def charsTrivialOnRat (f : G → 𝔸 E) : Subgroup (G →ₜ* Circle) :=
 
 /-- The group of unitary Hecke characters of E: continuous circle-valued characters of the idele
 group trivial on principal ideles. -/
-abbrev HeckeChar := ↥(charsTrivialOnRat E _ Units.val)
+abbrev IdeleClassChar := ↥(charsTrivialOnRat E _ Units.val)
 
 /-- The group of continuous circle-valued characters of U(1)(𝔸), the norm-one adeles of the CM
 field E, trivial on elements coming from E. -/
@@ -31,12 +31,12 @@ variable {E} {R} [CommMonoid R] [StarMul R] [TopologicalSpace R] [ContinuousMul 
 
 /-- The homomorphism sending a unitary Hecke character of E to its restriction to the finite
 ideles, with values in ℂ^×. -/
-def HeckeChar.finPart : HeckeChar E →* (𝔸f E)ˣ →* ℂˣ :=
+def IdeleClassChar.finPart : IdeleClassChar E →* (𝔸f E)ˣ →* ℂˣ :=
   .mk' (Circle.toUnits.comp <| ·.1.1.comp finIdeleIncl) (by aesop)
 
 /-- The value of the Hecke character χ at the local idele given by the chosen uniformiser at the
 finite place w. -/
-def HeckeChar.atUnif (χ : HeckeChar E) w := (χ.finPart (locIdele w (uniformizer w))).1
+def IdeleClassChar.atUnif (χ : IdeleClassChar E) w := (χ.finPart (locIdele w (uniformizer w))).1
 
 /-- The continuous homomorphism x ↦ x/x̄ from the units of a commutative topological monoid R
 with involution to the elements u with uū = 1. -/
@@ -47,7 +47,7 @@ lemma coe_divStar (x : Rˣ) : (divStar x).1 = x * star ↑x⁻¹ := rfl
 
 /-- Base change: the homomorphism sending a character μ of U(1)(𝔸), trivial on rational points,
 to the Hecke character x ↦ μ(x/x̄) of E. -/
-@[simps! -isSimp] def AutChar.baseChange : AutChar E →* HeckeChar E := .mk' (fun μ ↦
+@[simps! -isSimp] def AutChar.baseChange : AutChar E →* IdeleClassChar E := .mk' (fun μ ↦
   ⟨μ.1.comp divStar, fun x ⟨y, h⟩ ↦ μ.2 _ ⟨y / star y, (star x).eq_mul_inv_iff_mul_eq.2 (by
     simp [← h, ← map_mul, div_mul_cancel_of_imp])⟩⟩) (by tauto)
 

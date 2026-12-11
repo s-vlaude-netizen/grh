@@ -75,18 +75,19 @@ def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
   | 0, _ => D.shape.besselIndexEquiv | _ + 1, _ => Fintype.equivOfCardEq (by simp; grind [n])
 
 /-- There is a space with the signs of Y_j that has J = 1 and x = 1 if j ≥ m, and for j < m has
-Gram matrix `gradedGram` and finite frame `gradedLatticeBasis`·k, with k integral and ≡ 1 at the
+Gram matrix `gradedPairingMatrix` and finite frame `gradedLatticeBasis`·k, with k integral and ≡ 1 at the
 chosen places above g. -/
-lemma exists_spaceY : ∃ V : Space D.E _ (D.signsY j), (D.m ≤ j → V.IsStd) ∧ ∀ h, V.J = gradedGram
+lemma exists_spaceY : ∃ V : Space D.E _ (D.signsY j), (D.m ≤ j → V.IsStd) ∧ ∀ h, V.J = gradedPairingMatrix
   (D.indexEquivY j h) ↑D.N ∧ ∃ k, (∀ x, intGL.map (reduceAt (D.chosen x)) k = 1) ∧ V.xFin.1 =
   gradedLatticeBasis (D.indexEquivY j h) D.ideleA D.piIdele (D.latticeScale j) * k.1.1 := if a :
-  j < D.m then have (w : D.Φ) := (exists_frame_gradedGram (D.indexEquivY j a) _ D.N_prime.pos
+  j < D.m then have (w : D.Φ) := (exists_frame_gradedPairingMatrix (D.indexEquivY j a) _ D.N_prime.pos
     (D.card_neg_gridSigns .. ▸ by grind)).choose_spec.1
   (exists_orthonormal_Ô (isUnimodular_gradedLatticeBasis_gram _ D.piIdele_spec.1)).elim fun l
-    h ↦ have H := (gram_mul ..).trans h.2
+    h ↦ have H := (pairingMatrix_mul ..).trans h.2
     ⟨⟨_, mkAdelicGL ((.mkOfMulEqOne _ _ <| (mul_assoc ..).trans <|
       this · ▸ signMatrix_mul_self _)⁻¹, (Units.mkOfMulEqOne _ _ H)⁻¹ * _),
-      gram_mkAdelicGL this (gram_mul_of_gram_eq H (liftResidue ..).1.2)⟩, by lia, fun _ ↦ ⟨rfl,
+      pairingMatrix_mkAdelicGL this (pairingMatrix_mul_of_pairingMatrix_eq H (liftResidue ..).1.2)⟩, by
+                                                                             lia, fun _ ↦ ⟨rfl,
       ⟨l, h.1⟩ * _, by simpa [mul_eq_one_iff_eq_inv'] using! congrFun (reduceFamily_liftResidue
       _), by apply mul_assoc⟩⟩ else ⟨_, isStd_signedSpace ∘ gridSigns_eq_one _, by lia⟩
 

@@ -73,22 +73,22 @@ omit [Fintype X] in
 @[simp] lemma Grading.gradeOf_stringReversal : ∀ i,
   Y₁.gradeOf (Y₁.stringReversal i) = -Y₁.gradeOf i := by simp +arith [reindex_equiv Y₁.indexEquiv]
 
-lemma Grading.map_gradedGram_mul_apply {R κ : Type} {M} [CommRing R] (f : E →+* R) (A :
-  Matrix ι' κ R) : ∀ i p, ((gradedGram Y'.indexEquiv M).map f * A) i p =
-  f (gradedGram Y'.indexEquiv M i (Y'.stringReversal i)) * A (Y'.stringReversal i) p := by
-  simp [gradedGram, mul_apply, reindex_equiv Y'.indexEquiv, apply_ite f, ← Fin.rev_eq_iff]
+lemma Grading.map_gradedPairingMatrix_mul_apply {R κ : Type} {M} [CommRing R] (f : E →+* R) (A :
+  Matrix ι' κ R) : ∀ i p, ((gradedPairingMatrix Y'.indexEquiv M).map f * A) i p =
+  f (gradedPairingMatrix Y'.indexEquiv M i (Y'.stringReversal i)) * A (Y'.stringReversal i) p := by
+  simp [gradedPairingMatrix, mul_apply, reindex_equiv Y'.indexEquiv, apply_ite f, ← Fin.rev_eq_iff]
 
 lemma Grading.vecMul_J_apply y : ∀ a, (y ᵥ* V.J.map toAdele) a =
-  y (Y.stringReversal a) * gradedGram Y.indexEquiv N (Y.stringReversal a) a := by
-  simp [Y.2, gradedGram, vecMul_apply_eq_sum, reindex_equiv Y.indexEquiv, apply_ite toAdele]
+  y (Y.stringReversal a) * gradedPairingMatrix Y.indexEquiv N (Y.stringReversal a) a := by
+  simp [Y.2, gradedPairingMatrix, vecMul_apply_eq_sum, reindex_equiv Y.indexEquiv, apply_ite toAdele]
 
-@[simp] lemma Grading.J_inv_eq_gradedGram : V.J⁻¹ = gradedGram Y.indexEquiv N⁻¹ := inv_eq_left_inv
-  (by simp [Y.2, gradedGram, entrywise, reindex_equiv Y.indexEquiv]; grind [Grading])
+@[simp] lemma Grading.J_inv_eq_gradedPairingMatrix : V.J⁻¹ = gradedPairingMatrix Y.indexEquiv N⁻¹ := inv_eq_left_inv
+  (by simp [Y.2, gradedPairingMatrix, entrywise, reindex_equiv Y.indexEquiv]; grind [Grading])
 
-lemma Grading.formAdjoint_apply y a b : V.formAdjoint V' y a b = gradedGram Y.indexEquiv N⁻¹ a
+lemma Grading.formAdjoint_apply y a b : V.formAdjoint V' y a b = gradedPairingMatrix Y.indexEquiv N⁻¹ a
   (Y.stringReversal a) * star (y (Y'.stringReversal b) (Y.stringReversal a))
-  * gradedGram Y'.indexEquiv N (Y'.stringReversal b) b :=
-  (Y'.vecMul_J_apply ..).trans (by simp [Y.J_inv_eq_gradedGram, map_gradedGram_mul_apply])
+  * gradedPairingMatrix Y'.indexEquiv N (Y'.stringReversal b) b :=
+  (Y'.vecMul_J_apply ..).trans (by simp [Y.J_inv_eq_gradedPairingMatrix, map_gradedPairingMatrix_mul_apply])
 
 lemma Grading.mem_besselGroup_iff : g ∈ Y₁.besselGroup ↔ ∀ i k, Y₁.gradeOf i ≤ Y₁.gradeOf k →
   (Y₁.indexEquiv.symm i).isRight ∨ (Y₁.indexEquiv.symm
@@ -109,7 +109,7 @@ lemma Grading.exists_besselGroup_proj : ∃ p : Y.besselGroup →* _, Continuous
     (U.of ?_ (toBlocks₁₁ ((V.ratCoordMatrix r).onFun Y.indexEquiv)) (flip .trans (congr(toBlocks₁₁
     ($((V.toRatCoords r).2).onFun Y.indexEquiv)).trans ?_) (r.rec ?_)))) ?_, G.continuous_iff.2 ?_,
     .symm ⟨?h, fun _ ↦ ((?h.2.1 _).2 ((MonoidHom.div_mem_ker_iff _).2 (?h.1 _).symm) :)⟩⟩ <;>
-    simp +contextual [G.mat, gradedGram, entrywise, Space.mem_Gamma_iff_ratCoordMatrix,
+    simp +contextual [G.mat, gradedPairingMatrix, entrywise, Space.mem_Gamma_iff_ratCoordMatrix,
     reindex_equiv Y.indexEquiv, ← (stdSpace ..).isEmbedding_ratCoordMatrix.2.eq_iff,
     mem_besselGroup_iff, Y.2, ratCoordMatrix_inclX, toBlocks₁₁] <;>
     first | fun_prop | simp [Space.ratCoordMatrix]; grind -funext [star_zero, sum_eq_zero]
@@ -133,8 +133,8 @@ lemma Space.ratCoordMatrix_inr g a b : V.ratCoordMatrix (1, g) a b = ((1 : Matri
 
 /-- For a hermitian space (J, x), the finite part x_f of x satisfies x_fᴴ J x_f = 1 over the
 finite adeles. -/
-lemma Space.gram_xFin : V.xFin.1ᴴ * V.J.map (↑) * V.xFin.1 = 1 := by
-  simpa [stdForm, -RingHom.coe_snd] using! congr(map $V.gram_point (RingHom.snd ..))
+lemma Space.pairingMatrix_xFin : V.xFin.1ᴴ * V.J.map (↑) * V.xFin.1 = 1 := by
+  simpa [stdForm, -RingHom.coe_snd] using! congr(map $V.pairingMatrix_point (RingHom.snd ..))
 
 variable {E X ι : Type} [Field E] [CMType E] [Fintype ι] {ε : ι → ℤˣ} {s : ℕ} {N : E}
   {V : Space E ι ε} (Y : Grading V N X s) (Y₁ : Grading V N ι' s) (h)

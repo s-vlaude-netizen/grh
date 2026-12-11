@@ -55,7 +55,7 @@ lemma Orbital.exists_laurent_orbital_integral [Nonempty n] (hg :
     [IsWeylAntisymm, torusEval_alternant, ← det_permute', submatrix, funext_iff])).trans
     (by simp [← k, h, field])⟩ : ∃ P, (∀ y x, X γ (c y x) = torusEval x P) ∧ alternant ε γ = Vc * P)
   let e (i : Subtype (IsKDominant ε (-l))) := X (i + δ)
-  let Φ p := (coeff p).lift _ ℂ _ X; let L := toLp (E := ℂ) 2 (haarK ε) ℂ
+  let Φ p := (coeff p).lift _ ℂ _ X; let L := toLp (E := ℂ) 2 (invariantMeasureK ε) ℂ
   have hX p x : torusEval x (Vc * p.1.lift _ ℂ _ Y) = ∑ w : W,
     w.1.sign * torusEval (x ∘ w.1) p := by
     simp [← hA, torusEval_alternant, det_apply', Fintype.prod_ite_zero, ← sum_filter]
@@ -159,14 +159,14 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
   ⟨weightMinors (-l.compactForm.lowestKType - l.lowestKType)
     (signMatrix ε), by simp [signMatrix], by
   intro x A hA
-  have ⟨i, O⟩ := integral_haar_eq_integral_openOrbit hg.1 ε (F := fun y ↦ weightMinors
+  have ⟨i, O⟩ := integral_invariantMeasure_eq_integral_openOrbit hg.1 ε (F := fun y ↦ weightMinors
     (-l.compactForm.lowestKType) (yᴴ * signMatrix ε * y) / weightMinors (-paramAddRho l) (yᴴ
     * A * y)) (fun y b hb ↦ by simp [← mul_assoc _ y.1, mul_assoc bᴴ, hb.2, hb.diag_ne_zero hg.1,
     lowestKType, twoRho, *, IsKDominant.weightMinors_oppBorel_mul (ε := 1) hg.1,
     IsKDominant.weightMinors_mul_borel (ε := 1) hg.1, hg.isKDominant_neg_paramAddRho, diagChar,
     field,
     show IsBorelMatrix (-l) bᴴ by simp_all [IsBorelMatrix, BlockTriangular], ↓← conj_mul']) ?_
-  rw [← ((maxCompactU 1).subtype.measurePreserving (by fun_prop) (μ := haarK 1) (fun _ ↦ by
+  rw [← ((maxCompactU 1).subtype.measurePreserving (by fun_prop) (μ := invariantMeasureK 1) (fun _ ↦ by
     simp [mem_maxCompactU]) (by simp)).hasLaw.integral_comp (integrable_of_compactSpace ?_).1] at O
   erw [← integral_const_mul, ContinuousMap.coe_mk, congrArg (integral _) (funext fun y :
     @maxCompactU n _ 1 ↦ (?_ : _ = l.compactForm.flenstedJensen (y⁻¹ * (signMatrix ε)⁻¹ * y)
@@ -175,7 +175,7 @@ lemma Orbital.orbital_eq_char_sub_offOrbitIntegral (hg : l.HasGap h) : ∃ σ, �
     Measure.measurePreserving_swap).fubini (integrable_of_compactSpace ?_)).2]
   any_goals fun_prop (disch := simp (disch := simp [*]) [maxCompactU.coe_inv])
   convert! (integral_skew_product (map_mul_right_eq_self _ ·.1) (integrable_of_compactSpace (ν :=
-    haarK ε) (f := (ofReal <| ‖weightMinors l.lowestKType ·‖ ^ 2 /
+    invariantMeasureK ε) (f := (ofReal <| ‖weightMinors l.lowestKType ·‖ ^ 2 /
     l.lowestKType.kTypeNormSq)).mul_prod i)).2 with _ g
   rw [dsCoeff_eq_flenstedJensen hg (mem_blockDiagAlg_iff_commute.2 rfl), flenstedJensen,
     ← integral_div, ← integral_const_mul]; congr with k
@@ -263,7 +263,7 @@ lemma Orbital.dotProduct_add_gain_le_comp_perm {n} [Fintype n] (o b : n → ℤ)
 Known result: Discrete series character on the compact Cartan by orbital integrals; formal
 degree. -/
 lemma Orbital.harish_chandra_degree_and_orbital {n : Type} [Fintype n] {ε} {l : HCParam ε} [Nonempty
-  n] (hg : l.HasLargeGap (10 * Fintype.card n ^ 5)) : l.formalDegree = weylDimensionPoly l ∧ ∀ x,
+  n] (hg : l.HasLargeGap (10 * Fintype.card n ^ 5)) : l.formalDegree = highestWeightRepDimensionPoly l ∧ ∀ x,
   x.Injective → (-1) ^ #(oppositePairs ε) * ∑ σ : Perm n, ∫ g, l.dsKernel (g⁻¹ * diagTorus ε (x ∘ σ)
   * g) = #{σ : Perm n | ε ∘ σ = ε} * star (l.compactForm.lowestKType.kTypeChar (diagTorusK x)) := by
   let h := 500 * Fintype.card n ^ 3 + 10 * Fintype.card n ^ 5; have g : l.HasGap h := by lia

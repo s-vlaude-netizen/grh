@@ -10,16 +10,16 @@ noncomputable section
 
 attribute [-simp] map_smul smul_algebraMap_eq_algebraMap_smul
 
-namespace Lift.KummerChart.JumpLattice
+namespace Lift.RootTowerChart.JumpLattice
 
 open Submodule DistribSMul algebraMap Module Matrix Set FrobGroup
-variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : KummerChart Γ} {O} {L :
+variable {p} [ThePrime p] [Γ : GroupOverGp p] {k : RootTowerChart Γ} {O} {L :
   JumpLattice O} {a : ℕ} {i : Letter} {n : ℤ} {x : L.Ambient} (Q : Submodule Ainf L.Ambient)
 
 instance : Module ℤ_[p] L.kisinLoc := inferInstance
 
 /-- For an A_inf-submodule Q of W(C^♭)⊗L, the Z_p-submodule of B =
-`Lift.KummerChart.JumpLattice.kisinLoc` of the elements that lie in Q. -/
+`Lift.RootTowerChart.JumpLattice.kisinLoc` of the elements that lie in Q. -/
 abbrev locKisinPart := (Q.restrictScalars ℤ_[p]).comap (L.kisinLoc.subtype.restrictScalars _)
 
 /-- The Z_p-module of the x in W(C^♭) ⊗ L that are invariant modulo Q: gx − x lies in Q for all
@@ -35,7 +35,7 @@ with exponents lo and deep for hi has them. -/
 @[simp] abbrev improvedExponent (lo hi : ℕ → ℤ → ℤ) a u :=
   min (hi a u) (ite (0 < lo a u) (hi a u) 0)
 
-/-- If x has exponents lo at the letter i (`Lift.KummerChart.JumpLattice.withExponents`) and gx − x
+/-- If x has exponents lo at the letter i (`Lift.RootTowerChart.JumpLattice.withExponents`) and gx − x
 has exponents hi for all g in Γ', then x has exponents hi(a, u) where lo(a, u) > 0 and min(hi(a, u),
 0) elsewhere. -/
 lemma mem_withExponents_of_deep {lo hi} (hx : x ∈ withExponents i lo) (H :
@@ -73,8 +73,8 @@ lemma exists_reaches_depth_succ a n : ∃ m, ∃ t : Fin m → galMonoid, ∃ υ
       smul_sub_mem_hodgeFil_of_valueField ⟨_, g, rfl⟩ t
       (valueAt_mem_valueField hμ hx) ((sub_mem_iff_left _ algebraMap_mem_hodgeFil_zero).1 e) (b _)⟩⟩
 
-variable {p : _} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.KummerChart Γ} {O : _} {L A C :
-  Lift.KummerChart.JumpLattice O} (b
+variable {p : _} [ThePrime p] [Γ : GroupOverGp p] {k : Lift.RootTowerChart Γ} {O : _} {L A C :
+  Lift.RootTowerChart.JumpLattice O} (b
   : A.Carrier →ₗ[O] L.Carrier →ₗ[O] C.Carrier) {x : L.Ambient} {y : A.Ambient}
 
 /-- For an O-bilinear map b: A × L → C of lattices, its W(C^♭)-bilinear extension (W(C^♭)⊗A) ×

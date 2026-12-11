@@ -92,7 +92,7 @@ structure GradeZeroPart (V : Space E ι ε) (V'' : Space E _ ε'') (wt : ι → 
   mem_range_index incl : incl ∈ Set.range index ↔ wt incl = 0
   incl : Matrix ι _ E
   incl_eq_zero a b : wt a ≠ 0 → incl a b = 0
-  gram_incl : inclᴴ * V.J * incl = V''.J
+  pairingMatrix_incl : inclᴴ * V.J * incl = V''.J
   grade_add a b : V.J a b ≠ 0 → wt a + wt b = 0
 
 omit [WeilData E] in
@@ -108,7 +108,7 @@ def GradeZeroPart.splitting (Z : GradeZeroPart V V'' w) : V.Splitting V'' {i // 
   have := congr((fun M ↦ (trace M, M * V.J⁻¹)) (V.J⁻¹ * $(show diagonal (if 0 < w · then 1 else 0) *
     V.J = V.J * diagonal fun i ↦ 1 - ite (0 < w i) 1 0 - ite (w i = 0) 1 0 by simp; grind
     [GradeZeroPart])))
-  by use inclMatrix E (↑), V.J⁻¹ * inclMatrix E (@Subtype.val ι _), Z.incl <;> simp [↓gram_incl,
+  by use inclMatrix E (↑), V.J⁻¹ * inclMatrix E (@Subtype.val ι _), Z.incl <;> simp [↓pairingMatrix_incl,
     Matrix.mul_assoc, Z.mem_range_index, V.isHermitian_J.inv.eq, ← @Nat.cast_inj E,
     ← Fintype.card_range Z.index, trace_mul_comm] at * <;>
     grind [GradeZeroPart, incl_eq_zero, star_zero, Fintype.sum_eq_zero]
@@ -118,7 +118,7 @@ then Hom(X', V'') is the weight-zero part of Hom(V', V). -/
 def GradeZeroPart.hom (Z : GradeZeroPart V V'' w) (hs' : Even s') (hw : ∀ i, Even (w i)) :
     GradeZeroPart (V'.hom V) ((stdSpace E X').hom V'') fun r ↦ w r.1 - Y'.gradeOf r.2 := by
   use Z.index.prodMap (.trans .inl Y'.indexEquiv.toEmbedding), ?_, Z.incl ⊗ₖ inclMatrix E
-    (Y'.indexEquiv ∘ .inl) <;> simp [gram_incl, hom_J, Y'.J_inv_eq_gradedGram] <;> simp [gradedGram,
+    (Y'.indexEquiv ∘ .inl) <;> simp [pairingMatrix_incl, hom_J, Y'.J_inv_eq_gradedPairingMatrix] <;> simp [gradedPairingMatrix,
     reindex_equiv Y'.indexEquiv] <;> grind [incl_eq_zero, GradeZeroPart]
 
 /-- The adelic map (T*, T') from V' to V⁻ ⊕ V'', for the frequency maps T : Y → Y' and T' : Y' →
@@ -227,7 +227,7 @@ lemma ArrowPair.finEval_inclXFin a b {g g' k k' x} (hx : Y''.inclXFin k = x) (e 
 attribute [local simp ←] Function.Embedding.toFun_eq_coe
 
 attribute [local simp] Function.Injective G.blockEmb stringMap stringReversal Subtype.ext_iff
-  stackedT flipSpace gradedGram hypSum
+  stackedT flipSpace gradedPairingMatrix hypSum
 
 variable (Y Y' Y'') (H : Odd s ∧ s' = s - 1 ∧ s'' = s' - 1 ∧ Y'.c = Y.c)
   (H' : Even (Fintype.card ι + Fintype.card ι''))

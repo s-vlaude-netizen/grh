@@ -119,13 +119,13 @@ seal HCParam.dsKernel
 tidy Λ on `Data.path` m and p-integral forms y as in `Data.FixedByEndLevels`. -/
 lemma Data.exists_mul_endPeriod_mem_embValRing : ∃ N ≠ (0 : ℕ), N ≤ exp (D.x ^ 99 * D.b ^ 2) ∧
   ∀ {ϑ n} {Λ : GridDatum ϑ} {y p} [Fact p.Prime] [PadicPlace p], IsTidy n (D.path D.m) Λ →
-  FixedByEndLevels ϑ y → p.Coprime ϑ.levelNorm → (∀ z g, weylGauge _
+  FixedByEndLevels ϑ y → p.Coprime ϑ.levelNorm → (∀ z g, highestWeightRepGauge _
   (endDetExp z 0) g ((D.endToAlgForm z (y z)).1 g) ≤ 1) → N * endPeriod Λ y ∈ embValRing :=
   D.endBranching.2.1.elim fun L ⟨B, C, _⟩ ↦ by
   choose a b c using boxes_endWeightData_le
   use (∏ τ, (D.gProd ^ D.b₁ * D.N₁) ^ (D.m * (L τ).natAbs)) * (?ν ^ D.m) ^ 2, ?_, le_exp_of_log_le
     ?_, fun h hy q k ↦ (embValRing.toAddSubgroup.comap (.mulLeft _)).nsmul_subset .rfl
-    (endPeriod_mem h hy (fun z j g v ↦ weylGauge _ (D.endDetExp z j) g (((?ν : ℂ) • ·)^[j] v) ≤ 1)
+    (endPeriod_mem h hy (fun z j g v ↦ highestWeightRepGauge _ (D.endDetExp z j) g (((?ν : ℂ) • ·)^[j] v) ≤ 1)
     ιₚ (fun _ _ _ j g h v ↦ .trans (by
     simpa [endKernel] using P.mem_raises_of_dvd (endDatum ..)
       (P.smul_vacuumDatum_mem_standardData norm_mul_gProd_pow_mem_modulus (by
@@ -135,7 +135,7 @@ lemma Data.exists_mul_endPeriod_mem_embValRing : ∃ N ≠ (0 : ℕ), N ≤ exp 
   grw [C, b, c] <;> simp; simpa using D.le_of_hasLogBound
   erw [Nat.cast_mul, mul_assoc, Nat.cast_pow, sq, ← smul_eq_mul (_ * _), mul_smul, ← map_smul,
     ← D.endPairing.map_smul₂, map_mul, ιₚ.map_dotProduct, Nat.cast_pow]
-  simp only [map_natCast, comp_def, ιₚ.map_mulVec, smul_iterate, mulVecLin_apply, weylGauge,
+  simp only [map_natCast, comp_def, ιₚ.map_mulVec, smul_iterate, mulVecLin_apply, highestWeightRepGauge,
     ← map_inv, Matrix.map_map, map_intCast, endBlockPoint,
     pi_norm_le_iff_of_nonneg one_pos.le] at a b ⊢
   rw [← (Units.inv_mul_eq_iff_eq_mul _).2 (B _ _ _ g⁻¹ ..), ← mul_assoc, Nat.cast_prod,
@@ -155,7 +155,7 @@ forms as in `Data.FixedByEndLevels`, σ an automorphism of ℂ. If the σ-conjug
 norms at most B, B′, then |σ(`Data.endPeriod`(Λ, y))| ≤ exp(x²⁰⁰b²)√B√B′. -/
 lemma Data.endPeriod_le {Λ : GridDatum 1} {y} (h :
   IsTidy (4 * D.m + 2 * D.m * D.m) (D.path D.m) Λ) (hy : FixedByEndLevels 1 y)
-  (σ : ℂ ≃+* ℂ) {B : _ → ℝ} (k : ∀ z g, weylNormSq (σ ∘ (D.endToAlgForm z (y z)).1 g) ≤ B z) :
+  (σ : ℂ ≃+* ℂ) {B : _ → ℝ} (k : ∀ z g, highestWeightRepNormSq (σ ∘ (D.endToAlgForm z (y z)).1 g) ≤ B z) :
   ‖σ (endPeriod Λ y)‖ ≤ exp (D.x ^ 200 * D.b ^ 2) * √(B false) * √(B true) := by
   choose a b _ using boxes_endWeightData_le
   let G := (D.x ^ 99 * D.b ^ 2).exp
@@ -163,7 +163,7 @@ lemma Data.endPeriod_le {Λ : GridDatum 1} {y} (h :
     (by with_unfolding_all exact
     Modulus.principalLevel_le_levelOfSubgroup norm_mul_gProd_pow_mem_modulus)).trans
     (by simpa [G] using D.le_of_hasLogBound)
-  choose _ q r using endPeriod_mem h hy (fun z j _ v ↦ √(weylNormSq (σ ∘ v)) ≤ G ^ j * √(B z))
+  choose _ q r using endPeriod_mem h hy (fun z j _ v ↦ √(highestWeightRepNormSq (σ ∘ v)) ≤ G ^ j * √(B z))
     σ.toRingHom (M := 1) (fun x z j o g h v u ↦ have k := ((D.endWeightData z).2.2.1 j).1
     ((P.norm_jet_le_of_isAdmissibleComb
       (P.isAdmissibleComb_vacuumDatum 1 (by simp [apply_ite, ite_le_one])) ..).2 1 k v).trans (by
@@ -191,7 +191,7 @@ Crude rows: integral twisted lifts and bounded conjugates. -/
 lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c ·) ∧ span ℂ {y |
     (∀ ϑ l [Fact l.Prime] ι, l.Coprime ϑ.levelNorm →
   (c ϑ / c 1 : ℂ) • D.iotaAtLevel ϑ y ∈ LevelPlaces.LevelForm.integralForms (l := l) ι) ∧
-  ∀ (σ : ℂ ≃+* ℂ) g, weylNormSq (σ ∘ (D.ι .one y).1 g) ≤ exp (D.x₁ ^ 2 * D.b ^ 2)} = ⊤ := by
+  ∀ (σ : ℂ ≃+* ℂ) g, highestWeightRepNormSq (σ ∘ (D.ι .one y).1 g) ≤ exp (D.x₁ ^ 2 * D.b ^ 2)} = ⊤ := by
   choose Λ q g α r R J using D.exists_isTidy_integral_eq_gridPeriod; choose N n C B using
     D.exists_mul_endPeriod_mem_embValRing
   choose c hc H using D.gridPeriod_climb le_rfl; choose Φ hΦ H using H _ Λ q
@@ -227,18 +227,22 @@ lemma Data.crude_rows : ∃ c : _ → ℂˣ, D.CostsSquares (2 * D.m * D.m) (c �
     intros; rw [levelSpace_smoothFormRep_apply (χ := 1) (by simpa)]; simpa using! L ..
     intro _ h g; simpa using! congr($((ξ ..).2 ⟨_, h⟩).1 g ⬝ᵥ _ *ᵥ $(q _ h).1 g)
   refine fun φ k ↦ (smul_mem_iff _ ?_).1 (subset_span ⟨fun ϑ p _ _ q ↦
-    weylGauge_le_one_of_integralAbove _ fun x _ i ↦ congr($(mul_left_cancel₀ (by simp)
+    highestWeightRepGauge_le_one_of_integralAbove _ fun x _ i ↦ congr($(mul_left_cancel₀ (by
+                                                                                 simp)
     (congr($(m.choose_spec _) i).symm.trans (δ ..))) ∈ embValRing).mpr (mul_mem
     (by simp [div_self_le_one]) (B (hΦ ϑ) (E ϑ x _ φ) q (Bool.rec (fun y ↦ h'
-    .. ▸ (weylGauge_deltaForm_le (by simp)).trans <| by simp [IsUltrametricDist.norm_intCast_le_one,
-    weylGauge_le_one_iff, *]) (by simpa using! k.1 p ·)))), fun σ x ↦ (o _).elim fun w ⟨u, v⟩ ↦
+    .. ▸ (highestWeightRepGauge_deltaForm_le (by
+                                     simp)).trans <| by simp [IsUltrametricDist.norm_intCast_le_one,
+    highestWeightRepGauge_le_one_iff, *]) (by
+                                  simpa using! k.1 p ·)))), fun σ x ↦ (o _).elim fun w ⟨u, v⟩ ↦
     u ▸ ?_⟩)
   simp [n, -card_pi]
   have s := D.endPeriod_le (hΦ 1) (E 1 x (σ.symm ∘ w) φ) σ (B := (ite · (D.x ^ 99 * D.b ^ 2).exp
-    (weylNormSq w))) (Bool.rec (fun _ ↦ h' .. ▸ (weylNormSq_deltaForm_le (by simp) ..).trans
+    (highestWeightRepNormSq w))) (Bool.rec (fun _ ↦ h' .. ▸ (highestWeightRepNormSq_deltaForm_le (by
+                                                                             simp) ..).trans
     (by simp [D.classAut_eq_bot_of_le_chosenLevel (levelY_le_chosenLevel ..) (a false zero_le),
     comp_def])) (k.2 σ))
-  have e := congr(‖$((PolyRep.coe_weylNormSq w).trans ((v w).symm.trans (.trans
+  have e := congr(‖$((PolyRep.coe_highestWeightRepNormSq w).trans ((v w).symm.trans (.trans
     (by simp [dotProduct, mulVec]; rfl) congr(σ $(δ _ 1 _ (σ.symm ∘ w) _)))))‖).le
   simp [abs_of_nonneg, ← mul_assoc, le_of_lt] at e s
   nth_grw 1 [hookNumber_le (by exact b false zero_le), div_self_le_one, s, C, ← mul_assoc,

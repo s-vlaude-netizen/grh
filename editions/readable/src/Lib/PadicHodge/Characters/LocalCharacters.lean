@@ -12,7 +12,7 @@ Abelian l-adic representations (1968), III, Appendix.
 This file: Local behaviour of l-adic avatars and of characters with finite inertia image. -/
 
 
-open NumberField Matrix.GeneralLinearGroup Polynomial QuotientGroup AlgHeckeChar
+open NumberField Matrix.GeneralLinearGroup Polynomial QuotientGroup AlgIdeleClassChar
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E] {A : ClosurePlace} {w :
   FinPlace E} {μ : Gal(Ω/E) →* (PadicAlgCl ℓ)ˣ} {m} [Fintype m]
 
@@ -36,24 +36,25 @@ lemma isFiniteTypeAt_char [Unique m] (c : Continuous μ) (H :
   ⟨⟨fun _ ↦ .mono I (by aesop), K.1⟩, by simp [JumpsRelAt, K, hasJumps_of_cyclotomicGp_zpow 0 _ _],
   fun _ ↦ ⟨by aesop, K.2.2 _ _⟩⟩
 
-variable [IsTotallyComplex E] (θ : AlgHeckeChar E)
+variable [IsTotallyComplex E] (θ : AlgIdeleClassChar E)
 
 variable (w) in
 /-- At each A over w the avatar of θ has finite type, jumps −n(ι⁻¹τ); each s of degree m ≤ 1 is
 Art(x), ord x = m, with X − ιθ_w(x) killing s. -/
 def AvatarCompatAt := ∀ ⦃A⦄, IsPlaceOver A w → let r := (scalar (Fin 1)).comp θ.avatar
   IsFiniteTypeAt r A ∧ HasJumpsAt r A ({-θ.1.2.toAdd ·}) ∧ ∀ s, ∀ m ≤ (1 : ℕ), ∀ h :
-    IsFrob A (w.q ^ m) s⁻¹, ∃ x, Valued.v x.1 = .exp (-m) ∧ localArtin Gal(Ω/E) A w x =
+    IsFrob A (w.q ^ m) s⁻¹, ∃ x, Valued.v x.1 = .exp (-m) ∧ localReciprocity Gal(Ω/E) A w x =
     (⟨s, inv_mem h.1⟩ : decompGroup ..) ∧ PolyKillsAt r A s (X - C (ιℓ (θ.1.1 (locIdele w x))))
 
 /-- If w ∤ ℓ and θ is unramified at w, the ℓ-adic avatar of θ at a geometric Frobenius at A over
 w equals ι of the value of θ at the local idele of the chosen uniformiser at w. -/
-lemma AlgHeckeChar.avatar_frob (hA : IsPlaceOver A w) (l : ↑ℓ ∉ w.1) (u :
+lemma AlgIdeleClassChar.avatar_frob (hA : IsPlaceOver A w) (l : ↑ℓ ∉ w.1) (u :
   CharUnramifiedAt θ.1.1 w) {s} (hs : IsFrob A w.q s⁻¹) : (avatar θ s).1 =
-  ιℓ (heckeCoeff θ.1.1 ∅ w) := (hA.exists_localArtin_eq hs 1).elim fun z e ↦ by simp [e,
-  u.apply_locIdele_eq_zpow z, heckeCoeff, θ.avatar_localArtin hA (.inl l) e.2]
+  ιℓ (heckeCoeff θ.1.1 ∅ w) := (hA.exists_localReciprocity_eq hs 1).elim fun z e ↦ by
+                                                                                simp [e,
+  u.apply_locIdele_eq_zpow z, heckeCoeff, θ.avatar_localReciprocity hA (.inl l) e.2]
 
-lemma AlgHeckeChar.eventually_avatar_frob : ∀ᶠ y in mostFrobenii E, (avatar θ y.frob).1 =
+lemma AlgIdeleClassChar.eventually_avatar_frob : ∀ᶠ y in mostFrobenii E, (avatar θ y.frob).1 =
   ιℓ (heckeCoeff θ.1.1 ∅ y.w) := eventually_mostFrobenii ((eventually_unramified _ θ.2.1).and
   (finite_natCast_mem ℓ).compl_mem_cofinite) fun y ⟨a, b⟩ ↦ θ.avatar_frob y.isPlaceOver b a y.isFrob
 
@@ -62,11 +63,12 @@ algebraic Hecke character θ of a totally complex E whose exponent n_σ vanishes
 with ισ inducing w. -/
 lemma avatarCompatAt_of_type_eq_zero (hk : ∀ σ, inducedPrime σ = w → θ.1.2.toAdd σ = 0) :
   AvatarCompatAt w θ := fun _ hA ↦ (isFiniteTypeAt_char (by fun_prop) (.of_surjOn (.map ιℓ ∘ kerLift
-  _) (fun _ ⟨_, k, e⟩ ↦ (hA.exists_localArtin_eq (inv_mem k) 0).elim fun x ⟨a, h⟩ ↦
-  ⟨_, ⟨_, locIdele_mem_idelesUnitOff a, rfl⟩, e ▸ Units.ext (θ.avatar_localArtin hA (.inr hk)
+  _) (fun _ ⟨_, k, e⟩ ↦ (hA.exists_localReciprocity_eq (inv_mem k) 0).elim fun x ⟨a, h⟩ ↦
+  ⟨_, ⟨_, locIdele_mem_idelesUnitOff a, rfl⟩, e ▸ Units.ext (θ.avatar_localReciprocity hA (.inr hk)
   h).symm⟩) (finite_quotient_image_of_isCompact θ.2.1 isCompact_idelesUnitOff_empty))).imp_right
   (.imp (·.congr hA (by grind)) fun p _ m _ h ↦
-  (hA.exists_localArtin_eq h m).imp fun _ b ↦ by simp [*, ← θ.avatar_localArtin hA (.inr hk) b.2])
+  (hA.exists_localReciprocity_eq h m).imp fun _ b ↦ by
+                                                 simp [*, ← θ.avatar_localReciprocity hA (.inr hk) b.2])
 
 /-- If `AvatarCompatAt` holds at w and θ is unramified at w, then at every A over w its ℓ-adic
 avatar is unramified (crystalline above ℓ), has jump −n(ι⁻¹τ) at τ, and X − ιθ_w(ϖ) kills

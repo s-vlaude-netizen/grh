@@ -24,7 +24,7 @@ lemma AuxPair.heckePolyOnForms_testValue_eq_zero [WeilData E] {y z} (h : O.Lifts
   O.heckePolyOnForms hw hS (O.testValue w) y = 0 := by
   cases Nat.exists_eq_add_of_lt O.rank_lt
   simp [O.heckePolyOnForms_eq_smul _ _ (h w hw hS), testValue, rankDiff, *, Finset.prod_range_succ,
-    add_assoc, field, AutChar.frobValue, HeckeChar.atUnif]
+    add_assoc, field, AutChar.frobValue, IdeleClassChar.atUnif]
 
 namespace Data
 /-- The natural number N_* = 2ft³, where f is the number of infinite places of E and t = 5r. -/

@@ -85,7 +85,7 @@ structure Data.IsFullMark extends D.IsMarked Λ where
   cover : ∀ τ ∈ D.tops, inducedPlace τ ∈ Λ ∨ star (inducedPlace τ) ∈ Λ
 
 /-- The O_ι-module of integral columns: the forms φ in `Data.Column` whose value φ(g) has gauge
-(`weylGauge`) at most 1 at g, for every g. -/
+(`highestWeightRepGauge`) at most 1 at g, for every g. -/
 abbrev Data.integralColumns :=
   (integralFormsAt D.Column 1).comap (D.Column.subtype.restrictScalars _)
 

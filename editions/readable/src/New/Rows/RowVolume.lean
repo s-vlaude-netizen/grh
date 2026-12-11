@@ -34,7 +34,7 @@ lemma Data.volume_iota_eq_prod_liftVolume : ∃ c, D.CostsSquares (D.m * D.m) c 
   choose! A n H using (@auxLift_injective_and_hasSum_inner _ D ⟨·, ·⟩)
   choose! C _ g using D.hasSum_inner_triLift false
   choose! p e e' using fun (ϑ : D.MFoldTwist) i h ↦
-    D.exists_common_hecke_rallis (ϑ.pow _) _ (a' := _ * (D.auxPair ϑ 1).gramFactor)
+    D.exists_common_hecke_rallis (ϑ.pow _) _ (a' := _ * (D.auxPair ϑ 1).pairingMatrixFactor)
     (V := D.spaceY 0) (fun _ ↦ (g i h ϑ · _)) (H (i + 1) (by simpa) _).2
   choose _ k _ t K using (exists_isTriangle ..).choose_spec.inner_weightedChain_eq rfl (fun ϑ i ↦
     C i • D.heckeOnGood _ _)

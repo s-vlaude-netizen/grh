@@ -97,7 +97,7 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
   have A {p : T → Prop} : (∀ w, p w) ↔ ∀ i (w : T' i), p ⟨w, by grind⟩ := by aesop
   choose P' F' h' using (S.exists_isFillingLevel <| T' ·)
   choose Z b c using fun i ↦ (h' i).exists_intermediateGroup_one_prime Sg i d hT.1 (by aesop)
-  let φ := MonoidHom.pi fun i ↦ U.map (e i) (by tauto) (S.map_splitGram_latMiddle _)
+  let φ := MonoidHom.pi fun i ↦ U.map (e i) (by tauto) (S.map_splitPairingMatrix_latMiddle _)
   have ψ x : S.charOnPlaces T x = ∏ i, S.charOnPlaces _ (e i x) := by
     with_unfolding_all refine
       (congrArg S.selfDualChar ?_).trans (map_sum S.selfDualChar.toAddMonoidHom ..)
@@ -106,7 +106,7 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
     let M := of fun a b (w : T) ↦ (y (f w)).1.1 a b ⟨w, by simp [T']⟩
     have k i : M.map (e i) = (y i).1.1 := by ext a b ⟨w, k⟩; cases (mem_filter.1 k).2; rfl
     refine ⟨U.of IsHermUnit.isUnit M (funext₃ fun a b ↦ A.2 fun i w ↦ ?_), by ext : 3; apply k⟩
-    simpa [← k, ← S.map_splitGram_latMiddle (e i),
+    simpa [← k, ← S.map_splitPairingMatrix_latMiddle (e i),
       ← map_conjTranspose_mul_mul (e i) (by tauto)] using! congr($((y i).2) a b w)
   have em := (continuous_pi (f := φ) fun i ↦ by
     simpa [φ] using! U.continuous_map (continuous_precomp' _)).measurableEmbedding
@@ -126,7 +126,7 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
       U.map, -Units.val_inv_eq_inv_val, ↓fun i ↦
       phase_eq (y := φ x i) ((B u).1 hu i) (by simpa using! (K _).le k i ⟨⟩)] at n
   have _ i := (h' i).isHaarMeasure_groupMeasure.sigmaFinite
-  obtain ⟨t, ht⟩ := exists_eq_smul_haar (.pi (F' · |>.groupMeasure)) ⟨su.forall.2 fun g ↦
+  obtain ⟨t, ht⟩ := exists_eq_smul_invariantMeasure (.pi (F' · |>.groupMeasure)) ⟨su.forall.2 fun g ↦
     ((em.2.measurePreserving
     F.groupMeasure).of_semiconj (measurePreserving_mul_right _ g) (map_mul _ · g) (by fun_prop)).2⟩
   have H Z : F.floorZeroForm (Q Z) = ‖t.toReal‖ₑ ^ 2 * t * ∏ i, (F' i).floorZeroForm (Z i) ∧
