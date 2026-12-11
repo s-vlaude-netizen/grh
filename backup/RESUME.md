@@ -115,3 +115,12 @@ module docs (`compact-tools/restore_docs.py` in the math repo; all 794 files kee
 the export must equal the round-3 solution hash `4ea535510ce328c5d52d983cb004dc6eac21c1e54499d965979c680da07887c5`. After a container restart, run `compact-tools/warm_cache.sh` first (cold disk: 1.5 MB/s for one reader,
 over 100 MB/s with 96 parallel readers). `compact-tools/profile_summary.py BUILD.log` turns the profiler lines into the fast edition's to-do list.
 
+
+## Readable edition v1 with functional names (2026-12-11, 02:15 UTC)
+v0 built (793 modules, exit 0, axioms fine), but its `Main` export differs from round 3's (comments and layout reach the export, see `notes/LAYOUT_AND_EXPORT.md`), so no kernel verdict is inherited: v1 gets its own six-kernel run.
+v1 = v0 with 566 constants renamed (`maps/functional_glossary.tsv` has the rules, `compact-tools/make_name_map.py` and `rename_consts.py` do it exactly through the `.ilean` reference files).
+Chain: `compact-tools/readable_v1_chain.sh` (stages rename, keep, project, sync, free, then `final_pipeline.sh`: build, challenge, axioms, export, six kernels); log folder `~/lsernau/grh-lean/final-verify-readable-v1/`, project `~/lsernau/grh-lean/grh-readable-v1/`.
+Problems the builds showed, all fixed in the tool: `lemma _root_.foo` declarations, `@[to_additive]` twins (explicit twin name in `maps/rename_fixups.tsv`), named arguments `(haar := ..)`, names inside `aesop (add simp [..])` and `simp +contextual [..]` lists (fixups too),
+a longer name before `by tac` moving the block column (`repair_blocks`), namespaces below the first renamed component and multi-line `open` (fixed 2026-12-11, math `20ac322`). `compact-tools/leftover_scan.py` now fails the rename stage if any old name component is still in the code.
+To relaunch after a container restart: `cd ~/lsernau/grh-lean/final-verify-readable-v1 && (setsid nohup bash <math>/riemann-lean/compact-tools/readable_v1_chain.sh >> chain.out 2>&1 < /dev/null &)`. Never run the `project` stage again (it deletes the built modules).
+After a rename fix: delete `stage_rename.done` and `stage_sync.done` first. `build.log` accumulates across attempts, so a watcher must compare error counts, not grep for the first `error:`.
