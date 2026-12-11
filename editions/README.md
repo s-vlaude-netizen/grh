@@ -12,7 +12,7 @@ and its own checks. They prove the same five theorems (`src/Statements.lean` and
 
 **How an edition is checked.** Every edition is built with the pinned Lean and Mathlib, the five theorems are checked for their axioms, and the constants of `Challenge` and
 `Main` are exported. If the export is byte-identical to the one of a tree that passed the six kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean and Lean's own),
-the edition inherits that verdict, because the kernels would be shown the same file. Otherwise it gets its own kernel run. Doc comments and layout never reach the export.
+the edition inherits that verdict, because the kernels would be shown the same file. Otherwise it gets its own kernel run. Comments and layout do reach the export, harmlessly for the kernel but visibly in the hash: exported constants carry source byte offsets (inside `match` annotations) and the numbering of auxiliary names moves, so even a pure comment edit changes the export hash (`../notes/LAYOUT_AND_EXPORT.md`). In practice an edition inherits a verdict only if its source text is byte-identical.
 
 **Why three folders.** One tree cannot be shortest, most readable and fastest at once: documentation, layout, long names and extra lemmas cost characters; the fewest characters cost
 readers; the cheapest elaboration may cost both. Each folder says what it optimises and what it gave up.

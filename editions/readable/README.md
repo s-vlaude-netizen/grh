@@ -36,9 +36,12 @@ with `BASE` the comment-free tree both come from (`grh-compacter`), `OURS` the s
 comment in front of every declaration that lacks one but has one upstream under the same keyword and name, then a check that the tokens, once comments are removed, are exactly those of
 `OURS` (all 794 files passed; 0 fell back). Doc comments that no longer sit in front of a declaration after the shortening were dropped (6).
 
-**Status of the proof check:** `edition_chain.sh` (build with the pinned Lean and Mathlib, `lake build Challenge`, axioms of the five theorems, export of `Challenge` and `Main`, comparison with the
-hashes of the verified `shortest` tree) is running on this tree. Result: *pending*. Until it says otherwise, treat this edition as built from the verified tree's code and not yet
-confirmed itself.
+**Status of the proof check (docs-only stage, "v0", 2026-12-11):** `edition_chain.sh` built this tree with the pinned Lean and Mathlib (793 modules, exit code 0, no errors),
+`lake build Challenge` passed, and the five theorems depend only on `propext`, `Classical.choice` and `Quot.sound`. The export of `Challenge` is byte-identical to the shortest edition's
+(`20eb99a0…`); the export of `Main` is not (`5cfbe57f…` against `4ea53551…`), so this stage inherits no kernel verdict and was not sent through the kernels itself. Reason: the exported constants depend on the source text (byte offsets inside `match` annotations, numbering of auxiliary names), which the documentation changes (details and tests in
+[`../../notes/LAYOUT_AND_EXPORT.md`](../../notes/LAYOUT_AND_EXPORT.md)). Checked so far: the code lines of all 794 files equal the shortest edition's (comments blanked; 3 whitespace-only
+differences) and the referenced constants of all 794 modules are the same; in 20 modules recompiled from this tree, 17 have identical constants and 3 differ in those annotations and
+numbers. That is evidence, not a proof of equality. The edition to cite is the next stage, with the functional names; it gets its own six-kernel run.
 
 ## Next
 
