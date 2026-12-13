@@ -1,0 +1,4 @@
+lakefile.fast.toml: lake exit 0, 83 min 0 s wall, 794 modules built, finished 2026-12-13T17:15:16Z
+lakefile.toml: lake exit 0, 94 min 10 s wall, 794 modules built, finished 2026-12-13T18:49:39Z
+olean files of the two builds: identical (794 files)
+bench_builds finished 2026-12-13T18:49:41Z
