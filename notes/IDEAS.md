@@ -15,6 +15,8 @@ There is no normal form and no confluence. What Lean does internally is the SymP
 `omega` simplify propositions and terms while a proof is being built, which is how one call can replace a chain of steps. Nothing built in turns a finished proof
 text into a shorter one.
 
+**The moves used so far, with their yields:** `notes/EQUIVALENCES.md`.
+
 **What exists** (from memory, not looked up today).
 * In Lean and Mathlib: lints for removable things (unused variables, simp arguments, tactics, imports; `lake exe shake`, `#min_imports`), suggestion tactics
   (`simp?`, `aesop?`, `exact?`, `apply?`, `rw?`, `hint`, `try?`), automation (`grind`, `omega`, `aesop`), search by statement (Loogle, LeanSearch, Moogle),
