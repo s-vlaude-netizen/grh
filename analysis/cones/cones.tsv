@@ -17658,6 +17658,38 @@ X	Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite	1
 X	Mathlib.Algebra.Ring.CharZero	26
 X	Mathlib.LinearAlgebra.DirectSum.Finite	1
 X	Mathlib.CategoryTheory.Presentable.IsCardinalFiltered	22
+Y	Mathlib.Computability	13	43
+Y	Mathlib.Analysis	10366	64221
+Y	Mathlib.FieldTheory	1338	8035
+Y	Init	5977	26928
+Y	Mathlib.AlgebraicGeometry	2441	16691
+Y	Aesop	2	4
+Y	Std	3	23
+Y	Mathlib.LinearAlgebra	4556	27626
+Y	Mathlib.Algebra	22109	84714
+Y	Mathlib.Dynamics	128	558
+Y	Mathlib.GroupTheory	2742	12069
+Y	Mathlib.Control	1	2
+Y	Mathlib.Data	7062	27715
+Y	Mathlib.Geometry	806	4819
+Y	Mathlib.Logic	986	3721
+Y	Mathlib.Combinatorics	420	2044
+Y	Mathlib.RepresentationTheory	435	2121
+Y	Mathlib.SetTheory	769	3258
+Y	Mathlib.RingTheory	9879	69044
+Y	Mathlib.MeasureTheory	5408	36342
+Y	Batteries	127	519
+Y	Mathlib.Basic	1665	4903
+Y	Mathlib.AlgebraicTopology	155	846
+Y	Mathlib.Probability	74	565
+Y	Mathlib.Lean	14	27
+Y	Mathlib.Topology	10058	46961
+Y	Mathlib.Order	6563	23000
+Y	Mathlib.ModelTheory	1	6
+Y	Mathlib.CategoryTheory	9226	47069
+Y	Mathlib.NumberTheory	3111	22607
+Y	Mathlib.Tactic	481	1709
+S	no_range_library_constants	20784
 S	no_range_project_constants	177
 S	kind.inductive	2419
 S	kind.opaque	79

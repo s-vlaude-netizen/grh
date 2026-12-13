@@ -77,28 +77,28 @@ Source lines of the declarations that the whole proof reaches, by folder (two pa
 
 ## 4. What of the libraries the whole proof uses
 
-Constants of the whole proof's closure that lie outside the project, by origin, with the number of modules that hold at least one of them and the source lines of those modules (so the lines are an upper bound of what a port would have to reproduce: a module may be used by one constant).
+Constants of the whole proof's closure that lie outside the project, by origin. A source declaration (a `theorem`, `def`, `instance`, ...) makes several constants (its generated lemmas, proof terms, projections), so the number of declarations is the better size of what a port would have to reproduce; its source lines are the declarations' ranges (with doc comments). The last two columns count whole modules that hold at least one used constant, an upper bound.
 
-| origin | constants | modules touched | lines of those modules |
-|---|---:|---:|---:|
-| `Mathlib.Algebra` | 34,354 | 902 | 249,916 |
-| `Mathlib.RingTheory` | 18,696 | 538 | 159,926 |
-| `Mathlib.Analysis` | 16,206 | 467 | 178,539 |
-| `Mathlib.Topology` | 15,285 | 427 | 144,470 |
-| `Mathlib.CategoryTheory` | 14,912 | 419 | 143,355 |
-| `Mathlib.Data` | 11,150 | 349 | 97,852 |
-| `Mathlib.Order` | 9,465 | 214 | 80,296 |
-| `Init` | 9,334 | 158 | 82,619 |
-| `Mathlib.LinearAlgebra` | 7,818 | 233 | 84,492 |
-| `Mathlib.MeasureTheory` | 7,492 | 201 | 86,342 |
-| `Mathlib.NumberTheory` | 5,613 | 156 | 52,868 |
-| `Mathlib.AlgebraicGeometry` | 3,995 | 86 | 31,523 |
-| `Mathlib.GroupTheory` | 3,979 | 96 | 37,746 |
-| `Mathlib.Basic` | 2,548 | 48 | 13,866 |
-| `Mathlib.FieldTheory` | 2,476 | 56 | 22,058 |
-| `Mathlib.Logic` | 1,693 | 35 | 11,505 |
+| origin | constants | declarations used | their source lines | modules touched | lines of those modules |
+|---|---:|---:|---:|---:|---:|
+| `Mathlib.Algebra` | 34,354 | 22,109 | 84,714 | 902 | 249,916 |
+| `Mathlib.RingTheory` | 18,696 | 9,879 | 69,044 | 538 | 159,926 |
+| `Mathlib.Analysis` | 16,206 | 10,366 | 64,221 | 467 | 178,539 |
+| `Mathlib.Topology` | 15,285 | 10,058 | 46,961 | 427 | 144,470 |
+| `Mathlib.CategoryTheory` | 14,912 | 9,226 | 47,069 | 419 | 143,355 |
+| `Mathlib.Data` | 11,150 | 7,062 | 27,715 | 349 | 97,852 |
+| `Mathlib.Order` | 9,465 | 6,563 | 23,000 | 214 | 80,296 |
+| `Init` | 9,334 | 5,977 | 26,928 | 158 | 82,619 |
+| `Mathlib.LinearAlgebra` | 7,818 | 4,556 | 27,626 | 233 | 84,492 |
+| `Mathlib.MeasureTheory` | 7,492 | 5,408 | 36,342 | 201 | 86,342 |
+| `Mathlib.NumberTheory` | 5,613 | 3,111 | 22,607 | 156 | 52,868 |
+| `Mathlib.AlgebraicGeometry` | 3,995 | 2,441 | 16,691 | 86 | 31,523 |
+| `Mathlib.GroupTheory` | 3,979 | 2,742 | 12,069 | 96 | 37,746 |
+| `Mathlib.Basic` | 2,548 | 1,665 | 4,903 | 48 | 13,866 |
+| `Mathlib.FieldTheory` | 2,476 | 1,338 | 8,035 | 56 | 22,058 |
+| `Mathlib.Logic` | 1,693 | 986 | 3,721 | 35 | 11,505 |
 
-Totals: Mathlib 160,756 constants in 4,416 modules (of 8,624 modules, 2,340,927 lines in this checkout; the touched modules have 1,470,499 lines, 63 %); core `Init`/`Std`/`Lean`: 9,340 constants in 161 modules, 87,337 lines; other packages: 227 constants in 15 modules.
+Totals: Mathlib 160,756 constants = 100,807 declarations with 510,716 source lines, in 4,416 modules (of 8,624 modules, 2,340,927 lines in this checkout; the touched modules have 1,470,499 lines, 63 %); core `Init`/`Std`/`Lean`: 9,340 constants = 5,980 declarations, 26,951 source lines, in 161 modules; other packages: 227 constants = 129 declarations, 523 lines. Together the libraries contribute 106,916 declarations and about 538,190 source lines that the proof uses, next to the project's 13,054 declarations and 85,423 lines.
 
 ## 5. What the closure consists of (for translating it into another system)
 
