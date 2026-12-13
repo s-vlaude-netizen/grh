@@ -14,6 +14,8 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | 2026-12-07 | Ask whether the tree is smaller than any other version and whether a new record is possible; push the work to GitHub so it is not lost. |
 | 2026-12-08 | Promote a new shortest proof in the README *with the date found*, since it is only the shortest as of that date. |
 | 2026-12-09 | Enter the challenge "Shortest Riemann Hypothesis Proof"; fork it; use the public `grh` repo as workspace and data dump. |
+| 2026-12-13 | The aim is a human-readable proof that is mathematically shorter, not only shorter in spelling; the challenge's pull requests may serve as a basis, and notes on the structure should help both people and models to understand the proof and then shorten it. |
+| 2026-12-13 | Cross-check the proof outside Lean (port to Rocq, formerly Coq, or another system) to make sure no systematic Lean flaw was exploited (`notes/IDEAS.md`). |
 
 ## Rules for what counts as shorter
 

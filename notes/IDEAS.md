@@ -45,3 +45,16 @@ text, of which this proof has little (measured).
 ## Proofs as equivalence classes (framing from the human, 2026-12-09)
 
 Every shortening step is an equivalence transformation between proofs: the statement is fixed, and Lean's kernel checks that the new proof term has the same type. SymPy keeps an expression's value and searches for a cheaper form; here the statement is kept and the search is over proofs. Proofs of one statement are all equal (proof irrelevance), so there is more room than in algebra but no normal form to aim at, only search. A simplifier would be a set of rewrite moves (inline, extract a shared lemma, replace a manual proof by a Mathlib lemma, merge near-duplicates), each accepted only if Lean checks it and it is shorter. The round passes in `riemann-lean/compact-tools` are a first, crude version of this.
+
+## Cross-check outside Lean (asked 2026-12-13)
+
+**The question.** Port the proof to Rocq (the proof assistant formerly called Coq), or check it in some other independent system, to make sure no systematic bug in Lean was exploited.
+
+**What is covered already.** Every constant of the solution is replayed by six kernels (nanoda 0.4.33, nanoda_bin 0.4.19, con-ron, con-leche, lean4lean, Lean's own), written independently of each other, and the axioms are only `propext`, `Classical.choice` and `Quot.sound`. An implementation bug in one kernel would have to be present in all six in the same way. The six check the same type theory (definitional proof irrelevance, `Quot`, structure eta, literals), so a flaw of the theory itself would not show.
+
+**Why not a source port.** The proof is about 76,000 lines on top of Mathlib, and Rocq has no library of that depth (adeles, class field theory, unitary groups, Hodge theory); a port would be a new formalisation.
+
+**Routes to study first** (task in the session list; a short report in `notes/` should say for each what it rules out and what it does not):
+1. Translate the exported kernel terms (`lean4export`, about 205,000 declarations) into another checker: Rocq, or a logical framework such as Dedukti/Lambdapi, or Metamath Zero. Find out which Lean features have no counterpart there (proof irrelevance, `Quot`, literals) and how existing translators treat them.
+2. Read the consistency results for Lean's type theory (Carneiro, *The Type Theory of Lean*; the lean4lean project) and state exactly what they cover.
+3. The statement side, separately: `Statements.lean` imports only Mathlib; a human should compare Mathlib's definition of `RiemannHypothesis` with the textbook statement.
