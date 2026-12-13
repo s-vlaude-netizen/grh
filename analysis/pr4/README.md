@@ -22,4 +22,17 @@ State of 2026-12-10 10:30 UTC. Source: `SUBMISSION.md` of the pull request (head
 The token score counted a character that stands for `by simp [ * ]` as one token, and Python's `\w` glued Cyrillic characters to the names next to them, so a respelling lowered the count without shortening the proof. The compressed size hardly moves under a respelling
 (the tables are part of the text and are paid for), but it does shorten names: pull request #3 renamed 9,704 identifiers and is 3.2 % under the authors' edition. `compact-tools/expandmap.py` (in `math`) writes a respelled tree out again from the entry's own map.
 
+## A later state of the same author's branch (tables of names, not entered)
+
+The same author's repository also holds a branch state of 22,116 lines that keeps names and repeated phrases in two tables read by a parser. Its own README calls it not entered because it is open whether such tables are within the challenge's rule about data, says that it passed the challenge's verifier, and says "Nothing about the mathematics is new here". I did not build it. Measured on the text (`xzscore.py`, comment-free, white space normalised):
+
+| edition | lines (challenge score) | text bytes | xz bytes | xz against pull request #3 |
+|---|---:|---:|---:|---:|
+| pull request #3 | 36,970 | 4,279,240 | 1,365,024 | 0 % |
+| pull request #4, as entered | 25,643 | 3,463,954 | 1,360,460 | -0.33 % |
+| the tables state | 22,116 | 3,224,082 | 1,363,828 | -0.09 % |
+| the readable edition here (793 files, all names and comments kept) | 76,494 | 5,744,074 | 1,409,172 | +3.23 % |
+
+From 36,970 to 22,116 lines (-40 %) the compressed size does not move: the information in the text is the same, and the tables state is 0.25 % larger than the entered state once the tables are counted. The lines are re-encoding. All editions lie within 3.5 % of each other in compressed size (1.36 to 1.41 MB); the readable edition's +3.2 % is the names pull request #3 shortened. A proof that is mathematically shorter has to lower this number, which only a change of the argument or its structure can do.
+
 To verify it with the challenge's own verifier: `compact-tools/verify_entry.sh ENTRY_SRC WORK` of the `math` repository (about 3 hours on 4 cores for pull request #3; the CI limit is 280 minutes).
