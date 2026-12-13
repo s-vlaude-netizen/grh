@@ -54,7 +54,7 @@ names, like comments, reach the exported constants, see [`../../notes/LAYOUT_AND
 
 ## Next
 
-- the open eponyms (the last table of [`NAMES.md`](NAMES.md): Bessel, Hecke, Weil, Hodge, Tate, ...): each family needs its own reading, a word can mean several things in the authors' text,
+- the open eponyms (Bessel, Hecke, Weil, Hodge, Tate, Galois): [`GLOSSARY.md`](GLOSSARY.md) now gives each a plain reading and lists its definitions. Renaming them is open on purpose: for most the eponym is the standard name of a precisely defined object (Hodge–Tate weight, Weil representation), and a paraphrase would be a description, not a name; where a plain term is just as exact (a Hecke operator is a double coset operator) a renaming round, with its own six-kernel run, can follow,
 - shared lemmas extracted from repeated proof steps, with a proof map that follows them,
 - documentation for the 43.6 % of declarations that have none, starting with those on the path from `Main`.
 
