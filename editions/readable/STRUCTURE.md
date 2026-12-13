@@ -10,25 +10,25 @@ Written by hand from [`../../analysis/cones.md`](../../analysis/cones.md), which
 
 ## How much of the project each step reaches
 
-| step | declarations | source lines | share of all 85,423 |
+| step | declarations | source lines | share of all 83,610 |
 |---|---:|---:|---:|
-| A | 6,718 | 35,344 | 41 % |
-| B | 10,953 | 65,330 | 76 % |
-| C | 12,407 | 79,624 | 93 % |
-| (⋆) | 12,986 | 84,524 | 99 % |
-| the five theorems of `Main` | 13,054 | 85,423 | 100 % |
+| A | 6,391 | 34,135 | 41 % |
+| B | 10,530 | 63,784 | 76 % |
+| C | 11,930 | 77,896 | 93 % |
+| (⋆) | 12,492 | 82,717 | 99 % |
+| the five theorems of `Main` | 12,559 | 83,610 | 100 % |
 
 ## What the numbers say
 
 * **Nothing separates.** C alone reaches 93 % of the lines the proof uses, B 76 %, A 41 %. The pieces are nested, not parallel strands that could be read or shortened one at a time.
-* **B has no part of its own.** Only 4 declarations (31 lines) are reached by B and by neither A nor C. Everything B needs is also needed by A or C.
-* **Used by all three (29,064 lines, 34 %):** the common core, mostly `Lib.Weil` (4.1K lines), `Lib.DiscreteSeries` (4.0K), `Lib.Adelic` (3.8K), `Lib.General` (2.8K), `Lib.ClassField` (2.8K), `New.RealPlace` (2.2K), `New.Filling` (1.7K), `Lib.CM` (1.4K), `Lib.GLn` (1.1K).
-* **Used by two (37,698 lines, 44 %), 90 % of it by B and C but not A (34,039 lines):** the arithmetic-geometry side, mostly `Lib.Shimura` (6.0K), `Lib.Cohomology` (5.3K), `New.Filling` (3.5K), `Lib.GaloisRep` (3.1K), `Lib.PadicHodge` (3.0K), `Lib.PadicComparison` (2.7K), `Lib.Weil` (1.9K), `New.Exchange` (1.8K).
-* **Only C (15,058 lines, 17.6 %):** the Selmer, rows and lifts strand: `New.Selmer` (3.3K), `New.Rows` (2.3K), `New.Lift` (1.5K), `New.Exchange` (1.5K), `Lib.ClassField` (1.3K), `Lib.PadicHodge` (1.2K), `Lib.Cyclotomic` (0.7K). This is the largest piece that only one step uses.
-* **Only A (2,621 lines, 3.1 %):** the Hecke and columns strand: `New.TwistedHecke` (1.1K), `New.Columns` (0.8K), `New.Seesaw` (0.4K).
-* **Glue (72 declarations, 951 lines):** reached by (⋆) or `Main` only: `New.Endgame`, `New.Main`, `Lib.Analytic`, the statements.
-* **No dead code.** All 13,054 declarations of the closure are reached; no project declaration is left out, which agrees with `compact-tools/deadchain.py`.
-* **The libraries are about six times the project.** The proof reaches 100,807 Mathlib and 5,980 core declarations (about 538K source lines) next to the project's own 13,054 declarations (85K lines); `analysis/cones.md` section 4 has them by area.
+* **B has no part of its own.** Only 2 declarations (27 lines) are reached by B and by neither A nor C. Everything B needs is also needed by A or C.
+* **Used by all three (27,969 lines, 33.5 %):** the common core, mostly `Lib.DiscreteSeries` (4.0K lines), `Lib.Weil` (4.0K), `Lib.Adelic` (3.7K), `Lib.General` (2.8K), `Lib.ClassField` (2.8K), `New.RealPlace` (2.1K), `New.Filling` (1.7K), `Lib.CM` (1.1K), `Lib.GLn` (1.0K), `Lib.LocalGL` (0.9K).
+* **Used by two (37,212 lines, 44.5 %), 90 % of it by B and C but not A (33,635 lines):** the arithmetic-geometry side, mostly `Lib.Shimura` (5.9K), `Lib.Cohomology` (5.3K), `New.Filling` (3.5K), `Lib.GaloisRep` (3.1K), `Lib.PadicHodge` (3.0K), `Lib.PadicComparison` (2.7K), `Lib.Weil` (1.9K), `New.Exchange` (1.7K) (the "shared" column of `analysis/cones.md` section 3 counts all three pairs).
+* **Only C (14,868 lines, 17.8 %):** the Selmer, rows and lifts strand: `New.Selmer` (3.2K), `New.Rows` (2.3K), `New.Lift` (1.5K), `New.Exchange` (1.4K), `Lib.ClassField` (1.3K), `Lib.PadicHodge` (1.2K), `Lib.Cyclotomic` (0.7K). This is the largest piece that only one step uses.
+* **Only A (2,589 lines, 3.1 %):** the Hecke and columns strand: `New.TwistedHecke` (1.1K), `New.Columns` (0.8K), `New.Seesaw` (0.4K).
+* **Glue (71 declarations, 945 lines):** reached by (⋆) or `Main` only: `New.Endgame`, `New.Main`, `Lib.Analytic`, the statements.
+* **Almost no dead code.** 165 project declarations (192 lines, 0.23 %) occur in no proof term: `rfl`-proved `@[simp]` lemmas, coercion instances and unread structure fields (`analysis/cones.md` section 6, list in `analysis/cones/unreached.tsv`). They work while elaborating: the deletion build of round 1 failed (`KERNEL_CHECK.md` section 5 in the `math` repository's `riemann-lean`), so they stay.
+* **The libraries are about six times the project.** The proof reaches 100,791 Mathlib and 5,996 core declarations (about 538K source lines) next to the project's own 12,559 declarations (84K lines); `analysis/cones.md` section 4 has them by area.
 
 ## Where a mathematically shorter proof could come from
 
