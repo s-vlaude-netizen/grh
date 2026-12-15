@@ -106,6 +106,54 @@ Over all 39,600 distinct files: `sorry` 0, `axiom` 0, `native_decide`/`ofReduceB
   declarations an atom can refer to from a given module. Names are only valid inside the scope they were read in (`names_inferred.tsv` has a scope column).
 * The cheapest complete fix is on the authors' side: publish the name dictionary that the renaming step must have used.
 
+## 7. Why numbered? What the files can and cannot say
+
+Two readings of the numbering were tested against the data. A renaming script leaves the same traces whatever its
+purpose, so the files cannot settle it, and nothing here asserts intent.
+
+| Measurement | Value |
+|---|---|
+| Numbered names are fixed width (`w`/`v` + 6 digits), all 282,309 distinct ones | 7 characters |
+| Ids are uniform over 0..999,999 | project-01 deciles about 7.3k each |
+| Spearman(definition order, id), 1,031 files with at least 20 numbered declarations | 0.0011 |
+| Spearman(occurrence count, id), all 282,309 names | -0.0022 |
+| Numbers shared by a `w` and a `v` name | 117 observed, 109 expected for independent draws |
+| Comments or docstrings in the 39,600 distinct files | 0 |
+| Mean length of the 367 recovered readable names | 11.8 characters (10.7 weighted by use), against 7 for the ids |
+
+* **"The numbering shortens the text."** Renaming the anchored names removes about 3.7 characters per occurrence, and
+  stripping every comment shortens the files too. But the ids are fixed width and not ordered by frequency (a scheme
+  aimed at size would give the most frequent names the shortest ids). Compressed size before and after was not
+  measured, so shortening is a side effect that fits the data, not a demonstrated aim.
+* **"The numbering anonymises or protects."** Equally consistent: one dictionary (the same number always stands for
+  the same name component), applied before elaboration. The `tow...`/`tov...` names are Lean's own projections, `to`
+  plus a renamed parent structure, which shows the renaming happened before Lean ran.
+* **What can be said.** A dictionary exists on the authors' side and the release contains no key. The readable
+  statements are tied to the numbered proofs by the authors' own `*Proved.lean` files (section 3). Why the names are
+  numbered is not visible in the files.
+* **`v` and `w`.** No documented meaning. `v` names tend to be recurring generic names (among the top 30,000: 1,944 `v`
+  names with median 103 occurrences, 67 % ending at least 5 declarations; 28,056 `w` names with median 46, 17 %);
+  `v` is 13 % of all occurrences. A tendency, not a rule.
+
+## 8. Architecture of the abc proof (read from the definitions; the names are mine)
+
+The statement side is readable (`Statements/AbcInequalityRationals.lean`): `AbcInequality := forall n,
+NaturalInequalityAt (1/(n+1)) (tower 3 (12 n + 90))`, with `naturalRadical m = prod of the primes of m` and
+`tower 0 x = x`, `tower (h+1) x = 2^tower h x`. The hub `P/M51623.lean` proves it by one call of the master theorem
+`w053171` (`P/M95433.lean:21`, here `abc_of_uniformBound`). It concludes `AbcInequality` and the triple-log form, and has
+four hypotheses (my reading):
+
+1. `w570589`: for every explicit uniform bound `B` of a Diophantine-approximation-type property (`v285448`), the
+   inequality "above a height" holds for every `j >= 2` (the arithmetic input; supplied in the hub);
+2. `SizeBound`: the auxiliary data has size at most `2^(48 j (depth j + 1))`;
+3. `UniformOfAboveHeight`: from the above-height inequality below `tower 2 x` get `NaturalInequalityAt (1/(n+1))
+   (tower 3 (x+1))` (turns a threshold statement into a uniform constant);
+4. `TripleLogOfTowerBounds`: tower bounds on the thresholds give the triple-log form.
+
+The same file proves `w586686`, the explicit uniform bound, from an auxiliary-datum hypothesis `w779380 w885786` and an
+explicit approximation statement `E.w969710.w734085`. Scoped names for these are in `names_inferred.tsv` (scope
+`P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387`); they are readings of the definitions, not authors' names.
+
 ## Files
 
 `names_certain.tsv` (367 atoms), `names_inferred.tsv`, `rosetta_pairs.tsv` (415 pairs), `atoms_top3000.tsv`, `summary.txt`, `hygiene.txt`, `macros.txt`.

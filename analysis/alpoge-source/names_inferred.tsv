@@ -2,3 +2,14 @@
 v921748	Place	P.M22562,P.M84431	read: def v921748 := {v : Valuation F ℤᵐ⁰ // surjective ∧ trivial on k} (P.M84431)
 v121985	ord	P.M22562,P.M84431	read: def v921748.v121985 (P) (f) : ℤ := -WithZero.log (P.1 f)
 w143389	derivative_minpoly_mul_mem_adjoin_of_ord_nonneg	P.M22562,P.M91713	read: g′(y)·f ∈ k[x,y] when y and f have no pole where x has none
+w252312	AbcAboveHeight	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M41697.lean:101: ∀ coprime a+b=c with B ≤ log c: (1-1/j)·log c < log rad(abc)
+w451474	AbcTripleLogSaving	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:50: C < log2 log2 log2 c → log c - log rad(abc) ≤ A·log c/(log2 log2 log2 c - C)
+w704086	AbcTripleLogForm	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M23522.lean:10: the same with A = 12, C = 78 (statement vocabulary, AbcStatement namespace)
+w523620	AbcNumberFieldExplicit	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M23522.lean:14: ∀ d t, number-field inequality at degree d, ε = 1/(t+1), K = tower 2 (2500·2^d·(t+2))
+w590723	UniformOfAboveHeight	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:48: B ≤ tower 2 x → AbcAboveHeight (n+2) B → NaturalInequalityAt (1/(n+1)) (tower 3 (x+1))
+w771819	SizeBound	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:45: ∀ j ≥ 2, size j ≤ 2^(48·j·(depth j + 1))
+w925023	TripleLogOfTowerBounds	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:53: (∀ j ≥ 2, ∃ B ≤ tower 2 (A·j+C), AbcAboveHeight j B) → AbcTripleLogSaving A (A+C+1)
+w053171	abc_of_uniformBound	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M95433.lean:21: master theorem, concludes AbcInequality ∧ AbcTripleLogForm
+w330295	numberFieldAbc_of_towerBound	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M95433.lean:29: (tower : w349787) → AbcNumberFieldExplicit
+w710886	heightThreshold	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:21: B (3·(600·j)+5) 2 (depth j + 1) (size j) + 2
+w877623	IsUniformBound	P.M51623,P.M95433,P.M09223,P.M41697,P.M23522,P.M62387	read P/M09223.lean:30 and P/M62387.lean:14: F bounds the parameter of property C uniformly in all sizes <= a <= k
