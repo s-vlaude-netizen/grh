@@ -16,6 +16,7 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | 2026-12-09 | Enter the challenge "Shortest Riemann Hypothesis Proof"; fork it; use the public `grh` repo as workspace and data dump. |
 | 2026-12-13 | The aim is a human-readable proof that is mathematically shorter, not only shorter in spelling; the challenge's pull requests may serve as a basis, and notes on the structure should help both people and models to understand the proof and then shorten it. |
 | 2026-12-13 | Cross-check the proof outside Lean (port to Rocq, formerly Coq, or another system) to make sure no systematic Lean flaw was exploited (`notes/IDEAS.md`). |
+| 2026-12-15 | Ask whether software-engineering methods, such as finding repeated patterns or exact line sequences to pull out into a function or lemma, have shortened the proof, and to try more in that direction (`analysis/clones.md`). |
 
 ## Rules for what counts as shorter
 
@@ -23,6 +24,7 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 |---|---|
 | 2026-12-07 | Using existing Mathlib lemmas and theorems is legitimate; putting everything on one line by removing line breaks is not. The record needs a better formulation than a line count. These became the "own rules" (content edits only). |
 | 2026-12-08 | Ideas found in other, shorter editions may be adopted and combined on top of our own. |
+| 2026-12-15 | Think of the work as test-driven development: the passing test is the proof compiling with the unchanged Riemann hypothesis statement, and the proof is refactored to be shorter while that test stays green. |
 | 2026-12-09 | Simplify the proof where possible; extract repeated functions; split strands into intermediate lemmas, classes or theorems; aim at a short, simple proof with only the essential structure, for human understanding. Generalization is a later, separate thread. |
 | 2026-12-09 | Work on a readable form: expand the shortest (renamed, packed) proofs back to a clear structure with meaningful names, simplify there, and apply the packing and renaming tricks only at submission. |
 

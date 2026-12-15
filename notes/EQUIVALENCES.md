@@ -30,6 +30,9 @@ Each of these is undone by a table or a formatter, so none of them is a shorter 
 Tried and gave nothing (or could not be used): replacing whole proofs or `have` blocks by one `grind`/`simp`/`omega`/`aesop` call (about 500 trials, 0 accepted; a later pilot projects 0.04 %);
 `exact?` against Mathlib on 570 theorems (0 hits); a shape matcher over Mathlib statements (144 proposals, none unified); repeated proof fragments (16 tokens or more, three times or more: 0.9 % of the text, nothing
 usable); deleting declarations that no proof term uses (165 declarations, 192 lines: the source needs them to elaborate, and the deletion build failed).
+The clone survey of 2026-12-15 (`analysis/clones.md`) adds: no exact block of two or more lines occurs twice in the declarations; one pair of near-copy declarations (68 tokens); exact binder runs
+that recur are worth at most 0.38 %; 370 theorem pairs where one conclusion is an instance of the other, and none of the 288 variants `B := A ..` compiles.
+How a move is tested (test-driven): the passing test is the build, the axiom check and `lake comparator` on the unchanged `Challenge` statements; the cheap form is a single-module compile in a private trial file.
 
 ## 3. Moves that change the argument
 

@@ -55,8 +55,27 @@ Even if every repeated window could be turned into one lemma or macro, at most a
 
 The most frequent: `[Field E] [CMType E]` (73 times), `[Field E] [NumberField E]` (36), `[Field E] [CMType E] [WeilData E]` (28), `{E} [Field E]` (40). The authors already moved shared binders into `variable` lines (1,910 of them); what is left would need new bundled classes with instances (a `class` that extends the four structures, plus an instance from the parts) and risks instance-resolution trouble, for at most 0.38 %.
 
-## 5. What this says
+## 5. Semantic clones: a theorem whose statement is an instance of another theorem's
 
-* There is no cheap pattern-extraction gain: the largest bound in this note is 0.38 %, and the realistic part is much smaller than the bound.
-* Repeats are not the only kind of duplication: a lemma whose statement is an instance of another lemma needs no text match. That is the semantic scan in `compact-tools/Specialise.lean` (section 6, filled in when the run finishes).
-* The test-driven loop that protects every refactoring already exists: the build plus `lake comparator` against the unchanged `Challenge` statements, the allowed axioms and six kernels; per-edit tests are single-module compiles (`golf.py`).
+Text matching cannot see a lemma that is a special case of another lemma. `compact-tools/Specialise.lean` (run with `specialise.sh`, about 5 minutes with a warm cache) looks for pairs (A, B) of project theorems such that, with B's binders as local hypotheses, the conclusion of A (all binders as metavariables) unifies with B's conclusion at reducible transparency. A's hypotheses are then matched against B's hypotheses. If all match, `B := A ..` proves B and B's own proof is redundant.
+
+| step | number |
+|---|---:|
+| project theorems (modules `Lib`, `New`) | 9,528 |
+| candidate pairs (every rare constant of A, one occurring in 2 to 40 statements, also occurs in B) | 41,254 |
+| pairs whose conclusions unify | 370 (310 different B, 156 different A) |
+| of these, all of A's hypotheses matched (open = 0, free = 0) | 2 |
+| pairs with A available in B's module and B's proof of at least 12 tokens | 175 (152 different B, 101 modules) |
+| variants compiled (`B := A ..` and `B := by apply A <;> assumption`) | 288 |
+| variants that compile | **0** |
+
+The two pairs with every hypothesis matched are both cases where the general lemma comes after the special one in the same file and is proved from it (`sphericalCompat_of_odd` uses `sphericalCompat_of_split`, and a theta lemma pair in `Lib/Weil/DualPair/PairSplitting`), so they cannot be used. The pairs with a long B proof look like clones by their conclusion only; the extra hypothesis of A is the content that B proves (for example `isCover_of_points` against `IsPointwiseSurjective.isCover`: A needs the surjectivity of one map, B has the surjectivity of a twisted one). Duplicate definitions with equal type and value: one group, `Side.recOn` and `Side.casesOn`, which Lean generated.
+
+A false positive that the harness caught: the first run reported one pass, `New.Selmer.RowBalanced.relLength_obeyingCocycles_le` (a 42-line proof replaced by `relLength_le_of_inj ..`, 2,267 characters). `compact-tools/golf.py` had cut the lemma at the `:=` of a `let L := ..` in the *statement*, which produced a syntax error that Lean reports on the following line, outside the variant's own lines. `spec_try.py` now recompiles every apparent pass alone and demands a trial without any error; that pass and one more fail it. The same hazard exists for the `lib` variants of `golf.py` in earlier rounds, whose accepted edits were all recompiled in the real file and verified by the full build, so no wrong edit got into a tree.
+
+## 6. What this says
+
+* There is no cheap extraction gain. The largest bound in this note is 0.38 % (binder bundles); text-level repeats are almost absent, near-copies of declarations do not exist, and the semantic scan finds no lemma that follows from another one.
+* This is what a refactoring pass reports when the code has been compacted before: the authors' compaction removed copy-and-paste, and the project's own general lemmas are already used.
+* Test-driven development describes the loop that protects every change here. The test is the build plus `lake comparator` against the unchanged `Challenge` statements, the allowed axioms and six kernels; the cheap tests are single-module compiles in a private trial file (`golf.py`, `spec_try.py`), and the harness tests itself (planted near-copies for `clones.py`, the solo recompile for `spec_try.py`). A refactoring counts when the test stays green.
+* What is left is class 3 of `notes/EQUIVALENCES.md`: changing the argument. `analysis/outline.md` lists where it would pay.
