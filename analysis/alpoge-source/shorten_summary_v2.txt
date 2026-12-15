@@ -1,0 +1,62 @@
+files read 100481, distinct contents 39600; chars 315497891, non-whitespace chars 234463017, lines 6044132
+top-level text by kind (chars, share of all chars):
+  <decl, long>        290157295   92.0 %
+  <decl, short>         8924149    2.8 %
+  variable              3425198    1.1 %
+  open                  3290387    1.0 %
+  <other>               3236188    1.0 %
+  namespace             1476993    0.5 %
+  end                   1311533    0.4 %
+  import                1189819    0.4 %
+  noncomputable          674689    0.2 %
+  set_option             426555    0.1 %
+  omit                   294980    0.1 %
+  section                173805    0.1 %
+  attribute              104525    0.0 %
+  include                 83566    0.0 %
+  local                   26652    0.0 %
+  macro                   11752    0.0 %
+  universe                10851    0.0 %
+  scoped                   5136    0.0 %
+  syntax                     47    0.0 %
+
+numbered atoms: 282309 distinct, 6466176 occurrences = 45263232 chars (14.3 % of all chars)
+  boundary shape (embedded-before, embedded-after): (False, False)=6446448, (True, False)=19697, (False, True)=31
+  embedded prefixes: to x19597, ? x51, ' x49
+  embedded suffixes: _assoc x31
+  distinct tokens of length <= 6 in the corpus (names a renaming must avoid): 42400; extra excluded tokens: 1093; atoms used as to<id>: 114
+
+renaming schemes, frequency ordered (7 chars per id today); saving counts every occurrence:
+  decimal rank, prefix letter kept (w0, w1, ... w9, w10, ...)
+    saves 14155707 chars = 4.5 % of all chars, 6.0 % of non-whitespace; occurrences by new length: 2:5%, 3:10%, 4:24%, 5:29%, 6:23%, 7:8%
+  ASCII letters/digits, >= 2 chars, avoiding corpus tokens
+    saves 29082239 chars = 9.2 % of all chars, 12.4 % of non-whitespace; occurrences by new length: 2:52%, 3:45%, 4:2%
+  ASCII letters/digits, >= 1 char, avoiding corpus tokens
+    saves 29082239 chars = 9.2 % of all chars, 12.4 % of non-whitespace; occurrences by new length: 2:52%, 3:45%, 4:2%
+  hard cap (every id one char): 38797056 chars = 12.3 % of all chars
+
+exact clones among declaration blocks of >= 150 chars: 26413 groups with copies, removable chars 23498267 = 7.45 % of all chars
+   copies under one module name (variants of a module): 11049918 chars; under different module names: 12448349 chars (3.95 % of all chars)
+   different modules x3, 14790 chars: private theorem w500194 (hfix : v519249) (hlift : w567295)  [P/M54587.lean | P/M80820.lean | P/M37724.lean]
+   different modules x3, 10143 chars: private lemma w481967 (w169090 : w573378) {ι κ : Type} [Fintype ι] [De  [P/M32738.lean | P/M09922.lean | P/M15677.lean]
+   different modules x2, 20028 chars: theorem w156499 : w456977 := by  [P/M88352.lean | P/M35468.lean]
+   different modules x3, 9847 chars: theorem w799376 : w093983 := by  [P/M03305.lean | P/M20900.lean]
+   different modules x2, 19181 chars: private lemma w730236 {FP w920562 w851296 w326116 w406886 : ℕ → ℕ} (w1  [P/M13411.lean | P/M14192.lean]
+   different modules x11, 1859 chars: private lemma w885829 (A : Matrix (Fin g) (Fin g) ℝ) (hA : A.PosDef) :  [P/M07088.lean | P/M09948.lean | P/M16334.lean]
+   x2, 32096 chars: theorem w392269 {w591178 : ℕ} (w772902 : w591178 ≤ c₁) (hk : 20 * c₁ + 2 ≤ k) (h  [P/M61013.lean]
+   x3, 14790 chars: private theorem w500194 (hfix : v519249) (hlift : w567295)  [P/M54587.lean]
+   x2, 29386 chars: theorem w178017.w632578 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w91356  [P/M98603.lean]
+
+shape (atoms abstracted) clones among declaration blocks of >= 150 chars: 28084 groups with copies, removable chars 25777693 = 8.17 % of all chars
+   copies under one module name (variants of a module): 11731955 chars; under different module names: 14045738 chars (4.45 % of all chars)
+   different modules x3, 14790 chars: private theorem w500194 (hfix : v519249) (hlift : w567295)  [P/M54587.lean | P/M80820.lean | P/M37724.lean]
+   different modules x3, 10143 chars: private lemma w481967 (w169090 : w573378) {ι κ : Type} [Fintype ι] [De  [P/M32738.lean | P/M09922.lean | P/M15677.lean]
+   different modules x2, 20028 chars: theorem w156499 : w456977 := by  [P/M88352.lean | P/M35468.lean]
+   different modules x3, 9847 chars: theorem w799376 : w093983 := by  [P/M03305.lean | P/M20900.lean]
+   different modules x2, 19181 chars: private lemma w730236 {FP w920562 w851296 w326116 w406886 : ℕ → ℕ} (w1  [P/M13411.lean | P/M14192.lean]
+   different modules x2, 18839 chars: theorem w428890 : w783505 := by  [P/M92155.lean | P/M49589.lean]
+   x2, 32096 chars: theorem w392269 {w591178 : ℕ} (w772902 : w591178 ≤ c₁) (hk : 20 * c₁ + 2 ≤ k) (h  [P/M61013.lean]
+   x3, 14790 chars: private theorem w500194 (hfix : v519249) (hlift : w567295)  [P/M54587.lean]
+   x2, 29386 chars: theorem w178017.w632578 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w91356  [P/M98603.lean]
+
+module names with several distinct contents: 3946 names, 4087 extra files, 30857643 chars; 19263427 chars (62 %) of those lines already occur in the first variant
