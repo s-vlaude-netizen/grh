@@ -160,3 +160,4 @@ explicit approximation statement `E.w969710.w734085`. Scoped names for these are
 Tools in `math/riemann-lean/compact-tools/`: `alpoge_index.py` (index), `alpoge_names.py` (certain names), `alpoge_dossier.py`, `alpoge_rename.py`,
 `alpoge_hygiene.py`. Reproduce: unpack the tarballs into one directory each, then
 `python3 -I alpoge_index.py OUT ROOT…` → `python3 -I alpoge_names.py OUT OUT` (about 25 s on 4 cores).
+- `shortening.md` with `shorten_summary.txt`, `clones_across_files_*.tsv`, `clones_in_project*`, `dead_*`, `closures.tsv`: size, redundancy, closure sizes per statement, the mirror check, and why nothing was compiled here.

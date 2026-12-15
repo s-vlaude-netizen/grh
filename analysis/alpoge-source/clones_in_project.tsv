@@ -1,0 +1,401 @@
+saving	project	copies	chars	private	first line	modules
+19181	project-03	2	19181	True	private lemma w730236 {FP w920562 w851296 w326116 w406886 : ℕ → ℕ} (w190408 : w171961 FP)	P/M14192.lean | P/M13411.lean
+19181	project-01	2	19181	True	private lemma w730236 {FP w920562 w851296 w326116 w406886 : ℕ → ℕ} (w190408 : w171961 FP)	P/M14192.lean | P/M13411.lean
+18590	project-03	11	1859	True	private lemma w885829 (A : Matrix (Fin g) (Fin g) ℝ) (hA : A.PosDef) :	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M41367.lean
+18590	project-01	11	1859	True	private lemma w885829 (A : Matrix (Fin g) (Fin g) ℝ) (hA : A.PosDef) :	P/M07088.lean | P/M09948.lean | P/M41367.lean | P/M29875.lean
+14790	project-02	2	14790	True	private theorem w500194 (hfix : v519249) (hlift : w567295)	P/M54587.lean | P/M80820.lean
+14491	project-03	2	14491	True	private lemma w692147 {c₀ w326116 FP w920562 FS w406886 : ℕ → ℕ}	P/M39067.lean | P/M15682.lean
+14491	project-01	2	14491	True	private lemma w692147 {c₀ w326116 FP w920562 FS w406886 : ℕ → ℕ}	P/M39067.lean | P/M15682.lean
+13432	project-03	5	3358	True	private theorem w262330 {τ τ' P N : Matrix (Fin g) (Fin g) ℂ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M03777.lean
+13432	project-01	5	3358	True	private theorem w262330 {τ τ' P N : Matrix (Fin g) (Fin g) ℂ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M03777.lean
+13013	project-zilber-pink	8	1859	True	private lemma w885829 (A : Matrix (Fin g) (Fin g) ℝ) (hA : A.PosDef) :	P/M07088.lean | P/M41367.lean | P/M29875.lean | P/M46268.lean
+12492	project-zeros	3	6246	True	private theorem w526910 {sc : w816080} {q q' : ℕ} [NeZero q] [NeZero q'] {a : ℕ → ℝ → ℝ≥0}	P/M31719.lean | P/M12945.lean | P/M62115.lean
+12420	project-03	3	6210	True	private lemma w589921 (𝒞 : Cone) {L L' : Type} [Field L] [Field L'] [NumberField L']	P/M14192.lean | P/M56487.lean | P/M13411.lean
+12420	project-01	3	6210	True	private lemma w589921 (𝒞 : Cone) {L L' : Type} [Field L] [Field L'] [NumberField L']	P/M14192.lean | P/M56487.lean | P/M13411.lean
+11813	project-03	2	11813	True	private theorem w922721 (indep : w966260.Core.w198181) (d : ℕ)	P/M16095.lean | P/M75248.lean
+11813	project-02	2	11813	True	private theorem w922721 (indep : w966260.Core.w198181) (d : ℕ)	P/M16095.lean | P/M75248.lean
+11804	project-06	2	11804	False	theorem w904249 : w550979 := by	P/M36589.lean | P/M19732.lean
+11472	project-03	2	11472	True	private theorem w272044 (hsplit : w029791) {𝒞 : Cone}	P/M11528.lean | P/M94076.lean
+11472	project-01	2	11472	True	private theorem w272044 (hsplit : w029791) {𝒞 : Cone}	P/M11528.lean | P/M94076.lean
+11168	project-03	3	5584	True	private lemma w453894 {ι : Type} (t : ι → L)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+11168	project-01	3	5584	True	private lemma w453894 {ι : Type} (t : ι → L)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+11149	project-03	2	11149	True	private lemma w936968 (w301784 : w826121)	P/M30151.lean | P/M27185.lean
+11149	project-01	2	11149	True	private lemma w936968 (w301784 : w826121)	P/M30151.lean | P/M27185.lean
+11045	project-05	2	11045	False	theorem w936489 : w501882 := by	P/M73392.lean | P/M92486.lean
+10960	project-03	2	10960	True	private theorem w558829 (𝒞 : Cone) (g e d : ℕ) (K C₀ : ℝ) (c₀ : ℕ) (a₀ : 𝒞.θ)	P/M28764.lean | P/M92115.lean
+10960	project-01	2	10960	True	private theorem w558829 (𝒞 : Cone) (g e d : ℕ) (K C₀ : ℝ) (c₀ : ℕ) (a₀ : 𝒞.θ)	P/M28764.lean | P/M92115.lean
+10443	project-03	2	10443	True	private lemma w238755 (d : ℕ) (ι : Type) [Fintype ι] (hd : finrank ℚ L ≤ d)	P/M70507.lean | P/M99104.lean
+10443	project-01	2	10443	True	private lemma w238755 (d : ℕ) (ι : Type) [Fintype ι] (hd : finrank ℚ L ≤ d)	P/M70507.lean | P/M99104.lean
+10384	project-03	2	10384	True	private theorem w884392 {s : ℕ} (hs : V.w016848 s) :	P/M28085.lean | P/M44464.lean
+10384	project-01	2	10384	True	private theorem w884392 {s : ℕ} (hs : V.w016848 s) :	P/M28085.lean | P/M44464.lean
+10329	project-zilber-pink	2	10329	True	private lemma w523862 {c δ η b : ℝ} {τ : w300491 g} {S : Matrix (Fin g) (Fin g) ℝ}	P/M56286.lean | P/M56065.lean
+10329	project-01	2	10329	True	private lemma w523862 {c δ η b : ℝ} {τ : w300491 g} {S : Matrix (Fin g) (Fin g) ℝ}	P/M56286.lean | P/M56065.lean
+10074	project-zilber-pink	4	3358	True	private theorem w262330 {τ τ' P N : Matrix (Fin g) (Fin g) ℂ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M03777.lean
+9574	project-04	2	9574	False	theorem w247217 : w940429 := by	P/M28476.lean | P/M77042.lean
+9574	project-01	2	9574	False	theorem w247217 : w940429 := by	P/M28476.lean | P/M77042.lean
+9240	project-03	4	3080	True	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]	P/M12849.lean | P/M16095.lean | P/M75248.lean | P/M95024.lean
+9240	project-02	4	3080	True	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]	P/M12849.lean | P/M16095.lean | P/M75248.lean | P/M95024.lean
+8934	project-zilber-pink	2	8934	False	theorem w866626 (t : w704127 e) (m : a ∈ e.𝒜 3) (co : v209447 a i f) (w255345 : w933418.w129986 a ι 	P/M46352.lean | P/M59316.lean
+8878	project-03	2	8878	True	private theorem w042038 {g M d : ℕ} (w387345 : w555604)	P/M80478.lean | P/M80768.lean
+8878	project-01	2	8878	True	private theorem w042038 {g M d : ℕ} (w387345 : w555604)	P/M80478.lean | P/M80768.lean
+8773	project-zilber-pink	2	8773	False	theorem w645728 (hb : w265261 p η l w225239 w471001) (hS : MeasurableSet S) (hA : w247121 η l ⊆ S)	P/M45839.lean | P/M37203.lean
+8657	project-03	2	8657	True	private theorem w129859 {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}	P/M70212.lean | P/M98859.lean
+8657	project-01	2	8657	True	private theorem w129859 {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}	P/M70212.lean | P/M98859.lean
+8616	project-03	3	4308	True	private theorem w473402 {q E : ℕ} (hq : q.Prime) {θ : 𝓞 L}	P/M02064.lean | P/M70257.lean | P/M66139.lean
+8616	project-01	3	4308	True	private theorem w473402 {q E : ℕ} (hq : q.Prime) {θ : 𝓞 L}	P/M02064.lean | P/M70257.lean | P/M66139.lean
+8496	project-03	10	944	True	private lemma w371924 {lam C : ℝ} (w605702 : 0 < lam) (hC : 0 ≤ C) (a : ℝ) :	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M41367.lean
+8496	project-01	10	944	True	private lemma w371924 {lam C : ℝ} (w605702 : 0 < lam) (hC : 0 ≤ C) (a : ℝ) :	P/M07088.lean | P/M09948.lean | P/M41367.lean | P/M29875.lean
+8272	project-zilber-pink	2	8272	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0}	P/M22351.lean | P/M37027.lean
+8248	project-11	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-10	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-08	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-07	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-06	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-05	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M37027.lean | P/M66969.lean
+8248	project-04	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M37027.lean | P/M66969.lean
+8248	project-03	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M37027.lean | P/M66969.lean
+8248	project-02	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M66969.lean | P/M37027.lean
+8248	project-01	2	8248	False	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu 	P/M37027.lean | P/M66969.lean
+8217	project-03	12	747	True	private lemma w402575 :	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M41367.lean
+8217	project-01	12	747	True	private lemma w402575 :	P/M07088.lean | P/M09948.lean | P/M41367.lean | P/M08474.lean
+8198	project-zilber-pink	2	8198	False	theorem v105279 (w492612 : w570388) (w377887 : w894958) (w368667 : w086133) {D₀ H₀ : w063846} {t₀ φ₀	P/M05272.lean | P/M91453.lean
+7995	project-05	14	615	True	private theorem w465852 {R S σ : Type} [CommSemiring R] [CommSemiring S] [Algebra R S]	P/M09742.lean | P/M04861.lean | P/M11688.lean | P/M39885.lean
+7995	project-02	14	615	True	private theorem w465852 {R S σ : Type} [CommSemiring R] [CommSemiring S] [Algebra R S]	P/M09742.lean | P/M04861.lean | P/M11688.lean | P/M03754.lean
+7912	project-02	3	3956	True	private lemma w369208 {X ι : Type} [TopologicalSpace X] [Fintype ι] (U : w166840 X n)	P/M58848.lean | P/M66700.lean | P/M86203.lean
+7868	project-03	3	3934	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M31554.lean | P/M68968.lean | P/M93556.lean
+7868	project-01	3	3934	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M31554.lean | P/M68968.lean | P/M93556.lean
+7854	project-03	8	1122	True	private lemma w749908 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R C : ℝ}	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M29875.lean
+7854	project-01	8	1122	True	private lemma w749908 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R C : ℝ}	P/M07088.lean | P/M09948.lean | P/M29875.lean | P/M16334.lean
+7848	project-05	2	7848	True	private theorem w594871 (w840653 : w926456) {c : ℕ → ℝ}	P/M20707.lean | P/M50165.lean
+7683	project-zilber-pink	2	7683	False	theorem w977758.lift (hΦ : w977758 O u Φ) {a a' : ℝ → ℝ≥0} (hu : w569116 O (v395425 p l) a a' u) :	P/M16398.lean | P/M63296.lean
+7614	project-06	3	3807	True	private theorem w205434 {F : Type} [Field F] [NumberField F] {n : ℕ} (x : Fin n → F)	P/M48580.lean | P/M16740.lean | P/M84380.lean
+7607	project-zilber-pink	2	7607	False	theorem v122109 (w731930 : w140276) (ap : w394847) (w300016 : w637285) (w408590 : v512523) (w265582 	P/M72224.lean | P/M59572.lean
+7511	project-05	2	7511	False	theorem w564439 : w978397 := by	P/M49344.lean | P/M65702.lean
+7236	project-04	2	7236	False	theorem v761929 [Algebra k K] [Fintype σ] [DecidableEq σ] (z : σ → K) (D : σ → Derivation k K K)	P/M30993.lean | P/M86379.lean
+7236	project-01	2	7236	False	theorem v761929 [Algebra k K] [Fintype σ] [DecidableEq σ] (z : σ → K) (D : σ → Derivation k K K)	P/M30993.lean | P/M86379.lean
+7180	project-05	2	7180	False	theorem w301847 : w928867 := by	P/M52513.lean | P/M19009.lean
+7082	project-03	2	7082	True	private lemma w706385 (𝒞 : Cone) (d : ℕ) {K : ℝ} {E : ℕ} (hK1 : 1 ≤ K)	P/M26299.lean | P/M87310.lean
+7082	project-01	2	7082	True	private lemma w706385 (𝒞 : Cone) (d : ℕ) {K : ℝ} {E : ℕ} (hK1 : 1 ≤ K)	P/M26299.lean | P/M87310.lean
+7060	project-zilber-pink	2	7060	False	theorem w419587 : w737235 := by	P/M79815.lean | P/M76286.lean
+6936	project-03	3	3468	True	private lemma w354892 {K : Type} [Field K] [NumberField K] {d : ℕ}	P/M52574.lean | P/M53752.lean | P/M70856.lean
+6936	project-01	3	3468	True	private lemma w354892 {K : Type} [Field K] [NumberField K] {d : ℕ}	P/M52574.lean | P/M53752.lean | P/M70856.lean
+6934	project-01	2	6934	True	private theorem w059932 (S : System) (lead : S.B → S.σ) (hl : S.w892719 lead)	P/M26454.lean | P/M61840.lean
+6925	project-01	2	6925	False	theorem w715738 : w188430 := fun M κ δ σ Ω _ _ β w085426 I hI q S j m l w002935 => by	P/M56899.lean | P/M50286.lean
+6825	project-03	2	6825	True	private lemma w368225 {𝒞 : Cone} {g e d : ℕ} {K C₀ w688233 : ℝ} {a₀ : 𝒞.θ} {α : 𝒞.A}	P/M52574.lean | P/M53752.lean
+6825	project-01	2	6825	True	private lemma w368225 {𝒞 : Cone} {g e d : ℕ} {K C₀ w688233 : ℝ} {a₀ : 𝒞.θ} {α : 𝒞.A}	P/M52574.lean | P/M53752.lean
+6756	project-05	2	6756	False	theorem w883166 : w593562 := by	P/M21704.lean | P/M74546.lean
+6696	project-zeros	2	6696	False	theorem w303273 (_hT : w841544 sc) (w124047 : (Fintype.card σ : ℝ) ≤ sc.T ^ (1 / 1000 : ℝ)) {Q₀ Q : 	P/M12945.lean | P/M62115.lean
+6694	project-11	3	3347	True	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]	P/M40571.lean | P/M13276.lean | P/M91870.lean
+6456	project-zilber-pink	2	6456	False	theorem v791119 (w408590 : v512523) (w265582 : w413910) (w902116 : w802107) (st : w775030) (w695023 	P/M15504.lean | P/M59572.lean
+6434	project-03	2	6434	True	private theorem w600326 (d : ℕ) (hL : finrank ℚ L ≤ d)	P/M70257.lean | P/M66139.lean
+6434	project-01	2	6434	True	private theorem w600326 (d : ℕ) (hL : finrank ℚ L ≤ d)	P/M70257.lean | P/M66139.lean
+6342	project-zilber-pink	2	6342	False	theorem w754706 (ok : w473265 e) (c : L.Coprime p) (m : κ ∈ w784683 D p 3) {φ : A →+* A} (t : w04359	P/M40760.lean | P/M85299.lean
+6328	project-06	3	3164	True	private theorem w889901 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)	P/M22490.lean | P/M38459.lean | P/M03684.lean
+6172	project-03	2	6172	True	private lemma w591363 (d g : ℕ) (ι : Type) [Fintype ι] (L : Type) [Field L]	P/M59583.lean | P/M96576.lean
+6172	project-01	2	6172	True	private lemma w591363 (d g : ℕ) (ι : Type) [Fintype ι] (L : Type) [Field L]	P/M59583.lean | P/M96576.lean
+6160	project-06	3	3080	True	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]	P/M12849.lean | P/M75248.lean | P/M95024.lean
+6160	project-01	3	3080	True	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]	P/M12849.lean | P/M75248.lean | P/M95024.lean
+6106	project-03	3	3053	True	private lemma w039665 {τ τ' : Matrix (Fin g) (Fin g) ℂ} (hτ : w137641 τ)	P/M49614.lean | P/M61377.lean | P/M86339.lean
+6106	project-01	3	3053	True	private lemma w039665 {τ τ' : Matrix (Fin g) (Fin g) ℂ} (hτ : w137641 τ)	P/M49614.lean | P/M61377.lean | P/M86339.lean
+6089	project-03	2	6089	True	private theorem w639549 {𝒞 : Cone} {d₀ d' g e b a a' k p₁ p₂ : ℕ} {a₀ : 𝒞.θ}	P/M28473.lean | P/M33461.lean
+6089	project-01	2	6089	True	private theorem w639549 {𝒞 : Cone} {d₀ d' g e b a a' k p₁ p₂ : ℕ} {a₀ : 𝒞.θ}	P/M28473.lean | P/M33461.lean
+6080	project-zeros	2	6080	False	structure w505321 (w809109 w229224 cS : ℕ) (c₁ Θ : ℝ) (w : w178017) (sc : w816080) (h η : ℝ) (m : ℕ)	P/M69918.lean | P/M45973.lean
+6072	project-02	2	6072	False	theorem w621924 {X : Type} [TopologicalSpace X] {U : w166840 X 1} {k : ℕ}	P/M39715.lean | P/M82589.lean
+6033	project-03	4	2011	True	private lemma w862333 {ι ι' : Type*} [Finite ι] [Finite ι'] {x : ι → K}	P/M02661.lean | P/M16278.lean | P/M96508.lean | P/M98037.lean
+6033	project-01	4	2011	True	private lemma w862333 {ι ι' : Type*} [Finite ι] [Finite ι'] {x : ι → K}	P/M02661.lean | P/M16278.lean | P/M96508.lean | P/M98037.lean
+5976	project-zilber-pink	9	747	True	private lemma w402575 :	P/M07088.lean | P/M41367.lean | P/M08474.lean | P/M29875.lean
+5976	project-03	3	2988	True	private lemma w669939 {𝒞 : Cone} {L L' : Type} [Field L] [NumberField L]	P/M52574.lean | P/M53752.lean | P/M70856.lean
+5976	project-01	3	2988	True	private lemma w669939 {𝒞 : Cone} {L L' : Type} [Field L] [NumberField L]	P/M52574.lean | P/M53752.lean | P/M70856.lean
+5897	project-zilber-pink	2	5897	False	theorem w184629 {a b : ℂ → ℂ} (ha : AnalyticAt ℂ a 0) (hb : AnalyticAt ℂ b 0)	P/M96209.lean | P/M73286.lean
+5897	project-01	2	5897	False	theorem w184629 {a b : ℂ → ℂ} (ha : AnalyticAt ℂ a 0) (hb : AnalyticAt ℂ b 0)	P/M96209.lean | P/M73286.lean
+5895	project-03	6	1179	True	private lemma w717241 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R : ℝ}	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M29875.lean
+5895	project-01	6	1179	True	private lemma w717241 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R : ℝ}	P/M07088.lean | P/M09948.lean | P/M29875.lean | P/M16334.lean
+5880	project-03	5	1470	True	private lemma w951794 (hq : w940065) {N : ℕ} (hN : N ≠ 0)	P/M31554.lean | P/M39104.lean | P/M94488.lean | P/M68968.lean
+5880	project-01	5	1470	True	private lemma w951794 (hq : w940065) {N : ℕ} (hN : N ≠ 0)	P/M31554.lean | P/M39104.lean | P/M94488.lean | P/M68968.lean
+5858	project-zilber-pink	2	5858	False	theorem v977017.w380995 (R : v977017 W j d Ξ w264715) (hp : 3 ≤ p) {m m' : ℕ} (hm : 2 ≤ m ∧ 2 ≤ m' ∧	P/M24654.lean | P/M31024.lean
+5851	project-zilber-pink	2	5851	False	theorem v388482 (hb : w265261 p η l w225239 w471001) (hS : MeasurableSet S) (hA : w247121 η l ⊆ S)	P/M45839.lean | P/M37203.lean
+5794	project-03	3	2897	True	private theorem w638804 {p : ℕ} [Fact p.Prime] {S : Type} [Field S]	P/M10158.lean | P/M94738.lean | P/M98228.lean
+5794	project-01	3	2897	True	private theorem w638804 {p : ℕ} [Fact p.Prime] {S : Type} [Field S]	P/M10158.lean | P/M94738.lean | P/M98228.lean
+5710	project-03	3	2855	True	private theorem w619877 (N₀ : ℕ) (w568087 : ℝ) (w546330 : 0 ≤ w568087) (k : ℕ)	P/M06475.lean | P/M28085.lean | P/M44464.lean
+5710	project-01	3	2855	True	private theorem w619877 (N₀ : ℕ) (w568087 : ℝ) (w546330 : 0 ≤ w568087) (k : ℕ)	P/M06475.lean | P/M28085.lean | P/M44464.lean
+5702	project-03	3	2851	True	private lemma w444530 {D E X Y : ℝ} (hD0 : 0 ≤ D) (hDE : D ≤ E) (w400209 : 1 ≤ E)	P/M30963.lean | P/M23800.lean | P/M97977.lean
+5702	project-01	3	2851	True	private lemma w444530 {D E X Y : ℝ} (hD0 : 0 ≤ D) (hDE : D ≤ E) (w400209 : 1 ≤ E)	P/M30963.lean | P/M23800.lean | P/M97977.lean
+5686	project-03	2	5686	True	private theorem w563861 (P : w466598 g M) {c : ℕ}	P/M41209.lean | P/M75717.lean
+5686	project-01	2	5686	True	private theorem w563861 (P : w466598 g M) {c : ℕ}	P/M41209.lean | P/M75717.lean
+5674	project-04	2	5674	True	private theorem w218450 {V : w166840 X n} {r k c : ℕ} (s : Fin r → X → ℂ) (σ F : X → ℂ) (φ φ₁ α : X 	P/M53775.lean | P/M96575.lean
+5674	project-02	2	5674	True	private theorem w218450 {V : w166840 X n} {r k c : ℕ} (s : Fin r → X → ℂ) (σ F : X → ℂ) (φ φ₁ α : X 	P/M53775.lean | P/M96575.lean
+5664	project-zilber-pink	7	944	True	private lemma w371924 {lam C : ℝ} (w605702 : 0 < lam) (hC : 0 ≤ C) (a : ℝ) :	P/M07088.lean | P/M41367.lean | P/M29875.lean | P/M46268.lean
+5574	project-03	3	2787	True	private lemma w680689 (v : AbsoluteValue K ℝ) {κ : ℝ} (x : 𝒞.θ ⊕ 𝒞.η → K) {μ : ℝ}	P/M02661.lean | P/M16278.lean | P/M98037.lean
+5574	project-01	3	2787	True	private lemma w680689 (v : AbsoluteValue K ℝ) {κ : ℝ} (x : 𝒞.θ ⊕ 𝒞.η → K) {μ : ℝ}	P/M02661.lean | P/M16278.lean | P/M98037.lean
+5564	project-08	3	2782	True	private lemma w955904 (Λ Λ' : PeriodPair) (t : ℂ) (p : ℕ) (hp : 0 < p)	P/M01131.lean | P/M83453.lean | P/M78745.lean
+5551	project-zilber-pink	2	5551	True	private theorem w358915 {g M : ℕ} {c C δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)	P/M50034.lean | P/M14063.lean
+5551	project-01	2	5551	True	private theorem w358915 {g M : ℕ} {c C δ : ℝ} (hc : 0 < c) (hδ : 0 < δ)	P/M50034.lean | P/M14063.lean
+5530	project-05	3	2765	False	theorem w555309 (K R w c e c1 w456816 mu ga w362906 S : ℝ) (hK : 1 ≤ K) (hR : 100 * K ^ 3 ≤ R) (hw :	P/M37448.lean | P/M52513.lean | P/M19009.lean
+5523	project-zeros	2	5523	True	private theorem w584353 {T β s₀ k z e Φ F η : ℝ} (hT : 100 ≤ T) (hβ : 0 < β) (w532320 : 0 ≤ k) (hk :	P/M00757.lean | P/M27847.lean
+5513	project-10	2	5513	True	private lemma w519524 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a) (hm : 0 ≤ m) (hη : 0 < η)	P/M43830.lean | P/M02082.lean
+5500	project-08	2	5500	False	theorem w144128 (w170526 : w954536) (v : AbsoluteValue (AlgebraicClosure F) ℝ)	P/M35857.lean | P/M44597.lean
+5488	project-zilber-pink	2	5488	False	theorem v645221 (D : v873289 W) (hp : 3 ≤ p) {γ γ' : ℕ → ℝ → ℝ≥0} (hγ : ∀ i, w485894 p (γ i))	P/M24654.lean | P/M31024.lean
+5435	project-zilber-pink	2	5435	False	theorem w992937 (h : w478944 p η l) {ϱ : ℝ≥0} {γ} (hγ : w485894 p γ) {q y : w583508 W (j + 1)} (hq :	P/M33589.lean | P/M72847.lean
+5316	project-05	4	1772	True	private theorem w657225 (P : Pair) :	P/M52049.lean | P/M25240.lean | P/M87249.lean | P/M61978.lean
+5316	project-02	4	1772	True	private theorem w657225 (P : Pair) :	P/M61978.lean | P/M52049.lean | P/M25240.lean | P/M87249.lean
+5256	project-zilber-pink	3	2628	True	private lemma w678215 {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+5256	project-03	3	2628	True	private lemma w678215 {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+5256	project-01	3	2628	True	private lemma w678215 {Y : Matrix (Fin g) (Fin g) ℝ} (hY : Y.PosDef) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+5136	project-03	4	1712	True	private lemma w815682 {α β κ δ X₁ X₂ X₃ : Matrix (Fin g) (Fin g) ℤ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M74758.lean
+5136	project-01	4	1712	True	private lemma w815682 {α β κ δ X₁ X₂ X₃ : Matrix (Fin g) (Fin g) ℤ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M74758.lean
+5130	project-05	3	2565	False	theorem w751227 {φ : Type} [Fintype φ] (A : Finset φ) (K R a θ γ : ℝ) (G : φ → ℕ) (d : φ → ℝ)	P/M37448.lean | P/M52513.lean | P/M19009.lean
+5098	project-zilber-pink	2	5098	True	private theorem w668611 (hU : w369767 (v908891 E₁ E₂)) (hγ : w485894 p γ) :	P/M33589.lean | P/M72847.lean
+5092	project-03	3	2546	True	private lemma w988839	P/M35881.lean | P/M28764.lean | P/M92115.lean
+5092	project-01	3	2546	True	private lemma w988839	P/M35881.lean | P/M28764.lean | P/M92115.lean
+5046	project-zilber-pink	2	5046	False	theorem w645728 (hb : w265261 p η' l' w225239 w471001) (hS : MeasurableSet S) (hA : w247121 η' l' ⊆ 	P/M99884.lean | P/M76111.lean
+5031	project-zilber-pink	2	5031	True	private theorem w342797 {g M d : ℕ} (w387345 : w555604)	P/M45228.lean | P/M89990.lean
+5031	project-01	2	5031	True	private theorem w342797 {g M d : ℕ} (w387345 : w555604)	P/M45228.lean | P/M89990.lean
+4939	project-06	2	4939	True	private theorem w943264 {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (N : ℕ)	P/M39218.lean | P/M84387.lean
+4906	project-03	3	2453	True	private lemma w266037 {L : Type} [Field L] [NumberField L] {θ : L} {d : ℕ}	P/M12162.lean | P/M88579.lean | P/M88499.lean
+4906	project-01	3	2453	True	private lemma w266037 {L : Type} [Field L] [NumberField L] {θ : L} {d : ℕ}	P/M12162.lean | P/M88579.lean | P/M88499.lean
+4904	project-zilber-pink	2	4904	False	theorem w518041 (h : w775528 D l r τ B q) {m V R} (z : w873665 l r m V R) (hx : x ∈ w409063 D (w0931	P/M30710.lean | P/M52879.lean
+4904	project-05	2	4904	True	private lemma w424343 {a b c : ℂ} {D : ℝ} (hδ : 0 < ‖a - b‖) (w321252 : ‖a - b‖ ≤ D)	P/M04925.lean | P/M88186.lean
+4904	project-01	2	4904	True	private lemma w424343 {a b c : ℂ} {D : ℝ} (hδ : 0 < ‖a - b‖) (w321252 : ‖a - b‖ ≤ D)	P/M04925.lean | P/M88186.lean
+4903	project-zilber-pink	2	4903	False	theorem w482450 {w225239 w471001 : ℝ → ℝ≥0} (hb : w265261 p η l w225239 w471001) {S : Set ℝ} (hS : M	P/M43373.lean | P/M88096.lean
+4893	project-03	2	4893	True	private lemma w963622 (𝒞 : Cone) (n : 𝒞.η → ℕ)	P/M02661.lean | P/M16278.lean
+4893	project-01	2	4893	True	private lemma w963622 (𝒞 : Cone) (n : 𝒞.η → ℕ)	P/M02661.lean | P/M16278.lean
+4890	project-zilber-pink	2	4890	False	theorem trans (s : z ∈ J.U.w380327) (s' : z' ∈ J'.U.w380327) (hβ : v747052 D p β) (on : J.w662836 z 	P/M43763.lean | P/M53493.lean
+4873	project-zilber-pink	2	4873	True	private lemma w734100 {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x y W : Matrix (Fin g) (Fin g) ℝ}	P/M49751.lean | P/M87296.lean
+4873	project-01	2	4873	True	private lemma w734100 {c c₁ : ℝ} (hc : 0 < c) (hc₁ : 0 < c₁) {x y W : Matrix (Fin g) (Fin g) ℝ}	P/M49751.lean | P/M87296.lean
+4872	project-05	3	2436	False	theorem w423376 (k s j : ℕ) (hk : 1 ≤ k) (hj1 : 1 ≤ j) (hjs : j ≤ s) :	P/M37448.lean | P/M52513.lean | P/M19009.lean
+4816	project-05	2	4816	True	private lemma w755116 {a b c x : ℂ} {D : ℝ} (hδ : 0 < ‖a - b‖) (w321252 : ‖a - b‖ ≤ D)	P/M04925.lean | P/M88186.lean
+4816	project-01	2	4816	True	private lemma w755116 {a b c x : ℂ} {D : ℝ} (hδ : 0 < ‖a - b‖) (w321252 : ‖a - b‖ ≤ D)	P/M04925.lean | P/M88186.lean
+4810	project-03	2	4810	False	theorem w990595 {E : Type*} [Field E] [Algebra E F] {f : E[X]} (hf : aeval y f = 0)	P/M60561.lean | P/M69952.lean
+4810	project-01	2	4810	False	theorem w990595 {E : Type*} [Field E] [Algebra E F] {f : E[X]} (hf : aeval y f = 0)	P/M69952.lean | P/M60561.lean
+4774	project-zilber-pink	2	4774	False	theorem v122109 (i : Fin 2) : ∃ π > 0, ∀ g M N q a b c, w933418 g M → w611689 g M → w460184 n g N → 	P/M74124.lean | P/M74222.lean
+4735	project-10	2	4735	True	private lemma w303602 {G : ℂ → ℂ} {a m η κ D : ℝ} (ha : 1 ≤ a) (hm : 0 ≤ m)	P/M43830.lean | P/M02082.lean
+4725	project-zilber-pink	2	4725	False	theorem w552447 (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in v620471, ∀ (𝒮 : w889322 A n C₀ s) {q q' : ℕ} (B : B	P/M88393.lean | P/M87922.lean
+4713	project-05	2	4713	True	private theorem w383939 {K F : Type} [Field K] [CharZero K]	P/M29458.lean | P/M44924.lean
+4713	project-02	2	4713	True	private theorem w383939 {K F : Type} [Field K] [CharZero K]	P/M29458.lean | P/M44924.lean
+4701	project-zilber-pink	2	4701	False	theorem w431061 : ∃ z : W.M.F, v050344 (v908891 B.X B.Y) z ∧	P/M18818.lean | P/M87672.lean
+4673	project-zilber-pink	2	4673	False	theorem w925894 (hγ : w485894 p γ) : D.w449980 β E a (γ ∘ w645499 p √2) = D.w449980 β E a γ := by	P/M01599.lean | P/M60447.lean
+4666	project-zilber-pink	2	4666	False	theorem w733864 (w034652 : w508836) {T : w534253} {o : w057085 T D} {m : T.w558391} {ε : m.κ ≃ Fin (	P/M38813.lean | P/M91266.lean
+4662	project-03	3	2331	True	private lemma w380968 :	P/M81109.lean | P/M68544.lean | P/M79065.lean
+4662	project-01	3	2331	True	private lemma w380968 :	P/M81109.lean | P/M68544.lean | P/M79065.lean
+4653	project-zilber-pink	2	4653	False	theorem w535709 {a c : (w131897 → Γ) → W.M.F} (ha : w762319 a) (hc : w762319 c) (flat : Le c c)	P/M30425.lean | P/M29664.lean
+4638	project-05	4	1546	True	private theorem w909998 {K ι : Type} [Field K] [CharZero K]	P/M52049.lean | P/M25240.lean | P/M87249.lean | P/M61978.lean
+4638	project-02	4	1546	True	private theorem w909998 {K ι : Type} [Field K] [CharZero K]	P/M61978.lean | P/M52049.lean | P/M25240.lean | P/M87249.lean
+4603	project-08	2	4603	False	theorem w767368 (w703352 : w293809) (v : AbsoluteValue (AlgebraicClosure F) ℝ)	P/M16413.lean | P/M99402.lean
+4602	project-zeros	2	4602	False	theorem w407623 (hT : w841544 sc) {Q : ℕ} [NeZero Q] (w869645 : Real.log Q ≤ sc.T ^ (1 / 1000 : ℝ))	P/M24298.lean | P/M88786.lean
+4570	project-zilber-pink	2	4570	False	theorem w566689 : w681391 := by	P/M16883.lean | P/M43954.lean
+4568	project-zilber-pink	2	4568	False	theorem w112899.tor (γ : w112899 H R) (h : w954675 H.L g) (e : g * g' = 1) (s : g ∈ w681938 H R {0})	P/M07742.lean | P/M77761.lean
+4566	project-zilber-pink	2	4566	False	theorem w996925 (W : w630197 p) [W.IsDense] (j d : ℕ) : ∃ Ξ w264715, v977017 W j d Ξ w264715 := by	P/M28180.lean | P/M99996.lean
+4534	project-zilber-pink	2	4534	False	theorem w541533 {G' : w583508 W (j + 1)} (hG' : O.Lift 1 (w609296 η l) G') {α : ℝ≥0} (hα : α ≤ 1)	P/M20239.lean | P/M47456.lean
+4529	project-zilber-pink	2	4529	False	theorem w707101 : w735134 := by	P/M41292.lean | P/M94133.lean
+4522	project-zilber-pink	2	4522	False	structure v501792 (D : v873289 W) (n : ℕ) (η l : ℝ) where	P/M15952.lean | P/M26719.lean
+4512	project-06	2	4512	True	private lemma w812323 {p a : ℕ} {w : ℂ} (hap : a < p) (hw : ‖w‖ = 1) (w404670 : T ≠ 0)	P/M42481.lean | P/M19598.lean
+4488	project-zilber-pink	5	1122	True	private lemma w749908 (τ : Matrix (Fin g) (Fin g) ℂ) {lam R C : ℝ}	P/M07088.lean | P/M29875.lean | P/M46268.lean | P/M59562.lean
+4467	project-zeros	2	4467	True	private theorem w875664 (hT : w841544 sc) {Q₀ Q : σ → ℕ} [∀ α, NeZero (Q₀ α)] [∀ α, NeZero (Q α)]	P/M65315.lean | P/M33401.lean
+4461	project-05	2	4461	False	theorem w383939 {K : Type} [Field K] [CharZero K] (κ : IntermediateField ℚ K)	P/M27932.lean | P/M77209.lean
+4449	project-zilber-pink	2	4449	False	theorem w121294 {r : (w131897 → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1))	P/M00514.lean | P/M08893.lean
+4412	project-zilber-pink	2	4412	False	theorem v388482 (hb : w265261 p η' l' w225239 w471001) (hS : MeasurableSet S) (hA : w247121 η' l' ⊆ 	P/M99884.lean | P/M76111.lean
+4410	project-zilber-pink	4	1470	True	private lemma w951794 (hq : w940065) {N : ℕ} (hN : N ≠ 0)	P/M31554.lean | P/M39104.lean | P/M94488.lean | P/M93556.lean
+4408	project-04	2	4408	True	private lemma w821748 {X : Type} (C : w166840 X 1) (L : X → ℝ) (δ c : ℝ) (a : ℂ →₀ ℝ)	P/M43367.lean | P/M87667.lean
+4408	project-02	2	4408	True	private lemma w821748 {X : Type} (C : w166840 X 1) (L : X → ℝ) (δ c : ℝ) (a : ℂ →₀ ℝ)	P/M43367.lean | P/M87667.lean
+4394	project-zilber-pink	2	4394	True	private lemma w518869 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : 0 < M)	P/M16133.lean | P/M68949.lean
+4394	project-01	2	4394	True	private lemma w518869 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : 0 < M)	P/M16133.lean | P/M68949.lean
+4383	project-zilber-pink	2	4383	False	theorem w271423 (hA : w339979 d C) (h₀ : 10 ≤ C₀) (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in v620471,	P/M07574.lean | P/M27176.lean
+4340	project-01	2	4340	False	theorem v054026 (det : w222084) : w954241 := fun M κ δ D k G ok j n G' Θ w766485 n0 hG t0 K => by	P/M37087.lean | P/M60958.lean
+4309	project-03	2	4309	True	private theorem w548965 {s : ℕ} (hs : V.w016848 s) (k : ℕ) :	P/M28085.lean | P/M44464.lean
+4309	project-01	2	4309	True	private theorem w548965 {s : ℕ} (hs : V.w016848 s) (k : ℕ) :	P/M28085.lean | P/M44464.lean
+4308	project-03	3	2154	True	private lemma w335062 {K : Type} [Field K] [NumberField K] (x : K) :	P/M52574.lean | P/M53752.lean | P/M70856.lean
+4308	project-01	3	2154	True	private lemma w335062 {K : Type} [Field K] [NumberField K] (x : K) :	P/M52574.lean | P/M53752.lean | P/M70856.lean
+4305	project-05	8	615	True	private theorem w465852 {R T σ : Type} [CommSemiring R] [CommSemiring T] [Algebra R T]	P/M55965.lean | P/M54106.lean | P/M00284.lean | P/M52666.lean
+4305	project-02	8	615	True	private theorem w465852 {R T σ : Type} [CommSemiring R] [CommSemiring T] [Algebra R T]	P/M00284.lean | P/M08859.lean | P/M69690.lean | P/M55965.lean
+4301	project-zilber-pink	2	4301	True	private theorem w890013 {𝒦 : Set W.M.F} (w209780 : w228368 D ![E, E'] 𝒦) :	P/M18662.lean | P/M60142.lean
+4295	project-zilber-pink	2	4295	False	theorem w927308 : w502435 := by	P/M16883.lean | P/M34019.lean
+4285	project-zilber-pink	2	4285	False	theorem w410713 (hA : w339979 d C) (h₀ : 10 ≤ C₀) (c : ℕ) : ∃ C' : ℕ, ∀ᶠ s : Sc in v620471,	P/M03228.lean | P/M98400.lean
+4249	project-06	2	4249	True	private theorem w113411 {A : ℕ} {f : ℍ → ℂ} {a : ℕ → ℤ}	P/M47726.lean | P/M93813.lean
+4210	project-zilber-pink	2	4210	False	theorem w297253 {φ : w042895 p} (hφ : w736061 p φ) :	P/M09304.lean | P/M66744.lean
+4193	project-zilber-pink	2	4193	False	theorem w482450 (hb : w265261 p η' l' w225239 w471001) (hS : MeasurableSet S) {x : w583508 W (j + 1)	P/M55569.lean | P/M59694.lean
+4182	project-01	2	4182	False	theorem w500833 (w632206 : w868753) (fr : w846000) : w473210 := by	P/M42738.lean | P/M37193.lean
+4115	project-zilber-pink	2	4115	False	theorem w767388.w790339 (h : w478944 p η l) {j : ℕ} {G : w583508 W j} (hG : w767388 D η l j G)	P/M92508.lean | P/M82390.lean
+4100	project-03	3	2050	True	private lemma w387302 {ι : Type} [Fintype ι] (c : ι → ℚ) (B : ℝ)	P/M53016.lean | P/M01256.lean | P/M42121.lean
+4100	project-01	3	2050	True	private lemma w387302 {ι : Type} [Fintype ι] (c : ι → ℚ) (B : ℝ)	P/M53016.lean | P/M01256.lean | P/M42121.lean
+4088	project-03	3	2044	True	private lemma w396376 {M : ℕ} (hM : 3 ≤ M)	P/M31554.lean | P/M68968.lean | P/M93556.lean
+4088	project-01	3	2044	True	private lemma w396376 {M : ℕ} (hM : 3 ≤ M)	P/M31554.lean | P/M68968.lean | P/M93556.lean
+4079	project-zeros	2	4079	False	theorem w821706 : ∃ c₃ : ℕ, ∀ c : ℕ, c₃ ≤ c → ∀ (w : w178017 L) (sc : w816080) (g : w566519), w.w451	P/M20951.lean | P/M68450.lean
+4060	project-10	2	4060	True	private lemma w545459 {g : ℝ → ℂ} {A β m : ℝ} {s : ℂ} (hm : 1 ≤ m) (hA : 0 ≤ A)	P/M50645.lean | P/M77695.lean
+4059	project-zilber-pink	2	4059	False	structure w090445 (n : ℕ) (η : ℝ) (Λ : Finset ℝ) where	P/M23576.lean | P/M89833.lean
+4052	project-03	3	2026	True	private lemma w788641 {ι : Type} [Fintype ι] [DecidableEq ι] (d : ℕ) (z : ι → ℂ) (δ : ℝ)	P/M05677.lean | P/M59583.lean | P/M96576.lean
+4052	project-01	3	2026	True	private lemma w788641 {ι : Type} [Fintype ι] [DecidableEq ι] (d : ℕ) (z : ι → ℂ) (δ : ℝ)	P/M05677.lean | P/M59583.lean | P/M96576.lean
+4032	project-10	3	2016	True	private lemma w517329 {G : ℂ → ℂ} (hG : Differentiable ℂ G)	P/M99123.lean | P/M43830.lean | P/M02082.lean
+4020	project-06	3	2010	True	private lemma w121043 {k : ℕ} (hk : 3 ≤ k) (w053627 : Even k) (c : ℤ)	P/M07322.lean | P/M37124.lean | P/M25032.lean
+4011	project-06	2	4011	True	private theorem w676157 [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Fintype κ]	P/M28291.lean | P/M27424.lean
+4001	project-12	2	4001	True	private lemma w123090 {K : Type} [Field K] [CharZero K]	P/M97804.lean | P/M53361.lean
+4001	project-05	2	4001	True	private lemma w123090 {K : Type} [Field K] [CharZero K]	P/M53361.lean | P/M97804.lean
+3999	project-05	4	1333	True	private theorem w998951 (σ : Type) [Finite σ] (e : ℕ) :	P/M52049.lean | P/M25240.lean | P/M87249.lean | P/M61978.lean
+3999	project-02	4	1333	True	private theorem w998951 (σ : Type) [Finite σ] (e : ℕ) :	P/M61978.lean | P/M52049.lean | P/M25240.lean | P/M87249.lean
+3982	project-05	3	1991	True	private lemma w330297 (K : Type*) [Field K] [NumberField K]	P/M80336.lean | P/M67942.lean | P/M90253.lean
+3978	project-03	3	1989	True	private theorem w518188 {L : Type*} [Field L] [IsAlgClosed L] {n : Type*}	P/M10158.lean | P/M94738.lean | P/M98228.lean
+3978	project-01	3	1989	True	private theorem w518188 {L : Type*} [Field L] [IsAlgClosed L] {n : Type*}	P/M10158.lean | P/M94738.lean | P/M98228.lean
+3968	project-zilber-pink	2	3968	False	theorem w265756 (hc : c ≠ 0) (le : c ≤ ϱ) (hβ : ∀ μ, β μ ≤ ϱ) (supp : ∀ μ ∉ w247121 η l, β μ = 0) :	P/M09112.lean | P/M38452.lean
+3963	project-10	2	3963	False	theorem w991433 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (V : ι' → Submodule K (v129527 K dep))	P/M59100.lean | P/M49770.lean
+3963	project-05	2	3963	False	theorem w991433 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (V : ι' → Submodule K (v129527 K dep))	P/M59100.lean | P/M49770.lean
+3963	project-04	2	3963	False	theorem w991433 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (V : ι' → Submodule K (v129527 K dep))	P/M49770.lean | P/M59100.lean
+3963	project-02	2	3963	False	theorem w991433 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (V : ι' → Submodule K (v129527 K dep))	P/M59100.lean | P/M49770.lean
+3963	project-01	2	3963	False	theorem w991433 {ι' : Type} [Fintype ι'] [DecidableEq ι'] (V : ι' → Submodule K (v129527 K dep))	P/M49770.lean | P/M59100.lean
+3956	project-04	2	3956	True	private lemma w369208 {X ι : Type} [TopologicalSpace X] [Fintype ι] (U : w166840 X n)	P/M58848.lean | P/M86203.lean
+3942	project-05	2	3942	True	private lemma w744248 {a n Y : ℕ} (ha : 2 ≤ a) (hn : 0 < n) (hY : 1 ≤ Y)	P/M28789.lean | P/M85958.lean
+3934	project-zilber-pink	2	3934	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M31554.lean | P/M93556.lean
+3927	project-zilber-pink	2	3927	True	private theorem w068191 {c : ℝ} (hc : 0 < c) {τ : Matrix (Fin g) (Fin g) ℂ}	P/M17877.lean | P/M95738.lean
+3927	project-03	2	3927	True	private theorem w068191 {c : ℝ} (hc : 0 < c) {τ : Matrix (Fin g) (Fin g) ℂ}	P/M17877.lean | P/M95738.lean
+3927	project-01	2	3927	True	private theorem w068191 {c : ℝ} (hc : 0 < c) {τ : Matrix (Fin g) (Fin g) ℂ}	P/M17877.lean | P/M95738.lean
+3920	project-02	2	3920	True	private lemma w573262 (b : (Σ w : InfinitePlace F, Fin (mult w)) → F) {G : ℝ} (hG : 0 < G)	P/M71110.lean | P/M15296.lean
+3912	project-zilber-pink	2	3912	False	theorem w938558 (w731930 : w722121 → w140276) (ap : w394847) (w300016 : w637285) (w408590 : v512523)	P/M72224.lean | P/M59572.lean
+3910	project-zilber-pink	2	3910	True	private lemma w821103 {κ : Type} {b : κ → ℕ} {u : κ → w300491 g → ℂ}	P/M30276.lean | P/M44701.lean
+3898	project-05	3	1949	True	private lemma w144128 (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :	P/M28203.lean | P/M09662.lean | P/M02321.lean
+3898	project-01	3	1949	True	private lemma w144128 (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) :	P/M28203.lean | P/M09662.lean | P/M02321.lean
+3896	project-03	2	3896	True	private lemma w374702 (L : Type) [Field L] [NumberField L] {ι : Type} [Fintype ι]	P/M26299.lean | P/M87310.lean
+3896	project-01	2	3896	True	private lemma w374702 (L : Type) [Field L] [NumberField L] {ι : Type} [Fintype ι]	P/M26299.lean | P/M87310.lean
+3877	project-02	2	3877	False	lemma v011826 [PerfectField F] (hP : w262670) (hL : w093951) (hS : v768034)	P/M15189.lean | P/M53037.lean
+3857	project-zilber-pink	2	3857	False	theorem w256227 : w813478 := by	P/M07634.lean | P/M86013.lean
+3855	project-zilber-pink	2	3855	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M39104.lean | P/M94488.lean
+3855	project-03	2	3855	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M39104.lean | P/M94488.lean
+3855	project-01	2	3855	True	private lemma w606578 (τ τ' R B : Matrix (Fin g) (Fin g) ℂ)	P/M39104.lean | P/M94488.lean
+3852	project-03	2	3852	True	private theorem w882790 [NumberField L] (hM : 0 < M) (hτ : w137641 τ)	P/M15815.lean | P/M23442.lean
+3852	project-01	2	3852	True	private theorem w882790 [NumberField L] (hM : 0 < M) (hτ : w137641 τ)	P/M15815.lean | P/M23442.lean
+3850	project-03	2	3850	True	private theorem w144539 {M : ℕ} (hM : 0 < M) (h2 : 2 ∣ M) (a b : Fin 4 → Fin g → ℤ)	P/M04883.lean | P/M70243.lean
+3850	project-01	2	3850	True	private theorem w144539 {M : ℕ} (hM : 0 < M) (h2 : 2 ∣ M) (a b : Fin 4 → Fin g → ℤ)	P/M04883.lean | P/M70243.lean
+3826	project-zilber-pink	2	3826	False	theorem rel {ι : Type} [Fintype ι] {N Y : ℕ} (q : Fin n → ℤ[X]) (m : ∀ j, (q j).Monic ∧ (q j).natDeg	P/M44862.lean | P/M74506.lean
+3816	project-05	2	3816	True	private theorem w951882 {F : Type} [Field F] [NumberField F] {r g n m : ℕ} (hr : r + 1 ≤ m)	P/M44734.lean | P/M26156.lean
+3816	project-02	2	3816	True	private theorem w951882 {F : Type} [Field F] [NumberField F] {r g n m : ℕ} (hr : r + 1 ≤ m)	P/M44734.lean | P/M26156.lean
+3807	project-02	2	3807	True	private theorem w205434 {F : Type} [Field F] [NumberField F] {n : ℕ} (x : Fin n → F)	P/M37853.lean | P/M48580.lean
+3805	project-zilber-pink	2	3805	False	theorem w713188 {n : ℕ} {E : σ → w131897 → ZMod (p ^ n)} (hE : w369767 fun ω α => E α ω) {B : w03661	P/M92508.lean | P/M82390.lean
+3799	project-05	2	3799	False	theorem w064530 : w839217 := by	P/M38757.lean | P/M61432.lean
+3776	project-03	3	1888	True	private lemma w599704 {F : Type} [Field F] [NumberField F] {θ : F}	P/M30019.lean | P/M43089.lean | P/M86538.lean
+3776	project-01	3	1888	True	private lemma w599704 {F : Type} [Field F] [NumberField F] {θ : F}	P/M30019.lean | P/M43089.lean | P/M86538.lean
+3756	project-03	3	1878	True	private theorem w699223 {K : Type} [CommRing K] (c : Bool) (D : ℕ)	P/M10158.lean | P/M94738.lean | P/M98228.lean
+3756	project-01	3	1878	True	private theorem w699223 {K : Type} [CommRing K] (c : Bool) (D : ℕ)	P/M10158.lean | P/M94738.lean | P/M98228.lean
+3727	project-zilber-pink	2	3727	False	structure v298554 (W : w630197 p) (n : ℕ) (lam η : ℝ) where	P/M12603.lean | P/M30952.lean
+3677	project-03	2	3677	True	private lemma w980953 (hq : w940065) (hnz : w252866) {N : ℕ}	P/M31554.lean | P/M68968.lean
+3677	project-01	2	3677	True	private lemma w980953 (hq : w940065) (hnz : w252866) {N : ℕ}	P/M31554.lean | P/M68968.lean
+3676	project-zilber-pink	2	3676	False	theorem w626646 : ∃ r₁ : ℝ, 0 < r₁ ∧ ∀ r : ℝ, 0 < r → r < r₁ → r ≤ 1 / 4 → ∃ F : (Fin (a.m + k) → ℂ)	P/M44147.lean | P/M80105.lean
+3674	project-05	2	3674	True	private lemma w061982 {W : WeierstrassCurve ℂ} {a b c : ℂ}	P/M04925.lean | P/M88186.lean
+3674	project-01	2	3674	True	private lemma w061982 {W : WeierstrassCurve ℂ} {a b c : ℂ}	P/M04925.lean | P/M88186.lean
+3667	project-02	2	3667	True	private theorem w332144 (𝒜 : v748001 γ (σ ⊕ ν) ζ φ) (M : ℕ)	P/M61476.lean | P/M14785.lean
+3664	project-03	3	1832	True	private theorem w773788 {q E : ℕ} (hq : q.Prime) {x : 𝓞 L}	P/M02064.lean | P/M70257.lean | P/M66139.lean
+3664	project-01	3	1832	True	private theorem w773788 {q E : ℕ} (hq : q.Prime) {x : 𝓞 L}	P/M02064.lean | P/M70257.lean | P/M66139.lean
+3649	project-zilber-pink	2	3649	True	private lemma w980953 (hq : w940065) (hnz : w343133) {N : ℕ}	P/M94488.lean | P/M93556.lean
+3649	project-03	2	3649	True	private lemma w980953 (hq : w940065) (hnz : w343133) {N : ℕ}	P/M94488.lean | P/M93556.lean
+3649	project-01	2	3649	True	private lemma w980953 (hq : w940065) (hnz : w343133) {N : ℕ}	P/M94488.lean | P/M93556.lean
+3627	project-04	2	3627	True	private lemma w957890 {ι : Type} [Fintype ι] {K A : Type} [Field K]	P/M34104.lean | P/M73689.lean
+3626	project-05	3	1813	True	private lemma w119240 (K : Type*) [Field K] [NumberField K]	P/M80336.lean | P/M67942.lean | P/M90253.lean
+3598	project-zeros	2	3598	False	theorem w096098 {T : ℝ} (hT : 4 ≤ T)	P/M67556.lean | P/M60717.lean
+3573	project-10	4	1191	True	private theorem w901859 (a : ℕ → ℤ) (G : ℂ → ℂ) (h1 : a 1 = 1) (ha : w041862 a)	P/M59204.lean | P/M98362.lean | P/M12177.lean | P/M86358.lean
+3565	project-zilber-pink	2	3565	False	theorem w229237.trans [W.IsDense] (h : w229237 x y) (hx : Eqv x) (hy : w762319 y) (hz : Eqv z)	P/M48617.lean | P/M92068.lean
+3558	project-zilber-pink	2	3558	False	theorem v779970 {p : A} (hp : p ∈ X) (hW : w061664 X (w357546 θ) w060384 V (v807956 X θ (w702044 K) 	P/M10764.lean | P/M39023.lean
+3538	project-03	3	1769	True	private lemma w293110 {d : ℕ} {C₀ C₁ J : ℝ} (w513829 : 0 ≤ J)	P/M53016.lean | P/M01256.lean | P/M42121.lean
+3538	project-01	3	1769	True	private lemma w293110 {d : ℕ} {C₀ C₁ J : ℝ} (w513829 : 0 ≤ J)	P/M53016.lean | P/M01256.lean | P/M42121.lean
+3526	project-zilber-pink	2	3526	False	theorem w981589 : w181639 := by	P/M40455.lean | P/M10251.lean
+3516	project-03	3	1758	True	private theorem w133863 (T : Finset ℕ) (hT : ∀ q ∈ T, q.Prime)	P/M02064.lean | P/M70257.lean | P/M66139.lean
+3516	project-01	3	1758	True	private theorem w133863 (T : Finset ℕ) (hT : ∀ q ∈ T, q.Prime)	P/M02064.lean | P/M70257.lean | P/M66139.lean
+3505	project-zilber-pink	2	3505	False	theorem w150890 (hj : j < n) (h : w681938 T j δ yo) (hX : w369767 X) (hi : Indep X Z)	P/M69231.lean | P/M78143.lean
+3496	project-zilber-pink	3	1748	True	private lemma w110301 {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+3496	project-03	3	1748	True	private lemma w110301 {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+3496	project-01	3	1748	True	private lemma w110301 {a : ℝ} (ha : 0 < a) (v : Fin g → ℝ) :	P/M09677.lean | P/M37705.lean | P/M48147.lean
+3484	project-zilber-pink	2	3484	False	theorem w977758.v062926 (hΦ : w977758 O u Φ) : v050344 (w835325 p j 0 1) Φ := by	P/M01349.lean | P/M46008.lean
+3481	project-zilber-pink	2	3481	False	theorem w265261.v436608 (hb : w265261 p η l w225239 w471001) (h : w478944 p η l)	P/M02152.lean | P/M28240.lean
+3470	project-zilber-pink	2	3470	False	theorem w447907 {E₁ E₂ : w131897 → ZMod (p ^ (j + 1))} (hE : w369767 (v908891 E₁ E₂))	P/M94000.lean | P/M61145.lean
+3470	project-03	3	1735	True	private lemma w548874 {a a' g e k d B Q T w084172 u v : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a')	P/M52574.lean | P/M53752.lean | P/M70856.lean
+3470	project-01	3	1735	True	private lemma w548874 {a a' g e k d B Q T w084172 u v : ℝ} (ha : 0 ≤ a) (ha' : 0 ≤ a')	P/M52574.lean | P/M53752.lean | P/M70856.lean
+3464	project-01	2	3464	False	theorem w234448 : w842685 := fun M κ δ D k G ok => by	P/M14565.lean | P/M61683.lean
+3462	project-10	4	1154	True	private theorem w643199 (n : ℕ) :	P/M59204.lean | P/M98362.lean | P/M12177.lean | P/M86358.lean
+3458	project-zilber-pink	2	3458	False	theorem w248279 (le : c ≤ ϱ) : O.w779923 (w131330 c x (w864189 (v663444 0)) (w864189 (v663444 m))) =	P/M27148.lean | P/M35046.lean
+3452	project-zilber-pink	2	3452	False	theorem w369597 : w868029 := by	P/M91052.lean | P/M86410.lean
+3438	project-03	2	3438	True	private lemma w648882 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}	P/M23091.lean | P/M94370.lean
+3438	project-01	2	3438	True	private lemma w648882 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}	P/M23091.lean | P/M94370.lean
+3424	project-zilber-pink	3	1712	True	private lemma w815682 {α β κ δ X₁ X₂ X₃ : Matrix (Fin g) (Fin g) ℤ}	P/M26959.lean | P/M28815.lean | P/M05238.lean
+3409	project-zilber-pink	2	3409	True	private theorem w940455 (c ϱ t : ℝ≥0) {x : W.M.F} (hx : v050344 E x) :	P/M18662.lean | P/M60142.lean
+3397	project-zilber-pink	2	3397	False	theorem w697326 (hE : w369767 fun ω α => E α ω) {B : w036615} (hB : B.Is fun ω α => E α ω) :	P/M22460.lean | P/M99724.lean
+3397	project-03	2	3397	True	private lemma w440555 {ι : Type} [Fintype ι] (r : ι → ℚ) (S : Finset ℕ) (c₀ : ℕ)	P/M63672.lean | P/M78379.lean
+3397	project-01	2	3397	True	private lemma w440555 {ι : Type} [Fintype ι] (r : ι → ℚ) (S : Finset ℕ) (c₀ : ℕ)	P/M63672.lean | P/M78379.lean
+3395	project-zilber-pink	2	3395	False	theorem w954484 (h : w053045 ≤ w691908 p d) {a : w617383 p j} (ha : w135277 a ≠ 0)	P/M09304.lean | P/M66744.lean
+3371	project-zeros	2	3371	True	private theorem w903482 {G e Λ T N : ℝ} (hT : 100 ≤ T) (w743664 : T ≤ G) (he : 0 < e) (he1 : e ≤ 1) 	P/M35504.lean | P/M23816.lean
+3371	project-03	2	3371	True	private lemma w113402 (hV : w252866) (hI : w680413)	P/M31554.lean | P/M68968.lean
+3371	project-01	2	3371	True	private lemma w113402 (hV : w252866) (hI : w680413)	P/M31554.lean | P/M68968.lean
+3366	project-zilber-pink	3	1683	False	theorem v121985 {n : ℕ} (hp : p.Prime) (a : M ∈ w015331 n p) {A B : w427199 n ℤ} (c : w217210 M (A *	P/M11062.lean | P/M17719.lean | P/M56452.lean
+3334	project-zilber-pink	2	3334	False	theorem w573185 (h : w681938 T j δ yo) (hX : w369767 X) (hi : Indep X Z) {ι : Type} [Fintype ι]	P/M80670.lean | P/M54683.lean
+3326	project-03	3	1663	True	private lemma w372253 {L K : Type} [Field L] [NumberField L]	P/M30691.lean | P/M83773.lean | P/M78201.lean
+3326	project-01	3	1663	True	private lemma w372253 {L K : Type} [Field L] [NumberField L]	P/M30691.lean | P/M83773.lean | P/M78201.lean
+3315	project-zilber-pink	2	3315	False	theorem w584328 {x : w583508 W (j + 1)} {m : ℝ} (hx : w759782 x m) (hg : w666990.w231743 g d)	P/M99320.lean | P/M57842.lean
+3310	project-03	6	662	True	private lemma w139235 (τ : Matrix (Fin g) (Fin g) ℂ) (u b : Fin g → ℝ)	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M29875.lean
+3310	project-01	6	662	True	private lemma w139235 (τ : Matrix (Fin g) (Fin g) ℂ) (u b : Fin g → ℝ)	P/M07088.lean | P/M09948.lean | P/M29875.lean | P/M16334.lean
+3298	project-zeros	2	3298	True	private theorem w558118 (hT : w841544 sc) {M τ S : ℝ} (hM : M = 0 ∨ 1 ≤ M) (w551961 : 0 ≤ τ)	P/M47553.lean | P/M81915.lean
+3295	project-03	2	3295	True	private lemma w113283 (b : 𝒞.η) (q : Polynomial (MvPolynomial 𝒞.θ ℤ))	P/M02661.lean | P/M16278.lean
+3295	project-01	2	3295	True	private lemma w113283 (b : 𝒞.η) (q : Polynomial (MvPolynomial 𝒞.θ ℤ))	P/M02661.lean | P/M16278.lean
+3290	project-03	3	1645	True	private lemma w251625 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm)	P/M49614.lean | P/M61377.lean | P/M86339.lean
+3290	project-01	3	1645	True	private lemma w251625 {τ : Matrix (Fin g) (Fin g) ℂ} (hτ : τ.IsSymm)	P/M49614.lean | P/M61377.lean | P/M86339.lean
+3288	project-03	3	1644	True	private lemma w121820 {F : Type} [Field F] [NumberField F] {θ : F}	P/M30019.lean | P/M43089.lean | P/M86538.lean
+3288	project-01	3	1644	True	private lemma w121820 {F : Type} [Field F] [NumberField F] {θ : F}	P/M30019.lean | P/M43089.lean | P/M86538.lean
+3284	project-03	3	1642	True	private lemma w164221 {ι : Type} [Finite ι] (t : ι → L) (ht : t ≠ 0)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+3284	project-01	3	1642	True	private lemma w164221 {ι : Type} [Finite ι] (t : ι → L) (ht : t ≠ 0)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+3273	project-03	2	3273	True	private lemma w550312 (D : ℕ) (F L : Type) [Field F] [NumberField F]	P/M13027.lean | P/M81798.lean
+3273	project-01	2	3273	True	private lemma w550312 (D : ℕ) (F L : Type) [Field F] [NumberField F]	P/M13027.lean | P/M81798.lean
+3271	project-05	2	3271	True	private lemma w095203 {f : ℤ[X]} {α : K} (hf : f ≠ 0)	P/M39651.lean | P/M85981.lean
+3266	project-05	2	3266	False	theorem w077943 : w271153 := by	P/M41960.lean | P/M82237.lean
+3264	project-zeros	2	3264	False	theorem w550591 {σ Pl w776805 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl] (e :	P/M41889.lean | P/M06874.lean
+3261	project-zilber-pink	2	3261	False	theorem w902669 :	P/M18818.lean | P/M87672.lean
+3222	project-zilber-pink	2	3222	True	private lemma w628094 (X : ℝ) (hX : 0 ≤ X) (sub : ∀ a b, ν (a + b) ≤ ν a + ν b)	P/M36707.lean | P/M43775.lean
+3217	project-zilber-pink	2	3217	False	theorem w350720 {x₁ x₂ : a'.R →+* e.W} (s₁ : 𝔞.v155653 a a' x x₁ P Q₁) (s₂ : 𝔞.v155653 a a' x x₂ P Q	P/M90560.lean | P/M61038.lean
+3216	project-11	2	3216	True	private theorem w329329 {d N : ℕ} (hd : Module.finrank ℚ F = d) (w : InfinitePlace F)	P/M03942.lean | P/M33001.lean
+3210	project-03	4	1070	True	private lemma w765707 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M74758.lean
+3210	project-01	4	1070	True	private lemma w765707 {γ : Matrix (Fin g ⊕ Fin g) (Fin g ⊕ Fin g) ℤ}	P/M26959.lean | P/M28815.lean | P/M05238.lean | P/M74758.lean
+3207	project-zilber-pink	2	3207	True	private lemma w744486 {d : Type} [Fintype d] (P : Polynomial (MvPolynomial d ℂ))	P/M99211.lean | P/M68514.lean
+3206	project-zilber-pink	2	3206	False	theorem w540612 (hx : w759782 x m) {E : σ → w131897 → ZMod (p ^ (j + 1))} (hE : w369767 fun ω α => E	P/M38963.lean | P/M09649.lean
+3206	project-04	2	3206	True	private theorem w545749 (w727006 : v602443) {n : ℕ} {X : Type} [TopologicalSpace X] {U : w166840 X n	P/M50393.lean | P/M20428.lean
+3206	project-02	2	3206	True	private theorem w545749 (w727006 : v602443) {n : ℕ} {X : Type} [TopologicalSpace X] {U : w166840 X n	P/M50393.lean | P/M20428.lean
+3199	project-zilber-pink	2	3199	False	theorem w593049 (hb : w265261 p η' l' w225239 w471001) (h : w080701.w478944 p η l)	P/M55569.lean | P/M59694.lean
+3196	project-zilber-pink	2	3196	False	theorem w823862 (hA : w339979 d C) (h₀ : 10 ≤ C₀) : ∀ᶠ s : Sc in v620471, ∀ (r : ℕ) (z₀ : A.M.F)	P/M56445.lean | P/M85479.lean
+3195	project-10	4	1065	True	private theorem w304696 (a : ℕ → ℤ) (ha : w041862 a) {s : ℂ}	P/M59204.lean | P/M98362.lean | P/M12177.lean | P/M86358.lean
+3179	project-zilber-pink	2	3179	False	theorem w697625 : w162009 := by	P/M30172.lean | P/M43433.lean
+3174	project-04	2	3174	True	private theorem w193695 (hG : w915377) {y : v506607 N} (hy : y ≠ 0) {ρ : ℝ}	P/M19750.lean | P/M01442.lean
+3174	project-01	2	3174	True	private theorem w193695 (hG : w915377) {y : v506607 N} (hy : y ≠ 0) {ρ : ℝ}	P/M19750.lean | P/M01442.lean
+3171	project-10	4	1057	True	private theorem w111505 (W : WeierstrassCurve ℚ) {A B : ℤ}	P/M56128.lean | P/M59204.lean | P/M82886.lean | P/M75246.lean
+3170	project-08	2	3170	True	private lemma w328079 (Λ : PeriodPair) (z : ℂ) (hz : z ∉ Λ.lattice)	P/M01131.lean | P/M78745.lean
+3168	project-zilber-pink	2	3168	False	theorem w136977 (i i' : ℕ) :	P/M00083.lean | P/M48707.lean
+3164	project-07	2	3164	True	private theorem w889901 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)	P/M22490.lean | P/M03684.lean
+3164	project-04	2	3164	True	private theorem w889901 {C K s₁ s₂ ρ₁ ρ₂ : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K)	P/M22490.lean | P/M03684.lean
+3154	project-03	3	1577	True	private lemma w510609 (s : L) {y : L} (hy : y ≠ 0)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+3154	project-01	3	1577	True	private lemma w510609 (s : L) {y : L} (hy : y ≠ 0)	P/M81109.lean | P/M68544.lean | P/M79065.lean
+3145	project-zilber-pink	2	3145	False	theorem w849853 (hq : 2 ≤ q) (ho : Odd q) {U V : w131897 → ZMod q} (h : w369767 (v908891 U V)) :	P/M11025.lean | P/M71135.lean
+3143	project-zilber-pink	2	3143	False	theorem w986721 (sl : w252701) (B : ℝ) : ∃ s ∈ 𝓝[D.X] x₀, v821721 θ (w744042 a B s) := by	P/M44147.lean | P/M80105.lean
+3143	project-zilber-pink	2	3143	False	theorem flat {σ : Type} [Fintype σ] [DecidableEq σ] {E : σ → w131897 → ZMod p} (hE : w369767 fun ω α	P/M19709.lean | P/M43883.lean
+3138	project-03	3	1569	True	private lemma w245360 {E ι : Type} [Fintype E] [Fintype ι] (d : ℕ)	P/M05677.lean | P/M59583.lean | P/M96576.lean
+3138	project-01	3	1569	True	private lemma w245360 {E ι : Type} [Fintype E] [Fintype ι] (d : ℕ)	P/M05677.lean | P/M59583.lean | P/M96576.lean
+3127	project-zilber-pink	2	3127	False	theorem w881546 {σ : Type} [Fintype σ] [DecidableEq σ] (s : Finset σ)	P/M51269.lean | P/M50433.lean
+3118	project-13	3	1559	True	private lemma w855238 (p : ℕ) (K : Type) [Field K] {n m : ℕ} (D w d A B : ℕ)	P/M35886.lean | P/M93746.lean | P/M96071.lean
+3118	project-01	3	1559	True	private lemma w855238 (p : ℕ) (K : Type) [Field K] {n m : ℕ} (D w d A B : ℕ)	P/M24375.lean | P/M16607.lean | P/M89218.lean
+3117	project-03	2	3117	True	private lemma w846375 (pb : PowerBasis ℚ L) (k : ℕ) :	P/M23800.lean | P/M97977.lean
+3117	project-01	2	3117	True	private lemma w846375 (pb : PowerBasis ℚ L) (k : ℕ) :	P/M23800.lean | P/M97977.lean
+3111	project-10	4	1037	True	private lemma w456757 {n m : ℕ} {q : ℚ} {k : ℤ} (hn : n ≠ 0) (hm : m ≠ 0)	P/M00798.lean | P/M82886.lean | P/M74738.lean | P/M81283.lean
+3096	project-10	4	1032	True	private theorem w875434 : ∑' n : ℕ, 2 / (((n : ℝ) + 2) ^ 3) ≤ 1 / 2 := by	P/M59204.lean | P/M98362.lean | P/M12177.lean | P/M86358.lean
+3096	project-03	3	1548	True	private lemma w689050 (n : ℕ) : ∀ f : (Fin n → ℂ) → ℂ,	P/M59562.lean | P/M16334.lean | P/M66420.lean
+3096	project-01	3	1548	True	private lemma w689050 (n : ℕ) : ∀ f : (Fin n → ℂ) → ℂ,	P/M16334.lean | P/M59562.lean | P/M66420.lean
+3094	project-03	3	1547	True	private lemma w380968 :	P/M70507.lean | P/M99104.lean | P/M99269.lean
+3094	project-01	3	1547	True	private lemma w380968 :	P/M70507.lean | P/M99104.lean | P/M99269.lean
+3089	project-03	2	3089	True	private lemma w946285 (hInj : w680413)	P/M31554.lean | P/M68968.lean
+3089	project-01	2	3089	True	private lemma w946285 (hInj : w680413)	P/M31554.lean | P/M68968.lean
+3081	project-zilber-pink	2	3081	False	theorem w862558 :	P/M09689.lean | P/M64297.lean
+3081	project-zilber-pink	2	3081	False	theorem w783349 {r : (w131897 → ZMod (p ^ n)) → W.M.F} (hr : r = T.f j ∨ r = T.G (j + 1))	P/M00514.lean | P/M08893.lean
+3080	project-03	3	1540	True	private theorem w653479 {ι : Type*} [Finite ι] (v : ι → ℂ) (z : ℂ) (w : ℕ)	P/M43946.lean | P/M68993.lean | P/M72855.lean
+3080	project-01	3	1540	True	private theorem w653479 {ι : Type*} [Finite ι] (v : ι → ℂ) (z : ℂ) (w : ℕ)	P/M43946.lean | P/M68993.lean | P/M72855.lean
+3053	project-zilber-pink	2	3053	True	private lemma w039665 {τ τ' : Matrix (Fin g) (Fin g) ℂ} (hτ : w137641 τ)	P/M49614.lean | P/M61377.lean
+3052	project-10	2	3052	True	private lemma w472241 {G h : ℂ → ℂ} {a m η : ℝ} (ha : 1 ≤ a)	P/M43830.lean | P/M02082.lean
+3052	project-03	3	1526	True	private lemma w745368 {K : Type} [Field K] [NumberField K] {ι : Type} [Finite ι] {G : K}	P/M35881.lean | P/M28764.lean | P/M92115.lean
+3052	project-01	3	1526	True	private lemma w745368 {K : Type} [Field K] [NumberField K] {ι : Type} [Finite ι] {G : K}	P/M35881.lean | P/M28764.lean | P/M92115.lean
+3046	project-02	3	1523	True	private theorem w514858 (r : ℕ) : ∀ j : ℕ,	P/M69673.lean | P/M47113.lean | P/M56272.lean
+3042	project-05	4	1014	True	private theorem w306334 {K ι : Type} [Field K] [CharZero K] {x : ι → K}	P/M52049.lean | P/M25240.lean | P/M87249.lean | P/M61978.lean
+3042	project-02	4	1014	True	private theorem w306334 {K ι : Type} [Field K] [CharZero K] {x : ι → K}	P/M61978.lean | P/M52049.lean | P/M25240.lean | P/M87249.lean
+3042	project-01	4	1014	True	private theorem w066419 {X : Type*} [TopologicalSpace X] {W K : Set X}	P/M45228.lean | P/M80478.lean | P/M80768.lean | P/M89990.lean
+3041	project-zilber-pink	2	3041	False	theorem w409774 (hq : 2 ≤ q) (d : ℕ) : ∃ τ : w328301,	P/M03472.lean | P/M32892.lean
+3017	project-04	2	3017	True	private theorem w798977 {n : ℕ} {X : Type} [TopologicalSpace X] (U : w166840 X (n + 1)) (hl : v60244	P/M23828.lean | P/M75550.lean
+3017	project-02	2	3017	True	private theorem w798977 {n : ℕ} {X : Type} [TopologicalSpace X] (U : w166840 X (n + 1)) (hl : v60244	P/M75550.lean | P/M23828.lean
+3008	project-03	9	376	True	private lemma w697023 (u : Fin g → ℂ) : ‖w363787 u‖ ≤ ∑ j, ‖u j‖ := by	P/M07088.lean | P/M09948.lean | P/M59562.lean | P/M41367.lean
+3008	project-01	9	376	True	private lemma w697023 (u : Fin g → ℂ) : ‖w363787 u‖ ≤ ∑ j, ‖u j‖ := by	P/M07088.lean | P/M09948.lean | P/M41367.lean | P/M29875.lean
+2990	project-03	2	2990	True	private theorem w746669 {F L A ι : Type} [Field F] [Field L] [Algebra F L] [Field A]	P/M09491.lean | P/M92035.lean

@@ -1,0 +1,20 @@
+project                files      chars  roots | reach.f reach.chars |  dead f dead chars dead% top dirs
+project-01             13129   97878288      6 |   13128   97878011 |       1        277  0.0% {'P': 12557, 'R': 498, 'Q': 62}
+project-02             11459   81051735      5 |   11457   81051510 |       2        225  0.0% {'P': 10883, 'R': 498, 'Q': 62}
+project-03              8043   56926803      9 |    8042   56926422 |       1        381  0.0% {'P': 7960, 'Q': 62, 'Statements': 20}
+project-04              7806   59624213      4 |    7805   59624025 |       1        188  0.0% {'P': 7237, 'R': 498, 'Q': 62}
+project-05              7093   51365964      5 |    7091   51365734 |       2        230  0.0% {'P': 6521, 'R': 498, 'Q': 62}
+project-06              6154   40710143      3 |    6152   40710006 |       2        137  0.0% {'P': 6083, 'Q': 62, 'Statements': 7}
+project-07              4787   32515925      4 |    4786   32515744 |       1        181  0.0% {'P': 4717, 'Q': 62, 'Statements': 7}
+project-08              4667   32928227      3 |    4666   32928083 |       1        144  0.0% {'P': 4597, 'Q': 62, 'Statements': 7}
+project-09              4236   31884494      1 |    4235   31884449 |       1         45  0.0% {'P': 3673, 'R': 498, 'Q': 62}
+project-10              4077   28165523      2 |    4076   28165434 |       1         89  0.0% {'P': 4010, 'Q': 62, 'Statements': 4}
+project-11              3435   24699232      5 |    3434   24699017 |       1        215  0.0% {'P': 3362, 'Q': 62, 'Statements': 10}
+project-12              3283   32779261      1 |    3282   32779219 |       1         42  0.0% {'P': 3218, 'Q': 62, 'Statements': 2}
+project-13              3176   25041015      2 |    3175   25040924 |       1         91  0.0% {'P': 3109, 'Q': 62, 'Statements': 4}
+project-zeros           6525   47389699      4 |    6408   47029988 |     117     359711  0.8% {'P': 6483, 'Q': 35, 'Statements': 7}
+project-zilber-pink    12611  108396970      2 |   12590  108266685 |      21     130285  0.1% {'P': 12542, 'Q': 62, 'Statements': 6}
+
+all projects as published: 100481 files, 751357492 chars, 14689412 lines
+not reachable from the Proved roots: 154 files (0.2 %), 492241 chars (0.1 %), 11531 lines (0.1 %)
+distinct contents: 39600, 315497891 chars; never reachable in any project: 142 contents, 440958 chars (0.1 %)

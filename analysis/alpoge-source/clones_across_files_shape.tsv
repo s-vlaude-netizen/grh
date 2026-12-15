@@ -1,0 +1,301 @@
+copies	chars	saving	file	first line
+2	32096	32096	P/M61013.lean	theorem w392269 {w591178 : ℕ} (w772902 : w591178 ≤ c₁) (hk : 20 * c₁ + 2 ≤ k) (hc : 1000 * (w591178 + 2) * (k 
+3	14790	29580	P/M54587.lean	private theorem w500194 (hfix : v519249) (hlift : w567295)
+2	29386	29386	P/M98603.lean	theorem w178017.w632578 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w913560 ω S G) {n n' j : ℕ}
+2	23895	23895	P/M70148.lean	theorem w564037 (hH : w416668) (hC : w354439) (hR : w327258) :
+2	23856	23856	P/M50072.lean	theorem w421122 (hH : w416668 L) (c₁ : ℕ) : ∃ c : ℕ, ∀ (w : w178017 L) (sc : w816080) (g : w566519), w.w451918
+2	23606	23606	P/M56340.lean	theorem w621260 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L)
+2	22825	22825	P/M47688.lean	theorem w596095 (w : w178017 L) {ω : v052466} {n : ℕ} {T w139207 w838590 τ ε e e₁ R B : ℝ} (hT : 1 ≤ T)
+2	22166	22166	P/M30108.lean	theorem w523516 (hI : w450954 w ω n T w139207 w838590 τ w453407 ε e₁ R B j w501155 b k V cN D) (h3 : 3 * τ ≤ w
+2	22022	22022	P/M75239.lean	theorem w753072 (w : w178017 L) {ω : v052466} {n : ℕ} {T w139207 w838590 τ ε e e₁ R B : ℝ} (hT : 1 ≤ T)
+2	21978	21978	P/M14274.lean	theorem w421122 (hH : w416668) (c₁ : ℕ) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (g : w566519), w111917 c sc 
+2	21207	21207	P/M52582.lean	theorem w685842 (hI : w450954 w ω n T w139207 w838590 τ w453407 ε e₁ R B j w501155 b k V cN D) (h3 : 3 * τ ≤ w
+2	20937	20937	P/M99739.lean	theorem w125490 (hw : w356041) {t lam e S : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0}
+2	20670	20670	P/M95840.lean	theorem w783975 (w : w178017 L) {sc : w816080} {ν : Type} [Fintype ν] [DecidableEq ν] {ι₁ ι₂ : Type}
+2	20583	20583	P/M87024.lean	theorem w908323 (hw : w356041) {t lam e S : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0}
+2	20565	20565	P/M17243.lean	theorem v105279 (hH : w416668 L) :
+3	10143	20286	P/M32738.lean	private lemma w481967 (w169090 : w573378) {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ]
+2	20257	20257	P/M94506.lean	theorem w523919 : w265599 := by
+2	20069	20069	P/M69409.lean	theorem w838481 (hC : w354439 L) :
+2	20028	20028	P/M88352.lean	theorem w156499 : w456977 := by
+2	19714	19714	P/M84872.lean	theorem w761567 (hH : w416668) (hR : w327258) :
+3	9847	19694	P/M03305.lean	theorem w799376 : w093983 := by
+2	19315	19315	P/M14558.lean	theorem w564197 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW : w135404 L)
+2	19307	19307	P/M84227.lean	theorem w239302 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
+2	19275	19275	P/M43624.lean	theorem w449256 (w : w178017) {ω : v052466} {n : ℕ} {T w139207 w838590 τ ε e e₁ R B : ℝ} (hT : 1 ≤ T)
+2	19181	19181	P/M13411.lean	private lemma w730236 {FP w920562 w851296 w326116 w406886 : ℕ → ℕ} (w190408 : w171961 FP)
+2	18839	18839	P/M92155.lean	theorem w428890 : w783505 := by
+11	1859	18590	P/M07088.lean	private lemma w885829 (A : Matrix (Fin g) (Fin g) ℝ) (hA : A.PosDef) :
+2	18512	18512	P/M43591.lean	theorem w178017.w836834 (c₀ : ℕ) : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L l η : ℝ) (q₁ : ℕ) [NeZero q₁]
+2	18498	18498	P/M87335.lean	theorem w230717 (hT : w434199) {K L : Type} [Field K] [NumberField K]
+2	18375	18375	P/M93668.lean	theorem w752502 (hW : w356041) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T)
+2	18297	18297	P/M34669.lean	theorem w964974 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : w555471 L) :
+2	18244	18244	P/M41901.lean	theorem w737144 (c c' w879939 cH : ℕ) (hc : 1 ≤ c) :
+2	18158	18158	P/M54999.lean	theorem w239302 : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L l B e : ℝ) (k b q q₀ : ℕ) [NeZero q]
+2	18112	18112	P/M63726.lean	theorem w514952 {h : v166225 L} (hI : w595660 h) (p : v921748 L) {Γ w619252 w006837 w099842 w051217 w651631 : 
+2	18059	18059	P/M40297.lean	theorem w704088 (w : w178017 L) (ω : v052466) {S δ : ℝ} (hS : 100 ≤ S) (hω : w.w231743 ω)
+2	17891	17891	P/M46881.lean	theorem w269987 (w085638 : w462640) (w352537 : w826989) (w549977 : w794693)
+2	17817	17817	P/M17167.lean	theorem w059315 (hW : Nonempty w178017) (hH : w416668) (w144644 : w796216) (hC : w354439)
+2	17805	17805	P/M04788.lean	theorem w420295 (h : w903334 L) : w127755 L := by
+2	17589	17589	P/M26220.lean	theorem w841915 (hA : d.w339979 2000) (ω : v052466) {S δ : ℝ} (hS : 100 ≤ S) (hδ : 1 / S ≤ δ) (hδ₁ : δ ≤ 1)
+2	17582	17582	P/M47026.lean	theorem w731877 (w : w178017 L) (ω : v052466) {S δ : ℝ} (hS : 100 ≤ S) (hω : w.w231743 ω)
+2	17515	17515	P/M42563.lean	theorem w774447 (P : Nat.Primes) (w572634 : P ∈ ω.S) (v' : ℤ) (hT : 100 ≤ T) (hn : n * Real.log P ≤ T)
+2	17114	17114	P/M18728.lean	theorem w381523 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : w932320 L) :
+79	218	17004	P/M03807.lean	theorem w864212.w570199 : w864212  → w794137  := by
+2	16931	16931	P/M42149.lean	theorem w190454 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hR : w127755 L) :
+2	16920	16920	P/M03564.lean	theorem w099663 (hL : w222413 L) (hP : w932320 L) (hR : w127755 L) : w796216 L := by
+2	16775	16775	P/M65194.lean	theorem w731877 (hA : d.w339979 2000) (ω : v052466) {S δ : ℝ} (hS : 100 ≤ S) (hδ : 1 / S ≤ δ) (hδ₁ : δ ≤ 1)
+2	16708	16708	P/M16958.lean	theorem w178017.w836834 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ : ℕ) :
+2	16652	16652	P/M01265.lean	theorem w094482 {w : w178017 L} {c₂ cF : ℕ} {sc : w816080} {g : w566519} {w465045 : ℝ} {σ : L ≃ₐ[ℚ] L} {p : v9
+2	16525	16525	P/M32276.lean	theorem w953570 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L) (cS : ℕ) :
+3	8248	16496	P/M37027.lean	theorem w977758.lift (hΦ : w977758 O η' l' u Φ) (h' : w080701.w478944 p η' l') {a a' : ℝ → ℝ≥0} (hu : w569116 
+3	8236	16472	P/M46442.lean	private theorem w996079 (w376242 : w205310) {p : ℕ} [Fact p.Prime] {ι : L →+* ℂ} {ζ : L}
+2	16418	16418	P/M76776.lean	theorem w356502 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : w932320 L) :
+2	16412	16412	P/M73312.lean	theorem w178017.w107363 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w913560 ω S G) {n : ℕ}
+2	16387	16387	P/M46054.lean	theorem w381523 (hP : w932320) : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L η h β z : ℝ)
+2	16257	16257	P/M91008.lean	theorem w523516 (P : Nat.Primes) (w572634 : P ∈ ω.S) (hT : 100 ≤ T) (hn : n * Real.log P ≤ T)
+2	15964	15964	P/M07717.lean	theorem w190454 (hR : w127755) : ∃ κ : ℕ, 10 ≤ κ ∧
+2	15813	15813	P/M32198.lean	theorem w320612 (cH cF m c : ℕ) (w358442 : m = 20 * cF + 60)
+2	15697	15697	P/M58374.lean	theorem w952021 (hT : w434199) {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+2	15688	15688	P/M12075.lean	theorem w685478 (ha : w849085 (n + 1) a) (hc : w849085 n c) (hE : w369767 (v908891 E₁ E₂))
+2	15678	15678	P/M24516.lean	theorem w605678 (hW : w356041) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T) (hij : i ≠ j)
+2	15489	15489	P/M38055.lean	theorem w356502 (hP : w932320) : ∃ κ : ℕ, 10 ≤ κ ∧
+2	15433	15433	P/M04606.lean	theorem w293930 {τ : ℝ} {M : ℕ} [NeZero M] {w743383 w700772 : Type} [Fintype w743383] [Fintype w700772] (X : w
+2	15325	15325	P/M13347.lean	theorem w599624 (ST : w621322 w sc g w501155 S hi q J p s cS)
+5	3807	15228	P/M48580.lean	private theorem w205434 {F : Type} [Field F] [NumberField F] {n : ℕ} (x : Fin n → F)
+2	14993	14993	P/M45706.lean	theorem w964974 (hS : w555471) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (g : w566519), w111917 c sc g →
+2	14919	14919	P/M65263.lean	theorem w840425 {q b k q₀ q' : ℕ} [NeZero q] [NeZero q₀] [NeZero q'] (hb : 2 ≤ b) (hbq : b ^ 4 ≤ q)
+2	14912	14912	P/M98106.lean	theorem w982355 : w924804 := by
+2	14491	14491	P/M15682.lean	private lemma w692147 {c₀ w326116 FP w920562 FS w406886 : ℕ → ℕ}
+2	14268	14268	P/M15800.lean	theorem w178017.w514595.w061711 {q qc Ω u v' : ℕ} [NeZero q] [NeZero qc] (hq : q = qc * v') (hqc : qc = Ω * u)
+2	14236	14236	P/M99251.lean	theorem w343397 (hH : w416668) : ∃ c' : ℕ, 1 ≤ c' ∧ ∀ (w : w178017) (sc : w816080) (g : w566519), w111917 c' s
+2	14235	14235	P/M61563.lean	theorem w178017.w174081 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (c₀ : ℕ) :
+2	14134	14134	P/M65981.lean	theorem w775958
+2	14038	14038	P/M14052.lean	theorem w152482 (w : w178017) (sc : w816080) (g : w566519) {w809109 : ℕ} (w916902 : 1 ≤ w809109)
+2	13994	13994	P/M03127.lean	theorem w099612 (grp : w843167) (w857745 : w156485) (red : w450873) (rat : w982080) (w546767 : w419137) (w3491
+2	13988	13988	P/M16648.lean	theorem w347442 : w682554 := by
+2	13961	13961	P/M92599.lean	theorem w470268 (ha : w849085 n a) {θ T : ℝ≥0} (hT : ∀ μ ∈ v383305 p, a 0 μ ≤ T) {E' : w131897 → ZMod (p ^ n)}
+2	13856	13856	P/M17572.lean	theorem w613085 {E₁ V : w131897 → ZMod (p ^ n)} (hE : w369767 (v908891 E₁ V)) {b k : ZMod p} (hb : b ≠ 0)
+2	13773	13773	P/M68868.lean	theorem w040974 (p : ℕ) [Fact p.Prime] (K ι : Type) [Field K] [CharP K p]
+2	13696	13696	P/M37865.lean	theorem w036407 (hW : w356041) {a c : OnePoint (ZMod p) → ℕ → ℝ → ℝ≥0} (ha : ∀ v, w849085 n (a v))
+2	13680	13680	P/M00759.lean	private theorem w841337 {γ σ ν ζ φ : Type} [Nonempty φ] {𝒜 : v748001 γ (σ ⊕ ν) ζ φ}
+2	13582	13582	P/M04298.lean	theorem w329944 (hW : w356041) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ v383305 p) {m : ℕ} (hm : m < n)
+2	13533	13533	P/M14173.lean	theorem w558934 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hS : w555471 L) :
+2	13486	13486	P/M89323.lean	theorem w154051 (hW : w356041) (ha : ∀ w, w849085 n (a w)) (hc : ∀ w, w849085 n (c w))
+5	3358	13432	P/M03777.lean	private theorem w262330 {τ τ' P N : Matrix (Fin g) (Fin g) ℂ}
+2	13399	13399	P/M15776.lean	theorem w259058 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : w932320 L) :
+2	13368	13368	P/M94102.lean	theorem w878181 : w408173 := by
+2	13357	13357	P/M61408.lean	theorem w473238 (w : w178017 L) {β : L ≃ₐ[ℚ] L} {P : Nat.Primes} (hP : P ∈ w.w467740) {k : ℕ} (hk : 3 ≤ k)
+2	13273	13273	P/M05925.lean	theorem w476781 (hτ : S.D.w696289.τ = 1)
+2	13250	13250	P/M18923.lean	theorem w520628 : w123130 := by
+2	13183	13183	P/M11946.lean	theorem w795433
+3	6588	13176	P/M61130.lean	lemma w149808 (hL : w573378) {p : ℕ} [Fact p.Prime] {m : ℕ} {ι μ Ω : Type} [Finite ι]
+2	13113	13113	P/M81759.lean	theorem w178017.w174081 (c₀ : ℕ) : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L l η : ℝ) (q₁ w073512 : ℕ)
+2	13082	13082	P/M35570.lean	theorem w651903 (hR : w883580.Field.v690086.w327258 L) : ∃ c : ℕ, ∀ (w : w883580.Field.v690086.w178017 L) (sc 
+2	13078	13078	P/M97109.lean	theorem w878181 : w408173 := by
+2	13075	13075	P/M16567.lean	theorem w363624 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
+2	13052	13052	P/M41934.lean	theorem w953570 (hH : w416668) (cS : ℕ) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (g : w566519), w111917 c sc 
+2	13049	13049	P/M06080.lean	theorem v169393 (hH : w416668 L) (hR : w327258 L) : ∃ c : ℕ, ∀ (w : w178017 L) (sc : w816080) (g : w566519),
+2	13017	13017	P/M68442.lean	theorem w549986 (w : w178017) {ω : v052466} {S G : ℝ} (hreg : w913560 ω S G) {n : ℕ} {V : Fin 2 → w131897 → ℤ}
+4	4329	12987	P/M34459.lean	theorem _root_.w439130.w181769.w410713 (hA : w339979 d C) (h₀ : 10 ≤ C₀) (c : ℕ)
+2	12986	12986	P/M21425.lean	theorem w060513 (hW : w356041) {t lam e w508236 : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0} (h : w464998 t lam e w508
+2	12974	12974	P/M77931.lean	theorem w259058 (hP : w932320) : ∃ κ : ℕ, 10 ≤ κ ∧
+2	12958	12958	P/M77734.lean	theorem w564037 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L)
+2	12892	12892	P/M03521.lean	theorem w214310 (κ : ℕ) (hκ : 10 ≤ κ) :
+2	12891	12891	P/M77932.lean	theorem w549986 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w913560 ω S G) {n : ℕ} {V : Fin 2 → w131897 
+2	12856	12856	P/M82388.lean	theorem w317285 {sc sc' : w816080} (hω : w.w231743 sc.ω) {ν : Type} [Fintype ν] [DecidableEq ν]
+3	6400	12800	P/M53426.lean	private lemma w783967 (hF : w286646) (H : w778826 t N₀ m₀ c F)
+2	12786	12786	P/M96684.lean	theorem w617316 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L) :
+4	4249	12747	P/M47726.lean	private theorem w113411 {A : ℕ} {f : ℍ → ℂ} {a : ℕ → ℤ}
+2	12730	12730	P/M80765.lean	theorem w588998 {S t : ℝ} {k Y N' n P : ℕ} (hS : 100 ≤ S) (hc : w.w809109 ^ 10 ≤ S)
+4	4210	12630	P/M57054.lean	private theorem w085306 {n : ℕ} {σ : Type} [Fintype σ] {b : σ → ℕ → ℝ → ℝ≥0} {w139207 T w838590 : ℝ}
+2	12608	12608	P/M72536.lean	theorem w477296 : w236620 := by
+2	12550	12550	P/M98990.lean	theorem w426456 (hI : w450954 w ω n T w139207 w838590 τ w453407 ε e₁ R B j w501155 b k V cN D)
+2	12542	12542	P/M93457.lean	theorem w893449 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] :
+2	12536	12536	P/M76762.lean	theorem w701684 : w670475 := by
+2	12528	12528	P/M28541.lean	theorem w313434 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
+2	12515	12515	P/M69483.lean	theorem w539272 : w726592 := by
+3	6246	12492	P/M12945.lean	private theorem w526910 {sc : w816080} {q q' : ℕ} [NeZero q] [NeZero q'] {a : ℕ → ℝ → ℝ≥0}
+2	12452	12452	P/M47424.lean	theorem w532047 (W : w630197 p) {n : ℕ} {I₀ : Finset v642603} {w651553 w479881 : w131897 → ZMod (p ^ n)}
+3	6210	12420	P/M13411.lean	private lemma w589921 (𝒞 : Cone) {L L' : Type} [Field L] [Field L'] [NumberField L']
+2	12384	12384	P/M66763.lean	theorem w381272 (h : w416668) : w555471 := by
+2	12372	12372	P/M87540.lean	theorem w994063 (hH : w416668 L) : ∃ c₂ : ℕ, ∀ c : ℕ, c₂ ≤ c →
+2	12350	12350	P/M79209.lean	theorem w274627 (w352537 : w826989) (w549977 : w794693) (w073129 : w971726)
+2	12316	12316	P/M97616.lean	theorem w178017.v753664.split {w : w178017 L} {ω : v052466} {S G : ℝ} (hreg : w.w913560 ω S G) {n : ℕ}
+2	12311	12311	P/M06872.lean	theorem w620623 : w416192 := by
+2	12282	12282	P/M76119.lean	theorem w889598 : w779152 := by
+2	12210	12210	P/M26118.lean	theorem w496310 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L) :
+2	12201	12201	P/M69743.lean	theorem w822781 (ST : w621322 w sc g w501155 S hi q J p s cS) (hc : w.w809109 ≤ sc.T)
+2	12000	12000	P/M48756.lean	theorem w533987 : w595611 := by
+2	11905	11905	P/M28370.lean	theorem w250036 : w026672 := by
+2	11881	11881	P/M27821.lean	theorem w893449 : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L l B e R₀ : ℝ) (k q₀ q' Q : ℕ)
+2	11879	11879	P/M93944.lean	theorem w282327 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
+2	11851	11851	P/M68755.lean	theorem w731934 : w574838 := by
+2	11813	11813	P/M75248.lean	private theorem w922721 (indep : w966260.Core.w198181) (d : ℕ)
+2	11813	11813	P/M02308.lean	theorem v796865 : v269328 := by
+2	11782	11782	P/M18490.lean	theorem w677738 {w : w178017 L} {sc : w816080} {g : w566519} {c : ℕ} {σ₀ σ₁ : Type} [Fintype σ₀] [DecidableEq 
+2	11749	11749	P/M44876.lean	theorem w211928 {b : Module.Basis D ℤ (𝓞 L)} {c : ℝ} (hb : w358406 b c) {π : 𝓞 L} (hπ : π ≠ 0)
+2	11684	11684	P/M59428.lean	theorem w031576 {e : ℝ → ℝ} (he : w163219 (1 / 20) e) (g : w566519) {A m : ℕ} (hA : 1 ≤ A) (hm : 2 ≤ m) {j₀ M 
+2	11672	11672	P/M66296.lean	theorem w778826.w803742 (hF : w286646) (H : w778826 t N₀ m₀ c F)
+2	11609	11609	P/M38048.lean	theorem w498027 (hI : w450954 w ω n T w139207 w838590 τ w453407 ε e₁ R B j w501155 b k V cN D) :
+2	11518	11518	P/M89979.lean	theorem w569795 (hH : w416668 L) (c₂ : ℕ) (hc₂ : 10 ≤ c₂) :
+2	11515	11515	P/M72815.lean	theorem w453803 (w : w178017 L) (ω : v052466) (hω : w.w231743 ω) {S δ : ℝ} (hS : 100 ≤ S)
+2	11508	11508	P/M22467.lean	theorem w780291 (hI : w595660 w.tov166225) {Γ w035071 : Type} [Fintype Γ] [Fintype w035071] (Θ : v921748 L → T
+2	11499	11499	P/M37116.lean	theorem w661193 (h : w127755 L) : w222413 L := by
+2	11472	11472	P/M11528.lean	private theorem w272044 (hsplit : w029791) {𝒞 : Cone}
+2	11459	11459	P/M85458.lean	theorem w925308 (hW : w356041) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T)
+2	11401	11401	P/M99552.lean	theorem w182832 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
+2	11399	11399	P/M83284.lean	theorem w770959 (hW : w356041) (hA : w849085 n A) (hC : w849085 n C)
+2	11376	11376	P/M42938.lean	theorem w514595.w818889 {β : L ≃ₐ[ℚ] L} {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0}
+2	11376	11376	P/M91798.lean	theorem w482288 [Fact p.Prime] {W : w630197 p} [W.IsDense] {D : v873289 W} (S : w911996 D) (hW : w356041) {t l
+2	11329	11329	P/M03771.lean	theorem w091274 (w907243 : w.w911064 κ ω g Lp m h k Y ℓ S G wd) (hE : w878463 g Lp m h ℓ wd iA w563421)
+2	11317	11317	P/M06578.lean	theorem w497680 (hI : w450954 w ω n T w139207 w838590 τ w453407 ε e₁ R B j w501155 b k V cN D) :
+2	11315	11315	P/M23280.lean	theorem w536798 (hH : w416668 L) (c₂ : ℕ) (hc₂ : 10 ≤ c₂) : ∃ w753192 : ℕ, c₂ ≤ w753192 ∧ ∀ cF : ℕ, w753192 ≤ 
+2	11311	11311	P/M78346.lean	theorem w099461
+2	11305	11305	P/M19741.lean	theorem w473238 (w : w178017) {P : Nat.Primes} {k : ℕ} (hk : 3 ≤ k) (w967363 : k ≤ (P : ℕ))
+2	11263	11263	P/M75943.lean	theorem w091274 (w907243 : w264242 κ ω g L m h k Y ℓ S G wd) (hE : w878463 g L m h ℓ wd iA w563421)
+2	11258	11258	P/M65303.lean	theorem w898340 (hW : w356041) (ha : ∀ w, w849085 n (a w)) (hc : ∀ w, w849085 n (c w))
+2	11239	11239	P/M44124.lean	theorem w564259 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : w932320 L) :
+3	5584	11168	P/M68544.lean	private lemma w453894 {ι : Type} (t : ι → L)
+2	11149	11149	P/M27185.lean	private lemma w936968 (w301784 : w826121)
+2	11063	11063	P/M31852.lean	theorem w126701 (ζ : w628217 (w035765 p.1.P) (w.A.res p.1.P).M) (w174256 HI : ℝ≥0) (w125775 w117776 : ℝ)
+2	11061	11061	P/M26867.lean	theorem w811660 (hR : w327258) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (g : w566519) (Lp : ℕ) (t : v298554 g
+3	5523	11046	P/M00757.lean	private theorem w584353 {T β s₀ k z e Φ F η : ℝ} (hT : 100 ≤ T) (hβ : 0 < β) (w532320 : 0 ≤ k) (hk : k ≤ T)
+2	11045	11045	P/M92486.lean	theorem w936489 : w501882 := by
+2	11012	11012	P/M27128.lean	theorem w759001 (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N'] {S : ℝ} {P : Nat.Primes} {n : ℕ}
+2	10965	10965	P/M30659.lean	theorem _root_.w858682.P.gen (al : w655437) (w510753 : w672629) (ke : w220639) : w802107 := by
+2	10960	10960	P/M28764.lean	private theorem w558829 (𝒞 : Cone) (g e d : ℕ) (K C₀ : ℝ) (c₀ : ℕ) (a₀ : 𝒞.θ)
+2	10929	10929	P/M34875.lean	theorem w752840 (hW : w356041) {U : Set ℝ} (hU : MeasurableSet U) (hUI : U ⊆ v383305 p) {lo hi : ℝ}
+2	10892	10892	P/M64213.lean	theorem w140537 (hH : w416668 L) (a : ℕ) :
+4	3627	10881	P/M34104.lean	private lemma w957890 {ι : Type} [Fintype ι] {K A : Type} [Field K]
+2	10846	10846	P/M86820.lean	theorem w793799 (hT : w434199) {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
+2	10819	10819	P/M38157.lean	private theorem w178017.w221275 {q w166199 : ℕ} [NeZero q] [NeZero w166199] {b a : ℕ → ℝ → ℝ≥0} (J : w.w514595
+2	10801	10801	P/M46353.lean	theorem w492724 (w : w178017 L) (p : v921748 L) {sc : w816080} {ν : Type} [Fintype ν] [DecidableEq ν] {w340002
+2	10796	10796	P/M29720.lean	theorem w247189 {p : ℕ} [Fact p.Prime] {W : w630197 p} (c : Core W) (D : v873289 c.W') {k : ℕ}
+2	10794	10794	P/M55630.lean	theorem w040565 : w255216 := by
+2	10778	10778	P/M26134.lean	theorem w866721 {N : ℕ} (hN : 1 ≤ N) {Γ Γ' : Type} [Fintype Γ] [AddCommGroup Γ] {L : w131897 → Γ'} {Y : w13189
+2	10701	10701	P/M99727.lean	private theorem w558377 {γ σ ν ζ φ : Type} [Finite σ] [Finite ν] [Finite ζ] [Fintype φ]
+2	10683	10683	P/M24375.lean	theorem w090849 (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p]
+2	10667	10667	P/M96030.lean	theorem w515271 {sc : w816080} {β : L ≃ₐ[ℚ] L} {σ : Type} [Fintype σ] [DecidableEq σ]
+2	10664	10664	P/M61665.lean	theorem w178017.w560566 (sc : w883580.w816080) (hω : w.w231743 sc.ω) (hc : w.w809109 ≤ sc.T) {x x' f : w.W.M.F
+2	10631	10631	P/M54315.lean	theorem w877536 {σ : Type} [Fintype σ] [DecidableEq σ] {q Ω v : σ → ℕ} [∀ α, NeZero (q α)] [∀ α, NeZero (v α)]
+2	10505	10505	P/M52078.lean	theorem w270111 (hH : w416668 L) : ∃ w168776 : ℕ, 10 ≤ w168776 ∧ ∀ c₂ : ℕ, w168776 ≤ c₂ → ∀ cF : ℕ, c₂ ≤ cF → 
+2	10443	10443	P/M70507.lean	private lemma w238755 (d : ℕ) (ι : Type) [Fintype ι] (hd : finrank ℚ L ≤ d)
+2	10435	10435	P/M43750.lean	theorem w178017.w789799 {ν : Type} [Fintype ν] [DecidableEq ν] {ι : Type} (s : Finset ι) {N : ℕ}
+2	10423	10423	P/M57945.lean	theorem w324896 {w809109 : ℝ} {m0 : ℕ} (hL : v602443 h w809109 m0) {Γ Δ : Type} {W₀ : w131897 → Γ} {Z : w13189
+2	10409	10409	P/M44580.lean	theorem w408004 {a r : ℕ} (s : Fin r → 𝓞 F) (sc : Fin a → 𝓞 F)
+2	10391	10391	P/M69055.lean	theorem w606071 {c' : ℕ} (hc' : 1 ≤ c') (hc : 2000 * (c' + 100) ≤ c) (w080981 : w.w451918 c sc g)
+2	10384	10384	P/M28085.lean	private theorem w884392 {s : ℕ} (hs : V.w016848 s) :
+2	10368	10368	P/M45982.lean	theorem w679706 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hW : w222413 L) :
+2	10329	10329	P/M56065.lean	private lemma w523862 {c δ η b : ℝ} {τ : w300491 g} {S : Matrix (Fin g) (Fin g) ℝ}
+2	10320	10320	P/M39821.lean	theorem w804300 (hW : w356041) {N' : Finset (OnePoint (ZMod p))} (hN' : 3 ≤ N'.card) (hA : w849085 n A)
+2	10279	10279	P/M78713.lean	theorem w038176 : w814486 := by
+2	10275	10275	P/M67842.lean	theorem w931174 : w211310 := by
+2	10259	10259	P/M89218.lean	private lemma w051828 (p : ℕ) [Fact p.Prime] (K : Type) [Field K] (hCS : w970494 p K)
+2	10257	10257	P/M76577.lean	theorem w564259 (hP : w932320) : ∃ c₁ : ℕ, ∀ c : ℕ, c₁ ≤ c → ∀ (w : w178017) (ω : v052466) (S G L η l a : ℝ)
+2	10120	10120	P/M51347.lean	theorem w140552 (w307653 : w782170 L) :
+2	10085	10085	P/M79905.lean	theorem w900607 {γ σ ν ζ φ : Type} (ℬ : v748001 γ (σ ⊕ ν) ζ φ) (hW : ℬ.W = Polynomial.X)
+2	10064	10064	P/M40170.lean	theorem w130911 (w : w178017 L) {ω : v052466} {S G Θ B e : ℝ} {n h q q₁ : ℕ} [NeZero q] [NeZero q₁]
+2	10018	10018	P/M33021.lean	theorem w142452 (hP : w914830) : w350318 w029046 := by
+2	9994	9994	P/M73235.lean	theorem w713208 (n q b c' l : ℕ) (hb : 8 * q * n ≤ 2 ^ b)
+2	9986	9986	P/M12323.lean	theorem v537254 (E : w199358 e) (w603763 : w300258) {w005201 : w431382} (w356495 : w384032 w005201 e.toLoc) {w
+2	9975	9975	P/M37440.lean	theorem w753841 (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [Algebra (PadicAlgCl p) F]
+2	9975	9975	P/M76009.lean	theorem w138082 (hH : w416668 L) : ∃ c₂ : ℕ, ∀ c : ℕ, c₂ ≤ c →
+2	9938	9938	P/M18529.lean	theorem w225675 : w380013.w876214 := fun s => by
+2	9937	9937	P/M98827.lean	theorem w552561 {σ : Type} [Fintype σ] [Nonempty σ] {Ps : Finset Nat.Primes} {N w591178 c : ℕ}
+2	9925	9925	P/M49982.lean	theorem w024039 : ∃ c : ℝ, ∀ (x : h.W.M.F) (I₀ : Finset v642603), x.v463997 = 0 →
+2	9922	9922	P/M07429.lean	theorem w178017.w514595.w818889 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.w514595 sc q a)
+2	9864	9864	P/M40608.lean	theorem w128818 : w625959 := by
+2	9853	9853	P/M45384.lean	theorem w278629 : w192270 := by
+2	9840	9840	P/M10707.lean	theorem w113197 : w331952 := by
+2	9832	9832	P/M16642.lean	theorem w178017.w256365 {q w166199 : ℕ} [NeZero q] [NeZero w166199] {b a : ℕ → ℝ → ℝ≥0} (J : w.w514595 sc q b)
+2	9829	9829	P/M45951.lean	theorem w178017.w462912 (w : w178017 L) {ω : v052466} {S G : ℝ} (hreg : w.w913560 ω S G) {n : ℕ}
+2	9819	9819	P/M39821.lean	theorem w736604 (hW : w356041) {N' : Finset (OnePoint (ZMod p))} (hN' : 3 ≤ N'.card) (hA : w849085 n A)
+2	9816	9816	P/M82663.lean	theorem w444886 (hL : w566298) {n : ℕ} {Ω : Set (v506607 n)} {w : v506607 n → ℝ}
+2	9737	9737	P/M55814.lean	theorem w679706 (hW : w222413) : ∃ κ : ℕ, 10 ≤ κ ∧
+2	9720	9720	P/M52324.lean	theorem w178017.v753664.split {w : w178017} {ω : v052466} {S G : ℝ} (hreg : w913560 ω S G) {n : ℕ}
+2	9675	9675	P/M48772.lean	theorem w736650 {sc : w816080} {ν : Type} {w340002 : ν → ℕ} [∀ γ, NeZero (w340002 γ)]
+2	9603	9603	P/M98289.lean	theorem w527522 : w439130.v274497.w312931 := by
+2	9599	9599	P/M62381.lean	theorem w525077 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] : w937835 L := by
+2	9574	9574	P/M28476.lean	theorem w247217 : w940429 := by
+2	9568	9568	P/M92117.lean	theorem w328359 (hH : w416668 L) : ∃ w168776 : ℕ, 10 ≤ w168776 ∧ ∀ c₂ : ℕ, w168776 ≤ c₂ → ∀ cF : ℕ, c₂ ≤ cF → 
+2	9556	9556	P/M65340.lean	theorem w496003 (hq : ∀ α, q α = Ω α * v α) (S : ∀ α, (w131897 → ZMod (q α)) → w.A.M.F)
+2	9536	9536	P/M14498.lean	theorem w564259 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hP : w932320 L) :
+2	9519	9519	P/M55294.lean	theorem w417618 (w₀ : C) (V₀ : w131897 → 𝓞 L) (w846249 : Loc V₀)
+2	9510	9510	P/M17626.lean	theorem w139598 (hW : w356041) {a c : ℕ → ℝ → ℝ≥0} (ha : w849085 n a) (hc : w849085 n c) (m : ℕ)
+2	9491	9491	P/M74475.lean	theorem w302474 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
+2	9474	9474	P/M01321.lean	theorem w164145 (hW : w356041) {N' : Finset (OnePoint (ZMod p))} (hN' : 3 ≤ N'.card) (hA : w849085 n A)
+3	4731	9462	P/M44024.lean	private theorem w823585 [CharP K p] [Fintype ι] [Fintype (v973332 fun _ : ι => m + 1)]
+2	9422	9422	P/M00877.lean	theorem w130911 (w : w178017) {ω : v052466} {S G Θ B e : ℝ} {n h q q₁ : ℕ} [NeZero q] [NeZero q₁]
+2	9403	9403	P/M01803.lean	theorem w178017.w462912 (w : w178017) {ω : v052466} {S G : ℝ} (hreg : w913560 ω S G) {n : ℕ}
+2	9382	9382	P/M95397.lean	theorem w515271 {sc : w816080} {σ : Type} [Fintype σ] [DecidableEq σ] {q : σ → ℕ}
+2	9293	9293	P/M34399.lean	theorem w203737 (A : w911996 K n) (a : FinitePlace K → Fin n → ℕ)
+2	9292	9292	P/M46695.lean	theorem w496775 {p : ℕ} [Fact p.Prime] {W : w630197 p} [W.IsDense] (D : v873289 W) (hp : 7 ≤ p)
+2	9282	9282	P/M24888.lean	theorem w694777 (h : w202927 L) : w416668 L := by
+2	9281	9281	P/M46412.lean	theorem w381272 (hH : w416668 L) : w555471 L := by
+2	9271	9271	P/M21134.lean	theorem w178017.w514595.w703757 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.w514595 sc β q a)
+2	9263	9263	P/M86335.lean	theorem w850373 (hW : w356041) {a c : ℕ → ℝ → ℝ≥0} (ha : w849085 n a) (hc : w849085 n c) (m : ℕ)
+2	9262	9262	P/M70072.lean	theorem w276961 {L : Type} [Field L] [NumberField L] [IsGalois ℚ L] {w : w178017 L} {ω : v052466} {Y : ℕ}
+4	3080	9240	P/M12849.lean	private theorem w747217 (d : ℕ) (F : Type) [Field F] [NumberField F]
+2	9223	9223	P/M01968.lean	theorem w996897 (hw : w356041) {t lam e S : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0}
+2	9211	9211	P/M94937.lean	theorem w509956 : w778942 := by
+2	9201	9201	P/M52393.lean	theorem w410714 : w085908 := by
+2	9195	9195	P/M00757.lean	theorem w061564 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (hH : w416668 L)
+2	9190	9190	P/M95206.lean	theorem w831197 (T : w.w874671 ω Y ζ) (β : L ≃ₐ[ℚ] L) {N' : ℕ} [NeZero Y] [NeZero N']
+2	9177	9177	P/M21048.lean	theorem w189541 : w247328 := by
+2	9169	9169	P/M39220.lean	theorem v121985 (alg : w655437) (w959335 : w288750) (w599009 : F.w997614) : w357193 := fun red w685942 _ _ w05
+3	4577	9154	P/M40435.lean	private theorem w115755 (h : K.w306008) {ℓ N X₀ w974918 : ℝ} (hN : 1 ≤ N) (hℓ : 0 ≤ ℓ)
+2	9145	9145	P/M12837.lean	theorem w218551 (hW : w356041) {N' : Finset (OnePoint (ZMod p))} (hN' : 3 ≤ N'.card) (hA : w849085 n A)
+2	9090	9090	P/M79285.lean	theorem w686783 (w : w178017 L) {P : Nat.Primes} (hP : P ∈ w.w467740) (w134757 : 7 ≤ (P : ℕ)) {l : ℝ} (w667311
+2	9087	9087	P/M35480.lean	theorem w304968 {g : w566519} {L : ℕ} (w785716 : v298554 g L) {iA w563421 : ℕ} (hK : g.K ≤ 2 * L) (hL : L ≤ iA
+3	4534	9068	P/M47456.lean	theorem w541533 {G' : w583508 W (j + 1)} (hG' : O.Lift 1 (w609296 η l) G') {α : ℝ≥0} (hα : α ≤ 1)
+2	9054	9054	P/M25402.lean	theorem w976901 (w : w178017) {σ : Type} [Fintype σ] [DecidableEq σ] {N w875734 : ℕ} [NeZero w875734]
+3	4522	9044	P/M26719.lean	structure v501792 (D : v873289 W) (n : ℕ) (η l : ℝ) where
+2	9022	9022	P/M54326.lean	theorem w870114 {j : ℕ} {a c : ℕ → ℝ → ℝ≥0} (ha : w849085 (j + 1) a) (hc : w849085 (j + 1) c) (θ : ℝ≥0) :
+2	9001	9001	P/M05292.lean	theorem w754461 (hW : w460388) (hI : w476069.w776871) (hC : w476069.w800042) (hF : w293723.w195121) (hT : w293
+2	8988	8988	P/M08553.lean	theorem w870590 {𝔟 : w657597 A.M} (h : 𝔟.w015542) {s u : ℤ} (w905690 : s ≠ u) (hP : ((P : ℕ) : ℤ) ∣ s - u)
+2	8981	8981	P/M60577.lean	theorem w345553
+2	8976	8976	P/M17583.lean	theorem w178017.w514595.w703757 {q : ℕ} [NeZero q] {a : ℕ → ℝ → ℝ≥0} (J : w.w514595 sc q a)
+2	8965	8965	P/M49126.lean	theorem w085861 [Nonempty w700772] (cls : w700772 → OnePoint K) (w501155 : w700772 → w559729 M) (A : Set (OneP
+2	8950	8950	P/M74174.lean	private lemma w328425 (N : ℕ) (M m : ℝ) (hm : 0 < m) : ∃ K s₀ : ℝ, 0 ≤ K ∧ 0 < s₀ ∧
+2	8934	8934	P/M46352.lean	theorem w866626 (t : w704127 e) (m : a ∈ e.𝒜 3) (co : v209447 a i f) (w255345 : w933418.w129986 a ι w662836 g 
+2	8919	8919	P/M37773.lean	theorem w811660 (hR : w883580.Field.v690086.w327258 L) : ∃ c : ℕ, ∀ (w : w883580.Field.v690086.w178017 L) (sc 
+2	8902	8902	P/M49954.lean	theorem w020674 (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (h : w222413 L) :
+2	8880	8880	P/M07557.lean	theorem w167294 : w483049 := by
+2	8878	8878	P/M80478.lean	private theorem w042038 {g M d : ℕ} (w387345 : w555604)
+2	8859	8859	P/M44766.lean	theorem w269596 (hH : w416668 L) : ∃ w168776 : ℕ, 10 ≤ w168776 ∧ ∀ c₂ : ℕ, w168776 ≤ c₂ → ∀ cF : ℕ, c₂ ≤ cF → 
+2	8848	8848	P/M54430.lean	theorem w159446 (hW : w356041) (hT : 1 ≤ T) (hn : n * Real.log p ≤ T)
+2	8824	8824	P/M54917.lean	theorem w055448 (hI : w595660 h) (p : v921748 L) {σ : Type} [Fintype σ] [DecidableEq σ]
+3	4394	8788	P/M03329.lean	private lemma w518869 {c : ℝ} (hc : 0 < c) {M : ℕ} (hM : 0 < M)
+2	8779	8779	P/M23247.lean	theorem w024038 {t lam e w508236 : ℝ} {k i₀ n : ℕ} {om : ℕ → ℝ → ℝ≥0} (h : w464998 t lam e w508236 k i₀ n om)
+2	8773	8773	P/M45839.lean	theorem w645728 (hb : w265261 p η l w225239 w471001) (hS : MeasurableSet S) (hA : w247121 η l ⊆ S)
+2	8767	8767	P/M91168.lean	theorem w253970 (w : w883580.Field.v690086.w178017 L) {sc : w816080} (G : w865716 (w.v072991 1) w.w809109)
+2	8766	8766	P/M15894.lean	theorem w517309 : w109747 := by
+2	8759	8759	P/M84098.lean	theorem w871488 {β : L ≃ₐ[ℚ] L} {q w166199 : ℕ} [NeZero q] [NeZero w166199] {b a : ℕ → ℝ → ℝ≥0}
+6	1749	8745	P/M16607.lean	private lemma w445106 {p : ℕ} {K A : Type} [Field K] [CommRing A]
+2	8734	8734	P/M53654.lean	theorem w213158 (hH : w416668 L) : ∃ w168776 : ℕ, 10 ≤ w168776 ∧ ∀ c₂ : ℕ, w168776 ≤ c₂ → ∀ cF : ℕ, c₂ ≤ cF → 
+2	8732	8732	P/M46585.lean	theorem w739627 (b : Module.Basis D ℤ O) [Nonempty D] {q w128421 k q₀ q' : ℕ} [NeZero q] [NeZero q₀]
+2	8729	8729	P/M05120.lean	theorem w208184 (hm : AnalyticAt ℂ m 0) (h1 : ∀ᶠ x in 𝓝 0, m (x, 0) = x)
+2	8729	8729	P/M46442.lean	theorem w932858
+2	8726	8726	P/M91272.lean	theorem w686783 (w : w178017) {P : Nat.Primes} (w134757 : 7 ≤ (P : ℕ)) {l : ℝ} (w667311 : 2 ≤ l)
+2	8721	8721	P/M52649.lean	theorem w002239 (w907243 : w264242 κ ω g L m h k Y ℓ S G wd) :
+2	8706	8706	P/M73689.lean	theorem w095096
+2	8670	8670	P/M35586.lean	theorem w560447 (w : w178017 L) {κ ν : Type} [Fintype κ] [DecidableEq κ] [Fintype ν] [DecidableEq ν]
+2	8657	8657	P/M70212.lean	private theorem w129859 {M : ℕ} {τ : Matrix (Fin g) (Fin g) ℂ}
+2	8650	8650	P/M17621.lean	theorem w984036 {g : w566519} {p₀ : v921748 L} {τ₀ τ₁ : L ≃ₐ[ℚ] L} {ϑ : ℝ} (C : v887503 g sc.n G.n τ₀ τ₁ ϑ) {c
+2	8636	8636	P/M56764.lean	theorem w391594 (w352537 : w826989) (w549977 : w794693) (w752974 : w827872) :
+3	4308	8616	P/M02064.lean	private theorem w473402 {q E : ℕ} (hq : q.Prime) {θ : 𝓞 L}
+2	8577	8577	P/M74112.lean	theorem w473688 : w657308 := by
+2	8536	8536	P/M57980.lean	theorem w659708 : w319393 := by
+2	8503	8503	P/M72299.lean	theorem w420899
+10	944	8496	P/M07088.lean	private lemma w371924 {lam C : ℝ} (w605702 : 0 < lam) (hC : 0 ≤ C) (a : ℝ) :
+2	8493	8493	P/M59124.lean	theorem w694777 (h : w202927) : w416668 := by
+2	8445	8445	P/M52401.lean	theorem w564259 (hP : w932320) : ∃ c : ℕ, ∀ (w : w178017) (ω : v052466) (S G L η l a : ℝ) (Y b q : ℕ)
+2	8393	8393	P/M24880.lean	theorem w621926 : w391134 := by
+2	8389	8389	P/M30471.lean	theorem w178017.w560566 (sc : w816080) {x x' f : w.A.M.F} {w358701 w439279 w009972 : ℝ}
+3	4190	8380	P/M12710.lean	theorem w228557 (hδ : v545052 p n hn c 𝓜.dl ≠ 0)
+2	8362	8362	P/M64770.lean	theorem w272708 : w003868 := by
+2	8355	8355	P/M61436.lean	theorem w651903 (hR : w327258) : ∃ c : ℕ, ∀ (w : w178017) (sc sc' : w816080) (g : w566519) (Lp : ℕ)
+2	8354	8354	P/M88506.lean	private theorem w544629 (Z : v748001 n) (N e : ℕ) (S : Fin N → Polynomial (MvPolynomial (Fin n) ℂ))
+2	8341	8341	P/M53005.lean	theorem w407827 (w694869 : w329416) (w598609 : w565142) (w357396 : w275742)
+2	8312	8312	P/M62768.lean	theorem w727739 (hX : w369767 fun o i => X i o) {w989778 w201393 ŷ w421579 : w.W.M.F} {w223361 : Type} [Fintyp
