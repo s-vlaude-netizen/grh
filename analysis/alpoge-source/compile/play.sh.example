@@ -1,0 +1,8 @@
+#!/bin/bash
+# usage: play.sh MODULE   - compile play/src/<MODULE>.lean (edit it freely) against the oleans of the orig closure; prints the messages, writes nothing into the closure
+S=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad
+M=$1; REL=${M//./\/}
+mkdir -p $S/full/play/src/$(dirname $REL) $S/full/play/lib/$(dirname $REL)
+[ -f $S/full/play/src/$REL.lean ] || cp $S/full/abc_orig/src/$REL.lean $S/full/play/src/$REL.lean
+cd /tmp
+/home/user/lsernau/run.sh env LEAN_PATH="$(cat $S/sub/leanpath.txt):$S/full/abc_orig/lib" /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean -R $S/full/play/src -o $S/full/play/lib/$REL.olean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DmaxHeartbeats=1600000 -DsynthInstance.maxHeartbeats=200000 $S/full/play/src/$REL.lean 2>&1 | sed "s#$S/full/play/src/##"

@@ -1,0 +1,13 @@
+#!/bin/bash
+# usage: full_run.sh VIEW(orig|short) [JOBS]   - compile the closure of Statements.AbcInequalityRationalsProved (project-11), resumable
+VIEW=$1; JOBS=${2:-3}
+OUT=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_$VIEW
+mkdir -p $OUT
+CG=/sys/fs/cgroup/memory/alpoge
+mkdir -p $CG && echo $((11*1024*1024*1024)) > $CG/memory.limit_in_bytes && echo $$ > $CG/cgroup.procs
+echo 500 > /proc/$$/oom_score_adj
+MAPARG=""
+[ "$VIEW" = short ] && MAPARG="--map /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/alpoge_out/shorten4/idmap.tsv"
+echo "== run $VIEW start $(date -u +%FT%TZ) jobs=$JOBS" >> $OUT/run.log
+cd /tmp
+exec nice -n 5 python3 -I /home/user/math/riemann-lean/compact-tools/alpoge_subset_run.py --runner /home/user/lsernau/run.sh --lean /home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean --leanpath-file /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/sub/leanpath.txt --proj project-11 --roots /tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/alpoge/ex10,/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/alpoge/ex11 --out $OUT --jobs $JOBS --timeout 5400 $MAPARG Statements.AbcInequalityRationalsProved >> $OUT/run.log 2>&1

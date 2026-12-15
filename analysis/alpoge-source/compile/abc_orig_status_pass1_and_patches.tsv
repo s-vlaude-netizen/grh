@@ -1,0 +1,2512 @@
+module	status	seconds	errors	warnings	sorry	first_error
+P.M00010	ok	5.0	0	0	0	
+P.M00142	ok	4.5	0	0	0	
+P.M00169	blocked	0	0	0	0	an import failed
+P.M00188	ok	5.0	0	0	0	
+P.M00191	ok	5.3	0	0	0	
+P.M00243	ok	7.1	0	0	0	
+P.M00329	ok	5.3	0	0	0	
+P.M00348	blocked	0	0	0	0	an import failed
+P.M00392	ok	5.8	0	0	0	
+P.M00506	ok	8.3	0	0	0	
+P.M00617	blocked	0	0	0	0	an import failed
+P.M00624	ok	4.7	0	0	0	
+P.M00706	blocked	0	0	0	0	an import failed
+P.M00772	ok	6.0	0	0	0	
+P.M00775	blocked	0	0	0	0	an import failed
+P.M00811	blocked	0	0	0	0	an import failed
+P.M00860	ok	5.4	0	0	0	
+P.M00904	ok	6.3	0	0	0	
+P.M00948	ok	4.9	0	0	0	
+P.M01027	ok	4.2	0	0	0	
+P.M01043	ok	5.5	0	0	0	
+P.M01060	ok	5.3	0	0	0	
+P.M01067	blocked	0	0	0	0	an import failed
+P.M01068	ok	4.6	0	0	0	
+P.M01150	ok	5.4	0	0	0	
+P.M01175	ok	3.4	0	0	0	
+P.M01207	blocked	0	0	0	0	an import failed
+P.M01257	ok	4.8	0	0	0	
+P.M01316	ok	8.7	0	0	0	
+P.M01327	ok	4.7	0	0	0	
+P.M01402	ok	4.5	0	0	0	
+P.M01416	blocked	0	0	0	0	an import failed
+P.M01451	blocked	0	0	0	0	an import failed
+P.M01480	ok	6.7	0	0	0	
+P.M01521	blocked	0	0	0	0	an import failed
+P.M01621	ok	3.9	0	0	0	
+P.M01681	ok	3.7	0	0	0	
+P.M01690	blocked	0	0	0	0	an import failed
+P.M01694	ok	10.3	0	0	0	
+P.M01696	blocked	0	0	0	0	an import failed
+P.M01722	blocked	0	0	0	0	an import failed
+P.M01774	ok	4.3	0	0	0	
+P.M01807	ok	6.3	0	0	0	
+P.M01845	ok	5.8	0	0	0	
+P.M01877	ok	5.4	0	0	0	
+P.M01936	blocked	0	0	0	0	an import failed
+P.M01965	ok	4.5	0	0	0	
+P.M01995	blocked	0	0	0	0	an import failed
+P.M02063	ok	4.8	0	0	0	
+P.M02152	blocked	0	0	0	0	an import failed
+P.M02194	blocked	0	0	0	0	an import failed
+P.M02210	blocked	0	0	0	0	an import failed
+P.M02258	ok	9.8	0	0	0	
+P.M02262	ok	8.3	0	0	0	
+P.M02305	blocked	0	0	0	0	an import failed
+P.M02363	ok	4.3	0	0	0	
+P.M02369	ok	3.9	0	0	0	
+P.M02418	ok	5.0	0	0	0	
+P.M02440	blocked	0	0	0	0	an import failed
+P.M02445	blocked	0	0	0	0	an import failed
+P.M02502	ok	5.9	0	0	0	
+P.M02538	ok	4.2	0	0	0	
+P.M02548	blocked	0	0	0	0	an import failed
+P.M02596	ok	3.6	0	0	0	
+P.M02656	ok	5.4	0	0	0	
+P.M02719	ok	5.7	0	0	0	
+P.M02721	blocked	0	0	0	0	an import failed
+P.M02727	ok	6.0	0	0	0	
+P.M02777	blocked	0	0	0	0	an import failed
+P.M02811	ok	8.2	0	0	0	
+P.M02841	ok	6.2	0	0	0	
+P.M02868	blocked	0	0	0	0	an import failed
+P.M02900	blocked	0	0	0	0	an import failed
+P.M02979	blocked	0	0	0	0	an import failed
+P.M03059	ok	5.3	0	0	0	
+P.M03078	ok	5.3	0	0	0	
+P.M03202	blocked	0	0	0	0	an import failed
+P.M03214	ok	4.5	0	0	0	
+P.M03255	ok	5.9	0	0	0	
+P.M03434	ok	4.8	0	0	0	
+P.M03472	blocked	0	0	0	0	an import failed
+P.M03533	ok	3.8	0	0	0	
+P.M03577	ok	5.6	0	0	0	
+P.M03675	blocked	0	0	0	0	an import failed
+P.M03765	ok	4.8	0	2	0	
+P.M03773	ok	5.2	0	0	0	
+P.M03774	ok	5.1	0	0	0	
+P.M03842	ok	4.6	0	0	0	
+P.M03856	ok	4.6	0	0	0	
+P.M03889	ok	6.0	0	0	0	
+P.M03901	blocked	0	0	0	0	an import failed
+P.M03916	ok	5.9	0	0	0	
+P.M03955	ok	5.4	0	0	0	
+P.M03961	ok	4.4	0	0	0	
+P.M03968	ok	9.1	0	0	0	
+P.M04007	blocked	0	0	0	0	an import failed
+P.M04019	blocked	0	0	0	0	an import failed
+P.M04108	ok	3.9	0	0	0	
+P.M04117	blocked	0	0	0	0	an import failed
+P.M04161	ok	3.9	0	0	0	
+P.M04207	ok	4.3	0	0	0	
+P.M04225	blocked	0	0	0	0	an import failed
+P.M04268	blocked	0	0	0	0	an import failed
+P.M04281	blocked	0	0	0	0	an import failed
+P.M04441	blocked	0	0	0	0	an import failed
+P.M04517	ok	6.8	0	1	0	
+P.M04558	blocked	0	0	0	0	an import failed
+P.M04596	blocked	0	0	0	0	an import failed
+P.M04637	blocked	0	0	0	0	an import failed
+P.M04763	ok	5.4	0	0	0	
+P.M04764	blocked	0	0	0	0	an import failed
+P.M04798	ok	3.8	0	0	0	
+P.M04806	blocked	0	0	0	0	an import failed
+P.M04885	blocked	0	0	0	0	an import failed
+P.M04901	ok	9.1	0	0	0	
+P.M04920	ok	5.8	0	0	0	
+P.M04963	blocked	0	0	0	0	an import failed
+P.M05139	blocked	0	0	0	0	an import failed
+P.M05191	ok	5.4	0	0	0	
+P.M05311	blocked	0	0	0	0	an import failed
+P.M05482	ok	5.6	0	0	0	
+P.M05497	ok	5.9	0	0	0	
+P.M05498	ok	5.3	0	0	0	
+P.M05537	blocked	0	0	0	0	an import failed
+P.M05544	ok	5.0	0	0	0	
+P.M05553	blocked	0	0	0	0	an import failed
+P.M05596	blocked	0	0	0	0	an import failed
+P.M05615	blocked	0	0	0	0	an import failed
+P.M05623	ok	3.4	0	0	0	
+P.M05655	ok	6.0	0	0	0	
+P.M05663	ok	5.4	0	0	0	
+P.M05666	ok	5.1	0	2	0	
+P.M05683	blocked	0	0	0	0	an import failed
+P.M05734	ok	6.1	0	0	0	
+P.M05757	ok	5.5	0	0	0	
+P.M05776	blocked	0	0	0	0	an import failed
+P.M05780	ok	4.3	0	0	0	
+P.M06106	blocked	0	0	0	0	an import failed
+P.M06140	ok	4.4	0	0	0	
+P.M06157	blocked	0	0	0	0	an import failed
+P.M06216	ok	6.9	0	0	0	
+P.M06269	ok	5.1	0	0	0	
+P.M06369	ok	5.8	0	0	0	
+P.M06413	blocked	0	0	0	0	an import failed
+P.M06444	blocked	0	0	0	0	an import failed
+P.M06497	ok	4.6	0	0	0	
+P.M06565	ok	5.5	0	0	0	
+P.M06566	blocked	0	0	0	0	an import failed
+P.M06569	ok	4.8	0	0	0	
+P.M06599	ok	6.6	0	0	0	
+P.M06609	ok	5.4	0	0	0	
+P.M06631	blocked	0	0	0	0	an import failed
+P.M06764	blocked	0	0	0	0	an import failed
+P.M06831	blocked	0	0	0	0	an import failed
+P.M06879	blocked	0	0	0	0	an import failed
+P.M06899	blocked	0	0	0	0	an import failed
+P.M06998	ok	4.2	0	0	0	
+P.M07064	ok	6.4	0	0	0	
+P.M07097	ok	5.4	0	0	0	
+P.M07101	ok	4.9	0	0	0	
+P.M07105	ok	8.8	0	0	0	
+P.M07125	ok	9.3	0	0	0	
+P.M07174	ok	3.7	0	0	0	
+P.M07387	ok	6.6	0	0	0	
+P.M07410	blocked	0	0	0	0	an import failed
+P.M07420	blocked	0	0	0	0	an import failed
+P.M07424	blocked	0	0	0	0	an import failed
+P.M07456	ok	5.3	0	0	0	
+P.M07507	blocked	0	0	0	0	an import failed
+P.M07535	ok	12.9	0	0	0	
+P.M07549	blocked	0	0	0	0	an import failed
+P.M07574	blocked	0	0	0	0	an import failed
+P.M07581	blocked	0	0	0	0	an import failed
+P.M07586	ok	6.0	0	0	0	
+P.M07587	ok	4.0	0	0	0	
+P.M07592	ok	7.2	0	0	0	
+P.M07601	ok	6.3	0	0	0	
+P.M07608	ok	4.9	0	0	0	
+P.M07698	ok	5.0	0	0	0	
+P.M07773	blocked	0	0	0	0	an import failed
+P.M07785	ok	4.7	0	0	0	
+P.M07851	blocked	0	0	0	0	an import failed
+P.M07926	blocked	0	0	0	0	an import failed
+P.M07929	ok	6.5	0	0	0	
+P.M07977	ok	5.7	0	0	0	
+P.M07993	blocked	0	0	0	0	an import failed
+P.M08076	ok	6.4	0	0	0	
+P.M08141	ok	5.8	0	0	0	
+P.M08215	ok	4.4	0	0	0	
+P.M08252	ok	4.5	0	0	0	
+P.M08261	ok	4.7	0	0	0	
+P.M08401	blocked	0	0	0	0	an import failed
+P.M08473	ok	5.0	0	0	0	
+P.M08489	ok	4.5	0	0	0	
+P.M08528	blocked	0	0	0	0	an import failed
+P.M08541	blocked	0	0	0	0	an import failed
+P.M08575	blocked	0	0	0	0	an import failed
+P.M08623	ok	5.3	0	0	0	
+P.M08625	ok	5.6	0	0	0	
+P.M08678	blocked	0	0	0	0	an import failed
+P.M08834	ok	4.2	0	0	0	
+P.M08841	blocked	0	0	0	0	an import failed
+P.M08845	ok	9.4	0	0	0	
+P.M08877	ok	7.5	0	0	0	
+P.M08878	ok	8.4	0	0	0	
+P.M08893	blocked	0	0	0	0	an import failed
+P.M08945	ok	4.7	0	0	0	
+P.M09101	blocked	0	0	0	0	an import failed
+P.M09112	blocked	0	0	0	0	an import failed
+P.M09162	ok	5.8	0	0	0	
+P.M09174	ok	6.0	0	0	0	
+P.M09177	ok	5.2	0	0	0	
+P.M09223	blocked	0	0	0	0	an import failed
+P.M09226	ok	4.3	0	0	0	
+P.M09279	ok	4.5	0	0	0	
+P.M09312	ok	5.2	0	0	0	
+P.M09361	ok	5.7	0	0	0	
+P.M09407	ok	5.6	0	0	0	
+P.M09440	blocked	0	0	0	0	an import failed
+P.M09523	ok	4.0	0	0	0	
+P.M09622	ok	5.9	0	0	0	
+P.M09626	ok	4.2	0	0	0	
+P.M09709	ok	6.0	0	0	0	
+P.M09732	ok	3.8	0	0	0	
+P.M09775	ok	5.9	0	0	0	
+P.M09776	blocked	0	0	0	0	an import failed
+P.M09849	blocked	0	0	0	0	an import failed
+P.M09890	ok	4.9	0	0	0	
+P.M09895	blocked	0	0	0	0	an import failed
+P.M09897	blocked	0	0	0	0	an import failed
+P.M09981	ok	4.6	0	0	0	
+P.M10111	blocked	0	0	0	0	an import failed
+P.M10113	blocked	0	0	0	0	an import failed
+P.M10131	ok	5.8	0	0	0	
+P.M10175	blocked	0	0	0	0	an import failed
+P.M10205	blocked	0	0	0	0	an import failed
+P.M10269	ok	4.9	0	0	0	
+P.M10397	blocked	0	0	0	0	an import failed
+P.M10438	blocked	0	0	0	0	an import failed
+P.M10547	ok	4.9	0	0	0	
+P.M10674	ok	7.3	0	1	0	
+P.M10703	blocked	0	0	0	0	an import failed
+P.M10802	blocked	0	0	0	0	an import failed
+P.M10939	ok	6.0	0	0	0	
+P.M10944	ok	4.7	0	0	0	
+P.M11015	ok	5.4	0	0	0	
+P.M11033	ok	5.4	0	0	0	
+P.M11041	blocked	0	0	0	0	an import failed
+P.M11052	blocked	0	0	0	0	an import failed
+P.M11166	ok	5.4	0	0	0	
+P.M11185	ok	5.0	0	0	0	
+P.M11194	blocked	0	0	0	0	an import failed
+P.M11284	blocked	0	0	0	0	an import failed
+P.M11309	ok	4.8	0	0	0	
+P.M11313	ok	3.6	0	0	0	
+P.M11322	ok	4.4	0	0	0	
+P.M11445	blocked	0	0	0	0	an import failed
+P.M11474	ok	7.9	0	0	0	
+P.M11478	blocked	0	0	0	0	an import failed
+P.M11481	blocked	0	0	0	0	an import failed
+P.M11502	ok	5.6	0	0	0	
+P.M11504	blocked	0	0	0	0	an import failed
+P.M11587	blocked	0	0	0	0	an import failed
+P.M11847	blocked	0	0	0	0	an import failed
+P.M11853	ok	4.4	0	0	0	
+P.M11857	ok	4.8	0	0	0	
+P.M11882	ok	4.8	0	0	0	
+P.M11911	blocked	0	0	0	0	an import failed
+P.M12098	ok	5.4	0	0	0	
+P.M12104	blocked	0	0	0	0	an import failed
+P.M12122	blocked	0	0	0	0	an import failed
+P.M12190	ok	5.3	0	0	0	
+P.M12213	blocked	0	0	0	0	an import failed
+P.M12252	ok	5.4	0	0	0	
+P.M12266	blocked	0	0	0	0	an import failed
+P.M12280	ok	5.8	0	0	0	
+P.M12300	ok	4.8	0	0	0	
+P.M12329	blocked	0	0	0	0	an import failed
+P.M12343	ok	5.8	0	0	0	
+P.M12451	blocked	0	0	0	0	an import failed
+P.M12603	blocked	0	0	0	0	an import failed
+P.M12605	blocked	0	0	0	0	an import failed
+P.M12628	ok	5.3	0	0	0	
+P.M12642	ok	5.7	0	0	0	
+P.M12669	ok	4.6	0	0	0	
+P.M12741	blocked	0	0	0	0	an import failed
+P.M12743	ok	4.4	0	0	0	
+P.M12747	blocked	0	0	0	0	an import failed
+P.M12870	ok	4.3	0	0	0	
+P.M12880	ok	5.6	0	0	0	
+P.M12905	blocked	0	0	0	0	an import failed
+P.M12917	blocked	0	0	0	0	an import failed
+P.M12953	ok	4.2	0	0	0	
+P.M13000	ok	5.8	0	0	0	
+P.M13026	ok	6.4	0	0	0	
+P.M13061	ok	5.4	0	0	0	
+P.M13128	ok	5.7	0	0	0	
+P.M13137	blocked	0	0	0	0	an import failed
+P.M13212	blocked	0	0	0	0	an import failed
+P.M13230	blocked	0	0	0	0	an import failed
+P.M13328	blocked	0	0	0	0	an import failed
+P.M13393	ok	5.2	0	0	0	
+P.M13422	ok	5.1	0	0	0	
+P.M13429	blocked	0	0	0	0	an import failed
+P.M13441	blocked	0	0	0	0	an import failed
+P.M13501	ok	8.8	0	0	0	
+P.M13608	blocked	0	0	0	0	an import failed
+P.M13674	ok	4.7	0	0	0	
+P.M13756	blocked	0	0	0	0	an import failed
+P.M13762	ok	5.3	0	0	0	
+P.M13774	blocked	0	0	0	0	an import failed
+P.M13801	ok	7.4	0	0	0	
+P.M13825	blocked	0	0	0	0	an import failed
+P.M13835	blocked	0	0	0	0	an import failed
+P.M13836	blocked	0	0	0	0	an import failed
+P.M13860	blocked	0	0	0	0	an import failed
+P.M13863	blocked	0	0	0	0	an import failed
+P.M13886	ok	19.1	0	0	0	
+P.M13889	ok	4.6	0	0	0	
+P.M13892	ok	4.8	0	0	0	
+P.M13905	ok	4.7	0	0	0	
+P.M14023	ok	6.8	0	0	0	
+P.M14036	ok	9.6	0	0	0	
+P.M14080	ok	4.5	0	0	0	
+P.M14130	ok	3.7	0	0	0	
+P.M14174	ok	4.4	0	0	0	
+P.M14186	blocked	0	0	0	0	an import failed
+P.M14223	ok	6.8	0	0	0	
+P.M14232	ok	4.7	0	0	0	
+P.M14276	blocked	0	0	0	0	an import failed
+P.M14297	ok	5.9	0	0	0	
+P.M14304	ok	4.5	0	0	0	
+P.M14327	ok	4.2	0	0	0	
+P.M14359	ok	5.2	0	0	0	
+P.M14438	blocked	0	0	0	0	an import failed
+P.M14463	blocked	0	0	0	0	an import failed
+P.M14468	blocked	0	0	0	0	an import failed
+P.M14500	ok	3.8	0	0	0	
+P.M14511	ok	11.0	0	0	0	
+P.M14570	blocked	0	0	0	0	an import failed
+P.M14670	ok	5.9	0	0	0	
+P.M14673	blocked	0	0	0	0	an import failed
+P.M14695	ok	4.2	0	0	0	
+P.M14700	blocked	0	0	0	0	an import failed
+P.M14708	ok	5.0	0	0	0	
+P.M14729	ok	4.6	0	0	0	
+P.M14770	blocked	0	0	0	0	an import failed
+P.M14778	ok	5.7	0	0	0	
+P.M14824	ok	5.4	0	0	0	
+P.M14917	ok	5.4	0	0	0	
+P.M14952	blocked	0	0	0	0	an import failed
+P.M14974	blocked	0	0	0	0	an import failed
+P.M14996	blocked	0	0	0	0	an import failed
+P.M15065	ok	5.5	0	0	0	
+P.M15144	blocked	0	0	0	0	an import failed
+P.M15178	ok	5.7	0	0	0	
+P.M15191	ok	5.2	0	0	0	
+P.M15198	blocked	0	0	0	0	an import failed
+P.M15248	blocked	0	0	0	0	an import failed
+P.M15264	blocked	0	0	0	0	an import failed
+P.M15269	ok	4.0	0	0	0	
+P.M15305	blocked	0	0	0	0	an import failed
+P.M15416	blocked	0	0	0	0	an import failed
+P.M15442	ok	5.4	0	0	0	
+P.M15467	blocked	0	0	0	0	an import failed
+P.M15486	ok	5.2	0	0	0	
+P.M15542	ok	5.8	0	0	0	
+P.M15553	ok	5.4	0	0	0	
+P.M15565	ok	5.7	0	0	0	
+P.M15592	ok	5.1	0	0	0	
+P.M15594	ok	6.7	0	0	0	
+P.M15760	ok	8.4	0	0	0	
+P.M15783	ok	4.8	0	0	0	
+P.M16024	blocked	0	0	0	0	an import failed
+P.M16048	ok	10.4	0	0	0	
+P.M16081	ok	3.5	0	0	0	
+P.M16093	ok	4.3	0	0	0	
+P.M16123	ok	4.7	0	0	0	
+P.M16142	blocked	0	0	0	0	an import failed
+P.M16148	ok	4.1	0	0	0	
+P.M16159	blocked	0	0	0	0	an import failed
+P.M16174	ok	4.6	0	0	0	
+P.M16208	ok	5.7	0	2	0	
+P.M16222	blocked	0	0	0	0	an import failed
+P.M16271	ok	5.4	0	0	0	
+P.M16301	ok	4.8	0	0	0	
+P.M16380	ok	4.3	0	0	0	
+P.M16505	blocked	0	0	0	0	an import failed
+P.M16536	ok	6.3	0	0	0	
+P.M16581	blocked	0	0	0	0	an import failed
+P.M16614	ok	4.6	0	0	0	
+P.M16704	blocked	0	0	0	0	an import failed
+P.M16707	ok	5.9	0	1	0	
+P.M16723	ok	6.5	0	0	0	
+P.M16751	blocked	0	0	0	0	an import failed
+P.M16865	blocked	0	0	0	0	an import failed
+P.M16932	ok	4.9	0	0	0	
+P.M16933	ok	7.4	0	0	0	
+P.M16939	ok	7.8	0	0	0	
+P.M16947	ok	5.1	0	0	0	
+P.M16955	blocked	0	0	0	0	an import failed
+P.M17080	ok	7.5	0	0	0	
+P.M17207	ok	3.1	0	0	0	
+P.M17221	ok	6.3	0	0	0	
+P.M17294	ok	4.7	0	0	0	
+P.M17296	ok	5.4	0	0	0	
+P.M17311	blocked	0	0	0	0	an import failed
+P.M17319	blocked	0	0	0	0	an import failed
+P.M17400	ok	3.6	0	0	0	
+P.M17545	blocked	0	0	0	0	an import failed
+P.M17570	blocked	0	0	0	0	an import failed
+P.M17587	blocked	0	0	0	0	an import failed
+P.M17602	ok	5.4	0	0	0	
+P.M17604	ok	4.0	0	0	0	
+P.M17606	ok	6.0	0	0	0	
+P.M17630	ok	8.1	0	0	0	
+P.M17649	ok	4.6	0	0	0	
+P.M17682	blocked	0	0	0	0	an import failed
+P.M17735	ok	3.7	0	0	0	
+P.M17746	ok	4.8	0	0	0	
+P.M17749	ok	6.0	0	0	0	
+P.M17755	ok	7.1	0	0	0	
+P.M17767	ok	6.0	0	0	0	
+P.M17783	ok	4.5	0	0	0	
+P.M17789	blocked	0	0	0	0	an import failed
+P.M17797	blocked	0	0	0	0	an import failed
+P.M17822	blocked	0	0	0	0	an import failed
+P.M17840	blocked	0	0	0	0	an import failed
+P.M17847	blocked	0	0	0	0	an import failed
+P.M17863	ok	9.8	0	0	0	
+P.M17866	ok	5.5	0	0	0	
+P.M17947	ok	6.3	0	0	0	
+P.M17972	ok	4.5	0	0	0	
+P.M18003	blocked	0	0	0	0	an import failed
+P.M18057	blocked	0	0	0	0	an import failed
+P.M18100	blocked	0	0	0	0	an import failed
+P.M18189	blocked	0	0	0	0	an import failed
+P.M18208	ok	5.8	0	0	0	
+P.M18360	ok	4.1	0	0	0	
+P.M18389	ok	4.6	0	0	0	
+P.M18426	blocked	0	0	0	0	an import failed
+P.M18429	blocked	0	0	0	0	an import failed
+P.M18430	blocked	0	0	0	0	an import failed
+P.M18442	ok	5.2	0	0	0	
+P.M18493	ok	5.4	0	0	0	
+P.M18542	ok	6.2	0	0	0	
+P.M18613	ok	5.3	0	0	0	
+P.M18624	blocked	0	0	0	0	an import failed
+P.M18710	ok	5.4	0	0	0	
+P.M18764	ok	4.7	0	0	0	
+P.M18843	ok	7.4	0	0	0	
+P.M18939	ok	4.2	0	0	0	
+P.M18949	blocked	0	0	0	0	an import failed
+P.M19020	ok	9.6	0	0	0	
+P.M19073	blocked	0	0	0	0	an import failed
+P.M19127	ok	5.4	0	0	0	
+P.M19143	blocked	0	0	0	0	an import failed
+P.M19157	ok	6.1	0	0	0	
+P.M19226	ok	4.7	0	0	0	
+P.M19270	ok	4.6	0	0	0	
+P.M19347	ok	5.7	0	0	0	
+P.M19375	ok	5.4	0	3	0	
+P.M19394	ok	6.9	0	2	0	
+P.M19399	ok	4.5	0	0	0	
+P.M19417	blocked	0	0	0	0	an import failed
+P.M19421	blocked	0	0	0	0	an import failed
+P.M19448	ok	5.1	0	0	0	
+P.M19465	blocked	0	0	0	0	an import failed
+P.M19577	ok	4.0	0	0	0	
+P.M19582	ok	13.2	0	2	0	
+P.M19597	ok	6.3	0	0	0	
+P.M19633	blocked	0	0	0	0	an import failed
+P.M19709	blocked	0	0	0	0	an import failed
+P.M19725	blocked	0	0	0	0	an import failed
+P.M19756	blocked	0	0	0	0	an import failed
+P.M19771	ok	4.1	0	0	0	
+P.M19788	blocked	0	0	0	0	an import failed
+P.M19792	ok	5.5	0	0	0	
+P.M19805	blocked	0	0	0	0	an import failed
+P.M19850	ok	6.0	0	0	0	
+P.M19861	ok	13.3	0	0	0	
+P.M19928	ok	5.1	0	0	0	
+P.M19940	ok	5.8	0	0	0	
+P.M19983	blocked	0	0	0	0	an import failed
+P.M19989	blocked	0	0	0	0	an import failed
+P.M20026	ok	6.9	0	0	0	
+P.M20071	blocked	0	0	0	0	an import failed
+P.M20073	blocked	0	0	0	0	an import failed
+P.M20074	ok	5.6	0	0	0	
+P.M20111	ok	6.3	0	0	0	
+P.M20129	blocked	0	0	0	0	an import failed
+P.M20205	blocked	0	0	0	0	an import failed
+P.M20230	ok	5.9	0	0	0	
+P.M20270	ok	4.1	0	0	0	
+P.M20280	ok	10.7	0	0	0	
+P.M20347	ok	4.4	0	0	0	
+P.M20350	blocked	0	0	0	0	an import failed
+P.M20613	ok	6.3	0	0	0	
+P.M20639	blocked	0	0	0	0	an import failed
+P.M20664	blocked	0	0	0	0	an import failed
+P.M20778	ok	5.5	0	0	0	
+P.M20796	blocked	0	0	0	0	an import failed
+P.M20904	ok	4.8	0	0	0	
+P.M20905	ok	5.5	0	0	0	
+P.M20991	ok	5.1	0	0	0	
+P.M21004	FAIL	129.5	1	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M21004.lean:34:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been
+P.M21092	blocked	0	0	0	0	an import failed
+P.M21141	ok	4.8	0	0	0	
+P.M21147	blocked	0	0	0	0	an import failed
+P.M21198	ok	6.4	0	0	0	
+P.M21260	blocked	0	0	0	0	an import failed
+P.M21307	ok	4.0	0	0	0	
+P.M21322	ok	3.7	0	0	0	
+P.M21355	ok	7.2	0	1	0	
+P.M21364	ok	4.9	0	0	0	
+P.M21381	blocked	0	0	0	0	an import failed
+P.M21395	ok	4.7	0	2	0	
+P.M21430	blocked	0	0	0	0	an import failed
+P.M21443	blocked	0	0	0	0	an import failed
+P.M21460	ok	6.8	0	0	0	
+P.M21505	ok	6.0	0	0	0	
+P.M21534	ok	6.1	0	0	0	
+P.M21694	blocked	0	0	0	0	an import failed
+P.M21700	ok	4.8	0	0	0	
+P.M21712	ok	5.6	0	0	0	
+P.M21730	blocked	0	0	0	0	an import failed
+P.M21783	blocked	0	0	0	0	an import failed
+P.M21785	ok	5.3	0	0	0	
+P.M21827	ok	3.9	0	0	0	
+P.M21843	ok	4.4	0	0	0	
+P.M21861	blocked	0	0	0	0	an import failed
+P.M21864	ok	4.5	0	0	0	
+P.M21882	ok	4.9	0	0	0	
+P.M21893	ok	4.1	0	0	0	
+P.M21928	ok	5.0	0	0	0	
+P.M21999	ok	5.2	0	0	0	
+P.M22128	blocked	0	0	0	0	an import failed
+P.M22134	ok	4.5	0	0	0	
+P.M22145	ok	4.4	0	0	0	
+P.M22157	blocked	0	0	0	0	an import failed
+P.M22167	blocked	0	0	0	0	an import failed
+P.M22174	ok	4.4	0	0	0	
+P.M22195	blocked	0	0	0	0	an import failed
+P.M22201	ok	5.8	0	0	0	
+P.M22305	blocked	0	0	0	0	an import failed
+P.M22308	ok	6.1	0	0	0	
+P.M22381	ok	6.7	0	0	0	
+P.M22454	ok	5.4	0	0	0	
+P.M22577	ok	4.4	0	4	0	
+P.M22662	blocked	0	0	0	0	an import failed
+P.M22760	ok	7.3	0	0	0	
+P.M22769	blocked	0	0	0	0	an import failed
+P.M22786	ok	8.5	0	0	0	
+P.M22802	blocked	0	0	0	0	an import failed
+P.M22820	blocked	0	0	0	0	an import failed
+P.M22871	ok	4.1	0	0	0	
+P.M22911	blocked	0	0	0	0	an import failed
+P.M22940	blocked	0	0	0	0	an import failed
+P.M22993	blocked	0	0	0	0	an import failed
+P.M23016	ok	5.0	0	0	0	
+P.M23182	ok	5.6	0	0	0	
+P.M23293	ok	6.0	0	0	0	
+P.M23309	blocked	0	0	0	0	an import failed
+P.M23321	blocked	0	0	0	0	an import failed
+P.M23357	blocked	0	0	0	0	an import failed
+P.M23373	ok	4.7	0	1	0	
+P.M23431	ok	4.6	0	0	0	
+P.M23456	ok	4.5	0	0	0	
+P.M23512	ok	4.8	0	0	0	
+P.M23522	ok	5.0	0	0	0	
+P.M23617	ok	5.0	0	0	0	
+P.M23618	ok	5.2	0	0	0	
+P.M23717	blocked	0	0	0	0	an import failed
+P.M23871	ok	6.1	0	0	0	
+P.M23878	ok	5.4	0	0	0	
+P.M23956	blocked	0	0	0	0	an import failed
+P.M24249	ok	4.5	0	0	0	
+P.M24274	ok	4.6	0	0	0	
+P.M24342	blocked	0	0	0	0	an import failed
+P.M24522	blocked	0	0	0	0	an import failed
+P.M24550	ok	5.6	0	0	0	
+P.M24562	ok	4.4	0	0	0	
+P.M24585	ok	6.2	0	0	0	
+P.M24591	ok	5.3	0	0	0	
+P.M24654	blocked	0	0	0	0	an import failed
+P.M24690	blocked	0	0	0	0	an import failed
+P.M24748	ok	5.6	0	0	0	
+P.M24769	ok	4.3	0	0	0	
+P.M24813	ok	5.6	0	0	0	
+P.M24852	ok	4.6	0	1	0	
+P.M24896	ok	4.2	0	0	0	
+P.M24916	ok	6.2	0	0	0	
+P.M24947	ok	4.0	0	0	0	
+P.M25014	ok	5.8	0	0	0	
+P.M25091	blocked	0	0	0	0	an import failed
+P.M25109	ok	5.6	0	0	0	
+P.M25147	ok	6.1	0	0	0	
+P.M25209	blocked	0	0	0	0	an import failed
+P.M25273	ok	6.9	0	2	0	
+P.M25355	ok	5.0	0	0	0	
+P.M25398	ok	8.2	0	0	0	
+P.M25422	ok	5.0	0	0	0	
+P.M25508	ok	6.5	0	0	0	
+P.M25581	blocked	0	0	0	0	an import failed
+P.M25584	ok	5.4	0	0	0	
+P.M25589	ok	5.3	0	0	0	
+P.M25638	blocked	0	0	0	0	an import failed
+P.M25686	blocked	0	0	0	0	an import failed
+P.M25886	ok	5.4	0	0	0	
+P.M25942	blocked	0	0	0	0	an import failed
+P.M25964	blocked	0	0	0	0	an import failed
+P.M26028	ok	4.7	0	0	0	
+P.M26075	ok	4.6	0	0	0	
+P.M26091	blocked	0	0	0	0	an import failed
+P.M26108	blocked	0	0	0	0	an import failed
+P.M26109	blocked	0	0	0	0	an import failed
+P.M26162	ok	5.7	0	3	0	
+P.M26168	ok	4.9	0	0	0	
+P.M26188	ok	4.8	0	0	0	
+P.M26203	blocked	0	0	0	0	an import failed
+P.M26204	blocked	0	0	0	0	an import failed
+P.M26311	ok	7.7	0	0	0	
+P.M26407	blocked	0	0	0	0	an import failed
+P.M26432	ok	6.7	0	0	0	
+P.M26444	blocked	0	0	0	0	an import failed
+P.M26448	ok	4.6	0	0	0	
+P.M26719	blocked	0	0	0	0	an import failed
+P.M26744	ok	5.2	0	0	0	
+P.M26866	ok	5.4	0	0	0	
+P.M26886	ok	4.4	0	0	0	
+P.M26905	ok	4.7	0	0	0	
+P.M26972	blocked	0	0	0	0	an import failed
+P.M27058	ok	3.7	0	0	0	
+P.M27062	ok	6.6	0	0	0	
+P.M27065	blocked	0	0	0	0	an import failed
+P.M27089	ok	4.8	0	0	0	
+P.M27107	ok	4.6	0	0	0	
+P.M27142	blocked	0	0	0	0	an import failed
+P.M27192	blocked	0	0	0	0	an import failed
+P.M27266	ok	3.9	0	0	0	
+P.M27339	blocked	0	0	0	0	an import failed
+P.M27392	ok	4.1	0	0	0	
+P.M27402	ok	4.6	0	0	0	
+P.M27586	ok	4.5	0	0	0	
+P.M27654	ok	5.3	0	0	0	
+P.M27676	ok	10.8	0	1	0	
+P.M27720	ok	5.6	0	0	0	
+P.M27731	ok	5.8	0	0	0	
+P.M27786	blocked	0	0	0	0	an import failed
+P.M27798	blocked	0	0	0	0	an import failed
+P.M27840	ok	5.0	0	0	0	
+P.M27842	ok	3.9	0	0	0	
+P.M27881	ok	7.5	0	2	0	
+P.M27888	ok	5.5	0	0	0	
+P.M27901	blocked	0	0	0	0	an import failed
+P.M27911	ok	4.4	0	0	0	
+P.M28002	ok	5.8	0	0	0	
+P.M28054	blocked	0	0	0	0	an import failed
+P.M28058	blocked	0	0	0	0	an import failed
+P.M28071	blocked	0	0	0	0	an import failed
+P.M28137	ok	8.3	0	14	0	
+P.M28212	ok	7.7	0	0	0	
+P.M28216	ok	5.6	0	0	0	
+P.M28220	blocked	0	0	0	0	an import failed
+P.M28260	blocked	0	0	0	0	an import failed
+P.M28351	blocked	0	0	0	0	an import failed
+P.M28359	ok	4.0	0	0	0	
+P.M28370	blocked	0	0	0	0	an import failed
+P.M28404	blocked	0	0	0	0	an import failed
+P.M28492	ok	6.3	0	0	0	
+P.M28515	ok	4.9	0	0	0	
+P.M28530	blocked	0	0	0	0	an import failed
+P.M28573	blocked	0	0	0	0	an import failed
+P.M28597	blocked	0	0	0	0	an import failed
+P.M28602	blocked	0	0	0	0	an import failed
+P.M28635	ok	5.6	0	0	0	
+P.M28661	blocked	0	0	0	0	an import failed
+P.M28689	ok	8.3	0	0	0	
+P.M28709	ok	10.6	0	0	0	
+P.M28769	blocked	0	0	0	0	an import failed
+P.M28794	ok	4.4	0	0	0	
+P.M28858	blocked	0	0	0	0	an import failed
+P.M28907	ok	4.9	0	0	0	
+P.M28993	ok	4.0	0	0	0	
+P.M29062	ok	6.7	0	0	0	
+P.M29131	blocked	0	0	0	0	an import failed
+P.M29154	ok	6.3	0	0	0	
+P.M29215	ok	11.9	0	0	0	
+P.M29239	ok	6.0	0	0	0	
+P.M29250	ok	4.7	0	0	0	
+P.M29268	ok	4.6	0	0	0	
+P.M29283	ok	5.1	0	0	0	
+P.M29304	ok	7.1	0	0	0	
+P.M29448	ok	7.1	0	1	0	
+P.M29512	ok	6.8	0	7	0	
+P.M29515	ok	5.5	0	0	0	
+P.M29566	ok	5.4	0	0	0	
+P.M29568	ok	5.5	0	0	0	
+P.M29584	ok	5.6	0	0	0	
+P.M29626	ok	8.1	0	0	0	
+P.M29632	blocked	0	0	0	0	an import failed
+P.M29647	blocked	0	0	0	0	an import failed
+P.M29656	ok	7.4	0	0	0	
+P.M29664	blocked	0	0	0	0	an import failed
+P.M29792	blocked	0	0	0	0	an import failed
+P.M29834	ok	4.3	0	0	0	
+P.M29854	ok	5.1	0	0	0	
+P.M29879	blocked	0	0	0	0	an import failed
+P.M29940	ok	4.5	0	0	0	
+P.M29954	ok	10.3	0	0	0	
+P.M29992	blocked	0	0	0	0	an import failed
+P.M30009	ok	11.1	0	0	0	
+P.M30052	ok	4.5	0	0	0	
+P.M30082	ok	5.4	0	0	0	
+P.M30154	ok	5.3	0	0	0	
+P.M30217	blocked	0	0	0	0	an import failed
+P.M30284	blocked	0	0	0	0	an import failed
+P.M30288	blocked	0	0	0	0	an import failed
+P.M30314	blocked	0	0	0	0	an import failed
+P.M30376	blocked	0	0	0	0	an import failed
+P.M30538	ok	4.8	0	0	0	
+P.M30539	blocked	0	0	0	0	an import failed
+P.M30559	ok	5.4	0	0	0	
+P.M30563	ok	5.1	0	0	0	
+P.M30647	blocked	0	0	0	0	an import failed
+P.M30674	blocked	0	0	0	0	an import failed
+P.M30734	blocked	0	0	0	0	an import failed
+P.M30786	ok	3.9	0	0	0	
+P.M30832	blocked	0	0	0	0	an import failed
+P.M30838	blocked	0	0	0	0	an import failed
+P.M30878	ok	4.1	0	0	0	
+P.M30928	blocked	0	0	0	0	an import failed
+P.M30984	blocked	0	0	0	0	an import failed
+P.M31031	ok	4.5	0	0	0	
+P.M31160	ok	6.2	0	0	0	
+P.M31216	blocked	0	0	0	0	an import failed
+P.M31248	blocked	0	0	0	0	an import failed
+P.M31256	ok	5.0	0	0	0	
+P.M31302	ok	7.3	0	0	0	
+P.M31322	ok	8.5	0	0	0	
+P.M31330	ok	4.6	0	0	0	
+P.M31342	ok	6.2	0	0	0	
+P.M31343	ok	4.0	0	0	0	
+P.M31369	ok	7.5	0	0	0	
+P.M31428	blocked	0	0	0	0	an import failed
+P.M31496	blocked	0	0	0	0	an import failed
+P.M31527	ok	5.7	0	0	0	
+P.M31534	blocked	0	0	0	0	an import failed
+P.M31575	ok	14.7	0	0	0	
+P.M31590	ok	6.4	0	0	0	
+P.M31633	ok	5.2	0	0	0	
+P.M31701	ok	5.1	0	0	0	
+P.M31764	ok	9.0	0	0	0	
+P.M31797	ok	7.7	0	0	0	
+P.M31835	ok	4.5	0	0	0	
+P.M31879	blocked	0	0	0	0	an import failed
+P.M31930	ok	4.7	0	0	0	
+P.M32113	blocked	0	0	0	0	an import failed
+P.M32193	blocked	0	0	0	0	an import failed
+P.M32238	ok	5.5	0	0	0	
+P.M32309	ok	7.1	0	0	0	
+P.M32343	blocked	0	0	0	0	an import failed
+P.M32373	blocked	0	0	0	0	an import failed
+P.M32461	ok	5.2	0	0	0	
+P.M32518	ok	3.7	0	0	0	
+P.M32581	ok	7.0	0	2	0	
+P.M32697	ok	4.2	0	0	0	
+P.M32704	blocked	0	0	0	0	an import failed
+P.M32705	ok	4.8	0	0	0	
+P.M32707	ok	5.7	0	0	0	
+P.M32817	ok	6.6	0	0	0	
+P.M32845	ok	4.1	0	0	0	
+P.M32900	ok	13.0	0	0	0	
+P.M32957	ok	6.8	0	0	0	
+P.M32961	ok	4.8	0	0	0	
+P.M32970	ok	5.8	0	0	0	
+P.M33051	blocked	0	0	0	0	an import failed
+P.M33067	blocked	0	0	0	0	an import failed
+P.M33103	ok	8.7	0	0	0	
+P.M33131	blocked	0	0	0	0	an import failed
+P.M33202	ok	4.7	0	0	0	
+P.M33230	ok	5.4	0	0	0	
+P.M33273	ok	7.4	0	0	0	
+P.M33283	blocked	0	0	0	0	an import failed
+P.M33384	ok	3.7	0	0	0	
+P.M33392	ok	4.9	0	0	0	
+P.M33397	ok	10.5	0	2	0	
+P.M33476	blocked	0	0	0	0	an import failed
+P.M33568	ok	8.7	0	0	0	
+P.M33619	ok	5.2	0	0	0	
+P.M33696	ok	5.7	0	0	0	
+P.M33708	ok	4.5	0	0	0	
+P.M33747	blocked	0	0	0	0	an import failed
+P.M33755	ok	5.5	0	0	0	
+P.M33814	ok	5.4	0	0	0	
+P.M33825	blocked	0	0	0	0	an import failed
+P.M33831	ok	5.0	0	0	0	
+P.M33883	ok	5.9	0	0	0	
+P.M33884	ok	5.8	0	0	0	
+P.M33897	ok	5.8	0	0	0	
+P.M33949	ok	4.9	0	0	0	
+P.M33960	blocked	0	0	0	0	an import failed
+P.M33961	ok	4.2	0	0	0	
+P.M33969	blocked	0	0	0	0	an import failed
+P.M33973	blocked	0	0	0	0	an import failed
+P.M33991	ok	5.0	0	0	0	
+P.M34001	ok	4.1	0	0	0	
+P.M34018	ok	4.0	0	0	0	
+P.M34025	ok	5.1	0	0	0	
+P.M34042	blocked	0	0	0	0	an import failed
+P.M34102	ok	5.6	0	0	0	
+P.M34156	ok	5.9	0	0	0	
+P.M34255	ok	7.6	0	0	0	
+P.M34333	ok	4.9	0	0	0	
+P.M34459	blocked	0	0	0	0	an import failed
+P.M34463	ok	2.8	0	0	0	
+P.M34577	ok	5.2	0	0	0	
+P.M34604	ok	6.3	0	0	0	
+P.M34642	ok	4.6	0	0	0	
+P.M34694	blocked	0	0	0	0	an import failed
+P.M34718	blocked	0	0	0	0	an import failed
+P.M34780	blocked	0	0	0	0	an import failed
+P.M34782	blocked	0	0	0	0	an import failed
+P.M34862	blocked	0	0	0	0	an import failed
+P.M34873	ok	5.9	0	0	0	
+P.M34938	blocked	0	0	0	0	an import failed
+P.M35010	ok	4.9	0	0	0	
+P.M35046	blocked	0	0	0	0	an import failed
+P.M35098	ok	4.0	0	0	0	
+P.M35134	ok	5.6	0	0	0	
+P.M35160	ok	6.2	0	0	0	
+P.M35199	blocked	0	0	0	0	an import failed
+P.M35296	ok	4.6	0	0	0	
+P.M35315	blocked	0	0	0	0	an import failed
+P.M35346	ok	5.8	0	0	0	
+P.M35359	blocked	0	0	0	0	an import failed
+P.M35400	ok	4.1	0	0	0	
+P.M35418	blocked	0	0	0	0	an import failed
+P.M35449	blocked	0	0	0	0	an import failed
+P.M35500	blocked	0	0	0	0	an import failed
+P.M35571	ok	5.6	0	0	0	
+P.M35618	blocked	0	0	0	0	an import failed
+P.M35644	ok	5.9	0	0	0	
+P.M35659	ok	4.0	0	0	0	
+P.M35661	blocked	0	0	0	0	an import failed
+P.M35664	ok	5.6	0	0	0	
+P.M35738	ok	5.3	0	0	0	
+P.M35781	ok	5.6	0	0	0	
+P.M35792	blocked	0	0	0	0	an import failed
+P.M35835	blocked	0	0	0	0	an import failed
+P.M35907	ok	5.1	0	0	0	
+P.M36002	ok	5.3	0	0	0	
+P.M36048	blocked	0	0	0	0	an import failed
+P.M36112	ok	6.0	0	0	0	
+P.M36161	ok	5.1	0	0	0	
+P.M36193	ok	6.1	0	0	0	
+P.M36259	blocked	0	0	0	0	an import failed
+P.M36315	ok	7.0	0	0	0	
+P.M36396	ok	4.3	0	0	0	
+P.M36416	blocked	0	0	0	0	an import failed
+P.M36453	ok	4.5	0	0	0	
+P.M36468	blocked	0	0	0	0	an import failed
+P.M36528	ok	5.8	0	0	0	
+P.M36572	blocked	0	0	0	0	an import failed
+P.M36592	blocked	0	0	0	0	an import failed
+P.M36620	ok	5.8	0	0	0	
+P.M36623	blocked	0	0	0	0	an import failed
+P.M36691	ok	5.3	0	0	0	
+P.M36728	ok	6.8	0	0	0	
+P.M36741	ok	5.9	0	0	0	
+P.M36749	blocked	0	0	0	0	an import failed
+P.M36788	blocked	0	0	0	0	an import failed
+P.M36795	blocked	0	0	0	0	an import failed
+P.M36796	ok	6.3	0	0	0	
+P.M36799	blocked	0	0	0	0	an import failed
+P.M36813	blocked	0	0	0	0	an import failed
+P.M36819	blocked	0	0	0	0	an import failed
+P.M36827	ok	6.6	0	0	0	
+P.M36861	blocked	0	0	0	0	an import failed
+P.M36926	ok	4.6	0	0	0	
+P.M36969	ok	4.5	0	0	0	
+P.M36982	ok	5.6	0	0	0	
+P.M37027	blocked	0	0	0	0	an import failed
+P.M37047	ok	5.0	0	0	0	
+P.M37059	blocked	0	0	0	0	an import failed
+P.M37070	ok	7.0	0	0	0	
+P.M37072	blocked	0	0	0	0	an import failed
+P.M37078	ok	7.0	0	0	0	
+P.M37136	ok	9.3	0	0	0	
+P.M37204	blocked	0	0	0	0	an import failed
+P.M37214	ok	5.0	0	0	0	
+P.M37296	ok	5.5	0	0	0	
+P.M37308	blocked	0	0	0	0	an import failed
+P.M37323	blocked	0	0	0	0	an import failed
+P.M37345	blocked	0	0	0	0	an import failed
+P.M37473	blocked	0	0	0	0	an import failed
+P.M37618	ok	4.5	0	0	0	
+P.M37816	ok	5.2	0	0	0	
+P.M37829	ok	4.2	0	0	0	
+P.M37994	blocked	0	0	0	0	an import failed
+P.M38068	blocked	0	0	0	0	an import failed
+P.M38138	blocked	0	0	0	0	an import failed
+P.M38207	blocked	0	0	0	0	an import failed
+P.M38209	blocked	0	0	0	0	an import failed
+P.M38226	blocked	0	0	0	0	an import failed
+P.M38286	ok	4.8	0	0	0	
+P.M38292	blocked	0	0	0	0	an import failed
+P.M38313	blocked	0	0	0	0	an import failed
+P.M38351	blocked	0	0	0	0	an import failed
+P.M38355	ok	5.2	0	0	0	
+P.M38399	ok	4.8	0	0	0	
+P.M38429	ok	4.8	0	0	0	
+P.M38440	ok	4.4	0	0	0	
+P.M38461	ok	4.1	0	0	0	
+P.M38536	blocked	0	0	0	0	an import failed
+P.M38633	blocked	0	0	0	0	an import failed
+P.M38654	ok	3.5	0	0	0	
+P.M38660	blocked	0	0	0	0	an import failed
+P.M38668	blocked	0	0	0	0	an import failed
+P.M38698	ok	4.9	0	0	0	
+P.M38715	ok	5.0	0	0	0	
+P.M38777	blocked	0	0	0	0	an import failed
+P.M38815	ok	4.7	0	0	0	
+P.M38825	blocked	0	0	0	0	an import failed
+P.M38830	blocked	0	0	0	0	an import failed
+P.M38925	ok	5.2	0	0	0	
+P.M38963	blocked	0	0	0	0	an import failed
+P.M38983	blocked	0	0	0	0	an import failed
+P.M38995	ok	4.7	0	0	0	
+P.M39052	ok	4.8	0	0	0	
+P.M39054	ok	7.7	0	0	0	
+P.M39137	ok	5.9	0	0	0	
+P.M39168	ok	5.7	0	0	0	
+P.M39212	ok	3.9	0	0	0	
+P.M39259	ok	4.8	0	0	0	
+P.M39329	ok	4.9	0	0	0	
+P.M39365	ok	9.9	0	0	0	
+P.M39428	ok	5.7	0	0	0	
+P.M39429	ok	6.0	0	0	0	
+P.M39455	blocked	0	0	0	0	an import failed
+P.M39656	ok	3.8	0	0	0	
+P.M39741	blocked	0	0	0	0	an import failed
+P.M39748	blocked	0	0	0	0	an import failed
+P.M39810	blocked	0	0	0	0	an import failed
+P.M39887	blocked	0	0	0	0	an import failed
+P.M39982	blocked	0	0	0	0	an import failed
+P.M39986	blocked	0	0	0	0	an import failed
+P.M39999	ok	6.8	0	0	0	
+P.M40034	ok	21.7	0	0	0	
+P.M40072	ok	4.8	0	0	0	
+P.M40101	blocked	0	0	0	0	an import failed
+P.M40126	ok	12.6	0	0	0	
+P.M40156	blocked	0	0	0	0	an import failed
+P.M40161	blocked	0	0	0	0	an import failed
+P.M40186	blocked	0	0	0	0	an import failed
+P.M40200	blocked	0	0	0	0	an import failed
+P.M40256	ok	5.2	0	0	0	
+P.M40305	blocked	0	0	0	0	an import failed
+P.M40343	blocked	0	0	0	0	an import failed
+P.M40509	ok	4.5	0	0	0	
+P.M40518	ok	4.8	0	0	0	
+P.M40564	blocked	0	0	0	0	an import failed
+P.M40575	ok	5.1	0	0	0	
+P.M40593	blocked	0	0	0	0	an import failed
+P.M40620	ok	5.5	0	0	0	
+P.M40621	ok	4.9	0	0	0	
+P.M40626	ok	5.9	0	0	0	
+P.M40673	ok	4.8	0	0	0	
+P.M40697	ok	4.1	0	0	0	
+P.M40786	blocked	0	0	0	0	an import failed
+P.M40823	ok	4.3	0	0	0	
+P.M40893	blocked	0	0	0	0	an import failed
+P.M40987	blocked	0	0	0	0	an import failed
+P.M41035	blocked	0	0	0	0	an import failed
+P.M41036	ok	4.7	0	0	0	
+P.M41081	blocked	0	0	0	0	an import failed
+P.M41085	ok	8.5	0	0	0	
+P.M41147	ok	5.5	0	0	0	
+P.M41162	ok	7.1	0	0	0	
+P.M41166	ok	6.6	0	0	0	
+P.M41170	ok	5.6	0	0	0	
+P.M41175	blocked	0	0	0	0	an import failed
+P.M41177	ok	4.2	0	0	0	
+P.M41265	ok	5.3	0	0	0	
+P.M41269	ok	3.9	0	0	0	
+P.M41336	ok	5.2	0	0	0	
+P.M41337	ok	5.9	0	0	0	
+P.M41338	ok	21.0	0	1	0	
+P.M41421	ok	8.1	0	2	0	
+P.M41432	ok	6.6	0	0	0	
+P.M41576	blocked	0	0	0	0	an import failed
+P.M41636	ok	4.6	0	0	0	
+P.M41642	ok	7.6	0	0	0	
+P.M41683	ok	7.2	0	0	0	
+P.M41697	blocked	0	0	0	0	an import failed
+P.M41727	blocked	0	0	0	0	an import failed
+P.M41737	ok	4.2	0	0	0	
+P.M41742	ok	4.4	0	0	0	
+P.M41801	ok	6.5	0	0	0	
+P.M41860	blocked	0	0	0	0	an import failed
+P.M41972	ok	4.4	0	0	0	
+P.M41983	blocked	0	0	0	0	an import failed
+P.M42109	blocked	0	0	0	0	an import failed
+P.M42112	ok	4.8	0	0	0	
+P.M42158	ok	3.9	0	0	0	
+P.M42182	blocked	0	0	0	0	an import failed
+P.M42219	ok	10.5	0	0	0	
+P.M42264	ok	4.7	0	0	0	
+P.M42316	ok	6.1	0	0	0	
+P.M42359	blocked	0	0	0	0	an import failed
+P.M42445	ok	3.8	0	0	0	
+P.M42488	ok	4.0	0	0	0	
+P.M42501	ok	4.5	0	0	0	
+P.M42538	blocked	0	0	0	0	an import failed
+P.M42591	ok	5.8	0	0	0	
+P.M42680	blocked	0	0	0	0	an import failed
+P.M42692	blocked	0	0	0	0	an import failed
+P.M42762	blocked	0	0	0	0	an import failed
+P.M42771	blocked	0	0	0	0	an import failed
+P.M42797	ok	4.6	0	0	0	
+P.M42804	blocked	0	0	0	0	an import failed
+P.M42833	ok	4.1	0	0	0	
+P.M42852	ok	5.9	0	0	0	
+P.M42969	blocked	0	0	0	0	an import failed
+P.M43079	blocked	0	0	0	0	an import failed
+P.M43126	blocked	0	0	0	0	an import failed
+P.M43134	ok	7.6	0	0	0	
+P.M43184	ok	7.8	0	0	0	
+P.M43231	blocked	0	0	0	0	an import failed
+P.M43243	ok	5.0	0	0	0	
+P.M43272	ok	5.1	0	0	0	
+P.M43316	blocked	0	0	0	0	an import failed
+P.M43336	ok	5.0	0	0	0	
+P.M43350	blocked	0	0	0	0	an import failed
+P.M43370	blocked	0	0	0	0	an import failed
+P.M43373	blocked	0	0	0	0	an import failed
+P.M43550	blocked	0	0	0	0	an import failed
+P.M43580	blocked	0	0	0	0	an import failed
+P.M43612	ok	5.6	0	0	0	
+P.M43649	blocked	0	0	0	0	an import failed
+P.M43721	blocked	0	0	0	0	an import failed
+P.M43738	blocked	0	0	0	0	an import failed
+P.M43769	ok	5.2	0	0	0	
+P.M43777	blocked	0	0	0	0	an import failed
+P.M43905	blocked	0	0	0	0	an import failed
+P.M43962	ok	6.8	0	0	0	
+P.M44023	blocked	0	0	0	0	an import failed
+P.M44042	ok	12.7	0	0	0	
+P.M44056	blocked	0	0	0	0	an import failed
+P.M44058	blocked	0	0	0	0	an import failed
+P.M44101	ok	4.3	0	0	0	
+P.M44105	blocked	0	0	0	0	an import failed
+P.M44118	ok	9.4	0	1	0	
+P.M44186	blocked	0	0	0	0	an import failed
+P.M44211	blocked	0	0	0	0	an import failed
+P.M44252	ok	11.6	0	11	0	
+P.M44256	blocked	0	0	0	0	an import failed
+P.M44334	blocked	0	0	0	0	an import failed
+P.M44361	ok	4.2	0	0	0	
+P.M44363	blocked	0	0	0	0	an import failed
+P.M44394	ok	5.9	0	0	0	
+P.M44470	blocked	0	0	0	0	an import failed
+P.M44535	ok	6.2	0	0	0	
+P.M44548	ok	6.0	0	0	0	
+P.M44549	ok	5.3	0	0	0	
+P.M44585	ok	3.7	0	0	0	
+P.M44659	ok	6.0	0	0	0	
+P.M44660	blocked	0	0	0	0	an import failed
+P.M44667	blocked	0	0	0	0	an import failed
+P.M44698	ok	3.6	0	0	0	
+P.M44720	ok	6.6	0	0	0	
+P.M44771	ok	7.9	0	0	0	
+P.M44782	ok	8.0	0	0	0	
+P.M44795	blocked	0	0	0	0	an import failed
+P.M44798	blocked	0	0	0	0	an import failed
+P.M44885	ok	5.6	0	0	0	
+P.M44891	ok	4.9	0	0	0	
+P.M44935	ok	6.1	0	0	0	
+P.M44989	ok	6.1	0	0	0	
+P.M44995	blocked	0	0	0	0	an import failed
+P.M45001	blocked	0	0	0	0	an import failed
+P.M45057	ok	5.9	0	0	0	
+P.M45105	ok	4.9	0	0	0	
+P.M45230	ok	6.4	0	0	0	
+P.M45267	blocked	0	0	0	0	an import failed
+P.M45347	blocked	0	0	0	0	an import failed
+P.M45358	blocked	0	0	0	0	an import failed
+P.M45407	blocked	0	0	0	0	an import failed
+P.M45432	blocked	0	0	0	0	an import failed
+P.M45441	ok	6.7	0	1	0	
+P.M45498	blocked	0	0	0	0	an import failed
+P.M45687	ok	4.4	0	0	0	
+P.M45690	ok	6.5	0	0	0	
+P.M45710	ok	4.7	0	0	0	
+P.M45816	blocked	0	0	0	0	an import failed
+P.M45839	blocked	0	0	0	0	an import failed
+P.M45841	ok	5.5	0	0	0	
+P.M45888	ok	5.6	0	0	0	
+P.M45986	ok	4.1	0	0	0	
+P.M45997	blocked	0	0	0	0	an import failed
+P.M46001	ok	4.4	0	0	0	
+P.M46008	blocked	0	0	0	0	an import failed
+P.M46035	ok	4.0	0	0	0	
+P.M46146	ok	7.3	0	0	0	
+P.M46214	blocked	0	0	0	0	an import failed
+P.M46225	ok	6.1	0	0	0	
+P.M46227	ok	5.7	0	0	0	
+P.M46329	ok	4.4	0	0	0	
+P.M46390	blocked	0	0	0	0	an import failed
+P.M46472	ok	5.4	0	0	0	
+P.M46488	ok	6.9	0	0	0	
+P.M46504	blocked	0	0	0	0	an import failed
+P.M46515	blocked	0	0	0	0	an import failed
+P.M46574	blocked	0	0	0	0	an import failed
+P.M46599	blocked	0	0	0	0	an import failed
+P.M46639	ok	5.7	0	0	0	
+P.M46651	ok	5.2	0	0	0	
+P.M46753	ok	5.0	0	0	0	
+P.M46767	ok	4.8	0	0	0	
+P.M46881	blocked	0	0	0	0	an import failed
+P.M46987	ok	5.4	0	0	0	
+P.M46990	blocked	0	0	0	0	an import failed
+P.M47178	ok	3.5	0	0	0	
+P.M47207	blocked	0	0	0	0	an import failed
+P.M47215	ok	6.4	0	0	0	
+P.M47297	blocked	0	0	0	0	an import failed
+P.M47331	blocked	0	0	0	0	an import failed
+P.M47342	ok	5.5	0	0	0	
+P.M47344	ok	5.7	0	0	0	
+P.M47381	ok	5.5	0	0	0	
+P.M47387	ok	4.2	0	0	0	
+P.M47425	ok	4.7	0	0	0	
+P.M47454	ok	3.3	0	0	0	
+P.M47456	blocked	0	0	0	0	an import failed
+P.M47483	ok	4.4	0	0	0	
+P.M47497	ok	5.7	0	0	0	
+P.M47583	ok	4.6	0	0	0	
+P.M47759	ok	4.8	0	0	0	
+P.M47848	blocked	0	0	0	0	an import failed
+P.M48067	ok	5.7	0	0	0	
+P.M48127	ok	5.3	0	0	0	
+P.M48178	ok	4.5	0	0	0	
+P.M48219	blocked	0	0	0	0	an import failed
+P.M48296	ok	6.3	0	0	0	
+P.M48326	blocked	0	0	0	0	an import failed
+P.M48381	ok	3.9	0	0	0	
+P.M48471	blocked	0	0	0	0	an import failed
+P.M48605	ok	4.4	0	0	0	
+P.M48617	blocked	0	0	0	0	an import failed
+P.M48627	ok	6.1	0	0	0	
+P.M48633	blocked	0	0	0	0	an import failed
+P.M48641	blocked	0	0	0	0	an import failed
+P.M48645	ok	4.0	0	0	0	
+P.M48660	blocked	0	0	0	0	an import failed
+P.M48670	blocked	0	0	0	0	an import failed
+P.M48689	ok	4.1	0	0	0	
+P.M48699	ok	5.1	0	0	0	
+P.M48707	blocked	0	0	0	0	an import failed
+P.M48715	ok	6.3	0	0	0	
+P.M48730	blocked	0	0	0	0	an import failed
+P.M48787	blocked	0	0	0	0	an import failed
+P.M48865	ok	4.7	0	0	0	
+P.M48890	ok	6.0	0	3	0	
+P.M48901	ok	6.7	0	0	0	
+P.M48915	ok	5.9	0	0	0	
+P.M49038	ok	4.3	0	0	0	
+P.M49235	ok	6.2	0	0	0	
+P.M49262	blocked	0	0	0	0	an import failed
+P.M49388	blocked	0	0	0	0	an import failed
+P.M49428	ok	6.3	0	0	0	
+P.M49463	ok	4.5	0	0	0	
+P.M49497	ok	9.4	0	0	0	
+P.M49516	blocked	0	0	0	0	an import failed
+P.M49581	ok	7.1	0	1	0	
+P.M49599	blocked	0	0	0	0	an import failed
+P.M49636	ok	5.0	0	0	0	
+P.M49649	ok	5.4	0	0	0	
+P.M49674	ok	3.7	0	0	0	
+P.M49694	ok	5.3	0	0	0	
+P.M49735	ok	11.6	0	0	0	
+P.M49742	blocked	0	0	0	0	an import failed
+P.M49778	ok	6.6	0	0	0	
+P.M49933	ok	5.9	0	0	0	
+P.M50030	blocked	0	0	0	0	an import failed
+P.M50081	ok	5.3	0	0	0	
+P.M50092	ok	6.0	0	0	0	
+P.M50156	ok	19.1	0	0	0	
+P.M50171	ok	7.5	0	0	0	
+P.M50206	ok	3.7	0	0	0	
+P.M50209	blocked	0	0	0	0	an import failed
+P.M50238	ok	5.0	0	0	0	
+P.M50245	blocked	0	0	0	0	an import failed
+P.M50273	ok	4.1	0	0	0	
+P.M50433	blocked	0	0	0	0	an import failed
+P.M50574	ok	6.2	0	0	0	
+P.M50577	blocked	0	0	0	0	an import failed
+P.M50631	ok	8.7	0	0	0	
+P.M50673	ok	6.0	0	1	0	
+P.M50694	blocked	0	0	0	0	an import failed
+P.M50719	ok	4.9	0	0	0	
+P.M50767	blocked	0	0	0	0	an import failed
+P.M50779	ok	6.5	0	0	0	
+P.M50888	ok	9.4	0	0	0	
+P.M50908	ok	5.4	0	0	0	
+P.M50915	blocked	0	0	0	0	an import failed
+P.M50916	ok	4.8	0	0	0	
+P.M50951	ok	5.9	0	0	0	
+P.M51024	blocked	0	0	0	0	an import failed
+P.M51086	blocked	0	0	0	0	an import failed
+P.M51174	ok	4.7	0	0	0	
+P.M51185	blocked	0	0	0	0	an import failed
+P.M51259	ok	2.6	0	0	0	
+P.M51285	blocked	0	0	0	0	an import failed
+P.M51352	ok	5.7	0	0	0	
+P.M51411	blocked	0	0	0	0	an import failed
+P.M51449	blocked	0	0	0	0	an import failed
+P.M51580	ok	6.0	0	0	0	
+P.M51586	ok	4.1	0	0	0	
+P.M51599	ok	5.6	0	0	0	
+P.M51623	blocked	0	0	0	0	an import failed
+P.M51680	blocked	0	0	0	0	an import failed
+P.M51803	blocked	0	0	0	0	an import failed
+P.M51915	blocked	0	0	0	0	an import failed
+P.M51933	ok	5.0	0	0	0	
+P.M51952	ok	7.8	0	0	0	
+P.M51964	ok	4.4	0	0	0	
+P.M52006	ok	4.6	0	0	0	
+P.M52037	blocked	0	0	0	0	an import failed
+P.M52081	ok	4.3	0	0	0	
+P.M52100	ok	4.8	0	0	0	
+P.M52114	blocked	0	0	0	0	an import failed
+P.M52148	ok	4.5	0	0	0	
+P.M52157	blocked	0	0	0	0	an import failed
+P.M52225	blocked	0	0	0	0	an import failed
+P.M52287	ok	5.1	0	0	0	
+P.M52314	ok	4.3	0	0	0	
+P.M52415	ok	4.9	0	0	0	
+P.M52418	ok	6.6	0	0	0	
+P.M52437	ok	3.7	0	0	0	
+P.M52497	blocked	0	0	0	0	an import failed
+P.M52519	blocked	0	0	0	0	an import failed
+P.M52542	blocked	0	0	0	0	an import failed
+P.M52546	ok	6.2	0	0	0	
+P.M52599	blocked	0	0	0	0	an import failed
+P.M52607	blocked	0	0	0	0	an import failed
+P.M52620	ok	4.1	0	0	0	
+P.M52636	blocked	0	0	0	0	an import failed
+P.M52671	blocked	0	0	0	0	an import failed
+P.M52771	ok	5.1	0	0	0	
+P.M52794	ok	5.6	0	0	0	
+P.M52795	ok	6.1	0	0	0	
+P.M52881	ok	5.3	0	0	0	
+P.M52896	ok	5.3	0	0	0	
+P.M52918	ok	5.9	0	0	0	
+P.M52947	ok	3.7	0	0	0	
+P.M53035	ok	4.9	0	0	0	
+P.M53093	ok	8.2	0	2	0	
+P.M53094	ok	4.9	0	0	0	
+P.M53096	ok	5.8	0	0	0	
+P.M53102	ok	4.9	0	0	0	
+P.M53186	blocked	0	0	0	0	an import failed
+P.M53202	blocked	0	0	0	0	an import failed
+P.M53224	blocked	0	0	0	0	an import failed
+P.M53227	blocked	0	0	0	0	an import failed
+P.M53265	ok	4.0	0	0	0	
+P.M53316	ok	3.6	0	0	0	
+P.M53332	ok	4.2	0	0	0	
+P.M53369	ok	10.6	0	0	0	
+P.M53438	ok	5.7	0	0	0	
+P.M53441	ok	8.5	0	0	0	
+P.M53543	ok	5.4	0	0	0	
+P.M53546	ok	4.8	0	0	0	
+P.M53674	ok	5.5	0	0	0	
+P.M53678	blocked	0	0	0	0	an import failed
+P.M53721	ok	3.8	0	2	0	
+P.M53727	ok	4.4	0	0	0	
+P.M53795	ok	5.1	0	1	0	
+P.M53846	blocked	0	0	0	0	an import failed
+P.M53872	ok	5.7	0	0	0	
+P.M53904	blocked	0	0	0	0	an import failed
+P.M53909	ok	5.6	0	0	0	
+P.M53960	ok	6.4	0	0	0	
+P.M54022	ok	7.0	0	0	0	
+P.M54024	ok	5.1	0	0	0	
+P.M54083	blocked	0	0	0	0	an import failed
+P.M54098	ok	4.6	0	0	0	
+P.M54101	ok	6.4	0	0	0	
+P.M54107	ok	4.9	0	0	0	
+P.M54139	ok	5.6	0	0	0	
+P.M54149	ok	8.0	0	0	0	
+P.M54162	ok	5.3	0	0	0	
+P.M54279	ok	6.3	0	0	0	
+P.M54380	ok	6.4	0	0	0	
+P.M54403	ok	5.5	0	0	0	
+P.M54415	blocked	0	0	0	0	an import failed
+P.M54427	ok	5.2	0	0	0	
+P.M54445	blocked	0	0	0	0	an import failed
+P.M54500	ok	6.3	0	0	0	
+P.M54542	ok	4.2	0	0	0	
+P.M54562	ok	4.1	0	0	0	
+P.M54683	blocked	0	0	0	0	an import failed
+P.M54693	ok	5.4	0	0	0	
+P.M54727	ok	4.9	0	0	0	
+P.M54745	blocked	0	0	0	0	an import failed
+P.M54777	ok	4.3	0	0	0	
+P.M54787	blocked	0	0	0	0	an import failed
+P.M54835	blocked	0	0	0	0	an import failed
+P.M54853	blocked	0	0	0	0	an import failed
+P.M54925	blocked	0	0	0	0	an import failed
+P.M54950	blocked	0	0	0	0	an import failed
+P.M54965	blocked	0	0	0	0	an import failed
+P.M54974	ok	5.1	0	0	0	
+P.M55004	ok	6.8	0	0	0	
+P.M55032	ok	4.2	0	0	0	
+P.M55033	ok	4.9	0	0	0	
+P.M55099	ok	4.1	0	0	0	
+P.M55106	blocked	0	0	0	0	an import failed
+P.M55175	blocked	0	0	0	0	an import failed
+P.M55193	blocked	0	0	0	0	an import failed
+P.M55284	ok	5.6	0	0	0	
+P.M55302	ok	8.0	0	0	0	
+P.M55308	ok	4.5	0	0	0	
+P.M55384	ok	4.9	0	0	0	
+P.M55470	blocked	0	0	0	0	an import failed
+P.M55483	blocked	0	0	0	0	an import failed
+P.M55487	blocked	0	0	0	0	an import failed
+P.M55494	ok	5.1	0	0	0	
+P.M55535	ok	4.1	0	0	0	
+P.M55600	ok	5.9	0	0	0	
+P.M55625	ok	5.2	0	0	0	
+P.M55688	ok	4.2	0	0	0	
+P.M55705	ok	6.6	0	0	0	
+P.M55760	blocked	0	0	0	0	an import failed
+P.M55782	ok	4.8	0	0	0	
+P.M55885	blocked	0	0	0	0	an import failed
+P.M55900	ok	4.2	0	0	0	
+P.M55962	ok	5.6	0	0	0	
+P.M56010	ok	4.3	0	0	0	
+P.M56139	ok	5.0	0	0	0	
+P.M56179	ok	4.7	0	0	0	
+P.M56262	ok	6.6	0	0	0	
+P.M56375	ok	4.3	0	0	0	
+P.M56427	ok	5.7	0	0	0	
+P.M56484	blocked	0	0	0	0	an import failed
+P.M56535	ok	6.3	0	0	0	
+P.M56548	blocked	0	0	0	0	an import failed
+P.M56624	blocked	0	0	0	0	an import failed
+P.M56687	ok	9.5	0	0	0	
+P.M56691	ok	4.4	0	0	0	
+P.M56694	ok	4.4	0	0	0	
+P.M56699	ok	5.8	0	0	0	
+P.M56743	ok	11.5	0	8	0	
+P.M56764	blocked	0	0	0	0	an import failed
+P.M56765	blocked	0	0	0	0	an import failed
+P.M56815	ok	5.2	0	0	0	
+P.M56830	blocked	0	0	0	0	an import failed
+P.M56888	ok	4.3	0	0	0	
+P.M56929	blocked	0	0	0	0	an import failed
+P.M56978	blocked	0	0	0	0	an import failed
+P.M57083	blocked	0	0	0	0	an import failed
+P.M57165	ok	6.0	0	0	0	
+P.M57247	ok	9.0	0	0	0	
+P.M57263	ok	4.5	0	0	0	
+P.M57330	ok	4.5	0	0	0	
+P.M57396	ok	12.5	0	0	0	
+P.M57404	ok	8.0	0	0	0	
+P.M57481	ok	5.7	0	0	0	
+P.M57553	ok	4.2	0	0	0	
+P.M57599	ok	6.3	0	0	0	
+P.M57609	blocked	0	0	0	0	an import failed
+P.M57633	ok	4.7	0	0	0	
+P.M57646	ok	5.5	0	0	0	
+P.M57807	ok	5.1	0	0	0	
+P.M57832	blocked	0	0	0	0	an import failed
+P.M57842	blocked	0	0	0	0	an import failed
+P.M57919	blocked	0	0	0	0	an import failed
+P.M57946	blocked	0	0	0	0	an import failed
+P.M57948	ok	4.0	0	0	0	
+P.M57972	blocked	0	0	0	0	an import failed
+P.M57977	ok	4.6	0	0	0	
+P.M58118	ok	8.5	0	0	0	
+P.M58202	ok	4.6	0	0	0	
+P.M58270	blocked	0	0	0	0	an import failed
+P.M58294	ok	5.2	0	0	0	
+P.M58306	blocked	0	0	0	0	an import failed
+P.M58324	ok	5.7	0	0	0	
+P.M58342	ok	3.6	0	0	0	
+P.M58451	blocked	0	0	0	0	an import failed
+P.M58460	blocked	0	0	0	0	an import failed
+P.M58480	blocked	0	0	0	0	an import failed
+P.M58491	blocked	0	0	0	0	an import failed
+P.M58545	blocked	0	0	0	0	an import failed
+P.M58553	ok	5.2	0	0	0	
+P.M58573	ok	3.9	0	0	0	
+P.M58584	ok	6.2	0	0	0	
+P.M58648	ok	4.8	0	0	0	
+P.M58663	blocked	0	0	0	0	an import failed
+P.M58667	ok	4.0	0	0	0	
+P.M58672	ok	4.5	0	0	0	
+P.M58714	ok	4.5	0	0	0	
+P.M58771	ok	5.3	0	0	0	
+P.M58773	ok	6.1	0	0	0	
+P.M58792	ok	3.9	0	0	0	
+P.M58801	ok	5.0	0	3	0	
+P.M58921	blocked	0	0	0	0	an import failed
+P.M58930	ok	3.6	0	0	0	
+P.M58991	ok	7.2	0	0	0	
+P.M58993	ok	5.0	0	0	0	
+P.M59042	ok	6.1	0	1	0	
+P.M59060	ok	5.8	0	0	0	
+P.M59074	ok	8.9	0	0	0	
+P.M59099	ok	6.4	0	0	0	
+P.M59107	ok	10.4	0	2	0	
+P.M59130	ok	5.3	0	0	0	
+P.M59150	ok	4.7	0	0	0	
+P.M59184	blocked	0	0	0	0	an import failed
+P.M59303	blocked	0	0	0	0	an import failed
+P.M59340	ok	4.8	0	0	0	
+P.M59348	ok	4.4	0	0	0	
+P.M59357	blocked	0	0	0	0	an import failed
+P.M59360	ok	6.3	0	0	0	
+P.M59446	ok	4.8	0	0	0	
+P.M59466	ok	4.6	0	0	0	
+P.M59505	ok	4.9	0	0	0	
+P.M59532	ok	6.2	0	0	0	
+P.M59609	blocked	0	0	0	0	an import failed
+P.M59619	blocked	0	0	0	0	an import failed
+P.M59634	blocked	0	0	0	0	an import failed
+P.M59660	ok	5.5	0	0	0	
+P.M59694	blocked	0	0	0	0	an import failed
+P.M59760	ok	6.7	0	0	0	
+P.M59765	ok	6.2	0	0	0	
+P.M59794	ok	4.5	0	0	0	
+P.M59837	blocked	0	0	0	0	an import failed
+P.M59858	blocked	0	0	0	0	an import failed
+P.M59895	ok	4.3	0	0	0	
+P.M59913	ok	6.6	0	0	0	
+P.M59922	blocked	0	0	0	0	an import failed
+P.M59936	ok	5.7	0	0	0	
+P.M59938	ok	9.1	0	0	0	
+P.M59966	ok	6.0	0	0	0	
+P.M60011	blocked	0	0	0	0	an import failed
+P.M60024	blocked	0	0	0	0	an import failed
+P.M60069	ok	8.9	0	0	0	
+P.M60074	ok	10.6	0	0	0	
+P.M60125	ok	5.2	0	0	0	
+P.M60130	ok	5.7	0	0	0	
+P.M60142	blocked	0	0	0	0	an import failed
+P.M60289	ok	6.2	0	0	0	
+P.M60317	blocked	0	0	0	0	an import failed
+P.M60324	ok	4.2	0	0	0	
+P.M60369	ok	4.0	0	0	0	
+P.M60385	blocked	0	0	0	0	an import failed
+P.M60447	blocked	0	0	0	0	an import failed
+P.M60457	blocked	0	0	0	0	an import failed
+P.M60486	ok	6.5	0	0	0	
+P.M60497	ok	7.0	0	0	0	
+P.M60500	ok	4.6	0	0	0	
+P.M60512	ok	5.5	0	0	0	
+P.M60514	ok	5.0	0	0	0	
+P.M60539	ok	5.9	0	3	0	
+P.M60654	blocked	0	0	0	0	an import failed
+P.M60705	blocked	0	0	0	0	an import failed
+P.M60759	ok	3.2	0	0	0	
+P.M60767	blocked	0	0	0	0	an import failed
+P.M61052	ok	6.5	0	0	0	
+P.M61070	blocked	0	0	0	0	an import failed
+P.M61071	ok	6.5	0	0	0	
+P.M61107	blocked	0	0	0	0	an import failed
+P.M61121	ok	6.5	0	0	0	
+P.M61141	ok	3.8	0	0	0	
+P.M61187	blocked	0	0	0	0	an import failed
+P.M61198	blocked	0	0	0	0	an import failed
+P.M61223	blocked	0	0	0	0	an import failed
+P.M61225	blocked	0	0	0	0	an import failed
+P.M61303	ok	6.1	0	0	0	
+P.M61322	ok	3.9	0	0	0	
+P.M61352	blocked	0	0	0	0	an import failed
+P.M61378	blocked	0	0	0	0	an import failed
+P.M61388	ok	4.9	0	0	0	
+P.M61418	blocked	0	0	0	0	an import failed
+P.M61457	blocked	0	0	0	0	an import failed
+P.M61536	ok	4.6	0	0	0	
+P.M61577	ok	5.1	0	0	0	
+P.M61581	ok	4.9	0	0	0	
+P.M61607	blocked	0	0	0	0	an import failed
+P.M61676	blocked	0	0	0	0	an import failed
+P.M61686	blocked	0	0	0	0	an import failed
+P.M61698	ok	6.8	0	2	0	
+P.M61714	ok	5.2	0	0	0	
+P.M61727	blocked	0	0	0	0	an import failed
+P.M61806	ok	15.6	0	0	0	
+P.M61814	ok	4.2	0	0	0	
+P.M61821	blocked	0	0	0	0	an import failed
+P.M61825	ok	3.7	0	0	0	
+P.M61877	ok	6.6	0	0	0	
+P.M61983	ok	5.3	0	0	0	
+P.M61990	ok	5.7	0	0	0	
+P.M62067	ok	4.4	0	0	0	
+P.M62154	ok	7.4	0	0	0	
+P.M62159	ok	8.5	0	0	0	
+P.M62161	blocked	0	0	0	0	an import failed
+P.M62172	ok	4.9	0	7	0	
+P.M62188	blocked	0	0	0	0	an import failed
+P.M62245	blocked	0	0	0	0	an import failed
+P.M62246	ok	4.5	0	0	0	
+P.M62258	blocked	0	0	0	0	an import failed
+P.M62385	ok	5.0	0	0	0	
+P.M62443	ok	7.4	0	0	0	
+P.M62479	ok	7.1	0	0	0	
+P.M62496	ok	4.4	0	0	0	
+P.M62551	blocked	0	0	0	0	an import failed
+P.M62557	blocked	0	0	0	0	an import failed
+P.M62579	ok	5.6	0	0	0	
+P.M62638	ok	6.7	0	0	0	
+P.M62650	ok	4.1	0	0	0	
+P.M62700	blocked	0	0	0	0	an import failed
+P.M62702	ok	6.5	0	0	0	
+P.M62709	ok	6.1	0	0	0	
+P.M62710	blocked	0	0	0	0	an import failed
+P.M62723	ok	4.6	0	0	0	
+P.M62790	ok	8.5	0	0	0	
+P.M62845	ok	3.2	0	0	0	
+P.M62856	blocked	0	0	0	0	an import failed
+P.M62864	ok	6.7	0	0	0	
+P.M62968	blocked	0	0	0	0	an import failed
+P.M63016	blocked	0	0	0	0	an import failed
+P.M63074	blocked	0	0	0	0	an import failed
+P.M63113	blocked	0	0	0	0	an import failed
+P.M63142	blocked	0	0	0	0	an import failed
+P.M63145	blocked	0	0	0	0	an import failed
+P.M63154	ok	5.3	0	0	0	
+P.M63189	ok	4.8	0	0	0	
+P.M63203	ok	7.3	0	0	0	
+P.M63296	blocked	0	0	0	0	an import failed
+P.M63347	blocked	0	0	0	0	an import failed
+P.M63356	blocked	0	0	0	0	an import failed
+P.M63361	ok	4.7	0	0	0	
+P.M63383	blocked	0	0	0	0	an import failed
+P.M63457	blocked	0	0	0	0	an import failed
+P.M63593	ok	4.7	0	0	0	
+P.M63681	ok	3.9	0	0	0	
+P.M63695	blocked	0	0	0	0	an import failed
+P.M63701	ok	6.4	0	0	0	
+P.M63844	ok	5.9	0	0	0	
+P.M63947	ok	5.6	0	0	0	
+P.M63999	ok	4.2	0	0	0	
+P.M64012	ok	5.4	0	0	0	
+P.M64017	ok	6.7	0	0	0	
+P.M64022	blocked	0	0	0	0	an import failed
+P.M64032	ok	6.0	0	0	0	
+P.M64093	ok	5.0	0	0	0	
+P.M64110	ok	4.8	0	0	0	
+P.M64137	ok	4.5	0	0	0	
+P.M64188	blocked	0	0	0	0	an import failed
+P.M64209	ok	5.7	0	0	0	
+P.M64211	ok	5.2	0	0	0	
+P.M64225	ok	4.3	0	0	0	
+P.M64247	ok	6.5	0	0	0	
+P.M64284	ok	6.1	0	0	0	
+P.M64297	blocked	0	0	0	0	an import failed
+P.M64302	blocked	0	0	0	0	an import failed
+P.M64333	ok	3.6	0	0	0	
+P.M64343	ok	4.6	0	0	0	
+P.M64361	ok	4.8	0	0	0	
+P.M64368	blocked	0	0	0	0	an import failed
+P.M64373	ok	4.9	0	0	0	
+P.M64375	ok	6.5	0	0	0	
+P.M64412	ok	5.0	0	0	0	
+P.M64423	ok	5.2	0	0	0	
+P.M64478	ok	4.5	0	0	0	
+P.M64527	ok	4.1	0	0	0	
+P.M64596	blocked	0	0	0	0	an import failed
+P.M64606	ok	4.3	0	0	0	
+P.M64608	ok	6.7	0	0	0	
+P.M64699	blocked	0	0	0	0	an import failed
+P.M64718	ok	4.9	0	0	0	
+P.M64749	ok	4.8	0	0	0	
+P.M64786	blocked	0	0	0	0	an import failed
+P.M64846	ok	5.7	0	0	0	
+P.M64867	ok	5.5	0	0	0	
+P.M64882	blocked	0	0	0	0	an import failed
+P.M64897	ok	6.6	0	0	0	
+P.M64917	blocked	0	0	0	0	an import failed
+P.M64962	blocked	0	0	0	0	an import failed
+P.M65020	blocked	0	0	0	0	an import failed
+P.M65033	blocked	0	0	0	0	an import failed
+P.M65090	ok	2.4	0	0	0	
+P.M65106	ok	11.0	0	0	0	
+P.M65112	ok	4.8	0	0	0	
+P.M65132	blocked	0	0	0	0	an import failed
+P.M65210	blocked	0	0	0	0	an import failed
+P.M65225	ok	5.8	0	0	0	
+P.M65245	blocked	0	0	0	0	an import failed
+P.M65247	ok	5.8	0	0	0	
+P.M65294	ok	6.3	0	0	0	
+P.M65297	blocked	0	0	0	0	an import failed
+P.M65319	ok	6.8	0	0	0	
+P.M65367	blocked	0	0	0	0	an import failed
+P.M65373	ok	4.5	0	0	0	
+P.M65418	ok	5.3	0	0	0	
+P.M65465	blocked	0	0	0	0	an import failed
+P.M65488	blocked	0	0	0	0	an import failed
+P.M65529	blocked	0	0	0	0	an import failed
+P.M65603	ok	4.6	0	0	0	
+P.M65676	ok	4.5	0	0	0	
+P.M65763	ok	5.4	0	0	0	
+P.M65838	ok	4.6	0	0	0	
+P.M65867	ok	3.9	0	0	0	
+P.M65889	ok	3.8	0	0	0	
+P.M65920	ok	2.2	0	0	0	
+P.M65924	ok	3.9	0	0	0	
+P.M65946	ok	8.5	0	0	0	
+P.M65961	ok	7.5	0	0	0	
+P.M66005	blocked	0	0	0	0	an import failed
+P.M66062	ok	6.7	0	0	0	
+P.M66127	ok	4.5	0	0	0	
+P.M66197	ok	5.2	0	0	0	
+P.M66229	blocked	0	0	0	0	an import failed
+P.M66244	blocked	0	0	0	0	an import failed
+P.M66337	ok	4.2	0	0	0	
+P.M66385	blocked	0	0	0	0	an import failed
+P.M66472	blocked	0	0	0	0	an import failed
+P.M66534	ok	3.8	0	0	0	
+P.M66584	ok	5.8	0	0	0	
+P.M66599	blocked	0	0	0	0	an import failed
+P.M66627	ok	5.1	0	0	0	
+P.M66659	blocked	0	0	0	0	an import failed
+P.M66684	ok	4.8	0	0	0	
+P.M66744	blocked	0	0	0	0	an import failed
+P.M66759	ok	5.3	0	0	0	
+P.M66795	blocked	0	0	0	0	an import failed
+P.M66834	blocked	0	0	0	0	an import failed
+P.M66848	ok	4.2	0	0	0	
+P.M66885	ok	4.8	0	0	0	
+P.M66888	ok	5.9	0	0	0	
+P.M66921	blocked	0	0	0	0	an import failed
+P.M66966	blocked	0	0	0	0	an import failed
+P.M66969	blocked	0	0	0	0	an import failed
+P.M66984	ok	5.2	0	0	0	
+P.M67106	ok	5.6	0	0	0	
+P.M67108	blocked	0	0	0	0	an import failed
+P.M67200	ok	6.2	0	0	0	
+P.M67256	ok	4.6	0	0	0	
+P.M67268	blocked	0	0	0	0	an import failed
+P.M67288	ok	3.9	0	0	0	
+P.M67367	ok	4.2	0	0	0	
+P.M67371	blocked	0	0	0	0	an import failed
+P.M67521	blocked	0	0	0	0	an import failed
+P.M67531	blocked	0	0	0	0	an import failed
+P.M67548	ok	8.0	0	0	0	
+P.M67552	ok	6.8	0	0	0	
+P.M67583	ok	4.5	0	0	0	
+P.M67619	blocked	0	0	0	0	an import failed
+P.M67705	blocked	0	0	0	0	an import failed
+P.M67763	ok	4.3	0	0	0	
+P.M67777	blocked	0	0	0	0	an import failed
+P.M67784	blocked	0	0	0	0	an import failed
+P.M67832	ok	5.2	0	0	0	
+P.M67855	blocked	0	0	0	0	an import failed
+P.M67856	ok	8.0	0	0	0	
+P.M67877	blocked	0	0	0	0	an import failed
+P.M68011	ok	6.5	0	0	0	
+P.M68042	blocked	0	0	0	0	an import failed
+P.M68071	blocked	0	0	0	0	an import failed
+P.M68072	blocked	0	0	0	0	an import failed
+P.M68084	ok	5.4	0	0	0	
+P.M68111	ok	5.3	0	2	0	
+P.M68175	blocked	0	0	0	0	an import failed
+P.M68204	blocked	0	0	0	0	an import failed
+P.M68316	ok	4.8	0	0	0	
+P.M68349	blocked	0	0	0	0	an import failed
+P.M68397	blocked	0	0	0	0	an import failed
+P.M68411	ok	5.3	0	0	0	
+P.M68437	blocked	0	0	0	0	an import failed
+P.M68443	ok	5.0	0	0	0	
+P.M68527	FAIL	5.2	1	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M68527.lean:53:2: error: Type mismatch: After simplification, term
+P.M68587	blocked	0	0	0	0	an import failed
+P.M68708	ok	5.1	0	0	0	
+P.M68730	blocked	0	0	0	0	an import failed
+P.M68759	ok	4.7	0	0	0	
+P.M68778	ok	5.1	0	0	0	
+P.M68785	ok	4.5	0	0	0	
+P.M68834	ok	3.9	0	0	0	
+P.M68901	blocked	0	0	0	0	an import failed
+P.M68907	ok	4.1	0	0	0	
+P.M68960	ok	2.1	0	0	0	
+P.M68977	blocked	0	0	0	0	an import failed
+P.M69044	blocked	0	0	0	0	an import failed
+P.M69332	blocked	0	0	0	0	an import failed
+P.M69338	blocked	0	0	0	0	an import failed
+P.M69368	ok	3.8	0	0	0	
+P.M69398	ok	5.3	0	0	0	
+P.M69405	ok	6.0	0	0	0	
+P.M69435	blocked	0	0	0	0	an import failed
+P.M69452	ok	4.3	0	0	0	
+P.M69465	ok	7.1	0	0	0	
+P.M69513	ok	4.9	0	0	0	
+P.M69522	blocked	0	0	0	0	an import failed
+P.M69555	ok	4.6	0	0	0	
+P.M69609	ok	5.8	0	0	0	
+P.M69624	ok	3.9	0	0	0	
+P.M69628	blocked	0	0	0	0	an import failed
+P.M69642	ok	7.2	0	0	0	
+P.M69696	blocked	0	0	0	0	an import failed
+P.M69735	ok	4.8	0	0	0	
+P.M69753	ok	5.2	0	0	0	
+P.M69789	ok	4.8	0	0	0	
+P.M69925	ok	4.9	0	0	0	
+P.M69931	blocked	0	0	0	0	an import failed
+P.M69934	ok	4.3	0	0	0	
+P.M69968	ok	8.0	0	0	0	
+P.M69998	ok	6.0	0	0	0	
+P.M70007	ok	5.4	0	0	0	
+P.M70114	ok	6.2	0	0	0	
+P.M70154	ok	8.2	0	0	0	
+P.M70192	ok	5.9	0	0	0	
+P.M70215	blocked	0	0	0	0	an import failed
+P.M70266	blocked	0	0	0	0	an import failed
+P.M70276	blocked	0	0	0	0	an import failed
+P.M70407	ok	12.0	0	0	0	
+P.M70436	ok	4.7	0	0	0	
+P.M70446	blocked	0	0	0	0	an import failed
+P.M70478	ok	5.3	0	0	0	
+P.M70545	ok	5.1	0	0	0	
+P.M70643	blocked	0	0	0	0	an import failed
+P.M70655	ok	5.8	0	0	0	
+P.M70656	blocked	0	0	0	0	an import failed
+P.M70671	blocked	0	0	0	0	an import failed
+P.M70725	blocked	0	0	0	0	an import failed
+P.M70770	blocked	0	0	0	0	an import failed
+P.M70840	ok	6.8	0	0	0	
+P.M70853	ok	5.5	0	0	0	
+P.M70893	blocked	0	0	0	0	an import failed
+P.M70919	blocked	0	0	0	0	an import failed
+P.M70938	ok	5.9	0	0	0	
+P.M71008	blocked	0	0	0	0	an import failed
+P.M71072	blocked	0	0	0	0	an import failed
+P.M71080	blocked	0	0	0	0	an import failed
+P.M71087	ok	4.7	0	0	0	
+P.M71103	ok	5.2	0	0	0	
+P.M71116	blocked	0	0	0	0	an import failed
+P.M71121	ok	3.9	0	0	0	
+P.M71124	ok	13.2	0	0	0	
+P.M71133	ok	4.5	0	0	0	
+P.M71135	blocked	0	0	0	0	an import failed
+P.M71159	ok	5.6	0	0	0	
+P.M71162	blocked	0	0	0	0	an import failed
+P.M71230	ok	5.7	0	0	0	
+P.M71240	blocked	0	0	0	0	an import failed
+P.M71466	blocked	0	0	0	0	an import failed
+P.M71497	ok	5.4	0	0	0	
+P.M71507	blocked	0	0	0	0	an import failed
+P.M71548	blocked	0	0	0	0	an import failed
+P.M71624	blocked	0	0	0	0	an import failed
+P.M71802	ok	6.6	0	0	0	
+P.M71847	ok	6.8	0	0	0	
+P.M71855	ok	3.9	0	0	0	
+P.M71891	blocked	0	0	0	0	an import failed
+P.M71915	blocked	0	0	0	0	an import failed
+P.M72098	ok	8.6	0	0	0	
+P.M72146	blocked	0	0	0	0	an import failed
+P.M72247	blocked	0	0	0	0	an import failed
+P.M72277	blocked	0	0	0	0	an import failed
+P.M72296	blocked	0	0	0	0	an import failed
+P.M72355	blocked	0	0	0	0	an import failed
+P.M72382	ok	4.0	0	0	0	
+P.M72448	ok	7.3	0	0	0	
+P.M72481	blocked	0	0	0	0	an import failed
+P.M72616	blocked	0	0	0	0	an import failed
+P.M72641	ok	8.3	0	0	0	
+P.M72643	ok	7.6	0	0	0	
+P.M72677	ok	6.0	0	0	0	
+P.M72701	ok	5.3	0	0	0	
+P.M72738	ok	6.5	0	0	0	
+P.M72769	ok	11.8	0	0	0	
+P.M72781	ok	5.1	0	0	0	
+P.M72789	ok	7.6	0	0	0	
+P.M72799	blocked	0	0	0	0	an import failed
+P.M72803	ok	4.9	0	0	0	
+P.M72843	ok	6.7	0	0	0	
+P.M72847	blocked	0	0	0	0	an import failed
+P.M72865	ok	4.9	0	0	0	
+P.M72871	blocked	0	0	0	0	an import failed
+P.M72875	blocked	0	0	0	0	an import failed
+P.M72910	blocked	0	0	0	0	an import failed
+P.M72925	blocked	0	0	0	0	an import failed
+P.M72930	ok	5.5	0	0	0	
+P.M72934	ok	4.9	0	0	0	
+P.M72975	blocked	0	0	0	0	an import failed
+P.M73078	blocked	0	0	0	0	an import failed
+P.M73086	blocked	0	0	0	0	an import failed
+P.M73108	ok	6.5	0	0	0	
+P.M73221	blocked	0	0	0	0	an import failed
+P.M73290	blocked	0	0	0	0	an import failed
+P.M73292	ok	6.7	0	0	0	
+P.M73340	ok	5.1	0	0	0	
+P.M73510	blocked	0	0	0	0	an import failed
+P.M73519	blocked	0	0	0	0	an import failed
+P.M73540	blocked	0	0	0	0	an import failed
+P.M73559	blocked	0	0	0	0	an import failed
+P.M73617	ok	6.0	0	0	0	
+P.M73630	ok	5.5	0	0	0	
+P.M73641	blocked	0	0	0	0	an import failed
+P.M73663	ok	5.2	0	0	0	
+P.M73749	ok	4.7	0	0	0	
+P.M73810	blocked	0	0	0	0	an import failed
+P.M73837	blocked	0	0	0	0	an import failed
+P.M73922	ok	8.6	0	0	0	
+P.M74046	blocked	0	0	0	0	an import failed
+P.M74047	ok	4.7	0	0	0	
+P.M74089	ok	5.7	0	0	0	
+P.M74142	ok	6.4	0	0	0	
+P.M74161	ok	4.4	0	1	0	
+P.M74183	blocked	0	0	0	0	an import failed
+P.M74204	ok	3.8	0	0	0	
+P.M74226	ok	9.2	0	0	0	
+P.M74233	blocked	0	0	0	0	an import failed
+P.M74262	ok	5.3	0	0	0	
+P.M74278	ok	3.4	0	0	0	
+P.M74285	blocked	0	0	0	0	an import failed
+P.M74339	ok	4.6	0	0	0	
+P.M74341	ok	4.8	0	0	0	
+P.M74361	ok	4.5	0	0	0	
+P.M74376	ok	4.4	0	0	0	
+P.M74467	blocked	0	0	0	0	an import failed
+P.M74479	ok	5.0	0	0	0	
+P.M74499	blocked	0	0	0	0	an import failed
+P.M74503	ok	5.3	0	0	0	
+P.M74619	blocked	0	0	0	0	an import failed
+P.M74642	blocked	0	0	0	0	an import failed
+P.M74735	blocked	0	0	0	0	an import failed
+P.M74777	blocked	0	0	0	0	an import failed
+P.M75012	blocked	0	0	0	0	an import failed
+P.M75062	blocked	0	0	0	0	an import failed
+P.M75134	blocked	0	0	0	0	an import failed
+P.M75145	ok	4.5	0	0	0	
+P.M75190	ok	4.6	0	0	0	
+P.M75256	blocked	0	0	0	0	an import failed
+P.M75316	blocked	0	0	0	0	an import failed
+P.M75375	ok	4.8	0	0	0	
+P.M75384	ok	6.4	0	0	0	
+P.M75410	blocked	0	0	0	0	an import failed
+P.M75547	blocked	0	0	0	0	an import failed
+P.M75561	ok	5.4	0	0	0	
+P.M75567	blocked	0	0	0	0	an import failed
+P.M75602	ok	4.7	0	0	0	
+P.M75643	ok	6.0	0	0	0	
+P.M75652	blocked	0	0	0	0	an import failed
+P.M75689	ok	5.0	0	0	0	
+P.M75696	blocked	0	0	0	0	an import failed
+P.M75744	blocked	0	0	0	0	an import failed
+P.M75790	blocked	0	0	0	0	an import failed
+P.M75839	ok	4.4	0	0	0	
+P.M75852	blocked	0	0	0	0	an import failed
+P.M75886	ok	8.9	0	0	0	
+P.M75933	blocked	0	0	0	0	an import failed
+P.M75951	blocked	0	0	0	0	an import failed
+P.M75964	ok	7.4	0	0	0	
+P.M75980	ok	5.0	0	0	0	
+P.M76008	blocked	0	0	0	0	an import failed
+P.M76010	ok	4.8	0	0	0	
+P.M76029	blocked	0	0	0	0	an import failed
+P.M76041	blocked	0	0	0	0	an import failed
+P.M76080	ok	5.2	0	0	0	
+P.M76083	blocked	0	0	0	0	an import failed
+P.M76089	ok	6.2	0	0	0	
+P.M76094	ok	5.7	0	1	0	
+P.M76101	ok	4.2	0	0	0	
+P.M76109	blocked	0	0	0	0	an import failed
+P.M76110	blocked	0	0	0	0	an import failed
+P.M76111	blocked	0	0	0	0	an import failed
+P.M76112	blocked	0	0	0	0	an import failed
+P.M76174	ok	5.3	0	0	0	
+P.M76178	ok	4.5	0	0	0	
+P.M76207	ok	8.0	0	0	0	
+P.M76218	blocked	0	0	0	0	an import failed
+P.M76242	ok	5.3	0	0	0	
+P.M76271	ok	5.3	0	0	0	
+P.M76314	blocked	0	0	0	0	an import failed
+P.M76324	ok	5.8	0	0	0	
+P.M76341	ok	4.4	0	0	0	
+P.M76413	ok	3.7	0	0	0	
+P.M76425	ok	4.4	0	0	0	
+P.M76533	blocked	0	0	0	0	an import failed
+P.M76538	blocked	0	0	0	0	an import failed
+P.M76592	ok	4.8	0	0	0	
+P.M76710	blocked	0	0	0	0	an import failed
+P.M76823	ok	7.3	0	0	0	
+P.M76830	blocked	0	0	0	0	an import failed
+P.M76836	blocked	0	0	0	0	an import failed
+P.M76861	ok	4.7	0	0	0	
+P.M76933	ok	5.6	0	0	0	
+P.M76971	ok	7.0	0	0	0	
+P.M76981	ok	5.9	0	0	0	
+P.M77016	ok	3.9	0	0	0	
+P.M77111	blocked	0	0	0	0	an import failed
+P.M77114	ok	4.8	0	0	0	
+P.M77116	ok	3.9	0	1	0	
+P.M77164	blocked	0	0	0	0	an import failed
+P.M77172	ok	4.8	0	0	0	
+P.M77173	ok	8.9	0	1	0	
+P.M77181	blocked	0	0	0	0	an import failed
+P.M77216	blocked	0	0	0	0	an import failed
+P.M77331	ok	4.9	0	0	0	
+P.M77340	ok	6.1	0	0	0	
+P.M77363	ok	6.1	0	0	0	
+P.M77479	ok	7.4	0	0	0	
+P.M77489	ok	6.5	0	0	0	
+P.M77502	blocked	0	0	0	0	an import failed
+P.M77540	ok	5.2	0	0	0	
+P.M77574	ok	7.5	0	0	0	
+P.M77604	ok	6.6	0	1	0	
+P.M77618	blocked	0	0	0	0	an import failed
+P.M77634	ok	7.9	0	0	0	
+P.M77685	ok	3.8	0	0	0	
+P.M77786	ok	5.8	0	0	0	
+P.M77803	blocked	0	0	0	0	an import failed
+P.M77876	blocked	0	0	0	0	an import failed
+P.M77897	ok	4.2	0	0	0	
+P.M78003	ok	6.1	0	0	0	
+P.M78082	blocked	0	0	0	0	an import failed
+P.M78089	ok	6.3	0	0	0	
+P.M78143	blocked	0	0	0	0	an import failed
+P.M78171	blocked	0	0	0	0	an import failed
+P.M78226	ok	7.1	0	0	0	
+P.M78255	ok	5.3	0	0	0	
+P.M78262	blocked	0	0	0	0	an import failed
+P.M78287	ok	12.1	0	0	0	
+P.M78307	ok	3.8	0	0	0	
+P.M78325	blocked	0	0	0	0	an import failed
+P.M78334	ok	5.6	0	0	0	
+P.M78375	ok	4.2	0	0	0	
+P.M78396	ok	5.0	0	0	0	
+P.M78425	blocked	0	0	0	0	an import failed
+P.M78494	blocked	0	0	0	0	an import failed
+P.M78498	ok	4.5	0	0	0	
+P.M78503	ok	7.7	0	0	0	
+P.M78515	blocked	0	0	0	0	an import failed
+P.M78526	ok	5.7	0	0	0	
+P.M78561	blocked	0	0	0	0	an import failed
+P.M78569	blocked	0	0	0	0	an import failed
+P.M78612	ok	4.5	0	0	0	
+P.M78635	ok	4.9	0	0	0	
+P.M78704	ok	7.6	0	0	0	
+P.M78752	ok	6.4	0	2	0	
+P.M78772	ok	5.3	0	0	0	
+P.M78807	ok	5.4	0	0	0	
+P.M78842	ok	6.3	0	0	0	
+P.M78848	ok	4.2	0	0	0	
+P.M78890	ok	4.2	0	0	0	
+P.M78957	ok	5.3	0	0	0	
+P.M79016	blocked	0	0	0	0	an import failed
+P.M79075	blocked	0	0	0	0	an import failed
+P.M79145	blocked	0	0	0	0	an import failed
+P.M79179	blocked	0	0	0	0	an import failed
+P.M79209	blocked	0	0	0	0	an import failed
+P.M79233	ok	4.8	0	0	0	
+P.M79394	blocked	0	0	0	0	an import failed
+P.M79427	ok	7.2	0	0	0	
+P.M79506	ok	5.7	0	0	0	
+P.M79590	ok	10.9	0	0	0	
+P.M79689	blocked	0	0	0	0	an import failed
+P.M79771	blocked	0	0	0	0	an import failed
+P.M79791	blocked	0	0	0	0	an import failed
+P.M79814	ok	5.0	0	0	0	
+P.M79838	blocked	0	0	0	0	an import failed
+P.M79861	ok	10.3	0	0	0	
+P.M79862	blocked	0	0	0	0	an import failed
+P.M79976	ok	5.3	0	0	0	
+P.M80034	ok	7.3	0	0	0	
+P.M80111	ok	6.6	0	0	0	
+P.M80161	ok	4.3	0	0	0	
+P.M80180	blocked	0	0	0	0	an import failed
+P.M80197	blocked	0	0	0	0	an import failed
+P.M80258	ok	5.7	0	2	0	
+P.M80285	blocked	0	0	0	0	an import failed
+P.M80313	ok	4.8	0	0	0	
+P.M80329	blocked	0	0	0	0	an import failed
+P.M80614	blocked	0	0	0	0	an import failed
+P.M80661	blocked	0	0	0	0	an import failed
+P.M80717	ok	5.1	0	0	0	
+P.M80738	blocked	0	0	0	0	an import failed
+P.M80739	ok	5.7	0	0	0	
+P.M80787	ok	6.2	0	0	0	
+P.M80790	ok	5.4	0	0	0	
+P.M80834	ok	8.0	0	0	0	
+P.M80899	ok	3.5	0	0	0	
+P.M80901	ok	6.5	0	0	0	
+P.M80932	ok	4.2	0	0	0	
+P.M81099	ok	9.2	0	0	0	
+P.M81101	blocked	0	0	0	0	an import failed
+P.M81167	ok	4.8	0	0	0	
+P.M81169	blocked	0	0	0	0	an import failed
+P.M81179	ok	4.7	0	0	0	
+P.M81211	ok	6.5	0	0	0	
+P.M81277	blocked	0	0	0	0	an import failed
+P.M81284	blocked	0	0	0	0	an import failed
+P.M81288	ok	5.8	0	0	0	
+P.M81303	ok	5.0	0	0	0	
+P.M81368	blocked	0	0	0	0	an import failed
+P.M81457	ok	5.6	0	0	0	
+P.M81484	ok	6.6	0	0	0	
+P.M81490	ok	4.5	0	0	0	
+P.M81492	blocked	0	0	0	0	an import failed
+P.M81527	ok	6.2	0	0	0	
+P.M81542	blocked	0	0	0	0	an import failed
+P.M81580	blocked	0	0	0	0	an import failed
+P.M81603	ok	5.5	0	0	0	
+P.M81604	ok	4.3	0	0	0	
+P.M81617	ok	5.2	0	0	0	
+P.M81629	ok	4.5	0	0	0	
+P.M81645	ok	4.6	0	0	0	
+P.M81659	ok	7.3	0	0	0	
+P.M81685	ok	3.8	0	0	0	
+P.M81702	ok	7.6	0	0	0	
+P.M81776	ok	6.6	0	0	0	
+P.M81784	blocked	0	0	0	0	an import failed
+P.M81871	ok	5.1	0	0	0	
+P.M81874	blocked	0	0	0	0	an import failed
+P.M81879	blocked	0	0	0	0	an import failed
+P.M82024	blocked	0	0	0	0	an import failed
+P.M82031	ok	5.5	0	0	0	
+P.M82057	blocked	0	0	0	0	an import failed
+P.M82066	ok	4.5	0	0	0	
+P.M82133	blocked	0	0	0	0	an import failed
+P.M82162	blocked	0	0	0	0	an import failed
+P.M82173	blocked	0	0	0	0	an import failed
+P.M82246	ok	5.0	0	0	0	
+P.M82248	blocked	0	0	0	0	an import failed
+P.M82282	blocked	0	0	0	0	an import failed
+P.M82390	blocked	0	0	0	0	an import failed
+P.M82397	ok	6.5	0	0	0	
+P.M82466	ok	4.6	0	0	0	
+P.M82500	blocked	0	0	0	0	an import failed
+P.M82510	ok	9.3	0	0	0	
+P.M82523	ok	4.3	0	0	0	
+P.M82639	ok	4.5	0	0	0	
+P.M82765	blocked	0	0	0	0	an import failed
+P.M82827	ok	3.6	0	0	0	
+P.M82888	ok	5.4	0	0	0	
+P.M83006	ok	8.3	0	0	0	
+P.M83101	blocked	0	0	0	0	an import failed
+P.M83111	blocked	0	0	0	0	an import failed
+P.M83122	ok	4.5	0	0	0	
+P.M83176	blocked	0	0	0	0	an import failed
+P.M83197	ok	4.0	0	0	0	
+P.M83253	ok	6.0	0	0	0	
+P.M83263	blocked	0	0	0	0	an import failed
+P.M83340	blocked	0	0	0	0	an import failed
+P.M83421	ok	5.4	0	0	0	
+P.M83425	blocked	0	0	0	0	an import failed
+P.M83477	blocked	0	0	0	0	an import failed
+P.M83498	ok	5.2	0	0	0	
+P.M83509	ok	5.3	0	0	0	
+P.M83551	ok	5.3	0	0	0	
+P.M83562	ok	4.9	0	0	0	
+P.M83657	ok	5.8	0	0	0	
+P.M83693	ok	5.2	0	0	0	
+P.M83716	blocked	0	0	0	0	an import failed
+P.M83770	ok	11.5	0	0	0	
+P.M83790	blocked	0	0	0	0	an import failed
+P.M83908	blocked	0	0	0	0	an import failed
+P.M83911	ok	6.2	0	0	0	
+P.M83922	blocked	0	0	0	0	an import failed
+P.M83999	ok	5.0	0	0	0	
+P.M84051	blocked	0	0	0	0	an import failed
+P.M84116	ok	5.2	0	0	0	
+P.M84128	blocked	0	0	0	0	an import failed
+P.M84136	ok	5.5	0	0	0	
+P.M84161	blocked	0	0	0	0	an import failed
+P.M84179	ok	9.2	0	0	0	
+P.M84332	ok	4.1	0	0	0	
+P.M84377	blocked	0	0	0	0	an import failed
+P.M84465	blocked	0	0	0	0	an import failed
+P.M84477	ok	5.0	0	0	0	
+P.M84527	ok	6.3	0	0	0	
+P.M84529	ok	3.4	0	0	0	
+P.M84580	blocked	0	0	0	0	an import failed
+P.M84607	ok	4.3	0	0	0	
+P.M84683	ok	5.8	0	0	0	
+P.M84759	ok	5.8	0	0	0	
+P.M84849	ok	5.1	0	0	0	
+P.M84917	blocked	0	0	0	0	an import failed
+P.M84920	blocked	0	0	0	0	an import failed
+P.M84941	blocked	0	0	0	0	an import failed
+P.M84951	ok	6.4	0	0	0	
+P.M85002	blocked	0	0	0	0	an import failed
+P.M85138	ok	5.1	0	0	0	
+P.M85227	ok	5.3	0	0	0	
+P.M85290	ok	5.3	0	0	0	
+P.M85479	blocked	0	0	0	0	an import failed
+P.M85481	blocked	0	0	0	0	an import failed
+P.M85574	blocked	0	0	0	0	an import failed
+P.M85612	ok	4.9	0	0	0	
+P.M85615	ok	7.1	0	0	0	
+P.M85618	ok	6.9	0	0	0	
+P.M85628	ok	4.5	0	0	0	
+P.M85644	ok	3.7	0	0	0	
+P.M85688	ok	4.8	0	0	0	
+P.M85748	ok	6.4	0	0	0	
+P.M85820	ok	4.1	0	0	0	
+P.M85829	ok	6.3	0	0	0	
+P.M85880	ok	5.5	0	0	0	
+P.M85926	ok	4.4	0	0	0	
+P.M85937	ok	5.7	0	0	0	
+P.M85987	blocked	0	0	0	0	an import failed
+P.M86073	ok	7.1	0	0	0	
+P.M86113	blocked	0	0	0	0	an import failed
+P.M86121	blocked	0	0	0	0	an import failed
+P.M86123	blocked	0	0	0	0	an import failed
+P.M86149	blocked	0	0	0	0	an import failed
+P.M86183	blocked	0	0	0	0	an import failed
+P.M86212	ok	4.3	0	0	0	
+P.M86220	ok	5.0	0	0	0	
+P.M86327	ok	5.2	0	0	0	
+P.M86419	blocked	0	0	0	0	an import failed
+P.M86421	ok	4.3	0	0	0	
+P.M86432	ok	5.3	0	0	0	
+P.M86498	blocked	0	0	0	0	an import failed
+P.M86499	blocked	0	0	0	0	an import failed
+P.M86502	ok	4.7	0	0	0	
+P.M86514	ok	6.3	0	0	0	
+P.M86572	blocked	0	0	0	0	an import failed
+P.M86611	ok	4.6	0	0	0	
+P.M86632	blocked	0	0	0	0	an import failed
+P.M86633	blocked	0	0	0	0	an import failed
+P.M86677	ok	5.5	0	0	0	
+P.M86689	blocked	0	0	0	0	an import failed
+P.M86852	blocked	0	0	0	0	an import failed
+P.M86911	blocked	0	0	0	0	an import failed
+P.M86931	ok	5.9	0	0	0	
+P.M86999	blocked	0	0	0	0	an import failed
+P.M87063	ok	5.7	0	0	0	
+P.M87160	blocked	0	0	0	0	an import failed
+P.M87166	blocked	0	0	0	0	an import failed
+P.M87171	blocked	0	0	0	0	an import failed
+P.M87224	ok	4.8	0	0	0	
+P.M87242	blocked	0	0	0	0	an import failed
+P.M87291	ok	4.9	0	0	0	
+P.M87349	blocked	0	0	0	0	an import failed
+P.M87397	ok	5.0	0	0	0	
+P.M87408	ok	6.3	0	0	0	
+P.M87442	ok	5.3	0	0	0	
+P.M87443	blocked	0	0	0	0	an import failed
+P.M87483	blocked	0	0	0	0	an import failed
+P.M87538	ok	4.5	0	0	0	
+P.M87571	blocked	0	0	0	0	an import failed
+P.M87586	ok	5.9	0	0	0	
+P.M87619	ok	6.4	0	0	0	
+P.M87624	ok	7.3	0	0	0	
+P.M87647	blocked	0	0	0	0	an import failed
+P.M87664	blocked	0	0	0	0	an import failed
+P.M87672	blocked	0	0	0	0	an import failed
+P.M87689	ok	4.1	0	0	0	
+P.M87716	blocked	0	0	0	0	an import failed
+P.M87757	FAIL	21.9	2	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M87757.lean:80:29: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+P.M87778	blocked	0	0	0	0	an import failed
+P.M87874	ok	5.3	0	0	0	
+P.M87908	ok	4.6	0	0	0	
+P.M87969	blocked	0	0	0	0	an import failed
+P.M87996	blocked	0	0	0	0	an import failed
+P.M88024	ok	6.3	0	0	0	
+P.M88062	blocked	0	0	0	0	an import failed
+P.M88106	blocked	0	0	0	0	an import failed
+P.M88110	ok	4.6	0	0	0	
+P.M88122	ok	4.8	0	0	0	
+P.M88222	blocked	0	0	0	0	an import failed
+P.M88228	ok	4.9	0	0	0	
+P.M88237	blocked	0	0	0	0	an import failed
+P.M88238	ok	5.9	0	0	0	
+P.M88240	ok	5.7	0	0	0	
+P.M88264	ok	5.6	0	0	0	
+P.M88266	ok	4.4	0	0	0	
+P.M88323	ok	5.8	0	0	0	
+P.M88351	blocked	0	0	0	0	an import failed
+P.M88361	blocked	0	0	0	0	an import failed
+P.M88380	blocked	0	0	0	0	an import failed
+P.M88393	blocked	0	0	0	0	an import failed
+P.M88508	ok	6.9	0	0	0	
+P.M88537	blocked	0	0	0	0	an import failed
+P.M88553	ok	5.5	0	0	0	
+P.M88585	ok	4.4	0	0	0	
+P.M88634	ok	5.9	0	0	0	
+P.M88680	ok	6.7	0	0	0	
+P.M88711	ok	4.4	0	0	0	
+P.M88747	blocked	0	0	0	0	an import failed
+P.M88801	ok	7.0	0	0	0	
+P.M88908	blocked	0	0	0	0	an import failed
+P.M88990	ok	5.0	0	0	0	
+P.M89028	ok	5.4	0	0	0	
+P.M89046	ok	7.1	0	0	0	
+P.M89110	ok	4.4	0	0	0	
+P.M89238	ok	3.8	0	0	0	
+P.M89247	blocked	0	0	0	0	an import failed
+P.M89266	blocked	0	0	0	0	an import failed
+P.M89301	blocked	0	0	0	0	an import failed
+P.M89334	blocked	0	0	0	0	an import failed
+P.M89353	blocked	0	0	0	0	an import failed
+P.M89363	ok	7.2	0	0	0	
+P.M89427	ok	5.1	0	0	0	
+P.M89446	ok	6.2	0	0	0	
+P.M89541	ok	5.8	0	0	0	
+P.M89657	ok	5.3	0	0	0	
+P.M89696	ok	5.4	0	0	0	
+P.M89775	ok	6.4	0	0	0	
+P.M89781	blocked	0	0	0	0	an import failed
+P.M89801	blocked	0	0	0	0	an import failed
+P.M89833	blocked	0	0	0	0	an import failed
+P.M89896	ok	5.0	0	0	0	
+P.M89919	ok	6.1	0	0	0	
+P.M89947	ok	6.4	0	0	0	
+P.M89967	blocked	0	0	0	0	an import failed
+P.M89986	blocked	0	0	0	0	an import failed
+P.M90102	blocked	0	0	0	0	an import failed
+P.M90109	blocked	0	0	0	0	an import failed
+P.M90124	ok	5.4	0	0	0	
+P.M90125	ok	6.3	0	0	0	
+P.M90144	ok	6.5	0	0	0	
+P.M90152	ok	3.9	0	0	0	
+P.M90292	blocked	0	0	0	0	an import failed
+P.M90316	blocked	0	0	0	0	an import failed
+P.M90324	blocked	0	0	0	0	an import failed
+P.M90345	ok	3.9	0	0	0	
+P.M90351	blocked	0	0	0	0	an import failed
+P.M90368	ok	6.6	0	1	0	
+P.M90392	blocked	0	0	0	0	an import failed
+P.M90471	ok	4.6	0	0	0	
+P.M90542	ok	5.0	0	0	0	
+P.M90576	ok	4.5	0	0	0	
+P.M90617	ok	6.3	0	0	0	
+P.M90697	blocked	0	0	0	0	an import failed
+P.M90736	ok	3.9	0	0	0	
+P.M90801	blocked	0	0	0	0	an import failed
+P.M90908	ok	9.3	0	0	0	
+P.M90956	ok	14.7	0	0	0	
+P.M91024	ok	4.1	0	0	0	
+P.M91195	blocked	0	0	0	0	an import failed
+P.M91256	blocked	0	0	0	0	an import failed
+P.M91265	blocked	0	0	0	0	an import failed
+P.M91281	blocked	0	0	0	0	an import failed
+P.M91338	ok	4.9	0	0	0	
+P.M91480	blocked	0	0	0	0	an import failed
+P.M91534	blocked	0	0	0	0	an import failed
+P.M91622	ok	8.4	0	0	0	
+P.M91655	ok	4.1	0	0	0	
+P.M91656	blocked	0	0	0	0	an import failed
+P.M91773	ok	4.0	0	0	0	
+P.M91774	blocked	0	0	0	0	an import failed
+P.M91836	blocked	0	0	0	0	an import failed
+P.M91840	blocked	0	0	0	0	an import failed
+P.M91861	blocked	0	0	0	0	an import failed
+P.M91999	ok	5.3	0	0	0	
+P.M92021	ok	4.6	0	0	0	
+P.M92030	ok	6.4	0	0	0	
+P.M92063	ok	6.1	0	0	0	
+P.M92125	ok	8.9	0	1	0	
+P.M92145	blocked	0	0	0	0	an import failed
+P.M92157	ok	4.3	0	0	0	
+P.M92213	ok	5.4	0	0	0	
+P.M92240	blocked	0	0	0	0	an import failed
+P.M92246	ok	8.0	0	0	0	
+P.M92248	blocked	0	0	0	0	an import failed
+P.M92309	blocked	0	0	0	0	an import failed
+P.M92440	ok	3.8	0	0	0	
+P.M92557	blocked	0	0	0	0	an import failed
+P.M92571	ok	4.7	0	0	0	
+P.M92575	blocked	0	0	0	0	an import failed
+P.M92652	blocked	0	0	0	0	an import failed
+P.M92676	ok	7.5	0	0	0	
+P.M92681	ok	5.4	0	0	0	
+P.M92760	ok	6.3	0	0	0	
+P.M92858	blocked	0	0	0	0	an import failed
+P.M92882	ok	5.9	0	0	0	
+P.M92897	blocked	0	0	0	0	an import failed
+P.M93018	ok	5.1	0	0	0	
+P.M93054	ok	10.2	0	0	0	
+P.M93096	ok	5.2	0	0	0	
+P.M93163	ok	6.7	0	0	0	
+P.M93186	blocked	0	0	0	0	an import failed
+P.M93192	blocked	0	0	0	0	an import failed
+P.M93263	blocked	0	0	0	0	an import failed
+P.M93290	blocked	0	0	0	0	an import failed
+P.M93305	blocked	0	0	0	0	an import failed
+P.M93339	blocked	0	0	0	0	an import failed
+P.M93352	ok	12.9	0	0	0	
+P.M93406	ok	6.0	0	0	0	
+P.M93497	ok	5.1	0	0	0	
+P.M93518	ok	4.7	0	0	0	
+P.M93578	ok	7.5	0	0	0	
+P.M93595	blocked	0	0	0	0	an import failed
+P.M93599	ok	5.3	0	0	0	
+P.M93626	blocked	0	0	0	0	an import failed
+P.M93692	ok	5.5	0	0	0	
+P.M93701	blocked	0	0	0	0	an import failed
+P.M93717	ok	8.1	0	0	0	
+P.M93719	ok	2.3	0	0	0	
+P.M93734	blocked	0	0	0	0	an import failed
+P.M93783	blocked	0	0	0	0	an import failed
+P.M93892	ok	4.9	0	0	0	
+P.M93897	blocked	0	0	0	0	an import failed
+P.M93906	ok	8.0	0	0	0	
+P.M93939	blocked	0	0	0	0	an import failed
+P.M93981	blocked	0	0	0	0	an import failed
+P.M94000	blocked	0	0	0	0	an import failed
+P.M94023	blocked	0	0	0	0	an import failed
+P.M94061	blocked	0	0	0	0	an import failed
+P.M94065	ok	5.0	0	0	0	
+P.M94229	ok	4.7	0	0	0	
+P.M94262	ok	4.6	0	0	0	
+P.M94300	blocked	0	0	0	0	an import failed
+P.M94311	ok	7.2	0	0	0	
+P.M94333	ok	5.3	0	0	0	
+P.M94378	blocked	0	0	0	0	an import failed
+P.M94397	blocked	0	0	0	0	an import failed
+P.M94478	ok	5.7	0	0	0	
+P.M94539	blocked	0	0	0	0	an import failed
+P.M94647	blocked	0	0	0	0	an import failed
+P.M94683	ok	4.5	0	0	0	
+P.M94712	ok	8.9	0	0	0	
+P.M94734	blocked	0	0	0	0	an import failed
+P.M94825	ok	4.0	0	0	0	
+P.M94857	blocked	0	0	0	0	an import failed
+P.M94873	blocked	0	0	0	0	an import failed
+P.M94940	ok	4.5	0	0	0	
+P.M94947	blocked	0	0	0	0	an import failed
+P.M94964	blocked	0	0	0	0	an import failed
+P.M94976	blocked	0	0	0	0	an import failed
+P.M95002	blocked	0	0	0	0	an import failed
+P.M95040	blocked	0	0	0	0	an import failed
+P.M95056	blocked	0	0	0	0	an import failed
+P.M95182	ok	5.4	0	0	0	
+P.M95204	ok	7.5	0	0	0	
+P.M95214	blocked	0	0	0	0	an import failed
+P.M95223	ok	7.0	0	0	0	
+P.M95262	ok	4.0	0	0	0	
+P.M95271	blocked	0	0	0	0	an import failed
+P.M95433	blocked	0	0	0	0	an import failed
+P.M95453	blocked	0	0	0	0	an import failed
+P.M95458	ok	5.3	0	0	0	
+P.M95491	blocked	0	0	0	0	an import failed
+P.M95519	ok	4.7	0	0	0	
+P.M95527	blocked	0	0	0	0	an import failed
+P.M95535	blocked	0	0	0	0	an import failed
+P.M95557	ok	4.1	0	0	0	
+P.M95573	blocked	0	0	0	0	an import failed
+P.M95647	ok	4.9	0	0	0	
+P.M95674	blocked	0	0	0	0	an import failed
+P.M95702	ok	3.9	0	0	0	
+P.M95714	blocked	0	0	0	0	an import failed
+P.M95757	ok	5.2	0	0	0	
+P.M95866	blocked	0	0	0	0	an import failed
+P.M95927	ok	4.4	0	0	0	
+P.M95957	ok	4.9	0	0	0	
+P.M96034	blocked	0	0	0	0	an import failed
+P.M96105	ok	4.8	0	0	0	
+P.M96151	ok	5.1	0	0	0	
+P.M96164	ok	6.7	0	0	0	
+P.M96181	blocked	0	0	0	0	an import failed
+P.M96256	ok	6.6	0	0	0	
+P.M96269	ok	4.8	0	0	0	
+P.M96319	ok	4.4	0	0	0	
+P.M96492	ok	4.8	0	0	0	
+P.M96521	blocked	0	0	0	0	an import failed
+P.M96634	ok	4.5	0	0	0	
+P.M96652	blocked	0	0	0	0	an import failed
+P.M96664	ok	5.0	0	0	0	
+P.M96674	blocked	0	0	0	0	an import failed
+P.M96691	ok	5.6	0	0	0	
+P.M96696	ok	6.0	0	0	0	
+P.M96762	blocked	0	0	0	0	an import failed
+P.M96772	ok	5.6	0	0	0	
+P.M96788	ok	5.8	0	0	0	
+P.M96790	ok	5.4	0	0	0	
+P.M96835	ok	3.9	0	0	0	
+P.M96839	ok	4.6	0	0	0	
+P.M96896	ok	4.4	0	0	0	
+P.M96899	blocked	0	0	0	0	an import failed
+P.M96901	blocked	0	0	0	0	an import failed
+P.M96915	ok	4.6	0	0	0	
+P.M96917	ok	7.0	0	0	0	
+P.M96923	blocked	0	0	0	0	an import failed
+P.M96956	ok	4.1	0	0	0	
+P.M97024	blocked	0	0	0	0	an import failed
+P.M97037	ok	4.3	0	0	0	
+P.M97063	ok	4.3	0	0	0	
+P.M97101	blocked	0	0	0	0	an import failed
+P.M97127	blocked	0	0	0	0	an import failed
+P.M97183	blocked	0	0	0	0	an import failed
+P.M97308	ok	5.8	0	0	0	
+P.M97326	ok	5.5	0	0	0	
+P.M97351	blocked	0	0	0	0	an import failed
+P.M97536	ok	5.8	0	0	0	
+P.M97588	ok	4.5	0	0	0	
+P.M97878	blocked	0	0	0	0	an import failed
+P.M97898	ok	4.4	0	0	0	
+P.M97899	blocked	0	0	0	0	an import failed
+P.M97905	ok	6.1	0	0	0	
+P.M97954	blocked	0	0	0	0	an import failed
+P.M97999	ok	5.7	0	0	0	
+P.M98009	blocked	0	0	0	0	an import failed
+P.M98024	ok	4.2	0	0	0	
+P.M98070	ok	3.6	0	0	0	
+P.M98116	blocked	0	0	0	0	an import failed
+P.M98153	ok	4.3	0	0	0	
+P.M98224	blocked	0	0	0	0	an import failed
+P.M98293	ok	5.5	0	0	0	
+P.M98400	blocked	0	0	0	0	an import failed
+P.M98439	ok	5.0	0	0	0	
+P.M98521	blocked	0	0	0	0	an import failed
+P.M98531	ok	4.9	0	0	0	
+P.M98555	blocked	0	0	0	0	an import failed
+P.M98568	blocked	0	0	0	0	an import failed
+P.M98575	blocked	0	0	0	0	an import failed
+P.M98607	ok	6.9	0	1	0	
+P.M98678	ok	5.3	0	0	0	
+P.M98738	blocked	0	0	0	0	an import failed
+P.M98778	blocked	0	0	0	0	an import failed
+P.M98790	ok	5.3	0	0	0	
+P.M98834	ok	5.0	0	0	0	
+P.M98863	ok	5.6	0	0	0	
+P.M98904	blocked	0	0	0	0	an import failed
+P.M98918	ok	5.7	0	0	0	
+P.M98928	blocked	0	0	0	0	an import failed
+P.M98938	blocked	0	0	0	0	an import failed
+P.M98951	blocked	0	0	0	0	an import failed
+P.M99009	blocked	0	0	0	0	an import failed
+P.M99043	ok	5.7	0	0	0	
+P.M99057	blocked	0	0	0	0	an import failed
+P.M99090	blocked	0	0	0	0	an import failed
+P.M99147	ok	3.8	0	0	0	
+P.M99299	ok	4.3	0	0	0	
+P.M99325	blocked	0	0	0	0	an import failed
+P.M99356	ok	3.9	0	0	0	
+P.M99404	ok	4.7	0	0	0	
+P.M99419	blocked	0	0	0	0	an import failed
+P.M99433	blocked	0	0	0	0	an import failed
+P.M99453	ok	4.1	0	0	0	
+P.M99455	ok	6.5	0	0	0	
+P.M99512	blocked	0	0	0	0	an import failed
+P.M99573	ok	7.5	0	0	0	
+P.M99580	ok	5.6	0	0	0	
+P.M99666	ok	6.9	0	0	0	
+P.M99724	blocked	0	0	0	0	an import failed
+P.M99878	ok	5.3	0	0	0	
+P.M99968	blocked	0	0	0	0	an import failed
+P.M99996	blocked	0	0	0	0	an import failed
+Q.M01956	ok	1.3	0	0	0	
+Q.M04127	ok	1.0	0	0	0	
+Q.M04138	ok	2.2	0	0	0	
+Q.M04940	ok	6.1	0	2	0	
+Q.M05996	ok	2.3	0	0	0	
+Q.M07981	ok	8.5	0	0	0	
+Q.M09019	ok	3.8	0	1	0	
+Q.M10576	ok	2.0	0	0	0	
+Q.M11001	ok	4.1	0	0	0	
+Q.M11302	ok	3.2	0	1	0	
+Q.M11462	ok	1.6	0	0	0	
+Q.M15210	ok	6.2	0	3	0	
+Q.M15507	ok	3.1	0	0	0	
+Q.M15940	ok	1.7	0	0	0	
+Q.M17382	ok	1.1	0	1	0	
+Q.M18194	ok	6.0	0	13	0	
+Q.M19235	ok	2.8	0	0	0	
+Q.M19258	ok	4.5	0	2	0	
+Q.M28248	ok	6.8	0	6	0	
+Q.M28478	ok	6.5	0	0	0	
+Q.M28486	ok	6.7	0	6	0	
+Q.M29380	ok	2.5	0	0	0	
+Q.M31110	ok	7.5	0	3	0	
+Q.M32042	ok	5.1	0	0	0	
+Q.M36501	ok	6.5	0	0	0	
+Q.M38002	ok	9.6	0	3	0	
+Q.M38184	ok	1.4	0	0	0	
+Q.M38425	ok	3.6	0	1	0	
+Q.M43683	ok	7.5	0	9	0	
+Q.M46942	ok	1.5	0	0	0	
+Q.M49307	ok	3.8	0	3	0	
+Q.M49862	ok	5.0	0	4	0	
+Q.M50374	ok	1.5	0	0	0	
+Q.M51274	ok	2.4	0	0	0	
+Q.M54146	ok	5.2	0	1	0	
+Q.M54411	ok	4.8	0	17	0	
+Q.M56457	ok	9.3	0	24	0	
+Q.M56470	ok	10.4	0	2	0	
+Q.M57844	ok	8.4	0	0	0	
+Q.M58372	ok	2.4	0	0	0	
+Q.M59716	ok	3.4	0	0	0	
+Q.M62093	ok	4.3	0	1	0	
+Q.M63624	ok	8.1	0	2	0	
+Q.M63675	ok	7.7	0	1	0	
+Q.M63779	ok	5.2	0	1	0	
+Q.M64183	ok	4.0	0	0	0	
+Q.M65999	ok	8.2	0	1	0	
+Q.M67946	ok	1.8	0	0	0	
+Q.M72748	ok	2.2	0	0	0	
+Q.M76212	ok	12.9	0	1	0	
+Q.M77866	ok	5.0	0	0	0	
+Q.M79276	ok	1.6	0	0	0	
+Q.M82482	ok	1.3	0	0	0	
+Q.M84779	ok	1.9	0	2	0	
+Q.M85062	ok	6.2	0	1	0	
+Q.M87013	ok	4.3	0	2	0	
+Q.M90070	ok	5.3	0	0	0	
+Q.M92097	ok	3.7	0	0	0	
+Q.M94296	ok	3.3	0	0	0	
+Q.M96161	ok	28.9	0	7	0	
+Q.M96863	ok	2.4	0	2	0	
+Q.M97701	ok	5.0	0	2	0	
+Statements.AbcInequalityRationals	ok	4.2	0	0	0	
+Statements.AbcInequalityRationalsProved	blocked	0	0	0	0	an import failed
