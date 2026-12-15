@@ -1,0 +1,8 @@
+meta-code definitions in the distinct files, by keyword: {'macro': 42, 'syntax': 2, 'macro_rules': 2}
+by keyword and syntax category: {('macro', 'tactic'): 42, ('syntax', '?'): 2, ('macro_rules', '?'): 2}
+  e.g. macro | macro "w606267" : tactic => `(tactic| repeat' with_reducible first
+  e.g. macro | macro "w864160" : tactic => `(tactic| repeat' with_reducible first
+  e.g. syntax | syntax "pb" : tactic
+  e.g. syntax | syntax "w011662" : tactic
+  e.g. macro_rules | macro_rules | `(tactic| pb) => `(tactic| first
+  e.g. macro_rules | macro_rules | `(tactic| w011662) => `(tactic| first

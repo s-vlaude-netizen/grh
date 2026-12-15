@@ -1,0 +1,21 @@
+distinct files: 39600, lines: 6004532
+sorry                                    files      0  occurrences        0
+axiom                                    files      0  occurrences        0
+native_decide / ofReduceBool             files      0  occurrences        0
+unsafe / implemented_by / extern         files      0  occurrences        0
+opaque                                   files      0  occurrences        0
+#eval / run_cmd / run_elab / run_meta    files      0  occurrences        0
+initialize / builtin_initialize          files      0  occurrences        0
+elab / macro / syntax / macro_rules      files     30  occurrences       46
+      e.g. P/M17606.lean:64: macro "w606267" : tactic => `(tactic| repeat' with_reducible first
+      e.g. P/M18624.lean:96: macro "w393568 " h:ident : tactic => `(tactic|
+      e.g. P/M20205.lean:46: macro "w516837 " h:ident : tactic => `(tactic| (cases Choice.w857491 $h; cases Choice.w993781 $h))
+notation / infix                         files    117  occurrences      190
+IO / Lean.Elab / Lean.Meta use           files      0  occurrences        0
+set_option (any)                         files   9209  occurrences    12902
+attribute [local/simp] ...               files   1391  occurrences     1571
+doc comment /--                          files      0  occurrences        0
+module doc /-!                           files      0  occurrences        0
+block comment /-                         files      0  occurrences        0
+line comment --                          files      0  occurrences        0
+

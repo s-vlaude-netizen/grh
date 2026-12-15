@@ -1,0 +1,4 @@
+# atom	name	scope	confidence and evidence
+v921748	Place	P.M22562,P.M84431	read: def v921748 := {v : Valuation F ℤᵐ⁰ // surjective ∧ trivial on k} (P.M84431)
+v121985	ord	P.M22562,P.M84431	read: def v921748.v121985 (P) (f) : ℤ := -WithZero.log (P.1 f)
+w143389	derivative_minpoly_mul_mem_adjoin_of_ord_nonneg	P.M22562,P.M91713	read: g′(y)·f ∈ k[x,y] when y and f have no pole where x has none

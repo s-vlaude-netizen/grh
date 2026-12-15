@@ -57,3 +57,4 @@ The source is the session transcript; the wording is paraphrased unless quoted.
 | 2026-12-09 | Retry runs killed by container restarts during American daytime. |
 | 2026-12-09 | Token budgeting: let work run on hardware while idle, wake up after each 5-hour reset (from 11:02), and fall back to Monday when the weekly limit is near. |
 | 2026-12-09 | Permission to open the challenge pull request directly once a candidate is verified. |
+| 2026-12-15 | Asked for functional names for the numbered (`w…`) identifiers of the published Alpöge–Anonymous–Claude Lean sources, supplied the MIT source link and, when the post could not be fetched, a screenshot of the claim; asked for a short public comment that sticks to what can be shown. (`analysis/alpoge-source/`) |

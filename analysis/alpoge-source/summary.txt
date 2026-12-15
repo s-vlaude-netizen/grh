@@ -1,0 +1,7 @@
+files read: 100481 | unique contents: 39600 | lines (unique): 6004532 | chars (unique): 315497891
+distinct atoms: 282309 | w: 278066 | v: 4243 | occurrences: 6446202
+declarations (not namespace): 402380 | with a numbered last component: 387293 (96.3%)
+declaration kinds: {'def': 79724, 'lemma': 30476, 'abbrev': 4019, 'theorem': 282345, 'structure': 4606, 'class': 120, 'instance': 986, 'inductive': 104}
+share of all occurrences covered by the top K atoms: {10: '4.5%', 100: '14.9%', 1000: '39.1%', 10000: '68.5%', 100000: '91.6%'}
+atoms needed for 50% / 80% of occurrences: 2269 / 29016
+rosetta pairs: 434
