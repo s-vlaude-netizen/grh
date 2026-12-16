@@ -504,7 +504,7 @@ P.M20796	blocked	0	0	0	0	an import failed
 P.M20904	ok	4.8	0	0	0	
 P.M20905	ok	5.5	0	0	0	
 P.M20991	ok	5.1	0	0	0	
-P.M21004	FAIL	129.5	1	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M21004.lean:34:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been
+P.M21004	FAIL	129.5	1	0	0	SCRATCH/full/abc_orig/src/P/M21004.lean:34:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been
 P.M21092	blocked	0	0	0	0	an import failed
 P.M21141	ok	4.8	0	0	0	
 P.M21147	blocked	0	0	0	0	an import failed
@@ -1675,7 +1675,7 @@ P.M68397	blocked	0	0	0	0	an import failed
 P.M68411	ok	5.3	0	0	0	
 P.M68437	blocked	0	0	0	0	an import failed
 P.M68443	ok	5.0	0	0	0	
-P.M68527	FAIL	5.2	1	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M68527.lean:53:2: error: Type mismatch: After simplification, term
+P.M68527	FAIL	5.2	1	0	0	SCRATCH/full/abc_orig/src/P/M68527.lean:53:2: error: Type mismatch: After simplification, term
 P.M68587	blocked	0	0	0	0	an import failed
 P.M68708	ok	5.1	0	0	0	
 P.M68730	blocked	0	0	0	0	an import failed
@@ -2155,7 +2155,7 @@ P.M87664	blocked	0	0	0	0	an import failed
 P.M87672	blocked	0	0	0	0	an import failed
 P.M87689	ok	4.1	0	0	0	
 P.M87716	blocked	0	0	0	0	an import failed
-P.M87757	FAIL	21.9	2	0	0	/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad/full/abc_orig/src/P/M87757.lean:80:29: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+P.M87757	FAIL	21.9	2	0	0	SCRATCH/full/abc_orig/src/P/M87757.lean:80:29: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
 P.M87778	blocked	0	0	0	0	an import failed
 P.M87874	ok	5.3	0	0	0	
 P.M87908	ok	4.6	0	0	0	
