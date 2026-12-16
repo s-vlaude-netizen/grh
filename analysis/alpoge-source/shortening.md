@@ -1,8 +1,9 @@
 # Shortening the Alpöge–Anonymous–Claude sources: what the numbers say
 
-Text level only: **nothing was compiled**. Sources: the 14 MIT tarballs (SHA-256 checked), unpacked outside the repositories and not
-redistributed here. Tools (math repo, `riemann-lean/compact-tools/`): `alpoge_shorten.py`, `alpoge_dead.py`, `alpoge_clones.py`,
-`alpoge_closure.py`, `alpoge_mirrorcheck.py`, `alpoge_build.sh` (written, not run: see section 7). Raw outputs are in this folder.
+Sections 1 to 6 and 8 are text-level measurements; section 7 is a compile test of one import closure, original and with short names.
+Sources: the 14 MIT tarballs (SHA-256 checked), unpacked outside the repositories and not redistributed here. Tools (math repo,
+`riemann-lean/compact-tools/`): `alpoge_shorten.py`, `alpoge_dead.py`, `alpoge_clones.py`, `alpoge_closure.py`, `alpoge_mirrorcheck.py`,
+`alpoge_subset_run.py` (compile driver), `alpoge_diffviews.py` (compare two compile passes), `EnvComponents.lean`. Raw outputs are in this folder and in `compile/`.
 
 ## 1. Size
 
@@ -23,12 +24,14 @@ renamed with their parent: `to<id>` (19,597), `?<id>` (51), `'<id>` (49), `<id>_
 | Scheme | Saves | Share of characters | Share of non-whitespace |
 |---|---:|---:|---:|
 | `w0`, `w1`, ... by decimal rank (keeps "numbers") | 14,155,707 | 4.5 % | 6.0 % |
-| ASCII letters and digits, at least 2 characters, avoiding the 6,046 short tokens of the corpus | 29,083,583 | 9.2 % | 12.4 % |
+| ASCII letters and digits, at least 2 characters, avoiding every token that could clash (final map `shorten5`, see below) | 29,075,716 | 9.2 % | 12.4 % |
 | hard cap, every id one character | 38,797,056 | 12.3 % | |
 
-With the ASCII scheme 52 % of the occurrences get 2 characters, 45 % get 3, 2 % get 4. The estimate ignores Lean's and Mathlib's own tokens
-(a name that equals a notation token is not an identifier any more), so a real renaming needs the token table of the pinned Mathlib and a
-compile. It changes no content: it is shortening in the sense of the line-score entries, not a shorter proof.
+With the ASCII scheme 52 % of the occurrences get 2 characters, 46 % get 3, 2 % get 4. The names a renaming must avoid: Lean keywords, all 42,400 tokens of at most
+6 characters that occur in the corpus, 1,093 identifier-like syntax tokens read from Mathlib's and core's sources (`lean_tokens_excluded.txt`), and the 9,409 components of at most
+6 characters of Mathlib's declaration names (`env_components_le6.txt`, from `EnvComponents.lean`): 10,190 extra tokens in all (`shorten_summary_v5.txt`; the map is
+`compile/shorten5_idmap.tsv.gz`). The last group was found by a compile, not by reading: see section 7. Renaming changes no content: it is shortening in the sense of
+the line-score entries, not a shorter proof. Section 7 measures the saving on one closure that was really compiled.
 
 ## 3. Dead modules: almost none
 
@@ -67,15 +70,54 @@ compact GRH edition has 793 modules and 76 k lines.
   there are no docstrings. That is a renaming of the project's global declarations and a removal of comments. It makes the code hard to read, which is a fair
   complaint. Why it was done (hiding, shrinking, anonymising) is not visible in any file.
 
-## 7. Why this was not compiled here
+## 7. Compile test: the closure of `Statements.AbcInequalityRationalsProved` (project-11), original and with short names
 
-The smallest closure has 2,511 modules. On the GRH tree (Lean 4.35, 795 modules) the build output is 7.6 GB: 2.6 GB `.olean` (3.3 MB per module) and
-5.1 GB `.setup.json` (6.4 MB per module, each lists the module's whole import closure). Extrapolated to 2,511 modules that is on the order of 20 GB,
-plus about 7 GB for the pinned Mathlib packages (`rev d13f23b7`, Lean v4.34.1), against 12 GB free on this machine. The extrapolation is not
-measured on these sources. `alpoge_build.sh` (copy, sandbox, memory fence, disk guard, resumable) is untested and meant for a machine with at least 40 GB free.
+An earlier version of this file said the closure could not be built here (an extrapolated 20 GB of Lake output). It can: plain `lean` without Lake writes about
+0.9 MB per module (`.olean` and `.ilean`). Only `lean` ran on the sources (no lakefile, no `#eval`, `run_cmd`, `initialize`, `unsafe`: `hygiene.txt`), module by module in import order
+(`alpoge_subset_run.py`, 3 jobs, about 80 to 100 minutes per full pass). Toolchain Lean v4.35.0 with Mathlib `56a00585`, which is **newer than the authors' pin** (Lean v4.34.1, Mathlib `d13f23b7`).
+
+**Result with the original names.** All 2,511 modules (324,575 lines) compile: 0 errors, 0 `sorry`, 431 warnings. An incremental and a from-scratch pass agree on every module
+(`compile/abc_orig_incremental_summary.tsv`, `compile/abc_orig_clean_summary.tsv`). Lean's own kernel checked every declaration while compiling; no second kernel was run on this closure.
+`#print axioms` on the three constants that tie the statement to the proof (`w072955.w765667 : AbcInequalityRationals.Statement`, `w072955.w685450`, `w072955.w118672`) lists
+only `propext`, `Classical.choice`, `Quot.sound` (`compile/abc_axioms_incremental.txt`). The statement, in the authors' words, is
+`AbcInequality : ∀ n, NaturalInequalityAt (1/(n+1)) (tower 3 (12*n+90))`; I did not audit whether it formalises the abc conjecture faithfully, and this test says nothing about the other 14 projects.
+
+**The text does not compile unmodified on this Mathlib.** `compile/drift_patches.tsv` has 14 exact text replacements in 11 modules; the driver applies them before any renaming:
+API changes (`MemLp.indicator` now needs a null-measurable set: M66885, M65247; `PadicInt` subring membership: M05734; one `omega` step: M68527; `PMF` uniform measure → `Measure.uniformOfFinset`: M27058),
+instance-resolution and elaboration order (M21004, M87757: the decidability instance for a finite `∀` is passed explicitly; M76029: two restructured steps), set literals continued on a line
+left of the opening brace that no longer parse (M06764, M51803; `alpoge_fixbraces.py`), and one whitespace patch (M48633, see below). Three modules also need larger resource limits
+(`maxHeartbeats` 1,600,000, `synthInstance.maxHeartbeats` 200,000; limits cannot make a wrong proof pass). The aggregator `P.M95433` imports about 2,393 project modules on top of
+Mathlib and needs the Linux limit `vm.max_map_count` raised from 65,530 to 1,048,576 (root; `compile/MAP_COUNT_NOTE.md`), otherwise `INTERNAL PANIC: out of memory`.
+What I can say is therefore: the closure compiles with these patches on this Mathlib. I cannot say anything about the authors' pin, and I do not claim an independent confirmation of the proof.
+
+**The same closure with short names.** Every numbered id (441,331 occurrences in these modules) replaced by its name from the `shorten5` map: all 2,511 modules compile, 0 errors, 431 warnings;
+module by module the status, the error count, the warning count and the `sorry` count equal the original's (`compile/diffviews_orig_vs_short.txt`: "passes agree on every module"), and the three
+constants above (now `Wg6.bi7`, `Wg6.dmJ`, `Wg6.Dp`) depend on the same three axioms (`compile/abc_axioms_short.txt`). Measured on the compiled trees:
+
+| | original | short names | saved |
+|---|---:|---:|---:|
+| characters | 17,117,383 | 15,120,124 | 1,997,259 (11.67 %) |
+| non-whitespace characters | 12,866,092 | 10,868,833 | 1,997,259 (15.52 %) |
+| lines | 324,575 | 324,575 | 0 |
+
+(The saving is higher than the corpus-wide 9.2 % because this closure has more ids per character.) The summed per-module times of the two passes differ (17,292 s against 13,783 s), but the passes ran under different machine
+load, so I draw no speed conclusion. Two things went wrong on the way; both are why a renamed tree must be compiled before anyone relies on it:
+
+1. **Name clashes.** In the first attempt P.M01694 failed with `Ambiguous term btw`: the renamed declaration `ba.btw` and Mathlib's root alias `Btw.btw` (from `export Btw (btw)`) both matched after `open ba`.
+   Name resolution adds namespace and alias candidates, so a short name equal to *any component* of an existing declaration name can become ambiguous. 295 of the first map's names collided that way
+   (`fz`, `ls`, `ns`, `so`, `xn`, `CG`, `EQ`, ...); 793 modules were blocked behind the failure (`compile/abc_short_attempt1_summary.tsv`, `compile/abc_short_attempt1_M01694_error.log`). The final map avoids all 9,409 components
+   of at most 6 characters of Mathlib's declaration names. This list is only valid for the Mathlib it was read from.
+2. **Layout.** Lean's parser is column-sensitive, and shorter names move everything to their right on the line. In P.M48633 an argument `(p := p)` stood on the line after `using`, 1 column to the right of the start of the
+   tactic block (23 against 22), behind a padded 7-character name. With a 3-character name it stood left of that column, the parser no longer took it as an argument of the helper theorem but of the enclosing
+   `fun`, and the error read "Invalid argument name `p` for function" (`compile/abc_short_attempt2_M48633_error.log`). Four more spaces fix it and change nothing in the original (the five modules affected, M48633 and the four that import it, were rebuilt in both views with the final patch file; the other 2,506 results stand).
+   The other 2,510 modules showed no such case, but nothing guarantees it for the rest of the corpus.
+
+Reproduce (paths are placeholders; `run.sh` is a clean-environment wrapper around the `lean` binary, `leanpath.txt` the Mathlib library path of a built project):
+`python3 -I alpoge_subset_run.py --runner run.sh --lean $TC/bin/lean --leanpath-file leanpath.txt --proj project-11 --roots ex10,ex11 --out OUT --jobs 3 --lean-opt=-DmaxHeartbeats=1600000 --lean-opt=-DsynthInstance.maxHeartbeats=200000 --patches compile/drift_patches.tsv [--map idmap.tsv] Statements.AbcInequalityRationalsProved`
+(`--map` selects the short view; `*.example` scripts in `compile/` show the memory fence and the raised map count). Compare two passes with `alpoge_diffviews.py A_OUT B_OUT`.
 
 ## 8. What this says about shortening
 
-The mechanical levers are the renaming (9 to 12 % of the characters, content unchanged), copies inside projects (at most 1.3 %) and dead modules (0.1 %).
-None of them touches the mathematics, and none can be claimed without a compile. A proof that is really shorter has to come from the arguments
+The mechanical levers are the renaming (9 to 12 % of the characters, 11.7 % measured on one compiled closure, content unchanged), copies inside projects (at most 1.3 %) and dead modules (0.1 %).
+Only the renaming has been compiled (section 7). None of them touches the mathematics. A proof that is really shorter has to come from the arguments
 themselves, for example the master theorem of the abc proof (README section 8).

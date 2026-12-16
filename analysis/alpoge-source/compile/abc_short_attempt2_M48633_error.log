@@ -1,0 +1,15 @@
+# Second attempt with the short-name view (map shorten5): 2,506 modules ok, 1 FAIL, 4 blocked behind it.
+# The failing module P.M48633 (SCRATCH = the scratch directory of the run), error text as printed by lean:
+SCRATCH/abc_short_clean2/src/P/M48633.lean:33:68: error(lean.unknownIdentifier): Unknown identifier `l`
+SCRATCH/abc_short_clean2/src/P/M48633.lean:33:19: error: Invalid argument name `p` for function
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `l`: p̵l̲
+  • `j`: p̵j̲
+  • `hj`: p̵h̲j̲
+# (two more errors "unsolved goals" at 32:19 and 29:83, consequences of the first)
+# Cause: the original line is `w633747          (p := p) (fun j : ℕ => ...) hu l hj) v.1.1 v.1.2`, an argument written on the line after
+# `(fun l j hj => by simpa only [zero_add] using`. Inside that tactic block an argument must start to the right of the column of `simpa` (22).
+# Original: `(p := p)` starts in column 23, so it is an argument of the helper theorem. With the 4-character name `WbM` instead of the 7-character
+# `w633747` it started in column 19, so it was no longer an argument of `WbM` but a named argument of the enclosing `fun l j hj => ...`
+# (hence the hint about the parameter names l, j, hj). Fix: four more spaces after the name (last line of drift_patches.tsv).

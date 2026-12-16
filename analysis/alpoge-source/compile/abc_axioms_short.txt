@@ -1,0 +1,7 @@
+# short-name view of the closure of Statements.AbcInequalityRationalsProved, built with shorten5/idmap.tsv
+# (Wg6 = w072955, bi7 = w765667, dmJ = w685450, Dp = w118672 in the original view)
+# tool: lean 4.35.0, Mathlib 56a00585; imports Statements.AbcInequalityRationalsProved
+'Wg6.bi7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wg6.dmJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wg6.Dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wg6.bi7 : AbcInequalityRationals.Statement

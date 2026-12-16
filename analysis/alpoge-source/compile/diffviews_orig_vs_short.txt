@@ -1,0 +1,8 @@
+modules: orig 2511, short 2511, common 2511
+same status   2511 of 2511
+same errors   2511 of 2511
+same warnings 2511 of 2511
+same sorry    2511 of 2511
+orig: 2511 ok, 0 errors, 431 warnings, 0 sorry, summed time 17292 s (288.2 min)
+short: 2511 ok, 0 errors, 431 warnings, 0 sorry, summed time 13783 s (229.7 min)
+RESULT: passes agree on every module
