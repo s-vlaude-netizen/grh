@@ -134,3 +134,12 @@ The complete six-kernel run accepted the v1 export (`final_result.txt`: "COMPLET
 Measured instead of built: see `analysis/fast_edition_levers.md` (skipping the build's kernel check -14 %, `simp only` -6 to -9 % with +50 % text, merging files -7 % CPU and no wall-time gain, linters and profiler nothing).
 No separate tree; `editions/readable/lakefile.fast.toml` is the quick-build file. `compact-tools/profile_summary.py` was corrected (it counted `Replayed` blocks twice: import share 13 %, not 24.5 %).
 Next: structural simplification (task 70: shared lemmas, a proof spine for the readable edition), more functional names for the open eponym families (a v2 needs its own six-kernel run), a look at new entries of the challenge.
+
+## Alpöge–Anonymous–Claude sources (2026-12-15 to 2026-12-16): where it is and how to regenerate
+
+Separate from the GRH work. Everything is in `analysis/alpoge-source/` (README.md = overview, shortening.md = measurements, sections 7 and 9 = compile tests) and in `math/riemann-lean/compact-tools/alpoge_*.py`, `AlpogeCones.lean`.
+The sources are the 14 MIT tarballs (not stored here; unpack each into its own empty folder). The compiled derived trees are not stored either (about 1.5 GB of `.olean` per view, derived text of third-party sources);
+they are regenerated: `compile/drift_patches.tsv` (14 patches) + `alpoge_subset_run.py` for the original, `compile/prune/` (cone, keep list, removal list, scripts as `*.example`) + `alpoge_prune.py` for the pruned tree,
+`compile/shorten5_idmap.tsv.gz` as `--map` for the short names. State on 2026-12-16 09:30 UTC: closure of `Statements.AbcInequalityRationalsProved` compiled in four views (original, short names, pruned, pruned + short names), all modules ok, same axioms;
+pruned + short names: 2,372 modules, -19.74 % characters, -23.24 % non-whitespace. Levers measured and closed: exact copies inside the pruned closure (0.2 %), unreached declarations of the GRH record tree (0.2 %, needed by the source).
+Open: readable view with the recovered names (367 certain names cover 1.3 % of the occurrences in the pruned closure), the other 55 `*Proved` closures. Machine needs `vm.max_map_count` 1048576 (root) for the aggregator module.
