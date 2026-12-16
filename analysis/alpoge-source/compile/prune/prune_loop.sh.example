@@ -1,0 +1,18 @@
+#!/bin/bash
+# usage: prune_loop.sh PASSNAME [MAXITER] - prune, invalidate, compile, restore what the compiler asks for, repeat (resumable; keep files persist)
+S=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad
+PR=$S/full/prune; PASS=$1; MAXIT=${2:-12}; CT=/home/user/math/riemann-lean/compact-tools
+ROOT=$PR/root1; OUT=$PR/$PASS; LOG=$PR/loop_$PASS.log
+for it in $(seq 1 $MAXIT); do
+  cd /tmp
+  python3 -I $CT/alpoge_prune.py $S/full/cones/cones_orig.tsv $S/full/abc_orig_clean/src $ROOT --proj project-11 --lakefile $S/alpoge/ex10/Arithmetic/project-11/lakefile.toml --keep $PR/keep.txt --keep-modules $PR/keep_modules.txt > $PR/prune_$PASS.last 2>&1
+  echo "== iteration $it $(date -u +%T): $(tail -n 2 $PR/prune_$PASS.last | tr '\n' ' ' | cut -c1-300)" >> $LOG
+  [ -d $OUT/logs ] && python3 -I $CT/alpoge_invalidate.py $OUT $ROOT/Arithmetic/project-11/src >> $LOG 2>&1
+  $PR/run_pass.sh $PASS $ROOT
+  tail -n 1 $OUT/run.log >> $LOG; grep '^done' $OUT/run.log | tail -n 1 >> $LOG
+  cp $OUT/summary.tsv $PR/summary_${PASS}_it$it.tsv 2>/dev/null
+  python3 -I $CT/alpoge_prune_fix.py $OUT $S/full/cones/cones_orig.tsv $S/full/abc_orig_clean/src $ROOT/dropped_modules.txt $PR/keep.txt $PR/keep_modules.txt >> $LOG 2>&1
+  rc=$?
+  if [ $rc = 0 ]; then echo "== loop ends: nothing to restore (iteration $it) $(date -u +%T)" >> $LOG; break; fi
+done
+echo "== loop done $(date -u +%T)" >> $LOG

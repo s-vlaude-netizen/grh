@@ -1,9 +1,9 @@
 # Shortening the Alpöge–Anonymous–Claude sources: what the numbers say
 
-Sections 1 to 6 and 8 are text-level measurements; section 7 is a compile test of one import closure, original and with short names.
+Sections 1 to 6 and 8 are text-level measurements; sections 7 and 9 are compile tests of one import closure: original and short names (7), and with the declarations the statement does not reach removed (9).
 Sources: the 14 MIT tarballs (SHA-256 checked), unpacked outside the repositories and not redistributed here. Tools (math repo,
 `riemann-lean/compact-tools/`): `alpoge_shorten.py`, `alpoge_dead.py`, `alpoge_clones.py`, `alpoge_closure.py`, `alpoge_mirrorcheck.py`,
-`alpoge_subset_run.py` (compile driver), `alpoge_diffviews.py` (compare two compile passes), `EnvComponents.lean`. Raw outputs are in this folder and in `compile/`.
+`alpoge_subset_run.py` (compile driver), `alpoge_diffviews.py` (compare two compile passes), `EnvComponents.lean`, `AlpogeCones.lean` (declaration cone), `alpoge_cones_report.py`, `alpoge_prune.py`, `alpoge_prune_fix.py`, `alpoge_invalidate.py` (section 9). Raw outputs are in this folder and in `compile/`.
 
 ## 1. Size
 
@@ -118,6 +118,63 @@ Reproduce (paths are placeholders; `run.sh` is a clean-environment wrapper aroun
 
 ## 8. What this says about shortening
 
-The mechanical levers are the renaming (9 to 12 % of the characters, 11.7 % measured on one compiled closure, content unchanged), copies inside projects (at most 1.3 %) and dead modules (0.1 %).
-Only the renaming has been compiled (section 7). None of them touches the mathematics. A proof that is really shorter has to come from the arguments
-themselves, for example the master theorem of the abc proof (README section 8).
+The mechanical levers are the renaming (9 to 12 % of the characters, 11.7 % measured on one compiled closure, content unchanged), declarations the statement does not reach
+(13.2 % of the characters of that closure are in unreached declarations, 9.2 % removed and compiled, section 9), copies inside projects (at most 1.3 %, not tried) and dead modules (0.1 %).
+Renaming and removal together: 19.7 % of the characters and 23.2 % of the non-whitespace characters of the closure, compiled in both views (section 9). None of them is a shorter argument:
+a proof that is really shorter has to come from the arguments themselves, for example the master theorem of the abc proof (README section 8).
+
+## 9. Dead declarations: what the abc closure does not reach, removed and compiled (2026-12-16)
+
+**Question.** The three constants that tie the statement to its proof (section 7) have a proof term. Which declarations of the 2,511 modules does that term never mention, directly or through other constants?
+`AlpogeCones.lean` imports the compiled closure, takes those three constants as roots, follows the constants in types and values the way `#print axioms` does, and groups constants into declarations
+(the nearest name prefix that has a source range in the same module). `alpoge_cones_report.py` turns the result into characters (`compile/prune/cones_abc_orig.tsv.gz`):
+
+| | declarations | share of the characters |
+|---|---:|---:|
+| reached by the proof term | 34,282 | 83.0 % |
+| not reached | 4,873 (4,818 ordinary, 55 meta code) | 13.2 % |
+| rest (headers, `open`, `variable`, notation, constants without a range) | | 3.7 % |
+
+Of the 4,818 ordinary unreached declarations 3,326 are theorems, 549 defs, 134 structures, 35 lemmas, 80 abbrevs, 28 instances, 5 classes, 2 inductive types and 659 other kinds. 241 of the 2,511 modules contain only unreached declarations (9.7 % of the characters). **Unreached is not the same as removable**: a `simp` lemma, an instance, an attribute, a notation or a name still written in an
+unused simp argument can matter while elaborating without showing up in any proof term. `alpoge_prune.py` therefore keeps unreached declarations that carry an attribute or are an instance, class, abbrev, macro, syntax or notation (130),
+that another kept declaration refers to (references among unreached declarations are in the cone file), and whose numbered id is still written in the text that remains (619, a conservative text rule that keeps more than needed).
+Everything else goes, together with the `omit ... in` / `open ... in` lines above it, and modules that end up empty are dropped, with their importers' `import` lines replaced by what the dropped module re-exported.
+Then the compiler decides: prune, compile (`alpoge_subset_run.py`), read the errors (`alpoge_prune_fix.py`: unknown name, invalid field of a removed definition, a numbered id in the message), restore the declaration, repeat
+(`alpoge_invalidate.py` deletes only the results of changed modules and their importers; `compile/prune/prune_loop_log.txt`). 44 declarations had to come back (`compile/prune/keep_declarations.txt`; 22 of them in earlier trial loops with older versions of the tool).
+
+**Result.** Compiled closure of `Statements.AbcInequalityRationalsProved`, original names and short names (the section 7 map applied to the pruned text), same toolchain, Mathlib and patches as in section 7:
+
+| | original (section 7) | pruned | pruned + short names |
+|---|---:|---:|---:|
+| modules | 2,511 | 2,372 | 2,372 |
+| lines | 324,575 | 297,318 (-8.40 %) | 297,318 (-8.40 %) |
+| characters | 17,117,383 | 15,546,733 (-9.18 %) | 13,739,062 (-19.74 %) |
+| non-whitespace characters | 12,866,092 | 11,683,654 (-9.19 %) | 9,875,983 (-23.24 %) |
+| compile result | 2,511 ok, 431 warnings | 2,372 ok, 0 errors, 363 warnings, 0 `sorry` | 2,372 ok, 0 errors, 363 warnings, 0 `sorry` |
+
+Removed: 2,315 declarations (2,019 theorems, 288 defs, 8 inductive types; `compile/prune/removed_ranges.tsv`: module, first line, last line, kind, name; the line numbers refer to the patched original text).
+1,006 of them (12,604 lines) are all the declarations of 128 modules, which are dropped as files (`dropped_modules.txt`); 1,309 (10,822 lines) are single declarations cut out of 201 other modules. Eleven more modules
+were imported by nothing any more after that and are not written (`orphan_modules.txt`), which makes 139 modules fewer. The two statement files
+(`Statements/AbcInequalityRationals.lean`, `Statements/AbcInequalityRationalsProved.lean`) are byte-identical to the original. Pruned and pruned + short names agree module by module in status, error, warning and `sorry`
+counts (`compile/prune/diffviews_pruned_vs_short.txt`), and the three constants (`w072955.w765667 : AbcInequalityRationals.Statement`, `w072955.w685450`, `w072955.w118672`; now `Wg6.bi7`, `Wg6.dmJ`, `Wg6.Dp`)
+depend on `propext`, `Classical.choice`, `Quot.sound` only in both (`compile/prune/axioms_pruned.txt`). The tool is deterministic: three different Python hash seeds give the same tree, byte for byte the tree that was compiled.
+
+Three things went wrong on the way:
+
+1. **`import all X` is not a duplicate of `public import X`.** The first versions of the tool dropped the second line when a module had both, and so hid the private declarations of X from the importer. Three modules
+   (P.M22769, P.M30539, P.M95866) failed with "Invalid field ...: the environment does not contain ..."; the fix script could not explain them because the missing name is private (`_private.<Module>.0.` in front), so it now matches
+   private names without that prefix and only in their own module. The cure was in the tool: the line stays when it differs in the `all` flag.
+2. **Order of iteration.** The text rule is a fixpoint that is not monotone (a kept declaration makes other declarations with the same numbered id look alive), so it depended on the order in which Python iterated a set.
+   One run kept 1,741 outer declarations, another 1,807. The loops now run in sorted order. The earlier iterations of the loop (which ran in random order) are why `prune_loop_log.txt` shows kept counts that wander.
+3. **Structure fields and `omit ... in`.** Fields of a structure have their own one-line source ranges inside the structure's range; removing them alone breaks the structure, and a dangling `omit h in` line above a removed
+   theorem gives `end X` errors. Both are now part of the outer declaration.
+
+**Limits.** This is one closure (project-11, the smallest of 56) and compiles with the patches and the newer Mathlib of section 7; I cannot say anything about the authors' pin. Lean's own kernel checked every declaration while
+compiling; I ran no second kernel on this closure, and I did not audit whether the formal statement says what the abc conjecture says. The removal list is exact with respect to the compile, not minimal: the text rule keeps declarations
+that may be removable, and declarations kept for their attributes were not tried one by one. That the files carry declarations the statement does not use says something about the files (lemmas written on the way, for several results of one project),
+nothing about anyone's intent, and says nothing about whether the other 55 closures behave alike.
+
+Reproduce (paths are placeholders; `compile/prune/*.example` are the scripts used, with their paths, memory fence and raised map count):
+1. `lean --tstack=1000000 --run AlpogeCones.lean cones.tsv Statements.AbcInequalityRationalsProved P,Q,Statements` with `LEAN_PATH` = Mathlib and the built original closure (`run_cones.sh.example`; `ulimit -s unlimited`).
+2. `python3 -I alpoge_prune.py cones.tsv SRC OUT_ROOT --proj project-11 --lakefile LAKEFILE.toml --keep compile/prune/keep_declarations.txt --root Statements.AbcInequalityRationalsProved`, where SRC is the patched original text (the `src` folder of the section 7 pass).
+3. `alpoge_subset_run.py --roots OUT_ROOT --proj project-11 [--map idmap.tsv] ... Statements.AbcInequalityRationalsProved` as in section 7 (`run_pass.sh.example`), then `alpoge_diffviews.py`.

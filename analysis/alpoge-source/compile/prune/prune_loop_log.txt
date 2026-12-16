@@ -1,0 +1,55 @@
+== iteration 1 06:08:15: declarations: unreached 4818, outer 4209 (kept 1723, skipped for overlap with a reached range 86); modules dropped 132; import lines rewritten 77 removed 27820 lines, about 1607415 characters of text; tree 17117383 -> 15513524 characters (9.37 %); 2379 modules written 
+== pass pass4 end 2026-12-16T06:51:05Z
+done: 1455 ok, 914 not ok, 0 undecided of 2369
+keep declaration w357961.w080701.v173046.v001901 (P.M40034)
+keep declaration w357961.w560388.w779380.w582013.w106358 (P.M14023)
+keep declaration w357961.w904492.v522024.w894653 (P.M36741)
+keep declaration w357961.w904492.w894653 (P.M17947)
+failures 3; declarations added 4; modules added 0; ways: {'unknown name': 3}
+== iteration 2 06:51:07: declarations: unreached 4818, outer 4209 (kept 1791, skipped for overlap with a reached range 87); modules dropped 129; import lines rewritten 71 removed 27094 lines, about 1560516 characters of text; tree 17117383 -> 15560370 characters (9.10 %); 2382 modules written 
+== pass pass4 end 2026-12-16T06:58:28Z
+done: 1669 ok, 702 not ok, 0 undecided of 2371
+keep declaration w357961.w080701.w280853.w221422 (P.M93192)
+failures 1; declarations added 1; modules added 0; ways: {'unknown name': 1}
+== iteration 3 06:58:30: declarations: unreached 4818, outer 4209 (kept 1796, skipped for overlap with a reached range 83); modules dropped 129; import lines rewritten 71 removed 27093 lines, about 1560440 characters of text; tree 17117383 -> 15560446 characters (9.10 %); 2382 modules written 
+== pass pass4 end 2026-12-16T07:01:58Z
+done: 1760 ok, 611 not ok, 0 undecided of 2371
+keep declaration w357961.w080701.w191077.w326862 (P.M33476)
+failures 1; declarations added 1; modules added 0; ways: {'unknown name': 1}
+== iteration 4 07:02:00: declarations: unreached 4818, outer 4209 (kept 1794, skipped for overlap with a reached range 86); modules dropped 129; import lines rewritten 71 removed 27091 lines, about 1560297 characters of text; tree 17117383 -> 15560589 characters (9.09 %); 2382 modules written 
+== pass pass4 end 2026-12-16T07:12:27Z
+done: 2008 ok, 363 not ok, 0 undecided of 2371
+keep declaration _private.P.M45407.0.w439130.w873140.w968797 (P.M45407)
+keep declaration w357961.v622112.w157387.rk (P.M69642)
+keep declaration w357961.w075803.v921748.v364617 (P.M68977)
+keep declaration w357961.w075803.w225675 (P.M27881)
+keep declaration w357961.w075803.w370565.w194980.w405995 (P.M68977)
+keep declaration w357961.w075803.w407354.w225675 (P.M22940)
+keep declaration w357961.w075803.w407354.w530770 (P.M22940)
+keep declaration w357961.w075803.w593988.w530770 (P.M27881)
+keep declaration w357961.w080701.v645675.v232698.w405995 (P.M13863)
+keep declaration w357961.w080701.w326873.rk (P.M47483)
+keep declaration w357961.w080701.w849039.v364617 (P.M08893)
+keep declaration w357961.w560388.w016332 (P.M57832)
+keep declaration w357961.w560388.w380013.rk (P.M57832)
+keep declaration w357961.w560388.w667447.v364617 (P.M41727)
+keep declaration w357961.w560388.w779380.w478944.v364617 (P.M31764)
+failures 5; declarations added 15; modules added 0; ways: {'unknown name': 2, 'id in message': 2, 'UNEXPLAINED P.M30539': 1}
+== iteration 5 07:12:29: declarations: unreached 4818, outer 4209 (kept 1740, skipped for overlap with a reached range 87); modules dropped 131; import lines rewritten 77 removed 27718 lines, about 1601960 characters of text; tree 17117383 -> 15518947 characters (9.34 %); 2380 modules written 
+== pass pass4 end 2026-12-16T07:23:43Z
+done: 2189 ok, 181 not ok, 0 undecided of 2370
+keep declaration w439130.w286904.w895247.w995281 (P.M84377)
+failures 4; declarations added 1; modules added 0; ways: {'UNEXPLAINED P.M22769': 1, 'UNEXPLAINED P.M30539': 1, 'unknown name': 1, 'UNEXPLAINED P.M95866': 1}
+== iteration 6 07:23:46: declarations: unreached 4818, outer 4209 (kept 1808, skipped for overlap with a reached range 86); modules dropped 128; import lines rewritten 71 removed 26992 lines, about 1555226 characters of text; tree 17117383 -> 15565628 characters (9.07 %); 2383 modules written 
+== pass pass4 end 2026-12-16T07:27:47Z
+done: 2193 ok, 179 not ok, 0 undecided of 2372
+failures 3; declarations added 0; modules added 0; ways: {'UNEXPLAINED P.M22769': 1, 'UNEXPLAINED P.M30539': 1, 'UNEXPLAINED P.M95866': 1}
+== loop ends: nothing to restore (iteration 6) 07:27:47
+== loop done 07:27:47
+== restart after import-all fix 07:29:51
+== iteration 1 07:29:53: declarations: unreached 4818, outer 4209 (kept 1807, skipped for overlap with a reached range 87); modules dropped 128; import lines rewritten 71 removed 26992 lines, about 1555226 characters of text; tree 17117383 -> 15565688 characters (9.07 %); 2383 modules written 
+== pass pass4 end 2026-12-16T07:42:08Z
+done: 2372 ok, 0 not ok, 0 undecided of 2372
+failures 0; declarations added 0; modules added 0; ways: {}
+== loop ends: nothing to restore (iteration 1) 07:42:08
+== loop done 07:42:08

@@ -1,0 +1,13 @@
+#!/bin/bash
+# usage: run_cones.sh VIEW   (VIEW = orig or short; imports the built closure of Statements.AbcInequalityRationalsProved and writes the declaration cone)
+VIEW=$1
+S=/tmp/claude-0/-home-user/d2b279bd-d4f4-5072-be7f-ccaf61d9a5f6/scratchpad
+TC=/home/user/lsernau/.elan/toolchains/leanprover--lean4---v4.35.0
+LIB=$S/full/$( [ "$VIEW" = short ] && echo abc_short_clean2 || echo abc_orig_clean )/lib
+echo 1048576 > /proc/sys/vm/max_map_count
+CG=/sys/fs/cgroup/memory/alpoge; mkdir -p $CG && echo $((11*1024*1024*1024)) > $CG/memory.limit_in_bytes && echo $$ > $CG/cgroup.procs
+ulimit -s unlimited
+cd /tmp
+echo "start $(date -u +%T)" > $S/full/cones/run_$VIEW.log
+/home/user/lsernau/run.sh env LEAN_PATH="$(cat $S/sub/leanpath.txt):$LIB" LEAN_SYSROOT=$TC $TC/bin/lean --tstack=1000000 --run /home/user/math/riemann-lean/compact-tools/AlpogeCones.lean $S/full/cones/cones_${VIEW}.tsv Statements.AbcInequalityRationalsProved P,Q,Statements >> $S/full/cones/run_$VIEW.log 2>&1
+echo "exit $? at $(date -u +%T)" >> $S/full/cones/run_$VIEW.log

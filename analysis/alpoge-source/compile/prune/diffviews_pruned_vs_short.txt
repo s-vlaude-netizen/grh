@@ -1,0 +1,8 @@
+modules: pruned 2372, pruned+short 2372, common 2372
+same status   2372 of 2372
+same errors   2372 of 2372
+same warnings 2372 of 2372
+same sorry    2372 of 2372
+pruned: 2372 ok, 0 errors, 363 warnings, 0 sorry, summed time 14325 s (238.7 min)
+pruned+short: 2372 ok, 0 errors, 363 warnings, 0 sorry, summed time 14605 s (243.4 min)
+RESULT: passes agree on every module

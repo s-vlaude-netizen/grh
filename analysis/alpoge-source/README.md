@@ -1,9 +1,9 @@
 # The numbered names in the Alpöge–Anonymous–Claude Lean sources
 
-Text-level analysis, 2026-12-15, plus one compile test, 2026-12-16 (`shortening.md` section 7): the import closure of the rational abc statement (project-11, 2,511 modules)
+Text-level analysis, 2026-12-15, plus compile tests, 2026-12-16 (`shortening.md` sections 7 and 9): the import closure of the rational abc statement (project-11, 2,511 modules)
 compiles with plain `lean` 4.35.0 on Mathlib `56a00585` after 14 small text patches in 11 modules, with larger resource limits and a raised Linux `vm.max_map_count`; the
 authors' pin is Lean 4.34.1 / Mathlib d13f23b7, which I did not use. The 15 projects have 14.6 million lines (here: 4 cores, 15 GB). I make no claim about the other 14 projects and
-no claim of an independent confirmation of the proofs; the MIT verification page (<https://math.mit.edu/~drew/alpoge-anon-claude/index.html>) reports the checks MIT ran, and I did not reproduce them.
+no claim of an independent confirmation of the proofs. The same closure also compiles with the declarations its statement never reaches removed (2,372 modules, -9.2 % of the characters, section 9), alone and together with the short names (-19.7 % of the characters, -23.2 % non-whitespace). The MIT verification page (<https://math.mit.edu/~drew/alpoge-anon-claude/index.html>) reports the checks MIT ran, and I did not reproduce them.
 Source: the 14 tarballs listed on <https://math.mit.edu/~drew/alpoge-anon-claude/source/index.html>, every SHA-256 checked against
 the published `tarballs.sha256`; unpacked into fresh directories, read as text, nothing executed. The X post that started the
 discussion could not be fetched; I only had a screenshot of a third-party text, so I answer its concrete claims and nothing else.
@@ -100,7 +100,7 @@ Over all 39,600 distinct files: `sorry` 0, `axiom` 0, `native_decide`/`ofReduceB
 
 ## 6. What this does not do, and how to extend it
 
-* Compiled: only the closure of one statement (2,511 of the roughly 40,000 distinct files), with patches (`shortening.md` section 7). No second kernel, no claim that the proofs or the formal statements are correct. Static checks cannot replace the kernel check.
+* Compiled: only the closure of one statement (2,511 of the roughly 40,000 distinct files), with patches (`shortening.md` sections 7 and 9; the pruned variant is a derived text that I do not redistribute, only the removal lists and tools). No second kernel, no claim that the proofs or the formal statements are correct. Static checks cannot replace the kernel check.
 * 99.9 % of the numbers stay unnamed: 282,309 atoms; the 1,000 most used cover 39.1 % of all occurrences (top 100: 14.9 %, top 10,000: 68.5 %;
   2,269 atoms for 50 %, 29,016 for 80 %). `atoms_top3000.tsv` is the work list (best declaration site and header per atom).
 * Naming beyond the certain names needs reading in context: `alpoge_dossier.py --closure PROJECT MODULE ROOT… -- ATOM…` prints the
@@ -161,4 +161,4 @@ explicit approximation statement `E.w969710.w734085`. Scoped names for these are
 Tools in `math/riemann-lean/compact-tools/`: `alpoge_index.py` (index), `alpoge_names.py` (certain names), `alpoge_dossier.py`, `alpoge_rename.py`,
 `alpoge_hygiene.py`. Reproduce: unpack the tarballs into one directory each, then
 `python3 -I alpoge_index.py OUT ROOT…` → `python3 -I alpoge_names.py OUT OUT` (about 25 s on 4 cores).
-- `shortening.md` with `shorten_summary.txt`, `clones_across_files_*.tsv`, `clones_in_project*`, `dead_*`, `closures.tsv`: size, redundancy, closure sizes per statement, the mirror check, and the compile test of one closure (original and short names) with its patches, summaries and the two failure classes of a renaming (`compile/`).
+- `shortening.md` with `shorten_summary.txt`, `clones_across_files_*.tsv`, `clones_in_project*`, `dead_*`, `closures.tsv`: size, redundancy, closure sizes per statement, the mirror check, the compile test of one closure (original and short names) with its patches, summaries and the two failure classes of a renaming, and the pruning of unreached declarations with its lists (`compile/`, `compile/prune/`).

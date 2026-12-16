@@ -1,0 +1,10 @@
+original names, pruned tree (pass4):
+'w072955.w765667' depends on axioms: [propext, Classical.choice, Quot.sound]
+'w072955.w685450' depends on axioms: [propext, Classical.choice, Quot.sound]
+'w072955.w118672' depends on axioms: [propext, Classical.choice, Quot.sound]
+w072955.w765667 : AbcInequalityRationals.Statement
+short names, pruned tree (pass4short):
+'Wg6.bi7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wg6.dmJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wg6.Dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Wg6.bi7 : AbcInequalityRationals.Statement
