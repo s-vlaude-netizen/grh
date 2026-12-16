@@ -1,0 +1,17 @@
+SCRATCH/full/abc_short_clean/src/P/M01694.lean:102:16: error: Ambiguous term
+  btw
+Possible interpretations:
+  ba.btw : (A B : aP.Sub ?m.66 Unit) → (h : B ≤ A) → aP.F ?m.66 → (ba.s4 A B h).F
+  
+  Btw.btw : ?m.64 → ?m.64 → ?m.64 → Prop
+SCRATCH/full/abc_short_clean/src/P/M01694.lean:100:79: error: unsolved goals
+K : Type
+inst✝ : Field K
+M : aP K
+O : M.Sub Unit
+S : cim M
+h : S.vE O
+hρ : ∀ (g : Matrix.SpecialLinearGroup (Fin 2) K), Stab (↑(S.ρ g)) O
+s : OnePoint K
+a : ℝ
+⊢ Sub.tT (↑((S.LC h hρ).ρ (dws s))) ((S.LC h hρ).adl.step a) = (ba.btw ⊤ O ⋯ (S.aFI s)).step a
