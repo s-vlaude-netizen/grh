@@ -1,0 +1,521 @@
+old name	functional name	kind	file:line	first sentence of its doc comment
+HodgeTatePair.act_comp_contractionPow	PadicFreeModulePair.act_comp_contractionPow	lemma	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:123	
+algebraMap_mem_hodgeFil_iff_xi_pow_dvd	algebraMap_mem_tAdicFil_iff_xi_pow_dvd	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:39	
+algebraMap_mem_hodgeFil_one_iff	algebraMap_mem_tAdicFil_one_iff	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:43	
+algebraMap_mem_hodgeFil_zero	algebraMap_mem_tAdicFil_zero	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:32	
+Filling.amplitudeSum_besselS_one	Filling.amplitudeSum_equivarianceGroup_one	lemma	New/Filling/AmplitudeSums.lean:200	Let T be the group of rational points of the Bessel subgroup 𝖴H.
+Filling.amplitudeSum_besselU_mul	Filling.amplitudeSum_levelUnipotent_mul	lemma	New/Filling/AmplitudeSums.lean:180	
+apply_heckeFun	apply_convolutionAction	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:78	
+apply_inr_of_mem_besselU	apply_inr_of_mem_levelUnipotent	lemma	Lib/Adelic/Witt/FrameAction.lean:166	For x' in 𝖴, the entries in rows outside the first block and columns outside the last block are those of the identity:
+IsExponent.apply_partialHecke	IsExponent.apply_partialCosetOperator	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:155	Satake's formula, in stages:
+arrowProduct_twistedPairWeil	arrowProduct_twistedPairOscillator	lemma	Lib/Weil/DualPair/TwoEdgesOnePair.lean:126	
+arrowTensor_map_liftWeilFin	arrowTensor_map_liftOscillatorFin	lemma	Lib/Weil/DualPair/TwoEdgesOnePair.lean:144	
+asAlgebraHom_tauHecke_comm	asAlgebraHom_tauDoubleCosetElem_comm	lemma	Lib/Shimura/HeckeTower/WildType.lean:149	
+ascConv_heisenbergMeasure_eq_besselInvariantMeasure	ascConv_heisenbergMeasure_eq_levelUnipotentMeasure	lemma	Lib/DiscreteSeries/Bruhat/ComplexFloorMeasure.lean:39	The measure `Shape.besselInvariantMeasure` on 𝖴, viewed on G₁, equals the convolution η₀∗⋯∗η_{ϱ−1} of the measures of the floors.
+BesselSystem.band_limits	EquivariantSystem.band_limits		New/Filling/BesselSystem.lean:109	
+BesselSystem.bandLimit	EquivariantSystem.bandLimit		New/Filling/BesselSystem.lean:109	
+HodgeTest.baseAlg	FreeModulePair.baseAlg	structure	Lib/General/Geometry/OpenSubfunctors.lean:17	A test for Hodge cohomology over k:
+HodgeH.baseChange	ExteriorCohomology.baseChange	def	Lib/Cohomology/Hodge/HodgeSite.lean:208	Base change:
+HodgeH.baseChange_map	ExteriorCohomology.baseChange_map	lemma	Lib/Cohomology/Hodge/HodgeSite.lean:212	
+WeilData.baseChange_upsilonU1	OscillatorData.baseChange_upsilonU1	lemma	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:62	The base change x ↦ υ(x/x̄) of the restriction of the splitting character υ to U(1)(𝔸) equals the Hecke character υ².
+HodgeTest.baseComparison	FreeModulePair.baseComparison	def	Lib/Cohomology/Hodge/HodgeSite.lean:204	For an E-algebra k, the comparison from Hodge coefficients over E to those over k, given by restriction of scalars on pairs and the identity of ⋀_A M.
+HodgeTest.baseProj	FreeModulePair.baseProj	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:171	For a test pair C=(A,M), the k-algebra projection A⊕M→A, (a,m)↦a, from the square-zero extension.
+Filling.basisScale_besselFrame	Filling.basisScale_frameIndices	lemma	New/Filling/Setup.lean:170	
+Filling.besselCharMatrix	Filling.chainMatrix	def	Lib/DiscreteSeries/Bruhat/BigCell.lean:88	The chain matrix C of T:
+Filling.BesselCoord	Filling.EquivariantCoord	abbrev	New/Filling/Setup.lean:95	The set of tuples choosing, for each infinite place v, one coordinate index of the Bessel system at v.
+besselCorrelation	equivariantCorrelation	def	New/Filling/BesselSystem.lean:49	The tensor J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y), with coordinates ∫ W_i(y) conj(W_j(γ⁻¹y)) dμ(y), for a vector-valued function W on a group G.
+Filling.besselDegree	Filling.equivariantDegree	def	New/Filling/Setup.lean:273	The product over infinite places of the constants deg of the local Bessel systems.
+Filling.besselDegree_pos	Filling.equivariantDegree_pos	lemma	New/Filling/Setup.lean:275	
+Filling.besselEnergy	Filling.equivarianceEnergy	def	New/Filling/Setup.lean:291	The real number 𝖽₁ (or d₁) = |S̄| · `Filling.columnDim`, where S̄ is the image of the Bessel subgroup S in Gq.
+Filling.IsAdmissible.besselEnergy_le	Filling.IsAdmissible.equivarianceEnergy_le		New/Filling/Setup.lean:312	
+Filling.besselFn	Filling.equivariantFn	def	New/Filling/Setup.lean:261	For y in G_∞ and a tuple i of indices, the product over infinite places v of the i_v-th coordinate of the local Bessel function at y_v.
+Filling.besselFn_adelicToInf_mul	Filling.equivariantFn_adelicToInf_mul	lemma	New/Filling/LevelBridge.lean:89	For adelic x in the unipotent group 𝖴, left translation by the archimedean part of x multiplies W(y) by ψ(−σ(x)/gϖ) divided by the finite character `Filling.uni
+Filling.besselFn_mul_of_mem_classUnip	Filling.equivariantFn_mul_of_mem_classUnip	lemma	New/Filling/AmplitudeSums.lean:41	
+Filling.besselFn_ratToInf_mul	Filling.equivariantFn_ratToInf_mul	lemma	New/Filling/LevelBridge.lean:98	
+Shape.besselFrame	Shape.frameIndices	def	Lib/General/LinearAlgebra/ExtendColumns.lean:86	The indices of the frame (f_1, …, f_n) = (e_1, …, e_ϱ, z) in the basis of the whole space.
+besselFrame_castSucc	frameIndices_castSucc	lemma	Lib/Adelic/Witt/FrameAction.lean:148	
+besselFrame_injective	frameIndices_injective	lemma	Lib/Adelic/Witt/FrameAction.lean:154	
+besselFrame_last	frameIndices_last	lemma	Lib/Adelic/Witt/FrameAction.lean:150	
+Shape.besselGraph	Shape.equivarianceGraph	def	New/DiscreteSeries/BesselExistence.lean:32	The group S = H𝖴 as a graph:
+besselGraph_fst_mem_besselS	equivarianceGraph_fst_mem_equivarianceGroup	lemma	New/DiscreteSeries/BesselExistence.lean:62	
+besselGraph_trace_mul_sub_eq_zero	equivarianceGraph_trace_mul_sub_eq_zero	lemma	New/DiscreteSeries/BesselExistence.lean:78	Let s = (g, h) lie in `Shape.besselGraph`, that is g ∈ h𝖴 with h in U(κ) embedded in G₁.
+Shape.besselGraphChart	Shape.equivarianceGraphChart	def	New/DiscreteSeries/BesselExistence.lean:42	The homeomorphism 𝖴 × U(κ) → S (S = `Shape.besselGraph`) sending (u, h) to the pair (hu, h).
+Shape.besselGraphMeasure	Shape.equivarianceGraphMeasure	def	New/DiscreteSeries/BesselExistence.lean:47	The measure on S = `Shape.besselGraph` that is the image, under (u, h) ↦ (hu, h), of the product of `Shape.besselInvariantMeasure` on 𝖴 and the compact dual mea
+Shape.besselGraphMeasure_finiteOnCompacts	Shape.equivarianceGraphMeasure_finiteOnCompacts	instance	New/DiscreteSeries/BesselExistence.lean:51	
+Shape.besselGraphMeasure_isMulRightInvariant	Shape.equivarianceGraphMeasure_isMulRightInvariant	instance	New/DiscreteSeries/BesselExistence.lean:54	
+Shape.Form.besselH	Shape.Form.frameStabilizer	abbrev	Lib/Adelic/Poincare/BesselSubgroup.lean:17	The subgroup 𝖧 of the unitary group of the whole space fixing every e_j, every e*_j and z;
+besselH_apply_eq_or	frameStabilizer_apply_eq_or	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:62	
+Shape.BesselIndex	Shape.BasisIndex	abbrev	Lib/General/LinearAlgebra/ExtendColumns.lean:49	The index set of the basis of the whole space:
+Shape.besselIndexEquiv	Shape.basisIndexEquiv	def	New/Trace/GoodIdempotent.lean:16	The bijection from κ ⊔ {0, …, 2ϱ} to the basis indices:
+Shape.besselInvariantMeasure	Shape.levelUnipotentMeasure	def	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:239	The measure on 𝖴 that is the image of dx du under (x, u) ↦ u·x̃, with x unitriangular, x̃ its lift, dx Lebesgue measure and du = `Shape.besselInvariantMeasure₀`
+Shape.besselInvariantMeasure₀	Shape.frameFixingUnipotentMeasure	def	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:235	The measure on 𝖴⁰ that is the image of Lebesgue measure on the parameter space `Shape.UnipotentParams` under the parametrisation `unipotentOf`.
+besselInvariantMeasure₀_spec	frameFixingUnipotentMeasure_spec	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:121	The free entries (`freeEntries` at `IsFreeEntry₀`) determine an element of 𝖴⁰, and they carry the measure `Shape.besselInvariantMeasure₀` on 𝖴⁰ to Lebesgue meas
+Filling.besselKernel	Filling.equivariantKernel	def	New/Filling/Setup.lean:265	For rational γ and y in G_∞, the tensor W(y) ⊗ W(γ⁻¹y)^*, with coordinates W_i(y) conj(W_j(γ⁻¹y)).
+Filling.besselKernel_besselU_mul	Filling.equivariantKernel_levelUnipotent_mul	lemma	New/Filling/AmplitudeSums.lean:46	
+besselQuotMeasure	levelUnipotentQuotMeasure	abbrev	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:244	The measure on G₁ that computes integrals over 𝖴\G₁:
+Shape.Form.besselS	Shape.Form.equivarianceGroup	abbrev	Lib/Adelic/Poincare/BesselSubgroup.lean:20	The Bessel subgroup 𝖲:
+besselS_le_normalizer_besselU	equivarianceGroup_le_normalizer_levelUnipotent	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:40	
+besselS_le_normalizer_besselU0	equivarianceGroup_le_normalizer_frameFixingUnipotent	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:192	If the Gram matrix of the whole space is hermitian and invertible, the Bessel subgroup 𝖲 of the unitary group normalises the subgroup 𝖴⁰ of elements of 𝖴 fixing
+besselSize	equivarianceSize	def	New/Filling/BesselSystem.lean:29	For y in G₁, the infimum of ‖sy‖ + 1 (operator norm) over s in the Bessel subgroup S.
+besselSize_besselS_mul	equivarianceSize_equivarianceGroup_mul	lemma	New/RealPlace/FrameNorm.lean:44	
+besselSize_le	equivarianceSize_le	lemma	New/RealPlace/FrameNorm.lean:33	
+besselSize_le_norm_mul	equivarianceSize_le_norm_mul	lemma	New/RealPlace/FrameNorm.lean:47	
+besselSize_le_of_dual	equivarianceSize_le_of_dual	lemma	New/RealPlace/FrameNorm.lean:99	Let V_0, …, V_{2ϱ} have lengths at most M ≥ 1, with V_a = x⁻¹f_{a+1} for a ≤ ϱ, and h(V_a, V_b) = −1 if a+b = 2ϱ, 0 if a+b < 2ϱ.
+Filling.besselSys	Filling.equivariantSys		New/Filling/Setup.lean:26	
+BesselSystem	EquivariantSystem	structure	New/Filling/BesselSystem.lean:102	A full and a cut Bessel function on G₁ for an irreducible rep, with `IsCutPair`, Schur bounds |I|/deg for derivatives (`HasSchurBound`), 8·rank ≤ b, and band li
+Shape.Form.besselU	Shape.Form.levelUnipotent	def	Lib/General/LinearAlgebra/ExtendColumns.lean:161	The unipotent group 𝖴:
+Shape.Form.besselU0	Shape.Form.frameFixingUnipotent	def	Lib/General/LinearAlgebra/ExtendColumns.lean:164	The subgroup 𝖴⁰ of the elements of 𝖴 that fix every vector of the frame (e_1, …, e_ϱ, z).
+besselU0_sup_besselH_le_besselS	frameFixingUnipotent_sup_frameStabilizer_le_equivarianceGroup	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:37	
+besselU_dense	levelUnipotent_dense	lemma	New/Filling/NearTerms.lean:94	Strong approximation for the unipotent group 𝖴 of the form H^ϱ ⊥ T, with T invertible hermitian over E:
+IsNormalForm.besselU_mul	IsNormalForm.levelUnipotent_mul	lemma	New/Filling/StableCells.lean:46	
+besselValueRep	equivariantValueRep	def	Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean:25	The unitary matrix representation rep of U(κ), read as a homomorphism to the continuous linear operators on the Euclidean space ℂ^I.
+Level.IntermediateGroup.besselVector	Level.IntermediateGroup.equivariantVector	def	New/Filling/TopFloor.lean:96	The finite Bessel vector W(y):
+Filling.IsAdmissible.card_besselCoord_le	Filling.IsAdmissible.card_equivariantCoord_le		New/Filling/Setup.lean:315	
+Data.card_besselCoord_mul_factorial_le	Data.card_equivariantCoord_mul_factorial_le	lemma	New/Filling/DegreeBounds.lean:41	
+Filling.card_reducedImage_besselS	Filling.card_reducedImage_equivarianceGroup	lemma	New/Filling/GlobalToLocal.lean:272	The image of the Bessel subgroup in the finite level group has order |image of H|·`unipOrder`.
+WeilData.charUnramifiedAt_upsilon	OscillatorData.charUnramifiedAt_upsilon	lemma	Lib/ClassField/HeckeL/AutCharLFunction.lean:46	
+coeff_heckePoly	coeff_doubleCosetPoly	lemma	Lib/GaloisRep/Main/HeckeOperatorOfFunction.lean:15	
+BaseLevel.localOps.commute_heckeAction	BaseLevel.localOps.commute_doubleCosetAlgebraAction	lemma	Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean:55	
+HodgeTatePair.comp_fst	PadicFreeModulePair.comp_fst	instance	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:50	
+Heisenberg.IsVacuum.conj_delta_mul_weilRep_vacElem	Heisenberg.IsVacuum.conj_delta_mul_oscillatorRep_vacElem	lemma	Lib/Weil/Construction/WeilOperators.lean:81	
+WeilData.conj_scaleIdele_mul	OscillatorData.conj_scaleIdele_mul	lemma	Lib/Weil/MixedModel/AdelicSum.lean:239	
+Filling.continuous_besselFn	Filling.continuous_equivariantFn	lemma	New/Filling/LatticeChart.lean:14	
+Filling.continuous_besselKernel	Filling.continuous_equivariantKernel	lemma	New/Filling/LatticeChart.lean:16	
+continuous_besselSize	continuous_equivarianceSize	lemma	New/RealPlace/FrameNorm.lean:52	
+continuous_pairWeil	continuous_pairOscillator	lemma	Lib/Weil/DualPair/PairSplitting.lean:164	
+continuous_realPairWeil	continuous_realPairOscillator	lemma	Lib/Weil/DualPair/PairReal.lean:39	
+IsCutBessel.continuous_sieveVector	IsCutEquivariant.continuous_sieveVector	lemma	New/RealPlace/BandLimits.lean:26	If F satisfies `IsCutBessel`, the normalised Bessel integral Ξ(p) = `sieveVector` F p is a continuous function of p.
+Heisenberg.IsVacuum.continuous_weilRep	Heisenberg.IsVacuum.continuous_oscillatorRep	lemma	Lib/Weil/Construction/WeilOperators.lean:84	
+HodgeTatePair.contractionCocycle	PadicFreeModulePair.contractionCocycle	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:105	The cocycle from Λ = ⋀M to itself that assigns to a morphism (f,(φ₀,φ₁)) the contraction with φ₀.
+HodgeTatePair.contractionPow	PadicFreeModulePair.contractionPow	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:114	For h ≥ 0, the element of total Ext(Λ,F) that is the h-th Yoneda power of the class of the contraction cocycle, followed by the projection ε to degree zero.
+HodgeTatePair.contractionPow_cup	PadicFreeModulePair.contractionPow_cup	lemma	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:67	Binomial rule:
+HodgeTatePair.contractionPow_galTwist	PadicFreeModulePair.contractionPow_galTwist	lemma	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:108	
+HodgeTatePair.cross	PadicFreeModulePair.cross	def	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:57	For y in total Ext(L,F), the k-linear map x ↦ x × y from total Ext(M,F) to total Ext(M ⊗ L,F):
+Filling.Fits.cutBessel	Filling.Fits.cutEquivariant	def	New/Filling/PoincareSeries.lean:98	For a = (c, i), the function of adelic g equal to β_c(g_∞) W_i(g_∞) if f⁻¹(h_c⁻¹η) g_f lies in the level `Filling.stdPrincipalLevel`, and 0 otherwise;
+Filling.Fits.cutBessel_ratEquiv_mul	Filling.Fits.cutEquivariant_ratEquiv_mul	lemma	New/Filling/PoincareSeries.lean:101	
+dataInner_pairWeil	dataInner_pairOscillator	lemma	Lib/Weil/DualPair/PairSplitting.lean:167	
+BesselSystem.deg	EquivariantSystem.deg		New/Filling/BesselSystem.lean:105	
+BesselSystem.deg_pos	EquivariantSystem.deg_pos		New/Filling/BesselSystem.lean:105	
+Data.det_heckeOnGood_eq	Data.det_doubleCosetAlgebraOnGood_eq	lemma	New/Trace/GoodFormTransfer.lean:94	For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebr
+BesselSystem.eight_mul_rank_le	EquivariantSystem.eight_mul_rank_le		New/Filling/BesselSystem.lean:108	
+Filling.energy_compl_besselS_le	Filling.energy_compl_equivarianceGroup_le	lemma	New/Filling/Moments.lean:189	Second moment bound:
+Filling.enorm_besselKernel	Filling.enorm_equivariantKernel	lemma	New/Filling/LatticeChart.lean:19	
+IsBesselFunction.enorm_besselS_mul	IsEquivariantFunction.enorm_equivarianceGroup_mul	lemma	Lib/DiscreteSeries/Bessel/BesselNormInvariance.lean:22	
+IsBesselFunction.enorm_integral_besselS_mul	IsEquivariantFunction.enorm_integral_equivarianceGroup_mul	lemma	Lib/DiscreteSeries/Bessel/BesselNormInvariance.lean:15	
+Filling.eq_and_mem_classUnip_of_besselS	Filling.eq_and_mem_classUnip_of_equivarianceGroup	lemma	New/Filling/NearTerms.lean:145	Under the standing hypotheses, a rational element γ of the Bessel subgroup S that is a term over (c, 1, c') forces c = c' and lies in 𝖴_c(g).
+eq_one_of_mem_besselU_of_fix	eq_one_of_mem_levelUnipotent_of_fix	lemma	Lib/Adelic/Witt/FrameAction.lean:171	An element of the unipotent group 𝖴 that fixes ϱ vectors whose coordinates at e*₁, …, e*_ϱ form the identity matrix is 1.
+IsWeilPair.eq_pow_of_isFrob	IsFrobeniusPowerPair.eq_pow_of_isFrob	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:32	If (s, m) is a Weil pair and s⁻¹ acts as x ↦ x^q modulo the maximal ideal of the valuation ring of Q̄_p, then q = p^m;
+eq_zero_of_heckePolyOp_eq_zero	eq_zero_of_doubleCosetPolyOp_eq_zero	lemma	New/SiegelWeil/DescentsVanishPlanes.lean:17	Let F be a bounded function on the adelic unitary group of rank m, spherical at a split place w and killed by the Hecke polynomial at w evaluated at X.
+IsHeckeOfType.eulerProd_ne_zero	IsIdeleClassCharOfType.eulerProd_ne_zero	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:184	For a Hecke character ψ of a number field with ψ² ≠ 1 and a finite set S of primes, the partial L-function L^S(s, ψ) does not vanish at any real s ≥ 1.
+eval_heckePoly	eval_doubleCosetPoly	lemma	Lib/Adelic/CuspForms/HeckePolyEval.lean:8	
+eventually_heckePoly_eq_string_mul	eventually_doubleCosetPoly_eq_string_mul	lemma	New/Selmer/HeckeString.lean:68	Let the normalised representation u of an eigenform have integral characteristic polynomials, all with root 1.
+IsHeckeOfType.exists_analyticAt_one_eulerProd	IsIdeleClassCharOfType.exists_analyticAt_one_eulerProd	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:107	Hecke's theorem at s = 1:
+Filling.exists_besselS_mem_termsOver	Filling.exists_equivarianceGroup_mem_termsOver	lemma	New/Filling/NearTerms.lean:158	
+Data.exists_besselSystem	Data.exists_equivariantSystem	lemma	New/Filling/FillingData.lean:54	For every infinite place v there is a Bessel system on G₁ with the formal degree and the reproducing property of the parameter ς(v) (doubled:
+Filling.exists_besselU_approx	Filling.exists_levelUnipotent_approx	lemma	New/Filling/NearTerms.lean:124	Strong approximation for 𝖴:
+exists_besselU_mul_toBesselH	exists_levelUnipotent_mul_toFrameStabilizer	lemma	Lib/Adelic/Poincare/MiddleGroupEmbedding.lean:33	
+IntegralPlace.exists_besselU_of_phase_ne_zero	IntegralPlace.exists_levelUnipotent_of_phase_ne_zero	lemma	New/Filling/TopFloor.lean:30	
+WeilData.exists_chiFin_pow_eq_prod	OscillatorData.exists_chiFin_pow_eq_prod	lemma	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:70	For Weil data on E and a finite idele x, there are n > 0 and y ∈ E^× such that xⁿ and y have the same valuation at every finite place and (υ(x)|x|^(−1/2))ⁿ = ∏_
+Data.exists_common_hecke_rallis	Data.exists_common_doubleCoset_rallis	lemma	New/Trace/GoodFormTransfer.lean:27	Assume `HasGap` for the signatures s, s' of V, V'.
+exists_commuting_hecke_family	exists_commuting_doubleCoset_family	lemma	Lib/GaloisRep/BaseChange/TwistedTraceSum.lean:28	At a level L ≤ K_0 given by L₀ at S and B ∩ C elsewhere, commuting Hecke operators D_j at S and the T_{u,i} at spherical split u off S ∪ S̄ preserve π^L and com
+IsCutBessel.exists_gauge_isHead	IsCutEquivariant.exists_gauge_isHead	lemma	New/RealPlace/ComplexShells.lean:37	For F satisfying `IsCutBessel`, some L ≥ ρ makes p, q heads of length j for the gauge of size L, and L^K ≤ R^{(K+6)(2j+1)}·𝗁(p)𝗁(q), 𝗁 = `headWeight` K j, for e
+exists_hasHodgeTateWeight	exists_hasCyclotomicWeight	lemma	Lib/PadicComparison/HodgeTate/HodgeTateVectors.lean:22	Let Y (smooth, charted over Ω) and W be proper over R, A a place of Ω above p containing R, k ≅ Q̄_p compatibly over E.
+IsHeckeOfType.exists_hasPrimeDensity	IsIdeleClassCharOfType.exists_hasPrimeDensity	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:167	For a Hecke character ψ ≠ 1 and S finite, L^S(s, ψ) is continuous on real s ≥ 1, and the ψ(ϖ_v), v ∉ S, have density −m on primes of degree one for some integer
+Data.exists_hecke_proj_eigenPart	Data.exists_doubleCoset_proj_eigenPart	lemma	New/Selmer/FitTwists.lean:156	For a system q and finitely many other systems, one Hecke element is 1 on the q-part and 0 on the other parts, on all spaces V at once.
+exists_hecke_stable_matching	exists_doubleCoset_stable_matching	lemma	Lib/GaloisRep/BaseChange/BaseChangeWeight.lean:61	For a step E'/E, σ ≠ 1 and a set S of split matched places (`IsMatched`), some set of matching pairs (`IsMatchingPairAbove`) contains the pair of level indicato
+Data.IsGoodDatum.exists_hecke_transfer	Data.IsGoodDatum.exists_doubleCoset_transfer	lemma	New/Columns/LocalStatement.lean:50	Hecke transfer.
+exists_heckeSplit_eq_smul	exists_splitDoubleCosetOperator_eq_smul	lemma	Lib/Weil/Unramified/SphericalHecke.lean:242	At a split place w, for every p there are scalars t_i such that each vector y with Hecke eigensystem p at w satisfies T_{w,i} y = t_i y for all i.
+IsPotCrys.exists_hodge_basis	IsPotCrys.exists_tScaled_basis	lemma	Lib/PadicHodge/BlochKato/CocycleContinuity.lean:19	Hodge decomposition:
+exists_hodge_frame	exists_tScaled_frame	lemma	Lib/PadicHodge/WachKisin/HodgeFrame.lean:327	Hodge frame:
+PairRestrictBijective.exists_hodgeTateMap_eq	PairRestrictBijective.exists_cyclotomicWeightMap_eq	lemma	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:26	If restriction along B_{S,M} → T = S[1/p] is bijective on the cohomology of N (`PairRestrictBijective`), then for x ∈ Hdg^q(N) the class λ_h(x) is the restricti
+projSpace.exists_hodgeTateMap_pointClass_line	projSpace.exists_cyclotomicWeightMap_pointClass_line	lemma	Lib/Cohomology/PointClass/LinePointClass.lean:72	For k embedded in Q̄_p, λ_1 of the class of [1:0] in ℙ¹ comes from a degree-2 class η on p-adic tests such that x ↦ x × η has zero kernel on Ext^n(N, R[1/p]) fo
+exists_isBesselFunction	exists_isEquivariantFunction	lemma	New/DiscreteSeries/BesselExistence.lean:181	For continuous rep with ⟨v, rep(·)v⟩ = ψ_u, l `HCParam.HasLargeGap`, b ≥ 16, phase σ − σ̄ at x, ν right Haar on `Shape.besselGraph`, ν(‖p⁻¹x⁻¹sxp − 1‖ ≤ 1) ≤ bⁿ
+IsPotCrys.exists_isHodgeTateFrame	IsPotCrys.exists_isCyclotomicWeightFrame	lemma	Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:155	For j of open image, R algebraic over Z_p, T potentially crystalline with finite basis:
+Lift.exists_isKilledBy_tateDual_tensor	Lift.exists_isKilledBy_cyclotomicDual_tensor	lemma	Lib/PadicHodge/Crystalline/PairingDefs.lean:60	Let j(s) lie in inertia, Y and L be potentially crystalline, and monic q, r in Z_p[X] kill (s,0) on Y and L.
+exists_iwahoriHeckeHom_injective	exists_iwahoriDoubleCosetHom_injective	lemma	Lib/LocalGL/Iwahori/IwahoriInjective.lean:82	For F with a uniformiser and a smooth representation of GL_N(F), there is a strictly dominant t such that U_t is injective on the vectors fixed by the pro-p Iwa
+exists_level_pairWeil	exists_level_pairOscillator	lemma	Lib/Weil/DualPair/DatumLevel.lean:12	Every f in the finite part of the data space of Hom(S,T) is fixed, under the representation `pairWeil` with characters a, b, by K × K' for some open subgroups K
+exists_local_hecke_element	exists_local_doubleCoset_element	lemma	Lib/Shimura/Transfer/PELDataExistence.lean:45	Let 𝔑 ≠ 0, w̄ ∤ 𝔑, K(𝔑) ∩ GL(E_w) ≤ ker χ ≤ J ≤ GL(O_w), z central, zt in `GUPlus`.
+BaseLevel.exists_localOps_aeval_hecke	BaseLevel.exists_localOps_aeval_doubleCoset	lemma	Lib/LocalGL/TaylorWiles/AuxPlaceOperators.lean:72	A polynomial in the Hecke operator of IgI, I the pro-Iwahori, after an operator in `BaseLevel.localOps` with values in pro-Iwahori-fixed forms, is again in `Bas
+exists_mem_besselU_eq_eichlerMap	exists_mem_levelUnipotent_eq_eichlerMap	lemma	New/Filling/EichlerFlag.lean:166	Let x = r∑_b j_b f_b with j_b = 0 for b ≥ a, and m = h(v, ·) vanish at f_b for b < a.
+exists_norm_le_of_besselSize_le	exists_norm_le_of_equivarianceSize_le	lemma	New/RealPlace/FrameNorm.lean:38	If `besselSize` y ≤ T, then some u in the Bessel unipotent group 𝖴 has operator norm ‖uy‖ ≤ T.
+Level.exists_of_inner_besselVector_ne_zero	Level.exists_of_inner_equivariantVector_ne_zero	lemma	New/Filling/TopFloor.lean:102	
+exists_padicModel_hecke_contraction	exists_padicModel_doubleCoset_contraction	lemma	Lib/GaloisRep/WeightCongruence/WeightCongruence.lean:213	For w split there are a ≠ 0 (−1 if w ∤ l) and a linear T not increasing sup norms with TF = a·ι(P.coeff j)·F, F = `padicModel` κ κ' M f, whenever f has Hecke po
+exists_tate_twist_unit	exists_cyclotomic_twist_unit	lemma	Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:71	
+exists_theta_lift_heckePoly	exists_theta_lift_doubleCosetPoly	lemma	Lib/GaloisRep/EvenRank/ThetaLift.lean:26	Theta lift:
+exists_toBesselH_eq	exists_toFrameStabilizer_eq	lemma	Lib/Adelic/Poincare/MiddleGroupEmbedding.lean:27	
+HodgeTatePair.existsUnique_hom	PadicFreeModulePair.existsUnique_hom	lemma	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:31	
+HodgeTest.existsUnique_lift_away	FreeModulePair.existsUnique_lift_away	lemma	Lib/Cohomology/Hodge/HodgeSite.lean:192	
+finite_hodgeTateMaps	finite_cyclotomicWeightMaps	instance	Lib/PadicHodge/WachKisin/HodgeFrame.lean:64	
+BesselSystem.fintype	EquivariantSystem.fintype		New/Filling/BesselSystem.lean:103	
+HodgeTest.fintypeIndex	FreeModulePair.fintypeIndex	structure	Lib/General/Geometry/OpenSubfunctors.lean:17	A test for Hodge cohomology over k:
+floorGroup_apply_besselFrame	floorGroup_apply_frameIndices	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:189	For 0 ≤ b ≤ ϱ, σ in H_b and s in Q_{b+1}, the vector σf_{b+1} has coordinate zero at e_a and e*_a for a ≤ b, and the coordinate of σs f_{b+1} at every other bas
+floorOf_besselFrame	floorOf_frameIndices	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:100	
+HodgeTest.formBasis	FreeModulePair.formBasis	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:156	For a test (A, A^ι), the basis of the exterior algebra ⋀_A A^ι over A formed by the wedge products of standard basis vectors.
+HodgeTatePair.formCoeff	PadicFreeModulePair.formCoeff	abbrev	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:92	The functor sending a pair (S,M) to the abelian group ⋀_T M, the restriction of the coefficients of Hodge cohomology.
+IsCutBessel.formConst	IsCutEquivariant.formConst	def	New/RealPlace/ComplexShells.lean:26	The number (vol U(k)/vol U(r))/(λ|I|)², with k, r the ranks of X₀ and the whole space, and λ = `RealPlaceSizes.invariantMeasureRatio` the ratio of 𝖬 to the Haar
+IsCutBessel.formConst_mul_lintegral_le	IsCutEquivariant.formConst_mul_lintegral_le	lemma	New/RealPlace/ComplexShells.lean:55	Let F be cut, j ≤ ϱ, p, q heads for L ≥ ρ, W Bessel, supported on points near at j, ‖W‖₂² ≤ ε²|I|, ε ≥ 0, t ≥ 1, f ≤ `Level.formMajorant`, and f² ≤ (π^kρ^{24k}t
+Filling.frameDisc_framePairingMatrix_besselU_mul	Filling.frameDisc_framePairingMatrix_levelUnipotent_mul	lemma	New/Filling/StableCells.lean:57	
+Filling.frameImage_mul_of_mem_besselU0	Filling.frameImage_mul_of_mem_frameFixingUnipotent	lemma	New/Filling/NearTerms.lean:189	
+frameMatrix_mul_besselH	frameMatrix_mul_frameStabilizer	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:34	
+Lift.RootTowerChart.frobE_zpow_mem_hodgeFil	Lift.RootTowerChart.frobE_zpow_mem_tAdicFil	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:57	For every a ≥ 0 and every integer m, the m-th power of the image of φ^a(E) under φ^{−a} followed by A_inf → B_dR lies in t^m B_dR^+.
+Lift.RootTowerChart.galMonoid_smul_mem_hodgeFil	Lift.RootTowerChart.galMonoid_smul_mem_tAdicFil	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:41	
+HodgeTatePair.galTwist	PadicFreeModulePair.galTwist	def	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:101	For g in the Galois group of Q̄_p/ℚ_p, the endofunctor of `HodgeTatePair` twisting the structure map of the underlying test by g and keeping all other data.
+HodgeTatePair.GenericRing	PadicFreeModulePair.GenericRing	abbrev	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:48	For a pair (S,M), the k-algebra T = S[1/p].
+hasBandLimits_of_isCutBessel	hasBandLimits_of_isCutEquivariant	lemma	New/RealPlace/BandLimits.lean:43	Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutBessel`.
+hasDerivAt_realWeil	hasDerivAt_realOscillator	lemma	Lib/Weil/Fock/OscillatorPair.lean:22	If γ is a curve in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, then t ↦ ω₀(γ(t))v_P has derivative v_Q in 𝓕 at 0, where Q is the polynomial `weilDeri
+HasHeckePolyAt	HasDoubleCosetPolyAt	def	Lib/Weil/Unramified/SphericalHecke.lean:125	At the split place w, K_w fixes f, each Hecke operator T_{w,j} acts on f by a scalar t_j, and P = Σ(−1)^j q_w^{j(j−1)/2} t_j X^{n−j}.
+hasHeckePolyAt_iff	hasDoubleCosetPolyAt_iff	lemma	Lib/GaloisRep/LocalGlobal/LocalTranslates.lean:30	A form f has Hecke polynomial P at a split place w if and only if K_w fixes f and there are scalars t_j with T_{w,j} f = t_j f for all j and P = Σ(−1)^j q_w^{j(
+hasHeckePolyAt_iff_localFormRep	hasDoubleCosetPolyAt_iff_localFormRep	lemma	Lib/GaloisRep/LocalGlobal/LocalTranslates.lean:97	At a split place w, a form x has Hecke polynomial P if and only if, in the local representation of GL_n(E_w) on forms, GL_n(O_w) fixes x, the j-th Hecke operato
+hasHeckePolyAt_of_mem_eigenformsAt	hasDoubleCosetPolyAt_of_mem_eigenformsAt	lemma	Lib/Adelic/CuspForms/BaseLevel.lean:80	
+HasHodgeTateWeight	HasCyclotomicWeight	def	Lib/PadicHodge/Crystalline/Defs.lean:85	The element y of C_p⊗T (tensor product over Z_p) has Hodge–Tate weight u:
+BesselSystem.hasSchurBound	EquivariantSystem.hasSchurBound		New/Filling/BesselSystem.lean:107	
+IsBesselFunction.hasSchurBound_of_convolve_eq	IsEquivariantFunction.hasSchurBound_of_convolve_eq	lemma	New/RealPlace/BesselCut.lean:27	Let F be Bessel, integrable on 𝖴\G₁, with F(y) = ∫ deg·ψ_λ(g⁻¹)F(yg) dg (unitary frame p, l = 2λ with `HCParam.HasLargeGap`, |l_a| ≤ L, rank N).
+TwistingData.hasType_twisted_hecke	TwistingData.hasType_twisted_doubleCosetOperator	lemma	New/TwistedHecke/ElementaryDivisors.lean:217	Elementary divisors of the twisted Hecke operator (AF)(c) = ∑_b (u_e ⊗ (ρ(g_e) p^{depth} ρ(γ_b))ᵀ) F(src e), e = (c,b), the γ_b representing the cosets 𝒫γ of th
+WeilData.hasWeight_upsilonU1_pow	OscillatorData.hasWeight_upsilonU1_pow	instance	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:49	
+WeilData.hasWeight_upsilonU1_zpow	OscillatorData.hasWeight_upsilonU1_zpow	instance	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:46	
+hasZariskiDescent_hodgeCoeff	hasZariskiDescent_exteriorCoeff	lemma	Lib/Cohomology/Hodge/DepthVanishing.lean:98	Open covers are dense for Hodge cohomology:
+hecke_dominant_eq_iwahoriDegree_smul	doubleCoset_dominant_eq_iwahoriDegree_smul	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:26	For ρ a smooth representation of GL_N(E_w), t dominant and x fixed by the pro-p Iwahori subgroup I₁, the Hecke operator of the double coset I₁tI₁ sends x to ∏_{
+hecke_eq_frob_on_parahoricEigenspace	doubleCoset_eq_frob_on_parahoricEigenspace	lemma	Lib/GaloisRep/LocalGlobal/TypeFrobenius.lean:47	Let y in x be pro-p-Iwahori fixed at w ∤ ℓ, the line stabiliser acting by χ of the top left entry, χ(u) ≠ 0, χ(u)^(n!) ≠ 1.
+hecke_transfer_of_equivariant	doubleCoset_transfer_of_equivariant	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:85	Hecke transfer:
+hecke_transfer_of_pairing	doubleCoset_transfer_of_pairing	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:100	Let w be split, ranks n of S, n + k of T, a, b unramified and f the vacuum at w, B bilinear, ρ(h)B(f,v) = B(ω(g,h)f, π(g)v) for finite g, h, and v K_w-fixed.
+BaseLevel.heckeAction	BaseLevel.doubleCosetAlgebraAction	def	Lib/LocalGL/TaylorWiles/HeckeAlgebra.lean:70	The O-algebra homomorphism sending t in the Hecke algebra to the lattice-preserving operator that multiplies forms of the system x by ι⁻¹(t(x)).
+heckeCoeff	ideleClassCharCoeff	def	Lib/ClassField/HeckeL/EulerProduct.lean:118	The function on finite places sending v outside S to the value of ψ at the local idele of the chosen uniformiser at v, and v in S to 0.
+heckeCoset	doubleCosetOperator	def	Lib/General/LinearAlgebra/PartialDerivComm.lean:100	The Hecke operator of the double coset KgK:
+heckeCoset_mem_parahoricEigenspace	doubleCosetOperator_mem_parahoricEigenspace	lemma	Lib/LocalGL/Iwahori/HeckeOnLineStabiliser.lean:31	For smooth ρ, a uniformiser ϖ and any function χ, the pro-p Iwahori Hecke operator of diag(ϖ,1,…,1) preserves the pro-p Iwahori fixed vectors on which each inte
+heckeCoset_mulSingle_zero_eq	doubleCosetOperator_mulSingle_zero_eq	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:61	
+heckeCosetFn	doubleCosetOperatorFn	abbrev	Lib/Shimura/IntegralModel/NeatLevel.lean:157	For an element f = ∑ a_g [g] of the Hecke algebra of level 𝔑, the combination of cosets ∑ a_g [gK], K = K(𝔑):
+doubleCosetAlgebra.heckeCosetFn_conj	doubleCosetAlgebra.doubleCosetOperatorFn_conj	lemma	Lib/Shimura/Transfer/MarkedPairs.lean:47	
+Isotypic.heckeEigenvalues	Isotypic.doubleCosetEigenvalues	abbrev	Lib/Adelic/CuspForms/BaseLevel.lean:59	A chosen system of Hecke eigenvalues, one sequence for each finite place, whose isotypic space is x.
+heckeFun	convolutionAction	def	Lib/General/LinearAlgebra/PartialDerivComm.lean:97	For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K (zero if infinitely many terms are nonzero):
+IsBiInvariant.heckeFun_adjoint	IsBiInvariant.convolutionAction_adjoint	lemma	Lib/General/LinearAlgebra/ColumnLattices.lean:129	Let O be a valuation subring of a field F, K = GL_n(O), f K-bi-invariant on finitely many cosets, B a GL_n(F)-invariant pairing, σ-semilinear in the first varia
+heckeFun_basicDoubleCoset_inv	convolutionAction_basicDoubleCoset_inv	lemma	Lib/Weil/Unramified/HeckeGL.lean:172	For v fixed by K = GL_n(O_w), the function g ↦ 1_D(g⁻¹), D = `basicDoubleCoset` j, sends v to ∑_U π(γ_U⁻¹)v, over the j-dimensional subspaces U of k_w^n, with k
+IsBiInvariant.heckeFun_comm	IsBiInvariant.convolutionAction_comm	lemma	Lib/General/LinearAlgebra/ColumnLattices.lean:145	Gelfand's trick:
+heckeFun_comp	convolutionAction_comp	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:72	Let a :
+heckeFun_eq_sum	convolutionAction_eq_sum	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:54	Let f(gk) = f(g) for k in K, and v be fixed by K.
+heckeFun_eq_sum_pullback	convolutionAction_eq_sum_pullback	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:63	Let f(gk) = f(g) for k in K, v fixed by K, and θ :
+heckeFun_heckeFun	convolutionAction_convolutionAction	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:87	Let f, f' be nonzero at finitely many representatives of G/K, f right K-invariant, v fixed by K.
+IsBiInvariant.heckeFun_mem	IsBiInvariant.convolutionAction_mem	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:100	
+heckeFun_mem_levelSpace	convolutionAction_mem_levelSpace	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:95	
+heckeFun_mem_localGroupAlgebra	convolutionAction_mem_localGroupAlgebra	lemma	Lib/Adelic/CuspForms/BaseLevel.lean:75	
+IsOperatorOf.heckeFun_mul	IsOperatorOf.convolutionAction_mul	lemma	Lib/GaloisRep/Main/HeckeOperatorOfFunction.lean:46	
+heckeFun_sum	convolutionAction_sum	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:25	
+heckeGL	doubleCosetOperatorGL	def	Lib/Adelic/Unitary/SpaceDefs.lean:137	The j-th Hecke operator on a representation π of GL_n(E_w):
+heckeGL_dual	doubleCosetOperatorGL_dual	lemma	Lib/Weil/Unramified/HeckeGL.lean:190	Let ϖ be a uniformiser of E_w, n = i + j, and v fixed by GL_n(O_w).
+heckeGL_eq_sum	doubleCosetOperatorGL_eq_sum	lemma	Lib/Weil/Unramified/HeckeGL.lean:181	For v fixed by GL_n(O_w) in a representation π of GL_n(E_w), the j-th Hecke operator sends v to ∑_U π(γ_Uᵀ)v, over the j-dimensional subspaces U of k_w^n, with 
+heckeGL_zero	doubleCosetOperatorGL_zero	lemma	Lib/Weil/Unramified/HeckeGL.lean:195	
+heckeIsogeny	subspaceIsogeny	def	Lib/Shimura/IntegralModel/NeatLevel.lean:125	For a subspace U of k_vⁿ of dimension r, the conjugate of the r-th power of `unifNorm` at v, inverted, times `conjAtSplit` of the transpose of `basicCosetRep` U
+heckeIsogeny_inv_at_eq_basicCosetRep	subspaceIsogeny_inv_at_eq_basicCosetRep	lemma	Lib/Shimura/IntegralModel/UniversalPoints.lean:82	
+heckeIsogeny_inv_mulVec_of_ne	subspaceIsogeny_inv_mulVec_of_ne	lemma	Lib/Shimura/IntegralModel/UniversalPoints.lean:86	
+heckeIsogeny_mem_GUPlus	subspaceIsogeny_mem_GUPlus	lemma	Lib/Shimura/HeckeTower/WildType.lean:114	At a split place w, the element `heckeIsogeny` attached to w and any subspace U is a similitude with integral inverse.
+heckeIsogeny_torsionClass	subspaceIsogeny_torsionClass	lemma	Lib/Shimura/IntegralModel/UniversalPoints.lean:96	
+Data.heckeOnGood	Data.doubleCosetAlgebraOnGood	def	New/Selmer/FitTwists.lean:170	The action of the Hecke algebra `Data.doubleCosetAlgebra` on the good forms of V, the image of e₀, as a monoid homomorphism.
+Data.heckeOperator	Data.doubleCosetGenerator	def	New/Selmer/FitTwists.lean:127	For x = (w, j), the element of `Data.doubleCosetAlgebra` acting on level g forms of every V by T_{w,j}, if w ≠ w̄ and neither is a chosen place;
+heckePoly	doubleCosetPoly	def	Lib/Weil/Unramified/SphericalHecke.lean:118	For natural numbers q, N and a sequence t in a commutative ring, the polynomial Σ_{j=0}^{N} (−1)^j q^{j(j−1)/2} t_j X^{N−j}.
+Isotypic.heckePolyAt	Isotypic.doubleCosetPolyAt	abbrev	Lib/Adelic/CuspForms/BaseLevel.lean:63	The Hecke polynomial at w, of degree the rank n, formed from the chosen eigenvalues of the isotypic space x at w.
+heckePolyCoeff	doubleCosetPolyCoeff	abbrev	Lib/Adelic/Adeles/IdeleHilbert90.lean:27	The number (−X)^d q^{d(d−1)/2} attached to a subspace U of k^n of dimension d, with q the number of elements of the field k (0 if k is infinite).
+heckePolyEval	doubleCosetPolyEval	def	Lib/Weil/Unramified/SphericalHecke.lean:153	For a sequence t_i in a complex vector space and X ∈ ℂ, the sum ∑_{i=0}^{n} (−X)^i q^{binom(i,2)} t_i, with q the norm of w.
+AuxPair.heckePolyOnForms	AuxPair.doubleCosetPolyOnForms	def	New/Rows/StackedDeterminants.lean:167	The operator H_w(X) = ∑_{i≤n} (−X)^i q^{i(i−1)/2} T_{w,i} on the forms on V, with q the norm of w.
+AuxPair.heckePolyOnForms_comm	AuxPair.doubleCosetPolyOnForms_comm	lemma	New/Selmer/FitTwists.lean:75	For places w ≠ w̄ and u ≠ ū at which the Hecke polynomial operators `AuxPair.heckePolyOnForms` are defined, H_w(X) and H_u(Y) commute on forms on V, for all X a
+AuxPair.heckePolyOnForms_eq_smul	AuxPair.doubleCosetPolyOnForms_eq_smul	lemma	New/Rows/StackedDeterminants.lean:173	
+AuxPair.heckePolyOnForms_testValue_eq_zero	AuxPair.doubleCosetPolyOnForms_testValue_eq_zero	lemma	New/Exchange/GridModuli.lean:23	Let w be split, w and w̄ off M and Q, r = rk W.
+heckePolyOp	doubleCosetPolyOp	def	Lib/Weil/Unramified/SphericalHecke.lean:160	The Hecke polynomial at w as an operator on π:
+heckePolyOp_adjoint	doubleCosetPolyOp_adjoint	lemma	Lib/Weil/Unramified/SphericalHecke.lean:219	Let w be split and B a G_f-invariant pairing of π and π', σ-semilinear in the first variable.
+heckePolyOp_eq_sum	doubleCosetPolyOp_eq_sum	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:32	
+HeckeSizes	DoubleCosetSizes	def	New/TwistedHecke/Counting.lean:163	Size conditions, with c = 2k(k+1)dN²+2:
+heckeSplit	splitDoubleCosetOperator	def	Lib/Weil/Unramified/SphericalHecke.lean:24	The Hecke operator T_{w,j} at a split place w:
+heckeSplit_adjoint	splitDoubleCosetOperator_adjoint	lemma	Lib/Weil/Unramified/SphericalHecke.lean:75	The adjoint of T_{w,j} is T_{w̄,j}:
+heckeSplit_comm	splitDoubleCosetOperator_comm	lemma	Lib/Weil/Unramified/SphericalHecke.lean:88	For split places w and u and a vector v fixed by the maximal compact groups at w, w̄ and at u, ū, the Hecke operators commute on v:
+heckeSplit_comm_of_atPlace_mem	splitDoubleCosetOperator_comm_of_atPlace_mem	lemma	Lib/Weil/Unramified/SphericalHecke.lean:67	
+heckeSplit_comm_of_trivialOn	splitDoubleCosetOperator_comm_of_trivialOn	lemma	Lib/Weil/Unramified/SphericalHecke.lean:47	
+heckeSplit_comp_baseChangeGf	splitDoubleCosetOperator_comp_baseChangeGf	lemma	Lib/GaloisRep/BaseChange/BaseChangeWeight.lean:46	
+heckeSplit_dual	splitDoubleCosetOperator_dual	lemma	Lib/Weil/Unramified/SphericalHecke.lean:64	
+heckeSplit_mem_levelSpace	splitDoubleCosetOperator_mem_levelSpace	lemma	Lib/Weil/Unramified/SphericalHecke.lean:82	Let w be split, v spherical at w, K a subgroup of K₀ and χ a character of K.
+heckeSplit_mem_of_heckePolyOp	splitDoubleCosetOperator_mem_of_doubleCosetPolyOp	lemma	Lib/Weil/Unramified/SphericalHecke.lean:235	
+heckeSplit_star	splitDoubleCosetOperator_star	lemma	Lib/Weil/Unramified/SphericalHecke.lean:56	For w split and v fixed by the maximal compact group at w, w̄, T_{w̄,j} v is the action on v, through GL_n(E_w) at w, of the function g ↦ indicator of the doubl
+heckeSum	subspaceIsogenySum	def	Lib/Shimura/IntegralModel/NeatLevel.lean:142	The element τ_{v,j} of the group ring over k:
+AnalyticFamily.heckeTranslate	AnalyticFamily.frameTranslate	def	Lib/Shimura/Uniformisation/BallModel.lean:126	The Hecke translate of an analytic family by γ:
+Data.heckeValueProd	Data.twistedLValueProd	def	New/Rows/Separation.lean:60	The product, over the three pairs (ν, z) of `Data.linePair`, of `lValueProd`((νϑ^{±1})⁻¹, z) off the chosen places and Q;
+Data.heightLe_inv_heckeValueProd_div	Data.heightLe_inv_twistedLValueProd_div	lemma	New/Rows/HeckeValueHeight.lean:223	For m-fold twists θ(ι) satisfying `Data.IsFitFamily` and 1 ≤ j ≤ m, the numbers (Γ(θ(ι)^j)/Γ(1))⁻¹, Γ = `Data.heckeValueProd`, have height (`HeightLe`) at most 
+hodge_excision	exteriorCohomology_excision	lemma	Lib/Cohomology/Hodge/PointClass.lean:47	Excision for Hodge cohomology:
+hodge_vanishing_along_diagonal	exteriorCohomology_vanishing_along_diagonal	lemma	Lib/Cohomology/Hodge/DepthVanishing.lean:85	For a pair c = (R, M) over k and étale coordinates x_1, …, x_{2d} on R, the cohomology of h_c with coefficients ⋀M and supports in the common zeros of the x_i −
+hodgeCoeff	exteriorCoeff	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:147	The functor (A, M) ↦ ⋀_A M with values in abelian groups:
+hodgeFil	tAdicFil	def	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:27	The step tⁿB_dR^+ of the filtration of B_dR:
+hodgeFil_anti	tAdicFil_anti	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:34	
+HodgeH	ExteriorCohomology	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:177	Hodge cohomology:
+hodgeMatrix	tScaledMatrix	def	Lib/PadicHodge/WachKisin/HodgeFrame.lean:306	For a square matrix W over B_dR^+ and integers k_i, the matrix W·diag(t^k_i) over B_dR.
+hodgeTateMap	cyclotomicWeightMap	def	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:20	The Hodge–Tate map λ_h:
+hodgeTateMap_cup	cyclotomicWeightMap_cup	lemma	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:105	Product formula:
+hodgeTateMap_galois_twist	cyclotomicWeightMap_galois_twist	theorem	Lib/PadicComparison/HodgeTate/GaloisWeight.lean:16	Let g ∈ G_p fix E, let t ∈ k equal χ(g⁻¹), and let x be a Hodge class over E with λ_h(x_k) = `restrictToPairs` ξ.
+hodgeTateMap_map	cyclotomicWeightMap_map	lemma	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:42	The Hodge–Tate map λ_h is natural:
+projSpace.hodgeTateMap_pointClass_ne_zero	projSpace.cyclotomicWeightMap_pointClass_ne_zero	lemma	Lib/Cohomology/PointClass/ProjectivePointClass.lean:19	For a field k with an embedding in Q̄_p and any k-point z of projective d-space `projSpace`, the Hodge–Tate map of weight d does not kill the class cl(z) ∈ Hdg^
+hodgeTateMap_scale	cyclotomicWeightMap_scale	lemma	Lib/PadicComparison/HodgeTate/HodgeTateMap.lean:47	For t in k and a Hodge class x of any degree, the Hodge–Tate map in weight h satisfies λ_h(s_t x) = t^h λ_h(x), where s_t is the scaling induced by (a, m) ↦ (a,
+hodgeTateMap_symbolClass	cyclotomicWeightMap_symbolClass	lemma	Lib/Cohomology/PointClass/LinePointClass.lean:42	For d = 1, λ₁[dT/T] is `restrictToPairs` of the boundary, for the pair (𝔸¹, 𝔸¹ ∖ 0), of the pull-back along T of the extension 0 → R[1/p] → B^× → R[1/p]^× → 0, 
+hodgeTateMaps	cyclotomicWeightMaps	def	Lib/PadicHodge/Crystalline/Defs.lean:90	For γ from R to C_p and integer u, the Q̄_p-space of γ-semilinear f:
+HodgeTatePair	PadicFreeModulePair	structure	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:41	A pair (S, M) of a p-adic test S and the free module M = T^n over T = S[1/p], given by S and the rank n.
+HodgeTest	FreeModulePair	structure	Lib/General/Geometry/OpenSubfunctors.lean:17	A test for Hodge cohomology over k:
+HodgeTest.hom_ext	FreeModulePair.hom_ext	lemma	Lib/Cohomology/Hodge/HodgeSite.lean:173	
+Space.Splitting.homSource_zeroTerm_pairWeil	Space.Splitting.homSource_zeroTerm_pairOscillator	lemma	Lib/Weil/DualPair/PairSplitting.lean:298	Suppose gk = km, m ∈ GL_p(𝔸), and gι = ιg₀ + kc.
+Space.Splitting.homTarget_zeroTerm_pairWeil	Space.Splitting.homTarget_zeroTerm_pairOscillator	lemma	Lib/Weil/DualPair/PairSplitting.lean:308	Suppose gk = km, m ∈ GL_p(𝔸), and gι = ιg₀ + kc.
+BesselSystem.I	EquivariantSystem.I		New/Filling/BesselSystem.lean:103	
+WeilData.im_pos	OscillatorData.im_pos		Lib/General/NumberTheory/UpsilonValues.lean:33	
+Filling.inclHFin_mem_besselH	Filling.inclHFin_mem_frameStabilizer	lemma	New/Filling/LevelBridge.lean:47	
+Filling.inCut_of_besselKernel_ne_zero	Filling.inCut_of_equivariantKernel_ne_zero	lemma	New/Filling/SchurTest.lean:114	
+HodgeTest.Index	FreeModulePair.Index	structure	Lib/General/Geometry/OpenSubfunctors.lean:17	A test for Hodge cohomology over k:
+injective_freeEntries_besselU	injective_freeEntries_levelUnipotent	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:150	The free-entry coordinates for `IsFreeEntry` are injective on the unipotent group U (`besselU`) of G₁.
+Gauge.inner_besselCorrelation	Gauge.inner_equivariantCorrelation	lemma	New/RealPlace/LocalTheorem.lean:218	For a Haar measure μ, a continuous cut Bessel function W, heads p, q of length ϱ and x in H_ϱ, ⟨J_W(w_p x), J_W(w_q x)⟩ is the μ×μ-integral of ⟨Wy, Wy'⟩ times t
+LevelPlaces.LevelForm.innerAt_heckePolyOnForms	LevelPlaces.LevelForm.innerAt_doubleCosetPolyOnForms	lemma	New/Selmer/FitTwists.lean:18	For a place w ≠ w̄ at which the Hecke polynomial operators `AuxPair.heckePolyOnForms` are defined, the adjoint of H_w(X) for the σ-conjugate pairing `LevelPlace
+HodgeTatePair.instActF	PadicFreeModulePair.instActF	instance	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:98	
+HodgeTatePair.instCategory	PadicFreeModulePair.instCategory	instance	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:50	
+instCategoryHodgeTest	instCategoryFreeModulePair	instance	Lib/Cohomology/Hodge/HodgeSite.lean:112	
+Filling.instCountableSubtypeGeneralLinearGroupBesselIndexMemSubgroupG	Filling.instCountableSubtypeGeneralLinearGroupBasisIndexMemSubgroupG	instance	New/Filling/Setup.lean:330	
+instHasFlatValuesTateModule	instHasFlatValuesRootsOfUnityModule	instance	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:29	
+instIsClosedProdSubtypeGeneralLinearGroupBesselIndexComplexMemSubgroupG₁κUOfNatMatrixCoeBesselGraph	instIsClosedProdSubtypeGeneralLinearGroupBasisIndexComplexMemSubgroupG₁κUOfNatMatrixCoeBesselGraph	instance	New/DiscreteSeries/BesselExistence.lean:37	
+instIsHermUnitBesselIndexSplitPairingMatrixOfMiddleIndex	instIsHermUnitBasisIndexSplitPairingMatrixOfMiddleIndex	instance	Lib/Adelic/Poincare/BesselSubgroup.lean:23	
+instIsHermUnitComplexBesselIndexJ₁	instIsHermUnitComplexBasisIndexJ₁	instance	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:105	
+Grading.instIsMulRightInvariantSubtypeGMemSubgroupBesselGroupHaar	Grading.instIsMulRightInvariantSubtypeGMemSubgroupBesselGroupInvariantMeasure	instance	Lib/Weil/Periods/BesselIntegral.lean:98	
+instIsOpenPosMeasureSubtypeProdGeneralLinearGroupBesselIndexComplexMemSubgroupG₁κUOfNatMatrixBesselGraphBesselGraphMeasure	instIsOpenPosMeasureSubtypeProdGeneralLinearGroupBasisIndexComplexMemSubgroupG₁κUOfNatMatrixBesselGraphBesselGraphMeasure	instance	New/DiscreteSeries/BesselExistence.lean:48	
+instIsProbabilityMeasureSubtypeUnitsMatrixSumFinϱMiddleIndexComplexMemSubgroupGeneralLinearGroupBesselIndexGMiddlePairingMatrixOfNatMapκUEmbedHVolume	instIsProbabilityMeasureSubtypeUnitsMatrixSumFinϱMiddleIndexComplexMemSubgroupGeneralLinearGroupBasisIndexGMiddlePairingMatrixOfNatMapκUEmbedHVolume	instance	Lib/DiscreteSeries/Bruhat/ComplexPlace.lean:157	
+instModuleCarrierBaseAlgCarrierObjHodgeTestAddCommGrpCatHodgeCoeff	instModuleCarrierBaseAlgCarrierObjFreeModulePairAddCommGrpCatExteriorCoeff	instance	Lib/Cohomology/Hodge/GrothendieckSymbol.lean:32	
+instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupGAscConv	instSFiniteSubtypeGeneralLinearGroupBasisIndexMemSubgroupGAscConv	instance	Lib/DiscreteSeries/Bruhat/BigCell.lean:385	
+instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupGDescConv	instSFiniteSubtypeGeneralLinearGroupBasisIndexMemSubgroupGDescConv	instance	Lib/DiscreteSeries/Bruhat/BigCell.lean:383	
+Level.instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupGFloorMeasure	Level.instSFiniteSubtypeGeneralLinearGroupBasisIndexMemSubgroupGFloorMeasure	instance	New/RealPlace/LevelGauge.lean:49	
+instSFiniteSubtypeGeneralLinearGroupBesselIndexMemSubgroupUSplitPairingMatrixHeisenbergMeasure	instSFiniteSubtypeGeneralLinearGroupBasisIndexMemSubgroupUSplitPairingMatrixHeisenbergMeasure	instance	Lib/DiscreteSeries/Bruhat/BigCell.lean:319	
+Filling.instSigmaFiniteSubtypeGeneralLinearGroupBesselIndexComplexMemSubgroupG₁OrbitMeasureVolume	Filling.instSigmaFiniteSubtypeGeneralLinearGroupBasisIndexComplexMemSubgroupG₁OrbitMeasureVolume	instance	New/Filling/AmplitudeSums.lean:22	
+Parameters.instWeilDataE	Parameters.instOscillatorDataE	instance	New/Data/WeilDataOfE.lean:214	`-1/√(-d)`, `P.α s` and a splitting character `υ` are Weil data for `E`.
+IsWeilPair.inv	IsFrobeniusPowerPair.inv	lemma	Lib/PadicHodge/Crystalline/RegularityFrobenius.lean:44	
+inv_mul_apply_of_isHodgeTateFrame	inv_mul_apply_of_isCyclotomicWeightFrame	lemma	Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:121	If N·g(P)·diag(χ(g)^{k_i}) = P for matrices N, P over C_p with P invertible and g in G_p, then the (i,l) entry of P⁻¹N is χ(g)^{−k_i} times g applied to the (i,
+BesselSystem.irreducible	EquivariantSystem.irreducible		New/Filling/BesselSystem.lean:106	
+isAdmissibleComb_weil_vacElem	isAdmissibleComb_oscillator_vacElem	lemma	New/Seesaw/MovedVacuumComb.lean:12	Let g be finite, cC = Δ_f(g), and g(x + Ô^n) ⊂ A.
+IsBesselFunction	IsEquivariantFunction	structure	Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean:20	Bessel function:
+IsCutPair.isBesselFunction	IsCutPair.isEquivariantFunction		New/Filling/BesselSystem.lean:86	
+isCohomEquiv_tateGen	isCohomEquiv_rootsOfUnityGen	lemma	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:62	Let ℓ be invertible in A.
+IntegralPlace.IsStdLevel.isCut_besselVector	IntegralPlace.IsStdLevel.isCut_equivariantVector	lemma	New/Filling/TopFloor.lean:140	
+IsCutBessel.isCut_complexLevel	IsCutEquivariant.isCut_complexLevel	lemma	New/RealPlace/ComplexShells.lean:28	
+IsCutBessel	IsCutEquivariant	structure	New/RealPlace/ComplexShells.lean:18	A pair (F₀, F) of a Bessel function and its cut satisfying `IsCutPair` b n, with numerical conditions:
+Data.isEigenform_of_hasHeckePolyAt	Data.isEigenform_of_hasDoubleCosetPolyAt	lemma	New/GaloisRep/LabelUniqueness.lean:13	
+AutChar.HasWeight.isHeckeOfType	AutChar.HasWeight.isIdeleClassCharOfType	lemma	Lib/ClassField/HeckeL/AutCharLFunction.lean:63	If the character ν of U(1)(𝔸) has weight e and tame part ψ, then the restriction of x ↦ ν(x/x̄) to the finite ideles of E is the finite part of a Hecke characte
+IsHeckeOfType	IsIdeleClassCharOfType	def	Lib/ClassField/HeckeL/EulerProduct.lean:109	The character ψ of the finite ideles is the finite part of a Hecke character of type n:
+IdeleClassChar.isHeckeOfType_finPart	IdeleClassChar.isIdeleClassCharOfType_finPart	lemma	Lib/ClassField/HeckeL/AutCharLFunction.lean:40	If the unitary Hecke character χ is z ↦ ∏_w (z_w/|z_w|)^{n_w} at infinity, its finite part has type n:
+IsHodgeTateFrame	IsCyclotomicWeightFrame	abbrev	Lib/PadicHodge/WachKisin/HodgeFrame.lean:310	For square matrices N, P over C_p, integers k_i and g in G_p, the relation N·gP·diag(χ(g)^k_i) = P.
+isHodgeTateFrame_of_hodgeMatrix	isCyclotomicWeightFrame_of_tScaledMatrix	lemma	Lib/PadicHodge/WachKisin/HodgeFrame.lean:318	Let W be a matrix over B_dR^+, k_i integers, N a matrix over Q̄_p and g in G_p.
+WeilData.isIntegral_traceOne	OscillatorData.isIntegral_traceOne		Lib/General/NumberTheory/UpsilonValues.lean:36	
+HasHeckePolyAt.isMonicOfDegree	HasDoubleCosetPolyAt.isMonicOfDegree	lemma	Lib/GaloisRep/Main/HeckeOperatorOfFunction.lean:19	
+IsNullHecke	IsNullAlgebraElem	def	Lib/General/Geometry/Lefschetz.lean:174	If b is supported on regular elements, finitely many marked pairs contribute and, for all α ∈ O_E^ν, the b-weighted z^h-coefficients of the local terms `localTe
+Model.isNullHecke_of_isNullFamily	Model.isNullAlgebraElem_of_isNullFamily	lemma	Lib/General/Geometry/Lefschetz.lean:190	Let 𝔑 be neat and b in the Hecke algebra, with function f on cosets.
+IsRegularHecke	IsRegularAlgebraElem	def	Lib/Shimura/IntegralModel/NeatLevel.lean:170	Regularity of f:
+isRoot_hecke_string	isRoot_doubleCoset_string	lemma	New/Selmer/HeckeString.lean:52	Let every g have eigenvalue 1 on the normalised representation of the eigenform f.
+isScalarFrame_heckeIsogeny	isScalarFrame_subspaceIsogeny	lemma	Lib/Shimura/IntegralModel/UniversalPoints.lean:91	
+isSphericalWith_of_heckeSplit	isSphericalWith_of_splitDoubleCosetOperator	lemma	Lib/Weil/Unramified/SphericalHecke.lean:207	
+isSphericalWith_trivialHecke	isSphericalWith_trivialDoubleCosetPoly	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:42	At a split place w of norm q, a vector fixed by the finite adelic unitary group of rank n is spherical, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l X
+HodgeTatePair.isSquareZero_toGeneric	PadicFreeModulePair.isSquareZero_toGeneric	lemma	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:35	
+Filling.isStable_besselS	Filling.isStable_equivarianceGroup	lemma	New/Filling/AmplitudeSums.lean:16	
+IsWeilPair	IsFrobeniusPowerPair	def	Lib/PadicHodge/Crystalline/Defs.lean:60	(s, m) is a Weil pair:
+Lift.TameChart.isWeilPair_tameGen	Lift.TameChart.isFrobeniusPowerPair_tameGen		New/Lift/SparseThickLetters.lean:30	
+PadicPlaceEmbedding.isWeilPair_zero_iff	PadicPlaceEmbedding.isFrobeniusPowerPair_zero_iff	lemma	Lib/GaloisRep/Main/LocalEmbedding.lean:74	
+isWeilPair_zero_iff	isFrobeniusPowerPair_zero_iff	lemma	Lib/PadicHodge/Crystalline/Defs.lean:64	For s in G_p, (s, 0) is a Weil pair if and only if s lies in the inertia group of the valuation ring of Q̄_p.
+iwahoriHeckeHom	iwahoriDoubleCosetHom	def	Lib/Adelic/Unitary/CongruenceLevel.lean:342	The monoid homomorphism t ↦ U_t from dominant torus elements to endomorphisms of the vectors fixed by the pro-p Iwahori subgroup.
+WeilData.j	OscillatorData.j		Lib/General/NumberTheory/UpsilonValues.lean:31	
+WeilData.j_ne_zero	OscillatorData.j_ne_zero	lemma	Lib/General/NumberTheory/UpsilonValues.lean:58	
+Lift.jump_tateDual	Lift.jump_cyclotomicDual	lemma	Lib/PadicHodge/Crystalline/PairingDefs.lean:21	Let j(Γ) be open and L potentially crystalline.
+le_of_hodgeTate_stable	le_of_cyclotomicWeight_stable	lemma	Lib/PadicHodge/TateSen/NearOne.lean:96	F a filter of neighbourhoods of 1 in G_p, ι finite;
+IsUnitary.le_span_hecke_eigenvectors	IsUnitary.le_span_doubleCoset_eigenvectors	lemma	Lib/Weil/Unramified/SphericalHecke.lean:101	Spectral theorem for Hecke operators:
+Filling.leadingMinor_framePairingMatrix_besselU_mul	Filling.leadingMinor_framePairingMatrix_levelUnipotent_mul	lemma	Lib/DiscreteSeries/Bruhat/EichlerMaps.lean:34	
+level_besselFrame	level_frameIndices	lemma	Lib/Adelic/Witt/FrameAction.lean:152	
+liftUnitri_mem_besselU	liftUnitri_mem_levelUnipotent	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:212	For every family x of entries above the diagonal of a (ϱ+1)×(ϱ+1) complex matrix, the lift of x lies in the subgroup 𝖴 (`Shape.Form.besselU`) of G₁.
+liftWeilFin	liftOscillatorFin	abbrev	Lib/Weil/DualPair/TwoEdgesOnePair.lean:98	The Weil representation of the finite adelic U(V) × U(V') ∋ (g, h) on the finite part 𝒲_f of Hom(V,V'), twisted by (aυ^⌊rk V/2⌋)(det h) (aυ^⌊rk V'/2⌋)(det g)⁻¹.
+linearIndepOn_hodgeTateMap_pointClass	linearIndepOn_cyclotomicWeightMap_pointClass	lemma	Lib/Cohomology/PointClass/GaloisRep.lean:46	Let k be an algebraically closed field mapping to Q̄_p, and Y projective over R with Y_k having an atlas of dimension d.
+HodgeTest.linearOrderIndex	FreeModulePair.linearOrderIndex		Lib/General/Geometry/OpenSubfunctors.lean:18	
+lineTerm_pairWeil_levi	lineTerm_pairOscillator_levi	lemma	Lib/Weil/DualPair/TwoLineTerms.lean:174	If u = 1 or rk V = rk W, the Levi elements (u, g), (c, h) pass through `lineTerm`:
+Filling.link_besselU_mul	Filling.link_levelUnipotent_mul	lemma	New/Filling/StableCells.lean:51	
+IsCutBessel.lintegral_formMajorant_ne_top	IsCutEquivariant.lintegral_formMajorant_ne_top	lemma	New/RealPlace/ComplexShells.lean:104	If F satisfies `IsCutBessel`, j ≤ ϱ and p, q are sequences in ℂ^×, the majorant 𝓘_j⁺ (`Level.formMajorant`, both functions equal to F) has finite integral over 
+lintegral_unfold_besselGraphMeasure	lintegral_unfold_equivarianceGraphMeasure	lemma	New/DiscreteSeries/BesselExistence.lean:68	Unfolding:
+Data.log_filling_besselDegree_mem_Icc	Data.log_filling_equivariantDegree_mem_Icc	lemma	New/Filling/DegreeBounds.lean:60	With deg the degree `Filling.besselDegree` of `Data.filling` and w = `Data.nominalWeight`, the number log deg + f Σ_{k−1 ≤ l < r} log l! lies between m(k−1) Σ_v
+HodgeH.map	ExteriorCohomology.map	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:179	For α:
+HodgeH.map_comp	ExteriorCohomology.map_comp	lemma	Lib/Cohomology/Hodge/PointClass.lean:53	
+IsBesselFunction.map_H	IsEquivariantFunction.map_H		Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean:22	
+map_heckeFun	map_convolutionAction	lemma	Lib/Adelic/Hecke/HeckeBasic.lean:31	
+map_heckePolyOp	map_doubleCosetPolyOp	lemma	Lib/Weil/Unramified/SphericalHecke.lean:213	
+map_heckeSplit	map_splitDoubleCosetOperator	lemma	Lib/Weil/Unramified/SphericalHecke.lean:43	
+IsBesselFunction.map_U	IsEquivariantFunction.map_U		Lib/DiscreteSeries/CuspKernel/BesselSchurBound.lean:21	
+HodgeH.map_zero	ExteriorCohomology.map_zero	lemma	Lib/Cohomology/Hodge/PointClass.lean:56	
+Filling.Fits.measurable_cutBessel	Filling.Fits.measurable_cutEquivariant	lemma	New/Filling/PoincareSeries.lean:113	
+measurePreserving_freeEntries_besselInvariantMeasure	measurePreserving_freeEntries_levelUnipotentMeasure	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:198	The free entries (`freeEntries` at `IsFreeEntry`) carry the measure `Shape.besselInvariantMeasure` on 𝖴 to Lebesgue measure.
+mem_besselS	mem_equivarianceGroup	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:185	𝖲 = 𝖴𝖧:
+Filling.mem_besselS_iff_frameImage	Filling.mem_equivarianceGroup_iff_frameImage	lemma	New/Filling/NearTerms.lean:278	An isometry s lies in the Bessel subgroup S if and only if, for every vector f_a of the frame (e₁, …, e_ϱ, z), the difference s f_a − f_a lies in the span of th
+mem_besselU	mem_levelUnipotent	lemma	Lib/General/LinearAlgebra/ColumnLattices.lean:69	
+mem_besselU0_iff	mem_frameFixingUnipotent_iff	lemma	Lib/Adelic/Witt/FrameAction.lean:159	
+mem_besselU0_iff_apply	mem_frameFixingUnipotent_iff_apply	lemma	Lib/DiscreteSeries/Bessel/RealMeasures.lean:23	
+mem_besselU0_iff_unipotentOf	mem_frameFixingUnipotent_iff_unipotentOf	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:228	
+mem_hodgeFil	mem_tAdicFil	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:30	
+Lift.RootTowerChart.JumpLattice.mem_hodgeFil_of_hodge_basis	Lift.RootTowerChart.JumpLattice.mem_tAdicFil_of_tScaled_basis	lemma	New/Lift/HodgeExpansion.lean:102	For x in Frac(A_inf) ⊗ L:
+mem_hodgeTateMaps_of_span	mem_cyclotomicWeightMaps_of_span	lemma	Lib/PadicHodge/WachKisin/HodgeFrame.lean:39	Let R be algebraic over Z_p and let the s_i span T over R.
+hodgeTateMaps.mem_span_same_weight	cyclotomicWeightMaps.mem_span_same_weight	lemma	Lib/PadicHodge/WachKisin/HodgeFrame.lean:51	
+mem_unitaryLevel_of_besselU_mul	mem_unitaryLevel_of_levelUnipotent_mul	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:65	
+mem_unitriGroup_of_mem_besselU	mem_unitriGroup_of_mem_levelUnipotent	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:119	
+Lift.RootTowerChart.JumpLattice.mem_withExponents_of_mem_hodgeFil	Lift.RootTowerChart.JumpLattice.mem_withExponents_of_mem_tAdicFil	lemma	New/Lift/ExponentLattices.lean:122	
+mixedValue_splitWeil	mixedValue_splitOscillator	lemma	Lib/SiegelWeil/Formula/ZeroTermHeight.lean:105	
+Heisenberg.IsVacuum.modelInner_weilOp	Heisenberg.IsVacuum.modelInner_oscillatorOp	lemma	Lib/Weil/Construction/WeilOperators.lean:52	
+Heisenberg.IsVacuum.modelInner_weilRep	Heisenberg.IsVacuum.modelInner_oscillatorRep	lemma	Lib/Weil/Construction/WeilOperators.lean:70	
+IsWeilPair.mul	IsFrobeniusPowerPair.mul	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:24	Weil pairs multiply:
+mul_mem_hodgeFil	mul_mem_tAdicFil	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:36	
+Lift.RootTowerChart.mul_mem_hodgeFil_iff_of_not_frobE_dvd	Lift.RootTowerChart.mul_mem_tAdicFil_iff_of_not_frobE_dvd	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:50	If r in A_inf is not divisible by φ^a(E), then for integers m, n and x in B_dR, φ^{−a}(r)^m·x lies in tⁿB_dR^+ if and only if x does.
+Filling.IsNear.mul_of_mem_besselU0	Filling.IsNear.mul_of_mem_frameFixingUnipotent	lemma	New/Filling/NearTerms.lean:268	
+IsHeckeOfType.ne_one	IsIdeleClassCharOfType.ne_one	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:49	Over a CM field K, if ψ is the finite part of a Hecke character of type n and n ≠ 0, then ψ is not the trivial character.
+BesselSystem.nonempty	EquivariantSystem.nonempty		New/Filling/BesselSystem.lean:103	
+nonempty_weilData_of_unramified	nonempty_oscillatorData_of_unramified	lemma	Lib/GaloisRep/BaseChange/WeilDataExtension.lean:100	If E carries Weil data, so does every stably unramified CM extension L with compatible CM type such that no place v = v̄ of L divides the relative different.
+IsHeckeOfType.norm_eq_one	IsIdeleClassCharOfType.norm_eq_one	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:36	A Hecke character ψ of type n on the finite ideles of K is unitary:
+IsCutBessel.norm_floorForm_le	IsCutEquivariant.norm_floorForm_le	lemma	New/RealPlace/ComplexShells.lean:112	For a cut F, j ≤ ϱ, |ω| ≤ 1:
+IsHeckeOfType.norm_heckeCoeff_le	IsIdeleClassCharOfType.norm_ideleClassCharCoeff_le	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:41	
+WeilData.norm_map_chiFin	OscillatorData.norm_map_chiFin	lemma	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:79	
+Weil.normNegOne	Oscillator.normNegOne	def	Lib/Adelic/Witt/SpaceOperations.lean:180	The chosen element of norm −1 of Ô, the finite part of `normNegOneIdele`, as a unit with inverse minus its conjugate.
+BesselSystem.open_cell	EquivariantSystem.open_cell	lemma	New/RealPlace/OpenCellBound.lean:16	Open-cell bound.
+orthogonal_mem_invtSubmodule_hecke	orthogonal_mem_invtSubmodule_doubleCoset	lemma	New/Selmer/HeckeStableSubspaces.lean:112	
+BesselSystem.orthonormal	EquivariantSystem.orthonormal	lemma	New/RealPlace/BesselOrthonormal.lean:10	The coordinates W_i of the full function of a Bessel system are orthonormal in L²(𝖴∖G₁):
+HodgeTatePair.pairAlg	PadicFreeModulePair.pairAlg	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:72	The functor (S,M) ↦ B_{S,M} = B_S ×_T (T ⊕ M) to k-algebras;
+HodgeTatePair.PairRing	PadicFreeModulePair.PairRing	abbrev	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:68	For a pair (S,M), the k-algebra B_S ×_T (T ⊕ M), with B_S as in `thickeningOver` and T ⊕ M the trivial square-zero extension.
+pairWeil	pairOscillator	def	Lib/Weil/Construction/PairDefs.lean:291	The representation (g,h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) of the product of the two adelic unitary groups on the data space of Hom(S,T).
+pairWeil_apply	pairOscillator_apply	lemma	Lib/Weil/DualPair/PairSplitting.lean:161	
+pairWeil_boxProd_source	pairOscillator_boxProd_source	lemma	Lib/Weil/DualPair/PairSumNegation.lean:234	The Weil action of a pair respects a sum in the first space:
+pairWeil_boxProd_target	pairOscillator_boxProd_target	lemma	Lib/Weil/DualPair/PairSumNegation.lean:241	If g is block diagonal with blocks g₁, g₂ along the splitting e of coordinates, then on Hom(T,V), ω_{a,bb'}(h,g)(f ⊠ f') = ω_{a,b}(h,g₁)f ⊠ ω_{a,b'}(h,g₂)f' for
+pairWeil_eq_smul_of_projOn_eq	pairOscillator_eq_smul_of_projOn_eq	lemma	Lib/Weil/DualPair/PairSumNegation.lean:75	
+AuxPair.pairWeil_fockDatum	AuxPair.pairOscillator_fockDatum	lemma	New/Forms/AuxiliaryPair.lean:147	For x in the real group of V and k in the level of the auxiliary pair, ω(1, (x, k)) sends J(ξ) to χ(k) J(ρ(x)ξ), where J(ξ) is the datum `AuxPair.fockDatum` at 
+pairWeil_homHeisOp	pairOscillator_homHeisOp	lemma	Lib/Weil/DualPair/TwoEdgesOnePair.lean:32	
+pairWeil_integrated	pairOscillator_integrated	lemma	Lib/Weil/DualPair/PairReal.lean:97	If a has weight γ and b has weight γ' (with tame parts ψ, ψ'), then for real points x, y, ω_{a,b}(x,y)(v⊗f) = (Ω(x,y)v)⊗f, where Ω is the real Weil representati
+pairWeil_integrated_all	pairOscillator_integrated_all	lemma	Lib/Weil/DualPair/PairReal.lean:109	
+pairWeil_integrated_fin	pairOscillator_integrated_fin	lemma	Lib/Weil/DualPair/PairReal.lean:101	
+pairWeil_integrated_right	pairOscillator_integrated_right	lemma	Lib/Weil/DualPair/PairReal.lean:106	
+ReadsAt.pairWeil_localDatum_of_mem_Kf	ReadsAt.pairOscillator_localDatum_of_mem_Kf	lemma	Lib/Weil/DualPair/ThetaIntegralLaws.lean:63	
+Parameters.pairWeil_mem_standardData	Parameters.pairOscillator_mem_standardData	lemma	New/Curve/ConjugatesOfJets.lean:112	For characters a, b with given weights and tame parts, the action ω of a pair (g,h) of finite points integral above p preserves the set Std_δ of data on Hom(I_n
+pairWeil_modDatum_Kf	pairOscillator_modDatum_Kf	lemma	Lib/Weil/DualPair/TwoLineTerms.lean:67	For integral finite k in U(S) and k′ in U(T), ω_{a,b}(k, k′) sends the datum (Ψ mod 𝔪, v) to a(det k′) b(det k)⁻¹ times the datum (x ↦ Ψ(k′⁻¹xk), v), with k, k′
+pairWeil_modDatum_single	pairOscillator_modDatum_single	lemma	Lib/SiegelWeil/RallisInner/SharpData.lean:377	Let k, k' be integral finite points of the two unitary groups and x = k'⁻¹yk modulo 𝔪.
+pairWeil_name_of_mem	pairOscillator_name_of_mem	lemma	Lib/Weil/DualPair/PairSumNegation.lean:99	Let A ∩ Ā = ∅, Ψ be Schwartz–Bruhat above A, and g, h adelic with finite parts g_f, h_f integral at all finite places (in K₀).
+pairWeil_name_on	pairOscillator_name_on	lemma	Lib/Weil/DualPair/PairSumNegation.lean:87	For A ∩ Ā = ∅, Ψ Schwartz–Bruhat above A, and finite g, h supported on A ∪ Ā:
+pairWeil_negSource	pairOscillator_negSource	lemma	Lib/Weil/DualPair/PairSumNegation.lean:207	The negation map from data on Hom(S,T) to data on Hom(S⁻,T) carries ω_{a,b}(g,h) to ω_{a⁻¹υ^n, b⁻¹υ^(n')}(g.neg,h), with n, n' the ranks of S, T.
+pairWeil_of_mem_Gamma	pairOscillator_of_mem_Gamma	lemma	Lib/Weil/DualPair/PairSplitting.lean:172	For rational points g of U(S) and h of U(T), every f in 𝒮(Hom(S,T)) and every adelic matrix x satisfy (ω_{a,b}(g,h)f)~(x) = f̃(h⁻¹xg).
+pairWeil_stdRowDatum_eq_self	pairOscillator_stdRowDatum_eq_self	lemma	Lib/SiegelWeil/Tower/LargeSideConstantTerm.lean:41	A datum f with real part v, the standard function `stdRowDatum` at the places of 𝔠 and the vacuum elsewhere is fixed by the integral finite points k of U(V), wh
+AuxPair.pairWeil_upsilon	AuxPair.pairOscillator_upsilon	lemma	New/Forms/AuxiliaryPair.lean:51	Let k, k' lie in K₀ for W, V, with k' reducing to diag(k, 1) at M, 1 at Q, times j in `auxLevel` (first block 1 at M).
+pairWeilFinite	pairOscillatorFinite	def	Lib/Weil/CompactLift/BranchingPeriod.lean:39	The representation of pairs (g, h) of finite adelic unitary elements on the finite part 𝒲_f of Hom(V,T), by restriction of `pairWeil` with characters a, b.
+pairWeilFinite_apply_apply_coe	pairOscillatorFinite_apply_apply_coe	def	Lib/Weil/CompactLift/BranchingPeriod.lean:39	The representation of pairs (g, h) of finite adelic unitary elements on the finite part 𝒲_f of Hom(V,T), by restriction of `pairWeil` with characters a, b.
+IsSplitLevel.pairWeilFinite_name	IsSplitLevel.pairOscillatorFinite_name	lemma	New/Seesaw/NamesAtSplitLevel.lean:430	Let g, k be supported on P ∪ P̄ and f a function of residue matrices mod N.
+pairWeilFinite_scalarFin	pairOscillatorFinite_scalarFin	lemma	New/Seesaw/NamesAtSplitLevel.lean:337	
+partialHecke	partialCosetOperator	def	Lib/LocalGL/Iwahori/HeckeCounts.lean:73	The sum of ρ(g) over the lattices g𝒪^N of `partialCosets` r j:
+partialHecke_dual	partialCosetOperator_dual	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:169	Duality of lattices.
+partialHecke_hyperplane_count	partialCosetOperator_hyperplane_count	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:111	Let T^r_j be the Hecke operator of `partialCosets` r j, x fixed by GL_N(𝒪_w), b diagonal with ϖ at index r (from 0), 1 elsewhere, and ψ linear, invariant under 
+partialHecke_mem_levelSpace	partialCosetOperator_mem_levelSpace	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:99	
+partialHecke_top_eq_zero	partialCosetOperator_top_eq_zero	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:93	
+partialHecke_zero_eq_heckeGL	partialCosetOperator_zero_eq_doubleCosetOperatorGL	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:90	T⁰_j = T_j:
+partialHecke_zero_right	partialCosetOperator_zero_right	lemma	Lib/LocalGL/Iwahori/HeckeCounts.lean:102	
+IntegralPlace.phase_besselS_mul	IntegralPlace.phase_equivarianceGroup_mul	lemma	New/Filling/TopFloor.lean:41	
+IntegralPlace.phase_besselU_mul	IntegralPlace.phase_levelUnipotent_mul	lemma	New/Filling/TopFloor.lean:55	
+Lift.RootTowerChart.phiInvToBdR_mem_hodgeFil_one_iff	Lift.RootTowerChart.phiInvToBdR_mem_tAdicFil_one_iff	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:45	For r in A_inf, the image of φ^{−a}(r) in B_dR lies in tB_dR^+ if and only if φ^a(E) divides r in A_inf.
+IsHeckeOfType.pow	IsIdeleClassCharOfType.pow	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:44	
+IsWeilPair.pow	IsFrobeniusPowerPair.pow	lemma	Lib/PadicHodge/WachKisin/KummerChartExists.lean:27	
+projOn_pairWeil	projOn_pairOscillator	lemma	Lib/Weil/DualPair/PairSumNegation.lean:79	
+hodgeTateMaps.pull	cyclotomicWeightMaps.pull	def	Lib/PadicHodge/Crystalline/Jumps.lean:77	For a φ-semilinear map i:
+qpBar_mem_hodgeFil_iff	qpBar_mem_tAdicFil_iff	lemma	Lib/PadicHodge/TateSen/DeRhamFiltration.lean:46	
+HodgeTatePair.rank	PadicFreeModulePair.rank	structure	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:41	A pair (S, M) of a p-adic test S and the free module M = T^n over T = S[1/p], given by S and the rank n.
+Filling.ratToFin_mem_besselU	Filling.ratToFin_mem_levelUnipotent	lemma	New/Filling/LevelBridge.lean:44	
+Filling.ratToFin_toBesselH	Filling.ratToFin_toFrameStabilizer	lemma	New/Filling/LevelBridge.lean:53	
+Filling.ratToInf_mem_besselU0	Filling.ratToInf_mem_frameFixingUnipotent	lemma	New/Filling/NearTerms.lean:238	
+Filling.re_trace_besselS_le	Filling.re_trace_equivarianceGroup_le	lemma	New/Filling/Moments.lean:40	Let x be a central idempotent of ℂ[𝖦_i] with Re x(1) ≤ b⁻⁸/2.
+realInner_realPairWeil_eq_holMinorsPi	realInner_realPairOscillator_eq_holMinorsPi	lemma	Lib/Weil/Fock/ReproducingFormula.lean:36	
+realPairWeil	realPairOscillator	def	Lib/Weil/DualPair/PairReal.lean:35	The real Weil representation of the pair with weights γ, γ′:
+realPairWeil_apply_apply	realPairOscillator_apply_apply	def	Lib/Weil/DualPair/PairReal.lean:35	The real Weil representation of the pair with weights γ, γ′:
+realPairWeil_fockLetters	realPairOscillator_fockLetters	lemma	New/Forms/AuxiliaryPair.lean:91	If the first weight is the number of negative signs of s, then (1, y), y in ∏_w U(n), acts on the Fock vector of `fockLetters` of F for sign c by substituting y
+AuxPair.realPairWeil_harmonicPoly	AuxPair.realPairOscillator_harmonicPoly	lemma	New/Forms/AuxiliaryPair.lean:100	In the real Weil representation of the auxiliary pair with weights r₋ and any γ', a real point y of U(V) sends the Fock vector of the harmonic polynomial P at c
+realPairWeil_mem_span_pairedDetProd	realPairOscillator_mem_span_pairedDetProd	lemma	Lib/Weil/Fock/ReproducingFormula.lean:64	
+realPairWeil_polyVector	realPairOscillator_polyVector	lemma	Lib/Weil/DualPair/PairReal.lean:54	For x, y block diagonal for signs s, s′ of signatures (p,q), (p′,q′):
+realPairWeil_schurCoeffPoly	realPairOscillator_schurCoeffPoly	lemma	Lib/Weil/CompactLift/BranchingPeriod.lean:110	For definite signs and κ satisfying `IsLiftWeight`, the real Weil representation of weights ea, eb at (x,y) sends the Fock vector of Aᵀ S_κ(z) ξ to that with A·
+realPairWeil_stackedDetProd	realPairOscillator_stackedDetProd	lemma	New/Rows/RealMatching.lean:52	
+realWeil	realOscillator	abbrev	Lib/Weil/Fock/FockTensor.lean:23	The Weil representation of U(ε) on the Fock space 𝓕:
+realWeil_piTensor	realOscillator_piTensor	lemma	Lib/Weil/Fock/FockTensor.lean:191	
+realWeil_vacVector_zero	realOscillator_vacVector_zero	lemma	Lib/Weil/Fock/FockHarmonicCoeff.lean:40	
+BesselSystem.rep	EquivariantSystem.rep		New/Filling/BesselSystem.lean:105	
+HodgeTest.repr_withIndex_map	FreeModulePair.repr_withIndex_map	lemma	Lib/Cohomology/Hodge/HodgeSite.lean:165	
+HodgeTatePair.scalarCoeff	PadicFreeModulePair.scalarCoeff	abbrev	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:96	The coefficient functor `genericCoeff` on p-adic tests, restricted to pairs along (S,M) ↦ S.
+HodgeH.scale	ExteriorCohomology.scale	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:189	For t ∈ k, the endomorphism s_t of the degree-q Hodge cohomology of N induced by (a, m) ↦ (a, tm) on A ⊕ M.
+WeilData.scaleIdele	OscillatorData.scaleIdele	def	Lib/General/NumberTheory/UpsilonValues.lean:49	The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite part is α.
+HodgeTest.scaleModule	FreeModulePair.scaleModule	def	Lib/Cohomology/Hodge/HodgeSite.lean:184	For t in k and a functor F on the tests (A, M), the endomorphism of F induced by the identity of A and multiplication by t on M.
+HodgeTatePair.scaleModule_comp_contractionPow	PadicFreeModulePair.scaleModule_comp_contractionPow	lemma	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:132	
+WeilData.self_dual	OscillatorData.self_dual		Lib/General/NumberTheory/UpsilonValues.lean:35	
+Space.semilinear_intertwines_weil	Space.semilinear_intertwines_oscillator	lemma	Lib/CM/Reciprocity/SemilinearWeilLaw.lean:37	Let L be σ-semilinear with values in 𝒲_f, Lϱ(x) = ϱ(bx)L on 𝒲_f, σψ₀(z) = ψ₀(bb̄z), R ∩ R̄ = ∅.
+simpleRootSum_eq_zero_of_mem_besselH	simpleRootSum_eq_zero_of_mem_frameStabilizer	lemma	Lib/Adelic/Poincare/BesselSubgroup.lean:59	
+IsWeilPair.smul_eq_of_fixed_nearOne	IsFrobeniusPowerPair.smul_eq_of_fixed_nearOne	lemma	Lib/PadicHodge/Crystalline/RegularityFrobenius.lean:118	Let j have open image and let (j(s), m) be a Weil pair.
+Lift.smul_mem_hodgeFil	Lift.smul_mem_tAdicFil	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:28	
+Lift.RootTowerChart.smul_sub_mem_hodgeFil_of_valueField	Lift.RootTowerChart.smul_sub_mem_tAdicFil_of_valueField	lemma	Lib/PadicHodge/WachKisin/DeRhamValues.lean:97	Let x in B_dR^+ lie in the field 𝒦_a (`Lift.RootTowerChart.valueField`) and g, t_1, …, t_m in Γ'.
+splitWeil	splitOscillator	abbrev	Lib/SiegelWeil/Formula/ZeroTermHeight.lean:21	The Weil representation of the pair (S,T) on Hom(S,T) with characters υ^{⌊n/2⌋} and 1, where n is the rank of S.
+HodgeTest.sqZeroExt	FreeModulePair.sqZeroExt	def	Lib/Cohomology/Hodge/HodgeSite.lean:135	The functor sending a pair (A, M) to the square-zero extension A ⊕ M, as a k-algebra.
+WeilData.star_j	OscillatorData.star_j		Lib/General/NumberTheory/UpsilonValues.lean:32	
+submatrix_mul_besselFrame	submatrix_mul_frameIndices	lemma	Lib/Adelic/Witt/FrameAction.lean:177	
+sum_heckePolyCoeff_smul_pairWeil	sum_doubleCosetPolyCoeff_smul_pairOscillator	lemma	Lib/Weil/Unramified/HeckeTransfer.lean:60	Let w be split, f vacuum at w, a, b unramified there.
+BesselSystem.tail	EquivariantSystem.tail		New/Filling/BesselSystem.lean:105	
+IsHeckeOfType.tate_integral	IsIdeleClassCharOfType.tate_integral	lemma	Lib/ClassField/HeckeL/HeckeContinuation.lean:59	Tate's finite integral:
+IsAdmissible.tate_twist	IsAdmissible.cyclotomic_twist	lemma	Lib/PadicHodge/Crystalline/HodgeTateFrame.lean:83	Tate twists:
+TorsionCoeff.tateAction	TorsionCoeff.rootsOfUnityAction	def	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:93	The action of the Tate module T on a coefficient M:
+TorsionCoeff.tateAction_comm	TorsionCoeff.rootsOfUnityAction_comm	lemma	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:105	For coefficients K along g and M' along g∘φ, every class T in total Ext(K∘φ, M') commutes with the actions `TorsionCoeff.tateAction` of the Tate module:
+Lift.GalLattice.tateDual	Lift.GalLattice.cyclotomicDual	abbrev	Lib/PadicHodge/Herr/GaloisLattices.lean:35	The twisted dual L^∨(1) = Hom_O(L, O(1)) of a lattice L, with Γ acting on O(1) through the cyclotomic character.
+tateGen	rootsOfUnityGen	def	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:55	The section of the Tate module `tateModule` given by a chosen χ:
+TorsionCoeff.tateGen_comp_tateAction	TorsionCoeff.rootsOfUnityGen_comp_rootsOfUnityAction	lemma	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:99	
+tateModule	rootsOfUnityModule	abbrev	Lib/Cohomology/ProjectiveLine/LineChernClass.lean:27	The Tate module of the multiplicative group:
+tauHecke	tauDoubleCosetElem	def	Lib/Shimura/HeckeTower/WildType.lean:143	For a safe split place w and j in ℕ, the element τ_{w,j} as a member of the Hecke algebra of level K(𝔑) over k.
+Membership.mem.termPosition_mem_besselU	Membership.mem.termPosition_mem_levelUnipotent	lemma	New/Filling/LevelBridge.lean:63	
+HodgeTatePair.test	PadicFreeModulePair.test	structure	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:41	A pair (S, M) of a p-adic test S and the free module M = T^n over T = S[1/p], given by S and the rank n.
+LValueData.theta_pairWeil_fockDatum	LValueData.theta_pairOscillator_fockDatum	lemma	New/Exchange/AlgebraicPartDefs.lean:176	
+theta_tripleWeil_rat_mul	theta_tripleOscillator_rat_mul	lemma	Lib/Weil/DualPair/TwoEdgesOnePair.lean:148	
+thetaIntegral_pairWeil	thetaIntegral_pairOscillator	lemma	Lib/Weil/DualPair/ThetaIntegralLaws.lean:68	
+IsHeckeOfType.toAlgebraic	IsIdeleClassCharOfType.toAlgebraic	def	Lib/ClassField/HeckeL/AutCharLFunction.lean:24	For ψ a character of finite ideles of type m(Φ_w) − m(Φ̄_w), with m(Φ_w) + m(Φ̄_w) = k constant, the algebraic Hecke character ψ|·|^{k/2} of infinity type m.
+IsHeckeOfType.toAlgebraic_locIdele	IsIdeleClassCharOfType.toAlgebraic_locIdele	lemma	Lib/ClassField/HeckeL/AutCharLFunction.lean:32	
+toBesselH	toFrameStabilizer	def	Lib/Adelic/Poincare/MiddleGroupEmbedding.lean:17	The embedding of the unitary group of the identity form on A^κ into the unitary group of the whole space with middle form `Shape.middlePairingMatrix` N, acting 
+toBesselH_mem	toFrameStabilizer_mem	lemma	Lib/Adelic/Poincare/MiddleGroupEmbedding.lean:25	
+HodgeTatePair.toGeneric	PadicFreeModulePair.toGeneric	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:88	The natural map of k-algebras B_S ×_T (T ⊕ M) → T.
+HodgeTatePair.toHodgeTest	PadicFreeModulePair.toFreeModulePair	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:63	The functor (S,M) ↦ (T,M) to the tests of Hodge cohomology, sending (f,φ) to the ring map induced by f and the second component of φ.
+Filling.toLatBasis_mem_besselU	Filling.toLatBasis_mem_levelUnipotent	lemma	New/Filling/LevelBridge.lean:40	
+HodgeTatePair.toSqZero	PadicFreeModulePair.toSqZero	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:84	The natural projection of k-algebras B_S ×_T (T ⊕ M) → T ⊕ M.
+HodgeTatePair.toTest	PadicFreeModulePair.toTest	def	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:59	The forgetful functor from pairs (S,M) to p-adic tests, sending (f,φ) to f.
+Filling.trace_besselCharMatrix_mul	Filling.trace_chainMatrix_mul	lemma	Lib/DiscreteSeries/Bruhat/BigCell.lean:93	
+Data.trace_heckeOnGood_eq	Data.trace_doubleCosetAlgebraOnGood_eq	lemma	New/Trace/GoodFormTransfer.lean:56	For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebr
+WeilData.traceOne	OscillatorData.traceOne	def	Lib/General/NumberTheory/UpsilonValues.lean:56	The element c₀ = (1 − ȷ⁻¹)/2 of E, ȷ from the Weil data;
+tripleWeil	tripleOscillator	def	Lib/Weil/DualPair/TwoEdgesOnePair.lean:89	The Weil operator of (g₂, g₁ ⊕ g₃) on Hom(V', V⁻ ⊕ V''), times a_V(det g₂) a_{V'}(det g₁)⁻¹ b_{V'}(det g₃) b_{V''}(det g₂)⁻¹ υ(det g₁)^{rk V'} υ(det g₂)^{−rk V}
+trivialHecke	trivialDoubleCosetPoly	abbrev	Lib/Adelic/Adeles/IdeleHilbert90.lean:24	For natural numbers q, m and a complex number X, the product of 1 − q^l·X over 0 ≤ l < m.
+Filling.Fits.tsum_cutBessel_classUnip	Filling.Fits.tsum_cutEquivariant_classUnip	lemma	New/Filling/PoincareSeries.lean:117	For a = (c, i) and adelic y, the sum over u ∈ 𝖴_c(g) of the cut-off function of a at uy equals W_i(y_∞) if h_c⁻¹ η f(y_f) ∈ K(g), and 0 otherwise;
+Filling.Fits.tsum_cutBessel_le	Filling.Fits.tsum_cutEquivariant_le	lemma	New/Filling/PoincareSeries.lean:127	The sum over γ ∈ Γ of |`cutBessel` a (γg)| is bounded uniformly in g.
+Space.twistedPairWeil	Space.twistedPairOscillator	abbrev	Lib/Weil/Periods/BesselIntegral.lean:28	The representation `pairWeil` of U(V) × U(V′) on 𝒮(Hom(V, V′)) with twist (a ι)(det h)·(a ι′)(det g)⁻¹, where ι, ι′ index the bases of V, V′.
+HodgeTatePair.twistForms	PadicFreeModulePair.twistForms	def	Lib/PadicComparison/HodgeTate/GaloisTwist.lean:105	The identity of ⋀_T(T^n), T = S[1/p], at each pair (S, n), as a natural map from Λ = `HodgeTatePair.formCoeff` to Λ precomposed with the twist by g.
+IntegralPlace.IsStdLevel.unfold_besselU	IntegralPlace.IsStdLevel.unfold_levelUnipotent	lemma	New/Filling/StandardLevel.lean:219	
+unipotentBelow_eq_besselU	unipotentBelow_eq_levelUnipotent	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:123	For l ≥ ϱ, the block unitriangular group 𝒩_{<l} (`unipotentBelow`) equals the Bessel unipotent group 𝖴.
+unipotentBelow_le_besselU	unipotentBelow_le_levelUnipotent	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:125	
+IntegralPlace.IsStdLevel.unipotentMass_mul_inner_besselVector	IntegralPlace.IsStdLevel.unipotentMass_mul_inner_equivariantVector	lemma	New/Filling/TopFloor.lean:148	For a standard level and K(g) ≤ Z ≤ K:
+unipotentOf_mem_besselU0	unipotentOf_mem_frameFixingUnipotent	lemma	Lib/DiscreteSeries/Bessel/UnipotentCoords.lean:204	
+unitriGroup_top_eq_besselU	unitriGroup_top_eq_levelUnipotent	lemma	Lib/DiscreteSeries/Bruhat/FloorGroups.lean:139	The top group Q_{ϱ+2} equals the Bessel unipotent group 𝖴.
+WeilData.upsilonU1	OscillatorData.upsilonU1	def	Lib/Weil/Construction/PairDefs.lean:276	The restriction of υ to the norm-one ideles, as a character of U(1)(𝔸) trivial on rational points.
+WeilData.upsilonU1_hasWeight	OscillatorData.upsilonU1_hasWeight	instance	Lib/ClassField/HeckeCharacter/SplittingCharOnU1.lean:43	
+WeilData.val_scaleIdele_fst	OscillatorData.val_scaleIdele_fst	def	Lib/General/NumberTheory/UpsilonValues.lean:49	The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite part is α.
+WeilData.val_scaleIdele_snd	OscillatorData.val_scaleIdele_snd	def	Lib/General/NumberTheory/UpsilonValues.lean:49	The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite part is α.
+val_toBesselH_apply_coe	val_toFrameStabilizer_apply_coe	def	Lib/Adelic/Poincare/MiddleGroupEmbedding.lean:17	The embedding of the unitary group of the identity form on A^κ into the unitary group of the whole space with middle form `Shape.middlePairingMatrix` N, acting 
+Lift.RootTowerChart.JumpLattice.valueAt_coordRetract_sub_mem_hodgeFil	Lift.RootTowerChart.JumpLattice.valueAt_coordRetract_sub_mem_tAdicFil	lemma	New/Lift/HodgeExpansion.lean:120	
+Lift.RootTowerChart.JumpLattice.valueAt_mem_hodgeFil_of_mem_ainfLattice	Lift.RootTowerChart.JumpLattice.valueAt_mem_tAdicFil_of_mem_ainfLattice	lemma	New/Lift/ExponentLattices.lean:130	
+Lift.RootTowerChart.JumpLattice.valueAt_mem_of_hodgeFil_le	Lift.RootTowerChart.JumpLattice.valueAt_mem_of_tAdicFil_le	lemma	New/Lift/ExponentLattices.lean:243	If x has exponents c at i and μ is a form of type u at the letter a steps before i, then μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+
+Space.varrho_pairWeil	Space.varrho_pairOscillator	lemma	Lib/Weil/DualPair/PairSplitting.lean:200	
+IsCutBessel.volumeExponent_eq	IsCutEquivariant.volumeExponent_eq	lemma	New/RealPlace/ComplexShells.lean:32	
+BesselSystem.W	EquivariantSystem.W		New/Filling/BesselSystem.lean:104	
+HodgeTatePair.wedgePairing	PadicFreeModulePair.wedgePairing	abbrev	Lib/PadicComparison/HodgeTate/HodgeTatePairs.lean:120	The natural map Λ ⊗ Λ → Λ given by the wedge product in ⋀_T M.
+weightedNorm_realWeil_le	weightedNorm_realOscillator_le	lemma	Lib/Weil/Fock/MixedFockModel.lean:120	
+WeilData	OscillatorData	class	Lib/General/NumberTheory/UpsilonValues.lean:30	Weil data on a stably unramified E:
+weilDeriv	oscillatorDeriv	def	Lib/General/LinearAlgebra/HuaIntegral.lean:57	For signs ε, the complex-linear map from ι×ι matrices to operators on polynomials, u ↦ Σ_{a,b} u_{ab} A_a B_b.
+weilMatrixCoeff	oscillatorMatrixCoeff	abbrev	Lib/SiegelWeil/RallisInner/SharpData.lean:77	The matrix coefficient g ↦ ⟨f′, ω(g, 1)f⟩ on the adelic unitary group of S, for ω = `pairWeil` with characters 1 and b;
+weilMultiplier	oscillatorMultiplier	def	Lib/Weil/Construction/ThetaFunctional.lean:129	The multiplier Δ(g) = Δ_f(g_f) ∏_τ conj(det d_τ) for g in G, d_τ the block of g_τ on the negative coordinates.
+weilMultiplier_fromBlocks	oscillatorMultiplier_fromBlocks	lemma	Lib/Weil/Construction/DataProduct.lean:108	The multiplier Δ is multiplicative on blocks:
+weilMultiplier_neg	oscillatorMultiplier_neg	lemma	Lib/Weil/DualPair/PairSumNegation.lean:197	
+Heisenberg.IsVacuum.weilOp	Heisenberg.IsVacuum.oscillatorOp	def	Lib/Weil/Construction/WeilOperators.lean:23	For an action B with any cocycle c and multiplier Δ, and g in G, the bounded operator v ↦ Δ(g) ∫ v(y) ρ(gy)vac dμ(y) on the reproducing space.
+Heisenberg.IsVacuum.weilOp_mul	Heisenberg.IsVacuum.oscillatorOp_mul	lemma	Lib/Weil/Construction/WeilOperators.lean:49	Cocycle relation for the Weil operators ω attached to a vacuum e and an action with cocycle c:
+Heisenberg.IsVacuum.weilOp_one	Heisenberg.IsVacuum.oscillatorOp_one	lemma	Lib/Weil/Construction/WeilOperators.lean:45	
+Heisenberg.IsVacuum.weilOp_triple	Heisenberg.IsVacuum.oscillatorOp_triple	lemma	Lib/Weil/Construction/WeilOperators.lean:33	
+Heisenberg.IsVacuum.weilRep	Heisenberg.IsVacuum.oscillatorRep	def	Lib/Weil/Construction/WeilOperators.lean:68	The Weil representation:
+Heisenberg.IsVacuum.weilRep_eq_integral	Heisenberg.IsVacuum.oscillatorRep_eq_integral	lemma	Lib/Weil/Construction/WeilOperators.lean:78	
+Heisenberg.IsVacuum.weilRep_heisOp	Heisenberg.IsVacuum.oscillatorRep_heisOp	lemma	Lib/Weil/Construction/WeilOperators.lean:75	
+Heisenberg.OrthogonalSum.weilRep_tmul	Heisenberg.OrthogonalSum.oscillatorRep_tmul	lemma	Lib/Weil/Construction/OrthogonalSum.lean:101	
+DividedLattice.weilScalar	DividedLattice.oscillatorScalar	def	New/Rows/GluedFormTheta.lean:161	The number χ(δ)|δ|^(−r/2), with δ the idele equal to det γ at the chosen places and 1 elsewhere, r the rank of W, χ = `AutChar.spaceChar` of O.a and r.
+HodgeTest.withIndex	FreeModulePair.withIndex	abbrev	Lib/Cohomology/Hodge/HodgeSite.lean:122	For a finite set ι, the functor A ↦ (A, A^ι) from k-algebras to pairs, an algebra map acting coordinatewise on A^ι.
+ArrowPair.zeroTerm_splitting_tripleWeil	ArrowPair.zeroTerm_splitting_tripleOscillator	lemma	New/Seesaw/EdgePair.lean:179	The constant term along `ArrowPair.splitting` intertwines the action of U(X) × U(X') × U(X₀) through V, V', V'' with the action of (g, g', D.embX k) for X, X', 
+WeilData.α	OscillatorData.α		Lib/General/NumberTheory/UpsilonValues.lean:34	
+WeilData.υ_inert	OscillatorData.υ_inert		Lib/General/NumberTheory/UpsilonValues.lean:37	
