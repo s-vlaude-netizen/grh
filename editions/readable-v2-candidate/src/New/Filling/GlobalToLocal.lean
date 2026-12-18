@@ -74,7 +74,8 @@ lemma ratToInf_swapElem_mul {σ p} v : S.ratToInf (swapElem 𝔰.ϱ p * σ) v = 
 adelic element x integral off T, with x in 𝖴 if y is, and in 𝖧 if y is. -/
 lemma exists_toPlaces_eq y : ∃ x, S.toPlaces T x = y ∧ S.IsIntegralOff T x ∧
   (y ∈ levelUnipotent → x ∈ levelUnipotent) ∧ (y ∈ frameStabilizer →
-  x ∈ frameStabilizer) := let f : GL 𝔰.BasisIndex _ →* _ :=
+  x ∈ frameStabilizer) :=
+                  let f : GL 𝔰.BasisIndex _ →* _ :=
     unitsMapNonUnital ⟨⟨(Matrix.map · (adeleOfLocal T)), by simp⟩, by simp, by aesop⟩
   ⟨⟨f y, have ⟨z, k⟩ := add_left_surjective 1 y.1.1
     by simpa [mem_U, ← k, ← S.map_splitPairingMatrix_latMiddle (evalPlaces T), mul_add, add_mul, add_assoc,

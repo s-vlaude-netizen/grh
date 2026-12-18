@@ -75,7 +75,7 @@ lemma map_projOn {f} {F : _ → _} (h : ∀ y ∈ stdLattice E n, L (V.finHeisOp
 
 @[simp] lemma projOn_ϱ {y} (h : ∀ i, ∀ w ∈ S.conjClosure, (y i).2 w = 0) f : V.projOn S (V.ϱ y f) =
   V.ϱ y (V.projOn S f) := (V.map_projOn 1).trans (V.map_projOn _ (by simp [adelicHeis,
-  ϱ_swap _ y, dotProduct, ← mul_rotate, show ∀ i, (y i).2 * idem S.conjClosure = 0 by aesop])).symm
+  ϱ_swap _ y, dotProduct, ← mul_rotate, show ∀ i a b, (y i).2 * a * (idem S.conjClosure * b) = 0 by intro i a b; rw [mul_mul_mul_comm]; simp [show (y i).2 * idem S.conjClosure = 0 by aesop]])).symm
 
 @[simp] lemma projOn_integrated : V.projOn S (V.integrated v f) =
   V.integrated v (V.projOn S f) := by apply map_integrated; bound
