@@ -210,10 +210,10 @@ lemma InducesPlacePair.atPlace_eq_one {v g} (h : InducesPlacePair w v) (e :
 /-- For w split there are a ≠ 0 (−1 if w ∤ l) and a linear T not increasing sup norms with
 TF = a·ι(P.coeff j)·F, F = `padicModel` κ κ' M f, whenever f has Hecke polynomial P at w and M
 intertwines the weights on GL_N(E_w). -/
-lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a = -1) ∧ ∃ T :
+lemma exists_padicModel_doubleCoset_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a = -1) ∧ ∃ T :
   _ →ₗ[PadicAlgCl l] _ → _, (∀ φ r, (∀ z, ‖φ z‖ ≤ r) → ∀ z, ‖T φ z‖ ≤ r) ∧
   ∀ {κ' f} M P, let F := padicModel (n := Fin N) κ κ' M f
-  HasHeckePolyAt f w hw P → (∀ g : GL (Fin N) _, let z := padicComponents (atSplit hw g)
+  HasDoubleCosetPolyAt f w hw P → (∀ g : GL (Fin N) _, let z := padicComponents (atSplit hw g)
     highestWeightRep κ.1 κ.2 z * M * highestWeightRep κ'.1 κ'.2 z⁻¹ = M) → T F = (a * ιℓ (P.coeff j)) • F :=
   let s U : Gf E (Fin N) := atSplit hw (transposeGL (basicCosetRep U))
   let Y := Option.elim' 1 fun (U, a, b) ↦ highestWeightRep κ.1 κ.2 (padicComponents (s U)) a b
@@ -225,7 +225,7 @@ lemma exists_padicModel_hecke_contraction j : ∃ a ≠ 0, (↑l ∉ w.1 → a =
     simp [field, ← sum_product', (exists_norm_finsetSum_le ..).elim
     fun _ ↦ (·.2.trans (norm_mul_le_of_le (hT _) (H _)))]), fun M P ⟨k, t, p, e⟩ hL ↦ by
     simp [p, _root_.funext_iff, mul_assoc, ← mul_sum, -Int.cast_ite, -mul_eq_mul_left_iff,
-   ← by simpa [heckeSplit, heckeGL_eq_sum ((mem_sphericalAt_iff _).1 k)] using
+   ← by simpa [splitDoubleCosetOperator, doubleCosetOperatorGL_eq_sum ((mem_sphericalAt_iff _).1 k)] using
       (congr(padicModel _ _ M $(e (N - j)) ·))]
     congr!
     simpa [padicModel, ← mulVec_mulVec] using! congr($(hL _).mulVec ..)⟩

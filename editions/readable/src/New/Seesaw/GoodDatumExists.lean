@@ -8,7 +8,7 @@ denominators. An invariant admissible combination yields a good datum computing 
 chain. -/
 seal Finset.univ Finset.sum Finset.prod
 
-open Finset Ideal Matrix Modulus Space TensorProduct TensorChain Weil
+open Finset Ideal Matrix Modulus Space TensorProduct TensorChain Oscillator
 
 namespace Data
 
@@ -55,7 +55,7 @@ lemma exists_isAdmissibleComb_reducedVacuum : ∃ C : ℂ, ∀ ϑ y,
     (projOn_vacElem _)) _) 1 1 (fun x hx ↦ by
     erw [G.onHom_fin]; generalize e : Prod.snd _ = g
     have I : g ∈ localLevel _ {w | ↑ϑ.levelNorm ∉ w.1} := by simp_all [localLevel, ← e]
-    exact isAdmissibleComb_weil_vacElem _ (mul_one _) (fun y hy ↦
+    exact isAdmissibleComb_oscillator_vacElem _ (mul_one _) (fun y hy ↦
       mulVec_eq_sum _ g.1.1 ▸ (weightedTranslations ..).sum_mem fun j _ i w h
       ↦ by erw [mul_left_comm, map_mul]; exact mul_le_one' ((I w h).isIntMatrix ..) (add_mem
       hx (fun j w _ ↦ mem_Ô.1 (mul_mem (star_mem_Ô (coe_mem_Ô _)) (hy j)) w) j w h))

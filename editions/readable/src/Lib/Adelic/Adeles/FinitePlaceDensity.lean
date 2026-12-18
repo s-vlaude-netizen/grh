@@ -106,7 +106,7 @@ variable {E : Type} [Field E] [NumberField E] (S : Finset (FinPlace E)) [NumberF
 instance : ContinuousStar (LocProd S) :=
     ⟨continuous_pi fun _ ↦ (continuous_locMap ..).comp (continuous_apply _)⟩
 
-variable [WeilData E] in
+variable [OscillatorData E] in
 instance : IsAdelic (A := LocProd S)
   O := by refine' { exists_topology := ⟨isOpen_O, isCompact_O⟩, isValuationPair := valPair, .. } <;>
   simp [locProd_O_eq_map_evalPlaces, ← map_mul] <;> grind [isAdelic_Ô, IsAdelic, IsStarStable]
@@ -253,7 +253,7 @@ lemma IntegralPlace.quadricMeasure_cone_le (hμ : idealZeta P.R μ ≤ 2) (hd : 
 h(v,e) − τ(h(e,e) − h(z,z)). Then g = 1 + β⁻¹(βu h(v, ·) − (v + ςu) h(u, ·)) is unitary (β⁻¹
 = 0 for non-units), in U(V_ϱ) if e ∈ V_ϱ, and ge = z if h(e,e) = h(z,z), β a unit. -/
 lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
-  𝔰.Form A} {e} [IsHermUnit T.splitPairingMatrix] {u} : let l := 𝔰.besselFrame 𝔰.top; let z := Pi.single l 1
+  𝔰.Form A} {e} [IsHermUnit T.splitPairingMatrix] {u} : let l := 𝔰.frameIndices 𝔰.top; let z := Pi.single l 1
     let h x y := star x ⬝ᵥ T.splitPairingMatrix *ᵥ y; star u ᵥ* T.splitPairingMatrix = z ∧ u l = 0 → ∃ k,
     let g :=
       U.of isUnit (1 + (e l)⁻¹ʳ • (vecMulVec (e l • u) (star (e - z) ᵥ* T.splitPairingMatrix) -
@@ -265,7 +265,7 @@ lemma IntegralPlace.exists_eichler_orbitPoint_eq {T :
     star_vecMul, star_form, ← dotProduct_mulVec, ↓op_smul_eq_smul, -mulVec_single, -Pi.star_single,
     mulVec_sub, ((dotProduct_mulVec ..).trans congr($a ⬝ᵥ ·)),
     ← star_form conjTranspose_eq u]; intros; match_scalars <;> grind [inverse_non_unit,
-    besselFrame_last]
+    frameIndices_last]
   simp [*, vecMulVec_apply]
 
 /-- The group of units of R, as a subset of A. -/
@@ -298,7 +298,7 @@ attribute [local simp] integralOff dotProduct evalAt_adeleOfLocal_of_notMem
 
 /-- Fourier inversion: for Mm = 1, β = β̄, a finite measure μ and C = `codifferent` E M of finite
 volume, |∫_{z ∈ C}∫ψ_f(z(x^*x − β)/2) dμ(x) dz| equals vol(C)·μ{x : m(x^*x − β) ∈ Ô}. -/
-lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [WeilData E] {m β : 𝔸f E} [n :
+lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [OscillatorData E] {m β : 𝔸f E} [n :
   Fact (volume (SetLike.coe (codifferent E M)) < ∞)] (u : M * m = 1) (hβ : star β = β) {μ :
   Measure (κ → _)} (_ : IsFiniteMeasure μ) : ‖∫ z in SetLike.coe (codifferent E M), ∫ x,
   (ψf E ((2⁻¹ : E) * (z * (star x ⬝ᵥ x - β))) : ℂ) ∂μ‖ₑ =
@@ -319,7 +319,7 @@ lemma enorm_integral_codifferent {M : ℕ} {E} [Field E] [CMType E] [WeilData E]
 /-- Let sm = 1, β = β̄, ζ_Ô(μ) ≤ 2, 2μ+2 ≤ |κ|. Integrals of f(x_T) over x integral off T with
 m(x*x−β−a) ∈ Ô are v times the same integrals at T, for a finite v with vol(`codifferent` E s)·ν{Γ :
 mΓ/δ ∈ R}·v ≤ ζ_Ô(μ)vol(Ô)^|κ|. -/
-lemma IntegralPlace.mass_near_quadric_off_places_le {E} [Field E] [CMType E] [WeilData E] {m β :
+lemma IntegralPlace.mass_near_quadric_off_places_le {E} [Field E] [CMType E] [OscillatorData E] {m β :
   𝔸f E} [n : Fact (volume (SetLike.coe (codifferent E s)) < ∞)] (u : s * m = 1) (hβ : star β =
   β) {T} [Finset.StarStable T] [P : IntegralPlace (LocProd T)] (hμ : idealZeta (Ô E) μ ≤ 2)
   (hd : 2 * (μ + 1) ≤ card κ) : ∃ v ≠ ∞, volume (SetLike.coe (codifferent E s)) *

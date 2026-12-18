@@ -28,9 +28,9 @@ noncomputable def parahoricEigenspace f (c : _ → ℂ) := levelSpace ρ.ρ proI
 /-- For smooth ρ, a uniformiser ϖ and any function χ, the pro-p Iwahori Hecke operator of
 diag(ϖ,1,…,1) preserves the pro-p Iwahori fixed vectors on which each integral k fixing the
 first coordinate line modulo ϖ acts by χ of its top left entry. -/
-lemma heckeCoset_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
+lemma doubleCosetOperator_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
   exp (-1)) {χ} : let t := diagGL (mulSingle 0 ϖ)
-  parahoricEigenspace ρ (min 1) (χ ∘ (· 0 0)) ∈ (heckeCoset ρ.ρ proIwahori t).invtSubmodule := by
+  parahoricEigenspace ρ (min 1) (χ ∘ (· 0 0)) ∈ (doubleCosetOperator ρ.ρ proIwahori t).invtSubmodule := by
   intro t y ⟨h₀, (hy : ∀ k, _)⟩
   -- the mean over the stabiliser `S` of `y`, normal in the parahoric, which contains `proIwahori`
   let S := blockParahoric (min 1) ⊓ (MulAction.stabilizer _ y).comap ρ.ρ.toHomUnits
@@ -47,5 +47,6 @@ lemma heckeCoset_mem_parahoricEigenspace {ϖ : (LocField w)ˣ} (hϖ : v ϖ.1 =
       t $(((hy _ (conj_monomial_mem_blockParahoric (mulSingle (0 : Fin N) ϖ) 1 ⊤
       ⟨m, by simp⟩ (by grind [Equiv.Perm.one_apply, Units.val_one, log_one, log_exp])).1).trans
       (by simp [← map_inv, mul_comm])).trans (hy _ m).symm)))
-  simp_all [parahoricEigenspace, heckeCoset_mulSingle_zero_eq hϖ, by simpa using D 1, t,
+  simp_all [parahoricEigenspace, doubleCosetOperator_mulSingle_zero_eq hϖ, by
+                                                                     simpa using D 1, t,
     smul_comm (χ _)]

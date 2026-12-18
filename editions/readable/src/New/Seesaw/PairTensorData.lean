@@ -81,7 +81,7 @@ abbrev GridForm z a b := (gridSpace ..).Form (D.gridKernel z a b true)
 /-- The character μ⁰_{l+1} ϑ^{l+1} υ^⌊|n|/2⌋ if c is true, and the untwisted μ⁰_{l+1} υ^⌈|n|/2⌉
 if c is false. -/
 def gridChar := D.liftChar (bif c then ϑ.pow (l + 1) else .one) (l + 1) *
-  WeilData.upsilonU1 ^ ((card n + (!c).toNat) / 2)
+  OscillatorData.upsilonU1 ^ ((card n + (!c).toNat) / 2)
 /-- The family ω_w^{l+1} ϑ_w^{l+1} of residue field characters if c is true, ω_w^{l+1}
 otherwise: the tame part of μ_{l+1}⁰ϑ^{l+1}, respectively μ_{l+1}⁰. -/
 abbrev gridTamePart := D.liftTamePart (bif c then ϑ.pow (l + 1) else .one) (l + 1)
@@ -191,7 +191,7 @@ lemma v_chosenIdele w : Valued.v (D.chosenIdele.1 w) = Valued.v ((algebraMap _ (
 
 lemma valuation_shift_const_eq_ideleA_norm {k hk} w : Valued.v (((D.gradingY k hk).c : 𝔸f _) w) =
   Valued.v ((D.ideleA * star D.ideleA.1) w) :=
-  have := congr($(@id (D.ideleA.1 * _ = _) (divp_mul_cancel ..) ▸ WeilData.self_dual w) *
+  have := congr($(@id (D.ideleA.1 * _ = _) (divp_mul_cancel ..) ▸ OscillatorData.self_dual w) *
     $(w.intValuation_eq_exp_neg_multiplicity
     (ne_zero_of_differentIdeal_eq_span Parameters.different_eq_span_varpi)))
   eq_of_inv_mul_eq_one (by simp [gradingY, ← (congr($D.piGBar_mul_star) : _ = (D.gProd : D.E)),

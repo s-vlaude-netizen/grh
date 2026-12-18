@@ -25,7 +25,7 @@ lemma Filling.exists_reduceAboveG_eq (t : ∀ _, _) : ∃ y, ∀ x, S.reduceAbov
 /-- At the chosen place w, the component s_w (its inverse adjoint if d.1 is true, that is,
 modulo w̄) fixes the nonzero vector of the span of the frame with coordinates d.2. -/
 def Filling.vectorFixer {i} (w : S.chosenPlaces i) (d : _ × {v : _ → ResField w.1 // v ≠ 0}) :=
-  (MulAction.stabilizer _ (inclMatrix _ 𝔰.besselFrame *ᵥ d.2.1)).comap (.mk' (fun s : S.GRes ↦
+  (MulAction.stabilizer _ (inclMatrix _ 𝔰.frameIndices *ᵥ d.2.1)).comap (.mk' (fun s : S.GRes ↦
   S.idOrInvAdjoint d.1 (s i w)) (by simp))
 
 /-- For some finite set of primes w or w̄ above g with product of norms at least x, s fixes
@@ -82,7 +82,7 @@ def Filling.classCoordX₀ (c : S.Classes) := middleBaseChange 𝔰 S.piBar * c.
 /-- The real number |S̄|·#{c}·N^{−kf}·(2τ²)^i, with #{c} the number of classes, k = |κ| and f
 the number of infinite places; S̄ is the reduction of the Bessel subgroup
 (`Filling.reducedImage`), τ = `Filling.tailScale`. -/
-abbrev Filling.countWeight i := Nat.card (S.reducedImage besselS) * card S.Classes / S.N ^
+abbrev Filling.countWeight i := Nat.card (S.reducedImage equivarianceGroup) * card S.Classes / S.N ^
   (𝔰.k * numInfPlaces E) * (2 * S.tailScale ^ 2) ^ i
 
 variable (j) (γ : S.G E)
@@ -102,7 +102,7 @@ def Filling.CongruentTerms (c' : S.Classes) (γ γ' : S.G E) := ∃ s, γ ∈ S.
 def Filling.termDiscNorm := ∏ v, ‖Φ v (S.termDisc γ)‖
 
 /-- The set of archimedean points y such that at every infinite place y_v lies in `frameBox` of size
-`Filling.boxSize` and `besselSize` y_v ≤ b^{6(ϱ+1)+2}. -/
+`Filling.boxSize` and `equivarianceSize` y_v ≤ b^{6(ϱ+1)+2}. -/
 def Filling.boxedPoints :=
   {y : NumberField.InfinitePlace E → 𝔰.G₁ | ∀ v, y v ∈ frameBox S.boxSize ∧ InCut (y v) S.b}
 
@@ -112,5 +112,5 @@ def Filling.IsNear := ∃ y ∈ S.boxedPoints, (S.ratToInf γ)⁻¹ * y ∈ S.bo
 
 /-- The finite character `Filling.unipotentChar` takes the same value at u and at γ⁻¹uγ for every
 rational u in 𝖴 ∩ γ𝖴γ⁻¹. -/
-def Filling.CharsAgree := ∀ u ∈ besselU, ∀ u' ∈ besselU, u * γ = γ * u' →
+def Filling.CharsAgree := ∀ u ∈ levelUnipotent, ∀ u' ∈ levelUnipotent, u * γ = γ * u' →
   S.unipotentChar (S.ratToFin u) = S.unipotentChar (S.ratToFin u')

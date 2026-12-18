@@ -86,7 +86,7 @@ lemma Data.chain₂_pairTranslates_eq_smul_chain {P} (D : Data P) [PadicPlace _]
   chain (D.liftKernel ϑ) (fun j ↦ (D.liftKernel ϑ j).ω (D.diagPointN j, D.diagPointN _) <| l.name
   (lastColDatum lastBasisVector) (v j)) _ ((fourierOp (D.nonInducedRep 0) ^ (D.ϱ + 1)) φ) := by
   refine ⟨_, ?_, fun v φ a ↦ have o j f g k := eq_inv_smul_iff.2 (congr($(D.liftKernel_ω ϑ j) _ _
-    ).trans (l.pairWeilFinite_name g f _ _ k (v j))).symm
+    ).trans (l.pairOscillatorFinite_name g f _ _ k (v j))).symm
     have w j a b Φ φ := by simpa using
       (D.liftKernel ϑ j).lift_equivariant a b Φ (smoothFormRep _ _ a⁻¹ φ)
     .trans (congrArg (compUpTo · _ _) (by ext; simp [TensorChain.liftInPairs,
@@ -124,9 +124,9 @@ lemma Data.gaugeLe_Bmu_at_N {P} (D : Data P) [PadicPlace D.N] (l := D.isSplitLev
   obtain ⟨⟨A, r, e⟩, B, s, f⟩ := D.atPlaces_conj_mem_mirabolic a,
     D.atPlaces_conj_mem_mirabolic ⟨b, hb⟩⁻¹; ext1
   simp [liftKernel_ω, lastColDatum,
-    pairWeilFinite_name, -coe_units_inv]; congr 1; dsimp [IsSplitLevel.name, comp_def]
+    pairOscillatorFinite_name, -coe_units_inv]; congr 1; dsimp [IsSplitLevel.name, comp_def]
   rw [← atPlaces_embedGL (diagN ..), ← atPlaces_embedGL (diagN (InitIndex _ j) _),
-    pairWeil_name_of_mem disjoint_star (hΨ := by
+    pairOscillator_name_of_mem disjoint_star (hΨ := by
     simpa only [onHom_snd_inv_mulVec, vecToMat_matToVec, Matrix.map_mul, comp_def] using!
       (l.isSchwartzBruhat_liftFn _).comp_mulVec
       (G.onHom (s := 1) (s' := 1) ((1, _), 1, _)).2⁻¹.1) (levelOf_le_Kf a.2.1) (levelOf_le_Kf hb.1)]
@@ -138,7 +138,7 @@ attribute [local simp] mul_assoc QuotientGroup.eq atPlace_atSplit_of_ne mul_sum 
 
 attribute [-simp] MonoidHom.coe_range
 
-/-- Let l lie in a marked set Λ, T be twisting data on the tops inducing l or l̄, and `HeckeSizes`
+/-- Let l lie in a marked set Λ, T be twisting data on the tops inducing l or l̄, and `DoubleCosetSizes`
 hold. Then Y = `Data.IsMarked.markOperator` keeps the integral columns 𝒜, and [𝒜 : Y𝒜 + p^s𝒜] ∣ p^c,
 c ≤ (z + xs + y)·dim.
 
@@ -148,7 +148,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
   (T : TwistingData N W embValRing) (hp : ¬IsUnit (T.p : embValRing)) (e : T.p = p) (t : _ ≃ Subtype
   Q) (hS : ∀ σ, Q σ ↔ σ ∈ D.tops ∧ (inducedPlace σ = l ∨ inducedPlace σ = star l)) (hc : ∀ s x,
   T.ι s x = ite (T.isEven s) (Φ (t s).1) ((Φ (t s)).comp conj) x) (hA : markExponent l = D.a * #{s
-  | T.isEven s}) (big : HeckeSizes T.P T.o₀ N D.k D.a (D.ceilLogM p) ℓ x y z) s : HasType ↑T.p
+  | T.isEven s}) (big : DoubleCosetSizes T.P T.o₀ N D.k D.a (D.ceilLogM p) ℓ x y z) s : HasType ↑T.p
   D.integralColumns s (L.markOperator ⟨l, a⟩) ((z + x * s + y) * Module.finrank ℂ D.Column) := by
   have q : D.X 0 ≃ Fin D.k := equivFinOfCardEq (by simp [↓card_X, n])
   let P := parahoric W (twoBlock D.k (D.ceilLogM p))
@@ -197,7 +197,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
     (.restrict ((Φ τ).comp conj) _ _ fun _ ↦ (isEquiv_placeOfEmb _).le_one_iff_le_one.2) ·, · ▸
     rfl⟩) else ⟨1, ext (by simp [by simpa using hψ (ite_eq_right h) 0])⟩ : ∃ m : GL _ _,
     schur (fun () ↦ D.κ τ) (fun _ ↦ (γ b).1.1.map (Φ τ ∘ conj)) = schur _ fun _ ↦ m.1.map c)
-  convert T.hasType_twisted_hecke hp big f o g⁻¹ ((highestWeightRep _ 0).toHomUnits ∘ m) (.trans
+  convert T.hasType_twisted_doubleCosetOperator hp big f o g⁻¹ ((highestWeightRep _ 0).toHomUnits ∘ m) (.trans
     (.piEquivPiSubtypeProd Q _) (.prodCongr (t.piCongr fun s ↦ (ψ (ite_eq_left ((hS _).1 (t
     s).2).1)).symm.trans (.piUnique _)).symm (.refl _))) ?_ (fun F ↦ eq_of_eq_on_class_reps hρ ?_) _
   refine le_antisymm (fun φ H ↦ ⟨fun c ↦ (⟨_, (highestWeightRepGauge_le_one_iff _ (r1 c)).1
@@ -215,7 +215,7 @@ lemma Columns.hasType_markOperator {P p} {D : Data P} [Fact p.Prime] [PadicPlace
       d⁻¹)] using! hM.2 ((invTransposeGL_mem_intGL _).2 (hM.1 (hP.2 h.2))), by simp +contextual [H,
     h]⟩)))).elim fun e f ↦ Prod.ext e (Quotient.out_equiv_out.1 (QuotientGroup.leftRel_apply.2 (hP.1
     (hw'.2 ⟨g b * (g b')⁻¹, by simp [hg, mul_inv_eq_one.1 f]⟩))))
-  ext x; dsimp [IsMarked.markOperator]; erw [(heckeFun_eq_sum_pullback (J :=
+  ext x; dsimp [IsMarked.markOperator]; erw [(convolutionAction_eq_sum_pullback (J :=
     P) _ ((mem_sphericalAt_iff hl).1 (levelSpace_anti hv (f
     F).2)) univ (δ x) (fun z h ↦ ?_) (by simp [δ, ← hP]) _).2] <;> simp [δ, *, -hM, -map_mul]
   congr with b; erw [G (x, b)]

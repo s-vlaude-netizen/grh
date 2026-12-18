@@ -35,10 +35,10 @@ lemma Filling.amplitudeSum_eq_zero_of_not_charsAgree [StablyUnram E]
     tsum_subtype _ fun u : S.classUnip c ↦ φ _ (S.ratToInf u * _)]
   simp +contextual [indicator, *, mul_assoc, mul_smul]
   simp [mul_smul, integral_smul, (fun i ↦ ((q γ).integral_orbitMeasure i).symm.trans
-    (integral_quotMeasure_eq_zero_of_twist volume (i ⟨·, ·⟩) continuous_besselKernel
-    (by simp [unipotentChar]) z (mul_inv_eq_of_eq_mul e ▸ besselKernel_besselU_mul a b γ))) fun ⟨_,
-    u, h, rfl⟩ y ↦ by simp [besselKernel, mul_assoc, besselFn_mul_of_mem_classUnip u,
-    ← besselFn_mul_of_mem_classUnip ⟨_, QuotientGroup.eq.1 h.symm⟩ (_ * y)]]
+    (integral_quotMeasure_eq_zero_of_twist volume (i ⟨·, ·⟩) continuous_equivariantKernel
+    (by simp [unipotentChar]) z (mul_inv_eq_of_eq_mul e ▸ equivariantKernel_levelUnipotent_mul a b γ))) fun ⟨_,
+    u, h, rfl⟩ y ↦ by simp [equivariantKernel, mul_assoc, equivariantFn_mul_of_mem_classUnip u,
+    ← equivariantFn_mul_of_mem_classUnip ⟨_, QuotientGroup.eq.1 h.symm⟩ (_ * y)]]
 
 /-- If γ satisfies `Filling.CharsAgree` and the frames f, γf share a vector with leading
 coefficients
@@ -53,9 +53,11 @@ lemma Filling.hasCommonFlagVector_of_le {γ} (hr : S.CharsAgree γ) a c c' (h : 
   grind [i (this.imp (by simp [forall_fin_succ, init]; grind))]
   have ⟨v, Z⟩ := exists_star_vecMul_eq S.ratPairingMatrix (l ᵥ* γ)
   let r := S.g * S.ϖ * -t
-  obtain ⟨⟨u, a, _⟩, w, b, _⟩ := exists_mem_besselU_eq_eichlerMap _ x r (by simp [star_mulVec,
+  obtain ⟨⟨u, a, _⟩, w, b, _⟩ := exists_mem_levelUnipotent_eq_eichlerMap _ x r (by
+                                                                            simp [star_mulVec,
     ← U.form_mul_inv_eq, ← Z ▸ vecMul_vecMul ..] : star (γ *ᵥ v) ᵥ* S.ratPairingMatrix =
-    l ᵥ* 1) (by grind) h, exists_mem_besselU_eq_eichlerMap _ y r Z (by grind) k
+    l ᵥ* 1) (by grind) h, exists_mem_levelUnipotent_eq_eichlerMap _ y r Z (by
+                                                                       grind) k
   simpa [*, r, unipotentChar, gIdele, selfDualChar, ratToFin, simpleRootSum_adelicToFin, ← map_mul,
     mul_assoc, Circle.ext_iff, -vecMul_one] using! hr u a w b (by ext : 2; simp [*, ext_iff_mulVec,
     U.form_mulVec_mulVec, ← mulVec_mulVec, frameImage_mulVec γ.1.1, eichlerMap_mulVec, mulVec_sub])
@@ -93,12 +95,12 @@ variable [StablyUnram E]
 
 variable [ok : S.IsAdmissible] {C w : ℝ} (hC : 0 ≤ C) {Ω : Set _} {T X} (hT : S.IsStable T)
   (h₁ : (∃ γ ∈ T, ∃ c c', ∃ s ∈ Ω, γ ∈ S.termsOver c s c' ∧ IsNormalForm 0 γ) →
-  S.tailScale ^ 20 * S.besselEnergy ≤ C)
-  (hx : X ≠ 0) (hq : ∀ s ∈ Ω, S.FixesNormAtLeast s X) (hw : 0 ≤ w) (hz : S.besselEnergy ≤ C)
+  S.tailScale ^ 20 * S.equivarianceEnergy ≤ C)
+  (hx : X ≠ 0) (hq : ∀ s ∈ Ω, S.FixesNormAtLeast s X) (hw : 0 ≤ w) (hz : S.equivarianceEnergy ≤ C)
 
 include hC hT h₁ hx hq hw hz
 
-/-- Put 𝖽₁ = `Filling.besselEnergy`, 𝖽 = `Filling.mainEnergy`, τ = `Filling.tailScale`, ν =
+/-- Put 𝖽₁ = `Filling.equivarianceEnergy`, 𝖽 = `Filling.mainEnergy`, τ = `Filling.tailScale`, ν =
 `Filling.unipCovolume`; "s fixes X" is `Filling.FixesNormAtLeast` s X.
 T stable of level j, all s ∈ Ω fixing X ≥ 1; C ≥ 𝖽₁, ≥ τ²⁰𝖽₁ if a term has `IsNormalForm`
 0, ≥ τ¹²𝖽/X^|κ| if j > ϱ and R omits a link. If cut `Filling.linkEnergy` ≤ wν², the cut energy
@@ -116,7 +118,7 @@ lemma Filling.energy_le_of_level_pairs j R (hc : ∀ γ ∈ T, S.HasLevel j γ) 
   simp (disch := intros; positivity) [← Finset.sum_subtype_eq_sum_filter, ofReal_sum_of_nonneg]
   have m {α β : Type} (f : α → ℝ≥0∞) g : tsum f * tsum g = ∑' p : α × β, f p.1 * g p.2 := by simp
   have B Λ := enorm_amplitudeSum_le_classSize (T :=
-    T ∩ link ⁻¹' {Λ}) (by grind [IsStable, link_besselU_mul]) (hc · ·.1)
+    T ∩ link ⁻¹' {Λ}) (by grind [IsStable, link_levelUnipotent_mul]) (hc · ·.1)
   simp_rw [amplitudeSum, ← ((summable_amplitude T ..).hasSum.tsum_fiberwise (link ∘ (·.1))).tsum_eq]
   grw [enorm_tsum_le_tsum_enorm]; simp_rw [← tsum_image _ injOn_subtype_val, tsum_subtype
     (_ '' _), preimage_comp, Subtype.image_preimage_coe, T.inter_right_comm _ (_ ⁻¹' _),
@@ -187,5 +189,5 @@ lemma Filling.energy_le_of_linkEnergy_le R (h₂ : (∃ Λ, Λ ∉ R) →
     energy_sub_cut_le, amplitudeSum_split, energy_add_le p, energy_le_of_level_pairs hC _ _ hx _ _ _
     (last _) R _ _ h, energy_le_of_level_lt hC _ _ hx _ _ (last _), hz, ← e, ← sub_nonneg]
   simp [field, -sub_nonneg]; ring_nf; positivity
-  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_framePairingMatrix_besselU_mul,
+  all_goals grind [CharsAgree.exists_hasLevel, HasLevel, IsStable, frameDisc_framePairingMatrix_levelUnipotent_mul,
     hasLevel_last]

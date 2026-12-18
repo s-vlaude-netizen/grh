@@ -18,14 +18,14 @@ of the diagonal) is, near each diagonal field point, the symbol [df/f], where f_
 
 Known result: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
 symbols). -/
-lemma exists_diagonal_class {k} [Field k] [CharZero k] {X d} : @HasAtlas k _ d X → ∃ δ : HodgeH
+lemma exists_diagonal_class {k} [Field k] [CharZero k] {X d} : @HasAtlas k _ d X → ∃ δ : ExteriorCohomology
   (relFreeAb (offDiagonal X)) d, ∀ K z, IsField K.1 → ∃ a O, IsOpenSub (X := X ⊗ X) O ∧ (z, z) ∈ O
   K ∧ ∀ᵉ (B) (p ∈ O B), ∃ φ ψ, X.map φ (point a) = p.1 ∧ X.map ψ a.point = p.2 ∧ IsLocalSymbol δ p
   (fun _ x ↦ x.1 = x.2) (fun i ↦ φ (a.coordinate i) - ψ (a.coordinate i)) 1 := fun ⟨_, a, ha⟩ ↦ by
   choose e h using exists_eq_iff_coordinate_eq ∘' a
   let V i := away (.prod ..) (e i)
   let l {i} : _ ⟶ (V i).R := CommAlg.toAway _
-  have Q {n W V} (e : locus (d := n) V = W) := hodge_excision (U := (offDiagonal X).preimage W.ι)
+  have Q {n W V} (e : locus (d := n) V = W) := exteriorCohomology_excision (U := (offDiagonal X).preimage W.ι)
     (V.comap W.ι ⟨_, e ▸ V.point_mem_locus⟩ rfl).isOpenSub (e ▸ by rintro _ _ ⟨_, _, ⟨⟩⟩; tauto) rfl
   choose x E using fun i ↦
     ((Q rfl d).2 _).imp (q := (IsLocalSymbol (X := (V i).locus.toFunctor) · ⟨_, point_mem_locus _⟩
@@ -40,9 +40,9 @@ lemma exists_diagonal_class {k} [Field k] [CharZero k] {X d} : @HasAtlas k _ d X
     ⟨congr($e ⊓ $E), by order⟩⟩)) (fun _ ⟨i, c, E, h⟩ m n ↦ E ▸ (h _ c.point_mem_locus).elim fun _
     e ↦ ⟨fun _ _ ↦ ((c.isCohomEquiv_univPoint.choose_spec.2 ((G e).1.preimage_fieldLocus_not.trans
     (by simp [EtaleChart.restrict, Pi.sub_def, away, EtaleChart.prod, ← map_sub]
-        rfl))).2.comp_iff.2 (Q rfl) _).1 ((hodge_vanishing_along_diagonal (EtaleChart.restrict _ e
+        rfl))).2.comp_iff.2 (Q rfl) _).1 ((exteriorCohomology_vanishing_along_diagonal (EtaleChart.restrict _ e
     c.injective c.isOpenSub).etale n).1 ..)⟩) _ (⟨·, _, rfl, le_rfl⟩)
-    (hasZariskiDescent_hodgeCoeff (isLocallyEverything_of_open_cover fun _ k ⟨z, _⟩ ↦ by_cases
+    (hasZariskiDescent_exteriorCoeff (isLocallyEverything_of_open_cover fun _ k ⟨z, _⟩ ↦ by_cases
     (· ▸ (N k z).elim (⟨_, isOpenSub <| V ·, ·, le_sup_of_le_left (le_sSup ⟨_, rfl⟩)⟩)) (⟨_,
     isOpenSub_offDiagonal, mem_offDiagonal_of_ne k ·, le_sup_right⟩))) x fun i j ↦
     ((V i).exists_locus_eq_inf (V j)).elim fun c e ↦ (e ▸ c.point_mem_locus

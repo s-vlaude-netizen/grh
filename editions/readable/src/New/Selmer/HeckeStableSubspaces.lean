@@ -69,8 +69,8 @@ lemma isConjSelfDual_of_attached [ThePrime j] [PadicIso j] {M} {f : Gf D.E n →
     (cycInv j _ _ · ^ k))).congr' (Filter.mem_inf_of_left (eventually_mostFrobenii (he.2.and
     (.and (eventually_notMem_star_notMem j ∅) (star_injective.tendsto_cofinite he.2))) fun y a ↦ by
     obtain ⟨⟨a, c, s, x⟩, _, d, u, z⟩ := a.1 y.prime_q, a.2.2 (by simp [y.prime_q])
-    have := (heckeSplit_dual a · · c (v_uniformizer _))
-    simp [smul_left_inj, smul_smul, he.1, heckeGL_zero ((mem_sphericalAt_iff _).1 d) ▸ this 0,
+    have := (splitDoubleCosetOperator_dual a · · c (v_uniformizer _))
+    simp [smul_left_inj, smul_smul, he.1, doubleCosetOperatorGL_zero ((mem_sphericalAt_iff _).1 d) ▸ this 0,
       cycInv_eq_of_isFrob y, Nat.choose, *] at *
     grind)))
   cases k.even_or_odd <;> simp_all [trace_eq_neg_charpoly_nextCoeff, nextCoeff,
@@ -106,21 +106,22 @@ lemma local_clauses_of_conjPlace {ℓ : ℕ} [ThePrime ℓ] [PadicIso ℓ] {R : 
   grind [Φ_eq_or, InfinitePlace.mk_conjugate_eq, Multiset.mem_range]
   simpa [cycChar_of_mem_inertiaGroup ℓ hs l, aeval_eq_sum_range,
     transpose_sum] using congr($(h.1 l)ᵀ)
-  cases (ℓ.pow_right_inj Fact.out).1 (w.eq_pow_of_isFrob (H.isWeilPair_zero_iff.2 (inv_mem hs)))
+  cases (ℓ.pow_right_inj Fact.out).1 (w.eq_pow_of_isFrob (H.isFrobeniusPowerPair_zero_iff.2 (inv_mem hs)))
   apply @t H _ _ w.inv (@h.2 H _ _ w.inv)
 
-lemma orthogonal_mem_invtSubmodule_hecke (hT : ∀ w hw hS X,
-  Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule) w hw hS X :
-  Zᗮ ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule := fun y m _ a ↦ inner_eq_zero_symm.1
-  ((innerAt_heckePolyOnForms ..).trans (inner_eq_zero_symm.1 (m _ (hT _ _ (by aesop) _ a))))
+lemma orthogonal_mem_invtSubmodule_doubleCoset (hT : ∀ w hw hS X,
+  Z ∈ (O.doubleCosetPolyOnForms (w := w) hw hS X).invtSubmodule) w hw hS X :
+  Zᗮ ∈ (O.doubleCosetPolyOnForms (w := w) hw hS X).invtSubmodule := fun y m _ a ↦ inner_eq_zero_symm.1
+  ((innerAt_doubleCosetPolyOnForms ..).trans (inner_eq_zero_symm.1 (m _ (hT _ _ (by
+                                                                              aesop) _ a))))
 
 /-- A space Z of forms stable under all Hecke polynomials off the level lies in N if its nonzero
 isotypic vectors do. -/
 lemma le_of_isotypic_mem {N : Submodule ℂ O.FormV} (hT : ∀ w hw hS X,
-  Z ∈ (O.heckePolyOnForms (w := w) hw hS X).invtSubmodule) (h : ∀ᵉ (x : Isotypic ..) (v ∈ Z),
+  Z ∈ (O.doubleCosetPolyOnForms (w := w) hw hS X).invtSubmodule) (h : ∀ᵉ (x : Isotypic ..) (v ∈ Z),
   v.toSmoothForm ∈ x.1 ∧ v.toSmoothForm ≠ 0 → v ∈ N) : Z ≤ N := (gciMapComap (f := toSmoothForm)
   Subtype.val_injective).l_le_l_iff.1 (.trans (le_span_isSphericalOff _ (S := .image O.placeAt ⊤)
   (by simp [LE.le]; intros; use algFormRep_eq_self_of_mem _ (inf_trivialOn_le_levelOf (by aesop)))
-  fun w h _ _ i _ ⟨y, m, e⟩ ↦ e ▸ heckeSplit_mem_of_heckePolyOp ((Submodule.map ..).comap
+  fun w h _ _ i _ ⟨y, m, e⟩ ↦ e ▸ splitDoubleCosetOperator_mem_of_doubleCosetPolyOp ((Submodule.map ..).comap
   (.applyₗ _)) (⟨_, hT w h (by aesop) · m, rfl⟩) i) (span_le.2 fun _ ⟨⟨v, _⟩, _, k⟩ ↦
   ⟨v, (exists_isotypic_of_isSphericalOff k).rec (by aesop)⟩))

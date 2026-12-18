@@ -339,7 +339,7 @@ subgroup I₁, the operators U_t = (mean over I₁)∘ρ(diag t) satisfy U_t U_{
 
 /-- The monoid homomorphism t ↦ U_t from dominant torus elements to endomorphisms of the vectors
 fixed by the pro-p Iwahori subgroup. -/
-def iwahoriHeckeHom : @dominantTorus n F _ _ _ →* Module.End ℂ (levelSpace ρ.ρ proIwahori) :=
+def iwahoriDoubleCosetHom : @dominantTorus n F _ _ _ →* Module.End ℂ (levelSpace ρ.ρ proIwahori) :=
     ⟨⟨fun t ↦ (compactMean .. * ρ (diagGL t)).restrict fun _ _ ↦
   compactMean_mem_levelSpace _, by aesop⟩, by aesop⟩
 

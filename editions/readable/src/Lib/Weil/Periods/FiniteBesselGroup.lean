@@ -43,11 +43,11 @@ def Grading.shift := (gradedBlocks Y.indexEquiv Y.indexEquiv 0 (.of fun a b ↦
 /-- The conditions on P : G → ℂ: continuous, left invariant under rational points of
 `Grading.besselGroup`, and P(ng) = χ(n)P(g) for unipotent n with n − 1 raising grades by at least
 2. -/
-structure Grading.IsGeneric [WeilData E] (P : G E ε → ℂ) where
+structure Grading.IsGeneric [OscillatorData E] (P : G E ε → ℂ) where
   continuous : Continuous P
   rat_mul : Y.ratBessel.FixesLeft P
   unipotent_mul g : ∀ n ∈ Y.unipotent, HasDegreeGe Y.gradeOf Y.gradeOf 2 (V.ratCoordMatrix n - 1) →
-    P (n * g) = stdAddChar E ((WeilData.j / 2 : E) * (Y.shift * V.ratCoordMatrix n).trace) * P g
+    P (n * g) = stdAddChar E ((OscillatorData.j / 2 : E) * (Y.shift * V.ratCoordMatrix n).trace) * P g
 
 section
 

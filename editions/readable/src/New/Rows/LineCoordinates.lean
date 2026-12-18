@@ -16,7 +16,7 @@ seal Finset.univ Finset.sum Finset.prod
 noncomputable section
 
 open Finset Complex ComplexOrder Equiv Fintype PolyRep Ideal Matrix MvPolynomial LevelPlaces Sum
-  WeilData Matrix.Module
+  OscillatorData Matrix.Module
 
 namespace Data
 

@@ -12,13 +12,13 @@ natural numbers, y ≠ 0. Then |⟨v, ϱ(y)ω(σ)v⟩| ≤ (4(A+n))^n |y|^{−2n
 with Euclidean and ℓ² operator norms. -/
 lemma norm_realInner_realHeisOp_le {ι : Type} [Fintype ι] [Nonempty ι] {ε P v y} (σ : USign (n := ι)
   ε) (hv : v = polyVector ε P) {d A n} (hP : ∀ (c : ℝ) x, eval (c • x) P = c ^ d * eval x P) (hA :
-  d + card ι ≤ A) (h0 : A ≠ 0) (hy : 0 < ‖toLp 2 y‖) : ‖realInner v (realHeisOp y (realWeil σ v))‖ ≤
+  d + card ι ≤ A) (h0 : A ≠ 0) (hy : 0 < ‖toLp 2 y‖) : ‖realInner v (realHeisOp y (realOscillator σ v))‖ ≤
   ‖σ.1.1‖ ^ (card ι + 2 * n) * (realInner v v).re * (4 * (A + n)) ^ n * ‖toLp 2 y‖⁻¹ ^ (2 * n) := by
   let c := √(n / A + 1)
   obtain ⟨i, p⟩ := (integrable_norm_sq v).comp_smul (R := c⁻¹) (by positivity),
     ((realAction ε).2 σ).add_left _ y
   have j := p.integrable_comp_of_integrable i
-  rw [← (realInner v).comp_apply]; simp [↓map_integrated_eq_integral, weilRep, realAction,
+  rw [← (realInner v).comp_apply]; simp [↓map_integrated_eq_integral, oscillatorRep, realAction,
     modelInner_self]
   grw [norm_realMultiplier_le, norm_integral_le_of_norm_le ((i.add j).mul_const ((4 * (A + n) *
     (‖σ.1.1‖ / ‖toLp 2 y‖) ^ 2) ^ n / (c ^ 2) ^ card ι / 2)) (.of_forall ?_)]

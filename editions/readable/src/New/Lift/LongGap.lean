@@ -175,15 +175,15 @@ lemma exists_reaches_deep : ∃ A, S.Reaches (∑ q ∈ I, cost q.1 q.2) A ∧ �
   have Y := Y m (fun b u ↦ ite (b = a ∧ d b u = n + 1) n (d b u))
     (have := (J · · · (n + 1)); by clear * - this J N q; grind)
   refine (T.mem_of_stable kerWithExponents_le_deepElements Y Y).imp_right fun H g ↦
-    mem_withExponents_of_mem_hodgeFil (H g) fun b u v l μ m ↦ ?_
+    mem_withExponents_of_mem_tAdicFil (H g) fun b u v l μ m ↦ ?_
   obtain ⟨y : (A x).1 ∈ invariantsMod _, rfl, e⟩ := Y.2, (ite_ne_right_iff.1 l.ne).1
   obtain ⟨c, f⟩ := Z _ (A x).2 μ m.1 (BdR.exists_sub_mem_of_smul_sub_mem _ _ (by
     simpa [e, ↓valueAt_smul_sub (A x).2.1 m.1] using! y ⟨_, ·, rfl⟩ |>.2 _ u v μ m))
-  have F := valueAt_coordRetract_sub_mem_hodgeFil m.1 (p ^ _ • ⟨_, (A x).2.1⟩ + ∑ l,
+  have F := valueAt_coordRetract_sub_mem_tAdicFil m.1 (p ^ _ • ⟨_, (A x).2.1⟩ + ∑ l,
     υ • ⟨_, smul_sub_mem_zTau_kisinLocAinf (t l) (A x).2⟩) ((valueField _).1.2 c) (by simpa using f)
   erw [e, valueAt_smul_sub (B _).2.1 m.1]
   simpa [B, coordRetract_of_mem_kisinLoc, nsmul_mem, smul_sub, galMonoid_smul_localFieldOf] using
-    sub_mem (galMonoid_smul_mem_hodgeFil g F) F
+    sub_mem (galMonoid_smul_mem_tAdicFil g F) F
 
 include hx in
 /-- A point over p^e c with exponents o₁ and depth o gives a point over p^{e'} c of depth o'
@@ -216,9 +216,9 @@ lemma phi_pow_smul_mem_pointsOver (hw : w ∈ S.pointsOver c (i.stepBack l) e o 
   Equiv.Perm.coe_inv], phi_pow_mem_withExponents hw.2.2.1,
   fun g ↦ have Y := phi_pow_mem_withExponents (smul_sub_mem_kerWithExponents hw g).1
   Eq.subst (by simp [← frobGroup_smul_smul, ← zTauUnit_smul, smul_sub, smul_phi_pow_comm])
-    (mem_withExponents_of_mem_hodgeFil (smul_mem _ (FrobGroup.φ ^ l • k.zTau) Y)
+    (mem_withExponents_of_mem_tAdicFil (smul_mem _ (FrobGroup.φ ^ l • k.zTau) Y)
     fun a u v c μ e ↦ have c : a < l := by lia
-    by simpa [c, zTau] using mul_mem_hodgeFil (phiInvToBdR_mem_hodgeFil_one_iff.2
+    by simpa [c, zTau] using mul_mem_tAdicFil (phiInvToBdR_mem_tAdicFil_one_iff.2
       ((frobE_dvd_phi_pow_tau c).mul_right _)) (Y.2 a u v μ e))⟩
 
 lemma wittPairing_constantAt_and_thirdPairing
@@ -365,8 +365,8 @@ lemma exists_comb_of_jumpMultiplicity_le {p} [ThePrime p] [Γ : GroupOverGp p] {
   _ → ℤ_[p]) (j), c j = 1 ∧ ∑ j, c j • x j ∈ locKisinPart (L.withExponents l fun a v ↦
   o a v + ite (0 = a) 1 0) ⊔ locKisinPart (withExponents l (raiseExponent o b u)) := by
   obtain ⟨⟨r, q, ν, R⟩, rfl⟩ := exists_span_formsOfType_mod_pred i u, f
-  choose t ht using fun l m ↦ mem_hodgeFil (n :=
-    o b u).1 (valueAt_mem_of_hodgeFil_le _ (X l) (ν m).2)
+  choose t ht using fun l m ↦ mem_tAdicFil (n :=
+    o b u).1 (valueAt_mem_of_tAdicFil_le _ (X l) (ν m).2)
   -- Auerbach: all the leading terms are integral combinations of at most `r` of them
   let U := (Matrix.of (thetaBdR <| t · ·)).toLin'.range
   choose s z H B using exists_auerbach (finBasis _ U) (.proj · ∘ₗ U.subtype)
@@ -388,13 +388,13 @@ lemma exists_comb_of_jumpMultiplicity_le {p} [ThePrime p] [Γ : GroupOverGp p] {
     univ) fun l _ ↦ have T := sub_mem (X l) (S (FrobGroup.φ ^ b • A l ·)); add_mem_sup
     (s := k.E • ∑ m, y l m • x (s m)) (t := coordRetract (⟨_, (X l).1.1⟩ - ⟨_, (S _).1.1⟩))
     (by simpa using! frobEUnit_zpow_mem_withExponents 0 1 (S _)) (coordRetract_mem_withExponents _
-      (mem_withExponents_of_mem_hodgeFil T fun d v _ e μ m ↦ ?_)))⟩
+      (mem_withExponents_of_mem_tAdicFil T fun d v _ e μ m ↦ ?_)))⟩
   obtain ⟨rfl, rfl⟩ := by simpa [raiseExponent] using e.ne
   refine (sub_mem_iff_left _ (sum_mem fun m _ ↦ smul_of_tower_mem _ _ ?_)).1 (by simpa [valueAt]
-    using! (valueAt_mem_of_hodgeFil_le _ T (R μ m).choose_spec))
+    using! (valueAt_mem_of_tAdicFil_le _ T (R μ m).choose_spec))
   simpa [ht, raiseExponent, algebraMap.smul, sub_mul, sum_mul, add_comm, smul_distrib_smul,
-    smul_sub, smul_sum, -Units.val_zpow_eq_zpow_val] using! mul_mem_hodgeFil (n :=
-    o d v) (algebraMap_mem_hodgeFil_one_iff (y := t l m - ∑ i,
+    smul_sub, smul_sum, -Units.val_zpow_eq_zpow_val] using! mul_mem_tAdicFil (n :=
+    o d v) (algebraMap_mem_tAdicFil_one_iff (y := t l m - ∑ i,
     A l i • t (s i) m).2 (by simpa [smul_def', ← z.coord_apply,
     mul_comm, *] using! congr($(z.sum_repr ⟨_, Pi.single m 1, rfl⟩).1 l).symm)) (subset_span rfl)
 
@@ -446,8 +446,8 @@ Then its projection to i lies in φ^{l*}N, with depth A at E and the standard ex
 level l elsewhere. -/
 lemma JumpLattice.letterProj_mem_constantsModE (hl : 0 < l) i
     (H : x ∈ L.valueFieldPoints (frobKisinAinf l) ∧ ∀ μ ∈ L.forms, ∀ g : k.Γ', toGp g • μ x - μ x ∈
-  hodgeFil A) : L.letterProj i x ∈ L.constantsModE l A i := (fun y ↦ ⟨y, fun ⟨_, γ, rfl⟩ ↦
-  mem_withExponents_of_mem_hodgeFil (smul_sub_mem_withExponents y.2 _) (·.rec (fun _ _ _ _ m ↦ by
+  tAdicFil A) : L.letterProj i x ∈ L.constantsModE l A i := (fun y ↦ ⟨y, fun ⟨_, γ, rfl⟩ ↦
+  mem_withExponents_of_mem_tAdicFil (smul_sub_mem_withExponents y.2 _) (·.rec (fun _ _ _ _ m ↦ by
   simpa [shiftedStd, stdExponent, hl, ↓valueAt_smul_sub y.1.1 m.1] using!
     H.2 _ (comp_letterProj_mem_forms m.1) γ) (by simp))⟩) (letterProj_mem_of_valueFieldPoints H.1)
 /-- Long gap, unramified chart, l > 0: if p^κ kills l letters before i, E^s kills at i, the

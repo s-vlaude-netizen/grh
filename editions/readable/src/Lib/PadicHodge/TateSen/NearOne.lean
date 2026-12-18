@@ -93,7 +93,7 @@ lemma le_of_echelon {A V ι} [CommRing A] [AddCommGroup V] [Module A V] (b :
 /-- F a filter of neighbourhoods of 1 in G_p, ι finite; each a ∈ W ⊂ C_p^ι has (χ(g)^u_i·g a_i)
 ∈ W for F-almost all g. Then W ⊂ W' once W' contains each integral a ∈ W over Q̄_p, F-almost
 fixed, with some a_k = 1, a_i = 0 if u_i ≠ u_k. -/
-lemma le_of_hodgeTate_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : nhds 1 ≤ F) (u :
+lemma le_of_cyclotomicWeight_stable {p} [ThePrime p] {ι} [_root_.Finite ι] {F} (hF : nhds 1 ≤ F) (u :
   ι → ℤ) (W W' : Submodule ℂ_[p] (ι → ℂ_[p])) (hW : ∀ a ∈ W, ∀ᶠ g in F, (fun i ↦
   (cyclotomicGp g ^ u i).1 • g • a i) ∈ W)
   (H : ∀ a k, (↑) ∘ a ∈ W → (∀ i, ‖a i‖ ≤ 1) → (∀ i, u i = u k ∨ a i = 0) → a k = 1 → (∀ i, ∀ᶠ g in

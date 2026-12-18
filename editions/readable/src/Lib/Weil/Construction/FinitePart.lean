@@ -8,7 +8,7 @@ invariance. -/
 
 open IsLocallyConstant Matrix Submodule
 
-variable {E} [Field E] [CMType E] [WeilData E] {n}
+variable {E} [Field E] [CMType E] [OscillatorData E] {n}
   [Fintype n] {s} {V : Space E n s} {f} (x)
 
 namespace Space

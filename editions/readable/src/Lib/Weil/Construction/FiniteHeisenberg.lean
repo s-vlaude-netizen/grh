@@ -10,8 +10,8 @@ noncomputable section
 
 namespace stdLattice
 
-open NumberField Matrix AddChar Circle WeilData
-variable (E ι : Type _) [Field E] [CMType E] [WeilData E] [Fintype ι]
+open NumberField Matrix AddChar Circle OscillatorData
+variable (E ι : Type _) [Field E] [CMType E] [OscillatorData E] [Fintype ι]
 
 /-- The standard lattice Ô^ι, as an additive subgroup of the finite adelic vectors indexed by ι. -/
 def _root_.stdLattice (E ι : Type _) [Field E] [NumberField E] :
@@ -42,17 +42,17 @@ lemma forall_psi₀_mul_eq_one_iff z : (∀ u ∈ Ô E, psi₀ E (z * u) = 1) �
   z ∈ Ô E := by simpa [psi₀_apply, ← mul_rotate' _ _ z, coe_eq_one, forall_ψf_mul_eq_one] using
   ((exists_reduction_and_idele_generator differentIdeal_ne_bot).elim fun _ ⟨_, _, t,
   _, h, H⟩ ↦ (H _).trans (by simp [mem_Ô, h, -WithZero.inv_exp, WithZero.exp_neg,
-    by simpa using ‹WeilData E›.self_dual]))
+    by simpa using ‹OscillatorData E›.self_dual]))
 
 lemma traceOneAdele_mem : traceOneAdele ∈ Ô E := algebraMap_mem_Ô.2 isIntegral_traceOne
 
 /-- The element c₀ of the Weil data, viewed as a finite adele, satisfies c₀ + c̄₀ = 1. -/
 @[simp] lemma traceOneAdele_add_star : traceOneAdele + star traceOneAdele = (1 :
   𝔸f E) := by simp [traceOneAdele, traceOne, ← map_add, ← add_div]
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma two_mul_half : 2 * half = (1 : 𝔸f E) := by norm_num [half, two_mul, ← map_add]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma star_half : star half = @half E .. := by simp [half]
 
 attribute [grind .] traceOneAdele_add_star two_mul_half star_half

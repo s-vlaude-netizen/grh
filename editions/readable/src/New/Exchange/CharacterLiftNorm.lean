@@ -27,7 +27,7 @@ seal algFormCoeff
 
 seal petersson
 
-variable {E r n} [Field E] [CMType E] [Fintype n] [Fintype r] [WeilData E] (O : AuxPair E r n) {P}
+variable {E r n} [Field E] [CMType E] [Fintype n] [Fintype r] [OscillatorData E] (O : AuxPair E r n) {P}
   (D : Data P) (ϑ : D.TameChar) {s} {j : D.LiftIndex}
 
 /-- Let l fit O, W be nonzero and y a form on W. If ⟨z, Ξ⟩ = ⟨y, θΞ⟩ for all Ξ (θ = `AuxPair.θ`),
@@ -41,7 +41,7 @@ lemma AuxPair.adjoint_theta_eq_formLift [Nonempty r] {l} (h : O.FitsParams l) {y
   O.isHCParam_paramV, ofAlgForm_toAlgForm, ← inner_eq_petersson _ ⟨_, isForm_ofAlgForm
   O.isHCParam_paramV Ξ.1⟩, A.inner_formLift_adjoint B rfl (by simp), ← inner_smul_right,
   O.theta_eq_smul_star_lift_swap, mul_comm, ← B.coe_formLift ⟨_, _⟩]; rfl : z = ⟨_, fun k ↦ by
-  erw [← toAlgForm_formRep, A.formRep_formLift, ← star_highestVector, O.pairWeil_fockDatum]; simp⟩)
+  erw [← toAlgForm_formRep, A.formRep_formLift, ← star_highestVector, O.pairOscillator_fockDatum]; simp⟩)
 
 /-- Let y be automorphic and rapidly decreasing on U(W), fixed by the principal level at the
 places M. Its theta lift by v ⊗ Υ is ∏_{w∈Q} #GL_r(k_w) times its lift by the datum
@@ -55,7 +55,7 @@ lemma AuxPair.lift_auxDatum_eq_lift_modDatum v {y} (hy : y ∈ O.W.rapidFunction
     (congrFun (reduceFamily_liftResidue (w := O.placeAt) _) <| inl ·)⟩),
     (O.pairThetaKernel.exists_clm_lift hy).choose_spec, funext_iff, modDatum, Pi.smul_comp]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- Let F be γ times `AuxPair.levelIndicator`, γ = ∏_{w∈Q} #GL_r(𝔽_w), on n × r matrices modulo the
 product of the places of M and Q. Where F(y) ≠ 0, the rows of y indexed by ι form the identity, and
 ∑|F(y)|² = γ²(∏_{w∈Q} Nw)^{tr}. -/
@@ -159,7 +159,7 @@ open ComplexConjugate MeasureTheory Complex MulAction Subgroup
 
 attribute [-simp] Nat.card_eq_fintype_card mem_classAut
 
-variable {E n : _} [Field E] [CMType E] [WeilData E] [Fintype n] (X : LValueData E n)
+variable {E n : _} [Field E] [CMType E] [OscillatorData E] [Fintype n] (X : LValueData E n)
 
 attribute [local simp] prod_eq_zero_iff card_ResField places_levelModulus classSum apply_eq_evalForm
   AuxPair.rankDiff
@@ -170,7 +170,7 @@ with
 Hecke polynomial ∏_{l<|n|−1}(1 − q^lαT)·(1 − q^{|n|−1}αβ⁻¹T), where α, β are `AutChar.frobValue` of
 a, b against ranks 1, |n|. -/
 lemma LValueData.auxPair_lifts_trivialLift : X.auxPair.Lifts X.trivialLift 1 := fun _ hw h ↦ by
-  have := hecke_transfer_of_equivariant (k :=
+  have := doubleCoset_transfer_of_equivariant (k :=
     X.auxPair.rankDiff) (by simp [X.one_lt_card.le]) (X.a_hasWeight.charUnramifiedAt rfl rfl) (by
     apply X.b_hasWeight.charUnramifiedAt <;> grind [unramified]) hw (f :=
     X.auxPair.auxDatum.1) (projOn_name_vacElem _ (by aesop)) (stdClassSum X.chosenLevel
@@ -178,7 +178,7 @@ lemma LValueData.auxPair_lifts_trivialLift : X.auxPair.Lifts X.trivialLift 1 := 
     ..) fun g _ ↦ by ext1; simpa [trivialLift, kernelValue,
     rep_apply_apply] using! congr($(X.trivialLift_eq_stdClassSum_translate g) _).symm
   rw [show (_ : _ →ₗ[ℂ] _) _ = ↑X.trivialLift by ext1; simp [trivialLift]; rfl] at this
-  simpa [IsSphericalWith, (isSphericalWith_trivialHecke _ _).2, heckePolyEval, smul_smul,
+  simpa [IsSphericalWith, (isSphericalWith_trivialDoubleCosetPoly _ _).2, doubleCosetPolyEval, smul_smul,
     sum_range_succ]
 
 /-- For even rank n ≥ 4, ⟨Ξ, Ξ⟩ = C·`hookNumber`·d·L^S(n/2, μ⁻¹)·(∏_{w ∈ Q} Nw)^{n−1}, where d is
@@ -206,8 +206,8 @@ lemma LValueData.inner_trivialLift_self_eq_L {k} (hM : 2 * k = card n) (hk : 1 <
   obtain ⟨o, U⟩ := ((stdSpace E Unit).isAutomorphic_const 1).mem_rapidFunctions,
     places_levelModulus (S := X.1) (c := 1) ▸ isSharp_modDatum (stdSpace
     ..) O.b (by simp) _ f (by simp_all [unramified, O]) (by simp [↓c, NeZero.ne])
-  have p := by simpa [heckeCoeff, Set.indicator, cpow_neg, ← IdeleClassChar.atUnif.eq_1] using
-    (hasProd_eulerProd (X.hasWeight.inv.isHeckeOfType.norm_heckeCoeff_le (S := D)) B).div₀
+  have p := by simpa [ideleClassCharCoeff, Set.indicator, cpow_neg, ← IdeleClassChar.atUnif.eq_1] using
+    (hasProd_eulerProd (X.hasWeight.inv.isIdeleClassCharOfType.norm_ideleClassCharCoeff_le (S := D)) B).div₀
                  (hasProd_eulerProd A B) (by simp [eulerProd_eq_exp, *])
   obtain ⟨⟨i, P⟩, F⟩ := inner_product_formula (hM ▸ by simpa) O.a O.b (U.clean (O.harmonicPoly
     (highestVector _ O.paramV))) o o, (fockPairing_toPoly_toPoly (conj ∘ highestVector O.κ _)
@@ -230,17 +230,17 @@ lemma LValueData.inner_trivialLift_self_eq_L {k} (hM : 2 * k = card n) (hk : 1 <
   have Y := (eq_inv_smul_iff₀ (by simp)).1 ((O.lift_auxDatum_eq_lift_modDatum
     (O.harmonicPoly (highestVector _ O.paramV)) o (by simp)).symm.trans (funext fun _ ↦
     (integral_quotMeasure_eq_classSum (by simpa using! (pairThetaKer ..).theta_rat_mul) (by
-    simp_intro _ [X.theta_pairWeil_fockDatum, O]; rfl) _ (X.kernelForm_invariant.2.trans fun _ ↦ by
+    simp_intro _ [X.theta_pairOscillator_fockDatum, O]; rfl) _ (X.kernelForm_invariant.2.trans fun _ ↦ by
     simp_intro ..)).trans (congrArg _ ?_) : _ = (_ : ℂ)⁻¹ • ofAlgForm O.paramV 1 X.trivialLift.1))
   erw [← map_toPoly, toPoly_eq_rename_harmonicPoly, MvPolynomial.map_rename, show _ = fockPairing ℂ
     _ _ from (congrArg _ (MvPowerSeries.rename_coe ..).symm).trans (jet_rename ⟨_, ?_⟩ rfl _)] at F
   simp +instances [↓← prod_mul_distrib, ↓X.trivialLift.inner_eq_petersson (stdSpace ..)
     O.isHCParam_paramV, mul_left_comm (conj _), ← Y, O, ↓c, AutChar.L, hM, ← Set.Sum.elim_range,
-    realPairWeil_schurCoeffPoly X.isLiftWeight, D, X.card_GL_levelModulus Unit,
+    realPairOscillator_schurCoeffPoly X.isLiftWeight, D, X.card_GL_levelModulus Unit,
     X.card_levelModulus_resRing, Nat.card_pi, X.apart.2, petersson, mul_assoc, ← pow_mul',
     realInner_polyVector, ↓relIndex_levelOf,
     index_pi_univ, auxLevel, IdeleClassChar.atUnif, mul_pow, realZetaCoeff_factor_mul,
-    harmonicPoly_eq_schurCoeffPoly, modDatum, heckeCoeff, G, Nat.card_units,
+    harmonicPoly_eq_schurCoeffPoly, modDatum, ideleClassCharCoeff, G, Nat.card_units,
     Nat.card_congr (Units.mapEquiv (@uniqueRingEquiv Unit (ResField _) ..).toMulEquiv).1] at P Q F ⊢
   simp (disch := simp) only [F, P, ← geom_sum_mul, ← one_div, one_sub_div, prod_mul_distrib,
     eulerProd_eq_exp A B, prod_div_distrib, prod_pow] at Q ⊢

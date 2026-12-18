@@ -10,9 +10,9 @@ Israel J. Math. 87 (1994) 361–401; A. Weil, Acta Math. 111 (1964) n° 16–19,
 
 This file: Parabolic subgroup acts on the zero term by an explicit character of the determinant. -/
 
-open Circle Complex ComplexOrder Finset G MatMul Matrix MeasureTheory WeilData Heisenberg.IsVacuum
+open Circle Complex ComplexOrder Finset G MatMul Matrix MeasureTheory OscillatorData Heisenberg.IsVacuum
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n} [Fintype n] {s n₀ p} [Fintype n₀]
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n} [Fintype n] {s n₀ p} [Fintype n₀]
   [Fintype p] {s₀} {V : Space E n s} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p) {g} (g₀ :
   G E s₀) (hi : D.iCoord * (g.mat * D.iAdelic) = g₀.mat) (a : GL p (𝔸 E)) (hk : D.ActsOnFrame g a)
 
@@ -26,7 +26,7 @@ attribute [local simp] star_eq_conjTranspose levi_mul_iAdelic levi_mul_kAdelic l
 /-- For a in GL_p(𝔸) and x the point of the space `hypSpace` of p hyperbolic planes, some g₁ in
 the adelic unitary group has matrix x⁻¹ diag(a*⁻¹, a) x, and Δ(g₁)υ(det a) is a nonnegative
 real number. -/
-lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ weilMultiplier g₁ * υ.1
+lemma exists_hyp_levi_multiplier_nonneg : ∃ g₁ : G E (hypSigns p), 0 ≤ oscillatorMultiplier g₁ * υ.1
   a.det ∧ g₁.mat = (hypSpace E p).x⁻¹.1 * fromBlocks a⁻¹.1ᴴ 0 0 a.1 * (hypSpace E p).x := by
   refine ⟨(hypSpace ..).toRatCoords.symm ⟨blockGL (star a⁻¹, a), by simp [U]⟩, ?_, ?m⟩
   erw [upsilon_eq_prod_mul_of_v_eq (a.map (.snd ..)).det (by simp [a.map_det]), mul_mul_mul_comm,
@@ -73,8 +73,8 @@ lemma zeroTerm_omega_levi f : D.zeroTerm (V.ω (D.levi (a, g₀)) f) =
   obtain ⟨⟨c, hc⟩, ⟨_, hC⟩, ⟨g₁, ⟨L⟩⟩, k, hg, e, hs, h⟩ := D.exists_zeroTerm_omega_eq_smul g₀
     (by simp) a (D.levi_mul_kAdelic a g₀), D.integral_dataInner_mixedTerm,
     exists_hyp_levi_multiplier_nonneg a, D.exists_isAdapted_and_frame_eq 1
-  have : weilMultiplier (k⁻¹ * g * k) = weilMultiplier g₁ * weilMultiplier g₀ :=
-    weilMultiplier_fromBlocks hs (.trans (by
+  have : oscillatorMultiplier (k⁻¹ * g * k) = oscillatorMultiplier g₁ * oscillatorMultiplier g₀ :=
+    oscillatorMultiplier_fromBlocks hs (.trans (by
     rw [← submatrix_one_equiv e, ← mat_one, ← inv_mul_cancel k]
     simp [↓mat_mul, submatrix_mul _ _ _ id, ← h]
     simp [*, g, frameAt, ← Matrix.mul_assoc]) (one_mul _))
@@ -83,7 +83,7 @@ lemma zeroTerm_omega_levi f : D.zeroTerm (V.ω (D.levi (a, g₀)) f) =
     (D.integrable_dataInner_mixedTerm u u).norm (by simp_intro _) (by simp [*, vacuumFn]),
     (hC u (V.ω g u)).symm, this ▸ V.dataInner_omega_of_vacElem _, (hC u u).symm,
     V.dataInner_omega g u u ▸ hC .., left_ne_zero_of_mul_eq_one
-    (conj_delta_mul_weilRep_vacElem adelicAction (k⁻¹ * g * k)), volume_map_mulVec_adele (star a) ▸
+    (conj_delta_mul_oscillatorRep_vacElem adelicAction (k⁻¹ * g * k)), volume_map_mulVec_adele (star a) ▸
     (integral_map (by fun_prop) ((cont (adelicHeis E 1)).norm.pow 4).aestronglyMeasurable).symm
   simp [by simpa [↓ω_ϱ, ↓mulVec_mulVec] using fun x ↦ hc (V.ϱ (D.lAdelic *ᵥ a.1ᴴ *ᵥ x) u), u, g,
     ↓dataInner_omega, dataInner_omega_left, *, chiAdelic] at *

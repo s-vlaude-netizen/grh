@@ -28,7 +28,7 @@ structure OrthogonalSum H H₁ H₂ (e : W → ℂ) [IsVacuum H₁ μ₁ e₁] [
 variable (R : Rep H X) [IsVacuum H₁ μ₁ e₁] [IsVacuum H₂ μ₂ e₂] (S : H.OrthogonalSum H₁ H₂ e)
   [he : H.IsVacuum μ e] (v : Heisenberg.IsVacuum.Model H₁) (w : Heisenberg.IsVacuum.Model H₂)
   (x : W) (f : X)
-attribute [local simp] IsVacuum.ext_iff OrthogonalSum.beta_equiv weilRep
+attribute [local simp] IsVacuum.ext_iff OrthogonalSum.beta_equiv oscillatorRep
   integrated_apply_eq_integral
 
 /-- Wiener-type bound: T bounded, κ: W₁ → W a continuous homomorphism, u(0) ≠ 0, ‖Tρ(z+κx)u‖ =
@@ -98,12 +98,12 @@ omit [LocallyCompactSpace W₁] [μ₁.IsAddHaarMeasure] [LocallyCompactSpace W�
   revert x; simp [map_integrated_eq_integral, S.equiv.surjective.forall, ← integral_const_mul,
     ← integral_mul_const, S.vac_equiv]; grind
 
-lemma OrthogonalSum.weilRep_tmul [LocallyCompactSpace W]
+lemma OrthogonalSum.oscillatorRep_tmul [LocallyCompactSpace W]
     {G G₁ G₂} [Group G] [TopologicalSpace G] [DistribMulAction G W]
   [ContinuousSMul G W] [Group G₁] [TopologicalSpace G₁] [DistribMulAction G₁ W₁] [ContinuousSMul G₁
   W₁] [Group G₂] [TopologicalSpace G₂] [DistribMulAction G₂ W₂] [ContinuousSMul G₂ W₂] A A₁ A₂ {g :
   G} {g₁ : G₁} {g₂ : G₂} (hΔ : Δ A g = Δ A₁ g₁ * Δ A₂ g₂) (ha : ∀ x, g • S.equiv x = S.equiv (g₁ •
-  x.1, g₂ • x.2)) v w : weilRep A g (S.tmul v w) = S.tmul (weilRep A₁ g₁ v) (weilRep A₂ g₂ w) :=
+  x.1, g₂ • x.2)) v w : oscillatorRep A g (S.tmul v w) = S.tmul (oscillatorRep A₁ g₁ v) (oscillatorRep A₂ g₂ w) :=
   by simp_all [S.equiv.surjective.forall, S.integral_eq_integral_prod, S.vac_equiv]; grind
 
 lemma Rep.integrated_tmul [LocallyCompactSpace W] : R.integrated (S.tmul v w) f =

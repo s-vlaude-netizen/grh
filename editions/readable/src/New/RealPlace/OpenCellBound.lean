@@ -13,13 +13,13 @@ attribute [-instance] toMulLeftMono toCanonicallyOrderedAdd
 /-- Open-cell bound. For ρ ≥ B, 𝗀(Z(γ)) > 0, Box(ρ) meeting γBox(ρ): there are compact A, random
 t ∈ 𝖴⁰H and n of mass ≤ `cellMass` with 𝔼‖∫_A φ(y) W(γty)W(ty)* dy‖² ≤ ∫|φ|² dn; almost
 surely A contains the y ∈ Box(ρ) with R(γty) ≤ ρ. -/
-lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ : 0 < pairingMatrixDiscReal
+lemma EquivariantSystem.open_cell {𝔰 B f ρ γ y} (X : EquivariantSystem 𝔰 B f) (hγ : 0 < pairingMatrixDiscReal
   (realFramePairingMatrix γ)) (hy : y ∈ frameBox ρ) (hz : γ⁻¹ * y ∈ frameBox ρ) (hρ : B ≤ ρ) : ∃ A n m, ∃ t :
-  U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middlePairingMatrix (1 : ℂ)).besselU0 → _, IsCompact A ∧ Measurable t ∧
+  U (1 : Matrix 𝔰.κ 𝔰.κ ℂ) × (𝔰.middlePairingMatrix (1 : ℂ)).frameFixingUnipotent → _, IsCompact A ∧ Measurable t ∧
   IsL2Contraction m (volume.restrict A) n (fun (i, j) x y ↦
   X.W .full (γ * t x * y) i * conj (X.W .full (t x * y) j)) ∧ IsProbabilityMeasure m ∧
-  IsFiniteMeasure n ∧ n.real .univ ≤ cellMass γ X.deg ρ (card X.I) ∧ ∀ᵐ x ∂m, t x ∈ besselU0 ⊔
-  besselH ∧ ∀ y ∈ frameBox ρ, besselSize (γ * t x * y) ≤ ρ → y ∈ A := by
+  IsFiniteMeasure n ∧ n.real .univ ≤ cellMass γ X.deg ρ (card X.I) ∧ ∀ᵐ x ∂m, t x ∈ frameFixingUnipotent ⊔
+  frameStabilizer ∧ ∀ y ∈ frameBox ρ, equivarianceSize (γ * t x * y) ≤ ρ → y ∈ A := by
   obtain ⟨hB, _⟩ := X.eight_mul_rank_le, X.deg_pos; rw [cellMass]; choose h8 m h1 using show
     8 * (𝔰.ϱ + 1) ≤ ρ ∧ 𝔰.n ≤ ρ ∧ 1 ≤ ρ by simp at hB; grind
   have hZ a c := (norm_realFramePairingMatrix_le_mul ..).trans (by
@@ -36,17 +36,18 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
   obtain ⟨s, u, k, v, j, e⟩ := le_self_pow₀ (h1.trans q) (n := 5) nofun,
     exists_eq_mul_pairingMatrixSection_mul hO rfl
   choose A Ω hA hΩ h0 hv hs hβ3 hβ1 using exists_tube (s.trans' (by bound))
-  obtain ⟨n, c, w, o, t, R⟩ := besselU0_sup_besselH_le_besselS
-    (mul_mem_sup (unipotentOf_mem_besselU0 u) (toBesselH_mem k)), 𝔰.openCellConst_pos, toReal_pos h0
+  obtain ⟨n, c, w, o, t, R⟩ := frameFixingUnipotent_sup_frameStabilizer_le_equivarianceGroup
+    (mul_mem_sup (unipotentOf_mem_frameFixingUnipotent u) (toFrameStabilizer_mem k)), 𝔰.openCellConst_pos, toReal_pos h0
     hv, hA.measurableSet, le_self_pow₀ (s.trans' (by bound)) 𝔰.ϱ.succ_ne_zero,
-    X.tail.isBesselFunction .full
+    X.tail.isEquivariantFunction .full
   have V := lintegral_mul_le_of_frameMatrix_le (R.stronglyMeasurable.enorm.pow_const 2)
     (by fun_prop) (by simp +contextual
-    [R.enorm_besselS_mul]) hβ1 (by simp_intro y h s _ g ..; simpa using! ((norm_apply_le_l2_opNorm
+    [R.enorm_equivarianceGroup_mul]) hβ1 (by
+                                   simp_intro y h s _ g ..; simpa using! ((norm_apply_le_l2_opNorm
     ..).trans (norm_mul_le_of_le (hs _ g) ((U.norm_inv _).trans_le (hs _ h))))) (by bound)
   grw [X.tail.lintegral_sq_full_eq, (by bound : 2 ≤ M)] at V
-  have T (x : _ × besselU0) := mul_mem
-    (mul_mem_sup (unipotentOf_mem_besselU0 v) (toBesselH_mem (j * x.1⁻¹))) (mem_sup_left x.2⁻¹.2)
+  have T (x : _ × frameFixingUnipotent) := mul_mem
+    (mul_mem_sup (unipotentOf_mem_frameFixingUnipotent v) (toFrameStabilizer_mem (j * x.1⁻¹))) (mem_sup_left x.2⁻¹.2)
   refine' ⟨A, _, _, _, hA, by fun_prop, fun φ C mφ hC ↦ _, cond_isProbabilityMeasure_of_finite
     .., @smul_finite _ _ _ (isFiniteMeasure_withDensity (V.trans_lt (by finiteness)).ne) .., _,
     ae_cond_of_forall_mem (.prod .univ hΩ) fun x hx ↦ ⟨T x,
@@ -58,12 +59,12 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
       ▸ euclidean_enorm_sq_eq_sum _
     have c g j := S ((starL' ℝ).integrable_comp_iff.2 ((R.integrable_smul i g).eval_piLp j))
     have E x g j :=
-      (R.enorm_integral_besselS_mul (besselU0_sup_besselH_le_besselS (T x)) .. ▸ c ..) ▸ c g j 1
+      (R.enorm_integral_equivarianceGroup_mul (frameFixingUnipotent_sup_frameStabilizer_le_equivarianceGroup (T x)) .. ▸ c ..) ▸ c g j 1
     simp_rw [← RCLike.enorm_conj (∫ _, _), ← integral_conj] at E
     simp [sum_prod_type, ← mul_assoc, ← integral_indicator o,
       Set.indicator_mul_left, -Subtype.forall] at E ⊢
     grw [(E ..).le, lintegral_congr fun x ↦ sum_comm.trans (sum_congr rfl fun j _ ↦ .trans (by
-      simp [e, mul_assoc]; ac_rfl) (R.enorm_integral_besselS_mul n _ (pairingMatrixSection Z *
+      simp [e, mul_assoc]; ac_rfl) (R.enorm_integral_equivarianceGroup_mul n _ (pairingMatrixSection Z *
       (x.2 * embedH x.1)⁻¹) ▸ S (b j) _).symm), ProbabilityTheory.cond, lintegral_smul_measure,
       lintegral_finsetSum, fun j ↦ (lintegral_pairingMatrixSection_integral_le (by
                                                                           bound) (X.hasSchurBound _
@@ -78,13 +79,13 @@ lemma BesselSystem.open_cell {𝔰 B f ρ γ y} (X : BesselSystem 𝔰 B f) (hγ
   simp [e, frameBox, mul_assoc, frameVector_mul, mem_sup_left, mem_sup_right]
   -- two frames: a point with bounded frame whose image under `pairingMatrixSection Z` has bounded size is
   -- bounded
-  grw [r, ← mul_assoc, besselSize_besselS_mul n]; refine' fun h hy ↦ hβ3 _ hx.2 _ _
-  choose w hw f using exists_norm_le_of_besselSize_le hy
-  obtain ⟨b, K, this⟩ := (norm_frameVector_le · |>.trans f), congr($(submatrix_mul_besselFrame hw
+  grw [r, ← mul_assoc, equivarianceSize_equivarianceGroup_mul n]; refine' fun h hy ↦ hβ3 _ hx.2 _ _
+  choose w hw f using exists_norm_le_of_equivarianceSize_le hy
+  obtain ⟨b, K, this⟩ := (norm_frameVector_le · |>.trans f), congr($(submatrix_mul_frameIndices hw
     (w * (pairingMatrixSection Z * z))⁻¹.1.1 id) * $(realFramePairingMatrix_eq_frameMatrix_mul (pairingMatrixSection Z)
     hw)ᴴ⁻¹), congr((pairingMatrixSection Z * z)⁻¹ * $((coe_pairingMatrixSection hO).trans (sectionMatrix.eq_1 ..)))
   choose _ _ N _ using l (realFramePairingMatrix (w * pairingMatrixSection Z)) (by
-    simpa [← Filling.frameDisc_framePairingMatrix_besselU_mul hw (one_mem _), realFramePairingMatrix_pairingMatrixSection hO,
+    simpa [← Filling.frameDisc_framePairingMatrix_levelUnipotent_mul hw (one_mem _), realFramePairingMatrix_pairingMatrixSection hO,
       pairingMatrixDiscReal]) (by
                          grw [norm_realFramePairingMatrix_le_mul, b, sq]; simp_intro ..; grw [h])
   grw [q] at h b h8; set Q := M ^ _

@@ -9,7 +9,7 @@ open MeasureTheory Equiv
 
 namespace Space.Splitting
 
-variable {E} [Field E] [CMType E] [WeilData E] {n} [Fintype n] {s n₀ p} [Fintype n₀] [Fintype p]
+variable {E} [Field E] [CMType E] [OscillatorData E] {n} [Fintype n] {s n₀ p} [Fintype n₀] [Fintype p]
   {s₀} {V : Space E n s} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p)
 
 @[fun_prop] lemma continuous_mixedTerm f :

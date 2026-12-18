@@ -10,7 +10,7 @@ J. Number Theory 133 (2013), Prop. 3.1.
 This file: Constant term of lifted character equals smaller lift times explicit Hecke L-value
 factor. -/
 noncomputable section
-open Complex Fintype MatMul MeasureTheory ProbabilityTheory Real SemilocalField Set Space WeilData
+open Complex Fintype MatMul MeasureTheory ProbabilityTheory Real SemilocalField Set Space OscillatorData
   MeasureTheory.Measure
 
 attribute [-instance] DiscreteUniformity.instDiscreteTopology
@@ -28,7 +28,7 @@ lemma lValueProdInt_pos : 0 < lValueProdInt 𝔠
   e := by apply_rules [div_pos, mul_pos] <;> simp +contextual [sq_pos_iff,
   ↓finprod_mem_coe_finset, (𝔠.weight_pos _).ne', 𝔠.hasWeight.L_ne_zero, funext_iff, Finset.prod_pos]
 
-variable [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {s s' t t'}
+variable [OscillatorData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r] [Fintype r'] {s s' t t'}
   {W : Space E n s} {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} {b} [Fintype b] {ν :
   AutChar E} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X]
 
@@ -38,10 +38,11 @@ lemma rankTwist_eq_mul_of_splitting (A : W'.Splitting W b) : rankTwist ν n' = r
 /-- A datum f with real part v, the standard function `stdRowDatum` at the places of 𝔠 and the
 vacuum elsewhere is fixed by the integral finite points k of U(V), when the character on
 U(V) is ν⁻¹υ^⌊rk W/2⌋. -/
-lemma pairWeil_stdRowDatum_eq_self {𝔠 : SplitTameChar E μ} {c v z k f} (σ : r' ⊕ r ≃ n) (hz :
+lemma pairOscillator_stdRowDatum_eq_self {𝔠 : SplitTameChar E μ} {c v z k f} (σ : r' ⊕ r ≃ n) (hz :
   IsIntMatrix O z) (hk : k ∈ Kf E r) (e : localDatum W V v (stdRowDatum σ 𝔠.χ z) 𝔠.readsAt = f) :
-  pairWeil W V (rankTwist 𝔠.ν⁻¹ n) c (1, k) f = f := by
-  erw [← e, 𝔠.readsAt.pairWeil_localDatum_of_mem_Kf (stdRowDatum_mem ..) (by simp) hk, ← map_smul,
+  pairOscillator W V (rankTwist 𝔠.ν⁻¹ n) c (1, k) f = f := by
+  erw [← e, 𝔠.readsAt.pairOscillator_localDatum_of_mem_Kf (stdRowDatum_mem ..) (by
+                                                                             simp) hk, ← map_smul,
     smul_name]
   congr!; convert (isPartner_stdRowDatum_stdColDatum σ hz).left_mul (g :=
     atPlaces _ k⁻¹) _ <;> cases mem_intGL.1 hk <;> simp_all [atPlaces,
@@ -77,7 +78,7 @@ lemma exists_constant_term_thetaLarge {b} [Fintype b] σ' (σ : b ⊕ r ≃ n) (
   let η β := (ρ β).real (@idelesUnitOff E _ _ ∅ ∩ univ)
   refine ⟨β, _, k, ‖c₁ * η β * (l β).1 * ideleAbs (scaleIdele E) ^ z.succ‖ ^ 2, fun 𝔠 ↦ ?_⟩
   obtain ⟨i, q, ⟨γ, hγ, H₃⟩, w, c, d₁, d₂, d₃ : ideleAbs (finIdeleIncl c)⁻¹ = _⟩ :=
-    𝔠.hasWeight.isHeckeOfType, 𝔠.readsAt, H₃ 𝔠.readsAt
+    𝔠.hasWeight.isIdeleClassCharOfType, 𝔠.readsAt, H₃ 𝔠.readsAt
     𝔠.tameLocalChar, (lValueProdInt_pos 𝔠 z.succ).ne', exists_idele_star_eq_unif 𝔠
   set N := adaptedFrame q A
   let K := finIdeleIncl c⁻¹ * scaleIdele E
@@ -101,13 +102,13 @@ lemma exists_constant_term_thetaLarge {b} [Fintype b] σ' (σ : b ⊕ r ≃ n) (
       $((isPrimitiveMatrix_of_stdColDatum_ne_zero .one _ (.trans_eq h (ite_self
     0))).2.choose_spec.2) * N.K)) :)]) · |>.trans) ?_), ?_⟩)
   extract_lets F T Θ₀ m at H
-  let L h := θ _ ∘L pairWeil W V (rankTwist 𝔠.ν⁻¹ n) (rankTwist 𝔠.ν⁻¹ n) (g,
+  let L h := θ _ ∘L pairOscillator W V (rankTwist 𝔠.ν⁻¹ n) (rankTwist 𝔠.ν⁻¹ n) (g,
     h) ∘L (integrated _).flip (namedVector W V (stdRowDatum σ 𝔠.χ s) q)
   have key β ξ p : T β ξ p = θ _ _ := rfl
   simp_rw [F, (by simp : ∀ (x : G E s') (y k : G E t'), (x, y * k) = (x, y) * ((1, k.1, 1) * (1,
-    ↑k.2))), ← rep_apply_apply, pairWeil_stdRowDatum_eq_self _ (hs.mul N.blocks_spec.2.1) (_ :
-    maxCompact ..).2.2 rfl, pairWeil_integrated_right, rankTwist_eq_mul_of_splitting A, card_unit,
-    pow_one, lineTerm_pairWeil_levi A X hu, spaceChar_rankTwist hn, H₃] at key
+    ↑k.2))), ← rep_apply_apply, pairOscillator_stdRowDatum_eq_self _ (hs.mul N.blocks_spec.2.1) (_ :
+    maxCompact ..).2.2 rfl, pairOscillator_integrated_right, rankTwist_eq_mul_of_splitting A, card_unit,
+    pow_one, lineTerm_pairOscillator_levi A X hu, spaceChar_rankTwist hn, H₃] at key
   let J β : _ ≃ principalAdeleUnits E := (_root_.cond β 1 (.inv _ * starMulAut.1)).trans
     (.ofInjective _ (Units.map_injective (@toAdele E ..).injective))
   have P β p : _ = ∑' ξ, T β (toAdele ξ) p := Units.val_injective.tsum_eq fun _ ↦ Ne.isUnit ∘

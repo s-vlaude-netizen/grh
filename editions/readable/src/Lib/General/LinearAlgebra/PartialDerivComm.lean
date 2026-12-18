@@ -94,10 +94,10 @@ def levelSpace (χ : K →* A := 1) : Submodule A W := by
   use! {v | ∀ k, π k.1 v = χ k • v} <;> simp_all [smul_comm (χ _)]
 /-- For a function f on G, the operator ∑ f(g)π(g), summed over chosen representatives g of G/K
 (zero if infinitely many terms are nonzero): the action of f for vol K = 1. -/
-def heckeFun (f : G → A) : Module.End A W := ∑ᶠ q : G ⧸ K, f q.out • π q.out
+def convolutionAction (f : G → A) : Module.End A W := ∑ᶠ q : G ⧸ K, f q.out • π q.out
 /-- The Hecke operator of the double coset KgK: the sum of π(h) over chosen representatives h of
 the cosets hK in KgK. -/
-def heckeCoset g := heckeFun π K ((doubleCoset g K K).indicator 1)
+def doubleCosetOperator g := convolutionAction π K ((doubleCoset g K K).indicator 1)
 /-- The subgroup Γ ∩ gKg⁻¹, the stabiliser in Γ of the coset gK. -/
 def classAut g := Γ ⊓ K'.comap (MulAut.conj g⁻¹).toMonoidHom
 

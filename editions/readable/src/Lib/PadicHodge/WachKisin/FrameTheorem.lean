@@ -53,7 +53,7 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
   (∀ i, v i ∈ L.valueFieldPoints fracSpan) → ∑ i, c i • v i = 0 → ∑ i, f (c i) • v i = 0) ∧ (∀ l A
   δ, 3 * k.e ≤ p ^ l → k.e * A ≤ p ^ l * δ → ∀ x ∈ L.valueFieldPoints (frobKisinAinf l), p ^ (4 * δ)
   • x ∈ span k.S {y ∈ L.valueFieldPoints (frobKisinAinf l) | ∀ μ ∈ forms, ∀ g : Γ', toGp g.1 • μ y -
-  μ y ∈ hodgeFil A}) ∧ L.kisinAinf = span _ L.kisinModule ∧ (∀ μ ∈ crysForms, ∀ y ∈ L.kisinModule,
+  μ y ∈ tAdicFil A}) ∧ L.kisinAinf = span _ L.kisinModule ∧ (∀ μ ∈ crysForms, ∀ y ∈ L.kisinModule,
   ∃ s ∈ k.bicommutant, k.E.1 ^ L.jumpBound • μ y = algebraMap _ _ s) ∧ ∀ d, (∀ {m r}, ainfToBPlus
   d ∣ ainfToBPlus (k.E.1 ^ m * r) → d ∣ r) → ∀ x ∈ kisinAinf, (∀ μ ∈ L.crysForms, k.E.1 ^
   (2 * L.jumpBound) • μ x ∈ BPlus ∙ algebraMap _ _ d) → x ∈ d • kisinAinf) ∧ (∀ x ∈ kisinAinf, tau ^
@@ -90,8 +90,8 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
   have G := by simpa [ν, smul_def'] using (G' · · <| Pi.single · 1)
   have K m {μ ν} hμ := mem_valueField_of_fixed ((@I m μ).1 hμ · ν)
   have hN i : n i ∈ L.kisinAinf := ⟨⟨_, ⟨a, rfl⟩, by simp [*]⟩, fun m μ hμ ↦
-    (mul_mem_hodgeFil_iff_of_not_frobE_dvd (not_frobE_dvd_frobE_of_ne m.succ_pos.ne) a).1 (by
-    simpa [G] using! sum_mem fun ν _ ↦ mul_mem_hodgeFil (K _ hμ).1 algebraMap_mem_hodgeFil_zero)⟩
+    (mul_mem_tAdicFil_iff_of_not_frobE_dvd (not_frobE_dvd_frobE_of_ne m.succ_pos.ne) a).1 (by
+    simpa [G] using! sum_mem fun ν _ ↦ mul_mem_tAdicFil (K _ hμ).1 algebraMap_mem_tAdicFil_zero)⟩
   have hP l i : FrobGroup.φ ^ l • n i ∈ valueFieldPoints (frobKisinAinf l) := ⟨by
     simp [frobKisinAinf, *], fun μ hμ ↦ by simpa using (div_mem (G μ l i ▸ sum_mem fun ν _ ↦ mul_mem
     (K l hμ).2 (Subfield.subset_closure (.inr ⟨(⟨_, Set.MapsTo.iterate @k.frobEnd_mem_bicommutant l
@@ -123,10 +123,10 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
     induction' a + N with N ih <;> simp [pow_succ', ν]
     exact fun t h ↦ ih (by simpa [h, ν] using (K' _ t fun i ↦ tau_dvd_of_theta_frobEnd fun m ↦ by
       simpa [frobE_dvd_iff, FrobGroup.phi_pow_smul, mt frobE_dvd_iff.2 (not_frobE_dvd_frobE_of_ne
-        m.succ_pos.ne)] using! phiInvToBdR_mem_hodgeFil_one_iff.1 (H (m + 1)
-      ((hodgeFil 1).restrictScalars _) (FrobGroup.φ ^ (m + 1) • t ·) (by
+        m.succ_pos.ne)] using! phiInvToBdR_mem_tAdicFil_one_iff.1 (H (m + 1)
+      ((tAdicFil 1).restrictScalars _) (FrobGroup.φ ^ (m + 1) • t ·) (by
       simp [h, ν, ← frobGroup_smul_smul, ← smul_sum]
-      simpa [smul_def'] using (mul_mem_hodgeFil (phiInvToBdR_mem_hodgeFil_one_iff.2
+      simpa [smul_def'] using (mul_mem_tAdicFil (phiInvToBdR_mem_tAdicFil_one_iff.2
         (frobE_dvd_phi_pow_tau m.succ_pos)) <| (smul_mem _ (tau ^ N)
       f).2 m · ·.1)) i))) : _ → _) (h₂ _ h)
   have D l := (valueFieldPoints _).span_eq_of_le (Set.range_subset_iff.2 (hP l)) fun x hx ↦
@@ -153,9 +153,9 @@ lemma frame_theorem : ((∀ (f : _ →ₗ[k.S] k.S) {ι : Type} [Fintype ι] (v 
   simpa [by simpa [-mulVec, -mulVec_add, ν, eV, ← mulVec_mulVec, eq_add_of_sub_eq' (funext f : _ =
     (_ : BPlus) • w), algebraMap.smul, ← smul_sum] using G' μ l (y ·), ↓mulVec_add, mul_add, frobE,
     smul_sum, ← by simpa using (I l).1 hμ g, by simpa [← ext_iff] using hD _ (fixes g).1] using
-    (fun F ↦ sub_mem (smul_mem_hodgeFil (toGp g) F) F) (sum_mem
-    fun ν _ ↦ mul_mem_hodgeFil (K l hμ).1 (mul_mem_hodgeFil (frobE_zpow_mem_hodgeFil 0 A)
-    (@algebraMap_mem_hodgeFil_zero _ _ ↑(D ν ⬝ᵥ w))))
+    (fun F ↦ sub_mem (smul_mem_tAdicFil (toGp g) F) F) (sum_mem
+    fun ν _ ↦ mul_mem_tAdicFil (K l hμ).1 (mul_mem_tAdicFil (frobE_zpow_mem_tAdicFil 0 A)
+    (@algebraMap_mem_tAdicFil_zero _ _ ↑(D ν ⬝ᵥ w))))
   choose s f S using (isChartOf.exists_mem_bicommutant_of_fixed (b := ∑ i,
     l (e i) * M i ·) fun g ↦ by simpa [E, ψ, ← map_mul, ← map_sum] using ((I 0).1 hμ g _).symm)
   exact ⟨s ⬝ᵥ Z *ᵥ ainfToBPlus ∘ (c ·), by simp (maxDischargeDepth := 4) [sum_mem, mul_mem, *], by

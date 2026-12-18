@@ -79,12 +79,12 @@ lemma quadratic_relation c (hφ : ∀ k ∈ proIwahori, ∀ z, φ (ρ k z) = φ 
 
 /-- For F with a uniformiser and a smooth representation of GL_N(F), there is a strictly
 dominant t such that U_t is injective on the vectors fixed by the pro-p Iwahori subgroup I₁. -/
-lemma exists_iwahoriHeckeHom_injective (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.1 =
+lemma exists_iwahoriDoubleCosetHom_injective (ρ : Rep ℂ (GL (Fin N) F)) [IsSmoothRep ρ.ρ] (hϖ : v ϖ.1 =
   exp (-1)) : ∃ t, ∃ h :
-  StrictMono _, Injective (iwahoriHeckeHom ρ ⟨t, h.monotone⟩) := let s a : dominantTorus := ⟨(if a ≤
+  StrictMono _, Injective (iwahoriDoubleCosetHom ρ ⟨t, h.monotone⟩) := let s a : dominantTorus := ⟨(if a ≤
     · then ϖ⁻¹ else 1), by simp_all +decide [dominantTorus, Monotone, apply_ite, ite_apply]; lia⟩
   ⟨(∏ a, s a).1, by simp_all [StrictMono, prod_ite, filter_ge_eq_Iic, s], .of_ker _
-    (((nonZeroSMulDivisors ..).comap (iwahoriHeckeHom ρ)).prod_mem fun a _ x h ↦ have := a.neZero
+    (((nonZeroSMulDivisors ..).comap (iwahoriDoubleCosetHom ρ)).prod_mem fun a _ x h ↦ have := a.neZero
     let n := permGL (finCycle a)⁻¹ * diagGL (s a)
     have hy : ρ n x ∈ levelSpace _ _ := by simpa using fun k h ↦ x.2 ⟨n⁻¹ * k * n,
       mem_proIwahori_iff_blockParahoric.2 (conj_monomial_mem_blockParahoric _
@@ -121,6 +121,6 @@ lemma IsExponent.apply_monomial_translate {ρ : Rep ℂ (GL (Fin N) F)} [IsSmoot
     simpa using hz ⟨_, o (diagGL_mul_permGL s σ ▸ conj_monomial_mem_blockParahoric _ σ
       _ (mem_proIwahori_iff_blockParahoric.1 (mul_mem (inv_mem (by tauto)) k)) (by
       cases e <;> simp_all [← log_le_log] <;> grind [σ.injective, le_total]))⟩⟩) ▸ @hl d hd _
-  have ⟨s, hs, _⟩ := exists_iwahoriHeckeHom_injective ρ hϖ
+  have ⟨s, hs, _⟩ := exists_iwahoriDoubleCosetHom_injective ρ hϖ
   have ⟨k, h⟩ := (eventually_pow_mul_mem_dominantTorus hs t).exists
   simpa [key (pow_mem hs.monotone k), mul_assoc, -map_pow] using key h 1

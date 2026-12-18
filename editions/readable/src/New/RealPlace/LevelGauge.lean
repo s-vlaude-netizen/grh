@@ -23,13 +23,13 @@ variable {A} [CommRing A] [StarRing A] [TopologicalSpace A] [MeasureSpace A] [P 
 /-- A level: a basis of V_ϱ, measures θ on H_ϱ and μH on H_{ϱ+1}, a hermitian unit g, an open
 ball 𝔅 in V, a compact box Bx, measurable positions Cm. -/
 structure Level extends HyperbolicBasis ι T m where
-  (θ measureH : Measure T.G) (g : Aˣ) (𝔅 : Set (𝔰.BesselIndex → A))
+  (θ measureH : Measure T.G) (g : Aˣ) (𝔅 : Set (𝔰.BasisIndex → A))
   (boxSet positions : Set T.G) [sFinite_theta : SFinite θ] [sFinite_measureH :
     SFinite measureH] [neZero_measureH : NeZero measureH]
   theta_spec : (∀ᵐ x ∂θ, x ∈ GT 𝔰.ϱ) ∧ θ.map (orbitPoint 𝔰.top) =
     toHyperbolicBasis.floorQuadric 𝔰.top
-  measureH_spec : (∀ᵐ x ∂measureH, x ∈ besselH) ∧ (∀ s ∈ besselH, measureH ∗ₘ dirac s = measureH) ∧
-    ∀ g, measureH {h | ∃ u ∈ besselU, u * (h * g) ∈ boxSet} ≤ 1
+  measureH_spec : (∀ᵐ x ∂measureH, x ∈ frameStabilizer) ∧ (∀ s ∈ frameStabilizer, measureH ∗ₘ dirac s = measureH) ∧
+    ∀ g, measureH {h | ∃ u ∈ levelUnipotent, u * (h * g) ∈ boxSet} ≤ 1
   star_g : star g.1 = g
   ball_spec : IsOpen 𝔅 ∧ 0 ∈ 𝔅 ∧ IsCompact (closure 𝔅)
   box_spec : IsCompact boxSet ∧ MeasurableSet positions
@@ -65,7 +65,7 @@ def IsNear j g := ∃ ξ ∈ unitriGroup j, ξ * g ∈ F.boxSet
 
 /-- The matrix whose columns are the vectors of the orthonormal part of the basis of V_ϱ, read
 as vectors of V. -/
-abbrev orthonormalPart : Matrix 𝔰.BesselIndex ι A :=
+abbrev orthonormalPart : Matrix 𝔰.BasisIndex ι A :=
   fromRows 0 (F.basisMatrix.toCols₂.toCols₂.toCols₁.fromRows 0)
 
 /-- The set of pairs (u, u') of vectors of V such that u and (u − u')/g lie in the ball 𝔅. -/

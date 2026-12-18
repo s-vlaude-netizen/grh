@@ -38,7 +38,7 @@ open Nat Finset Real
 namespace Data
 
 variable {P} (D : Data P)
-lemma card_besselCoord_mul_factorial_le : card D.filling.BesselCoord * (D.k - 1)! ^ D.f ≤
+lemma card_equivariantCoord_mul_factorial_le : card D.filling.EquivariantCoord * (D.k - 1)! ^ D.f ≤
   ((√√D.b ^ 5) ^ D.k) ^ D.f := by
   grw [Fintype.card_pi, prod_le_pow_card _ _ ((D.k + D.a) ^ D.k) fun v _ ↦ ?_, sub_le,
     factorial_le_pow]; simp [← mul_pow]; gcongr; use D.le_of_hasLogBound
@@ -54,13 +54,13 @@ lemma rowParameter_sub_mem v {i l} (h : i < l) :
 
 local grind_pattern rowParameter_sub_mem => D.rowParameter v i, D.rowParameter v l
 
-/-- With deg the degree `Filling.besselDegree` of `Data.filling` and w = `Data.nominalWeight`, the
+/-- With deg the degree `Filling.equivariantDegree` of `Data.filling` and w = `Data.nominalWeight`, the
 number log deg + f Σ_{k−1 ≤ l < r} log l! lies between m(k−1) Σ_v log w(v) and mr Σ_v (log w(v) +
 1/x), v over the f infinite places. -/
-lemma log_filling_besselDegree_mem_Icc : log D.filling.besselDegree + D.f * ∑ l ∈ Ico (D.k - 1) D.r,
+lemma log_filling_equivariantDegree_mem_Icc : log D.filling.equivariantDegree + D.f * ∑ l ∈ Ico (D.k - 1) D.r,
   .log l ! ∈ Set.Icc (∑ v, D.m * ((D.k - 1) * log (D.nominalWeight v))) (∑ v,
   D.m * (D.r * (log (D.nominalWeight v) + D.x⁻¹))) := by
-  rw [(?_ : D.filling.besselDegree = exp (∑ v, ∑ l ∈ Ico (D.k - 1) D.r,
+  rw [(?_ : D.filling.equivariantDegree = exp (∑ v, ∑ l ∈ Ico (D.k - 1) D.r,
     (∑ i ∈ range l, log (D.rowParameter v i - D.rowParameter v l) - .log l !)))]
   · simp; constructor <;> gcongr
     grw [← @range_mono (D.k - 1),
@@ -68,7 +68,7 @@ lemma log_filling_besselDegree_mem_Icc : log D.filling.besselDegree + D.f * ∑ 
     any_goals grw [(rowParameter_sub_mem ..).2, @range_mono _ D.r, log_w_le]
     any_goals simp [(by grind : D.r - (D.k - 1) = D.m), HasLogBound.pos D]
     all_goals grind [log_nonneg, rowParameter]
-  push_cast [Filling.besselDegree, (D.filling_fits.1 _).1, ↓card_rowIndex, exp_sum, exp_sub,
+  push_cast [Filling.equivariantDegree, (D.filling_fits.1 _).1, ↓card_rowIndex, exp_sum, exp_sub,
     highestWeightRepDimensionPoly, ↓paramW_lt_iff, paramW]; congr!
   simp [prod_comm, prod_filter, reindex_equiv D.basisNumber.symm, prod_fin_eq_prod_range,
     ← mem_range, ← prod_div_distrib]

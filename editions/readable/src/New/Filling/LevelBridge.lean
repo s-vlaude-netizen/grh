@@ -19,7 +19,7 @@ variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} {R R' : Type}
   [CommRing R] [CommRing R'] (f : R →+* R')
 
 attribute [local simp] BlockTriangular coe_ratToFin GT unipotentChar toLatBasis h termPosition
-  val_toBesselH_apply_coe mul_assoc fourierChar_apply inclHFin funext_iff
+  val_toFrameStabilizer_apply_coe mul_assoc fourierChar_apply inclHFin funext_iff
 
 attribute [-simp] Sum.forall
 
@@ -30,39 +30,42 @@ lemma map_splitPairingMatrix_latMiddle : (S.latMiddle R).splitPairingMatrix.map 
   (S.latMiddle _).splitPairingMatrix := by
                                   aesop
 
-lemma _root_.Membership.mem.map_mem_unitriangularOn {r h} {H : Subgroup (GL 𝔰.BesselIndex _)} {γ} :
+lemma _root_.Membership.mem.map_mem_unitriangularOn {r h} {H : Subgroup (GL 𝔰.BasisIndex _)} {γ} :
     γ ∈ (agreeWithOneOn r _ h).subgroupOf H → .map f γ.1 ∈ agreeWithOneOn r _ h := by aesop
 
 instance : IsHermUnit (S.ratMiddle E) := ⟨by aesop, by simp [isUnit_iff_isUnit_det, middlePairingMatrix]⟩
 
 variable {c s c' t c'' x} {γ δ : S.G E} (u)
 
-lemma toLatBasis_mem_besselU : S.toLatBasis x ∈ besselU ↔ x ∈ besselU := ⟨(by
+lemma toLatBasis_mem_levelUnipotent : S.toLatBasis x ∈ levelUnipotent ↔ x ∈ levelUnipotent := ⟨(by
   simpa using! conj_mem_unitriangular (d := S.latBasis⁻¹) (by aesop) ·.out),
   (conj_mem_unitriangular (by aesop) ·.out)⟩
 
-@[simp] lemma ratToFin_mem_besselU : S.ratToFin γ ∈ besselU ↔ γ ∈ besselU :=
-  toLatBasis_mem_besselU.trans (by simp [mem_besselU, ← algebraMap.coe_inj E (𝔸f E)]; rfl)
+@[simp] lemma ratToFin_mem_levelUnipotent : S.ratToFin γ ∈ levelUnipotent ↔ γ ∈ levelUnipotent :=
+  toLatBasis_mem_levelUnipotent.trans (by
+                                   simp [mem_levelUnipotent, ← algebraMap.coe_inj E (𝔸f E)]; rfl)
 
-lemma inclHFin_mem_besselH k : S.inclHFin k ∈ besselH := by simp [besselLatticeBasis, Sum.forall]
+lemma inclHFin_mem_frameStabilizer k : S.inclHFin k ∈ frameStabilizer := by
+                                                            simp [besselLatticeBasis, Sum.forall]
 
-lemma range_inclHFin : S.inclHFin.range = besselH := le_antisymm (fun _ ⟨k, e⟩ ↦
-  e ▸ inclHFin_mem_besselH k) fun _ h ↦ .imp (fun _ ↦ S.toLatBasis.eq_symm_apply.1 ∘ .symm)
-  (exists_toBesselH_eq (by apply mul_mem (mul_mem _ h.out) <;> aesop) (by simp [← piBar_mul_star]))
+lemma range_inclHFin : S.inclHFin.range = frameStabilizer := le_antisymm (fun _ ⟨k, e⟩ ↦
+  e ▸ inclHFin_mem_frameStabilizer k) fun _ h ↦ .imp (fun _ ↦ S.toLatBasis.eq_symm_apply.1 ∘ .symm)
+  (exists_toFrameStabilizer_eq (by
+                           apply mul_mem (mul_mem _ h.out) <;> aesop) (by simp [← piBar_mul_star]))
 
-lemma ratToFin_toBesselH γ : S.ratToFin (toBesselH _ _ γ) =
+lemma ratToFin_toFrameStabilizer γ : S.ratToFin (toFrameStabilizer _ _ γ) =
   S.inclHFin (stdEmbFin γ) := by ext; simp [stdSpace_embFin γ]
 
 /-- For a class c with representative h_c, the finite adelic matrix h_c·`Filling.latBasis`, whose
 columns form a basis of the lattice h_cΛ₀ in rational coordinates. -/
-def classBasis (c : S.Classes) := (toBesselH _ ↑S.N c.out).1 * S.latBasis
+def classBasis (c : S.Classes) := (toFrameStabilizer _ ↑S.N c.out).1 * S.latBasis
 
 lemma coe_termPosition c c' γ : (S.termPosition c c' γ).1 =
   (classBasis c)⁻¹ * .map (algebraMap E _) γ * classBasis c' := by simp [classBasis]
 
-lemma _root_.Membership.mem.termPosition_mem_besselU c : γ ∈ besselU → S.termPosition c c γ ∈
-  besselU := (besselS_le_normalizer_besselU (mem_unitriGroup_of_mem_floorGroup
-  (inv_mem (inclHFin_mem_besselH _))) _).1 ∘ ratToFin_mem_besselU.2
+lemma _root_.Membership.mem.termPosition_mem_levelUnipotent c : γ ∈ levelUnipotent → S.termPosition c c γ ∈
+  levelUnipotent := (equivarianceGroup_le_normalizer_levelUnipotent (mem_unitriGroup_of_mem_floorGroup
+  (inv_mem (inclHFin_mem_frameStabilizer _))) _).1 ∘ ratToFin_mem_levelUnipotent.2
 
 lemma termsOver.mul : γ ∈ S.termsOver c s c' → δ ∈ S.termsOver c' t c'' →
   γ * δ ∈ S.termsOver c (s * t) c'' | ⟨k, _⟩ => .imp' (k * ·) (by aesop)
@@ -86,17 +89,18 @@ variable [Side]
 /-- For adelic x in the unipotent group 𝖴, left translation by the archimedean part of x
 multiplies W(y) by ψ(−σ(x)/gϖ) divided by the finite character `Filling.unipotentChar` of the finite
 part of x; σ is `simpleRootSum`. -/
-lemma besselFn_adelicToInf_mul (h : x ∈ besselU) y : S.besselFn (S.adelicToInf x * y) =
+lemma equivariantFn_adelicToInf_mul (h : x ∈ levelUnipotent) y : S.equivariantFn (S.adelicToInf x * y) =
     (stdAddChar E (↑(-(S.g * S.ϖ : E)⁻¹) * simpleRootSum x) / S.unipotentChar (S.adelicToFin x)) •
-  S.besselFn y := by
+  S.equivariantFn y := by
   set z : 𝔸 E := _ * _; rw [show unipotentChar .. = ψf E z.2 by aesop]
-  simp [besselFn, fun v ↦ (by simp [z, simpleRootSum, fst_sum, ← sum_mul, ↓adelicToInf_apply,
-    ↓basisScale_besselFrame, pow_sub₀, pow_succ', div_eq_inv_mul, coe_kappa, field] : simpleRootSum
+  simp [equivariantFn, fun v ↦ (by
+                              simp [z, simpleRootSum, fst_sum, ← sum_mul, ↓adelicToInf_apply,
+    ↓basisScale_frameIndices, pow_sub₀, pow_succ', div_eq_inv_mul, coe_kappa, field] : simpleRootSum
     (S.adelicToInf x v) = -π * 2 * .I * z.1 v), stdAddChar, wave, ↓sub_conj, ← Complex.exp_sum,
-    mul_sum, sum_mul, ((besselSys ..).tail.isBesselFunction _).2 (S.adelicToInf x _)
+    mul_sum, sum_mul, ((equivariantSys ..).tail.isEquivariantFunction _).2 (S.adelicToInf x _)
     (conj_mem_unitriangular (blockTriangular_diagonal _) (h.map_mem_unitriangularOn _))]
-lemma besselFn_ratToInf_mul (h : γ ∈ besselU) y : S.besselFn (S.ratToInf γ * y) =
-  (S.unipotentChar (S.ratToFin γ))⁻¹ • S.besselFn y := (besselFn_adelicToInf_mul
+lemma equivariantFn_ratToInf_mul (h : γ ∈ levelUnipotent) y : S.equivariantFn (S.ratToInf γ * y) =
+  (S.unipotentChar (S.ratToFin γ))⁻¹ • S.equivariantFn y := (equivariantFn_adelicToInf_mul
   (h.map_mem_unitriangularOn _) y).trans (by simp [← map_mul, -map_neg, ratToFin])
 
 end

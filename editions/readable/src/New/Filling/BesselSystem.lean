@@ -26,11 +26,11 @@ def Shape.bandConst := volU 𝔰.k / volU 𝔰.r * π ^ ((2 * 𝔰.ϱ + 1) * �
 variable {𝔰} (y : 𝔰.G₁) {I : Type} [Fintype I] (b) (W : 𝔰.G₁ → EuclideanSpace ℂ I) (deg f)
 
 /-- For y in G₁, the infimum of ‖sy‖ + 1 (operator norm) over s in the Bessel subgroup S. -/
-def besselSize := ⨅ s : besselS, ‖(s.1 * y).1.1‖ + 1
+def equivarianceSize := ⨅ s : equivarianceGroup, ‖(s.1 * y).1.1‖ + 1
 
-/-- The size `besselSize` of y is at most b^(6ϱ+8); the cut Bessel function vanishes where this
+/-- The size `equivarianceSize` of y is at most b^(6ϱ+8); the cut Bessel function vanishes where this
 fails. -/
-abbrev InCut := besselSize y ≤ b ^ (6 * 𝔰.n + 2)
+abbrev InCut := equivarianceSize y ≤ b ^ (6 * 𝔰.n + 2)
 
 /-- For real ρ, the set of y in G₁ such that every vector y⁻¹f_a has Euclidean norm at most ρ. -/
 def frameBox ρ := {y : 𝔰.G₁ | ∀ a, ‖frameVector y a‖ ≤ ρ}
@@ -46,26 +46,26 @@ def cellMass ρ d := (ρ ^ (9 * 𝔰.n) / pairingMatrixDiscReal (realFramePairin
 
 /-- The tensor J(γ) = ∫ W(y) ⊗ W(γ⁻¹y)^* dμ(y), with coordinates ∫ W_i(y) conj(W_j(γ⁻¹y)) dμ(y),
 for a vector-valued function W on a group G. -/
-def besselCorrelation {G I} [Group G] [MeasurableSpace G] (μ : Measure G) (W : G → EuclideanSpace ℂ
+def equivariantCorrelation {G I} [Group G] [MeasurableSpace G] (μ : Measure G) (W : G → EuclideanSpace ℂ
   I) (γ : G) : EuclideanSpace ℂ (I × I) := .toLp 2 fun x ↦ ∫ y, W y x.1 * conj (W (γ⁻¹ * y) x.2) ∂μ
 
 /-- Schur's bound: for every integrable φ on G₁, the function γ ↦ ∫ φ(y)W(γy) dy has squared L²
 norm on 𝖴∖G₁ at most D·∫|φ|². -/
 def SchurLe D := ∀ φ : _ → ℂ, Integrable φ →
-  ∫⁻ γ, ‖∫ y, φ y • W (γ * y)‖ₑ ^ 2 ∂besselQuotMeasure ≤ D * ∫⁻ y, ‖φ y‖ₑ ^ 2
+  ∫⁻ γ, ‖∫ y, φ y • W (γ * y)‖ₑ ^ 2 ∂levelUnipotentQuotMeasure ≤ D * ∫⁻ y, ‖φ y‖ₑ ^ 2
 
 /-- Bessel functions W_w, w words, with W_{(a,b)w} the right derivative of W_w along E_{ab}, and
 ‖∫ φ(y)W_w(·y) dy‖₂² ≤ B^{2|w|}D∫|φ|² on 𝖴∖G₁ for |w| ≤ 2(ϱ+1)², φ integrable. -/
-def HasSchurBound rep B D := ∃ V : _ → C(_, _), W = V [] ∧ ∀ w, IsBesselFunction rep (V w) ∧
+def HasSchurBound rep B D := ∃ V : _ → C(_, _), W = V [] ∧ ∀ w, IsEquivariantFunction rep (V w) ∧
   (∀ (γ : ℝ →
   𝔰.G₁) X t, HasDerivAt (γ · |>.1.1) (γ t * X) t → HasDerivAt (V w ∘ γ) (∑ a, ∑ b, X a b • V ((a, b)
   :: w) (γ t)) t) ∧ (w.length ≤ 2 * 𝔰.n ^ 2 → SchurLe (V w) (.ofReal (B ^ (2 * w.length)) * D))
 
-/-- The tensor J(w_p y) of `besselCorrelation` times √c_G·√(|p_ϱ|² −
+/-- The tensor J(w_p y) of `equivariantCorrelation` times √c_G·√(|p_ϱ|² −
 1)^(k−1)·|I|⁻¹·∏_{a<ϱ}|p_a|^(k+1+2(ϱ−a−1)), where w_p is the Weyl element of length ϱ, k =
 |κ|, c_G = `Shape.openCellConst`. -/
 def normCorrelation p := (√𝔰.openCellConst * √(‖(p 𝔰.ϱ).1‖ ^ 2 - 1) ^ (𝔰.k - 1) / card I * ∏ a ∈
-  .range 𝔰.ϱ, ‖(p a).1‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) • besselCorrelation volume W
+  .range 𝔰.ϱ, ‖(p a).1‖ ^ (𝔰.k + 1 + 2 * (𝔰.ϱ - (a + 1)))) • equivariantCorrelation volume W
   (swapElem 𝔰.ϱ p * y)
 
 /-- Band limits: the forms J are a `SieveSystem` on ℂ with bottom bound (1 + b⁻¹⁰)/deg and explicit
@@ -83,23 +83,23 @@ class inductive Side | full | cut
 integrable, the cut supported in `InCut`, L²-close, with a controlled 𝖴-invariant
 majorant. -/
 structure IsCutPair rep (W : Side → C(𝔰.G₁, EuclideanSpace ℂ I)) where
-  isBesselFunction t : IsBesselFunction rep (W t)
-  integrable : Integrable (W .full) besselQuotMeasure
-  lintegral_sq_full_eq : ∫⁻ y, ‖W .full y‖ₑ ^ 2 ∂besselQuotMeasure = card I
-  lintegral_sq_cut_le : ∫⁻ y, ‖W .cut y‖ₑ ^ 2 ∂besselQuotMeasure ≤ card I
+  isEquivariantFunction t : IsEquivariantFunction rep (W t)
+  integrable : Integrable (W .full) levelUnipotentQuotMeasure
+  lintegral_sq_full_eq : ∫⁻ y, ‖W .full y‖ₑ ^ 2 ∂levelUnipotentQuotMeasure = card I
+  lintegral_sq_cut_le : ∫⁻ y, ‖W .cut y‖ₑ ^ 2 ∂levelUnipotentQuotMeasure ≤ card I
   inCut_of_ne_zero y : W .cut y ≠ 0 → InCut y b
-  lintegral_sq_sub_le : ∫⁻ y, ‖W .cut y - W .full y‖ₑ ^ 2 ∂besselQuotMeasure ≤
+  lintegral_sq_sub_le : ∫⁻ y, ‖W .cut y - W .full y‖ₑ ^ 2 ∂levelUnipotentQuotMeasure ≤
     .ofReal (b⁻¹ ^ (5 * 𝔰.r ^ 2)) ^ 2 * card I
-  exists_majorant : ∃ A, ∃ m : Measure _, Measurable A ∧ besselU.FixesLeft A ∧ (∀ t y,
+  exists_majorant : ∃ A, ∃ m : Measure _, Measurable A ∧ levelUnipotent.FixesLeft A ∧ (∀ t y,
     ite (W .full y = W .cut y) 1
     (.ofReal (b ^ (3 * 𝔰.r ^ 3 * f))) * ‖W t y‖ₑ ≤ A y) ∧ (∀ y, A y ≤ m {g | InCut (y * g) b}) ∧
-    IsFiniteMeasure m ∧ m univ * ∫⁻ y, A y ∂besselQuotMeasure ≤ .ofReal (b ^ (2 * 𝔰.r ^ 3)) * card I
+    IsFiniteMeasure m ∧ m univ * ∫⁻ y, A y ∂levelUnipotentQuotMeasure ≤ .ofReal (b ^ (2 * 𝔰.r ^ 3)) * card I
 
 variable (𝔰)
 
 /-- A full and a cut Bessel function on G₁ for an irreducible rep, with `IsCutPair`, Schur
 bounds |I|/deg for derivatives (`HasSchurBound`), 8·rank ≤ b, and band limits `HasBandLimits`. -/
-structure BesselSystem where
+structure EquivariantSystem where
   (I) [fintype : Fintype I] [nonempty : Nonempty I]
   W : _ → C(𝔰.G₁, EuclideanSpace ℂ I)
   (deg : ℝ) (deg_pos : 0 < deg) (rep) tail : IsCutPair b f rep W
@@ -108,4 +108,4 @@ structure BesselSystem where
   eight_mul_rank_le : 8 * 𝔰.r ≤ b
   (bandLimit) band_limits : HasBandLimits b (W .cut) deg bandLimit
 
-attribute [instance] Side.full BesselSystem.fintype BesselSystem.nonempty
+attribute [instance] Side.full EquivariantSystem.fintype EquivariantSystem.nonempty

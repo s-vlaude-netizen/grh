@@ -18,7 +18,7 @@ j ≥ 4u + 12, then log(mass_{j+1} / mass_j) differs from f·log(rd^{j+1/2} j! /
 at most 2/2^u.
 
 Known result: Mass formula for unimodular hermitian lattices: ratio of consecutive masses. -/
-lemma abs_log_mass_ratio_sub_le E [Field.{0} E] [CMType E] [WeilData E] j u (hu : 8 * numInfPlaces
+lemma abs_log_mass_ratio_sub_le E [Field.{0} E] [CMType E] [OscillatorData E] j u (hu : 8 * numInfPlaces
   E ≤ 2 ^ u) (hj : 4 * u + 12 ≤ j) : |log (mass E (j + 1)) - log (mass E j) - numInfPlaces E *
   ((j + 1 / 2) * log (rootDiscr E) + log j.factorial - (j + 1) * log (2 * π))| ≤ 2 / 2 ^ u := by
   have h := classSum_norm_eq (by simp; lia) (Kf E (Fin j ⊕ Unit)) (.indicator 1 (id (.symm

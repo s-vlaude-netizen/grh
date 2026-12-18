@@ -11,7 +11,7 @@ noncomputable section
 namespace Space
 
 open NumberField MeasureTheory stdLattice Finset Complex AddChar Matrix IsSchwartzBruhat
-variable {E} [Field E] [CMType E] [WeilData E] {n} [Fintype n] {s}
+variable {E} [Field E] [CMType E] [OscillatorData E] {n} [Fintype n] {s}
   {S : Set (FinPlace E)} (hS : S.IsConjDisjoint) (V : Space E n s) {Ψ Ψ' : (n → _) → ℂ}
 attribute [-simp] map_add
 /-- The linear map sending finitely supported c on finite adelic vectors to ∑ c(y) ϱ(αy₊) P^S on

@@ -8,7 +8,7 @@ import Lib.Weil.Lift.Arrow
 This file: Eichler commutation relation of Hecke polynomials through theta lifts at split places. -/
 
 
-open Matrix Fintype WeilData AutChar IdeleClassChar Valued Space G CharUnramifiedAt
+open Matrix Fintype OscillatorData AutChar IdeleClassChar Valued Space G CharUnramifiedAt
 open Finset hiding card
 
 /-- Maximum principle: if v is bounded above, ∑|a_i| < l, and l·v(g) ≤ ∑|a_i|·v(r g i) for all g
@@ -29,18 +29,19 @@ lemma CharUnramifiedAt.apply_locFullIdele {χ} (h : CharUnramifiedAt (finPart χ
   χ.1 (locFullIdele w x) =
   χ.atUnif w ^ (-(v x.1).log) := by simpa using! congr($(h.apply_locIdele_eq_zpow x).1)
 variable {v}
-lemma heckePolyOp_eq_sum (hv : v ∈ sphericalAt π w) X : heckePolyOp π hw X v = ∑ U,
-  heckePolyCoeff X U • π (atSplit hw (transposeGL (basicCosetRep U))) v ∧
-  heckePolyOp π hw.star X v = ∑ U, heckePolyCoeff X U • π (atSplit hw (basicCosetRep U)⁻¹)
-  v := by simp [heckePolyOp, heckePolyEval, ↓← mem_sphericalAt_iff, heckeSplit_star, *,
-  heckeFun_basicDoubleCoset_inv, heckeSplit.eq_1 _ hw, heckeGL_eq_sum, sum_filter, smul_sum,
-  sum_comm, heckePolyCoeff, card_ResField, le_card_of_mem_basicDoubleCoset (basicCosetRep_spec _).1]
+lemma doubleCosetPolyOp_eq_sum (hv : v ∈ sphericalAt π w) X : doubleCosetPolyOp π hw X v = ∑ U,
+  doubleCosetPolyCoeff X U • π (atSplit hw (transposeGL (basicCosetRep U))) v ∧
+  doubleCosetPolyOp π hw.star X v = ∑ U, doubleCosetPolyCoeff X U • π (atSplit hw (basicCosetRep U)⁻¹)
+  v := by simp [doubleCosetPolyOp, doubleCosetPolyEval, ↓← mem_sphericalAt_iff, splitDoubleCosetOperator_star, *,
+  convolutionAction_basicDoubleCoset_inv, splitDoubleCosetOperator.eq_1 _ hw, doubleCosetOperatorGL_eq_sum, sum_filter, smul_sum,
+  sum_comm, doubleCosetPolyCoeff, card_ResField, le_card_of_mem_basicDoubleCoset (basicCosetRep_spec _).1]
 
 @[simp] lemma IdeleClassChar.norm_atUnif (χ : IdeleClassChar E) w : ‖χ.atUnif w‖ = 1 := Circle.norm_coe _
 /-- At a split place w of norm q, a vector fixed by the finite adelic unitary group of rank n is
 spherical, and the Hecke polynomial acts on it by ∏_{l<n}(1 − q^l X). -/
-lemma isSphericalWith_trivialHecke (hv : ∀ g, π g v = v) : IsSphericalWith π hw
-  (trivialHecke w.q (card n)) v := by simp [IsSphericalWith, heckePolyOp_eq_sum, *,
+lemma isSphericalWith_trivialDoubleCosetPoly (hv : ∀ g, π g v = v) : IsSphericalWith π hw
+  (trivialDoubleCosetPoly w.q (card n)) v := by
+                                      simp [IsSphericalWith, doubleCosetPolyOp_eq_sum, *,
   ← sum_smul, by simpa [card_ResField] using q_binomial_submodule n (ResField w) ⊤]
 
 include ha hw
@@ -50,20 +51,20 @@ lemma CharUnramifiedAt.det_maxCompactAt_eq_one {g s} (hg : g ∈ maxCompactAt n 
   ha.apply_locFullIdele] <;> simp_all [mem_intGL_iff_det.1 (mem_Kf_iff.1 ..)]
 
 
-variable [WeilData E] {s t} {S : Space E n s} {T : Space E m t} {f p}
+variable [OscillatorData E] {s t} {S : Space E n s} {T : Space E m t} {f p}
   (hf : (S.hom T).projOn {w} f = f)
 include hb hf
 
 /-- Let w be split, f vacuum at w, a, b unramified there. The Hecke sum at X of U(T), or U(S),
-sends f to f named at w by `trivialHecke`(d − rk(x mod w), νX) on integral x; (d, ν) = (m,
+sends f to f named at w by `trivialDoubleCosetPoly`(d − rk(x mod w), νX) on integral x; (d, ν) = (m,
 a.frobValue n w), or (n, b.frobValue m w) (`AutChar.frobValue`). -/
-lemma sum_heckePolyCoeff_smul_pairWeil X : let N d c :=
-    (name _ {w} (residueDatum (fun _ ↦ w) fun x ↦ trivialHecke w.q (d - (x ()).rank)
-    (X * c)) f); ∑ U, heckePolyCoeff X U • pairWeil S T a b ((1, 1), 1, atSplit hw (transposeGL
-    (basicCosetRep U))) f = N (card m) (a.frobValue n w) ∧ ∑ U, heckePolyCoeff X U • pairWeil S T a
+lemma sum_doubleCosetPolyCoeff_smul_pairOscillator X : let N d c :=
+    (name _ {w} (residueDatum (fun _ ↦ w) fun x ↦ trivialDoubleCosetPoly w.q (d - (x ()).rank)
+    (X * c)) f); ∑ U, doubleCosetPolyCoeff X U • pairOscillator S T a b ((1, 1), 1, atSplit hw (transposeGL
+    (basicCosetRep U))) f = N (card m) (a.frobValue n w) ∧ ∑ U, doubleCosetPolyCoeff X U • pairOscillator S T a
     b ((1, atSplit hw (basicCosetRep U)⁻¹), 1, 1) f = N (card n) (b.frobValue m w) := by
   nth_rw 2 3 [← hf]
-  simp (disch := simp [*]) only [← name_boxIndicator, pairWeil_name_on, smul_name,
+  simp (disch := simp [*]) only [← name_boxIndicator, pairOscillator_name_on, smul_name,
     ← _root_.sum_apply, ← map_sum, ← coe_singleton, detOn_eq_prod, frobValue, spaceChar]
   constructor <;> congr with <;> simp [*, apply_locFullIdele, atUnif, ideleAbs_locFullIdele,
     charUnramifiedAt_upsilon, norm_locField_eq_q_zpow, basicCosetRep_spec, (basicCosetRep_spec
@@ -82,13 +83,14 @@ linear, Λ(ω(g,h)f) = π(g)ρ(h)Λf for finite g, h. Then Λf is K_w-fixed for 
 P_w^ρ(X)Λf = ∏_{l<k}(1 − q^{l+n/2}χ_S(w)X)·P_{w̄}^π(q^{k/2}χ_Sχ_T⁻¹(w)X)Λf.
 
 Known result: Commutativity of the spherical Hecke algebra of GL_n; Eichler commutation relation. -/
-lemma hecke_transfer_of_equivariant (Λ : _ →ₗ[ℂ] W) π ρ (hΛ : ∀ g h,
-  Λ (pairWeil S T a b ((1, g), 1, h) f) = π g (ρ h (Λ f))) : Λ f ∈ sphericalAt π w ∧
-  Λ f ∈ sphericalAt ρ w ∧ ∀ X, heckePolyOp ρ hw X (Λ f) = trivialHecke w.q k (a.frobValue n w * X) •
-  heckePolyOp π hw.star (w.q ^ k * a.frobValue n w / b.frobValue m w * X) (Λ f) := by
-  simp [heckePolyOp_eq_sum, *, -hΛ, -map_inv, -map_smul, ← by simpa using And.intro (hΛ · 1) (hΛ 1),
-    ← Prod.mk_one_one, pairWeil_eq_smul_of_projOn_eq {w}, det_maxCompactAt_eq_one _
-    hw, -LinearMap.map_smulₛₗ, ← map_sum, sum_heckePolyCoeff_smul_pairWeil, smul_name,
+lemma doubleCoset_transfer_of_equivariant (Λ : _ →ₗ[ℂ] W) π ρ (hΛ : ∀ g h,
+  Λ (pairOscillator S T a b ((1, g), 1, h) f) = π g (ρ h (Λ f))) : Λ f ∈ sphericalAt π w ∧
+  Λ f ∈ sphericalAt ρ w ∧ ∀ X, doubleCosetPolyOp ρ hw X (Λ f) = trivialDoubleCosetPoly w.q k (a.frobValue n w * X) •
+  doubleCosetPolyOp π hw.star (w.q ^ k * a.frobValue n w / b.frobValue m w * X) (Λ f) := by
+  simp [doubleCosetPolyOp_eq_sum, *, -hΛ, -map_inv, -map_smul, ← by
+                                                              simpa using And.intro (hΛ · 1) (hΛ 1),
+    ← Prod.mk_one_one, pairOscillator_eq_smul_of_projOn_eq {w}, det_maxCompactAt_eq_one _
+    hw, -LinearMap.map_smulₛₗ, ← map_sum, sum_doubleCosetPolyCoeff_smul_pairOscillator, smul_name,
     ← LinearMap.map_smul_of_tower]
   congr!
   simp [funext_iff, residueDatum, add_comm, prod_range_add, Nat.add_sub_assoc, rank_le_card_width]
@@ -97,22 +99,22 @@ lemma hecke_transfer_of_equivariant (Λ : _ →ₗ[ℂ] W) π ρ (hΛ : ∀ g h,
 /-- Let w be split, ranks n of S, n + k of T, a, b unramified and f the vacuum at w, B bilinear,
 ρ(h)B(f,v) = B(ω(g,h)f, π(g)v) for finite g, h, and v K_w-fixed. Then B(f,v) is K_w-fixed
 and P_w^ρ(X)B(f,v) = ∏_{l<k}(1 − q^{l+n/2}χ_S(w)X)·B(f, P_w^π(q^{k/2}χ_Sχ_T⁻¹(w)X)v). -/
-lemma hecke_transfer_of_pairing {ρ} {M : Submodule ℂ _} (B : M →ₗ[ℂ] W →ₗ[ℂ] Z) o (hB : ∀ g h v,
-  ∃ Ψ, Ψ.1 = pairWeil S T a b ((1, g), 1, h) f ∧ ρ h (B ⟨f, o⟩ v) = B Ψ (π g v)) {v} (hv :
-  v ∈ sphericalAt π w) : B ⟨f, o⟩ v ∈ sphericalAt ρ w ∧ ∀ X, heckePolyOp ρ hw X (B ⟨f, o⟩ v) =
-  trivialHecke w.q k (a.frobValue n w * X) • B ⟨f, o⟩ (heckePolyOp π hw
+lemma doubleCoset_transfer_of_pairing {ρ} {M : Submodule ℂ _} (B : M →ₗ[ℂ] W →ₗ[ℂ] Z) o (hB : ∀ g h v,
+  ∃ Ψ, Ψ.1 = pairOscillator S T a b ((1, g), 1, h) f ∧ ρ h (B ⟨f, o⟩ v) = B Ψ (π g v)) {v} (hv :
+  v ∈ sphericalAt π w) : B ⟨f, o⟩ v ∈ sphericalAt ρ w ∧ ∀ X, doubleCosetPolyOp ρ hw X (B ⟨f, o⟩ v) =
+  trivialDoubleCosetPoly w.q k (a.frobValue n w * X) • B ⟨f, o⟩ (doubleCosetPolyOp π hw
   (w.q ^ k * a.frobValue n w / b.frobValue m w * X) v) := by
   obtain ⟨B, ⟨⟩⟩ := B.exists_extend
-  have ⟨h, K, H⟩ := hecke_transfer_of_equivariant hk ha hb hw hf B (π.linHom 1) (.linHom 1 ρ)
+  have ⟨h, K, H⟩ := doubleCoset_transfer_of_equivariant hk ha hb hw hf B (π.linHom 1) (.linHom 1 ρ)
     (by simp [DFunLike.ext_iff, by simpa using hB ·])
-  use (congr($(K ·) v)), (by erw [← map_heckePolyOp (.applyₗ v) _ ?_, H ·,
-    heckePolyOp_adjoint _ .applyₗ hv h] <;> simp)
+  use (congr($(K ·) v)), (by erw [← map_doubleCosetPolyOp (.applyₗ v) _ ?_, H ·,
+    doubleCosetPolyOp_adjoint _ .applyₗ hv h] <;> simp)
 
 /-- Let w be split, ranks n of S, n + k of T, a, b unramified and f the vacuum at w, f an arrow
 e → e' (`IsArrow`). If y is spherical at w with Hecke eigenvalue p(X), so is its lift, with
 ∏_{l<k}(1 − q^{l+n/2}χ_S(w)X)·p(q^{k/2}χ_Sχ_T⁻¹(w)X). -/
 lemma isSphericalWith_formLift {e e' y} (A : IsArrow (pairThetaKer S T a b) e e' f) (h :
-  IsSphericalWith (S.formRep e) hw p y) : IsSphericalWith (T.formRep e') hw (fun X ↦ trivialHecke
+  IsSphericalWith (S.formRep e) hw p y) : IsSphericalWith (T.formRep e') hw (fun X ↦ trivialDoubleCosetPoly
   w.q k (a.frobValue n w * X) * p (w.q ^ k * a.frobValue n w / b.frobValue m w * X)) (formLift
-  (pairThetaKer S T a b) e _ f y) := (hecke_transfer_of_pairing hk ha hb hw hf (.domRestrict _ ⊤) ⟨⟩
+  (pairThetaKer S T a b) e _ f y) := (doubleCoset_transfer_of_pairing hk ha hb hw hf (.domRestrict _ ⊤) ⟨⟩
   (by simp [← A.formRep_formLift]) h.1).imp_right (by simp [h.2, mul_smul])

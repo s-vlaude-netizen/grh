@@ -14,12 +14,12 @@ noncomputable section
 
 
 attribute [-simp] principalMinor_of_forall principalMinor_of_forall_not
-open Matrix MeasureTheory Complex WeilData Space Splitting MvPolynomial Finset Fintype MatMul
+open Matrix MeasureTheory Complex OscillatorData Space Splitting MvPolynomial Finset Fintype MatMul
   Heisenberg IsVacuum MixedModel Prod
 attribute [local simp] div_mul_eq_mul_div slice_vac sum_prod_type fst_sum realVec Splitting.frameAt
   realMatrix negCount zpow_add₀ mul_div mul_pow prod_ne_zero_iff div_pow pairSign
   mul_eq_one_iff_eq_inv integral_smul_const blockDiagonal div_eq_iff
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
+variable {E} [Field E] [CMType E] [OscillatorData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
   [Fintype r'] (s : n → ℤˣ) (t : r → ℤˣ) (k) (m : _ → ℕ) (c) (F : Matrix n r (𝔸 E))
 
 /-- The square matrix ζF, where ζ is the real adelic matrix formed from the coordinates of u
@@ -41,7 +41,7 @@ constant c and matrix F. -/
 def detVectors k m :=
   {v : PairFock E s t | IsRapidDatum v ∧ ∃ c F, ∀ u, v u = detVectorFn s t k m c F u}
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma frameAt_real_unitary {t} (h :
   D.IsAdapted 1 t) w : let P := atRealPlace (D.frameAt 1 t) w; (Pᴴ * P = 1 ∧ P * Pᴴ = 1) ∧
     signMatrix s * P = P * fromBlocks (n := r ⊕ r) (fromBlocks 0 1 1 0) 0 0 (signMatrix s') := by
@@ -96,8 +96,9 @@ lemma surjOn_cone_integral_detVectors β z (hz : 1 ≤ z) (hn : card n' = 2 * (k
   let R x : PairFock E s' t' :=
     polyVector _ (rename (↑) (C x * ∏ w, d w 1 ^ m w * d w (-1) ^ (m w + 2 * k)))
   have K x g (h : ∀ w, g w ∈ blockDiagAlg t') u :
-      realPairWeil (card n' / 2 - (k + m ·) ·) 0 (1, g) (R x) u = detVectorFn s' t' k m x G u := by
-    erw [realPairWeil_polyVector _ _ (by simp) h, IsVacuum.smul_apply, polyVector_apply,
+      realPairOscillator (card n' / 2 - (k + m ·) ·) 0 (1, g) (R x) u = detVectorFn s' t' k m x G u := by
+    erw [realPairOscillator_polyVector _ _ (by
+                                         simp) h, IsVacuum.smul_apply, polyVector_apply,
       aeval_bind₁]
     set f := fun _ : _ × _ ↦ _
     simp [detVectorFn, pow_add, hn, zpow_sub₀, two_mul k, (by

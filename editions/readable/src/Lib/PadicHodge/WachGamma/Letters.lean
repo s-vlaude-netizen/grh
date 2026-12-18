@@ -171,8 +171,8 @@ lemma exists_span_formsOfType_mod_pred i u : ∃ r ≤ L.jumpMultiplicity i u, �
     (li.eq_coords_of_eq (g := toGp g • c) (LinearMap.ext ((L.ρ.apply_bijective g).2.forall.2 (by
     simpa [← hc, ← eν, G, smul_sum] using G μ · g))) m).symm
   use c', fun t g ↦ by simp_all [μ.2.1 t, (ν _).2.1 t, smul_sub, smul_sum, smul_def'], fun t ↦ by
-    simpa [← ha, ↓← smul_def', sub_smul, sum_smul] using! mul_mem_hodgeFil (n := -u)
-      (algebraMap_mem_hodgeFil_one_iff (y := a μ t - ∑ m,
+    simpa [← ha, ↓← smul_def', sub_smul, sum_smul] using! mul_mem_tAdicFil (n := -u)
+      (algebraMap_mem_tAdicFil_one_iff (y := a μ t - ∑ m,
       c' m • a _ t).2 (by simpa [← eν, e', smul_def'] using! congr($hc.symm t))) (subset_span rfl)
 
 /-- If n is not in the set U_i of allowed jumps, every invariant form with pole order at most n

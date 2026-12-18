@@ -15,7 +15,7 @@ open Ideal Fintype Int Modulus NumberField
 proposition p holds, all ∑|σΨ| ≤ B, and let v = P^𝔪 u (`Space.projOn`). Then Ψ ⊗ u is an
 admissible combination
 of the ϱ_f(x)v, d̄x integral away from q, of denominator N(g)^n and size B. -/
-lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (V :
+lemma isAdmissibleComb_name {E n : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] {s} (V :
   Space E n s) (𝔪 : Modulus E) {Ψ p B u v} {g : 𝓞 E} {q : ℕ} (hg : g * q ∈ 𝔪.ideal) (hΨ : ∀ x,
   Ψ x ∈ integralAway q) (hB : p → ∀ σ : ℂ ≃+* ℂ, ∑ x, ‖σ (Ψ x)‖ ≤ B) (hv : V.projOn 𝔪.places u =
   v) (d : {d // 𝔪.reduction (d * q) = 0} := ⟨algebraMap _ _ g, by

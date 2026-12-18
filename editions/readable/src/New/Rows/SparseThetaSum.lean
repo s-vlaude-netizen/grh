@@ -85,7 +85,7 @@ lemma isolation [IsCMField E]
 
 omit hn hm hB ho hu hd hw hk hk'
 
-open BigOperators Circle ComplexConjugate Prod Space WeilData
+open BigOperators Circle ComplexConjugate Prod Space OscillatorData
 
 attribute [local simp] EuclideanSpace.norm_eq Modulus.liftFn_apply Set.indicator firstMinimum_pos
   move_vecAtPoint vecToMat le_of_lt realCoord traceChar vacuumFn
@@ -110,7 +110,7 @@ lemma firstMinimum_mul_le_hom {N} [NeZero N] (hd : ↑N ∈ differentIdeal ℤ (
   grw [firstMinimum_le (a _ (by simp_all [baseLattice]) (hY _)) (Function.ne_iff.1 fun H :
     (vecToMat z * Y.1)ᵀ = 0 ↦
     o (by simpa using! congr(matToVec ($Hᵀ * Y.2)))).choose_spec, b, hY']; simp [field]
-variable [WeilData E]
+variable [OscillatorData E]
 omit [Nonempty n] [Nonempty n'] in
 /-- For Ψ_t(y) = ψ(tr(yt)) modulo 𝔪 and an adelic vector z, ⟨v ⊗ Ψ_t ⊗ vac, ϱ(z)(w ⊗ Ψ_t ⊗ vac)⟩
 is Ψ_t read at α⁻¹z_f (`Modulus.liftFn`) times ⟨v, ρ(z_∞)w⟩ times the vacuum at the finite
@@ -134,7 +134,7 @@ lemma norm_modKernel_sub_realInner_le {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeig
   q (m0 : 0 < m) (hm : ∀ w, m * ‖Φ w c‖ ≤ √(2 * .pi * (Φ w j).im) * ((S.move g).hom (T.move
   h)).firstMinimum) (hq : Fintype.card (InfinitePlace E × n' × n) < q) Q {v} (hv : v = polyVector _
   Q) (d : ℕ) (hQ : ∀ (c : ℝ) x, Q.eval (c • x) = c ^ d * Q.eval x) : ∃ Ψ, ∀ u u', ‖modKernel S T a b
-  𝔪 Ψ Q (g * (u, 1)) (h * (u', 1)) - realInner v (realPairWeil γ γ' (u, u') v)‖ ≤ maxOpNorm u' ^
+  𝔪 Ψ Q (g * (u, 1)) (h * (u', 1)) - realInner v (realPairOscillator γ γ' (u, u') v)‖ ≤ maxOpNorm u' ^
   (3 * q) * (100 * (d + 2 * q) / m ^ 2) ^ q * ‖realInner v v‖ * maxOpNorm u ^ (3 * q) := by
   use 𝔼 t, conj (modKernel S T a b 𝔪 (traceChar t) Q g h) • traceChar t, fun u u' ↦ ?_
   let L := (S.hom T).move (G.onHom (g, h))
@@ -147,7 +147,7 @@ lemma norm_modKernel_sub_realInner_le {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeig
     using (A ⟨y - z, by grind [smul_sub, sub_mem]⟩)) A (by simp_all; omega)
   have h4 :=
     (hasSum_sum (s := ⊤) fun t _ ↦ let φ := ω _ (G.onHom (g, h)) ∘ modDatum S T 𝔪 (traceChar t)
-    hasSum_dataInner _ (φ (realPairWeil γ γ' (u, u') v)) (φ v)).mul_left
+    hasSum_dataInner _ (φ (realPairOscillator γ γ' (u, u') v)) (φ v)).mul_left
     (card (Matrix n n' 𝔪.ResRing) : ℂ)⁻¹
   simp [dataInner_omega_left, ω_ϱ, rep_apply_apply, dataInner_traceChar, finCoord, ← sum_mul,
     sum_addChar_trace_mul, Modulus.isPrimitive_primAddChar, ← ext_iff] at h4
@@ -157,11 +157,11 @@ lemma norm_modKernel_sub_realInner_le {a b γ γ' ψ ψ' 𝔪 g} (ha : a.HasWeig
   simp_intro y h
   simpa [L, baseLattice] using
     (hc _ <| (𝔪.reduction_idem_mul ⟨_, h.2.1 _ _⟩).symm.trans <| h.2.2.1.2 · ·)
-  simp; split_ifs <;> simp [L, realPairWeil]
+  simp; split_ifs <;> simp [L, realPairOscillator]
   rw [← modKernelBilin_apply]; simp [modKernel, pairTheta, ← mk_mul_mk, mul_comm (conj _),
-    modDatum, *, pairWeil_integrated,
+    modDatum, *, pairOscillator_integrated,
     expect, NNRat.smul_def, ← ZeroMemClass.zero_def, realCoord.eq_unfold, ← Pi.zero_def]
-  simp [pairWeil, mul_mul_mul_comm _ _ (_ * _), ← coe_inv_eq_conj, mul_mul_mul_comm _ _⁻¹]
+  simp [pairOscillator, mul_mul_mul_comm _ _ (_ * _), ← coe_inv_eq_conj, mul_mul_mul_comm _ _⁻¹]
   nth_grw 1 [Complex.re_le_norm, r, hq, hq, pow_mul, mul_assoc,
     ← mul_pow, show ‖(pairHomInf _).1.1‖ ≤ maxOpNorm u * _ from
     (NonUnitalStarAlgHom.norm_apply_le ({ blockMatrix with .. } : _ →⋆ₙₐ[ℂ] Matrix (InfinitePlace E

@@ -24,13 +24,13 @@ lemma exists_rep_inflateConj hw {κ} : let π := ((stdSpace E n).formTranslation
   let K := levelSpace π (localCongruence n w 0)
   ∀ W : Subrepresentation π, ∃ ρ : Representation ℂ _ ↥(K ⊓ W.1), ∀ χ v,
   let x := ρ.asAlgebraHom (groupAlgElem (conj <| χ ·)) v
-  heckeFun π (localCongruence n w 0) (inflateConj χ) v = x ∧ (HasLabel v.1.1 hw χ ↔ x ≠ 0) := by
+  convolutionAction π (localCongruence n w 0) (inflateConj χ) v = x ∧ (HasLabel v.1.1 hw χ ↔ x ≠ 0) := by
   intro π K W
   have H : K = invariants ((π.comp (Kw ..).subtype).comp reduceGL.ker.subtype) := by aesop
   refine ⟨(Units.coeHom _).comp
     (reduceGL.liftOfSurjective reduceGL_surjective ⟨(subrepresentation (π.comp
     (Kw ..).subtype) _ fun k v ↦ H ▸ .imp (le_comap_invariants _ _ _ ·) (W.2 _ ·)).asGroupHom, fun k
-    h ↦ by ext v : 3; exact H.le v.2.1 ⟨k, h⟩⟩), fun X v ↦ ⟨(heckeFun_eq_sum (r := (·.1) ∘ surjInv
+    h ↦ by ext v : 3; exact H.le v.2.1 ⟨k, h⟩⟩), fun X v ↦ ⟨(convolutionAction_eq_sum (r := (·.1) ∘ surjInv
     reduceGL_surjective) (s := ⊤) ?_ v.2.1 ?_ ?_).2.trans ?_, (and_iff_right (congr($(H.le v.2.1
     ⟨·, ·⟩).1))).trans ?_⟩⟩ <;> simp +contextual [surjInv_eq, asAlgebraHom_eq_sum, Subtype.ext_iff,
     Set.InjOn, inv_mul_eq_one, QuotientGroup.eq, ← InvMemClass.coe_inv, -Subgroup.coe_inv] <;> rfl

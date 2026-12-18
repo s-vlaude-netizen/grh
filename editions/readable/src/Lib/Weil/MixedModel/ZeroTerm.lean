@@ -15,7 +15,7 @@ section
 
 attribute [-simp] map_inv₀ smul_mul'
 
-open NumberField Matrix WeilData Fintype G MatMul Function
+open NumberField Matrix OscillatorData Fintype G MatMul Function
 
 attribute [local simp] Space.ratMap Space.vecAtPoint conjTranspose_nonsing_inv RingHom.map_mulVec
   comp_def
@@ -51,7 +51,7 @@ lemma Space.pairingMatrix_at_point_eq_map {a b} (A : Matrix n a E) (B : Matrix n
 
 seal dotProduct
 
-variable [WeilData E] {n₀ p q : Type*} [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} (V₀ : Space E n₀ s₀)
+variable [OscillatorData E] {n₀ p q : Type*} [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} (V₀ : Space E n₀ s₀)
 
 /-- A decomposition V = (lE^p ⊕ kE^p) ⊥ iV₀ over E: isotropic frames l, k with l*Jk = 1, an
 isometry i from V₀ orthogonal to both, and rk V = rk V₀ + 2p. -/
@@ -94,7 +94,7 @@ def iAdelic := V.ratMap V₀ D.i
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma pairingMatrix_kl : D.kᴴ * V.J * D.l = 1 := by
                                            simpa [conjTranspose_J] using congr($D.pairingMatrix_lkᴴ)
@@ -124,7 +124,7 @@ def iCoord := stdForm E s₀ * D.iAdelicᴴ * stdForm E s
 sends la + ιw + kb to a. -/
 def lCoord := D.kAdelicᴴ * stdForm E s
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- For a splitting, the three coordinate matrices along k, l and V₀ are dual to the adelic
 frames k, l, ι: each times its own frame is the identity, and times either other frame is
 zero. -/
@@ -134,14 +134,14 @@ zero. -/
   simp [kCoord, lCoord, iCoord, kAdelic, lAdelic, iAdelic, ← V.pairingMatrix_point]
   simp [← Matrix.mul_assoc, ← Matrix.map_mul, pairingMatrix_point]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[local simp] lemma conjTranspose_coord : D.kCoordᴴ = stdForm E s * D.lAdelic ∧
     D.lCoordᴴ = stdForm E s * D.kAdelic ∧ D.iCoordᴴ =
   stdForm E s * D.iAdelic * stdForm E s₀ := by simp [kCoord, iCoord, lCoord]
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 /-- For any matrix X, each coordinate matrix (along k, l, V₀) recovers X from its own frame
 times X and kills the other frames times X. Also k*εX, l*εX, ι*εX are the l-coordinate, the
@@ -179,7 +179,7 @@ l ↦ l m*⁻¹. -/
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma levi_mul_lAdelic a g : (D.levi (a, g)).mat * D.lAdelic = D.lAdelic * a⁻¹.1ᴴ := by simp
 
@@ -260,7 +260,7 @@ variable (g : G E s) (t : GL p (𝔸 E))
 /-- For g in G and t in GL_p(𝔸), the adelic matrix g⁻¹(l t*⁻¹, kt, ι) with three column blocks. -/
 def frameAt := g⁻¹.mat * ((D.lAdelic * t⁻¹.1ᴴ).fromCols (D.kAdelic * t.1)).fromCols D.iAdelic
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma pairingMatrix_frameAt : (D.frameAt g t)ᴴ * stdForm E s * D.frameAt g t =
   fromBlocks (fromBlocks 0 1 1 0) 0 0 (stdForm E s₀) := (U.pairingMatrix_invariant ..).trans (by
                                                                                         aesop)
@@ -292,7 +292,7 @@ lemma exists_isAdapted_and_frame_eq : ∃ g, D.IsAdapted g t ∧ ∃ e : _ ≃ n
 
 attribute [local simp] kAdelic lAdelic iAdelic kCoord iCoord lCoord mem_Γ_iff_range
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma levi_mem_Γ a {g₀} : g₀ ∈ V₀.Γ → D.levi (.map toAdele a, g₀) ∈ V.Γ
   | ⟨_, h⟩ => h ▸ by simp [-coe_units_inv, mat_ratEmbed, ← map_inv, ← Matrix.mul_assoc]
                      simp [↓ ← map_J_inv, ← Matrix.map_mul, ← map_add, ← V.pairingMatrix_point]
@@ -307,7 +307,7 @@ lemma radicalElt_mem_Gamma (c : Matrix n₀ p E) {b} : b ∈ ratMatrices E p p �
                  simp [← Matrix.map_mul, ← map_add, ← map_sub, ← map_mul, coe_units_inv,
                    ← Matrix.map_one toAdele, ← V₀.pairingMatrix_point]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma kAdelic_mulVec_mem_ratVectors {b} : b ∈ _root_.ratVectors E p →
   D.kAdelic *ᵥ b ∈ V.ratVectors := .imp' D.k.mulVec (by aesop)
 
@@ -320,7 +320,7 @@ namespace Space.Splitting
 section
 
 open NumberField Matrix Prod Complex Fintype ComplexOrder MeasureTheory Heisenberg Rep IsVacuum
-variable {E : Type _} [Field E] [CMType E] [WeilData E]
+variable {E : Type _} [Field E] [CMType E] [OscillatorData E]
   {n n₀ p : Type _} [Fintype n] [Fintype n₀] [Fintype p] {s : n → ℤˣ} {s₀ : n₀ → ℤˣ}
   {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} (L : 𝒮 V →L[ℂ] 𝒮 V₀)
   (A : Matrix n p (𝔸 E)) {T : (p → 𝔸 E) → 𝒮 V →L[ℂ] 𝒮 V₀} (hT : D.IsMixedLaw T) {g : G E s}
@@ -341,7 +341,7 @@ omit [Fintype n] in
 lemma realVec_realMatrix_mulVec y : realVec (realMatrix A *ᵥ y) = A *ᵥ realVec y := by
   ext <;> simp [realVec, realMatrix, mulVec_eq_sum, mul_assoc, fst_sum, snd_sum]
 
-omit [WeilData E] [Fintype p] in
+omit [OscillatorData E] [Fintype p] in
 lemma realMatrix_orthonormal (h : IsOrthoIntegral A) : (realMatrix A)ᴴ * realMatrix A = 1 := by
   simp_all [realMatrix, ← ext_iff, mul_apply, IsOrthoIntegral]; aesop
 
@@ -414,7 +414,7 @@ section
 attribute [-simp] map_add map_mul Set.compl_union
 
 open MeasureTheory Matrix stdLattice Prod Finset IsIntMatrix RingHom Complex MatMul
-variable {E n n₀ p : Type _} [Field E] [CMType E] [WeilData E] [Fintype n] {s : n → ℤˣ} [Fintype n₀]
+variable {E n n₀ p : Type _} [Field E] [CMType E] [OscillatorData E] [Fintype n] {s : n → ℤˣ} [Fintype n₀]
   [Fintype p] {s₀ : n₀ → ℤˣ} {V : Space E n s} {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p)
   (S : Set (FinPlace E)) (g : G E s) (t : GL p (𝔸 E)) (Ψ : _ → ℂ) (a : p → 𝔸f E) (w : n₀ → 𝔸f E)
   (b : p → 𝔸f E)
@@ -436,22 +436,22 @@ attribute [local simp ←] mul_assoc integral_const_mul conjTranspose_mul Matrix
   AddChar.map_add_eq_mul mulVec_finVec sub_eq_add_neg dataInner_vacElem_smul_vacElem mulVec_add
   exp_add
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[local simp] lemma smul_finFrameVector (c : 𝔸f E) : c • D.finFrameVector g t a w b =
   D.finFrameVector g t (c • a) (c • w) (c • b) := by simp [finFrameVector]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma adjoint_mulVec_finFrameVector : ((D.frameAt g t).map snd)ᴴ *ᵥ D.finFrameVector g t a w b = b
   ⊕ᵥ a ⊕ᵥ w := by simpa [finFrameVector, stdForm, fromBlocks_mulVec, ↓Matrix.map_mul, -frameAt]
   using! congr(.map $(D.pairingMatrix_frameAt ..) (snd _ _) *ᵥ _)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma exists_eq_finFrameVector y : ∃ a w b, y =
   D.finFrameVector g t a w b := have k v := (D.adjoint_mulVec_finFrameVector ..).trans (by aesop)
   ⟨_, _, _, (OrzechProperty.bijective_of_surjective_of_finrank_le (toLin' _) (⟨_, k ·⟩)
                                (by simp +arith [D.card_eq])).1 (k _).symm⟩
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[local simp] lemma star_dot_finFrameVector a' w' b' :
   star (D.finFrameVector g t a w b) ⬝ᵥ D.finFrameVector g t a' w' b' = star a ⬝ᵥ b' + star b ⬝ᵥ a' +
   star w ⬝ᵥ w' := by erw [star_mulVec_dotProduct, adjoint_mulVec_finFrameVector]; simp [dotProduct]
@@ -460,7 +460,7 @@ variable {D} {S} {g} {t} {Ψ} {T : (p → 𝔸 E) → 𝒮 V →L[ℂ] 𝒮 V₀
   (hT : D.IsMixedLaw T) (x : p → 𝔸f E) (f : 𝒮 V)
 include h
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma IsAdapted.finFrameVector_mem_integralBox S : D.finFrameVector g t a w b ∈ integralBox n S ↔
   a ∈ integralBox p S ∧ w ∈ integralBox _ S ∧ b ∈ integralBox p S := by
   simp [mem_stdLattice]
@@ -525,7 +525,7 @@ lemma IsAdapted.omega_name_of_isMixedLaw (hS : S.IsConjDisjoint) (hΨ : IsSchwar
 end
 
 open Matrix IsDualFamily NumberField Heisenberg.IsVacuum ContinuousLinearMap
-variable {E : Type _} [Field E] [CMType E] [WeilData E] {n : Type _}
+variable {E : Type _} [Field E] [CMType E] [OscillatorData E] {n : Type _}
   [Fintype n] {s : n → ℤˣ} {n₀ p : Type _} [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} {V : Space E n s}
   {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} (x) (f : 𝒮 V)
 
@@ -587,7 +587,8 @@ lemma exists_tsum_mixedTerm_le : ∃ B, IsCompact B ∧ ∃ M : NNReal,
   ∀ {ι} [AddGroup ι] (φ : ι →+ _) f, ∑' ξ, ‖D.mixedTerm (φ ξ) f‖ₑ ≤ (φ ⁻¹' B).encard * M * ‖f‖ₑ :=
   ((D.exists_isAdapted_and_frame_eq 1).choose_spec.1.exists_omega_vacElem_of_isMixedLaw
   D.isMixedLaw_mixedTerm).elim fun c hc ↦ (wiener_bound D.zeroTerm (right_ne_zero_of_mul_eq_one
-  (conj_delta_mul_weilRep_vacElem ..)) (⟨D.lAdelic.toLin', by simp; fun_prop⟩ : _ →L[_] _)
+  (conj_delta_mul_oscillatorRep_vacElem ..)) (⟨D.lAdelic.toLin', by
+                                                              simp; fun_prop⟩ : _ →L[_] _)
   (((integrable_norm_sq (stdSpace ..).vacElem).ofReal.const_mul c).smul_const V₀.vacElem)
   D.lCoord.mulVec (by intros; erw [← mixedTerm_zero, isMixedLaw_mixedTerm, hc]; simp [← ofReal_norm,
   norm_smul, vacElem]) :)

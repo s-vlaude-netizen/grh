@@ -85,7 +85,7 @@ lemma formRep_legDescents_tupleAction {z b} S F k (e : g (z, 0, b) = (gridModulu
   have U : g _ = Modulus.reductionK₀ _ u := by grind [reductionK₀_liftMod]
   simp [tupleAction, *]
   refine ((isEdgeFamily_grid id false rfl zero_le l).isArrow_modDatum.2.formRep_formLift_of_eq_smul
-    (pairWeil_modDatum_single k u) _).trans (congr(_ • descentMove _
+    (pairOscillator_modDatum_single k u) _).trans (congr(_ • descentMove _
       $(i u U (ite_eq_left ·))).trans ?_)
   simp [gridChar_det, smul_smul, edgeCharProd, legEdges, prod_eq_prod_Ico_succ_bot,
     edgeChar, *]; ring
@@ -158,7 +158,7 @@ lemma endPeriod_mem {n} {Λ : GridDatum ϑ} (hΛ : IsTidy n (D.path D.m) Λ) {y}
       simpa [-prod_mul_distrib, fun z S ↦ TensorChain.pure_smul (g := fun j ↦ (endKernel ϑ z j).ω (u
         z j, (u z _).1) (endDatum (tupleAction g S) z j)) (endDatum S z) _ D.m fun _ _ ↦ Subtype.ext
         ((map_smul ..).trans (.trans (congrArg _ (by
-        simp [vacuumDatum, ← modDatum_vacVector]; apply pairWeil_modDatum_single
+        simp [vacuumDatum, ← modDatum_vacVector]; apply pairOscillator_modDatum_single
         simp [tupleAction, g])) (smul_comm ..))),
         ← Pi.smul_def, -smul_eq_mul, edgeCharProd, legEdges, gridPath, g, prod_union, disjoint_left,
         mul_assoc, gridChar_det, edgeChar, division_def] using! mul_left_comm ..))

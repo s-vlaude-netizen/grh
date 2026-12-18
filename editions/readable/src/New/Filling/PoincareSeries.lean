@@ -24,27 +24,27 @@ kernel, Y is
 standardly indexed, η is central in U(X₀)(𝔸_f), and x_f = idele × η × lattice basis ×
 integral matrix ≡ 1 at the chosen places. -/
 structure Fits (l kw : _ → _) (Y : Grading V S.N _ _) (η : Gf E 𝔰.κ) where
-  isBessel v : IsBessel (S.besselSys v) (l v) (kw v)
-  index_eq : Y.indexEquiv = 𝔰.besselIndexEquiv
+  isBessel v : IsBessel (S.equivariantSys v) (l v) (kw v)
+  index_eq : Y.indexEquiv = 𝔰.basisIndexEquiv
   isIdempotentKernel : IsIdempotentKernel (typeKernel l ε)
   point_eq : ∃ k, (∀ i (w : S.chosenPlaces i), intGL.map (reduceAt w) k = 1) ∧
-    ∃ u : (𝔸f E)ˣ, V.xFin = u • (toBesselH _ ↑S.N η).1 * S.latBasis * k.1
+    ∃ u : (𝔸f E)ˣ, V.xFin = u • (toFrameStabilizer _ ↑S.N η).1 * S.latBasis * k.1
   central a : Commute η a
 
 /-- The principal level at the chosen places above g, as an open subgroup of the finite adelic
 unitary group in orthonormal local bases. -/
-def stdPrincipalLevel : OpenSubgroup (Gf E 𝔰.BesselIndex) :=
+def stdPrincipalLevel : OpenSubgroup (Gf E 𝔰.BasisIndex) :=
   ⟨levelOf (·.2 : Sigma (S.chosenPlaces ·) → _) ⊥, isOpen_levelOf⟩
 
 namespace Fits
 
-variable {S V l kw Y η} (X : S.Fits V l kw Y η) (a a' : S.Classes × S.BesselCoord)
-  (φ : EuclideanSpace ℂ (S.Classes × S.BesselCoord)) (g : _root_.G E ε)
+variable {S V l kw Y η} (X : S.Fits V l kw Y η) (a a' : S.Classes × S.EquivariantCoord)
+  (φ : EuclideanSpace ℂ (S.Classes × S.EquivariantCoord)) (g : _root_.G E ε)
 attribute [local simp] mul_assoc termPosition Set.subset_def map_splitPairingMatrix_ratMiddle
 
 include X in lemma J_eq_ratPairingMatrix : V.J = S.ratPairingMatrix := by
                                                         simp [Y.2, X.index_eq, ← ext_iff,
-  gradedPairingMatrix, Shape.besselIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia
+  gradedPairingMatrix, Shape.basisIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia
 
 /-- The isomorphism from the rational points of the unitary group of S onto the discrete
 subgroup Γ of V, given by `Space.ratEmbed`. -/
@@ -74,7 +74,8 @@ lemma realHomeo_mul g' : X.realHomeo (g * g').1 =
 
 /-- The isomorphism g ↦ η⁻¹(x_f g x_f⁻¹)η from the standard finite adelic unitary group onto
 that of S, written in the lattice basis; x_f is the finite point of V. -/
-def finiteEquiv : Gf E 𝔰.BesselIndex ≃* S.GFin := (U.conj _ (by simpa [X.J_eq_ratPairingMatrix] using
+def finiteEquiv : Gf E 𝔰.BasisIndex ≃* S.GFin := (U.conj _ (by
+                                                                simpa [X.J_eq_ratPairingMatrix] using
   V.pairingMatrix_xFin)).trans (S.toLatBasis.trans (MulAut.conj (S.inclHFin η)⁻¹))
 
 lemma finiteEquiv_eq_adelicToFin : X.finiteEquiv g.2 =
@@ -95,58 +96,59 @@ lemma mem_stdPrincipalLevel_iff {k} : k ∈ S.stdPrincipalLevel ↔ X.finiteEqui
 
 /-- For a = (c, i), the function of adelic g equal to β_c(g_∞) W_i(g_∞) if f⁻¹(h_c⁻¹η) g_f lies
 in the level `Filling.stdPrincipalLevel`, and 0 otherwise; f = `Filling.Fits.finiteEquiv`. -/
-def cutBessel := if X.finiteEquiv.symm ((S.h a.1)⁻¹ * S.inclHFin η) * g.2 ∈ S.stdPrincipalLevel then
-  (S.classCutoff a.1 (X.realHomeo g.1)).toReal • S.besselFn (X.realHomeo g.1) a.2 else 0
+def cutEquivariant := if X.finiteEquiv.symm ((S.h a.1)⁻¹ * S.inclHFin η) * g.2 ∈ S.stdPrincipalLevel then
+  (S.classCutoff a.1 (X.realHomeo g.1)).toReal • S.equivariantFn (X.realHomeo g.1) a.2 else 0
 
-lemma cutBessel_ratEquiv_mul γ : X.cutBessel a
+lemma cutEquivariant_ratEquiv_mul γ : X.cutEquivariant a
   (X.ratEquiv γ * g) = let y := S.ratToInf γ * X.realHomeo g.1; if (S.h a.1)⁻¹ * (S.ratToFin γ *
     (S.inclHFin η * X.finiteEquiv g.2)) ∈ S.principalLevel then (S.classCutoff a.1 y).toReal •
-    S.besselFn y a.2 else 0 := by simp [cutBessel, X.mem_stdPrincipalLevel_iff,
+    S.equivariantFn y a.2 else 0 := by
+                                  simp [cutEquivariant, X.mem_stdPrincipalLevel_iff,
   finiteEquiv_eq_adelicToFin, ↓realHomeo_mul, adelicEquiv_ratEquiv, ratToFin, ratToInf]
 
 /-- The Poincaré series of φ over a subgroup Δ (by default Γ): g ↦ ∑_a φ_a ∑_{γ∈Δ}
-`Filling.Fits.cutBessel` a (γg), a running over pairs (class, coordinate). -/
-@[local simp] def poincare (Δ := V.Γ) g := ∑ a, φ a * ∑' γ : Δ, X.cutBessel a (γ * g)
+`Filling.Fits.cutEquivariant` a (γg), a running over pairs (class, coordinate). -/
+@[local simp] def poincare (Δ := V.Γ) g := ∑ a, φ a * ∑' γ : Δ, X.cutEquivariant a (γ * g)
 
 variable {X} [S.IsAdmissible]
 variable [StablyUnram E]
-@[fun_prop] lemma measurable_cutBessel : Measurable (X.cutBessel a) :=
+@[fun_prop] lemma measurable_cutEquivariant : Measurable (X.cutEquivariant a) :=
   .indicator (by fun_prop) S.stdPrincipalLevel.2.preimage_of_continuous.measurableSet
 /-- For a = (c, i) and adelic y, the sum over u ∈ 𝖴_c(g) of the cut-off function of a at uy
 equals W_i(y_∞) if h_c⁻¹ η f(y_f) ∈ K(g), and 0 otherwise; f = `Filling.Fits.finiteEquiv`. -/
-lemma tsum_cutBessel_classUnip : ∑' u : S.classUnip a.1,
-  X.cutBessel a (X.ratEquiv u * g) = if (S.h a.1)⁻¹ * (S.inclHFin η * X.finiteEquiv g.2)
-  ∈ S.principalLevel then S.besselFn (X.realHomeo g.1) a.2 else 0 := by
+lemma tsum_cutEquivariant_classUnip : ∑' u : S.classUnip a.1,
+  X.cutEquivariant a (X.ratEquiv u * g) = if (S.h a.1)⁻¹ * (S.inclHFin η * X.finiteEquiv g.2)
+  ∈ S.principalLevel then S.equivariantFn (X.realHomeo g.1) a.2 else 0 := by
   convert tsum_toReal_smul_of_tsum_eq_one (S.tsum_classCutoff_eq_one _ (X.realHomeo g.1)) _ with u
-  simp [cutBessel_ratEquiv_mul, besselFn_mul_of_mem_classUnip,
+  simp [cutEquivariant_ratEquiv_mul, equivariantFn_mul_of_mem_classUnip,
     ← S.principalLevel.mul_mem_cancel_left u.2.2 (y := _ * (_ * X.finiteEquiv _))]
-/-- The sum over γ ∈ Γ of |`cutBessel` a (γg)| is bounded uniformly in g.
+/-- The sum over γ ∈ Γ of |`cutEquivariant` a (γg)| is bounded uniformly in g.
 
 Known result: Poincaré series along a Bessel subgroup, unfolding; unipotent strong
 approximation. -/
-lemma tsum_cutBessel_le :
-    ∃ M : NNReal, ∀ g, ∑' γ : V.Γ, ‖X.cutBessel a (γ * g)‖ₑ ≤ M :=
+lemma tsum_cutEquivariant_le :
+    ∃ M : NNReal, ∀ g, ∑' γ : V.Γ, ‖X.cutEquivariant a (γ * g)‖ₑ ≤ M :=
   ((amplitudeAbs_lt_top_and_cut_le .univ a.1 1).1 _).1.imp fun _ h g ↦ by
   choose! δ d using
     @id (∃ γ, (S.h a.1)⁻¹ * (S.ratToFin γ * (S.inclHFin η * X.finiteEquiv g.2)) ∈ S.principalLevel)
   grw [← h (S.ratToInf δ * X.realHomeo g.1), ← ((Equiv.divLeft δ).symm.trans X.ratEquiv.1).tsum_eq,
-    ← tsum_subtype_eq_of_support_subset]; gcongr; all_goals simp [cutBessel_ratEquiv_mul, -map_mul,
-    besselFn]
+    ← tsum_subtype_eq_of_support_subset]; gcongr; all_goals simp [cutEquivariant_ratEquiv_mul, -map_mul,
+    equivariantFn]
   split; grw [← real_smul, enorm_toReal_smul_le]; simp [enorm]; grw [nnnorm_apply_le]; simp
   use fun _ _ e _ _ ↦ (mul_mem (d ⟨_, e⟩) (inv_mem e)).imp (by simp)
 /-- Unfolding, under `Filling.IsAdmissible`: for a form y on V and a subgroup Δ ≤ Γ, y times the
 Poincaré series of φ over Δ is integrable on Δ∖G, with integral ∑_a φ_a ∫_G
-y·`Filling.Fits.cutBessel` a.
+y·`Filling.Fits.cutEquivariant` a.
 
 Known result: Poincaré series along a Bessel subgroup, unfolding; unipotent strong approximation. -/
 lemma integral_poincare
     {Δ q y} (h : Δ ≤ V.Γ) (k : V.IsForm q y) : let F := y * X.poincare φ Δ
-  Integrable F Δ.qms ∧ integral Δ.qms F = ∑ a, φ a * ∫ g, y g * X.cutBessel a g :=
+  Integrable F Δ.qms ∧ integral Δ.qms F = ∑ a, φ a * ∫ g, y g * X.cutEquivariant a g :=
   have {a} := inf_eq_right.2 h ▸ integral_quotMeasure_tsum (Γ :=
-    _ ⊓ Δ) (k.isBoundedMeasurable.integrable_mul_comp (c := X.cutBessel a)
+    _ ⊓ Δ) (k.isBoundedMeasurable.integrable_mul_comp (c := X.cutEquivariant a)
     ⟨by fun_prop, (lintegral_orbitMeasure_lintegral (by fun_prop)).ge.trans_lt
     (IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal V.quotMeasure (by
-    simp_rw [lintegral_count]; apply tsum_cutBessel_le))⟩ id)
+    simp_rw [lintegral_count]; apply tsum_cutEquivariant_le))⟩ id)
   by simp_all [Pi.mul_def, mul_comm (y _), sum_mul, integral_finsetSum, integrable_finsetSum,
     Integrable.const_mul, tsum_mul_right, k.rat_mul, @h _]
 /-- The Poincaré series φ ↦ `Filling.Fits.poincare` φ as a linear map into the forms on V of type
@@ -154,15 +156,16 @@ lemma integral_poincare
 def poincareMap :
     {Q : _ →ₗ[ℂ] levelSpace (V.formRep (typeKernel l ε)) S.stdPrincipalLevel // ∀ φ,
   (Q φ).1.1 = X.poincare φ} := by
-  choose _ h using X.tsum_cutBessel_le
+  choose _ h using X.tsum_cutEquivariant_le
   choose y e using fun a ↦ let o := (cosetProdEquiv (S.classUnip a.1)).trans X.ratEquiv.1
-    have e g := (o.tsum_eq (X.cutBessel a <| · * g)).symm.trans
+    have e g := (o.tsum_eq (X.cutEquivariant a <| · * g)).symm.trans
       (o.summable_iff.2 (.of_enorm ((h a g).trans_lt (by simp)).ne)).tsum_prod
     (V.exists_form_eq_tsum (ι := Quotient _) X.3 S.stdPrincipalLevel (by fun_prop)
-      (by simp_all [cutBessel, ← mul_assoc, mul_mem_cancel_right]) e (by simp) (h a · |>.trans' (by
+      (by simp_all [cutEquivariant, ← mul_assoc, mul_mem_cancel_right]) e (by
+                                                                         simp) (h a · |>.trans' (by
       grw [← o.tsum_eq, ENNReal.tsum_prod', enorm_tsum_le_tsum_enorm]; rfl))).imp fun _ h g ↦
       (e g).trans (.symm (congr($h g).trans (tsum_congr fun _ ↦ by
-      simp [o, tsum_cutBessel_classUnip, realConv, besselFn]
+      simp [o, tsum_cutEquivariant_classUnip, realConv, equivariantFn]
       rw [← funext (X.1 · |>.3 ..), ← integral_fintype_prod_volume_eq_prod]
       split <;> simp [realHomeo]; rfl)))
   use (basisFun ..).constr ℂ y; intro; ext
@@ -179,15 +182,15 @@ lemma petersson_poincare {k s} (hs : Kf.reduceFamily _ k = Sigma.uncurry s) :
   erw [tsum_integral_apply (by fun_prop)
     (by grw [enorm_toReal_smul_le]; use ((amplitudeAbs_lt_top_and_cut_le ..).1 _).2)]
   simp [X.poincareMap.2, ← ((Equiv.inv _).trans X.ratEquiv.1).tsum_eq, conj_tsum,
-    cutBessel_ratEquiv_mul, -map_inv]
+    cutEquivariant_ratEquiv_mul, -map_inv]
   rw [mul_comm, ← integral_indicator_one S.stdPrincipalLevel.2.measurableSet,
     ← integral_complex_ofReal, ← integral_mul_left_eq_self _
     (X.finiteEquiv.symm ((S.h a.1)⁻¹ * S.inclHFin η)), ← ((volume_preserving_pi
     fun _ ↦ measurePreserving_frameEquiv.comp (measurePreserving_mul_left ..)).symm
     X.realHomeo.symm.toMeasurableEquiv).integral_comp', ← integral_prod_mul]
-  congr with g; simp [cutBessel, Set.indicator, X.mem_stdPrincipalLevel_iff,
+  congr with g; simp [cutEquivariant, Set.indicator, X.mem_stdPrincipalLevel_iff,
     ← tsum_mul_right]; split <;> simp
   obtain ⟨⟨m, _⟩, n, _⟩ := ‹_›, (X.reduction_finiteEquiv_iff ..).2 ⟨_, hs⟩
   rw [← tsum_subtype_eq_of_support_subset]; congr with γ
-  rw [ite_eq_left (.imp' (·⁻¹ * m * ⟨_, n⟩) (by simp_all) γ.2.2)]; simp [besselKernel]; ring
+  rw [ite_eq_left (.imp' (·⁻¹ * m * ⟨_, n⟩) (by simp_all) γ.2.2)]; simp [equivariantKernel]; ring
   simp; intros; refine .imp' (m * ⟨_, n⟩ * ·⁻¹) ?_ ‹_ ∈ S.principalLevel›; simp_all)

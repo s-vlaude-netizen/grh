@@ -27,7 +27,7 @@ inertia has s^k z = ξ^k z, ξ ∈ Λ of order e modulo p. -/
 class TameChart extends RootTowerChart Γ where
   (zetaE : WittFq f) (tameGen : Γ) primitive : IsPrimitiveRoot (zetaE.coeff 0) e
   tameGen_pow_smul_z k : toGp (tameGen ^ k) • chart.z.1 = ↑(zetaE ^ k) * chart.z
-  (isWeilPair_tameGen : IsWeilPair (toGp tameGen) 0) fixesLambda_tameGen_pow k :
+  (isFrobeniusPowerPair_tameGen : IsFrobeniusPowerPair (toGp tameGen) 0) fixesLambda_tameGen_pow k :
     FixesLambda f (toGp (tameGen ^ k))
   (ϖ) apply_varpi (g : Γ') : toGp g.1 ϖ = ϖ
   (varpi_pow_eq : ϖ ^ e = p) (tame : ¬p ∣ e) [normal : Γ'.Normal]
@@ -49,8 +49,8 @@ lemma exists_z_smul_eq_sum_tameGen (r : aeval (linearFrob L.ρ d.tameGen 0) q = 
   have A g g' y : Λ g' (tensorAction _ (toGp g) (L.ρ g) y) = toGp g • Λ (g' * g) y := by
     clear * -; induction y <;> simp_all [Λ, tensorAction, mul_smul]
   have S : ∑ k ∈ _, q.coeff k • Λ _ = 0 := ext_on L.inClass.isPotCrys fun y b ↦ by
-    simpa [← linearFrob_pow L.inClass.isPotCrys d.isWeilPair_tameGen, fun k ↦ linearFrob_apply (m := 0) L.inClass.isPotCrys (d.isWeilPair_tameGen.pow k) b ▸
-      (A _ 1 _).trans ((d.isWeilPair_tameGen.pow k).smul_eq_of_fixed_nearOne (.mp b (d.nearOne_le fun g b ↦ .trans (by
+    simpa [← linearFrob_pow L.inClass.isPotCrys d.isFrobeniusPowerPair_tameGen, fun k ↦ linearFrob_apply (m := 0) L.inClass.isPotCrys (d.isFrobeniusPowerPair_tameGen.pow k) b ▸
+      (A _ 1 _).trans ((d.isFrobeniusPowerPair_tameGen.pow k).smul_eq_of_fixed_nearOne (.mp b (d.nearOne_le fun g b ↦ .trans (by
       rw [A]; congr 2 with _
       simpa [Λ, E, mul_smul, eq_inv_smul_iff, -map_pow] using (conjForm_mem_forms (n _) hl _ g).symm)
       (congrArg _ b)))), aeval_eq_sum_range] using congr(Λ 1 ($r y))
@@ -68,11 +68,12 @@ lemma aeval_linearFrob_extLattice_eq_zero :
   aeval (linearFrob S.extLattice.ρ d.tameGen 0) (q * (X - 1)) = 0 := ext fun y ↦ by
   obtain ⟨x, e⟩ := (lTensor_exact _ .inl_snd snd_surjective (_ - y)).1 (by
     simpa [IsCrystalline.linearFrob_eq_one, isAdmissible_of_cyclotomicGp_zpow 0,
-      isWeilPair_tameGen] using! baseChange_linearFrob S.extLattice.inClass.isPotCrys
-      d.isWeilPair_tameGen S.trivLattice.inClass.isPotCrys _ (by simp [extensionRep]) y)
+      isFrobeniusPowerPair_tameGen] using! baseChange_linearFrob S.extLattice.inClass.isPotCrys
+      d.isFrobeniusPowerPair_tameGen S.trivLattice.inClass.isPotCrys _ (by
+                                                                 simp [extensionRep]) y)
   simpa [← e, eval₂_map, coefEnd, aeval_def, q.eval₂_eq_sum_range, End.pow_apply,
   Function.Semiconj.iterate_right
-    (baseChange_linearFrob hK.1 d.isWeilPair_tameGen S.extLattice.inClass.isPotCrys (inl ..)
+    (baseChange_linearFrob hK.1 d.isFrobeniusPowerPair_tameGen S.extLattice.inClass.isPotCrys (inl ..)
   (by simp [extensionRep])) _ _] using! congr((inl _ _ S.C).baseChange _ ($(hK.2) x))
 
 /-- Tame chart; S a side with jumps ≤ n, and a monic q over Z_p kills (s, 0) on Y. If e ≤ p^m, m(deg
@@ -155,7 +156,8 @@ lemma Lift.exists_tameChart {p e} [hp : ThePrime p] [Γ : GroupOverGp p] (hj : F
     FixesLambda, c.z_eq_teichmuller, Chart.FixesThetaZ])⟩ _ s Z (by
     induction · <;> simp_all [pow_succ', mul_smul, c.z_eq_teichmuller]
     erw [WittVector.map_teichmuller]; ring!)
-    (isWeilPair_zero_iff.2 i.1) (by simp [FixesLambda, *, pow_mem]) ϖ (·.2.2)
+    (isFrobeniusPowerPair_zero_iff.2 i.1) (by
+                                    simp [FixesLambda, *, pow_mem]) ϖ (·.2.2)
     hϖ (n ∘ (.trans · he)) (this.comap _), rfl⟩
 
 namespace Lift.RootTowerChart.PairingSide

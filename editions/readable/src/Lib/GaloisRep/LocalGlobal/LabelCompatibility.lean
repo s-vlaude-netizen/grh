@@ -24,7 +24,7 @@ Known result: Local-global compatibility at tame level, away from and at l. -/
 lemma Attached.isLabelledAt {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Nonempty n] [Field E] [CMType E]
   [EmbeddedNumberField E] [Fintype n] {κ f P} {r :
   GalRep ℓ E n} {w A hw K} [Field K] [Algebra (ResField w) K] {T} [IsFaithfulMulChar K T] {s
-  d c} {χ : Fin s → MulChar (ResField w) ℂ} {t} [WeilData E] (hf : f ∈ (stdSpace E n).forms κ) (he :
+  d c} {χ : Fin s → MulChar (ResField w) ℂ} {t} [OscillatorData E] (hf : f ∈ (stdSpace E n).forms κ) (he :
   IsEigenform f P) (hr : Attached P r) (h : HasProductLabel f hw T d c χ t) (hA : IsPlaceOver A w) :
   IsFiniteTypeAt r A ∧ HasJumpsAt r A (jumps κ (Fintype.card n)) ∧
   IsLabelledAt A T d.factorial (fun s Q ↦ PolyKillsAt r A s Q ∧ (A.valuation

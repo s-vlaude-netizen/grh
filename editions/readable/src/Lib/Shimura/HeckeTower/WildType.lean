@@ -36,7 +36,7 @@ def entryConj {R} [CommRing R] [StarRing R] :=
 
 @[simp] lemma conjAtSplit_mem_GU : conjAtSplit w g ∈ GU E n := ⟨1, rfl, 1, by simp⟩
 
-attribute [local simp] heckeSum cosetFn spanOn starRingEnd_apply Model.cosetSum mem_intGL
+attribute [local simp] subspaceIsogenySum cosetFn spanOn starRingEnd_apply Model.cosetSum mem_intGL
 
 @[simp] lemma evalAt_conjAtSplit : .map (evalAt _) (conjAtSplit w g) =
   invTransposeGL g := congr(invTransposeGL $(atPlace_atSplit w.2 _))
@@ -102,16 +102,16 @@ lemma centralScalar_mem_GU x : centralScalar x ∈ GU E n ∧ ∀ c : ℚ, c = f
     ← norm_maximalRealSubfield_eq_mul_star, ← Algebra.norm_eq_of_ringEquiv
     (CMExtension.equivMaximalRealSubfield ℚ _), RingHom.ext_iff]))
 
-lemma tau_mem_spanOn {j} : heckeSum n k w j ∈ spanOn k (range (heckeIsogeny w)) :=
+lemma tau_mem_spanOn {j} : subspaceIsogenySum n k w j ∈ spanOn k (range (subspaceIsogeny w)) :=
   _root_.sum_mem (by aesop)
 
 lemma evalAt_centralScalar_of_ne {w u : FinPlace E} (h : u.below _ ≠ star (w.below (QuadField d₀)))
   x : (centralScalar (n := n) ((locIdele w x).map (adeleNorm _ E))).map (evalAt u) = 1 := by
   ext1; simp (disch := grind [below_star, star_star]) [adeleNorm_locIdele, adeleMap_apply _ rfl]
 
-/-- At a split place w, the element `heckeIsogeny` attached to w and any subspace U is a similitude
+/-- At a split place w, the element `subspaceIsogeny` attached to w and any subspace U is a similitude
 with integral inverse. -/
-lemma heckeIsogeny_mem_GUPlus w U : heckeIsogeny w U ∈ GUPlus E n := have ⟨ht, _, hd⟩ :=
+lemma subspaceIsogeny_mem_GUPlus w U : subspaceIsogeny w U ∈ GUPlus E n := have ⟨ht, _, hd⟩ :=
     (basicCosetRep_spec U).1; by
     have L (g : GL n _) a (h : a ∈ Ô _) (H : ∀ i j, v (a w * g i j) ≤ 1) i j : a * locGL _ g i j
       ∈ _ := mem_Ô.2 ((and_forall_ne w.1).1 (by by_cases i = j <;> simp_all [locGL, mem_Ô]))
@@ -133,24 +133,25 @@ lemma SafePlace.mem_levelSpace_conjAtSplit : x ∈ levelSpace (π.comp (conjAtSp
   fun ⟨_, a⟩ ↦ h ⟨_, mem_levelGU_of_local (by simp) (conjAtSplit_mem_intGL_iff.2 a) fun _ _ ↦
   ⟨1, by simp (disch := grind [IsSafe, below_star, star_star]) [evalAt_conjAtSplit_of_ne]⟩⟩
 
-lemma asAlgebraHom_tau : π.asAlgebraHom (heckeSum n k s.1 s.2) x =
-  π (centralScalar (unifNorm s.1.1 ^ s.2)⁻¹) (heckeGL (π.comp (conjAtSplit s.1)) s.2
-  x) := by simpa [heckeIsogeny,
-  heckeGL_eq_sum (SafePlace.mem_levelSpace_conjAtSplit s h)] using by congr!; aesop
+lemma asAlgebraHom_tau : π.asAlgebraHom (subspaceIsogenySum n k s.1 s.2) x =
+  π (centralScalar (unifNorm s.1.1 ^ s.2)⁻¹) (doubleCosetOperatorGL (π.comp (conjAtSplit s.1)) s.2
+  x) := by simpa [subspaceIsogeny,
+  doubleCosetOperatorGL_eq_sum (SafePlace.mem_levelSpace_conjAtSplit s h)] using by
+                                                                      congr!; aesop
 
 /-- For a safe split place w and j in ℕ, the element τ_{w,j} as a member of the Hecke algebra of
 level K(𝔑) over k. -/
-def tauHecke : doubleCosetAlgebra n k 𝔑 := ⟨_, mem_doubleCosetAlgebra (s.1.2.2.2 _ (below_star _))
-  tau_mem_spanOn (by simp [heckeIsogeny_mem_GUPlus]; simp_all [heckeIsogeny, commute_scalar_GL])
+def tauDoubleCosetElem : doubleCosetAlgebra n k 𝔑 := ⟨_, mem_doubleCosetAlgebra (s.1.2.2.2 _ (below_star _))
+  tau_mem_spanOn (by simp [subspaceIsogeny_mem_GUPlus]; simp_all [subspaceIsogeny, commute_scalar_GL])
   fun _ _ _ π _ h ↦ (asAlgebraHom_tau s h).symm.subst (map_mem_levelSpace_of_commute
-  ((isBiInvariant_basicDoubleCoset _).heckeFun_mem (SafePlace.mem_levelSpace_conjAtSplit s h) ⟨_,
+  ((isBiInvariant_basicDoubleCoset _).convolutionAction_mem (SafePlace.mem_levelSpace_conjAtSplit s h) ⟨_,
   conjAtSplit_mem_intGL_iff.1 ·.2.2.1⟩) (by simp [commute_scalar_GL]))⟩
 
-lemma asAlgebraHom_tauHecke_comm : let T s := π.asAlgebraHom (tauHecke s).1; T s (T s' x) =
+lemma asAlgebraHom_tauDoubleCosetElem_comm : let T s := π.asAlgebraHom (tauDoubleCosetElem s).1; T s (T s' x) =
     T s' (T s x) := by
-  intro; repeat erw [asAlgebraHom_tau _ ((tauHecke _).2.2 h), asAlgebraHom_tau _ h,
-    ← map_heckeFun (π _)]
-  refine congr($((commute_scalar_GL ..).map π) $(heckeSplit_comm (π :=
+  intro; repeat erw [asAlgebraHom_tau _ ((tauDoubleCosetElem _).2.2 h), asAlgebraHom_tau _ h,
+    ← map_convolutionAction (π _)]
+  refine congr($((commute_scalar_GL ..).map π) $(splitDoubleCosetOperator_comm (π :=
     .comp _ (.domRestrict ..)) s.1.1.2 s'.1.1.2 _ _ ?_ ?_)) <;> exact (mem_sphericalAt_iff
     (by grind)).2 (SafePlace.mem_levelSpace_conjAtSplit _ h)
   all_goals first | exact fun _ ↦ congr($((commute_scalar_GL ..).map π) _).symm | simp
@@ -171,24 +172,25 @@ lemma Model.exists_commuting_tau_ops {E : Type} [Field E] [CMBase E]
   _ ⥤ ModuleCat.{2} k} (hi : ∀ i, Function.Injective (F.map (T.leg i ⟦1⟧).op)) (hd : ∀ i y,
   (∀ δ, F.map (T.deck i δ).asHom.op y = y) → y ∈ (F.map (T.leg i ⟦1⟧).op).hom.range)
     {I : SafePlace 𝔑 →
-  _} (p : ∀ w U, heckeIsogeny w U ∈ T.s (I w)) : let u i q := (F.map (T.leg i q).op).hom
+  _} (p : ∀ w U, subspaceIsogeny w U ∈ T.s (I w)) : let u i q := (F.map (T.leg i q).op).hom
   ∃ t : _ → End k _, (∀ s s', Commute (t s) (t s')) ∧ (∀ w j, u (I w) ⟦1⟧ ∘ₗ t (w, j) =
-    cosetSum (u _) (heckeSum n k w j)) ∧ ∀ k' [CommRing k'] (L : List _), ∀ b ∈ spanOn k' (GUPlus E
+    cosetSum (u _) (subspaceIsogenySum n k w j)) ∧ ∀ k' [CommRing k'] (L : List _), ∀ b ∈ spanOn k' (GUPlus E
     n), ∀ᶠ i in .atTop, ∀ {N} [AddCommGroup.{2} N] [Module k' N] (Ψ : _ →+ N), cosetSum (Ψ <|
-    u i ·) (b * (L.map tauHecke).prod.1) = cosetSum (Ψ <| u i · ∘ₗ (L.map t).prod) b := by
+    u i ·) (b * (L.map tauDoubleCosetElem).prod.1) = cosetSum (Ψ <| u i · ∘ₗ (L.map t).prod) b := by
   intro u
   refine .imp (fun t ht ↦ (fun K ↦ ⟨fun s s' ↦ have A L := K.2 k L _ (OneMemClass.one_mem
       (doubleCosetAlgebra _ _ 𝔑)).1; ((A [s, s']).and (A [s', s])).exists.elim fun i ⟨a, b⟩ ↦ (cancel_left
-      (hi i)).1 (by simpa [asAlgebraHom_tauHecke_comm s, ↓single_one_mem_levelSpace, by
+      (hi i)).1 (by simpa [asAlgebraHom_tauDoubleCosetElem_comm s, ↓single_one_mem_levelSpace, by
                       simpa using b (.id _)] using (a (.id _)).symm), K⟩) ⟨ht, fun k _ L ↦ L.rec (by
     simp [End.one_eq_id]) fun s L ih b ↦ closure_induction (by simp) (fun _ _ _ _ ↦ (·.mp <| ·.mono
     (by clear * -; simp_all))) fun | _, _, ⟨g, H, rfl⟩ => (ih _ (spanOn.mul (Submodule.subset_span
-    (by tauto)) (tauHecke s).2.1 (by bound))).mp ((T.eventually_translate (I s.1) H).mono
+    (by tauto)) (tauDoubleCosetElem s).2.1 (by
+                                     bound))).mp ((T.eventually_translate (I s.1) H).mono
     fun i ⟨_, f, H⟩ h _ _ _ _ ↦ ?_)⟩) ⟨Prod.rec _, fun w j ↦ codRestrictOfInjective_comp _ _ (hi _)
     fun x ↦ hd _ _ (T.deck_comp_leg _ · |>.elim fun κ
-    h ↦ by simpa [tauHecke, ← F.map_comp_apply, ← op_comp, *, u] using congr(($((tauHecke (w,
+    h ↦ by simpa [tauDoubleCosetElem, ← F.map_comp_apply, ← op_comp, *, u] using congr(($((tauDoubleCosetElem (w,
     j)).2.2 single_one_mem_levelSpace κ)).coeff.linearCombination k (u _) x))⟩
-  simp [tauHecke] at h ⊢; rw [h, ← map_sum]; congr with _
+  simp [tauDoubleCosetElem] at h ⊢; rw [h, ← map_sum]; congr with _
   simpa [← F.map_comp_apply, ← op_comp, H, p, T.one_mem,
     u] using congr(F.map f.op ($(ht ..) _)).symm
 

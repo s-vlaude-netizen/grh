@@ -15,7 +15,7 @@ noncomputable section
 
 open NumberField MvPolynomial Nat Finsupp Finset Function G Matrix Sum Heisenberg.Rep
   Heisenberg.OrthogonalSum
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n n' : Type}
+variable {E : Type} [Field E] [CMType E] [OscillatorData E] {n n' : Type}
   [Fintype n] [Fintype n'] {s : n → ℤˣ} (V : Space E n s)
 
 /-- V is standard: all its signs are 1 and its adelic point x is the identity. -/
@@ -67,18 +67,18 @@ def G.blockEmb {E : Type*} [Field E] [NumberField E] [IsCMField E] {n : Type*}
     (continuous_reindex ..) (continuous_reindex e (hs ▸ by grind))).comp (by fun_prop)
 
 omit [Fintype n] [Fintype n₂] [Fintype n₁] in
-lemma realSigns_comp_split (hs : s ∘ e = s₁ ⊕ᵥ s₂) [WeilData E] :
+lemma realSigns_comp_split (hs : s ∘ e = s₁ ⊕ᵥ s₂) [OscillatorData E] :
   realSigns E s ∘ (Equiv.prodSumDistrib ..).symm.trans
   (.prodCongr (.refl _) e) = realSigns E s₁ ⊕ᵥ realSigns E s₂ := by simp_all [_root_.funext_iff]
 
 /-- For a sign-compatible splitting of the coordinates, the bounded bilinear map 𝒮(V₁) × 𝒮(V₂) →
 𝒮(V), c₁ ⊠ c₂ = ∬ c₁(y₁)c₂(y₂) ϱ(y₁,0)ϱ(0,y₂)vac dy₁dy₂, where ϱ(y)c(x) = β(y,x)c(x−y). -/
-def Space.boxProd [WeilData E] : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V := tmul (by
+def Space.boxProd [OscillatorData E] : 𝒮 V₁ →L[ℂ] 𝒮 V₂ →L[ℂ] 𝒮 V := tmul (by
   use .trans (.symm (.mk' .sumArrowHomeomorphProdArrow ?_)) (.mk (by use! (· ∘ e.symm), (· ∘ e) <;>
     cat_disch)) <;> simp +singlePass [adelicHeis_beta_eq_prod,
     vacuumFn_eq_prod] <;> simp_all [funext_iff, reindex_equiv e] <;> tauto)
 
-variable [WeilData E] {g : G E s} {g₁ : G E s₁} {g₂ : G E s₂}
+variable [OscillatorData E] {g : G E s} {g₁ : G E s₁} {g₂ : G E s₂}
   (h : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat)
 
 lemma Space.rho_boxProd x f₁ f₂ : V.ϱ x (boxProd hs f₁ f₂) =
@@ -105,9 +105,9 @@ include hs h
 /-- The multiplier Δ is multiplicative on blocks: if the coordinates split compatibly with the
 signs and g is block diagonal with blocks g₁, g₂ in the adelic unitary groups of the parts,
 then Δ(g) = Δ(g₁)Δ(g₂). -/
-lemma weilMultiplier_fromBlocks : weilMultiplier g = weilMultiplier g₁ * weilMultiplier g₂ := by
+lemma oscillatorMultiplier_fromBlocks : oscillatorMultiplier g = oscillatorMultiplier g₁ * oscillatorMultiplier g₂ := by
   erw [mul_mul_mul_comm, ← prod_mul_distrib, ← glMultiplier_fromBlocks _ _ e.symm]
-  simp [weilMultiplier, realMultiplier, ← principalMinor_submatrix e,
+  simp [oscillatorMultiplier, realMultiplier, ← principalMinor_submatrix e,
     ← map_mul]; congr!; convert principalMinor_fromBlocks <;> try infer_instance
   repeat simp_all [← ext_iff, Prod.ext_iff, _root_.funext_iff, reindex_equiv e]
 
@@ -115,5 +115,5 @@ lemma weilMultiplier_fromBlocks : weilMultiplier g = weilMultiplier g₁ * weilM
 the coordinates, then ω(g)(f₁ ⊠ f₂) = ω(g₁)f₁ ⊠ ω(g₂)f₂. -/
 lemma Space.omega_boxProd f₁ f₂ : V.ω g (boxProd hs f₁ f₂) =
   boxProd hs (V₁.ω g₁ f₁) (V₂.ω g₂ f₂) := by
-  apply_rules [weilRep_tmul, weilMultiplier_fromBlocks]
+  apply_rules [oscillatorRep_tmul, oscillatorMultiplier_fromBlocks]
   ext1; erw [e.eq_comp_symm, ← submatrix_mulVec_equiv, h, fromBlocks_mulVec]; aesop

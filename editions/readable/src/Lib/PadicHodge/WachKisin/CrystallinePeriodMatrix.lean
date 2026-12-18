@@ -14,7 +14,7 @@ seal Module.Basis.baseChange
 
 attribute [local simp ←] IsScalarTower.algebraMap_apply
 
-attribute [local simp] AlgHom.map_smul_of_tower comp_def dotProduct hodgeMatrix mul_assoc smul_smul
+attribute [local simp] AlgHom.map_smul_of_tower comp_def dotProduct tScaledMatrix mul_assoc smul_smul
 
 variable {p} [ThePrime p] {T Γ ι : Type} [AddCommGroup T] [Module ℤ_[p] T] [Group Γ] [Fintype ι]
   [𝒥 : OverGp Γ p] {ρ : Representation ℤ_[p] Γ T} (a b : ℕ) {c} (hc : Lift.Chart.IsChartOf c 𝒥.toGp)
@@ -47,15 +47,15 @@ lemma Lift.Chart.IsChartOf.exists_isPeriodMatrix (h : IsCrystalline ρ) e (hab :
     ..).symm.trans <| congrArg _ <| u.reindex_apply (u.indexEquiv (e.baseChange _)) · ▸ hu ..)⟩
   let N n : P := ⟨M.1.map (A (.ofAdd n, 1)).1, (.trans (by simp [A]) congr(A _ $(M.2 ·)))⟩
   choose Y hY W k h₄ h₅ _ using fun N :
-    P ↦ by simpa [IsUnit, -hodgeMatrix] using (exists_hodge_frame Γ le_top
+    P ↦ by simpa [IsUnit, -tScaledMatrix] using (exists_tScaled_frame Γ le_top
     (N.1.isUnit.map (mapMatrix _)) (.trans (by simp; rfl) congr($(N.2 ·).map (ofId ..))))
   have J n i := hab (k n i)
     (by rw [(hasJumps_of_rows e (.map _ (W n))⁻¹ _
-    (by exact .of_forall (inv_mul_apply_of_isHodgeTateFrame <| isHodgeTateFrame_of_hodgeMatrix <|
+    (by exact .of_forall (inv_mul_apply_of_isCyclotomicWeightFrame <| isCyclotomicWeightFrame_of_tScaledMatrix <|
     h₅ n ·))).1]; simp)
-  have T {B : Matrix ..} {k c P} (Q : GL ι BdRPlus) (h : ∀ i, _) (e : B * _ = hodgeMatrix P k) i l :
-    B i l ∈ hodgeFil c := (Q.map (ofId ..).1).eq_mul_inv_iff_mul_eq.2 e ▸ sum_mem fun m _ ↦
-    hodgeFil_anti (h m) (by simp [mem_hodgeFil, ← map_inv, field, ← map_mul])
+  have T {B : Matrix ..} {k c P} (Q : GL ι BdRPlus) (h : ∀ i, _) (e : B * _ = tScaledMatrix P k) i l :
+    B i l ∈ tAdicFil c := (Q.map (ofId ..).1).eq_mul_inv_iff_mul_eq.2 e ▸ sum_mem fun m _ ↦
+    tAdicFil_anti (h m) (by simp [mem_tAdicFil, ← map_inv, field, ← map_mul])
   choose R hX eX using fun M N : P ↦ (hc.exists_mem_bicommutant_of_fixed fun g ↦ congrFun₂ (by
     simpa [← map_mul, N.2] using! congr(M.1⁻¹ * $(M.2 g) * A (1, toGp g) (M.1⁻¹ * N.1)).symm) · ·)
   obtain ⟨eX, ⟨v, o⟩, ⟨w, _⟩, ⟨V, H⟩, Z, _⟩ := ((F (of _)).ext <| eX · ·),

@@ -171,14 +171,14 @@ variable {E} [Field E] [CMBase E] {d₀ n} [Fintype n] [HasQuadSubfield d₀ E] 
 
 /-- If b is supported on regular elements, finitely many marked pairs contribute and, for all
 α ∈ O_E^ν, the b-weighted z^h-coefficients of the local terms `localTerm` at 2α sum to 0. -/
-def IsNullHecke ν h (b : doubleCosetAlgebra n ℂ 𝔑) := IsRegularHecke b → ∀ α : Fin ν → _, (countTerm True
+def IsNullAlgebraElem ν h (b : doubleCosetAlgebra n ℂ 𝔑) := IsRegularAlgebraElem b → ∀ α : Fin ν → _, (countTerm True
   b 1).support.Finite ∧ ∑ᶠ x, countTerm True b (localTerm (2 * α) · · |>.coeff h) x = 0
 
 /-- θ occurs in weight h: for every linear combination p of words with p(θ) = 1,
-`IsNullHecke` fails in weight h for some b·p(τ), b in the Hecke algebra. -/
+`IsNullAlgebraElem` fails in weight h for some b·p(τ), b in the Hecke algebra. -/
 def OccursInWeight a ν (θ : SafePlace 𝔑 → ℕ → ℂ) h := ∀ s (c : List _ → ℂ), ∑ L ∈ s,
   c L * (L.map ↿θ).prod = 1 →
-  ¬∀ b : doubleCosetAlgebra (Fin a) .., IsNullHecke ν h (b * ∑ L ∈ s, c L • (L.map tauHecke).prod)
+  ¬∀ b : doubleCosetAlgebra (Fin a) .., IsNullAlgebraElem ν h (b * ∑ L ∈ s, c L • (L.map tauDoubleCosetElem).prod)
 
 attribute [local simp] mul_assoc ratConj_eigenReflection isLevelIso_iff map_smul'
   Matrix.map_sub prod_ne_zero_iff
@@ -186,10 +186,10 @@ attribute [local simp] mul_assoc ratConj_eigenReflection isLevelIso_iff map_smul
 
 /-- Let 𝔑 be neat and b in the Hecke algebra, with function f on cosets. If on all deep levels i
 of the model the combinations ∑ f(q)[m_α ∘ u_{i,q}] satisfy `IsNullFamily` in weight h
-for all α, then `IsNullHecke` holds for b in weight h. -/
-lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : doubleCosetAlgebra _ ℂ 𝔑} {h}
-  (hF : ∀ᶠ i in .atTop, ∀ α, IsNullFamily (X.leg i ⟦·.out⟧ ≫ X.m α) (heckeCosetFn b) X.d h) :
-  IsNullHecke ν h b := fun hr α ↦ let f := heckeCosetFn b
+for all α, then `IsNullAlgebraElem` holds for b in weight h. -/
+lemma Model.isNullAlgebraElem_of_isNullFamily (hN : IsNeat n 𝔑) {b : doubleCosetAlgebra _ ℂ 𝔑} {h}
+  (hF : ∀ᶠ i in .atTop, ∀ α, IsNullFamily (X.leg i ⟦·.out⟧ ≫ X.m α) (doubleCosetOperatorFn b) X.d h) :
+  IsNullAlgebraElem ν h b := fun hr α ↦ let f := doubleCosetOperatorFn b
   have o (c : f.support) := doubleCosetAlgebra.mem_GUPlus_of_ne_zero (by
                                                                    aesop : f c.1.out ≠ 0)
   (hF.and (.all (X.eventually_translate ∅ <| o ·))).exists.elim fun i ⟨hF, ok⟩ ↦ by
@@ -215,7 +215,7 @@ lemma Model.isNullHecke_of_isNullFamily (hN : IsNeat n 𝔑) {b : doubleCosetAlg
     (by simpa [a.1.2] using H.1))]⟩ : ∃! t, Fx (q s.2.1) t ∧ γ t.1 (q s.2.1).x = s.1.1)
   let cl := Quotient.mk (MulAction.orbitRel (GL n E) (MarkedTriple (levelGU n 𝔑) n))
   have fix {p q z t} (hz : p.IsLevelIso _ z q) (h : Fx p t) : Fx q (z * t.1 * z⁻¹, t.2) :=
-    have k := doubleCosetAlgebra.heckeCosetFn_conj hz.mem_level ▸ by
+    have k := doubleCosetAlgebra.doubleCosetOperatorFn_conj hz.mem_level ▸ by
                                                                simpa using h.1
     ⟨k, by simp [← hz.reflection_eq, h.2], fun j ↦ (add_mem_cancel_left
       ((hd k _).1 (hz.sub_mem_lattice j))).1 (by simpa +zetaDelta [-sub_mulVec, mul_sub,

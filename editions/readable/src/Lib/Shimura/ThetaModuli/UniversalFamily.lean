@@ -95,7 +95,7 @@ the domain of f. -/
 lemma UniversalFamily.GraphClosure.holomorphicAt_point P p (hp : p.1 ∈ f.U) :
   HolomorphicAt (f.ballPoint P · |> C.point |>.left) p := .of_jointly_mono _ C.hom_ext
   fun j ↦ by simpa [↓← comp_left, ↓C.point_comp_proj] using!
-  (isHolImmersionAt_datumPoint (f := f.heckeTranslate _) p hp).1
+  (isHolImmersionAt_datumPoint (f := f.frameTranslate _) p hp).1
 
 /-- Every point z of the cover W is the image of the closed point under some α: Spec V → W, V a
 valuation subring of ℂ, with a point b such that: whenever a morphism u sends the complex

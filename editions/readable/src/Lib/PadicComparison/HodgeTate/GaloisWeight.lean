@@ -6,15 +6,15 @@ Lib.PadicComparison.HodgeTate.HodgeTateVectors).
 This file: Galois acts on Hodge–Tate images of degree h through a cyclotomic power. -/
 
 
-open CategoryTheory Functor TotalH HodgeTatePair
+open CategoryTheory Functor TotalH PadicFreeModulePair
 variable {p k E} [Field k] [EmbeddedInQpBar p k] {g : Gp p} [Field E] [Algebra E k]
   (hg : ∀ z : E, g (algebraMap k _ (algebraMap E k z)) = algebraMap k _ (algebraMap E k z))
 
 /-- Let g ∈ G_p fix E, let t ∈ k equal χ(g⁻¹), and let x be a Hodge class over E with λ_h(x_k) =
 `restrictToPairs` ξ. Then t^h ξ and the pull-back of ξ along the g-twist of tests have the
 same image under `restrictToPairs`. -/
-theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : HodgeH N q} {t ξ} (hξ :
-  hodgeTateMap h x.baseChange = restrictToPairs ξ)
+theorem cyclotomicWeightMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : ExteriorCohomology N q} {t ξ} (hξ :
+  cyclotomicWeightMap h x.baseChange = restrictToPairs ξ)
   (ht : algebraMap k (PadicAlgCl p) t = algebraMap _ _ (cyclotomicGp g⁻¹).1) :
   let τ : genericOver ⋙ restrictAlg E k ⟶ PadicTest.twist g ⋙ genericOver ⋙ restrictAlg E k :=
     .mk fun c ↦ CommAlg.homOfRingHom (.id c.GenericRing)
@@ -22,10 +22,10 @@ theorem hodgeTateMap_galois_twist {N : AbFunctor (CommAlg E)} {q h n} {x : Hodge
   restrictToPairs ((Comparison.of _ (twistGenericCoeff g)).pull (whiskerRight τ N) n ξ : type_of%
     ξ) = restrictToPairs (t ^ h • ξ) := by
   intro τ
-  let φ := (@HodgeTest.baseComparison k _ E _ _).φ
-  let σ : _ ⟶ galTwist g ⋙ toHodgeTest ⋙ φ :=
-    toHodgeTest.whiskerLeft (HodgeTest.scaleModule t φ) ≫ .mk (⟨τ ·.test, .id⟩)
-  let S := whiskerRight σ HodgeTest.sqZeroExt
+  let φ := (@FreeModulePair.baseComparison k _ E _ _).φ
+  let σ : _ ⟶ galTwist g ⋙ toFreeModulePair ⋙ φ :=
+    toFreeModulePair.whiskerLeft (FreeModulePair.scaleModule t φ) ≫ .mk (⟨τ ·.test, .id⟩)
+  let S := whiskerRight σ FreeModulePair.sqZeroExt
   obtain ⟨T, hT⟩ : ∃ T : pairAlg ⋙ restrictAlg E k ⟶ galTwist g ⋙ pairAlg ⋙
     restrictAlg .., ∀ X x, (T X x).1.2 = S X x.1.2 := ⟨⟨fun X ↦ CommAlg.homOfRingHom
     ((RingHom.prodMap (.id _) (S X).1.1).restrict _ _ (by tauto)) fun z ↦ Subtype.ext

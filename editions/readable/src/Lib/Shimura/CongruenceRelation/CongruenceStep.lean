@@ -27,14 +27,14 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
   (b₀ : x₀.IsPullbackAlong (specMap π) (s ≫ hom _)) (hk : w.1.1 = RingHom.ker x₀.baseHom) (hw :
   D.IsGoodAt w.1.1) (hG : IsSafe D.𝔑 w) {l} [Fact l.Prime] [CharP k l] {m α : Submodule .. →
   _} (hq : ∀ A, l ^ m A = w.1.q ^ (D.rank - finrank (ResField w.1) A)) (S : ∀ A,
-  U.family.IsPointOf 1 (z.act ⟨_, heckeIsogeny_mem_GUPlus w A⟩ 1) (α A)) : ∃ W ≠ ⊥,
+  U.family.IsPointOf 1 (z.act ⟨_, subspaceIsogeny_mem_GUPlus w A⟩ 1) (α A)) : ∃ W ≠ ⊥,
   (fun A ↦ specMap ((iterateFrobenius _ l (m A)).comp π) ≫ α A).FactorsThrough (· ⊔ W) := by
   obtain ⟨⟨e, rfl⟩, _, b, _, _, hb, co, _⟩ := o, hw.2
   choose y' _ _ _ S a using (ThetaFamily.isPointOf_iff .. |>.1 <| S ·)
   choose r ψ _ _ p o s using fun A ↦ e.exists_isogeny 1 (by simp [ratConj, ModuliPoint.act]) (S A)
-    (by simp [ModuliPoint.act]) (heckeIsogeny_mem_GUPlus w A).2 isScalarFrame_heckeIsogeny
+    (by simp [ModuliPoint.act]) (subspaceIsogeny_mem_GUPlus w A).2 isScalarFrame_subspaceIsogeny
   choose σ hσ σ₂ _ K L using exists_residue_torsion_emb (n := D.Index) w.1
-  have J {C v} := σ₂ ▸ heckeIsogeny_torsionClass C v hβ hG co hb
+  have J {C v} := σ₂ ▸ subspaceIsogeny_torsionClass C v hβ hG co hb
   have q := by simpa [← hβ,
     ← D.star_beta] using congr(algebraMap _ (𝓞 E) $(absNorm_span_eq_mul_star d₀ (c₀ d₀ - b)))
   simp_rw [hk, pointOf_hom] at hw hb σ₂ b₀
@@ -63,14 +63,14 @@ lemma UniversalFamily.congruence_step {E k d d₀} [Field E] [CMBase E] {D R} [H
     (.spec_of_surjective _ ((bijective_iterateFrobenius ..).2.comp hπ))).2.injective
     (by simpa [*, F, absFrobenius_apply, pointEquiv_apply] using congr($(Hg B (𝟙 _)).1 c))⟩
   have Δ C {v} := o C v ▸ map_eq_zero_iff _ (S C).fullStructure.injective
-  have κ C x := K x ▸ (Δ C).trans (by erw [L _ (⟨_, (heckeIsogeny_mem_GUPlus w _).2 · ·⟩),
-    heckeIsogeny_inv_at_eq_basicCosetRep hG, (basicCosetRep_spec _).2])
+  have κ C x := K x ▸ (Δ C).trans (by erw [L _ (⟨_, (subspaceIsogeny_mem_GUPlus w _).2 · ·⟩),
+    subspaceIsogeny_inv_at_eq_basicCosetRep hG, (basicCosetRep_spec _).2])
   have Z {C v} h : μ • torsionClass v = 0 :=
     (torsionClass_mulVec_eq_zero · ((@Δ C v).1 h)) |> fun H ↦ by
-    rw [mulVec_mulVec, pairingMatrix_inv_of_pairingMatrix_eq isScalarFrame_heckeIsogeny.2.choose_spec] at H
+    rw [mulVec_mulVec, pairingMatrix_inv_of_pairingMatrix_eq isScalarFrame_subspaceIsogeny.2.choose_spec] at H
     rw [← hM, mul_smul, smul_eq_zero_of_right]
     simpa [map_smul', ← map_nsmul, mul_mem, star_mem_Ô,
-      (heckeIsogeny_mem_GUPlus w C).2, -coe_units_inv] using! H
+      (subspaceIsogeny_mem_GUPlus w C).2, -coe_units_inv] using! H
   have K {B T} [CommRing T] [IsLocalRing T] [IsNoetherianRing T] {t u} (hu : u ≫ g B = 0) :=
     (e.isRigid_pullback _ b₀).eq_zero_of_pairing_eq_zero (B :=
     T) (id_comp _) (u ≫ (μ • 𝟙 _)) 0 _ (b₀.isGroupBaseChange.pointEquiv.map_eq_zero_iff.1

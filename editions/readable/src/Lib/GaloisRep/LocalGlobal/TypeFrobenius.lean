@@ -8,7 +8,7 @@ open Nat Pi Algebra Finset Fintype Matrix NumberField Polynomial Valued Finset.N
 attribute [local simp] algebraMap_eq_smul_one prod_eq_zero_iff mulSingle_apply eval_prod
 
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E]
-  [Algebra E Ω] [Fintype n] [Nonempty n] {V : Space E n 1} {κ} [V.IsStd] [WeilData E] {w :
+  [Algebra E Ω] [Fintype n] [Nonempty n] {V : Space E n 1} {κ} [V.IsStd] [OscillatorData E] {w :
   FinPlace E} {hw : star w ≠ w} {A : ClosurePlace} (hA : IsPlaceOver A w) {ϖ u} {s τ :
   decompGroup Gal(Ω/E) A} (hϖ : v ϖ.1 = .exp (-1)) (eϖ : localReciprocity Gal(Ω/E) A w ϖ = s) (hφ :
   IsFrob A w.q s.1⁻¹) (hu : v u.1 = 1) (e : localReciprocity Gal(Ω/E) A w u = τ) (hτ :
@@ -44,18 +44,18 @@ lemma galRep_of_parahoric_type (h0 : y ≠ 0) f {c} : let ρ := localFormRep V �
 /-- Let y in x be pro-p-Iwahori fixed at w ∤ ℓ, the line stabiliser acting by χ of the top left
 entry, χ(u) ≠ 0, χ(u)^(n!) ≠ 1. Then tr((τ − 1)M)·G(U)y = tr(G(s)(τ − 1)M)·y via ι, in the Galois
 representation of x, for G in ℂ[X], any matrix M, U the Hecke operator of diag(ϖ,1,…,1). -/
-lemma hecke_eq_frob_on_parahoricEigenspace χ (o : χ u.1 ≠ (0 : ℂ)) (hζ : χ u ^ (card n)! ≠ 1)
-  (G : ℂ[X]) {M} : let ρ := localFormRep V κ hw; let U := heckeCoset ρ.ρ proIwahori (diagGL
+lemma doubleCoset_eq_frob_on_parahoricEigenspace χ (o : χ u.1 ≠ (0 : ℂ)) (hζ : χ u ^ (card n)! ≠ 1)
+  (G : ℂ[X]) {M} : let ρ := localFormRep V κ hw; let U := doubleCosetOperator ρ.ρ proIwahori (diagGL
       (mulSingle 0 ϖ)); let F := (x.galRep s).1; let T := (x.galRep τ).1 - 1; y ∈
           parahoricEigenspace ρ (min 1) (χ ∘ (· 0 0)) → ιℓ.symm (T * M).trace • aeval U G y
         = ιℓ.symm (aeval F (G.map ιℓ.toRingHom) * T * M).trace • y := by
   intro ρ U F T m
   -- induction on the polynomial; degree one is left
   induction G using recOnHorner generalizing y <;> have k : U y ∈ _ ∧ U y ∈ parahoricEigenspace
-    .. := ⟨x.map_mem (heckeFun_mem_localGroupAlgebra hw _) hy, heckeCoset_mem_parahoricEigenspace ρ
+    .. := ⟨x.map_mem (convolutionAction_mem_localGroupAlgebra hw _) hy, doubleCosetOperator_mem_parahoricEigenspace ρ
     hϖ m⟩ <;> simp [add_mul, add_smul, smul_smul, @mul_comm ℂ, *]
   by_contra
-  obtain ⟨⟨d, _⟩, h0, a, b⟩ := heckeCoset_mulSingle_zero_eq hϖ m.1, sub_ne_zero.2 this,
+  obtain ⟨⟨d, _⟩, h0, a, b⟩ := doubleCosetOperator_mulSingle_zero_eq hϖ m.1, sub_ne_zero.2 this,
     sub_mem ((x.1 ⊓ _).smul_mem _ k) ((x.1 ⊓ _).smul_mem _ ⟨hy, m⟩)
   have h1 : χ 1 = 1 := (smul_left_injective ℂ h0 (by simpa using b.2 1)).symm
   obtain ⟨K, hc, θ, ⟨l, h : IsExponent ρ .., l0⟩, hF⟩ := galRep_of_parahoric_type hA hϖ eϖ hφ hu e

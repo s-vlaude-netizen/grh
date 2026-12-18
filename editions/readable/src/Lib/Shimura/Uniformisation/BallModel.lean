@@ -123,7 +123,7 @@ and vectors Q_b⁻¹(z_i) + P_i, Q_b the period map. -/
 
 /-- The Hecke translate of an analytic family by γ: frame gγ, same domain, complex structures
 and period maps, forms B scaled by the c > 0 with c·γᴴγ in Ẑ^×. -/
-def AnalyticFamily.heckeTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index) :
+def AnalyticFamily.frameTranslate (f : AnalyticFamily D) (γ : GUPlus E D.Index) :
   AnalyticFamily D := by
   choose c h k using γ.2.1
   exact ⟨_, f.isConnected, f.frame * γ, _, fun b ↦ let x := f.torus b

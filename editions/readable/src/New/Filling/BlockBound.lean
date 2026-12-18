@@ -91,17 +91,17 @@ attribute [local simp] Finset.mul_sum IsIntMatrix Matrix.mul_apply splitPairingM
 γf applied to column b of the inverse of `Filling.paddedLeading` j Z(γ) has absolute value below
 q₀^((ϱ+1)⁴)/2 at every infinite place, q₀ = `Filling.levelPrime` 0. -/
 lemma HasLevel.norm_shared_vector_lt (h : S.IsNear γ ∧ S.HasLevel j γ) {u b Y} (U :
-  u ∈ besselU0) (hb : ↑j ≤ b.1) (H : paddedLeading j (S.frameProducts γ) = Y) v a : 2 * ‖Φ v
+  u ∈ frameFixingUnipotent) (hb : ↑j ≤ b.1) (H : paddedLeading j (S.frameProducts γ) = Y) v a : 2 * ‖Φ v
   ((frameImage (u * γ).1.1 *ᵥ Y.det • Y⁻¹ᵀ b) (.inl a))‖ < S.levelPrime 0 ^ 𝔰.n ^ 4 := by
   obtain ⟨⟨w, e⟩, t : 2 ≤ S.b, y, p, q⟩ :=
     H ▸ h.2.exists_shared_frame_vector hb, by grind [thousand_le_b], h.1
   have ⟨A, hu, r⟩ :=
-    (mul_right_surjective (y v)⁻¹).exists.1 (exists_norm_le_of_besselSize_le (p v).2)
-  let g {z} (_ : z ∈ S.boxedPoints) := of fun k c ↦ S.basisScale v (𝔰.besselFrame k) / S.basisScale
-    v (𝔰.besselFrame c) * A.1.1 (𝔰.besselFrame k) ⬝ᵥ frameVector (z v) c
+    (mul_right_surjective (y v)⁻¹).exists.1 (exists_norm_le_of_equivarianceSize_le (p v).2)
+  let g {z} (_ : z ∈ S.boxedPoints) := of fun k c ↦ S.basisScale v (𝔰.frameIndices k) / S.basisScale
+    v (𝔰.frameIndices c) * A.1.1 (𝔰.frameIndices k) ⬝ᵥ frameVector (z v) c
   let M := S.b ^ (5 * 𝔰.n ^ 2)
   have G z h k c : ‖@g z h k c‖ ≤ M := by
-    simp [g, M, basisScale_besselFrame, field] at *
+    simp [g, M, basisScale_frameIndices, field] at *
     grw [show ‖_ ⬝ᵥ _‖ ≤ _ from (PiLp.norm_apply_le ..).trans (A.1.1.l2_opNorm_mulVec _),
       r, (h v).1 c, boxSize, ← one_le_abs_kappa, abs_kappa_le]; simp
     gcongr <;> nlinarith [S.ϱ_le, 𝔰.ϱ.sub_le k]
@@ -110,11 +110,11 @@ lemma HasLevel.norm_shared_vector_lt (h : S.IsNear γ ∧ S.HasLevel j γ) {u b 
       g p) fun _ _ h ↦ congr(_ * $(frameMatrix_unitriangular hu _ _ h)).trans (by
       aesop)] using ((g p).fromBlocks (-g q) 0 (Y.map (Φ v))).det_updateCol_sum (.inl a.castSucc)
   have E k : ∑ c, Φ v (w c) * g p k c = ∑ c, Φ v (Y⁻¹ c b) * g q k c := by
-    convert congr(S.basisScale v (𝔰.besselFrame k) * A.1 (𝔰.besselFrame k) ⬝ᵥ (y v)⁻¹ *ᵥ (Φ v ∘ $e /
+    convert congr(S.basisScale v (𝔰.frameIndices k) * A.1 (𝔰.frameIndices k) ⬝ᵥ (y v)⁻¹ *ᵥ (Φ v ∘ $e /
       S.basisScale v)) <;> simp [g, entrywise, Finset.sum_div, Subgroup.coe_mul, frameVector,
       ite_div, apply_ite, -sum_sum_type, @Finset.sum_comm (Fin _)] <;> grind [basisScale_ne_zero]
   erw [mulVec_smul, map_mul, ← mulVec_mulVec, ← e, ← frameImage_mulVec, ← one_mul u,
-    frameImage_mul_of_mem_besselU0 U, frameImage_one_mulVec,
+    frameImage_mul_of_mem_frameFixingUnipotent U, frameImage_one_mulVec,
     RingHom.map_det, mul_comm (det _), ← k (_ ∘ (w ⊕ᵥ Y⁻¹ᵀ b))]
   grw [← le_levelPrime, norm_det_le_norm_pow, l2_opNorm_le_of_apply (M := M) (by
     simp [updateCol_apply, E, by simpa [H] using congr(Φ v ∘ $(h.2.paddedLeading_mul_inv)ᵀ b)]
@@ -164,7 +164,7 @@ lemma tsum_invPowWeight_le_of_codim_le [StablyUnram E]
   choose! u hu eu using fun p h ↦ (@F p (hB h)).elim fun a b ↦
     (a.1.2.exists_frameImage_toRows₂_eq_add (.refl _) (by simp) G'.1.2 (b ▸ f)
     (by simpa [b] using! e _ h₁ p h <| col_mem_colLattice ·)).elim fun l i ↦ show ∃ u ∈ S.classUnip₀
-    c, ∀ i a, (u * p.2).1 (.inr i) (𝔰.besselFrame a) = p₁.2.1 (.inr i) (𝔰.besselFrame a) from
+    c, ∀ i a, (u * p.2).1 (.inr i) (𝔰.frameIndices a) = p₁.2.1 (.inr i) (𝔰.frameIndices a) from
     (S.exists_mem_classUnip c id (-fromRows 0 ((l.fromRows 0).fromRows 0)) 0 (by simp) (by simp) (by
     simpa [classCoord_eq_fromBlocks] using i.1) (by simp) rfl).imp (by clear * - i; simp_all
     [middlePairingMatrix, Fin.forall_fin_succ', Subgroup.coe_mul, ← ext_iff, framePairingMatrix])
@@ -184,7 +184,7 @@ lemma tsum_invPowWeight_le_of_codim_le [StablyUnram E]
   have s : Tᴴ * P = -(P * α)ᴴ * X := (smul_right_inj n0).1 (by
     simpa [x, T, mul_comm Y.det] using congr(αᴴ * $((by
     linear_combination (norm := (ext; simp [ξ, P, eu, a, b, framePairingMatrix, mul_sub]; ring))
-      congr(submatrix $((u q * q.2).2.trans (u p * p.2).2.symm) 𝔰.besselFrame 𝔰.besselFrame) :
+      congr(submatrix $((u q * q.2).2.trans (u p * p.2).2.symm) 𝔰.frameIndices 𝔰.frameIndices) :
       ξᴴ * P = Pᴴ * -ξ))))
   have z i k (J : ↑j ≤ k.1) : (X * Y.adjugate) i k = 0 := (mul_eq_zero_iff_left (by simp [Y, D])).1
     (eq_zero_of_norm_Φ (algebraMap_mem_Ô.1 ((iX.mul iY.adjugate).smul iy i k)) fun v ↦ by
@@ -261,14 +261,14 @@ lemma sum_pairWeight_le : ∑ c, ∑ c', ∑' (γ) (γ'), S.pairWeight j c c' γ
     (congrFun₂ (termElem ..).2 ..).symm)⟩)) (le_sup_of_le_left ?_)
   · set γ := a.1.2; set L := T.1 ⊓ _; obtain ⟨_, ⟨hb, -⟩, p, a, -, hp, rfl⟩ := sublatticeBasis _ L
     rintro _ ⟨r, hy, rfl⟩
-    let P : Matrix 𝔰.BesselIndex .. := fromRows 0 ((p.fromRows 0).fromRows 0)
+    let P : Matrix 𝔰.BasisIndex .. := fromRows 0 ((p.fromRows 0).fromRows 0)
     have φ : (frameImage γ.1.1)ᴴ * S.ratPairingMatrix * P = 0 := .trans (by
                                                                    simp [P, splitPairingMatrix, entrywise,
       middlePairingMatrix]) (mul_eq_zero_of_range_le_ker (hp.le.trans inf_le_right))
     obtain ⟨w, hw⟩ := exists_mul_eq_of_col_mem_range (x := isotropicFramePair y.2) (y :=
       y.2.1.1 * (γ⁻¹.1.1 * P) - P) fun i ↦ by
       obtain ⟨z, ⟨⟨h, h'⟩, hq⟩, e⟩ := f.ge (hp.le ⟨_, p.mulVec_single_one i⟩).1
-      obtain ⟨w, a, e'⟩ := congr(($(U.form_mul_inv_eq _) *ᵥ _) ∘ 𝔰.besselFrame).trans congr($φᵀ i),
+      obtain ⟨w, a, e'⟩ := congr(($(U.form_mul_inv_eq _) *ᵥ _) ∘ 𝔰.frameIndices).trans congr($φᵀ i),
         mem_link.1 h'
       rw [← mulVec_mulVec] at w; set u := γ⁻¹.1.1 *ᵥ _
       simp [funext_iff, middlePairingMatrix, splitPairingMatrix, mulVec_eq_sum, Fin.forall_fin_succ'] at hq e w
@@ -320,8 +320,8 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
       by simp_all [g, mul_assoc]⟩) rfl rfl) (tsum_ite_eq ⟨⟨⟨v, m.1⟩, m⟩⁻¹, u, k⟩ 1)
     obtain ⟨⟨w, l⟩, ⟨⟩⟩ := mul_left_surjective ⟨u, k⟩ a
     have e' := by simpa [mul_assoc] using congr($f * b)
-    cases eq_one_of_mem_besselU_of_fix (B := frameImage g.1.1 * (S.frameProducts g)⁻¹.submatrix id
-      _) l.1 (by erw [← Matrix.mul_assoc, ← frameImage_mul, ← e', frameImage_mul_of_mem_besselU0
+    cases eq_one_of_mem_levelUnipotent_of_fix (B := frameImage g.1.1 * (S.frameProducts g)⁻¹.submatrix id
+      _) l.1 (by erw [← Matrix.mul_assoc, ← frameImage_mul, ← e', frameImage_mul_of_mem_frameFixingUnipotent
       (mul_mem m b.2).2]) (by simpa [framePairingMatrix, splitPairingMatrix, entrywise] using congr($(mul_nonsing_inv
                                 _ (hasLevel_last (h g (by
       simpa using! (hT 1 (by simp) _ x⁻¹.2.1 _).2 o.1))).2.1.isUnit).submatrix .castSucc .castSucc))
@@ -334,7 +334,8 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     apply_rules [IsIntegral.det, fun _ _ ↦ isIntegral_frameProducts γ.2.2 .., IsIntegral.pow,
       isIntegral_natCast, map_isIntegral_int, IsIntegral.mul, IsIntegral.sub]) (h _ γ.2.1))
   choose B l m τ hB _ H _ _ hl ht using fun v ↦
-    (S.besselSys v).open_cell (by simp [pairingMatrixDiscReal_realFramePairingMatrix_ratToInf, Finset.prod_pos,
+    (S.equivariantSys v).open_cell (by
+                                  simp [pairingMatrixDiscReal_realFramePairingMatrix_ratToInf, Finset.prod_pos,
     γ.2.1, *]) (p v).1 (q v).1 (le_self_pow₀ S.one_le_b nofun)
   choose x ht T using (exists_notMem_null_le_lintegral (Measurable.aemeasurable (by fun_prop))
     (Measure.ae_pi_le_pi (Filter.eventually_pi ht))).imp fun _ ↦ And.imp of_not_not
@@ -349,11 +350,11 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
     ← add_halves (S.unipCovolume * _), enorm_sub_le, C, ofReal_add, ENNReal.add_le_add_iff_right,
     ← ENNReal.pow_le_pow_left_iff two_ne_zero, ← ofReal_pow, ← N.2, ← hl,
     euclidean_enorm_sq_eq_sum, ← (Equiv.arrowProdEquivProdArrow ..).sum_comp]
-  simp [↓eval_integral_piLp (I _).eval_piLp, volume_pi, Measure.restrict_pi_pi, besselKernel,
-    besselFn, mul_assoc, ωS, ht _, ← ofReal_norm] at T ⊢
+  simp [↓eval_integral_piLp (I _).eval_piLp, volume_pi, Measure.restrict_pi_pi, equivariantKernel,
+    equivariantFn, mul_assoc, ωS, ht _, ← ofReal_norm] at T ⊢
   grw [T, ofReal_toReal_le, ω1]; simp [Measure.pi_univ, ofReal_prod_of_nonneg]
   any_goals rw [classSize]; finiteness
-  all_goals simp [toReal_eq_zero_iff] at z; let hy := inCut_of_besselKernel_ne_zero z.2
+  all_goals simp [toReal_eq_zero_iff] at z; let hy := inCut_of_equivariantKernel_ne_zero z.2
   exact fun v _ ↦
     (ht v).2 _ (by simpa [mul_assoc, frameBox, frameVector_mul, ht _] using ωs _ v z.1.1 (hy v).2)
     ((hy v).1.trans (pow_right_mono₀ S.one_le_b (by nlinarith [S.ϱ_le])))
@@ -361,7 +362,8 @@ lemma enorm_amplitudeSum_le_classSize_top (hT : S.IsStable T) (h : ∀ γ ∈ T,
   choose a A b B' o using mk_out_eq_mul (S.classUnip₀ c) _ (u * γ)
   exact n (e ▸ (R _).2 ((eq ..).2 ⟨_, mul_mem A.1 H, b, B', o.trans (by group)⟩).symm
     (fun h ↦ (n (e ▸ h)).elim) ⟨o ▸
-    .mul_of_mem_besselU0 ⟨_, B, by simp [boxedPoints, *, -Pi.mul_apply]⟩ A.2 B'.2, by simp⟩)
+    .mul_of_mem_frameFixingUnipotent ⟨_, B, by
+                                   simp [boxedPoints, *, -Pi.mul_apply]⟩ A.2 B'.2, by simp⟩)
 
 /-- For the cut Bessel functions and stable T of level j, ‖A_T(c,s,c')‖ is at most the sum of
 ν·`Filling.classSize` j (`Filling.classGauge`) over near terms of T over (c,s,c') that represent
@@ -372,7 +374,7 @@ lemma enorm_amplitudeSum_le_classSize (hT : S.IsStable T) {j} (h : ∀ γ ∈ T,
   by_cases! ¬S.Agrees s; simp [amplitudeSum_eq_zero_of_not_agrees, *]
   let K := {γ | S.N ^ numInfPlaces E * S.minorNorm j γ < S.termDiscNorm γ}
   have sK : S.IsStable (T \ K) := by simp_all [IsStable, K, minorNorm, termDiscNorm,
-    frameDisc_framePairingMatrix_besselU_mul, leadingMinor_framePairingMatrix_besselU_mul]
+    frameDisc_framePairingMatrix_levelUnipotent_mul, leadingMinor_framePairingMatrix_levelUnipotent_mul]
   have ι k : S.xRowsIndex ⊤ k = 1 :=
     relIndex_eq_one.2 (colLattice_le (col_mem_colLattice <| Subtype.mk · (by simp)))
   have p γ : S.termDisc γ = 0 → γ ∉ K := by simp_all [K, termDiscNorm, minorNorm]; bound
@@ -389,7 +391,7 @@ lemma enorm_amplitudeSum_le_classSize (hT : S.IsStable T) {j} (h : ∀ γ ∈ T,
   split <;> simp [*, classGauge, k.out.le, Function.extend_val_apply]
   exact fun γ ⟨⟨t, w⟩, z⟩ ↦ (mk_out_eq_mul _ _ γ).elim fun u ⟨a, v, b, o⟩ ↦ mem_biUnion ⟨o ▸
     ⟨(sK u⁻¹ (inv_mem a.1.1) _ b.1.1 _).2 t, by simpa using termsOver.mul (.mul a.1.2 w) b.1.2⟩,
-    o ▸ .mul_of_mem_besselU0 (((pow_ne_zero 2 z).pos.trans_le amplitudeAbs_sq_le).ne'.imp_symm
+    o ▸ .mul_of_mem_frameFixingUnipotent (((pow_ne_zero 2 z).pos.trans_le amplitudeAbs_sq_le).ne'.imp_symm
     (by simp +contextual [schurIntegral, schurWeight, boxCutoff, indicator, IsNear, -mul_ite])) a.2
     b.2, by simp⟩ ((mem_quotToDoubleCoset_iff ..).2 rfl)
   repeat first | grind | simp_all [IsStable]

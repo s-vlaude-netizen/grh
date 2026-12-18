@@ -25,9 +25,9 @@ omit [Lift.RootTowerChart Γ] in
 @[simp] lemma Lift.phiInvToBdR_eq_zero_iff : phiInvToBdR a r = 0 ↔ r = 0 := by simp [phiInvToBdR,
   inv_smul_eq_iff]
 
-lemma Lift.smul_mem_hodgeFil [ThePrime a] {x} (g : Gp a) (h : x ∈ hodgeFil n) :
-  g • x ∈ hodgeFil n := (mem_hodgeFil.1 h).choose_spec ▸ by simp [↓smul_mul', ↓smul_tUnit_zpow,
-  smul_of_tower_mem, mem_hodgeFil]
+lemma Lift.smul_mem_tAdicFil [ThePrime a] {x} (g : Gp a) (h : x ∈ tAdicFil n) :
+  g • x ∈ tAdicFil n := (mem_tAdicFil.1 h).choose_spec ▸ by simp [↓smul_mul', ↓smul_tUnit_zpow,
+  smul_of_tower_mem, mem_tAdicFil]
 
 namespace Lift.RootTowerChart
 instance : MulSemiringAction k.galMonoid BdR :=
@@ -38,24 +38,24 @@ instance : SMulDistribClass k.galMonoid Ainf BdR := ⟨fun ⟨_, γ, rfl⟩ ↦ 
 @[simp] lemma smul_phiInvToBdR : g • phiInvToBdR a r =
   phiInvToBdR a (g • r) := by simp [phiInvToBdR, eq_inv_smul_iff, ← smul_phi_pow_comm]
 
-lemma galMonoid_smul_mem_hodgeFil : x ∈ hodgeFil n → g • x ∈ hodgeFil n := smul_mem_hodgeFil _
+lemma galMonoid_smul_mem_tAdicFil : x ∈ tAdicFil n → g • x ∈ tAdicFil n := smul_mem_tAdicFil _
 
 /-- For r in A_inf, the image of φ^{−a}(r) in B_dR lies in tB_dR^+ if and only if φ^a(E) divides
 r in A_inf. -/
-lemma phiInvToBdR_mem_hodgeFil_one_iff : phiInvToBdR a r ∈ hodgeFil 1 ↔ ↑(k.frobE a) ∣ r :=
-  algebraMap_mem_hodgeFil_one_iff.trans (by simp [frobE_dvd_iff, ← thetaPhiInv_phi_pow a])
+lemma phiInvToBdR_mem_tAdicFil_one_iff : phiInvToBdR a r ∈ tAdicFil 1 ↔ ↑(k.frobE a) ∣ r :=
+  algebraMap_mem_tAdicFil_one_iff.trans (by simp [frobE_dvd_iff, ← thetaPhiInv_phi_pow a])
 
 /-- If r in A_inf is not divisible by φ^a(E), then for integers m, n and x in B_dR, φ^{−a}(r)^m·x
 lies in tⁿB_dR^+ if and only if x does. -/
-lemma mul_mem_hodgeFil_iff_of_not_frobE_dvd (hr : ¬↑(k.frobE a) ∣ r) (m : ℤ) :
-  phiInvToBdR a r ^ m * x ∈ hodgeFil n ↔ x ∈ hodgeFil n := .trans
+lemma mul_mem_tAdicFil_iff_of_not_frobE_dvd (hr : ¬↑(k.frobE a) ∣ r) (m : ℤ) :
+  phiInvToBdR a r ^ m * x ∈ tAdicFil n ↔ x ∈ tAdicFil n := .trans
   (by cases m <;> simp [Units.smul_def, smul_def'] <;> rfl) (smul_mem_iff' _ ((BdRPlus.isUnit_iff.2
-  (hr ∘ phiInvToBdR_mem_hodgeFil_one_iff.1 ∘ algebraMap_mem_hodgeFil_one_iff.2)).unit ^ m))
+  (hr ∘ phiInvToBdR_mem_tAdicFil_one_iff.1 ∘ algebraMap_mem_tAdicFil_one_iff.2)).unit ^ m))
 
 /-- For every a ≥ 0 and every integer m, the m-th power of the image of φ^a(E) under φ^{−a}
 followed by A_inf → B_dR lies in t^m B_dR^+. -/
-lemma frobE_zpow_mem_hodgeFil a m : phiInvToBdR a (k.frobE a) ^ m ∈ hodgeFil m :=
-  ((k.associated_E_xi.map _).trans BdRPlus.associated_xi_tPeriod).rec fun w e ↦ mem_hodgeFil.2
+lemma frobE_zpow_mem_tAdicFil a m : phiInvToBdR a (k.frobE a) ^ m ∈ tAdicFil m :=
+  ((k.associated_E_xi.map _).trans BdRPlus.associated_xi_tPeriod).rec fun w e ↦ mem_tAdicFil.2
   ⟨↑(w ^ m)⁻¹, by cases m <;> simp [phiInvToBdR, frobE_eq, tUnit, ← e, mul_pow, field] <;> rfl⟩
 
 lemma phiInvToBdR_mem_valueField (s : k.S) : phiInvToBdR a s ∈ valueField a :=
@@ -66,9 +66,9 @@ lemma valueField_zero_le : valueField 0 ≤ valueField a := IntermediateField.gc
 
 /-- An element x of B_dR fixed by all of Γ' lies in B_dR^+ and in the field 𝒦₀
 (`Lift.RootTowerChart.valueField`). -/
-lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.1 • x) : x ∈ hodgeFil 0 ∧
+lemma mem_valueField_of_fixed (h : ∀ g : Γ', x = toGp g.1 • x) : x ∈ tAdicFil 0 ∧
   x ∈ valueField 0 := (BdR.exists_sub_mem_of_smul_sub_mem _ ⊥ (sub_eq_zero.2 <| h · |>.symm)).rec
-  fun _ e ↦ sub_eq_zero.1 e ▸ ⟨algebraMap_mem_hodgeFil_zero, IntermediateField.algebraMap_mem ..⟩
+  fun _ e ↦ sub_eq_zero.1 e ▸ ⟨algebraMap_mem_tAdicFil_zero, IntermediateField.algebraMap_mem ..⟩
 
 @[simp] lemma coord₀_one : k.coord₀ 1 = 1 := k.coord₀_coe 1
 
@@ -94,14 +94,14 @@ lemma sum_map_mem_of_valueField (f : _ →ₗ[k.S] k.S) {ι} [Fintype ι] (v r :
 
 /-- Let x in B_dR^+ lie in the field 𝒦_a (`Lift.RootTowerChart.valueField`) and g, t_1, …, t_m in Γ'.
 If φ^a(E) divides (g − 1)∑ t_l s for all s in S, then (g − 1)∑ t_l x lies in tB_dR^+. -/
-lemma smul_sub_mem_hodgeFil_of_valueField (g : galMonoid) {m} (t : Fin m → galMonoid) (hx :
-  x ∈ valueField a) (h : x ∈ hodgeFil 0) (hg : ∀ s : k.S, (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l,
-  t l • s.1) : g • ∑ l, t l • x - ∑ l, t l • x ∈ hodgeFil 1 :=
-  (mem_hodgeFil.1 h).rec fun y E ↦ (y.exists_Ainf_approx 1).rec fun m ⟨r, e⟩ ↦
-  (mul_mem_hodgeFil_iff_of_not_frobE_dvd (not_frobE_dvd_p a) m).1 (by
-  have F := sum_mem (t := univ) fun l _ ↦ galMonoid_smul_mem_hodgeFil (t l)
+lemma smul_sub_mem_tAdicFil_of_valueField (g : galMonoid) {m} (t : Fin m → galMonoid) (hx :
+  x ∈ valueField a) (h : x ∈ tAdicFil 0) (hg : ∀ s : k.S, (k.frobE a).1 ∣ g • ∑ l, t l • s.1 - ∑ l,
+  t l • s.1) : g • ∑ l, t l • x - ∑ l, t l • x ∈ tAdicFil 1 :=
+  (mem_tAdicFil.1 h).rec fun y E ↦ (y.exists_Ainf_approx 1).rec fun m ⟨r, e⟩ ↦
+  (mul_mem_tAdicFil_iff_of_not_frobE_dvd (not_frobE_dvd_p a) m).1 (by
+  have F := sum_mem (t := univ) fun l _ ↦ galMonoid_smul_mem_tAdicFil (t l)
     (sum_map_mem_of_valueField k.coord₀ ![p ^ m • x, -1] ![1, «φ» ^ a • r] (by simp; bound)
-    (by simpa [phiInvToBdR, ← E] using! algebraMap_mem_hodgeFil_iff_xi_pow_dvd.2 e))
+    (by simpa [phiInvToBdR, ← E] using! algebraMap_mem_tAdicFil_iff_xi_pow_dvd.2 e))
   simpa [mul_sub, mul_sum, smul_sum, smul_sub, ← sub_eq_add_neg] using
-    sub_mem (add_mem (galMonoid_smul_mem_hodgeFil g
-    F) (phiInvToBdR_mem_hodgeFil_one_iff.2 (hg (k.coord₀ («φ» ^ a • r))))) F)
+    sub_mem (add_mem (galMonoid_smul_mem_tAdicFil g
+    F) (phiInvToBdR_mem_tAdicFil_one_iff.2 (hg (k.coord₀ («φ» ^ a • r))))) F)

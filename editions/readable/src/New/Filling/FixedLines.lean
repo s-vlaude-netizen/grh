@@ -74,7 +74,7 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
     index_comap _ p :), comap_map_eq_self (q.trans' (p.ker_le_comap _)), index_comap_of_surjective _
     IsAdmissible.reduction_surjective, vectorFixer, index_comap_of_surjective _ fun g ↦ ⟨mulSingle 0
     (mulSingle w ((S.idOrInvAdjoint (d w).1).symm g)), by simp⟩, index_stabilizer_GL_vector
-    (by simpa using (inclMatrix_mulVecLin_injective ⟨_, besselFrame_injective⟩ _).ne (d w).2.2),
+    (by simpa using (inclMatrix_mulVecLin_injective ⟨_, frameIndices_injective⟩ _).ne (d w).2.2),
     card_resField_eq_levelPrime, Nat.le_succ 9, le_levelPrime]; gcongr
   exact_mod_cast
     (pow_lt_pow_right₀ (S.levelPrime_prime 0).1.one_lt (by simp; clear * - c; lia)).le_pred
@@ -83,7 +83,7 @@ lemma IsFillingLevel.exists_intermediateGroup_one_prime (o : Option Sg) d (hT :
 /-- Let Sg be a set of chosen places above q₀, and 1/g integral off T. Some group K(g) ≤ Z ≤ K
 contains k_T whenever k reduces into `Filling.fixingSet` Sg d, and kk(Z)·M(K)·b^(6|κ||Sg|) ≤
 kk(K)·M(Z), kk = `Level.floorZeroForm`, M = `Level.groupMeasure`. -/
-lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
+lemma IsFillingLevel.exists_intermediateGroup_lines [OscillatorData E]
     d [hT : Fact (↑S.gIdele⁻¹ ∈ integralOff T)] :
   ∃ Z : F.IntermediateGroup,
   (∀ k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ let K := unitaryLevel R 1 _
@@ -116,12 +116,14 @@ lemma IsFillingLevel.exists_intermediateGroup_lines [WeilData E]
     ext; simp [Q, unitaryLevel, Subgroup.mem_pi, mem_intGL, IsIntMatrix, mem_O_locProd, ↓A,
       Units.smul_def, forall_and, ite_apply, -coe_units_inv, -Sum.forall, ↓@forall_comm (Option _)]
     rfl
-  have B x : x ∈ besselU ↔ ∀ i, φ x i ∈ besselU := by simp [mem_besselU, φ, U.map,
+  have B x : x ∈ levelUnipotent ↔ ∀ i, φ x i ∈ levelUnipotent := by
+                                                      simp [mem_levelUnipotent, φ, U.map,
           funext_iff, ↓A, e, ite_apply, @forall_comm (Option _), -Sum.forall]
   have w a x : phase a x = ∏ i, phase (a.map (e i)) (φ x i) := by
-    by_contra! n; obtain ⟨u, hu, k⟩ := (n.ne_or_ne 0).elim exists_besselU_of_phase_ne_zero
+    by_contra! n; obtain ⟨u, hu, k⟩ := (n.ne_or_ne 0).elim exists_levelUnipotent_of_phase_ne_zero
       fun k ↦ by simpa [*, Q, Subgroup.mem_pi, forall_and, ↓skolem, su.exists] using!
-      (exists_besselU_of_phase_ne_zero <| prod_ne_zero_iff.1 k · (by simp))
+      (exists_levelUnipotent_of_phase_ne_zero <| prod_ne_zero_iff.1 k · (by
+                                                                     simp))
     simp [phase_eq hu k, h.psi_eq, (h' _).psi_eq, ψ, simpleRootSum, φ,
       U.map, -Units.val_inv_eq_inv_val, ↓fun i ↦
       phase_eq (y := φ x i) ((B u).1 hu i) (by simpa using! (K _).le k i ⟨⟩)] at n

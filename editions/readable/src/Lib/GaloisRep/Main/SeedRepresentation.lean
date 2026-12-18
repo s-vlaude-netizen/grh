@@ -121,7 +121,7 @@ lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Fie
     obtain ⟨⟨u, o, rfl⟩, e⟩ := by simpa using hu
     refine (hl _ e u o).imp_right (· hv₀ hΨ η hs hF fun w j ↦ ?_)
     erw [asAlgebraHom_tau (w, j) hF.2, ← h₃ _ (w.2.2.2 _ (below_star ..)),
-      ← map_heckeFun _ (isBiInvariant_basicDoubleCoset
+      ← map_convolutionAction _ (isBiInvariant_basicDoubleCoset
       j).1 fun g ↦ by erw [h₃, hL], ht', map_smul, h₃, map_smul, cen]; simp [smul_smul]
   refine (exists_twist_algIdeleClassChar (.baseChange ⟨_, hω⟩) μ hρ).imp fun _ ⟨c, H₂⟩ ↦ ⟨c,
     .mono ⟨eventually_mostFrobenii (ev w₁) fun y ⟨a, k⟩ ↦ ?_, gv⟩ fun w g A hA ↦ ?_⟩
@@ -148,7 +148,7 @@ lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Fie
     gv (hσ ▸ isPlaceOver_placeOfEmb ε)
   let := PadicPlaceEmbedding.mk (toOverGp := ⟨_, ⟨hj.2.1.2⟩⟩) _ hj
   choose T k hT hk _ using
-    z.2.isPotCrys.exists_isHodgeTateFrame (Pi.basisFun ..) (IsScalarTower.toAlgHom ..)
+    z.2.isPotCrys.exists_isCyclotomicWeightFrame (Pi.basisFun ..) (IsScalarTower.toAlgHom ..)
   obtain ⟨rfl, u⟩ := by simpa using (rank_eq_and_charpoly_eq r hr hd (.mp h₁ <|
     eventually_mostFrobenii (eventually_notMem_star_notMem ℓ S)
     fun y ⟨o, p, l⟩ g ↦ ⟨((g y.isPlaceOver).2.2 _ y.isFrob).1
@@ -157,7 +157,7 @@ lemma exists_rep_of_cuspidal_type {ℓ E a d} [ThePrime ℓ] [PadicIso ℓ] [Fie
     [List.count_eq_zero] using (hk _ ▸ q (g := 1) (by tauto) _ (by simpa using! he' n) :)) fun F h ↦
     by convert aeval_cocharacter_eq_zero (k ·.1) T⁻¹.1.uncurry F (nhds_one_le_map_nearOne _ (hT.mp
       (nearOne_eq_nhds_one hj.2.1 ▸ .mono (continuousAt_subtype_val h) fun g h f ↦ .trans (by
-      congr!; erw [← inv_mul_apply_of_isHodgeTateFrame f]; simp [Matrix.mul_apply]) h)))
+      congr!; erw [← inv_mul_apply_of_isCyclotomicWeightFrame f]; simp [Matrix.mul_apply]) h)))
        simp)
   use r, hr, u, fun p A h ↦ (gc ⟨rfl, p⟩ h).rec fun u ↦ (⟨u, ·.imp_left fun k o γ τ t x ↦ ?_⟩)
   choose K c d using u.2.isPotCrys.exists_hasJumps γ

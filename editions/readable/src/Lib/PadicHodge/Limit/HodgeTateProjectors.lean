@@ -121,7 +121,7 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
       prime_xi.1]
   use (p ^ (2 * m) * thetaBdR δ * p ^ c)⁻¹; introv hx; choose _ U U' Q hr using H ε hx
   obtain ⟨⟨Y, Z⟩, W, k, ⟨W, rfl⟩, A, E, H, I⟩ :=
-    exists_hodge_frame Γ le_top (isUnit_of_mul_isUnit_left
+    exists_tScaled_frame Γ le_top (isUnit_of_mul_isUnit_left
     (by rw [← map_mul, Q]; simp [smul_eq_diagonal_mul, K, Pi.isUnit_iff])) (.trans (by
     simp [comp_def]; rfl) <| congrArg (algebraMap ..).mapMatrix <| hr ·)
   let ⟨y, J⟩ : ∃ y, O.mapMatrix y = (algebraMap ..).mapMatrix Y := ⟨of (1 ⊗ₜ ⟨Y · ·,
@@ -132,21 +132,21 @@ lemma exists_uniform_trace_sum_eq_jump {p} [ThePrime p] Γ [Group Γ] [𝒥 : Ov
     ((↑) ∘ ε.repr x) s) ?_, fun γ r u v o h ↦ ?_⟩
   erw [O.map_mulVec, ← O.mapMatrix_apply]; simp [↓map_mul, O.map_adjugate, comp_def, ← map_det, *,
     z, (map_injective (IsFractionRing.injective _ BdR)
-    (by simp; erw [E, ← mul_assoc]; simp [hodgeMatrix, D, mul_assoc]) : SemiconjBy (U.map (↑) *
+    (by simp; erw [E, ← mul_assoc]; simp [tScaledMatrix, D, mul_assoc]) : SemiconjBy (U.map (↑) *
     (algebraMap ..).mapMatrix Y) ((D k).map O) (W.1 * D k * W.2)), mul_assoc,
     mul_adjugate, -mapMatrix_apply, ← U.map_mul, map_smul', -TensorProduct.algebraMap_apply]
   obtain ⟨_, ⟨P, k₁, -, hJ, b, hb, eb⟩, -, β, hβ, eβ⟩ := Finite.of_basis ε,
-    h.exists_isHodgeTateFrame (Pi.basisFun ..) γ, hasJumps_of_rows (γ := ofId ..) ε (W.map
+    h.exists_isCyclotomicWeightFrame (Pi.basisFun ..) γ, hasJumps_of_rows (γ := ofId ..) ε (W.map
     thetaBdR.1.mapMatrix.1)⁻¹ _ (by exact .of_forall (H.mono fun _ ↦
-    inv_mul_apply_of_isHodgeTateFrame ∘ isHodgeTateFrame_of_hodgeMatrix))
+    inv_mul_apply_of_isCyclotomicWeightFrame ∘ isCyclotomicWeightFrame_of_tScaledMatrix))
   let F y := P.2 * (u y).map γ; suffices ∑ s, thetaBdR _ • F _ = D k₁ * F x by
     simpa [F, Finset.mul_sum, mul_assoc, P.1.trace_mul_comm, D, o, hJ w, Multiset.count_map,
       ← isUnit_iff, NeZero.ne, AddMonoidHom.map_trace] using! congr((P * $this).trace)
   ext i c; simp [D, Matrix.sum_apply, -ite_mul, -mulVec_single, show ∀ y, F y i c = b i (u y *ᵥ
     Pi.single c 1) by simp [pi_eq_sum_univ' (col _ c), F, ← eb, ↓mul_apply, mul_comm]]
   refine (LinearMap.eqOn_span (f := dotProductBilin ℤ _ _ ∘ₗ .pi (.flip .id ∘ ε)) (g := .mulLeft
-    .. ∘ₗ .flip .id x) (Set.forall_mem_image.2 fun l e ↦ ?_) (hodgeTateMaps.mem_span_same_weight hβ
-    (hodgeTateMaps.pull (φ :=
+    .. ∘ₗ .flip .id x) (Set.forall_mem_image.2 fun l e ↦ ?_) (cyclotomicWeightMaps.mem_span_same_weight hβ
+    (cyclotomicWeightMaps.pull (φ :=
     algebraMap ..) ⟨applyVec u _, by simp⟩ (by simp [v]) ⟨_, hb i⟩).2 (β.mem_span _)) :)
   rw [← ε.sum_repr x, map_sum]
   simpa [-toRingHom_ofId, eβ, e.out, D, entrywise, smul_def, diagonal,

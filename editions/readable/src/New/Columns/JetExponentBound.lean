@@ -105,8 +105,8 @@ lemma Data.IsMarked.maxCompactAt_le_columnLevel (h : D.IsMarked Λ) (a : l ∈ �
 A_l = `Data.markExponent` and 𝔯 least with m ≤ p^𝔯. -/
 def Data.IsMarked.markOperator (h : D.IsMarked Λ) (l : Λ) :
   Module.End embValRing D.Column := .restrictScalars _
-  <| (p : ℂ) ^ markExponent l.1 • (heckeSplit _ (h.star_ne l.2) (D.ceilLogM p)).restrict fun _ a ↦
-  heckeSplit_mem_levelSpace _ _ (levelSpace_anti (h.maxCompactAt_le_columnLevel l.2) a) IsLevel.le a
+  <| (p : ℂ) ^ markExponent l.1 • (splitDoubleCosetOperator _ (h.star_ne l.2) (D.ceilLogM p)).restrict fun _ a ↦
+  splitDoubleCosetOperator_mem_levelSpace _ _ (levelSpace_anti (h.maxCompactAt_le_columnLevel l.2) a) IsLevel.le a
 /-- The number (1/(p−1) − ρ_p)L − ((1 − (p/d))/2)·C − fn³(⌊log_p L⌋ + 1), L the boxes in columns
 of height below n, C a sum of coupling counts `couplingCount`; compare `norm_schurJet_le`. -/
 def Data.jetExponent p j ev := let n := D.n (j + 1); let N := boxes D.κ n

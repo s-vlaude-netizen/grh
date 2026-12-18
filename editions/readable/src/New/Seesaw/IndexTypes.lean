@@ -207,12 +207,12 @@ abbrev TameChar.one {D} : @TameChar P D := Twist.toTameChar 1
 
 /-- The character μ_j⁰ = μ♭(υ^{−h}χ)^j of U(1)(𝔸), with μ♭ = `Data.muFlat`, χ = `Data.χ`, υ
 the restricted splitting character and h the gap. -/
-def μ₀ := D.muFlat * (WeilData.upsilonU1 ^ (-D.h : ℤ) * D.χ) ^ j
+def μ₀ := D.muFlat * (OscillatorData.upsilonU1 ^ (-D.h : ℤ) * D.χ) ^ j
 
 /-- For every natural number j, the character μ_j⁰ of U(1)(𝔸) has weight −w_j and tame part ω^j. -/
 lemma mu₀_hasWeight : (D.μ₀ j).HasWeight (-D.w j ·) (D.ω ^ (j : ℤ)) := by
   convert! D.muFlat_hasWeight.mul
-    (((WeilData.hasWeight_upsilonU1_zpow _).mul D.chi_hasWeight).zpow j) <;> simp; grind
+    (((OscillatorData.hasWeight_upsilonU1_zpow _).mul D.chi_hasWeight).zpow j) <;> simp; grind
 
 /-- For a tame character ϑ and a natural number j, the character μ_j⁰ϑ of U(1)(𝔸). -/
 def liftChar ϑ j := D.μ₀ j * TameChar.toAutChar ϑ
@@ -264,7 +264,7 @@ abbrev shape : Shape := ⟨D.ϱ, D.X 0, .inr ()⟩
 
 /-- The basis index set of Y₀: e₁, …, e_ϱ, the indices of X₀, the middle vector z, and e*₁, …,
 e*_ϱ. -/
-@[reducible] def RowIndex := D.shape.BesselIndex deriving DecidableEq, Fintype
+@[reducible] def RowIndex := D.shape.BasisIndex deriving DecidableEq, Fintype
 
 /-- The basis index set of Y_j: block R followed by j blocks of t indices each. -/
 abbrev Y := BlockIndex D.RowIndex (Fin D.t) j

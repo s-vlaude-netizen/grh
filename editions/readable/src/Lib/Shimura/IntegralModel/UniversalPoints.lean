@@ -79,35 +79,36 @@ lemma smul_torsionClass_eq_zero_iff {a} : a • torsionClass v = 0 ↔ ∀ i u,
   u.intValuation a * Valued.v (v i u) ≤ 1 :=
   torsionClass_eq_zero.trans (by simp [mem_Ô, ← v_algebraMap_eq_intValuation, ← map_mul]; rfl)
 
-lemma heckeIsogeny_inv_at_eq_basicCosetRep {I} (hw : IsSafe I w.1) : (heckeIsogeny w C)⁻¹.1.map
-  (evalAt _) = (basicCosetRep C).1 := by simp [↓← val_map_apply, heckeIsogeny,
+lemma subspaceIsogeny_inv_at_eq_basicCosetRep {I} (hw : IsSafe I w.1) : (subspaceIsogeny w C)⁻¹.1.map
+  (evalAt _) = (basicCosetRep C).1 := by simp [↓← val_map_apply, subspaceIsogeny,
   evalAt_centralScalar_of_ne hw.1.star_ne_and_prime_norm.1.symm, invTransposeGL, transposeGL]
 
-lemma heckeIsogeny_inv_mulVec_of_ne {u} (hu : u ≠ w.1) (hu' :
-  u.below _ ≠ star (w.1.below (QuadField d₀))) i : ((heckeIsogeny w C)⁻¹.1
-  *ᵥ v) i u = v i u := ((evalAt u).map_mulVec ..).trans (by simp [↓← val_map_apply, heckeIsogeny,
+lemma subspaceIsogeny_inv_mulVec_of_ne {u} (hu : u ≠ w.1) (hu' :
+  u.below _ ≠ star (w.1.below (QuadField d₀))) i : ((subspaceIsogeny w C)⁻¹.1
+  *ᵥ v) i u = v i u := ((evalAt u).map_mulVec ..).trans (by simp [↓← val_map_apply, subspaceIsogeny,
   evalAt_centralScalar_of_ne hu', evalAt_conjAtSplit_of_ne _ hu (by grind [below_star, star_star])])
 
-lemma isScalarFrame_heckeIsogeny : IsScalarFrame (heckeIsogeny w C)
+lemma isScalarFrame_subspaceIsogeny : IsScalarFrame (subspaceIsogeny w C)
   (w.1.q ^ Module.finrank (ResField w.1) C : ℕ) := ((centralScalar_mem_GU _).2 _ (by simp
   [finIdeleAbs_adeleNorm, norm_locField_eq_q_zpow])).imp_right
   (congr(IsFrameFor $(one_smul ..) _).mp <| ·.mul_iff.2 ⟨1, by simp⟩)
 
-lemma heckeIsogeny_torsionClass C v (hβ : D.β = algebraMap _ _ (c₀ d₀)) (hw :
+lemma subspaceIsogeny_torsionClass C v (hβ : D.β = algebraMap _ _ (c₀ d₀)) (hw :
   IsSafe D.𝔑 w) {b : ℤ} (co : IsCoprime (D.β - b) (star D.β - b)) (hb : D.β - b ∈
-  w.1.1) : let s := torsionClass ((heckeIsogeny w C)⁻¹.1 *ᵥ v); (torsionClass v ∈ D.levelTorsion →
+  w.1.1) : let s := torsionClass ((subspaceIsogeny w C)⁻¹.1 *ᵥ v); (torsionClass v ∈ D.levelTorsion →
     s = torsionClass v) ∧ ∀ N, (D.β - b) ^ N • torsionClass v = 0 → s = 0 →
     torsionClass v ∈ torsionBySet (𝓞 E) _ w.1.1 := by
   simp [PEL.levelTorsion, smul_torsionClass_eq_zero_iff, mem_Ô, torsionClass_eq_iff]
-  use fun hv i u ↦ if e : D.𝔑 ∈ u.1 then by simp [heckeIsogeny_inv_mulVec_of_ne (by grind [IsSafe])
+  use fun hv i u ↦ if e : D.𝔑 ∈ u.1 then by simp [subspaceIsogeny_inv_mulVec_of_ne (by
+                                                                                    grind [IsSafe])
     (hw.2.2 u · e)] else have H i := by simpa [intValuation_eq_one_iff.2 e] using! hv i u
     ((LocInt u).1.comap (evalAt u)).sub_mem (sum_mem fun a _ ↦
-      mul_mem (mem_Ô.1 ((heckeIsogeny_mem_GUPlus ..).2 i a)
+      mul_mem (mem_Ô.1 ((subspaceIsogeny_mem_GUPlus ..).2 i a)
     u) (H a)) (H i), fun N hv h a ha i u ↦ if hu : u = w then hu ▸ mul_le_mul'
     ((intValuation_le_pow_iff_mem _ _ 1).2 (by simpa)) ((congrArg _ (by simp [RingHom.map_mulVec,
-    heckeIsogeny_inv_at_eq_basicCosetRep hw] : _ = (_ *ᵥ fun _ ↦ evalAt _ _) i)).trans_le
+    subspaceIsogeny_inv_at_eq_basicCosetRep hw] : _ = (_ *ᵥ fun _ ↦ evalAt _ _) i)).trans_le
     (v_matrix_mul_le (basicCosetRep_spec C).1.2.1 (fun _ ↦ h · w) i i)) else mul_le_one'
-    (intValuation_le_one ..) (if e : D.β - b ∈ _ then heckeIsogeny_inv_mulVec_of_ne hu (fun h ↦
+    (intValuation_le_one ..) (if e : D.β - b ∈ _ then subspaceIsogeny_inv_mulVec_of_ne hu (fun h ↦
     w.1.2.notMem_of_isCoprime_of_mem co hb (cast (by simpa [hβ, ↓D.star_beta] using! congr(c₀ _ -
     b ∈ ($h).1)) e)) i ▸ h .. else by simpa [intValuation_eq_one_iff.2 e] using hv i u)
 

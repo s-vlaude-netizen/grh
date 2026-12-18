@@ -162,7 +162,7 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       (fun c y ↦ F c (0, 0) - F _ (cond y.1.1 (· - 1, 1) (0, ·) (ρ c (y.2.1.hom (single 1 1)))))
       fun _ _ ↦ ?_) (projFirst ≫ freeAb.desc (fun _ t ↦ .comp (.mk' .up (by tauto))
       ((ρ _).toMonoidHom.comp (t.1.hom.1.1.comp (of ..))).toHomUnits.toAdditiveRight) fun _ _ _ _ ↦
-      AddMonoidHom.ext fun _ ↦ Gm.ext.2 (n ..).symm) (projFirst ≫ freeAb.map (toUnit _) ≫ tateGen _)
+      AddMonoidHom.ext fun _ ↦ Gm.ext.2 (n ..).symm) (projFirst ≫ freeAb.map (toUnit _) ≫ rootsOfUnityGen _)
       _ _ ?_ ?_ ?_ (Category.comp_id _) <;>
       (try apply freeAb.hom_ext) <;> rintro c ⟨⟨⟨⟩⟩, y⟩ <;> simp [*, charTwist, ← neg_eq_iff_eq_neg,
       -coe_algebraMap, -Functor.comp_map, -Functor.comp_obj] <;> try rfl
@@ -173,11 +173,11 @@ lemma hasLineFormula_tiltTheory M [Algebra A ℂ_[ℓ]] ac : (tiltTheory A M ac)
       (by erw [map_mul, map_mul, AlgHom.commutes, G, hχ, freeAb.desc_of]; rfl)))]
   erw [H.map_id, ← etaClass] at t
   refine lerayHirsch_bijective_of_repr fun c ↦ line_formula_of_mulClass_injective Θ (.of_ker _ fun v
-    a ↦ ((Θ.tateGen_comp_tateAction v).congr (map_zero _)).1 ((t _ _ _ (l _)).1 _ (tensorPoint (𝟙 _)
+    a ↦ ((Θ.rootsOfUnityGen_comp_rootsOfUnityAction v).congr (map_zero _)).1 ((t _ _ _ (l _)).1 _ (tensorPoint (𝟙 _)
     _) _ 0 (a ▸ by simp))) fun x a ↦ ((t _ _ _ (l _)).2 (pullbackAlong ((abTensor _).map j) x)).imp'
     (pullbackAlong (tensorPoint y _)) fun w b ↦ sliceEquiv.injective ?_
   erw [Θ.sliceEquiv_mulClass, map_homClass_comp, comp_assoc, ← (t _ (restrictAlong _ ⋙ _) ..).1 _
-    (tensorPoint (𝟙 _) _), Θ.onElements.tateGen_comp_tateAction]
+    (tensorPoint (𝟙 _) _), Θ.onElements.rootsOfUnityGen_comp_rootsOfUnityAction]
   erw [← TotalH.map_map, map_restrictAlong_etaClass, a]
   simpa -dsimp [map_comp_assoc,
     TotalH.map_map] using! congr(comp (.map (restrictAlong _) $b) _).symm
@@ -405,7 +405,7 @@ lemma isGood_iff_of_locally_bijective (u : E ⟶ Y) (s : IsLocallyEverything (ri
 /-- For N flat and ξ in total Ext(P, T), T the Tate module, the operation y ↦ p^*((π^*y)·ξ) from
 Ext(K∘g, Θ) to Ext(N'∘g, Θ), natural in the theory Θ. -/
 def mulClassOp {N N' K P : AbFunctor (TestOver A)} [HasFlatValues N] (ξ :
-  TotalH P (tateModule (𝟭 _))) (p : N' ⟶ abTensor N P) (π : N ⟶ K) : NaturalOp 0 K N' :=
+  TotalH P (rootsOfUnityModule (𝟭 _))) (p : N' ⟶ abTensor N P) (π : N ⟶ K) : NaturalOp 0 K N' :=
   ⟨fun t ↦ (pullbackAlong (t.g.whiskerLeft p)).comp ((t.Θ.mulClass (.map (restrictAlong _) ξ)).comp
   (pullbackAlong (t.g.whiskerLeft π))), by
   intros; erw [mapThenComp_comp map_homClass, mulClass_naturality (S := _ ⋙ N) (P :=

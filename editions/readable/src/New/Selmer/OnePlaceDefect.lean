@@ -15,11 +15,11 @@ Crystalline losses above ℓ are affordable. -/
 lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [PadicIso ℓ] [Group Γ] [𝒥 :
   OverGp Γ ℓ] [TopologicalSpace Γ] {e r t J} (hJ : IsRowType D r t J) (hj :
   IsCompletionGroup e 𝒥.toGp) : ∀ᶠ O : CoeffRing ℓ in .atTop, ∀ {L : _ → GalLattice O Γ} {F K U},
-  (∃ n, ℓ = D.g n ∧ ∀ s, IsWeilPair (toGp s) 0 → IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
+  (∃ n, ℓ = D.g n ∧ ∀ s, IsFrobeniusPowerPair (toGp s) 0 → IsTameType ℓ D.r ((D.r + D.t) * D.r) (K s)) ∨
   F = ⊤ ∧ K = ⊥ → (∀ g, ∀ a ∈ U g, ∃ i, jump (L i).ρ g a ≠ 0) →
   (∀ i g, HasJumps (L i).ρ (coeffEmb O g) (i.elim (J (complexEmbOf e g)) fun c : Fin t ↦ {↑c})) →
   finrank O (L none) = r → ∀ c, let x := ite (c = none) 1 D.t; InClass F K U (L c) →
-    O.normLength (relLength (crysCocycles (L c).tateDual.ρ) (cupOrthogonal (InClass F K U) _)) ≤
+    O.normLength (relLength (crysCocycles (L c).cyclotomicDual.ρ) (cupOrthogonal (InClass F K U) _)) ≤
     𝒥.toGp.range.index * ↑(finrank O (L c) * (loss D ℓ / x)) := by
   obtain ⟨⟨k, -, he, un, y, A, hy⟩, N, ⟨i, a, m⟩⟩ := exists_rootTower_chart Γ,
     D.nat_le_of_hasLogBound (B := D.k * D.t).trans' ∘
@@ -58,7 +58,8 @@ lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [Padi
     D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound D.nat_le_of_hasLogBound
     D.nat_le_of_hasLogBound D.lt_of_hasLogBound (by grw [sub_le, a]; use D.nat_lt_of_hasLogBound)
     D.nat_le_of_hasLogBound (W · |>.1) (fun g _ h ↦ (W g).2 _
-    (filter_subset (jump (L c).tateDual.ρ g · ≠ 0) _ h)) (hD.imp_right (by simp +contextual)) ?_ (by
+    (filter_subset (jump (L c).cyclotomicDual.ρ g · ≠ 0) _ h)) (hD.imp_right (by
+                                                                           simp +contextual)) ?_ (by
     simp [loss, finrank_linearMap]; grw [cast_div_le, cast_div_le, ← X]; field
     norm_cast; clear * -
     lia) k ⟨ζ, by erw [card_units, card_flatFq, z.1]⟩ (∃ g, .mk (complexEmbOf e g) ∈ D.thick ∧
@@ -76,7 +77,7 @@ lemma block_defect_le_at_place {P ℓ Γ} {D : Data P} [hp : ThePrime ℓ] [Padi
     simp [(hj.2 _).1 A, P.isPrimitiveRoot_zeta.ne_zero out, ← pow_mul 2] at *
     apply not_thick_of_short_arc c v (C B _ X) (C (by rwa [E, ← pow_mul, ← pow_add]) _ X)
       h <;> omega)
-  cases c <;> [left; right] <;> simp [jump_tateDual H.isPotCrys, x,
+  cases c <;> [left; right] <;> simp [jump_cyclotomicDual H.isPotCrys, x,
     le_div_iff_mul_le, *] <;> clear W T H hD C
   exact fun g ↦ ⟨by grind [Int.units_natAbs], (hJ.card_low_le _).trans' (by
     gcongr; induction J _ using Multiset.induction <;> simp [Multiset.count_cons,

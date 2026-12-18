@@ -12,19 +12,19 @@ twist family satisfies. -/
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 
-/-- For a place w ≠ w̄ at which the Hecke polynomial operators `AuxPair.heckePolyOnForms` are
+/-- For a place w ≠ w̄ at which the Hecke polynomial operators `AuxPair.doubleCosetPolyOnForms` are
 defined, the adjoint of H_w(X) for the σ-conjugate pairing `LevelPlaces.LevelForm.innerAt` on forms
 on V is H_{w̄}(X'), where X' = σ⁻¹(conj(σX)). -/
-lemma LevelPlaces.LevelForm.innerAt_heckePolyOnForms {E r n} [Field E] [CMType E] [WeilData E]
+lemma LevelPlaces.LevelForm.innerAt_doubleCosetPolyOnForms {E r n} [Field E] [CMType E] [OscillatorData E]
   [Fintype r] [Fintype n] {O : AuxPair E r n} σ φ φ' {w} (hw : _ ≠ w) hS hS' X :
-  innerAt σ (O.heckePolyOnForms hw hS X φ) φ' =
-  innerAt σ φ (O.heckePolyOnForms (star_injective.ne hw) hS' (σ.symm (star (σ X))) φ') := by
-  simpa [innerAt] using! heckePolyOp_adjoint hw _ (mem_sphericalAt _ hS) (mem_sphericalAt _ hS)
+  innerAt σ (O.doubleCosetPolyOnForms hw hS X φ) φ' =
+  innerAt σ φ (O.doubleCosetPolyOnForms (star_injective.ne hw) hS' (σ.symm (star (σ X))) φ') := by
+  simpa [innerAt] using! doubleCosetPolyOp_adjoint hw _ (mem_sphericalAt _ hS) (mem_sphericalAt _ hS)
     (smoothPairing_formTranslation _) _
 
 open Module Complex Fint LinearMap Matrix MonoidHom Submodule LevelPlaces.LevelForm ComplexOrder Gf
   Representation
-variable {E r n} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] {ℓ : ℕ} [Fact ℓ.Prime]
+variable {E r n} [Field E] [CMType E] [OscillatorData E] [Fintype r] [Fintype n] {ℓ : ℕ} [Fact ℓ.Prime]
   (ι : ℂ ≃+* PadicAlgCl ℓ) (O : AuxPair E r n) {w} (hw : _ ≠ w) (hS :
   w ∉ O.places.conjClosure) (e₀ : MonoidAlgebra ℂ (O.ChosenGL r)) (Z : Submodule ℂ O.FormV) {e₀' :
   MonoidAlgebra ℂ (O.ChosenGL r)} {Z' : Submodule ℂ O.FormV}
@@ -34,7 +34,7 @@ abbrev AuxPair.groupAlgAction := O.formAction.asAlgebraHom e₀
 /-- y is orthogonal to Z ∩ im e₀ ∩ ker H_w(X), X = `AuxPair.testValue` w, for every split place w
 off the chosen places, the places of the twist and their conjugates. -/
 def AuxPair.IsTested y := ∀ w hw hS,
-  y ∈ ((O.groupAlgAction e₀).range ⊓ (O.heckePolyOnForms (w := w) hw hS (O.testValue w)).ker ⊓ Z)ᗮ
+  y ∈ ((O.groupAlgAction e₀).range ⊓ (O.doubleCosetPolyOnForms (w := w) hw hS (O.testValue w)).ker ⊓ Z)ᗮ
 
 /-- Ξ is integral at every embedding ℂ → ℂ_l and tested (`AuxPair.IsTested`) by Y, the image of the
 idempotent with label X − 1 at each place of M, and Z = ker θ. -/
@@ -51,7 +51,7 @@ def DenominatorLe β := ∀ d, finrank ℂ Z = d → ∀ y y' : Fin d → _,
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma AuxPair.isOfFinOrder_prod_psi_det (g : O.ChosenGL r) :
   IsOfFinOrder (∏ i, O.ψ _ (g i).1.det) :=
@@ -70,12 +70,12 @@ lemma AuxPair.range_groupAlgAction_mem_invtSubmodule {f} (h : ∀ g y, (f (O.for
   (O.formAction g (f y)).1) : (O.groupAlgAction e₀').range ∈
   End.invtSubmodule f := fun _ ⟨k, e⟩ ↦ e ▸ ⟨f k, by simp [asAlgebraHom_eq_sum, Subtype.ext (h ..)]⟩
 
-/-- For places w ≠ w̄ and u ≠ ū at which the Hecke polynomial operators `AuxPair.heckePolyOnForms`
+/-- For places w ≠ w̄ and u ≠ ū at which the Hecke polynomial operators `AuxPair.doubleCosetPolyOnForms`
 are defined, H_w(X) and H_u(Y) commute on forms on V, for all X and Y. -/
-lemma AuxPair.heckePolyOnForms_comm {u} (h : star u ≠ u) s X Y y : O.heckePolyOnForms hw hS X
-  (O.heckePolyOnForms h s Y y) = O.heckePolyOnForms h s Y (O.heckePolyOnForms hw hS X
-  y) := Subtype.ext (by (repeat erw [coe_restrict_apply]); simpa [heckeSplit_comm hw, heckePolyOp,
-  heckePolyEval, Finset.smul_sum, smul_smul, *, mul_comm, ↓mem_sphericalAt, -Set.Sum.elim_range]
+lemma AuxPair.doubleCosetPolyOnForms_comm {u} (h : star u ≠ u) s X Y y : O.doubleCosetPolyOnForms hw hS X
+  (O.doubleCosetPolyOnForms h s Y y) = O.doubleCosetPolyOnForms h s Y (O.doubleCosetPolyOnForms hw hS X
+  y) := Subtype.ext (by (repeat erw [coe_restrict_apply]); simpa [splitDoubleCosetOperator_comm hw, doubleCosetPolyOp,
+  doubleCosetPolyEval, Finset.smul_sum, smul_smul, *, mul_comm, ↓mem_sphericalAt, -Set.Sum.elim_range]
   using Finset.sum_comm)
 
 /-- A central idempotent e₀ of the group algebra of ∏_{w ∈ M} GL_r(k_w) acts on forms on V
@@ -91,17 +91,18 @@ H_w(X), X = `AuxPair.testValue` w, w split off the level.
 For a test form y (`AuxPair.IsTested`), orthogonal projection
 onto Z does not increase the class sum norm at any σ. -/
 lemma AuxPair.normSqAt_starProjection_le (he : IsCentralProj e₀') (hZ : Z' ≤
-  (O.groupAlgAction e₀').range ⊓ (O.heckePolyOnForms hw hS (O.testValue w)).ker) {y} (h :
+  (O.groupAlgAction e₀').range ⊓ (O.doubleCosetPolyOnForms hw hS (O.testValue w)).ker) {y} (h :
   O.IsTested e₀' Z'ᗮ y) σ : normSqAt (Z'.starProjection y) σ ≤ normSqAt y σ := by
-  have a := (innerAt_heckePolyOnForms · · · hw hS (by grind [star_star]) (O.testValue w))
-  obtain ⟨z, p, x, q, rfl⟩ := mem_sup.1 ((Z' ⊔ ((O.groupAlgAction e₀').ker ⊔ (O.heckePolyOnForms hw
+  have a := (innerAt_doubleCosetPolyOnForms · · · hw hS (by
+                                                      grind [star_star]) (O.testValue w))
+  obtain ⟨z, p, x, q, rfl⟩ := mem_sup.1 ((Z' ⊔ ((O.groupAlgAction e₀').ker ⊔ (O.doubleCosetPolyOnForms hw
     hS (O.testValue w)).range)).orthogonal_orthogonal.le fun u m ↦ h _ hw hS u (by
     simp_all [← inf_orthogonal, mem_orthogonal',
       ← IsSymmetric.orthogonal_range (innerAt_groupAlgAction _ he 1)]
-    apply eq_zero_of_innerAt_self 1; rw [a, heckePolyOnForms_comm]; tauto))
+    apply eq_zero_of_innerAt_self 1; rw [a, doubleCosetPolyOnForms_comm]; tauto))
   have d σ z (p : z ∈ Z') : x.innerAt σ z = 0 := by
     obtain ⟨⟨⟨u, rfl⟩, t⟩, x, k, _, ⟨v, rfl⟩, rfl⟩ := hZ p, mem_sup.1 q
-    simp_all [eq_zero_of_innerAt_self σ _ (by rw [← a, heckePolyOnForms_comm, t]; simp) ▸ a σ v _,
+    simp_all [eq_zero_of_innerAt_self σ _ (by rw [← a, doubleCosetPolyOnForms_comm, t]; simp) ▸ a σ v _,
       ← innerAt_groupAlgAction]
   have e x : normSqAt x σ = (σ (x.innerAt σ (x : O.FormV))).re := by
     simpa [innerAt_eq_stdClassSum] using! (map_classSum reLm _).symm
@@ -124,22 +125,22 @@ def Data.doubleCosetAlgebra : Subalgebra ℂ (∀ {s} (V : Space _ _ s), End ℂ
   algebraMap_mem' := (⟨· • 1, by simp⟩)
 /-- For x = (w, j), the element of `Data.doubleCosetAlgebra` acting on level g forms of every V by
 T_{w,j}, if w ≠ w̄ and neither is a chosen place; otherwise 0. -/
-def Data.heckeOperator (x : FinPlace D.E × ℕ) : D.doubleCosetAlgebra := if h :
-  D.IsSplitOffLevel x.1 then ⟨fun _ ↦ .restrict _ fun _ m ↦ heckeSplit_mem_levelSpace h.1 x.2
-  (levelSpace_anti (maxCompactAt_le_levelOf h.2) m) levelOf_le_Kf m, heckeGL ((leftRegular ℂ
+def Data.doubleCosetGenerator (x : FinPlace D.E × ℕ) : D.doubleCosetAlgebra := if h :
+  D.IsSplitOffLevel x.1 then ⟨fun _ ↦ .restrict _ fun _ m ↦ splitDoubleCosetOperator_mem_levelSpace h.1 x.2
+  (levelSpace_anti (maxCompactAt_le_levelOf h.2) m) levelOf_le_Kf m, doubleCosetOperatorGL ((leftRegular ℂ
   _).comp ((atSplit h.1).codRestrict _ (by grind [mem_trivialOn, atPlace_atSplit_of_ne, star_star,
   IsSplitOffLevel])))
-  x.2 1, by simp [heckeSplit, heckeGL, heckeFun_sum, MonoidAlgebra.one_def]⟩ else 0
-/-- The p-part: forms on V of principal level g on which each Hecke element `Data.heckeOperator` x
+  x.2 1, by simp [splitDoubleCosetOperator, doubleCosetOperatorGL, convolutionAction_sum, MonoidAlgebra.one_def]⟩ else 0
+/-- The p-part: forms on V of principal level g on which each Hecke element `Data.doubleCosetGenerator` x
 acts by the scalar p(x). -/
-def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.heckeOperator x).1 V).eigenspace (p x)
+def Data.eigenPart (p : _ → ℂ) := ⨅ x, ((D.doubleCosetGenerator x).1 V).eigenspace (p x)
 /-- If y has Hecke eigensystem p on V, w ≠ w̄ and neither w nor w̄ is a chosen place, then y is
 spherical at w and the Hecke polynomial at X acts on it by ∑_i (−X)^i q^{i(i−1)/2} p(w,i), q
 the norm of w. -/
 lemma Data.isSphericalWith_of_mem_eigenPart (hy : y ∈ D.eigenPart V p) (h : D.IsSplitOffLevel w) :
-  IsSphericalWith (V.formRep _) h.1 (heckePolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1 :=
-  isSphericalWith_of_heckeSplit (levelSpace_anti (maxCompactAt_le_levelOf h.2) y.2)
-  (by simpa [heckeOperator, h, Subtype.ext_iff] using (mem_iInf _).1 hy ⟨w, ·⟩)
+  IsSphericalWith (V.formRep _) h.1 (doubleCosetPolyEval D.RowIndex w (p ⟨w, ·⟩)) y.1 :=
+  isSphericalWith_of_splitDoubleCosetOperator (levelSpace_anti (maxCompactAt_le_levelOf h.2) y.2)
+  (by simpa [doubleCosetGenerator, h, Subtype.ext_iff] using (mem_iInf _).1 hy ⟨w, ·⟩)
 
 /-- The primitive labels c of degree the rank of V whose idempotent e_c, acting at the place x
 over g, does not kill the p-part of V. -/
@@ -153,10 +154,10 @@ lemma Data.dvd_card_resField_sub_one x : let q := .card (ResField (D.chosen x));
 
 /-- For a system q and finitely many other systems, one Hecke element is 1 on the q-part and 0 on
 the other parts, on all spaces V at once. -/
-lemma Data.exists_hecke_proj_eigenPart q (F : Finset _) : ∃ b : D.doubleCosetAlgebra, ∀ d ∈ insert q F,
+lemma Data.exists_doubleCoset_proj_eigenPart q (F : Finset _) : ∃ b : D.doubleCosetAlgebra, ∀ d ∈ insert q F,
   ∀ {s} {V : Space _ _ s}, ∀ y ∈ D.eigenPart V d, b.1 V y = if d = q then y else 0 := F.induction
   ⟨1, by simp⟩ fun e F _ ⟨b, h⟩ ↦ (forall_imp_iff_exists_imp.1 (@funext _ _ e q)).elim fun x m ↦
-  ⟨b - (e x - q x)⁻¹ • (b * D.heckeOperator x - q x • b), fun d k _ _ y l ↦ by
+  ⟨b - (e x - q x)⁻¹ • (b * D.doubleCosetGenerator x - q x • b), fun d k _ _ y l ↦ by
     by_cases n : d ∈ insert q F <;> simp +contextual [by simpa [eigenPart] using l, h d, *]
     clear * - k n m; simp_all [← sub_smul]⟩
 
@@ -167,7 +168,7 @@ lemma Data.commute_doubleCosetAlgebra_principalRep (p : D.doubleCosetAlgebra) x 
     ((commute_supportedOn_trivialOn (liftResidue_mem_supportedOn _) _).map _).eq]
 /-- The action of the Hecke algebra `Data.doubleCosetAlgebra` on the good forms of V, the image of e₀, as
 a monoid homomorphism. -/
-def Data.heckeOnGood : D.doubleCosetAlgebra →* End ℂ (D.goodForms V) :=
+def Data.doubleCosetAlgebraOnGood : D.doubleCosetAlgebra →* End ℂ (D.goodForms V) :=
   ⟨⟨fun p ↦ (p.1 V).restrict fun
   | _, ⟨y, rfl⟩ => ⟨_, congr($(commute_doubleCosetAlgebra_principalRep ..) y).symm⟩, rfl⟩, fun _ _ ↦ rfl⟩
 
@@ -183,14 +184,15 @@ lemma Data.finite_eigenPart N : {p | N ⊓ D.eigenPart V p ≠ ⊥}.Finite := fi
 /-- If the space of forms on V of principal level g is finite-dimensional, it is the sum of its
 simultaneous Hecke eigenspaces, the p-parts. -/
 lemma Data.iSup_eigenPart : ⨆ p, D.eigenPart V p = ⊤ := (_root_.map_eq_top_iff (mapIic _)).1
-  (top_unique ((IsUnitary.le_span_hecke_eigenvectors (B := innerₛₗ ℂ) ⟨by simp_all,
+  (top_unique ((IsUnitary.le_span_doubleCoset_eigenvectors (B := innerₛₗ ℂ) ⟨by
+                                                                          simp_all,
   V.inner_formRep⟩ (p := D.IsSplitOffLevel) (by grind [IsSplitOffLevel, star_star]) (fun _ h ↦
-  levelSpace_anti (maxCompactAt_le_levelOf h.2)) fun w h j ↦ by simpa [heckeOperator, h] using
-  ((D.heckeOperator (w, j)).1 V · |>.2)).trans (span_le.2 fun z ⟨h, c, a⟩ ↦ ⟨⟨z, h⟩, mem_iSup_of_mem
-  (∑ᶠ h, c ⟨⟨·, h⟩, ·⟩).uncurry (by aesop (add simp [eigenPart, heckeOperator])), rfl⟩)))
+  levelSpace_anti (maxCompactAt_le_levelOf h.2)) fun w h j ↦ by simpa [doubleCosetGenerator, h] using
+  ((D.doubleCosetGenerator (w, j)).1 V · |>.2)).trans (span_le.2 fun z ⟨h, c, a⟩ ↦ ⟨⟨z, h⟩, mem_iSup_of_mem
+  (∑ᶠ h, c ⟨⟨·, h⟩, ·⟩).uncurry (by aesop (add simp [eigenPart, doubleCosetGenerator])), rfl⟩)))
 
 open Set MulChar Space Kf AuxPair
-variable {E r n : _} [Field E] [CMType E] [WeilData E] [Fintype r] [Fintype n] (O :
+variable {E r n : _} [Field E] [CMType E] [OscillatorData E] [Fintype r] [Fintype n] (O :
   AuxPair E r n) {P : _} (D : Data P) (ϑ : D.TameChar) (j)
 
 /-- If k stabilises the standard lattice of W and has reduction s at the chosen places above g,
@@ -199,7 +201,7 @@ lemma AuxPair.theta_mul_eq_theta_formAction k {s} (hk : reduceFamily _ k = s) Ξ
   O.θ Ξ (g * (1, k.1)) = O.θ (O.formAction s Ξ) g := by
   simp [← hk, theta_eq_smul_star_lift_swap]; left
   erw [O.pairThetaKernel.swap.lift_equivariant (isAutomorphic_algFormCoeff Ξ.1).conj, map_smul,
-    pairWeil_integrated_fin O.W, O.pairWeil_upsilon k _ 1 (reduceFamily_liftResidue _)]
+    pairOscillator_integrated_fin O.W, O.pairOscillator_upsilon k _ 1 (reduceFamily_liftResidue _)]
   simp [Space.lift, ← algFormCoeff_algFormRep, ← Finset.prod_inv_distrib, ← inv_apply_eq_inv',
     ← star_apply']
   ac_rfl

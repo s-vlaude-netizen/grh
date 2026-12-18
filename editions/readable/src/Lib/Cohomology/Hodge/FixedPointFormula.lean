@@ -15,7 +15,7 @@ result; see Lib.Cohomology.PointClass.GaloisRep).
 
 This file: Pull-back of the diagonal class is a weighted sum of point classes. -/
 
-open CategoryTheory CommAlgCat Field H HodgeTest Ideal RingHom CartesianMonoidalCategory
+open CategoryTheory CommAlgCat Field H FreeModulePair Ideal RingHom CartesianMonoidalCategory
   MonoidalCategory
 
 variable {k} [Field k] [CharZero k] {d} {W X : CommAlg k ⥤ Type 1} [HasAtlas d X]
@@ -37,10 +37,10 @@ s and ratios n_w as in `HasJacobianRatio`, (u s_t, c)^*δ = ∑_{w∈s} n_w cl(w
 
 Known result: Class of the diagonal and Künneth surjectivity in Hodge cohomology (Grothendieck
 symbols). -/
-lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (freeAb.obj (X ⊗ X)) d,
+lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : ExteriorCohomology (freeAb.obj (X ⊗ X)) d,
   ∀ {E} [Field E] [CharZero E] [Algebra k E] {W} [IsSepFunctor W] [IsChartCovered d W] (u c :
   W ⟶ _) s t (n : _ → E), IsCoincidenceSet u c s → (∀ w ∈ s, HasJacobianRatio u c d t (n w) w) →
-  (∃ ξ : HodgeH (_root_.relFreeAb (offPoints s)) d, IsPointSum s n ξ) ∧ H.map _ (freeAb.map
+  (∃ ξ : ExteriorCohomology (_root_.relFreeAb (offPoints s)) d, IsPointSum s n ξ) ∧ H.map _ (freeAb.map
   (scaledGraph t u c)) d δ.baseChange = ∑ w ∈ s, n w • pointClass d w := (exists_diagonal_class
   hX).imp' (.map (relFreeAb.π _)) fun δ hδ E _ _ _ W _ _ u c s t n ⟨hr, h, hs⟩ hJ ↦ by
   have N {U} (h : IsOpenSub U) : (U.preimage (lift u c)).whisker _ ≤
@@ -51,7 +51,7 @@ lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (fre
     N (@isOpenSub_offDiagonal _ _ X _).whisker_restrictAlg C
     ((isOpenSub_offDiagonal.whisker_restrictAlg.preimage _).fieldLocus_le _ fun _ _ ↦
     (mem_offDiagonal_of_ne (X := X) · (by tauto)))) d _, ?I⟩, IsPointSum.map_eq_sum_pointClass ?I
-    rfl ▸ by erw [HodgeH.baseChange_map, ← map_comp, eq_comm, ← map_comp]; rfl⟩
+    rfl ▸ by erw [ExteriorCohomology.baseChange_map, ← map_comp, eq_comm, ← map_comp]; rfl⟩
   refine fun w hw ↦ (hδ _ (c _ w) (toIsField E)).elim fun A ⟨O, hO, hw', L⟩ ↦ ?_
   obtain ⟨⟨Q, hQ, hT⟩, a, ⟨⟨ζ : _ ⟶ _⟩, rfl⟩, ha, v⟩ := hJ w hw A (by have := L _ _ hw'; tauto),
     ((hO.whisker_restrictAlg.preimage (lift u c :)).inf (isOpenSub_offPoints (s :=
@@ -93,7 +93,7 @@ lemma exists_diagonal_local_terms {d} (hX : HasAtlas d X) : ∃ δ : HodgeH (fre
   simpa [← S, f] using! congr($(hT _ _ _ (W.map_comp_apply .. ▸
     by congr with _; exact (add_zero _).trans congr(ζ $(F _))) (by tauto) (M hψ (ν ≫ μ))) i)
 
-lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : HodgeH (_root_.relFreeAb (offPoints {z})) d,
+lemma exists_diagonal_pointClass : ∃ δ, ∀ z, (∃ ξ : ExteriorCohomology (_root_.relFreeAb (offPoints {z})) d,
   IsPointSum {z} 1 ξ) ∧ .map (freeAb.map (lift (constMap z) (𝟙 X))) δ = pointClass d z ∧
   ∀ {W} [IsSepFunctor W] [IsChartCovered d W] (u : W ⟶ X) s, IsCoincidenceSet (constMap z) u
   s → .map (freeAb.map u) (pointClass d z) = ∑ w ∈ s, pointClass d w :=
@@ -113,7 +113,7 @@ lemma pointClass_eq_of_functions_eq {z z'} (e : ∀ g : X ⟶ affineSpace k 1, (
   repeat rw [← (exists_diagonal_pointClass.choose_spec _).2.1]
   apply AddMonoidHom.eqOn_closureM _ (kunneth _)
   rintro _ ⟨a, n, h, x, y, rfl⟩
-  have ⟨_, r⟩ := @projective_and_eval_bijective _ _ (@sqZeroExt k _ ⋙ 𝟙_ _) hodgeCoeff ⟨_, Empty⟩ ⟨⟩
+  have ⟨_, r⟩ := @projective_and_eval_bijective _ _ (@sqZeroExt k _ ⋙ 𝟙_ _) exteriorCoeff ⟨_, Empty⟩ ⟨⟩
     fun _ ↦ ⟨fun ⟨_⟩ ⟨_⟩ _ ↦ congrArg _ (hom_ext (by ext) nofun), fun _ ↦ ⟨⟨structureMap, 0⟩, rfl⟩⟩
   repeat erw [← map_comp, cup_map _ x y h (freeAb.map (sqZeroExt.whiskerLeft (constMap _))) (𝟙 _)
     (γ' := freeAb.map (λ_ _).inv ≫ freeAb.prod (_ ⋙ 𝟙_ _) (_ ⋙ X)) freeAb.hom_ext]

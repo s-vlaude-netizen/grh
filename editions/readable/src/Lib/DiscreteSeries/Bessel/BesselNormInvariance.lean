@@ -5,19 +5,19 @@ import Lib.DiscreteSeries.CuspKernel.BesselSchurBound
 
 This file: Norms of a Bessel function and of its means are invariant under Bessel subgroup. -/
 
-namespace IsBesselFunction
+namespace IsEquivariantFunction
 
 open MeasureTheory
-variable {𝔰 I} [Fintype I] {rep W} (hW : @IsBesselFunction 𝔰 I _ rep W) {s : 𝔰.G₁} (hs :
-  s ∈ besselS)
+variable {𝔰 I} [Fintype I] {rep W} (hW : @IsEquivariantFunction 𝔰 I _ rep W) {s : 𝔰.G₁} (hs :
+  s ∈ equivarianceGroup)
 include hW hs
 
-lemma enorm_integral_besselS_mul (β : _ → ℂ) g {μ : Measure _} :
+lemma enorm_integral_equivarianceGroup_mul (β : _ → ℂ) g {μ : Measure _} :
     ‖∫ y, β y • W (s * g * y) ∂μ‖ₑ = ‖∫ y, β y • W (g * y) ∂μ‖ₑ := by
-  obtain ⟨u, a, h, rfl⟩ := exists_besselU_mul_toBesselH hs
-  rw [eq_comm, ← (Unitary.linearIsometryEquiv (besselValueRep rep h)).toLinearIsometry.enorm_map,
+  obtain ⟨u, a, h, rfl⟩ := exists_levelUnipotent_mul_toFrameStabilizer hs
+  rw [eq_comm, ← (Unitary.linearIsometryEquiv (equivariantValueRep rep h)).toLinearIsometry.enorm_map,
     ← LinearIsometry.integral_comp_comm]
   simp [mul_assoc, hW.2, hW.3, smul_comm (β _), integral_smul, ← ofReal_norm, norm_smul, a]; rfl
 
-lemma enorm_besselS_mul y : ‖W (s * y)‖ₑ = ‖W
-  y‖ₑ := by simpa using hW.enorm_integral_besselS_mul hs 1 y (μ := .dirac 1)
+lemma enorm_equivarianceGroup_mul y : ‖W (s * y)‖ₑ = ‖W
+  y‖ₑ := by simpa using hW.enorm_integral_equivarianceGroup_mul hs 1 y (μ := .dirac 1)

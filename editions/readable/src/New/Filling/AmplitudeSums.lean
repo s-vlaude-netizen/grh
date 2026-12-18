@@ -13,7 +13,7 @@ namespace Filling
 variable {E} [Field E] [CMType E] {𝔰} {S :
   Filling E 𝔰}
 
-lemma isStable_besselS : S.IsStable (S.ratMiddle E).besselS := by
+lemma isStable_equivarianceGroup : S.IsStable (S.ratMiddle E).equivarianceGroup := by
   simp +contextual [IsStable, mul_mem_cancel_right, mul_mem_cancel_left]
 
 attribute [local simp] mul_assoc SMul.smul
@@ -38,23 +38,24 @@ variable [σ : Side]
 
 noncomputable instance : Fintype S.GRes := .ofFinite _
 
-lemma besselFn_mul_of_mem_classUnip {c} (u : S.classUnip c) y : S.besselFn (S.ratToInf u * y) =
-  S.besselFn y := have := u.2
-  by simp_all [classUnip, besselFn_ratToInf_mul,
+lemma equivariantFn_mul_of_mem_classUnip {c} (u : S.classUnip c) y : S.equivariantFn (S.ratToInf u * y) =
+  S.equivariantFn y := have := u.2
+  by simp_all [classUnip, equivariantFn_ratToInf_mul,
     unipotentChar_eq_of_mem_principalLevel (one_mem _) _ c.out]
 
-lemma besselKernel_besselU_mul {u u'} (a : u ∈ besselU) (a' : u' ∈ besselU) γ y :
-  S.besselKernel (u * γ * u'⁻¹) (S.ratToInf u * y) =
-  ((S.unipotentChar (S.ratToFin u))⁻¹ * S.unipotentChar (S.ratToFin u')) • S.besselKernel γ y := by
-  ext; simp [besselKernel, *, besselFn_ratToInf_mul, unipotentChar, ← inv_eq_conj, field]
+lemma equivariantKernel_levelUnipotent_mul {u u'} (a : u ∈ levelUnipotent) (a' : u' ∈ levelUnipotent) γ y :
+  S.equivariantKernel (u * γ * u'⁻¹) (S.ratToInf u * y) =
+  ((S.unipotentChar (S.ratToFin u))⁻¹ * S.unipotentChar (S.ratToFin u')) • S.equivariantKernel γ y := by
+  ext; simp [equivariantKernel, *, equivariantFn_ratToInf_mul, unipotentChar, ← inv_eq_conj, field]
 
 variable [StablyUnram E] [S.IsAdmissible] (T c s c')
 
 omit [Side] in
 lemma lintegral_classCutoff_mul_prod {w : _ → _} (hm : ∀ v, Measurable (w v)) (hU : ∀ v,
-  besselU.FixesLeft (w v)) c : ∫⁻ y, S.classCutoff c y * ∏ v, w v (y v) =
-  .ofReal S.unipCovolume * ∏ v, ∫⁻ y, w v y ∂besselQuotMeasure := by simp (disch := measurability)
-  [← (measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure).lintegral_comp, lintegral_prod, Pi.mul_def,
+  levelUnipotent.FixesLeft (w v)) c : ∫⁻ y, S.classCutoff c y * ∏ v, w v (y v) =
+  .ofReal S.unipCovolume * ∏ v, ∫⁻ y, w v y ∂levelUnipotentQuotMeasure := by
+                                                                     simp (disch := measurability)
+  [← (measurePreserving_pi_orbitMeasure 𝔰.levelUnipotentMeasure).lintegral_comp, lintegral_prod, Pi.mul_def,
   hU, lintegral_mul_const, lintegral_classCutoff_eq_unipCovolume, lintegral_pi_prod]
 
 /-- Under `Filling.IsAdmissible`, for the full or cut W and γ over the terms of T over (c, s, c'):
@@ -63,12 +64,12 @@ c, s, ∑_{c',γ}∫β_c(y)β_c'(γ⁻¹y)‖kernel − cut kernel‖dy ≤ νb^
 `Filling.classCutoff` c and ν = `Filling.unipCovolume`. -/
 lemma amplitudeAbs_lt_top_and_cut_le : let X d := T ∩ S.termsOver c s d; (∀ c',
     (∃ M : NNReal, ∀ y, ∑' γ : X c', S.classCutoff c'
-    ((S.ratToInf γ)⁻¹ * y) * ∏ v, ‖(S.besselSys v).W σ (((S.ratToInf γ)⁻¹ * y) v)‖ₑ ≤ M) ∧ ∑' γ :
+    ((S.ratToInf γ)⁻¹ * y) * ∏ v, ‖(S.equivariantSys v).W σ (((S.ratToInf γ)⁻¹ * y) v)‖ₑ ≤ M) ∧ ∑' γ :
     X c', S.amplitudeAbs c c' γ < ∞) ∧ ∑' (d) (γ : X d), ∫⁻ y, S.classCutoff c y * S.classCutoff d
-    ((S.ratToInf γ)⁻¹ * y) * ‖S.besselKernel γ y - S.besselKernel (σ := .cut) γ y‖ₑ ≤
+    ((S.ratToInf γ)⁻¹ * y) * ‖S.equivariantKernel γ y - S.equivariantKernel (σ := .cut) γ y‖ₑ ≤
     .ofReal (S.unipCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) := S.of_size_bounds <| by
   intros; rename_i X; obtain ⟨⟨r, k⟩, f⟩ := S.pow_le_k.dest, S.k_le_f
-  choose A m hm hU hW hA _ l using (S.besselSys · |>.tail.exists_majorant)
+  choose A m hm hU hW hA _ l using (S.equivariantSys · |>.tail.exists_majorant)
   let Q (z : InfinitePlace E → 𝔰.G₁) := Set.univ.pi fun v ↦ {g | InCut (z v * g) S.b}
   have R {z} : MeasurableSet (Q z) := .univ_pi (by measurability)
   choose! u a b using fun {d z g} (h : (Q z).indicator (fun _ ↦ S.classCutoff d z * 1) g ≠ 0) ↦
@@ -91,17 +92,17 @@ lemma amplitudeAbs_lt_top_and_cut_le : let X d := T ∩ S.termsOver c s d; (∀ 
   have p γ y := have q τ := mul_le_mul' (e τ y) (e τ ((S.ratToInf γ)⁻¹ * y))
     (mul_le_iff_le_inv (one_pos.trans_le o).ne' ofReal_ne_top).1 ((add_le_add (q σ)
     (q .cut)).trans' (byCases (by
-    simp_rw [mul_mul_mul_comm _ (univ.prod _), ← mul_add, ← enorm_besselKernel]
+    simp_rw [mul_mul_mul_comm _ (univ.prod _), ← mul_add, ← enorm_equivariantKernel]
     grw [← pow_add, ← enorm_sub_le, ← le_self_pow o ·])
-      (by cases σ <;> simp +contextual [besselKernel, besselFn])))
+      (by cases σ <;> simp +contextual [equivariantKernel, equivariantFn])))
   use fun c' ↦ ?_, ?_; grw [← ENNReal.le_tsum c', ← le_mul_of_one_le_left' (one_le_pow₀ o)] at *
-  simp_rw [amplitudeAbs, enorm_besselKernel]; grw [e, e, e, n, h1]
+  simp_rw [amplitudeAbs, enorm_equivariantKernel]; grw [e, e, e, n, h1]
   use ⟨_, fun _ ↦ (coe_toNNReal ?_).ge⟩ <;> finiteness
   grw [p]; simp (disch := finiteness) only [mul_left_comm _ (_⁻¹ * _), ← two_mul,
     ← mul_assoc _⁻¹, lintegral_const_mul', ENNReal.tsum_mul_left]
   grw [h1]
   simp (disch := finiteness) [le_ofReal_iff_toReal_le, field, -Fintype.card_pi]
-  grw [IsAdmissible.card_besselCoord_le, ‹2 ≤ S.b›]
+  grw [IsAdmissible.card_equivariantCoord_le, ‹2 ≤ S.b›]
   simp [← pow_mul, ← pow_add, ← k]
   gcongr; lia
 
@@ -119,23 +120,23 @@ A_T(c,s,c'), and ∑_γ∫φ‖full kernel − cut kernel‖ ≤ νb^(−k³f)/2
 lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ γ ∈ T ∩ S.termsOver c s c',
   ∀ y, ∑' u : S.classUnip c × S.classUnip c',
   φ (u.1 * γ * u.2⁻¹) (S.ratToInf u.1 * y) = 1) (hm : ∀ γ, Measurable (φ γ) := by measurability) :
-  let X := T ∩ S.termsOver c s c'; HasSum (fun γ : X ↦ ∫ y, (φ γ y).toReal • S.besselKernel γ y)
-    (S.amplitudeSum T c s c') ∧ (∀ γ : X, Integrable fun y ↦ (φ γ y).toReal • S.besselKernel γ
-    y) ∧ ∑' γ : X, ∫⁻ y, φ γ y * ‖S.besselKernel γ y - S.besselKernel (σ := .cut) γ y‖ₑ ≤
+  let X := T ∩ S.termsOver c s c'; HasSum (fun γ : X ↦ ∫ y, (φ γ y).toReal • S.equivariantKernel γ y)
+    (S.amplitudeSum T c s c') ∧ (∀ γ : X, Integrable fun y ↦ (φ γ y).toReal • S.equivariantKernel γ
+    y) ∧ ∑' γ : X, ∫⁻ y, φ γ y * ‖S.equivariantKernel γ y - S.equivariantKernel (σ := .cut) γ y‖ₑ ≤
     .ofReal (S.unipCovolume * (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ / 2) := by
   intro X; let Δ := S.classUnip c × S.classUnip c'; let : MeasurableSpace (S.G E) := ⊤
   let : MulAction Δ X := by refine' { smul u γ := ⟨_, (hT _ u.1⁻¹.2.1 _ u.2⁻¹.2.1 _).2 γ.2.1, by
     simpa using termsOver.mul (.mul u.1.2.2 γ.2.2) u.2⁻¹.2.2⟩, .. } <;> simp [HSMul.hSMul, Δ]
   let Y := InfinitePlace E → 𝔰.G₁
   let : MulAction Δ Y := .compHom _ ((S.ratToInf.domRestrict _).comp (.fst ..)); let := this.toSMul
-  let K [Side] := fun ((γ : X), y) ↦ S.besselKernel γ y; let ρ := (@count X _).prod (@volume Y _)
+  let K [Side] := fun ((γ : X), y) ↦ S.equivariantKernel γ y; let ρ := (@count X _).prod (@volume Y _)
   have p (u : Δ) : MeasurePreserving (u • ·) ρ ρ :=
     (measurePreserving_count (MulAction.toPerm u)).prod (measurePreserving_mul_left ..)
   have := MeasurableSMul₂.mk (measurable_from_prod_countable_right (p · |>.1))
   have := (((smulInvariantMeasure_tfae Δ ρ).out 7 1).1 p :)
   have k [Side] (u : Δ) p : K (u • p) =
-    K p := by simp +zetaDelta [besselKernel, HSMul.hSMul, besselFn_mul_of_mem_classUnip]
-  have mK [Side] : Measurable K := by fun_prop [besselKernel]
+    K p := by simp +zetaDelta [equivariantKernel, HSMul.hSMul, equivariantFn_mul_of_mem_classUnip]
+  have mK [Side] : Measurable K := by fun_prop [equivariantKernel]
   have b : IsCutoff (@count Δ _) fun ((γ : X), y) ↦
     S.classCutoff c y * S.classCutoff c' ((S.ratToInf γ)⁻¹ * y) :=
     ⟨by fun_prop, by simp +zetaDelta [HSMul.hSMul, tsum_classCutoff_eq_one]⟩
@@ -159,15 +160,16 @@ lemma hasSum_amplitudeSum_change_of_weight c s c' (φ : _ → _ → _) (h : ∀ 
 /-- Let T be stable, σ over (c,t,c₁) and σ' over (c',t',c₁') lie in S, with γ ∈ T iff σγσ'⁻¹ ∈
 T. If a continuous linear L takes the kernel at (γ,y) to that at (σγσ'⁻¹,σy), then A_T(c,
 tst'⁻¹, c') = L A_T(c₁,s,c₁') for the amplitude sums. -/
-lemma amplitudeSum_move {c t c₁ σ c' t' c₁' σ'} (h : σ ∈ besselS) (o : σ ∈ S.termsOver c t c₁) (h' :
-  σ' ∈ besselS) (o' : σ' ∈ S.termsOver c' t' c₁') (e : ∀ γ, γ ∈ T ↔ σ * γ * σ'⁻¹ ∈ T) (L : _ →L[ℂ]
-  _) (hL : ∀ γ y, S.besselKernel (σ * γ * σ'⁻¹) (S.ratToInf σ * y) = L (S.besselKernel γ y)) s :
+lemma amplitudeSum_move {c t c₁ σ c' t' c₁' σ'} (h : σ ∈ equivarianceGroup) (o : σ ∈ S.termsOver c t c₁) (h' :
+  σ' ∈ equivarianceGroup) (o' : σ' ∈ S.termsOver c' t' c₁') (e : ∀ γ, γ ∈ T ↔ σ * γ * σ'⁻¹ ∈ T) (L : _ →L[ℂ]
+  _) (hL : ∀ γ y, S.equivariantKernel (σ * γ * σ'⁻¹) (S.ratToInf σ * y) = L (S.equivariantKernel γ y)) s :
   S.amplitudeSum T c (t * s * t'⁻¹) c' = L (S.amplitudeSum T c₁ s c₁') := by
   have m {c t d σ c' t' d' τ s γ} o o' : γ ∈ S.termsOver d s d' ↔
     σ * γ * τ⁻¹ ∈ S.termsOver c (t * s * t'⁻¹)
     c' := ⟨(.mul · (.inv o')) ∘ .mul o, (by simpa using termsOver.mul (.inv o) <| .mul · o')⟩
   have b {c t c₁ σ} h o y := (((MulAut.conj σ).subtypeEquiv (p := (· ∈ S.classUnip c₁)) fun γ ↦
-    .trans (.and (besselS_le_normalizer_besselU h γ) (m (t := t) o o)) (by simp; rfl)).tsum_eq
+    .trans (.and (equivarianceGroup_le_normalizer_levelUnipotent h γ) (m (t := t) o o)) (by
+                                                                           simp; rfl)).tsum_eq
     _).trans (tsum_classCutoff_eq_one c (S.ratToInf σ * y))
   simp [-Subtype.forall] at b
   refine (hasSum_amplitudeSum_change_of_weight hT _ s _ (fun γ y ↦
@@ -177,43 +179,43 @@ lemma amplitudeSum_move {c t c₁ σ c' t' c₁' σ'} (h : σ ∈ besselS) (o : 
     (integral_mul_left_eq_self _ (S.ratToInf σ)).symm.trans ?_)).tsum_eq
   simp [↓← L.integral_comp_comm (f.1 γ), ← hL]
 
-lemma amplitudeSum_besselU_mul {u u' : S.latStabilizer} (hu : u.1 ∈ besselU) (hu' :
-  u'.1 ∈ besselU) c s c' : S.amplitudeSum T c (S.reduction u * s * (S.reduction u')⁻¹) c' =
+lemma amplitudeSum_levelUnipotent_mul {u u' : S.latStabilizer} (hu : u.1 ∈ levelUnipotent) (hu' :
+  u'.1 ∈ levelUnipotent) c s c' : S.amplitudeSum T c (S.reduction u * s * (S.reduction u')⁻¹) c' =
   ((S.unipotentChar u)⁻¹ * S.unipotentChar u') • S.amplitudeSum T c s c' := by
   obtain ⟨⟨x, _, ⟨k, _⟩, _⟩, _, a', ⟨k', _⟩, _⟩ := exists_rat_approx_unipotentChar_eq c hu,
     exists_rat_approx_unipotentChar_eq c' hu'
-  apply amplitudeSum_move hT _ ⟨u * k, _⟩ (mem_unitriGroup_of_mem_besselU a') ⟨u' * k', _⟩
-    (hT x⁻¹ _ _ _ · |>.symm) (.lsmul ℂ ℂ _) <;> simp_all [↓besselKernel_besselU_mul]
+  apply amplitudeSum_move hT _ ⟨u * k, _⟩ (mem_unitriGroup_of_mem_levelUnipotent a') ⟨u' * k', _⟩
+    (hT x⁻¹ _ _ _ · |>.symm) (.lsmul ℂ ℂ _) <;> simp_all [↓equivariantKernel_levelUnipotent_mul]
 
 /-- If T is stable under 𝖴(E⁺) on both sides and s does not agree, that is the character of Ū
 differs from its conjugate by s on Ū ∩ sŪs⁻¹, then the sum of amplitudes of T over (c, s,
 c') vanishes. -/
 lemma amplitudeSum_eq_zero_of_not_agrees (hs : ¬S.Agrees s) : S.amplitudeSum T c s c' = 0 :=
   by_contra (hs fun _ _ _ _ _ ↦
-  eq_of_inv_mul_eq_one <| smul_left_injective _ · (by simp [← amplitudeSum_besselU_mul, *]))
+  eq_of_inv_mul_eq_one <| smul_left_injective _ · (by simp [← amplitudeSum_levelUnipotent_mul, *]))
 
 omit σ hT
 
 /-- Let T be the group of rational points of the Bessel subgroup 𝖴H. The sum of the amplitudes
 of the elements of T over (c, 1, c') has (i, j) entry ν = `Filling.unipCovolume` if
 c = c' and i = j, and 0 otherwise. -/
-lemma amplitudeSum_besselS_one i j : S.amplitudeSum (σ := .full) (S.ratMiddle E).besselS c 1 c' (i,
+lemma amplitudeSum_equivarianceGroup_one i j : S.amplitudeSum (σ := .full) (S.ratMiddle E).equivarianceGroup c 1 c' (i,
   j) = ite (c = c' ∧ i = j) S.unipCovolume 0 := by
   obtain h | rfl := ne_or_eq c c'
-  rw [amplitudeSum, tsum_congr fun γ ↦ (h (γ.2.elim eq_and_mem_classUnip_of_besselS).1).elim,
+  rw [amplitudeSum, tsum_congr fun γ ↦ (h (γ.2.elim eq_and_mem_classUnip_of_equivarianceGroup).1).elim,
     tsum_zero]
   simp [h]
-  obtain ⟨k, f, -⟩ := hasSum_amplitudeSum_change_of_weight isStable_besselS c 1 c
+  obtain ⟨k, f, -⟩ := hasSum_amplitudeSum_change_of_weight isStable_equivarianceGroup c 1 c
     (if 1 = · then S.classCutoff c else 0) fun γ h y ↦ by
-    lift γ to S.classUnip c using (h.elim eq_and_mem_classUnip_of_besselS).2
+    lift γ to S.classUnip c using (h.elim eq_and_mem_classUnip_of_equivarianceGroup).2
     norm_cast
     simp [ite_apply, ↓eq_mul_inv_iff_mul_eq, tsum_classCutoff_eq_one]
   rw [k.unique (hasSum_single ⟨1, one_mem _, (classUnip ..).one_mem.2⟩ (by aesop)),
     eval_integral_piLp (f _).eval_piLp,
-    ← ((measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure).fubini ((f _).eval_piLp _)).2]
-  simp [besselKernel, besselFn, ← prod_mul_distrib, Pi.mul_def,
-    ((besselSys ..).tail.isBesselFunction _).2, mul_conj', integral_complex_ofReal, mul_mul_mul_comm
+    ← ((measurePreserving_pi_orbitMeasure 𝔰.levelUnipotentMeasure).fubini ((f _).eval_piLp _)).2]
+  simp [equivariantKernel, equivariantFn, ← prod_mul_distrib, Pi.mul_def,
+    ((equivariantSys ..).tail.isEquivariantFunction _).2, mul_conj', integral_complex_ofReal, mul_mul_mul_comm
     _ _ (starRingEnd _ _), apply_ite ofReal, integral_toReal (Measurable.aemeasurable (by fun_prop))
     (ae_lt_top (by fun_prop) (S.lintegral_classCutoff_eq_unipCovolume c _ ▸ ofReal_ne_top)),
     lintegral_classCutoff_eq_unipCovolume, Fintype.prod_boole, (integral_fintype_prod_eq_prod
-    _).trans congr(∏ v, $((S.besselSys v).orthonormal ..)), S.unipCovolume_pos.le, funext_iff]
+    _).trans congr(∏ v, $((S.equivariantSys v).orthonormal ..)), S.unipCovolume_pos.le, funext_iff]

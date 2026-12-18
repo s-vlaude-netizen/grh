@@ -169,29 +169,32 @@ include hv
 /-- For v fixed by K = GL_n(O_w), the function g ↦ 1_D(g⁻¹), D = `basicDoubleCoset` j, sends v to
 ∑_U π(γ_U⁻¹)v, over the j-dimensional subspaces U of k_w^n, with k_w the residue field and γ_U =
 `basicCosetRep` U. -/
-lemma heckeFun_basicDoubleCoset_inv : heckeFun π (Kw ..) ((basicDoubleCoset n w j).indicator 1 ·⁻¹)
+lemma convolutionAction_basicDoubleCoset_inv : convolutionAction π (Kw ..) ((basicDoubleCoset n w j).indicator 1 ·⁻¹)
   v = ∑ U with finrank (ResField w) (SubmoduleElem U) = j, π (basicCosetRep U)⁻¹
-  v := by rw [(heckeFun_eq_sum (by simp) hv _ (r := basicCosetRep⁻¹) (inv_surjective.forall.2 fun g
+  v := by rw [(convolutionAction_eq_sum (by
+                                   simp) hv _ (r := basicCosetRep⁻¹) (inv_surjective.forall.2 fun g
   _ ↦ ⟨residueKer g.1, _⟩)).2, sum_congr rfl] <;> simp [QuotientGroup.eq,
   indicator, InjOn] <;> grind [finrank_residueKer, basicCosetRep, mul_inv_mem_Kw_iff]
 
 /-- For v fixed by GL_n(O_w) in a representation π of GL_n(E_w), the j-th Hecke operator sends v
 to ∑_U π(γ_Uᵀ)v, over the j-dimensional subspaces U of k_w^n, with k_w the residue field and
 γ_U = `basicCosetRep` U. -/
-lemma heckeGL_eq_sum : heckeGL π j v = ∑ U with finrank (ResField w) (SubmoduleElem U) = j,
-  π (transposeGL (basicCosetRep U)) v := by refine' (heckeFun_basicDoubleCoset_inv (π :=
-  π.comp invTransposeGL.toMonoidHom) _).subst (heckeFun_comp invTransposeGL.toMonoidHom
+lemma doubleCosetOperatorGL_eq_sum : doubleCosetOperatorGL π j v = ∑ U with finrank (ResField w) (SubmoduleElem U) = j,
+  π (transposeGL (basicCosetRep U)) v := by refine' (convolutionAction_basicDoubleCoset_inv (π :=
+  π.comp invTransposeGL.toMonoidHom) _).subst (convolutionAction_comp invTransposeGL.toMonoidHom
   _ _ _ invTransposeGL.surjective _ (by tauto) fun _ ↦
   if_congr transposeGL_mem_basicDoubleCoset.symm _ _) <;> simp_all
 
 /-- Let ϖ be a uniformiser of E_w, n = i + j, and v fixed by GL_n(O_w). Acting on v by the
 indicator of the inverse of the double coset of T_i and then by the scalar matrix ϖ gives
 T_j v. -/
-lemma heckeGL_dual (h : Valued.v ϖ.1 = exp (-1)) (e : Fintype.card n = i + j) : π (.scalar n ϖ)
-    (heckeFun π (Kw ..) ((basicDoubleCoset n w i).indicator 1 ·⁻¹) v) = heckeGL π j v := by
-  erw [eq_comm, ← π.inv_apply_eq_iff, ← (apply_heckeFun (by simp) (by simp) hv _).2]
+lemma doubleCosetOperatorGL_dual (h : Valued.v ϖ.1 = exp (-1)) (e : Fintype.card n = i + j) : π (.scalar n ϖ)
+    (convolutionAction π (Kw ..) ((basicDoubleCoset n w i).indicator 1 ·⁻¹) v) = doubleCosetOperatorGL π j v := by
+  erw [eq_comm, ← π.inv_apply_eq_iff, ← (apply_convolutionAction (by
+                                                            simp) (by simp) hv _).2]
   simp [indicator, basicDoubleCoset, -coe_units_inv, ← map_inv, *]; simp [field]; ac_rfl
 
-lemma heckeGL_zero : heckeGL π 0 v = v := by simp [filter_eq', heckeGL_eq_sum hv,
+lemma doubleCosetOperatorGL_zero : doubleCosetOperatorGL π 0 v = v := by
+                                             simp [filter_eq', doubleCosetOperatorGL_eq_sum hv,
   hv ⟨_, mem_intGL_iff_det.2
   ((transposeGL_mem_basicDoubleCoset.2 (basicCosetRep_spec ⊥).1).imp_right (by simp))⟩]

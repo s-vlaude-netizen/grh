@@ -32,7 +32,7 @@ lemma exists_row_for_all_twists {c} (hO : IsApt O c 1) b J R (h :
   (J σ).map (· - ((card r - O.rankDiff) / 2 - cmSign σ * O.weight (.mk σ)))) : ∃ T, HasRow O b T :=
   have ⟨N', a, ha⟩ : 2 ∣ card n ∧ 2 ∣ (card r - O.rankDiff : ℤ) := by grind [IsApt]
   ⟨_, ⟨_, (h.twist_avatar O.hasWeight.inv 0 a (by grind [IsApt]) hO (hO.tame_part_eq.rec
-    (by aesop))).isRow hO (by simpa [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic, cmSign,
+    (by aesop))).isRow hO (by simpa [HasWeight.toAlgebraic, IsIdeleClassCharOfType.toAlgebraic, cmSign,
     apply_ite, ha, sub_eq_add_neg] using hJ)⟩, @fun ϑ V _ _ S h₃ hy f U σ ↦ by
   simp [trace_eq_neg_charpoly_nextCoeff (S _).1, nextCoeff, O.rank_lt.ne_zero, TameChar.invAvatar]
   apply tendsto_nhds_unique (.congr' (mem_inf_of_left _)
@@ -43,14 +43,15 @@ lemma exists_row_for_all_twists {c} (hO : IsApt O c 1) b J R (h :
     (O.hasWeight.inv.toAlgebraic 0 a).eventually_avatar_frob] with x ⟨u, o, _, hl⟩ d d'
   choose _ z s E v using u x.prime_q
   have k T :=
-    (smul_left_inj f.1).1 ((isSphericalWith_of_heckeSplit z v).2 T ▸ (hy _ ‹_› (by aesop)).2 T)
+    (smul_left_inj f.1).1 ((isSphericalWith_of_splitDoubleCosetOperator z v).2 T ▸ (hy _ ‹_› (by
+                                                                                   aesop)).2 T)
   obtain ⟨m, i, l⟩ := (u x.prime_q).2.isMonicOfDegree f.1, k 0, congr(-deriv ($(k ·)) 0)
-  simp (disch := fun_prop) only [heckePolyEval, trivialHecke, smul_eq_mul, deriv_fun_mul,
+  simp (disch := fun_prop) only [doubleCosetPolyEval, trivialDoubleCosetPoly, smul_eq_mul, deriv_fun_mul,
     deriv_fun_finsetProd, deriv_fun_sum, deriv_fun_pow] at i l; simp [E, ← sum_mul, zero_pow_eq,
     O.rank_lt.pos, isMonicOfDegree_iff, sum_range_succ', hO.odd.1.pos] at i l m
   simp [↓d, ↓d', E, chiOneInv_spec x.isPlaceOver hl 1, x.isFrob, HasWeight.toAlgebraic,
     cycInv_eq_of_isFrob x hl, field, IdeleClassChar.atUnif,
-    heckeCoeff, h₃, ← ha, ← i, m, frobValue, Nat.sub_sub_self O.rank_lt.pos, l, zpow_sub₀,
+    ideleClassCharCoeff, h₃, ← ha, ← i, m, frobValue, Nat.sub_sub_self O.rank_lt.pos, l, zpow_sub₀,
     _root_.spaceChar_rankTwist N', ← map_natCast ιℓ, FinPlace.q_eq_sqrt_sq, pow_sub₀, O.rank_lt.le]
   ring⟩
 
@@ -68,9 +69,10 @@ lemma exists_hasRow_auxPair {p} (H : D.goodForms (D.spaceW D.m) ⊓ D.eigenPart 
     (ResField ((auxPair ..).chosenPlace x))[X], hc, hl⟩ := by simp [← ρ, mem_levelSpace.1 z.2],
     (toAlgForm _ hκ z.1).2, D.goodTupleFamilies.exists_ne_zero_of_sum_ne_zero
     (by simpa [e₀] using ((D.isCentralProj_e₀.1.map _).mem_range_iff.1 hz).trans_ne z0)
-  have E := D.isEigenform_of_hasHeckePolyAt (by simpa [L]) fun w a ↦ ⟨levelSpace_anti
-    (maxCompactAt_le_levelOf a.2) K, (p ⟨w, ·⟩), rfl, fun i ↦ map_heckeSplit _ i L ▸ by
-    simp [by simpa [heckeOperator, a, Subtype.ext_iff] using (Submodule.mem_iInf _).1 hp (w, i)]⟩
+  have E := D.isEigenform_of_hasDoubleCosetPolyAt (by
+                                                simpa [L]) fun w a ↦ ⟨levelSpace_anti
+    (maxCompactAt_le_levelOf a.2) K, (p ⟨w, ·⟩), rfl, fun i ↦ map_splitDoubleCosetOperator _ i L ▸ by
+    simp [by simpa [doubleCosetGenerator, a, Subtype.ext_iff] using (Submodule.mem_iInf _).1 hp (w, i)]⟩
   obtain ⟨a, R, h⟩ := isApt_auxPair D 1 j hc, (sphericalCompat_std ofNonempty hf E).1
   apply exists_row_for_all_twists ι a
   convert isLabelledColumn_of_hasProductLabel a hf E h (fun _ _ b ↦

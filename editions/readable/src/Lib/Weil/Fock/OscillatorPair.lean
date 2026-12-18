@@ -16,29 +16,29 @@ noncomputable section
 open Finset Matrix Heisenberg.IsVacuum Norms.L2Operator
 
 /-- If γ is a curve in U(ε) with γ(0) = 1 whose matrix has derivative Y at 0, then t ↦
-ω₀(γ(t))v_P has derivative v_Q in 𝓕 at 0, where Q is the polynomial `weilDeriv` ε Y P.
+ω₀(γ(t))v_P has derivative v_Q in 𝓕 at 0, where Q is the polynomial `oscillatorDeriv` ε Y P.
 
 Known result: Bargmann–Fock model of the harmonic (oscillator) representation of U(p,q). -/
-lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ → _} {Y} (h0 : γ 0 = 1) (h :
+lemma hasDerivAt_realOscillator {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ → _} {Y} (h0 : γ 0 = 1) (h :
     HasDerivAt (γ · |>.1.1) Y 0) P :
-  HasDerivAt (fun t ↦ realWeil (γ t) (polyVector ε P)) (weilDeriv ε Y P) 0 := by
+  HasDerivAt (fun t ↦ realOscillator (γ t) (polyVector ε P)) (oscillatorDeriv ε Y P) 0 := by
   obtain ⟨hd, hi, hY⟩ := hasDerivAt_det (by simp [*]) ((h.const_mul (1 - posProj ε)).const_add
     (posProj ε)), h.differentiableAt.inverse (by simp),
     ((h.star.mul_const (diagonal _)).mul h).unique (funext (γ · |>.2) ▸ hasDerivAt_const ..)
-  have hD P : DifferentiableAt ℝ (fun t ↦ realWeil (γ t) (polyVector ε P)) 0 := by
+  have hD P : DifferentiableAt ℝ (fun t ↦ realOscillator (γ t) (polyVector ε P)) 0 := by
     have' := hd.differentiableAt.star.smul (((differentiableAt_superposition ε P (fun (a, b) (_,
       y) ↦ (a *ᵥ y + posProj ε *ᵥ (star y ᵥ* b - a *ᵥ y), -(star y ᵥ* b ⬝ᵥ a *ᵥ y) / 2))
       ..).restrictScalars ℝ).comp 0 (hi.prodMk hi.star))
-    simpa [star_mulVec, weilRep_eq_integral, ← principalMinor_sign_eq_det, holCoord, realVac] using!
+    simpa [star_mulVec, oscillatorRep_eq_integral, ← principalMinor_sign_eq_det, holCoord, realVac] using!
       this
     repeat fun_prop [mulVec, vecMul, dotProduct]
     repeat simp [star_trivial, *, smul_vecMul, field, ← smul_sub, holCoord]
-  let B := (modelInner.toLinearMap₁₂ ∘ₛₗ polyVector ε).compl₂ (⟨⟨fun P ↦ deriv ((realWeil ∘
-    γ) · P) 0, by simp [*]⟩, by simp [*, deriv_fun_const_smul]⟩ - polyVector ε ∘ₗ weilDeriv ε Y)
+  let B := (modelInner.toLinearMap₁₂ ∘ₛₗ polyVector ε).compl₂ (⟨⟨fun P ↦ deriv ((realOscillator ∘
+    γ) · P) 0, by simp [*]⟩, by simp [*, deriv_fun_const_smul]⟩ - polyVector ε ∘ₗ oscillatorDeriv ε Y)
   have hB Q P := (hD P).hasDerivAt.map_clm (modelInner (polyVector ε Q))
   have : B 1 1 = 0 := by
     have := (hB 1 1).unique (by simpa [principalMinor_sign_eq_det, *] using! hd.inv)
-    simp_all [B, weilDeriv, trace, mul_apply, ← valueAt_apply, glOp, posProj, ← sum_neg_distrib]
+    simp_all [B, oscillatorDeriv, trace, mul_apply, ← valueAt_apply, glOp, posProj, ← sum_neg_distrib]
     congr! 2; clear * -; aesop (add simp [raiseOp, lowerOp, realVac])
   have e j P Q : B Q (raiseOp ε j P) = ε j * B (lowerOp ε j Q) P ∧
       ε j * B Q (lowerOp ε j P) = B (raiseOp ε j Q) P := by
@@ -48,7 +48,7 @@ lemma hasDerivAt_realWeil {ι : Type} [Fintype ι] {ε : ι → _} {γ : ℝ →
       (fockMatrixCoeff_raiseOp_lowerOp (γ t) ..)) ▸ (HasDerivAt.fun_sum fun _ _ ↦
       ((hγ _ j).mul_const _).mul (hB _ P)).prodMk (.fun_sum fun _ _ ↦ (hγ ..).star.mul (hB ..)))
     simp [h0, add_eq_zero_iff_eq_neg, ← ext_iff, forall_and] at *
-    simp [B, canonical_commutation, this, hY, weilDeriv, glOp, DFunLike.ite_apply,
+    simp [B, canonical_commutation, this, hY, oscillatorDeriv, glOp, DFunLike.ite_apply,
       apply_ite (DFunLike.coe _), mul_add, a.1, ← a.2, mul_sub, ← mul_assoc, mul_sum]; ring_nf; simp
   refine sub_eq_zero.1 (eq_zero_of_modelInner_self (isClosed_property denseRange_polyVector
     (modelInner.flip _).isClosed_ker (?_ : ∀ Q, B Q P = 0) _)) ▸ (hD P).hasDerivAt
@@ -79,7 +79,8 @@ variable {ε ε'} (f : USign ε →* USign ε') (γ : ℤ)
 /-- For a homomorphism f: U(ε) → U(ε′) and an integer γ, the representation g ↦ det(g)^γ
 ω₀(f(g)) of U(ε) on the Fock space of ε′. -/
 @[simps] def detTwist := MonoidHom.mk ⟨fun g ↦
-  g.1.1.det ^ γ • realWeil (f g), by simp⟩ (by simp [mul_zpow, mul_comm])
+  g.1.1.det ^ γ • realOscillator (f g), by
+                                     simp⟩ (by simp [mul_zpow, mul_comm])
 
 variable {f γ}
 
@@ -90,14 +91,15 @@ lemma isUnitaryRep_detTwist {a} (hn : ∀ {g}, ‖(f g).1.1‖ ≤ a * ‖g.1.1�
   rw [continuous_U_iff_matrix]; fun_prop [kroneckerMap]) : IsUnitaryRep (Fintype.card C) (detTwist f
   γ) realInner := ⟨by simp; fun_prop (disch := simp), by simp [field, ← mul_zpow, RCLike.mul_conj],
   conj_modelInner, fun _ ↦ by simp_intro _ [modelInner_self]; positivity ∘ mt
-  eq_zero_of_modelInner_self, _, fun _ ↦ by simp [norm_smul, weilRep]; grw [norm_integrated_flip_le,
+  eq_zero_of_modelInner_self, _, fun _ ↦ by simp [norm_smul, oscillatorRep]; grw [norm_integrated_flip_le,
   mul_comm, realAction, norm_realMultiplier_le, hn, mul_pow, mul_assoc]⟩
 
 lemma isDerivedAction_detTwist {ρ} F (c : ℤˣ) (hρ : ρ.ρ =
-  weilDeriv ε' ∘ₗ F + (γ : ℂ) • (traceLinearMap ..).smulRight 1) (h : ∀ Y, f (expU Y) =
+  oscillatorDeriv ε' ∘ₗ F + (γ : ℂ) • (traceLinearMap ..).smulRight 1) (h : ∀ Y, f (expU Y) =
   c • F (NormedSpace.exp (c • Y.1))) : IsDerivedAction (detTwist f γ) (polyVector ε') ρ :=
   fun _ _ ↦ by apply (((hasDerivAt_zpow ..).comp 0 (hasDerivAt_det _ (hasDerivAt_exp_smul_const
-  ..))).smul (hasDerivAt_realWeil _ (by simpa [h, smul_comm c] using!
+  ..))).smul (hasDerivAt_realOscillator _ (by
+                                        simpa [h, smul_comm c] using!
   (hasDerivAt_exp_smul_const ..).map_clm (.mk (c • F))) _)).congr_deriv <;> aesop
 
 /-- Suppose z and f(z) are positive definite, diag(d) commutes with f(z), and P ≠ 0 is killed by
@@ -141,7 +143,7 @@ lemma oscillatorPair_detTwist {γ'} : OscillatorPair (.std ε ε' γ γ') (detTw
   ?_, fun _ _ _ _ _ ↦ realInner_detTwist_pos (·.2) ?_⟩, ⟨isUnitaryRep_detTwist ((norm_pairHom_le
   ..).trans_eq (by ring)), isDerivedAction_detTwist (-kroneckerBilinear 1 ∘ₗ (transposeLinearEquiv
   ..).1) (-1) (ext_linearMap _ ?_) ?_, fun _ _ _ _ _ ↦ realInner_detTwist_pos (·.1) ?_⟩ <;> simp_all
-  [swap_oscRows_E, weilDeriv, LinearMap.ext_ring_iff, commute_iff_eq, mul_comm, ← map_mul, exp_neg,
+  [swap_oscRows_E, oscillatorDeriv, LinearMap.ext_ring_iff, commute_iff_eq, mul_comm, ← map_mul, exp_neg,
   PosDef.kronecker, PosDef.one, sum_prod_type, single_apply, ite_and] <;> aesop (add simp [oscRows,
   add_comm, DFunLike.ext_iff, smul_eq_C_mul])
 

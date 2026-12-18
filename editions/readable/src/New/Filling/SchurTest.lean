@@ -36,13 +36,13 @@ lemma energy_add_le (hε : 0 < ε) : energy (A + B) Ω ≤
 
 /-- Under `Filling.IsAdmissible`, for any set U of rational terms and any Ω, the family A_U − A♭_U,
 the difference of the amplitude sums for the Bessel functions and for their cuts, has energy
-over Ω at most b⁻³⁰d₁, d₁ = `Filling.besselEnergy`. -/
+over Ω at most b⁻³⁰d₁, d₁ = `Filling.equivarianceEnergy`. -/
 lemma energy_sub_cut_le : energy (S.amplitudeSum U - S.amplitudeSum (σ := .cut) U) Ω ≤
-  (S.b ^ 30)⁻¹ * S.besselEnergy := by
+  (S.b ^ 30)⁻¹ * S.equivarianceEnergy := by
   simp [energy, amplitudeSum, summable_amplitude, ← Summable.tsum_sub, ← Finset.sum_div,
     @sum_comm S.GRes, ← toReal_enorm]
   obtain ⟨⟨r, k⟩⟩ := S.ϱ_le_k.dest, S.one_le_b, S.k_le_f, S.unipCovolume_pos
-  grw [besselEnergy, columnDim, ← le_mul_of_one_le_right' NeZero.one_le, filter_subset,
+  grw [equivarianceEnergy, columnDim, ← le_mul_of_one_le_right' NeZero.one_le, filter_subset,
     sum_sq_le_sq_sum_of_nonneg, ← Nat.card_pos.succ_le, (toReal_sum _).ge,
     toReal_le_of_le_ofReal _ ∘ (amplitudeAbs_lt_top_and_cut_le U ..).2.trans']
   any_goals simp [field, unipCovolume_pos, le_of_lt]
@@ -59,7 +59,7 @@ variable {E : Type} [Field E] [CMType E] {𝔰 : Shape} (S : Filling E 𝔰) (c 
 /-- The number τ²·√(D/(M·g^(2min(ϱ,j)kf)·x^(k+1))), with M = `Filling.countWeight` 0, k = |κ|, f the
 number of infinite places, and D = 𝖽 for j > ϱ, else τ^(13−32j)𝖽₁. -/
 def classSize (j : Fin (𝔰.ϱ + 2)) x := S.tailScale ^ 2 * √(ite (𝔰.ϱ < j) S.mainEnergy
-  (S.tailScale ^ 13 / (S.tailScale ^ 32) ^ j.1 * S.besselEnergy) /
+  (S.tailScale ^ 13 / (S.tailScale ^ 32) ^ j.1 * S.equivarianceEnergy) /
   (S.countWeight 0 * S.g ^ (2 * min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * x ^ (𝔰.k + 1)))
 
 /-- Let γ be near with x = ∏_v|𝗀_v(γ)| ≥ 1, and let a be the top-level class size
@@ -67,21 +67,21 @@ def classSize (j : Fin (𝔰.ϱ + 2)) x := S.tailScale ^ 2 * √(ite (𝔰.ϱ < 
 masses `cellMass` at γ is at most (νa/2)². -/
 lemma IsNear.le_classSize_and_cellMass_le {S : Filling E 𝔰} {γ} [ok : S.IsAdmissible] (n :
   S.IsNear γ) (N : 1 ≤ S.termDiscNorm γ) : (S.b ^ (𝔰.k ^ 3 * numInfPlaces E))⁻¹ ≤ S.classSize ⊤
-  (S.termDiscNorm γ) ∧ ∏ v, cellMass (S.ratToInf γ v) (S.besselSys v).deg S.boxSize (Fintype.card
-  (S.besselSys v).I) ≤ (S.unipCovolume * S.classSize ⊤ (S.termDiscNorm γ) / 2) ^ 2 := by
+  (S.termDiscNorm γ) ∧ ∏ v, cellMass (S.ratToInf γ v) (S.equivariantSys v).deg S.boxSize (Fintype.card
+  (S.equivariantSys v).I) ≤ (S.unipCovolume * S.classSize ⊤ (S.termDiscNorm γ) / 2) ^ 2 := by
   apply S.of_size_bounds; intros
   obtain ⟨⟨_, e⟩, b, m, Q, q, h, t, K⟩ := S.ϱ_le.dest, S.one_le_b, ok.packetConst_mul_mass_le,
     S.N_le, S.size_le, S.pow_le_k, ‹2 ≤ S.tailScale›,
     univ.one_le_prod₀ fun v _ ↦ S.one_le_abs_kappa v, Nonempty.intro 𝔰.k₀,
-    S.besselDegree_pos, mass_pos E 𝔰.r, rootDiscr_pos E, 𝔰.openCellConst_pos
+    S.equivariantDegree_pos, mass_pos E 𝔰.r, rootDiscr_pos E, 𝔰.openCellConst_pos
   rw [classSize, termDiscNorm, frameScaleProd, ite_eq_left, min_eq_left] at *; constructor
-  grw [countWeight, ← ok.besselEnergy_le, besselEnergy, columnDim, g_le_b_pow, ← S.N_prime.one_le,
+  grw [countWeight, ← ok.equivarianceEnergy_le, equivarianceEnergy, columnDim, g_le_b_pow, ← S.N_prime.one_le,
     ← t, ← one_le_two, one_pow, ← t, ← one_le_two, fun v ↦ ((n.norm_map_leadingMinor_le ⊤ v).trans'
     (by simp [↓← Complex.real_le_real, ↓← map_termDisc_eq_norm, frameDisc,
     RCLike.mul_conj]; bound) : ‖Φ v (S.termDisc γ)‖ ≤
-    _), one_mul, ← @NeZero.one_le (Fintype.card S.BesselCoord), ← le_sqrt_of_sq_le]
+    _), one_mul, ← @NeZero.one_le (Fintype.card S.EquivariantCoord), ← le_sqrt_of_sq_le]
   simp [field, ← pow_mul, ← pow_add]; gcongr; exact h.dest.choose_spec ▸ by lia
-  simp_rw [cellMass, mainEnergy, besselDegree, pairingMatrixDiscReal_realFramePairingMatrix_ratToInf, frameScaleSq,
+  simp_rw [cellMass, mainEnergy, equivariantDegree, pairingMatrixDiscReal_realFramePairingMatrix_ratToInf, frameScaleSq,
     ← pow_abs_two_mul (kappa ..), add_comm 𝔰.k, pow_add] at *
   grw [packetConst, unipOrder, siegelConst, ← two_le_pi, tsub_le_self, Nat.factorial_le_pow, ← b,
     ← S.N_prime.one_le, abs_kappa_le, tsub_le_self, tsub_le_self] at m; set g := S.g
@@ -105,15 +105,15 @@ attribute [local instance] Side.cut
 /-- The integral over y of β⁰_c(y)·∏_v‖W_v(y_v)‖² times the weight `Filling.schurWeight` at (y,
 γ⁻¹y), with β⁰ the truncated cutoff `Filling.boxCutoff`; used in Schur's test. -/
 def schurIntegral := ∫⁻ y,
-  S.boxCutoff c y * (∏ v, ‖(S.besselSys v).W .cut (y v)‖ₑ ^ 2) * S.schurWeight c' γ' y
+  S.boxCutoff c y * (∏ v, ‖(S.equivariantSys v).W .cut (y v)‖ₑ ^ 2) * S.schurWeight c' γ' y
 
 variable [StablyUnram E] {S : Filling E 𝔰} {c c' : S.Classes} {γ : ↥(S.G E)} {X : Type _}
   [MeasurableSpace X]
 
 omit [StablyUnram E] in
-lemma inCut_of_besselKernel_ne_zero {y} (h : S.besselKernel γ y ≠ 0) v : InCut (y v) S.b ∧
+lemma inCut_of_equivariantKernel_ne_zero {y} (h : S.equivariantKernel γ y ≠ 0) v : InCut (y v) S.b ∧
   InCut (((S.ratToInf γ)⁻¹ * y) v)
-  S.b := by simp_all [← enorm_pos, enorm_besselKernel, (S.besselSys v).tail.inCut_of_ne_zero]
+  S.b := by simp_all [← enorm_pos, enorm_equivariantKernel, (S.equivariantSys v).tail.inCut_of_ne_zero]
 variable [S.IsAdmissible]
 @[fun_prop] lemma measurable_boxCutoff :
   Measurable (S.boxCutoff c) := by delta boxCutoff boxedPoints frameBox; measurability
@@ -124,33 +124,33 @@ lemma amplitudeAbs_sq_le : S.amplitudeAbs c c' γ ^ 2 ≤
   rw [mul_comm, schurIntegral, ← lintegral_mul_left_eq_self _ (S.ratToInf γ⁻¹)]
   apply sq_lintegral_le <;> try fun_prop
   by_contra! ⟨_, n⟩; cases by simpa using n.ne_zero
-  simp_all [boxCutoff, classCutoff, boxedPoints, ↓inCut_of_besselKernel_ne_zero ‹_›,
-    (isBoxPartition_epsilon c).2, ↓(isBoxPartition_epsilon c').2, enorm_besselKernel, schurWeight,
+  simp_all [boxCutoff, classCutoff, boxedPoints, ↓inCut_of_equivariantKernel_ne_zero ‹_›,
+    (isBoxPartition_epsilon c).2, ↓(isBoxPartition_epsilon c').2, enorm_equivariantKernel, schurWeight,
     sq]; ac_nf at n
   simp [← mul_assoc, ← prod_mul_distrib, ← ofReal_mul, ← mul_pow, field,
     frameVolume_pos, le_of_lt, ne_of_gt] at n
 /-- Averaging: let s map (X, m) measurably to 𝖴⁰_∞, B ⊆ X with m(B) ≥ 1, F ≥ 0 be measurable and
 left 𝖴⁰_c(g)-invariant, ∫_B F(u·s(x)·y)dm ≤ C for u ∈ 𝖴⁰_∞, y ∈ `Filling.boxedPoints`. Then
-∫β⁰_c∏_v‖W_v‖²F ≤ C·ν·#`Filling.BesselCoord`, for W_v cut, β⁰ = `Filling.boxCutoff`. -/
+∫β⁰_c∏_v‖W_v‖²F ≤ C·ν·#`Filling.EquivariantCoord`, for W_v cut, β⁰ = `Filling.boxCutoff`. -/
 lemma lintegral_boxCutoff_le_of_average c (m : Measure X) [SFinite m] {s : X → _ →
-  _} (ms : Measurable s) (hs : ∀ x v, s x v ∈ besselU0) {F} (mF : Measurable F) (hF :
+  _} (ms : Measurable s) (hs : ∀ x v, s x v ∈ frameFixingUnipotent) {F} (mF : Measurable F) (hF :
   ∀ u ∈ S.classUnip₀ c, ∀ y, F (S.ratToInf u * y) = F y) B (hm : 1 ≤ m
-  B) {C} (h : ∀ u, (∀ v, u v ∈ besselU0) → ∀ y ∈ S.boxedPoints, ∫⁻ x in B, F (u * s x * y) ∂m ≤
-  C) : ∫⁻ y, S.boxCutoff c y * (∏ v, ‖(S.besselSys v).W .cut (y v)‖ₑ ^ 2) * F y ≤
-  C * (.ofReal S.unipCovolume * Fintype.card S.BesselCoord) := by
+  B) {C} (h : ∀ u, (∀ v, u v ∈ frameFixingUnipotent) → ∀ y ∈ S.boxedPoints, ∫⁻ x in B, F (u * s x * y) ∂m ≤
+  C) : ∫⁻ y, S.boxCutoff c y * (∏ v, ‖(S.equivariantSys v).W .cut (y v)‖ₑ ^ 2) * F y ≤
+  C * (.ofReal S.unipCovolume * Fintype.card S.EquivariantCoord) := by
   cases (S.exists_cutoff_classUnip _).choose_spec
-  grw [Fintype.card_pi, Nat.cast_prod, ← (S.besselSys _).tail.lintegral_sq_cut_le,
+  grw [Fintype.card_pi, Nat.cast_prod, ← (S.equivariantSys _).tail.lintegral_sq_cut_le,
     ← lintegral_classCutoff_mul_prod _ _ c]
   simp (disch := fun_prop) [lintegral_prod, ↓← lintegral_const_mul,
-    ← (measurePreserving_pi_orbitMeasure 𝔰.besselInvariantMeasure₀).lintegral_comp]
+    ← (measurePreserving_pi_orbitMeasure 𝔰.frameFixingUnipotentMeasure).lintegral_comp]
   gcongr 1; by_cases x ∈ S.boxedPoints
-  any_goals simp +contextual [← ofReal_norm, norm_smul, ((S.besselSys _).tail.isBesselFunction _).2,
+  any_goals simp +contextual [← ofReal_norm, norm_smul, ((S.equivariantSys _).tail.isEquivariantFunction _).2,
     boxCutoff, classCutoff, mul_mem_boxedPoints_iff, *, (isBoxPartition_epsilon c).2, mem_sup_left,
-    Subgroup.mem_inf.1 (_ : besselU0).2, ← mul_assoc, mul_right_comm _ _ (F _)]
+    Subgroup.mem_inf.1 (_ : frameFixingUnipotent).2, ← mul_assoc, mul_right_comm _ _ (F _)]
   set p := Exists.choose _
   have e t := ((Equiv.inv _).tsum_eq _).trans congr(∑' k : (S.classUnip₀ c).subgroupOf (S.classUnip
-    c), $(lintegral_mul_left_eq_self (μ := .pi fun _ ↦ 𝔰.besselInvariantMeasure₀) (fun u ↦ (p * F) (((u *
-    t) · |>.1) * x) * p (S.ratToInf k * (u · |>.1) * x)) (⟨_, ratToInf_mem_besselU0 k⁻¹.2.2 ·⟩)))
+    c), $(lintegral_mul_left_eq_self (μ := .pi fun _ ↦ 𝔰.frameFixingUnipotentMeasure) (fun u ↦ (p * F) (((u *
+    t) · |>.1) * x) * p (S.ratToInf k * (u · |>.1) * x)) (⟨_, ratToInf_mem_frameFixingUnipotent k⁻¹.2.2 ·⟩)))
   simp (disch := first | fun_prop | simp [← mem_subgroupOf]) [mul_assoc, ← Pi.mul_def
     (S.ratToInf _), *, ← lintegral_tsum, ↓lintegral_mul_const, -lintegral_const_mul] at e ⊢
   grw [← mul_one (lintegral ..), hm, ← setLIntegral_const, funext fun x ↦

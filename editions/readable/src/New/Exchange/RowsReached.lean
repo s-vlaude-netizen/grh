@@ -28,8 +28,8 @@ lemma Data.iotaPlus_adjoint_weightedChain (D : Data P) z ϑ {i} (h : i ≤ D.m) 
    refine ⟨fun _ ↦ ⟨fun _ u k ↦ ?_, fun u k ↦ ?_⟩, fun _ ↦ by erw [LinearMap.smul_apply, ← map_smul,
      e.isArrow_modDatum.1.integral_mul_formLift_swap e.isArrow_modDatum.2]; congr! 2; apply
      mul_right_comm⟩ <;> erw [LinearMap.map_smul]
-     <;> [erw [e.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairWeil_modDatum_Kf _ _ _ _ _
-     u 1 ..)]; erw [e.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_Kf (k := 1)
+     <;> [erw [e.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairOscillator_modDatum_Kf _ _ _ _ _
+     u 1 ..)]; erw [e.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairOscillator_modDatum_Kf (k := 1)
      ..)]] <;> simp <;> erw [(gridChar_hasWeight ..).apply_det_eq_charOfTamePart _, k] <;> cases
      z <;> simp <;> first | rfl | use ((auxPair ..).tame_eq_one · <| places_levelModulus.ge.mt ·)
 /-- The untwisted descent `Data.iotaPlus` from Z_{m,0} to Z_{0,0} (nodes (0, m) and (0, 0) of the

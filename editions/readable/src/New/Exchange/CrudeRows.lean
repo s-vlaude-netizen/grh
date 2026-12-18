@@ -79,7 +79,7 @@ lemma Data.hasRoute_succ {j} (h : j < D.m) : D.HasRoute (j := j + 1) h.le h (4 *
     (diagonalPeriodForm _ h.le g).flip _) ?_).trans congr(_ * $(b x))))).trans (by simp [field])
   rintro _ ⟨A, rfl⟩ _ ⟨B, rfl⟩
   let K 𝔪 a z Ψ : ModerateWeight (gridSpace ..) (gridSpace ..) := ⟨⟨fun x ↦
-    z * modKernel (gridSpace ..) (signedSpace _ fun _ ↦ (-1) ^ j.succ) a WeilData.upsilonU1 𝔪 Ψ
+    z * modKernel (gridSpace ..) (signedSpace _ fun _ ↦ (-1) ^ j.succ) a OscillatorData.upsilonU1 𝔪 Ψ
     (τ B) (e x) (1, 𝔪.flipScalar ^ j * 𝔪.flipScalar), by fun_prop [modKernel]⟩, ⟨e, ‹_›⟩, ⟨_, _, (by
     simp; grw [modKernel, pairTheta, ((pairThetaKer ..).isModerate ..).choose_spec.choose_spec, t ·,
       mul_assoc])⟩, 1, by simp [t, e]⟩
@@ -147,7 +147,7 @@ lemma Data.exists_mul_endPeriod_mem_embValRing : ∃ N ≠ (0 : ℕ), N ≤ exp 
     (mul_mem (star_mem_Ô (mul_mem (Modulus.generator_spec _).1
     P.N₁_mul_α_mem)) P.inv_α_mem), (L τ).eq_nat_or_neg <;> [skip; apply star_mem_Ô at u] <;>
     use (norm_adeleExtension_le_one ((ιₚ.comp _).comp _) (pow_mem u (D.m * n))).trans_eq'
-    (by simp [Modulus.flipScalar, e, scalarFin, coe_divStar, WeilData.α, ← inv_pow,
+    (by simp [Modulus.flipScalar, e, scalarFin, coe_divStar, OscillatorData.α, ← inv_pow,
     adeleExtension_star, q.norm_natCast_eq_one, -Nat.cast_prod]; ring)
 
 /-- For the trivial twist, let Λ be tidy of order 4m + 2m² on `Data.path` m, y a pair of

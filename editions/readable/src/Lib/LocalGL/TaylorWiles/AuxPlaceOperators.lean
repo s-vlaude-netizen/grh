@@ -52,9 +52,9 @@ lemma mem_baseLevel_iff_residueRep_fixed {y} : ↑y ∈ D.formsOfLevel ![] ↔ �
   ⟨_, _, funext nofun, rfl⟩).trans (by simp)), (⟨y.2.1, fun ⟨_, k, _, rfl⟩ ↦ apply_liftResidue_eq
   (χ := 1) ⟨_, y.2.2⟩ k ((reindexAux Q).right_inv _).symm ▸ congr($(· _).1).trans (by simp)⟩)⟩
 
-lemma localOps.commute_heckeAction {a} (ha : a ∈ D.localOps Q j) t :
-  Commute (BaseLevel.heckeAction t) a := ha.elim fun b h ↦ Subtype.ext <| formEnd_ext fun x _
-  _ ↦ by ext; simp [heckeAction, systemAction, diagOp_apply _ x, Isotypic.map_mem b.2, *]
+lemma localOps.commute_doubleCosetAlgebraAction {a} (ha : a ∈ D.localOps Q j) t :
+  Commute (BaseLevel.doubleCosetAlgebraAction t) a := ha.elim fun b h ↦ Subtype.ext <| formEnd_ext fun x _
+  _ ↦ by ext; simp [doubleCosetAlgebraAction, systemAction, diagOp_apply _ x, Isotypic.map_mem b.2, *]
 include hQ
 
 lemma residueRep_mulSingle (k : Kw _ _) y : ((D.residueRep Q (mulSingle j (reduceGL k))).1 y).1 =
@@ -69,14 +69,14 @@ lemma residueRep_mem_localOps : ∀ g, D.residueRep Q (mulSingle j g) ∈ D.loca
 omit [Fintype J] in
 /-- A polynomial in the Hecke operator of IgI, I the pro-Iwahori, after an operator in
 `BaseLevel.localOps` with values in pro-Iwahori-fixed forms, is again in `BaseLevel.localOps`. -/
-lemma exists_localOps_aeval_hecke {a} (ha : a ∈ D.localOps Q j) g (G : EllAdicIntegers[X]) :
+lemma exists_localOps_aeval_doubleCoset {a} (ha : a ∈ D.localOps Q j) g (G : EllAdicIntegers[X]) :
   let ρ := localFormRep V κ (Q.apart.2 j j); (∀ y, (a.1 y).1 ∈ levelSpace ρ.ρ proIwahori) →
-    ∃ b ∈ D.localOps Q j, ∀ y, (b.1 y).1 = aeval (heckeCoset ρ.ρ proIwahori g) G (a.1 y).1 := by
+    ∃ b ∈ D.localOps Q j, ∀ y, (b.1 y).1 = aeval (doubleCosetOperator ρ.ρ proIwahori g) G (a.1 y).1 := by
   intro ρ h; obtain ⟨⟨p, q, l, _⟩, c, t⟩ := hQ j, adjoin_singleton_le (S := _ ⊓ endPreserving
-    (.restrictScalars EllAdicIntegers (levelSpace ρ.ρ proIwahori))) ⟨heckeFun_mem_localGroupAlgebra
-    _ _, fun _ ↦ (isBiInvariant_doubleCoset isOpen_proIwahori g).heckeFun_mem⟩
-    (G.aeval_mem_adjoin_singleton EllAdicIntegers (heckeCoset ..))
-  generalize aeval (heckeCoset ρ.ρ proIwahori g) G = T at *
+    (.restrictScalars EllAdicIntegers (levelSpace ρ.ρ proIwahori))) ⟨convolutionAction_mem_localGroupAlgebra
+    _ _, fun _ ↦ (isBiInvariant_doubleCoset isOpen_proIwahori g).convolutionAction_mem⟩
+    (G.aeval_mem_adjoin_singleton EllAdicIntegers (doubleCosetOperator ..))
+  generalize aeval (doubleCosetOperator ρ.ρ proIwahori g) G = T at *
   use ⟨(T ∘ₗ _ ∘ₗ a.1).codRestrict _ fun y ↦
     ⟨D.map_mem_Y _ (fun _ ↦ commute_of_mem_localGroupAlgebra c (by simp [*])) (a.1
     y).2.1, fun k ↦ ?_⟩, (localGroupAlgebra_le_endPreserving l c _ <| a.2 · ·)⟩,

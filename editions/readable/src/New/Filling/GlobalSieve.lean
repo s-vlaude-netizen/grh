@@ -41,7 +41,7 @@ attribute [local simp] frameScaleSq ratPoint unitOrOne intVectors funext_iff wav
 /-- Assume B ≥ 1, |c_v|⁻¹ ≤ |x_v| ≤ B. Over any finite set of nonzero T-integers y, the sum of
 [y]_T^(k/2) (den y)⁻⁶ ∏_v ℓ_k(1/|c_v y|_v), ℓ_k(r) = r^k min(1,r)⁶, is at most (b rd_E)^(3f) ∏_v
 |x_v|^k (bB²)³. -/
-lemma sum_frequencies_le [WeilData E] [T.StarStable]
+lemma sum_frequencies_le [OscillatorData E] [T.StarStable]
     B k X (c : _ → ℂ) (x : _ → ℝ) (hB : 1 ≤ B) (hx : ∀ v, ‖c v‖⁻¹ ≤ |x v| ∧
   |x v| ≤ B) (h : ∀ y ∈ X, y ≠ 0 ∧ y ∈ ratIntegralOff T) : ∑ y ∈ X, (∏ v, dampedPower k ‖c v * Φ v
   y‖⁻¹) * (√(genIndex (ratToPlaces T y)) ^ k / denomIndex O (ratToPlaces T y) ^ 6) ≤
@@ -164,16 +164,16 @@ T-integer: Re ∑_{t∈U, p,q∈A^ϱ} J'∏J_v ≤ vol(Ô)^(ϱ+1)∏l(v,i)⁻²�
 b^(−6kf−10)/deg).
 
 Positive kernels and a sieve losing almost nothing. -/
-lemma sieve [WeilData E] [T.StarStable]
+lemma sieve [OscillatorData E] [T.StarStable]
     {J' e U} (h' : SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ J'
   (S.charOnPlaces T) e (finHeadWeight (𝔰.n ^ 6)) (S.frequencyGain T)) (hU : U ⊆ A) :
   let x v (p : Fin 𝔰.ϱ → A) t i := unitOrOne (S.frameScaleSq v i * Φ v (padTuple (p · |>.1) t i).1)
   let y p t := Units.map (ratToPlaces T) ∘ padTuple (p · |>.1) t
-  (∑ t ∈ U, ∑ p, ∑ q, (∏ v, (S.besselSys v).bandLimit 𝔰.n (x v p t) (x v q t)) * J' 𝔰.n (y p t) (y q
+  (∑ t ∈ U, ∑ p, ∑ q, (∏ v, (S.equivariantSys v).bandLimit 𝔰.n (x v p t) (x v q t)) * J' 𝔰.n (y p t) (y q
   t)).re ≤ (∏ i ∈ range 𝔰.n, volÔ E / ∏ v, S.frameScaleSq v i ^ 2) * ((∏ v, (1 + S.b⁻¹ ^ 10) /
-    (S.besselSys v).deg) * e + S.besselDegree⁻¹ / S.b ^ (6 * 𝔰.k * numInfPlaces E + 10)) := by
+    (S.equivariantSys v).deg) * e + S.equivariantDegree⁻¹ / S.b ^ (6 * 𝔰.k * numInfPlaces E + 10)) := by
   obtain ⟨b, r, _, N, K, Z, h, θ⟩ := S.one_le_b, rootDiscr_pos E, (by simp : S.g ≠ 0).pos,
-    S.N_prime.pos, S.one_le_abs_kappa, S.sum_frequencies_le T, (S.besselSys · |>.band_limits.1),
+    S.N_prime.pos, S.one_le_abs_kappa, S.sum_frequencies_le T, (S.equivariantSys · |>.band_limits.1),
     (by simp [Shape.bandConst] : 0 < 𝔰.bandConst)
   unfold headWeight finHeadWeight dampedPower at *
   refine ((S.one_sided_poisson T hA hg (h'.pi h) (fun a c hc X hy ↦ by

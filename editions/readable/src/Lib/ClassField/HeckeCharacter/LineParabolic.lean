@@ -20,7 +20,7 @@ open NumberField Pi Space SemilocalField IsLocalRing Classical WithZero MulChar 
 
 section
 
-variable (E : Type) [Field E] [CMType E] [WeilData E] {F n n' : Type}
+variable (E : Type) [Field E] [CMType E] [OscillatorData E] {F n n' : Type}
   [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → ℤˣ} [SemilocalField F] (A : Set (FinPlace E))
   (π : 𝔸f E →+* F) (S : Space E n s) (T : Space E n' s') (P : Finset (FinPlace E))
 
@@ -57,13 +57,13 @@ variable {μ : NumberField.InfinitePlace E → ℤ} {P} {A} {π} (𝔠 : SplitTa
   (b : AutChar E) (f : 𝒮 (S.hom T))
   (v : Heisenberg.IsVacuum.Model (realHeis (realSigns E (homSigns s s')))) (Ψ : _ → ℂ) (i : P)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma ReadsAt.star : ReadsAt A π →
   ReadsAt (Star.star ⁻¹' A) (π.comp (starRingEnd _)) | ⟨d, m, c, σ, c', k⟩ => ⟨by
   grind, by grind [idem_mul_mem_Ô, v_star_apply, star_star, starRingEnd_apply, π.comp_apply], c.comp
   continuous_star, .comp (starRingEnd (𝔸f E)) σ, c'.star, by simp [k, star_idem, starRingEnd_apply]⟩
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma SplitTameChar.readsAt : ReadsAt 𝔠.S (evalPlaces 𝔠.S) :=
   ⟨by grind [star_notMem], by simp [mem_O_locProd, idem_mul_mem_Ô], by fun_prop, adeleOfLocal 𝔠.S,
   continuous_adeleOfLocal _, evalPlaces_adeleOfLocal _, adeleOfLocal_evalPlaces _⟩
@@ -87,7 +87,7 @@ abbrev localDatum (r : ReadsAt A π) := integrated _ v (delta% namedVector S T �
 /-- The function g ↦ ∫ θ^{S,T}_{a,b}(f)(g,h) dh on U(S), the integral taken over [U(T)]. -/
 def thetaIntegral g := ∫ h, pairTheta S T a b f (g, h) ∂T.quotMeasure
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma evalPlaces_mem_O : ∀ x ∈ Ô E, evalPlaces P x ∈ O := by aesop
 
@@ -171,7 +171,7 @@ end
 lemma pairingMatrix_map_real v : (atRealPlace x v)ᴴ * signMatrix s * atRealPlace x v = atRealPlace
   (xᴴ * stdForm E s * x) v := by simp [atRealPlace, ← funext (evalInf_apply _), stdForm]; rfl
 
-variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] {s : n → ℤˣ}
+variable {E n m : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype m] {s : n → ℤˣ}
   {t : m → ℤˣ} {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V Unit)
 
 /-- The element n(x⁻¹c, b + b*) of the radical of the stabiliser of the line, for q = (c,b) and

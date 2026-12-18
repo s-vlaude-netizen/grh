@@ -29,7 +29,7 @@ lemma Sat.map_of_le_comap (h : Sat S g u) (f : B →+* B') {S'} : S ≤ .comap f
 
 lemma Sat.of_mem : ↑g ∈ S → Sat S g 1 := by aesop
 
-open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup WeilData stdLattice Valued
+open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup OscillatorData stdLattice Valued
   Sat
 variable [Field E] [NumberField E] [Fintype ι] [Fintype κ] {g u b b' k k' : GL ι (𝔸f E)} (w :
   FinPlace E)
@@ -58,13 +58,13 @@ end
 
 attribute [local simp] Sat add_mul mul_assoc Circle.norm_coe RingHom.map_det IsConcreteLE.le_iff
 
-open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup WeilData stdLattice Valued
+open MeasureTheory Matrix ComplexConjugate NumberField GeneralLinearGroup OscillatorData stdLattice Valued
   Sat
 
 attribute [local simp] mem_subring_matrix_iff
 
 variable {E ι κ B : Type*} [Ring B] {S : Subring B} [Field E] [CMType E] [Fintype ι] [Fintype κ]
-  (g : GL ι (𝔸f E)) {u b b' k k' : GL ι (𝔸f E)} {w : FinPlace E} [WeilData E]
+  (g : GL ι (𝔸f E)) {u b b' k k' : GL ι (𝔸f E)} {w : FinPlace E} [OscillatorData E]
 
 /-- The homomorphism x ↦ υ(x)|x|^(−1/2) from the ideles of E to ℂ, with υ the splitting
 character and |x| the idele norm. -/
@@ -82,7 +82,7 @@ lemma chiFin_congr {x y : (𝔸f E)ˣ} (h : ∀ w, v (x.1 w) = v (y.1 w)) : chiF
 integral and lλ + m·gλ = 1, l, m integral. -/
 def glMultiplier := chiFin (det (saturatingElem g).1)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- Let u be the matrix chosen by `Sat.exists_saturating` with uÔⁿ = Ôⁿ ∩ b⁻¹Ôⁿ. If y satisfies
 `Sat` over O_w for the component of b at w, then det u at w and det y have the same
 valuation. -/

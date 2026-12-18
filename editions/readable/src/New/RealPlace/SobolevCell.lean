@@ -18,7 +18,7 @@ set_option synthInstance.maxSize 999
 ∫_H∫_{𝖴⁰}∫_{𝖴⁰} f(u k γ_Z (v h)⁻¹) du dv dh dZ for every k in H, then L ≤ ∫_{G₁} f. -/
 lemma le_lintegral_of_pairingMatrixSection {𝔰 : Shape} {f L} (hf : Measurable f) (h : ∀ k,
   L ≤ ∫⁻ Z in openCell, .ofReal (𝔰.openCellConst * pairingMatrixDiscReal Z ^ (𝔰.k - 1)) * ∫⁻ h, ∫⁻ v, ∫⁻ u,
-  f (u.1 * (embedH k * (pairingMatrixSection Z * (v.1 * embedH h)⁻¹))) ∂besselInvariantMeasure₀ ∂𝔰.besselInvariantMeasure₀) :
+  f (u.1 * (embedH k * (pairingMatrixSection Z * (v.1 * embedH h)⁻¹))) ∂frameFixingUnipotentMeasure ∂𝔰.frameFixingUnipotentMeasure) :
   L ≤ ∫⁻ γ, f γ := have ⟨e, he, h_jac⟩ := @openCellChart_jacobian 𝔰
   (InvariantMeasure.lintegral_chart_rotate_le e he
   (isOpen_openCell.measurableSet.prod .univ) (@openCellChart_injOn 𝔰) h_jac).exists.elim fun t e ↦
@@ -28,29 +28,30 @@ lemma le_lintegral_of_pairingMatrixSection {𝔰 : Shape} {f L} (hf : Measurable
     ← lintegral_mul_const, h (cayleyChart 1 (skewColumnEquiv _ (‹_›, 0)))]
   simp (disch := first | finiteness | with_unfolding_all fun_prop) [volume_eq_prod _ (_ × _),
     openCellChart, ← prod_restrict, lintegral_prod, @lintegral_prod_symm 𝔰.UnipotentParams,
-    lintegral_eq_cayleyChart, besselInvariantMeasure₀, volU,
+    lintegral_eq_cayleyChart, frameFixingUnipotentMeasure, volU,
     lintegral_map, ← lintegral_const_mul, ← mul_assoc, ← ofReal_mul, ← ofReal_mul', openCellConst]
   rw [lintegral_lintegral_swap]; gcongr; simp [field]; repeat fun_prop
 
-/-- Let w, φ ≥ 0 be measurable on G₁, w left `besselS`-invariant, ∫_{𝖴⁰} φ(uy)du ≤ K for all y,
+/-- Let w, φ ≥ 0 be measurable on G₁, w left `equivarianceGroup`-invariant, ∫_{𝖴⁰} φ(uy)du ≤ K for all y,
 and the frame matrix of s ∈ 𝖴 have entries ≤ R (R ≥ 1) whenever φ(y), φ(sy) ≠ 0. Then ∫φw ≤
 K(2R)^{2(ϱ+1)²}∫_{𝖴∖G₁}w. -/
 lemma lintegral_mul_le_of_frameMatrix_le {𝔰 : Shape} {w φ : 𝔰.G₁ → _} {K R} (hw : Measurable w)
-  (hφ : Measurable φ) (hwU : besselS.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.besselInvariantMeasure₀ ≤
-  K) (hR : ∀ y, φ y ≠ 0 → ∀ s ∈ besselU, φ (s * y) ≠ 0 → ∀ a b, ‖frameMatrix s a b‖ ≤ R) (h1 : 1 ≤
-  R) : ∫⁻ y, φ y * w y ≤ K * .ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y, w y ∂besselQuotMeasure := by
-  grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.besselInvariantMeasure), ← lintegral_const_mul]; gcongr with y
+  (hφ : Measurable φ) (hwU : equivarianceGroup.FixesLeft w) (h : ∀ y, ∫⁻ u, φ (u * y) ∂𝔰.frameFixingUnipotentMeasure ≤
+  K) (hR : ∀ y, φ y ≠ 0 → ∀ s ∈ levelUnipotent, φ (s * y) ≠ 0 → ∀ a b, ‖frameMatrix s a b‖ ≤ R) (h1 : 1 ≤
+  R) : ∫⁻ y, φ y * w y ≤ K * .ofReal ((2 * R) ^ (2 * 𝔰.n ^ 2)) * ∫⁻ y, w y ∂levelUnipotentQuotMeasure := by
+  grw [← lintegral_orbitMeasure_lintegral (ν := 𝔰.levelUnipotentMeasure), ← lintegral_const_mul]; gcongr with y
   simp [Subgroup.smul_def, hwU]
-  by_cases! e : ∀ u : besselU, φ (u.1 * y) = 0; simp [e]
-  rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.besselInvariantMeasure,
+  by_cases! e : ∀ u : levelUnipotent, φ (u.1 * y) = 0; simp [e]
+  rw [lintegral_mul_const, ← lintegral_mul_right_eq_self _ e.choose, Shape.levelUnipotentMeasure,
     lintegral_map, lintegral_prod, ← setLIntegral_eq_of_support_subset
     (s := .pi ⊤ fun _ ↦ Metric.closedBall 0 R) fun x c p _ ↦ (not_forall.1
     (c ∘ lintegral_eq_zero_of_ae_eq_zero ∘ .of_forall)).elim fun u _ ↦ ?_]
   simp [mul_assoc]; grw [h, setLIntegral_const, mul_assoc]; gcongr; simp (disch := finiteness)
     [volume_pi, pow_mul, ← toReal_le_toReal]
   grw [Real.pi_le_four, Fintype.card_subtype_le]; simp [sq]; grind; bound
-  simpa [frameMatrix_mul, liftUnitri_mem_besselU, mem_besselU0_iff.1, unitriMatrix, p.2] using
-    hR _ e.choose_spec _ (mul_mem u.2.1 (liftUnitri_mem_besselU x)) (by simp_all [mul_assoc]) p.1.1
+  simpa [frameMatrix_mul, liftUnitri_mem_levelUnipotent, mem_frameFixingUnipotent_iff.1, unitriMatrix, p.2] using
+    hR _ e.choose_spec _ (mul_mem u.2.1 (liftUnitri_mem_levelUnipotent x)) (by
+                                                                        simp_all [mul_assoc]) p.1.1
     p.1.2; repeat fun_prop
 
 open Complex ComplexOrder Fintype Matrix Metric Real Set Norms.L2Operator
@@ -65,7 +66,7 @@ lemma lintegral_pairingMatrixSection_integral_le {𝔰 : Shape} {I} [Fintype I] 
   ≤ pairingMatrixDiscReal y ∧ IsBoundedInCell y P) {φ : _ → ℂ} (hφ : Measurable φ) (hi : Integrable φ) (hφ' :
   ∀ y, φ y ≠ 0 → ‖y.1.1‖ ≤ P ^ 20) : ∫⁻ ω in {ω | ‖ω.2.1.1.1‖ ≤ P ^ 20}, ‖∫ y, φ y • F (pairingMatrixSection
   Z * (ω.2.1 * embedH ω.1)⁻¹ * y)‖ₑ ^ 2 ∂ENNReal.ofReal (𝔰.openCellConst * c ^ (𝔰.k - 1)) •
-  volume.prod 𝔰.besselInvariantMeasure₀ ≤ .ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
+  volume.prod 𝔰.frameFixingUnipotentMeasure ≤ .ofReal (P ^ (2000 * 𝔰.n ^ 2)) * D * ∫⁻ y, ‖φ y‖ₑ ^ 2 := by
   simp [mul_comm] at hP; have ⟨h1, h8, _⟩ : 1 ≤ P ∧ 8 ≤ P ∧ |P| = P := by grind
   let e :=
     (basisOneI.smulTower (A := 𝔰.FrameMat) (stdBasis ..)).equivFun.symm.toContinuousLinearEquiv
@@ -124,11 +125,12 @@ lemma lintegral_pairingMatrixSection_integral_le {𝔰 : Shape} {I} [Fintype I] 
       .trans_eq (.trans (setLIntegral_mono' (by simp) fun x h ↦ by grw [bg (hx h),
       lintegral_prod_le] <;> simp [𝔰.openCellConst_pos.le, indicator, mem_sup_left, mem_sup_right,
       realFramePairingMatrix_pairingMatrixSection, realFramePairingMatrix_mul_invariant, lintegral_mul_const', hx h, T,
-      ← mul_assoc (pairingMatrixSection _), *, (hW _).enorm_integral_besselS_mul, fun u : besselU0 ↦
+      ← mul_assoc (pairingMatrixSection _), *, (hW _).enorm_integral_equivarianceGroup_mul, fun u : frameFixingUnipotent ↦
       mem_inf.1 u.2]) (lintegral_mono_set (by tauto)))
       (he.setLIntegral_comp_preimage isOpen_openCell.measurableSet (by fun_prop)))
       ((lintegral_mul_le_of_frameMatrix_le (w := (‖∫ y, T i · y‖ₑ ^ 2)) (by fun_prop) m
-      (by simp +contextual [T, (hW _).enorm_integral_besselS_mul]) (by grw [indicator_le_self ..,
+      (by simp +contextual [T, (hW _).enorm_integral_equivarianceGroup_mul]) (by
+                                                                       grw [indicator_le_self ..,
       v ·]) (by simp_intro y i s j k ..; simpa [realFramePairingMatrix_eq_frameMatrix_mul y j,
       (o k.1).1] using (norm_apply_le_l2_opNorm ..).trans (norm_mul_le_of_le (bn i.1) (bi k.1))) (by
       bound)).trans (by grw [hs .., i.length_map, hi, enorm_le_iff_norm_le.2 (hψ ..)] <;> simp [*]))

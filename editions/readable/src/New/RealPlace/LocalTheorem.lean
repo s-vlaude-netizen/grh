@@ -38,12 +38,12 @@ def Level.headDensity (_ : Level ι T m) :=
 /-- W is a Bessel function of frequency η: bounded, measurable, with W(ux) = ψ(η σ(u))W(x) for u
 in 𝖴, σ the superdiagonal sum of the frame block. -/
 structure Place.IsBessel (η : Aˣ) : Prop extends IsBoundedMeasurable W where
-  law : ∀ u ∈ T.besselU, ∀ x, W (u * x) = ψ (η * simpleRootSum u) • W x
+  law : ∀ u ∈ T.levelUnipotent, ∀ x, W (u * x) = ψ (η * simpleRootSum u) • W x
 
 /-- W is a cut Bessel function for the level: Bessel of frequency 1/g, and zero at x unless ux
 lies in the box for some u in 𝖴. -/
 structure Level.IsCut : Prop extends P.IsBessel W F.g⁻¹ where
-  exists_mul_mem_box : ∀ {x}, W x ≠ 0 → ∃ u ∈ T.besselU, u * x ∈ F.boxSet
+  exists_mul_mem_box : ∀ {x}, W x ≠ 0 → ∃ u ∈ T.levelUnipotent, u * x ∈ F.boxSet
 
 /-- The number 𝖭(W, W') = ∬ |⟨W(x), W'(y)⟩|², both variables integrated against θ_{ϱ+1} ∗ ⋯ ∗
 θ₀. -/
@@ -93,7 +93,7 @@ lemma framePairingMatrix_diag_mul {b : Fin 𝔰.n} (h : x ∈ unitriGroup (b + 1
     T.framePairingMatrix (x * y).1.1 b b = T.framePairingMatrix y b b ∧ T.framePairingMatrix (y * x).1.1 b b =
   T.framePairingMatrix y b b := have e := orbitPoint_eq_iff.1 ((mem_unitriGroup_succ_iff h.2).1
     h.1); by simpa [↓mulVec_mulVec] using! (And.intro (e ▸ U.form_mulVec_mulVec x _
-    (y.1.1 *ᵥ Pi.single _ 1) :) congr((T.splitPairingMatrix *ᵥ y *ᵥ $e) (𝔰.besselFrame b)))
+    (y.1.1 *ᵥ Pi.single _ 1) :) congr((T.splitPairingMatrix *ᵥ y *ᵥ $e) (𝔰.frameIndices b)))
 
 /-- Let k satisfy `Level.IsPairingKernel`, x be a position. If every σ in H_l with k(σg, σgx) ≠ 0
 has vol 𝔤_a(σg, σgx) ≤ ε for some l < a ≤ ϱ, then (∫|k_{l+1}(σg, σgx)| dθ_l)² ≤ ε^s
@@ -159,7 +159,7 @@ lemma Gauge.lintegral_selfNorm_le [F.groupMeasure.IsHaarMeasure] {k d c} (hK :
   any_goals fun_prop
   simp +contextual only [Φ, ← V (ascConv_heisenbergMeasure_dirac_comm _ _), top_mul z]; split
   grw [Γ.parseval_heisenbergMeasure_of_box ⟨l, ‹_›⟩ F.g⁻¹ F.g 0 1 (hK.mono (by lia)) g y
-    (fun s c ↦ by simp [hK.3 _ (floorGroup_anti ‹_› c.1), simpleRootSum_eq_zero_of_mem_besselH])
+    (fun s c ↦ by simp [hK.3 _ (floorGroup_anti ‹_› c.1), simpleRootSum_eq_zero_of_mem_frameStabilizer])
     (fun n a H ↦ ⟨And.intro a (by simp at H; simpa using And.imp (exists_ne_zero_of_ae
     ae_ascConv_mem_unipotentBelow) hK.isNear_of_upperPairing_ne_zero H), by simp⟩) (by
     rintro _ ⟨u, ⟨_, h₁, e₀⟩, _, o, k⟩
@@ -189,7 +189,7 @@ lemma Gauge.isCompact_hasMatSize : IsCompact {y : T.G | Γ.HasMatSize j y.1.1} :
 include hk
 
 lemma Level.IsCut.isNear_of_ne_zero (h : W x ≠ 0) : F.IsNear j x := (hk.2 h).imp fun _ ↦
-  .imp_left mem_unitriGroup_of_mem_besselU
+  .imp_left mem_unitriGroup_of_mem_levelUnipotent
 
 /-- For a cut Bessel function W and a weight ω of modulus at most 1, at every x the quantity
 𝖥_j(x; ω) (`Level.formModulus`) is at most the majorant 𝓘_j⁺(x) (`Level.formMajorant`) taken with W'
@@ -210,16 +210,16 @@ lemma Gauge.hasMatSize_of_ne_zero {y} (hp : Γ.IsHead 𝔰.ϱ p) (t : x ∈ GT �
   W ((swapElem 𝔰.ϱ p * x)⁻¹ * y) ≠ 0) : Γ.HasMatSize (60 * 𝔰.n ^ 2) y.1.1 :=
   (hk.2 h).elim fun u ⟨hu, v⟩ ↦ (Size.hasMatSize_of_isHead Γ.hasMatSize_box .refl
   (IsNear.of_floorGroup_mul (by simpa using hk.isNear_of_ne_zero n) (inv_mem t))
-  ⟨mem_unitriGroup_of_mem_besselU hu, v⟩ hp ((unipotentBelow_eq_besselU .refl).ge hu)).1
+  ⟨mem_unitriGroup_of_mem_levelUnipotent hu, v⟩ hp ((unipotentBelow_eq_levelUnipotent .refl).ge hu)).1
 
 /-- For a Haar measure μ, a continuous cut Bessel function W, heads p, q of length ϱ and x in
 H_ϱ, ⟨J_W(w_p x), J_W(w_q x)⟩ is the μ×μ-integral of ⟨Wy, Wy'⟩ times the conjugate of
 ⟨W((w_p x)⁻¹y), W((w_q x)⁻¹y')⟩. -/
-lemma Gauge.inner_besselCorrelation {μ} [IsHaarMeasure μ] (hW : Continuous W) (hp : Γ.IsHead 𝔰.ϱ p)
-  (hq : Γ.IsHead 𝔰.ϱ q) (t : x ∈ GT 𝔰.ϱ) : ⟪besselCorrelation μ W (swapElem 𝔰.ϱ p * x),
-  besselCorrelation μ W (swapElem 𝔰.ϱ q * x)⟫_ℂ = ∫ z, ⟪W z.1, W z.2⟫_ℂ * conj ⟪W
+lemma Gauge.inner_equivariantCorrelation {μ} [IsHaarMeasure μ] (hW : Continuous W) (hp : Γ.IsHead 𝔰.ϱ p)
+  (hq : Γ.IsHead 𝔰.ϱ q) (t : x ∈ GT 𝔰.ϱ) : ⟪equivariantCorrelation μ W (swapElem 𝔰.ϱ p * x),
+  equivariantCorrelation μ W (swapElem 𝔰.ϱ q * x)⟫_ℂ = ∫ z, ⟪W z.1, W z.2⟫_ℂ * conj ⟪W
   ((swapElem 𝔰.ϱ p * x)⁻¹ * z.1), W ((swapElem 𝔰.ϱ q * x)⁻¹ * z.2)⟫_ℂ ∂μ.prod μ := by
-  simp_rw [PiLp.inner_apply, besselCorrelation, inner_apply', ← integral_conj, ← integral_prod_mul]
+  simp_rw [PiLp.inner_apply, equivariantCorrelation, inner_apply', ← integral_conj, ← integral_prod_mul]
   rw [← integral_finsetSum _ fun i _ ↦ HasCompactSupport.integrable
     (.intro (Γ.isCompact_hasMatSize.prod Γ.isCompact_hasMatSize) fun y ↦ not_imp_comm.1 fun z ↦ by
     use Γ.hasMatSize_of_ne_zero hk hp t ?_ ?_,
@@ -241,12 +241,12 @@ lemma Gauge.isPairingKernel_translatePairing (hk' : P.IsBessel W' F.g⁻¹) j p 
     ((ae_descConv_mem ae_floorMeasure_mem).mono fun _ a ↦ by simp [by_contra (n <|
     hk.isNear_of_ne_zero · |>.of_floorGroup_mul a)])⟩
   dsimp
-  rw [(congrArg W (by simp)).trans (hk.law _ (unipotentBelow_le_besselU (conj_mem_unipotentBelow c
+  rw [(congrArg W (by simp)).trans (hk.law _ (unipotentBelow_le_levelUnipotent (conj_mem_unipotentBelow c
     (by grind : u ∈ _))) (σ * g)), (congrArg W' (by simp [swapRatio])).trans (hk'.law ((swapRatio j
-    q p)⁻¹ * (σ * v * σ⁻¹) * _) (conj_mem_unitriangular (by simp) (unipotentBelow_le_besselU
+    q p)⁻¹ * (σ * v * σ⁻¹) * _) (conj_mem_unitriangular (by simp) (unipotentBelow_le_levelUnipotent
     (conj_mem_unipotentBelow c (by grind)))) (swapRatio j p q * (σ * y)))]
   simp [mul_sub, ψ.map_sub_eq_div, ← inv_eq_conj, simpleRootSum,
-    ← superdiag_conj_eq _ c, *, -besselFrame_castSucc, -mul_assoc]
+    ← superdiag_conj_eq _ c, *, -frameIndices_castSucc, -mul_assoc]
   ring
   finiteness [Γ.one_le_c_and_ne_top.2]
 
@@ -437,7 +437,7 @@ lemma Gauge.formModulus_sq_le_of_heads {i} (hi : j = i + 1) (h : ξ =
     lintegral_mconv_symm, lintegral_mono fun g ↦ by grw [Γ.parseval_heisenbergMeasure_of_box ⟨i,
     hj⟩ (-ξ * p i) (p i)⁻¹ 1 (r g) k' g (g * x) (fun s c ↦ by
     simp_rw [simpleRootSum, ← sum_sub_distrib, mul_sum]; congr with b
-    simp [-besselFrame_castSucc]; grind [floorUnipotent_superdiag_eq_zero b c, Units.mul_inv])
+    simp [-frameIndices_castSucc]; grind [floorUnipotent_superdiag_eq_zero b c, Units.mul_inv])
     (fun n a e ↦ ⟨by
     simp [invWeight, u] at e; have N {w} :=
       inv_mul_cancel_left w (n * g) ▸ k'.isNear_of_upperPairing_ne_zero e.2.2

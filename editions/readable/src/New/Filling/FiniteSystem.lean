@@ -34,7 +34,7 @@ lemma Filling.exists_step_function {A n : Type} [SemilocalField A] [StarRing A] 
 
 namespace Filling.IsFillingLevel
 
-variable {E 𝔰} [Field E] [CMType E] [WeilData E] {S : Filling E 𝔰} [ok : S.IsAdmissible] {T :
+variable {E 𝔰} [Field E] [CMType E] [OscillatorData E] {S : Filling E 𝔰} [ok : S.IsAdmissible] {T :
   Finset _} [T.StarStable] [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] (hT :
   S.latBasis ∈ intGL _ (integralOff T) ∧ (↑S.N)⁻¹ ∈ ratIntegralOff T) [P :
   IntegralPlace (LocProd T)] {F} (hF : S.IsFillingLevel T F) {π : Side} {Z : F.IntermediateGroup}
@@ -47,11 +47,11 @@ N²)^(|κ|−1)·∫_{h(z,e)∈t+L} f. -/
 lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ v t‖ ^ 2) {c :
   _ → ℝ≥0} : let x (z : S.Classes × _) := z.1.out⁻¹.1.1 *ᵥ (↑) ∘ z.2
   (∀ z ∈ s, (S.N * star z.2 ⬝ᵥ z.2 = t * star t - S.N ^ 2 ∧ ∀ i, x z i ∈ integralOff T) ∧ ∀ᶠ e in 𝓝
-    (evalPlaces T ∘ tailVector S.piBar t (x z)), ∀ k ∈ besselH ⊓ F.congGroup, ∀ y, k *ᵥ y = e →
+    (evalPlaces T ∘ tailVector S.piBar t (x z)), ∀ k ∈ frameStabilizer ⊓ F.congGroup, ∀ y, k *ᵥ y = e →
     ↑(c z) ≤ f y) → ∀ᶠ L in (𝓝 0).smallSets, IsClopen L → (∑ z ∈ s, ↑(c z)) * volume L ≤ .ofReal
     ((1 + S.b⁻¹ ^ 6) * Fintype.card S.Classes * S.siegelConst * (∏ v,
     (‖Φ v t‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)) * ∫⁻ e,
-    {e | ((S.latMiddle _).splitPairingMatrix *ᵥ e) (𝔰.besselFrame 𝔰.top) - ratToPlaces T t ∈ L}.indicator f e
+    {e | ((S.latMiddle _).splitPairingMatrix *ᵥ e) (𝔰.frameIndices 𝔰.top) - ratToPlaces T t ∈ L}.indicator f e
     ∂F.floorQuadric 𝔰.top := fun hs ↦ if y0 : ∑ z ∈ s, (c z : ℝ≥0∞) = 0 then by simp [y0] else by
   obtain ⟨N0, ⟨_, d⟩⟩ := S.N_prime.pos, S.ϱ_le_k.dest
   set β := (t * star t - S.N ^ 2) / S.N
@@ -75,8 +75,8 @@ lemma siegel_sum_le_lintegral_quadric {f s} {t : E} (ht : ∀ v, S.N ^ 2 < ‖Φ
     mem_Ô_iff T, show k.1 ∈ intGL _ _ from S.hasFiniteType_columnLevel.1 l])) (.trans
     (congrArg Ψ (by rw [tailVector_evalPlaces,
     tailVector_evalPlaces]; ext1; erw [← RingHom.map_mulVec]; simp [tailVector, inclHFin,
-    toLatBasis, ← mulVec_mulVec, mulVec_mulVec _ (besselLatticeBasis ..).1, toBesselH,
-    fromBlocks_mulVec])) (hk (S.toPlaces T _) ⟨(inclHFin_mem_besselH k).map_mem_unitriangularOn _,
+    toLatBasis, ← mulVec_mulVec, mulVec_mulVec _ (besselLatticeBasis ..).1, toFrameStabilizer,
+    fromBlocks_mulVec])) (hk (S.toPlaces T _) ⟨(inclHFin_mem_frameStabilizer k).map_mem_unitriangularOn _,
     (hF.mem_principalLevel_iff.1 (ok.columnLevel_eq.le l)).2⟩ _)) rfl) cs sβ p
   generalize eC : ofReal (_ * _) = C at key
   let r := ENNReal.ofReal ((1 + S.b⁻¹ ^ 6) / (1 + 2⁻¹ ^ 𝔰.n))
@@ -162,7 +162,7 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   let y i := r ^ 2 * ‖∑ p,
     S.cosetAmplitude T (c i) (S.reduction (n i)) (c' i) (swapElem 𝔰.ϱ (a p) * γ i)‖ ^ 2
   let G := (∏ v, (‖Φ v t.1‖ ^ 2 - S.N ^ 2)) ^ (𝔰.k - 1)
-  (∀ i, R = .gram ℂ fun p ↦ ρ p • besselCorrelation volume (.toLp 2 <| S.besselFn ·) (S.ratToInf
+  (∀ i, R = .gram ℂ fun p ↦ ρ p • equivariantCorrelation volume (.toLp 2 <| S.equivariantFn ·) (S.ratToInf
     (swapElem 𝔰.ϱ (a p) * γ i))) → (∀ p, ρ p * (F.headDensity 𝔰.ϱ (ω p) 1).toReal = r * √G) →
     (∀ i p, S.IsIntegralOff T (S.termPosition (c i) (c' i) (swapElem 𝔰.ϱ (a p) * γ i))) → ∀ᶠ L in
     (𝓝 0).smallSets, IsOpen L ∧ IsCompact L ∧ 0 ∈ L → ∑ i, y i ≤ (1 + S.b⁻¹ ^ 6) * S.packetConst *
@@ -177,9 +177,9 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
       (Z.exists_coset h).elim (by simp +contextual), measure_iUnion_fintype_le,
       ← mul_one (F.groupMeasure _), one_le_pow₀ hF.g_pow_mul_unipotentMass.ge,
       ← mul_one (_ * _ ^ 2), hF.box_eq.2.2.1.ge, hF.box_eq.2.1, ← hF.card_reducedImage_mul (B :=
-      besselH ..) (F.measureH_spec.1.mono fun z a ↦ (exists_toPlaces_eq z).imp
+      frameStabilizer ..) (F.measureH_spec.1.mono fun z a ↦ (exists_toPlaces_eq z).imp
       (by clear * - a; grind)) fun _ h ↦ F.measureH_spec.2.1 _ (h.map_mem_unitriangularOn _)]
-    simp [-Nat.cast_mul, ↓card_reducedImage_besselS]; push_cast; ring_nf; rfl)⟩
+    simp [-Nat.cast_mul, ↓card_reducedImage_equivarianceGroup]; push_cast; ring_nf; rfl)⟩
   have : 0 < G := by simp [G, *, prod_pos]
   let g i := (c i, fun j ↦ (γ i).1.1 (𝔰.indexX₀ j) 𝔰.z)
   refine (hF.siegel_sum_le_lintegral_quadric hT ht (s := univ.image g) (c := fun z ↦
@@ -215,12 +215,13 @@ lemma sum_blocks_le_topKernel {T₀ : Finset _} {j} [Fintype j] {c c' : j → _}
   have x := unitriGroup_inf_floorGroup_last.le (inv_mul_mem_of_orbitPoint_eq (hu i) (hu k)
     (by simpa [funext_iff, Unique.forall_iff, orbitPoint, floorGroup_apply (hu
     _), e, framePairingMatrix, splitPairingMatrix, mul_apply, middlePairingMatrix] using (hs k ▸ hs i :)))
-  obtain ⟨z, ⟨m⟩⟩ := eq_and_mem_classUnip_of_besselS (mem_unitriGroup_of_mem_floorGroup x)
+  obtain ⟨z, ⟨m⟩⟩ := eq_and_mem_classUnip_of_equivarianceGroup (mem_unitriGroup_of_mem_floorGroup x)
     (by simpa [termPosition, q, mul_assoc] using
     (hF.mem_principalLevel_iff (x := _⁻¹ * _).2 ⟨mul_mem (inv_mem (ho i)) (ho k), by simpa⟩))
   simpa using h congr(($q, $z, $((hF.reduction_eq_iff ..).2
     (by simpa using div_mem ((hA i b _).2 rfl) ((hA k b _).2 f))), $(inv_mul_eq_one.1
-    (eq_one_of_mem_floorGroup_inf ⟨x, (unipotentBelow_eq_besselU le_rfl).ge m⟩ (by simp)))))
+    (eq_one_of_mem_floorGroup_inf ⟨x, (unipotentBelow_eq_levelUnipotent le_rfl).ge m⟩ (by
+                                                                                   simp)))))
 
 end Filling.IsFillingLevel
 
@@ -232,15 +233,15 @@ open ComplexOrder Level
 (1 + b⁻⁶)/b^(6|κ||Sg|).
 
 Phase sums are sharply dominated by local Bessel kernels. -/
-lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMType E] [WeilData E] {S :
+lemma Filling.IsFillingLevel.exists_finite_sieveSystem {E 𝔰} [Field E] [CMType E] [OscillatorData E] {S :
   Filling E 𝔰} [S.IsAdmissible] {T : Finset _} [T.StarStable] {P : IntegralPlace (LocProd T)} {F}
   (hF : S.IsFillingLevel T F) Sg d [Fact (↑S.gIdele⁻¹ ∈ integralOff T)] : ∃ Z, (∀
   k, S.reduction k ∈ S.fixingSet Sg d → S.toPlaces T k ∈ Z.1) ∧ ∀ L : OpenAddSubgroup (LocProd T),
   IsCompact L.carrier → SieveSystem unitOrOne (ratToPlaces T S.g⁻¹ * ·⁻¹.1) 𝔰.ϱ (fun j p q ↦ (if j ≤
-  𝔰.ϱ then F.floorForm j p q Z.besselVector 1 else F.topKernel L Z p q / volume.real L.carrier) /
+  𝔰.ϱ then F.floorForm j p q Z.equivariantVector 1 else F.topKernel L Z p q / volume.real L.carrier) /
   Z.massRatio.toReal) (S.charOnPlaces T) ((1 + S.b⁻¹ ^ 6) / (S.b ^ (6 * 𝔰.k)) ^ #Sg) (finHeadWeight
   (𝔰.n ^ 6)) (S.frequencyGain T) := (hF.exists_intermediateGroup_lines Sg d).imp fun Z ⟨hm, hk⟩ ↦ by
-  obtain ⟨n, _, _, Γ, C⟩ := S.pow_chain, S.k_le_f, S.one_le_b, hF.gauge, isCut_besselVector Z
+  obtain ⟨n, _, _, Γ, C⟩ := S.pow_chain, S.k_le_f, S.one_le_b, hF.gauge, isCut_equivariantVector Z
   have N {x : ℂ} {D} d h : ‖x / Z.massRatio.toReal‖ ≤ _ :=
     (toReal_mono d (@ENNReal.div_le_of_le_mul' ‖x‖ₑ Z.massRatio D h)).trans' (by simp)
   have Er {j p q ξ ω} hj (k : IsUnit ξ) H : ‖F.floorForm j p q _ ω / _‖ ≤ S.frequencyGain T ξ * _ :=

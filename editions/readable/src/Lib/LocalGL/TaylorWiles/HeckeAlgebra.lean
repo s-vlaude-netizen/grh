@@ -27,7 +27,7 @@ w ∤ ℓ, and, if w splits, each isotypic form of level L is spherical at w wit
 eigenvalues of its system. -/
 lemma eventually_isOffLevel : ∀ᶠ w in .cofinite, D.IsOffLevel L w := by
   simpa [IsOffLevel, Set.toFinite, FG.of_finite, fun x : Isotypic V κ ↦ fg_induction (motive :=
-    fun U _ ↦ U ≤ x.1 → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.heckeEigenvalues w))
+    fun U _ ↦ U ≤ x.1 → ∀ᶠ w in Filter.cofinite, U ≤ eigenformsAt V κ w (x.doubleCosetEigenvalues w))
     (by simp [Isotypic.mem_iff_eventually]) (by simp_all [-Filter.eventually_cofinite]),
     -Filter.eventually_cofinite] using eventually_notMem_star_notMem ..
 
@@ -48,8 +48,8 @@ lemma diagOp_apply x {f} (m : f ∈ x.1.1) : diagOp t f =
 intersection with every isotypic space of level L contains all of it. -/
 lemma formsOfLevel_le_of_eigensystem {N} (H : ∀ x : D.Eigensystem L, x.1.1 ⊓ D.formsOfLevel L ≤ N) :
   D.formsOfLevel L ≤ N := (le_span_isSphericalOff _ formsOfLevel_le_levelSpace fun w _ a b _ _ h ↦
-  ⟨D.map_mem_Y _ (fun _ ↦ by ext; simp_all [heckeSplit_comm_of_trivialOn]) h.1, fun k ↦ by
-  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.2), ← heckeSplit_comm_of_atPlace_mem,
+  ⟨D.map_mem_Y _ (fun _ ↦ by ext; simp_all [splitDoubleCosetOperator_comm_of_trivialOn]) h.1, fun k ↦ by
+  simp_all [mem_Kf_iff.1 (levelOf_le_Kf k.2), ← splitDoubleCosetOperator_comm_of_atPlace_mem,
     levelSpace_le_sphericalAt a b (formsOfLevel_le_levelSpace h)]⟩).trans (span_le.2 fun _ ⟨a, _,
   h⟩ ↦ (exists_isotypic_of_isSphericalOff h).elim (H ⟨·, _, by tauto⟩ ⟨·.1, a⟩))
 
@@ -67,7 +67,7 @@ def systemAction : (D.Eigensystem L → PadicAlgCl ℓ) →ₐ[EllAdicIntegers] 
 def doubleCosetAlgebra L := (D.integralEnd (J := J) L).comap systemAction
 /-- The O-algebra homomorphism sending t in the Hecke algebra to the lattice-preserving operator
 that multiplies forms of the system x by ι⁻¹(t(x)). -/
-def heckeAction : D.doubleCosetAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
+def doubleCosetAlgebraAction : D.doubleCosetAlgebra L →ₐ[EllAdicIntegers] D.integralEnd L :=
   (systemAction.comp (doubleCosetAlgebra L).val).codRestrict _ (·.2)
 
 /-- The Hecke algebra is closed in the space of Q̄_ℓ-valued functions on systems. -/

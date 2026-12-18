@@ -14,10 +14,10 @@ variable {C} [Category C] (k) [CommRing k] (d : outParam ℕ)
 
 /-- A test for Hodge cohomology over k: a commutative k-algebra A and a finite index set ι,
 standing for the pair (A, M) with M = A^ι. -/
-structure HodgeTest where (baseAlg : CommAlg k) (Index) [fintypeIndex : Fintype
+structure FreeModulePair where (baseAlg : CommAlg k) (Index) [fintypeIndex : Fintype
                             Index] [linearOrderIndex : LinearOrder Index]
 
-attribute [instance] HodgeTest.fintypeIndex HodgeTest.linearOrderIndex
+attribute [instance] FreeModulePair.fintypeIndex FreeModulePair.linearOrderIndex
 
 /-- Affine d-space: the functor A ↦ A^d on k-algebras. -/
 def affineSpace : CommAlg k ⥤ Type 1 := .mk (ULift <| Fin d → ·) fun f ↦ ↾(⟨f ∘ ·.1⟩)

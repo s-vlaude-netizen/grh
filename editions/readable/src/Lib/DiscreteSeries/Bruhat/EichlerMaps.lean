@@ -31,9 +31,9 @@ lemma exists_unitary_eq_eichlerMap : Jᴴ = J → star x ⬝ᵥ J *ᵥ x = 0 →
   eichlerMap J x u ς := by intros; use! eichlerMap J x u ς, eichlerMap J x (-u) (star ς) <;>
   simp [U, ← mulVec_mulVec, ← dotProduct_mulVec] <;> grind [star_form]
 
-lemma Filling.leadingMinor_framePairingMatrix_besselU_mul {u u'} (hu : u ∈ besselU) (hu' : u' ∈ besselU) l :
+lemma Filling.leadingMinor_framePairingMatrix_levelUnipotent_mul {u u'} (hu : u ∈ levelUnipotent) (hu' : u' ∈ levelUnipotent) l :
     leadingMinor (T.framePairingMatrix (u⁻¹ * γ * u').1) l = leadingMinor (T.framePairingMatrix γ) l := by
-  have {u} (h : u ∈ T.besselU) Z : leadingMinor (Z * frameMatrix u) l =
+  have {u} (h : u ∈ T.levelUnipotent) Z : leadingMinor (Z * frameMatrix u) l =
     star (leadingMinor Zᴴ l) := by
     have := frameMatrix_unitriangular h
     refine (det_eq_of_eq_mul_det_one _ (det_eq_one_of_unitriangular (lev := id) ?_) (ext fun _ _ ↦

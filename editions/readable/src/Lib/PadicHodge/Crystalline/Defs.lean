@@ -57,11 +57,11 @@ def crysCocycles : Submodule R (Γ → T) :=
 
 /-- (s, m) is a Weil pair: s in G_p acts on the residue field of the integers of Q̄_p as x ↦
 x^(1/p^m); m = 0 means inertia. -/
-def IsWeilPair (s : Gp p) m := IsFrob (intQpBar p) (p ^ m) s⁻¹
+def IsFrobeniusPowerPair (s : Gp p) m := IsFrob (intQpBar p) (p ^ m) s⁻¹
 
 /-- For s in G_p, (s, 0) is a Weil pair if and only if s lies in the inertia group of the
 valuation ring of Q̄_p. -/
-lemma isWeilPair_zero_iff {s} : IsWeilPair s 0 ↔ s ∈ inertiaGroup _ (intQpBar p) :=
+lemma isFrobeniusPowerPair_zero_iff {s} : IsFrobeniusPowerPair s 0 ↔ s ∈ inertiaGroup _ (intQpBar p) :=
   (inertiaGroup ..).inv_mem_iff
 
 /-- The p-adic cyclotomic character of Γ: the cyclotomic character of G_p composed with j. -/
@@ -82,19 +82,19 @@ abbrev IsPotCrys := IsAdmissible ρ (nearOne Γ)
 
 /-- The element y of C_p⊗T (tensor product over Z_p) has Hodge–Tate weight u: (j(g)⊗ρ(g))y =
 χ(j(g))^(−u)·y for all g in Γ, with χ the p-adic cyclotomic character. -/
-def HasHodgeTateWeight y := ∀ g, tensorAction ℂ_[p] (toGp g) (ρ g) y =
+def HasCyclotomicWeight y := ∀ g, tensorAction ℂ_[p] (toGp g) (ρ g) y =
   (cyclotomicGp (toGp g) ^ (-u)).1 • y
 
 /-- For γ from R to C_p and integer u, the Q̄_p-space of γ-semilinear f: T→C_p with, for each x,
 f(gx) = χ(g)^(−u)·g f(x) for g near 1. -/
-def hodgeTateMaps : Submodule (PadicAlgCl p) (T →ₛₗ[toRingHom γ] ℂ_[p]) :=
+def cyclotomicWeightMaps : Submodule (PadicAlgCl p) (T →ₛₗ[toRingHom γ] ℂ_[p]) :=
   ⟨⟨⟨{f | ∀ x, ∀ᶠ g in _, f (ρ g x) = (χ g ^ (-u)).1 • toGp g • f x}, fun h k x ↦
   (h x).mp ((k x).mp (by simp_all))⟩, by simp⟩, fun c _ h x ↦ (h x).mp
   ((eventually_nearOne_apply_eq Γ c).mp (by simp_all [Algebra.smul_def c, ← PadicComplex.coe_eq]))⟩
 
 /-- The multiplicity of the Hodge–Tate jump u at γ: the dimension over Q̄_p (zero if infinite)
-of the space `hodgeTateMaps`. -/
-def jump := finrank (PadicAlgCl p) (hodgeTateMaps ρ γ u)
+of the space `cyclotomicWeightMaps`. -/
+def jump := finrank (PadicAlgCl p) (cyclotomicWeightMaps ρ γ u)
 
 /-- The property of a multiset J of integers that for every integer u the multiplicity of the
 jump u of T at γ equals its count in J. -/

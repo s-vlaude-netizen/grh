@@ -6,7 +6,7 @@ import New.Seesaw.EqualLinesOrbit
 
 This file: Support of unfolded periods: lattice lines move at most one step per lift. -/
 
-open Matrix Gf WithZero Space Kronecker Valued Fintype WeilData MatMul Algebra
+open Matrix Gf WithZero Space Kronecker Valued Fintype OscillatorData MatMul Algebra
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X]
   {s s' N ε ε'} {V : Space E ι ε} {V' : Space E ι' ε'} {Y : Grading V N X s}
 attribute [local simp] gradedPairingMatrix ite_apply division_def v_inv smul_smul atPlace
@@ -53,8 +53,8 @@ attribute [-simp] coe_units_inv in
 /-- One step of `Grading.HasNearLines`: from Y, x, m, k to Y', x', m', k + 1, where s' + 1 = s and m
 = m' (s odd) or m' + 1 (s even). Assume (c) = (aā), b | conj(α/a)∏_Q w, ϱ_f(b·Ô-vectors) fixes
 f, `Grading.constTermAtT` of t ⊗ f is non-zero at (x, x'), and adapted bases at x' have ord_w β_i +
-ord_{w̄} β_{s'−1−i} ≥ 0. Here c is the constant of the grading Y and α = `WeilData.α`. -/
-lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m m' Q k x x' t} (hx :
+ord_{w̄} β_{s'−1−i} ≥ 0. Here c is the constant of the grading Y and α = `OscillatorData.α`. -/
+lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [OscillatorData E] {μ f a m m' Q k x x' t} (hx :
   Y.HasNearLines a Q m k x.2) (hm : m = m' + ite (Odd s) 0 1) (hs : s' + 1 = s) (ha : ∀ w, v ((Y.c :
   𝔸f E) w) = v ((a * star a.1) w)) (n : Y.constTermAtT Y' μ (integrated _ t f) x x' ≠ 0) b (hb :
   ∀ w, ideleLogVal (star (α / a)) w ≤ ideleLogVal b w + ite (w ∈ Q) 1 0) (hf : ∀ y ∈ stdLattice E _,
@@ -70,7 +70,7 @@ lemma Grading.HasNearLines.step {Y' : Grading V' N X' s'} [WeilData E] {μ f a m
   choose _ _ _ D _ P L using Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
   let g := (G.onHom (x, x')).2
   obtain ⟨l, hl, e⟩ := zeroTermFin_support D (b.1 • g) (star b⁻¹.1 • g) (n <| by
-    simp [L, pairWeil, omega_integrated]; rw [((zeroTermFin_spec D).2 ..).choose_spec, ·]
+    simp [L, pairOscillator, omega_integrated]; rw [((zeroTermFin_spec D).2 ..).choose_spec, ·]
     simp) (by simp [← U.inv_val_eq_conjTranspose]) (by simpa using congrArg (ω _ g) <| hf · ·)
   rw [show _ᴴ = (D.kᴴ * (V.hom V').J).map (algebraMap _ (𝔸f E)) * (V.hom V').xFin.1 by
     simp [← pairingMatrix_inv_of_pairingMatrix_eq pairingMatrix_xFin, Splitting.kAdelic, ← RingHom.coe_snd]

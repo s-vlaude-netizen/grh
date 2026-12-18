@@ -9,7 +9,7 @@ This file: Matched real data giving the exchange identity at the top of the towe
 
 open Matrix NumberField MeasureTheory Complex Space Filter ContDiff Norms.Elementwise Finset
   Function Splitting Measure MixedModel GeneralLinearGroup ENNReal IsHermInvolution U MatMul
-variable {E n a b m} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype a] [Fintype b]
+variable {E n a b m} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype a] [Fintype b]
   [Fintype m] {s r} {X : Space E m r} {W₁ : Space E n s} (D : X.Splitting W₁ b) [IsBaseAdapted D]
 
 /-- For an adapted splitting D, τ ≥ 0 smooth, compactly supported, not identically zero, and v
@@ -19,7 +19,7 @@ opposite splitting is v. -/
 lemma exists_rapid_with_realSlice {t'} (V' : Space E a t') (τ : _ → ℝ) (c :
   ContDiff ℝ ∞ τ) {v} (hv : IsRapidDatum v) (k : HasCompactSupport τ) (h : 0 ≤ τ) y (o : τ y ≠ 0) :
   ∃ κ Λ, IsRapidDatum Λ ∧ realSlice D.symm V' 0 Λ = v ∧ ∀ x,
-  (isAdapted_homSource D V').mixedModel.slice x Λ = (τ x • (κ : ℂ)) • realWeil 1 v := by
+  (isAdapted_homSource D V').mixedModel.slice x Λ = (τ x • (κ : ℂ)) • realOscillator 1 v := by
   peel 1 (ofReal_ne_zero.2 (c.continuous.integral_pos_of_hasCompactSupport_nonneg_nonzero
     (μ := realMeasure _) k h o).ne').isUnit.dvd
   refine (exists_section _ (c.smul_const _) k.smul_right contDiff_const hv).imp fun _ ↦
@@ -86,11 +86,11 @@ lemma exists_stdExchange_top {t t'} {W : Space E a t} (D₁ :
     (by simp [det_apply]; fun_prop))) hv ((kσ.image_auto
     (cuL.symm ∘ (x₀ᴴ * · ·))).closure_of_subset fun x h ↦ ⟨_, subset_closure (left_ne_zero_of_mul
     h), by simp [x₀]⟩) (fun _ ↦ mul_nonneg (rσ ⟨_, rfl⟩).1 (sq_nonneg _)) (cuL.symm 1) (by simp [*])
-  let τ y x := ((σ y * σ (w y x)) • ((∏ v, (w y x v).toRows₁ᴴ.det ^ (M v * 2)) * κ)) • realPairWeil
+  let τ y x := ((σ y * σ (w y x)) • ((∏ v, (w y x v).toRows₁ᴴ.det ^ (M v * 2)) * κ)) • realPairOscillator
     (j - M ·) 0 (1, k ∘ y) (realBoxProd (realSigns_comp_split homSigns_sum_target) v v₁)
   have ⟨Φ, R, l⟩ : ∃ Φ, IsRapidDatum Φ ∧ ∀ x,
     (isAdapted_homSource D (V'.sum W₁)).mixedModel.slice (cuL.symm x) Φ = τ (z ∘ x) x := by
-    simp [τ, realPairWeil, ← smul_assoc, -real_smul, zpow_sub₀, division_def, inv_eq_conj,
+    simp [τ, realPairOscillator, ← smul_assoc, -real_smul, zpow_sub₀, division_def, inv_eq_conj,
       reindex_equiv cuL]
     exact exists_section _ (by
       simp [w, ↓U.coe_inv IsHermInvolution.mul_self, congrFun hk, det_apply, -real_smul]

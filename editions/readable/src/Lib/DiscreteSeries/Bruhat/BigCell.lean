@@ -85,19 +85,20 @@ variable {A : _} {𝔰 : Shape} [CommRing A] (T : 𝔰.Form A)
 
 /-- The chain matrix C of T: the matrix for which tr(Cu) = σ(u) + conj σ(u⁻¹) on isometries u,
 where σ(u) = ∑ u_{j,j+1} on the frame. -/
-def besselCharMatrix := of fun y x ↦ ∑ a, (ite (.inl a = x) (ite (𝔰.besselFrame a.succ = y) 1 0) 0 +
-  ite (eStar a = y) (T.splitPairingMatrix (𝔰.besselFrame a.succ) x) 0)
+def chainMatrix := of fun y x ↦ ∑ a, (ite (.inl a = x) (ite (𝔰.frameIndices a.succ = y) 1 0) 0 +
+  ite (eStar a = y) (T.splitPairingMatrix (𝔰.frameIndices a.succ) x) 0)
 
 variable {T} [StarRing A] (u : T.G)
 
-lemma trace_besselCharMatrix_mul : (besselCharMatrix T * u.1.1).trace =
+lemma trace_chainMatrix_mul : (chainMatrix T * u.1.1).trace =
   simpleRootSum u + star (simpleRootSum u⁻¹) := by
   have := congrFun₂ (U.form_mul_inv_eq u⁻¹)
   simp_all [mul_apply, sum_mul, add_mul, simpleRootSum, @Finset.sum_comm (Fin _), -Sum.forall,
-    besselCharMatrix, trace]
+    chainMatrix, trace]
 
-lemma simpleRootSum_inv : u ∈ besselS → simpleRootSum u⁻¹ = -simpleRootSum u := by simp_all
-  [eq_neg_iff_add_eq_zero, ← simpleRootSum_mul, simpleRootSum_eq_zero_of_mem_besselH]
+lemma simpleRootSum_inv : u ∈ equivarianceGroup → simpleRootSum u⁻¹ = -simpleRootSum u := by
+                                                                                   simp_all
+  [eq_neg_iff_add_eq_zero, ← simpleRootSum_mul, simpleRootSum_eq_zero_of_mem_frameStabilizer]
 
 end Filling
 
@@ -111,7 +112,7 @@ attribute [local simp ↓] star_form mconv_dirac dirac_mconv lintegral_prod lint
 section
 
 variable [TraceOne A] {T : 𝔰.Form A} (a : Fin 𝔰.ϱ) {g s : T.G} [H : IsHermUnit T.splitPairingMatrix]
-  (p q : ({i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} → A) × skewAdjoint A)
+  (p q : ({i : 𝔰.BasisIndex // a + 1 ≤ floorOf i} → A) × skewAdjoint A)
 
 attribute [local simp] ext_iff_mulVec mulVec_neg IsHermUnit.conjTranspose_eq inclMatrix_val_mulVec
   eichlerMap vecMulVec FI.level
@@ -182,18 +183,18 @@ lemma exists_floorGroup_mul_unipotentBelow {j} : s ∈ unitriGroup j → ∃ γ 
 /-- 𝖲 = 𝖴𝖧: when the Gram matrix of the whole space is hermitian and invertible, s lies in the
 Bessel subgroup 𝖲 if and only if s = uh with u in 𝖴 and h in 𝖧, the subgroup fixing all e_j,
 e*_j and z. -/
-lemma mem_besselS : s ∈ besselS ↔ ∃ u ∈ besselU, ∃ h ∈ besselH, s = u * h :=
+lemma mem_equivarianceGroup : s ∈ equivarianceGroup ↔ ∃ u ∈ levelUnipotent, ∃ h ∈ frameStabilizer, s = u * h :=
   ⟨(exists_floorGroup_mul_unipotentBelow · |>.elim
-  fun h ⟨a, _, b, e⟩ ↦ ⟨_, unipotentBelow_le_besselU (conj_mem_unipotentBelow a b),
-  h, by simp [*]⟩), by grind [mul_mem, mem_unitriGroup_of_mem_besselU]⟩
+  fun h ⟨a, _, b, e⟩ ↦ ⟨_, unipotentBelow_le_levelUnipotent (conj_mem_unipotentBelow a b),
+  h, by simp [*]⟩), by grind [mul_mem, mem_unitriGroup_of_mem_levelUnipotent]⟩
 
 /-- If the Gram matrix of the whole space is hermitian and invertible, the Bessel subgroup 𝖲 of
 the unitary group normalises the subgroup 𝖴⁰ of elements of 𝖴 fixing the frame. -/
-lemma besselS_le_normalizer_besselU0 : T.besselS ≤ .normalizer T.besselU0 :=
+lemma equivarianceGroup_le_normalizer_frameFixingUnipotent : T.equivarianceGroup ≤ .normalizer T.frameFixingUnipotent :=
   le_normalizer_iff.2 fun s a u h ↦ by
-  obtain ⟨⟨_, _, ⟨⟩⟩⟩ := mem_besselS.1 (inv_mem a), mul_inv_cancel s ▸ one_mem T.besselU0,
-    besselS_le_normalizer_besselU a u
-  simp_all [mem_besselU0_iff, ← mul_assoc, frameMatrix_mul_besselH, frameMatrix_mul]
+  obtain ⟨⟨_, _, ⟨⟩⟩⟩ := mem_equivarianceGroup.1 (inv_mem a), mul_inv_cancel s ▸ one_mem T.frameFixingUnipotent,
+    equivarianceGroup_le_normalizer_levelUnipotent a u
+  simp_all [mem_frameFixingUnipotent_iff, ← mul_assoc, frameMatrix_mul_frameStabilizer, frameMatrix_mul]
 
 /-- Induction on the groups 𝒩_{<j}, for a hermitian invertible Gram matrix: if C 0 1 holds, and
 C j ν implies C (j+1) (γν) for all γ in 𝒩_j, then C j s holds for every s in 𝒩_{<j}. -/
@@ -220,7 +221,7 @@ lemma simpleRootSum_conj_heisenbergElem (k : s ∈ GT (a + 1)) : simpleRootSum (
   rw [← form_mulVec_mulVec s, mul_heisenbergElem k, mul_inv_cancel_right,
     ← inclMatrix_mulVec_floor_block a.2 k, orbitPoint_eq_iff.1 rfl, simpleRootSum, sum_eq_single a
     (floorUnipotent_superdiag_eq_zero · (heisenbergElem_mem_floorUnipotent ..) ∘ by lia)]
-  simp [heisenbergElem, ↓dotProduct_mulVec, neg_vecMul]; grind [floorOf, floorOf_besselFrame]
+  simp [heisenbergElem, ↓dotProduct_mulVec, neg_vecMul]; grind [floorOf, floorOf_frameIndices]
 
 end
 
@@ -229,7 +230,7 @@ variable [TopologicalSpace A] [MeasureSpace A] [P : Place A] (ι : Type) [Fintyp
 
 /-- The Haar measure of V_l, as a measure on V: the image of the volume on the coordinates of
 floor at least l under the inclusion. -/
-abbrev floorVolume (l : ℕ) : Measure (𝔰.BesselIndex → A) :=
+abbrev floorVolume (l : ℕ) : Measure (𝔰.BasisIndex → A) :=
   map (inclMatrix A (@Subtype.val _ (l ≤ floorOf ·)) *ᵥ ·) volume
 
 /-- A volume-preserving basis of V_ϱ = X₀ ⊕ Az made of m+1 hyperbolic pairs and an orthonormal
@@ -256,7 +257,8 @@ omit [TopologicalSpace A] [MeasureSpace A] [Place A] in
 lemma pairingMatrix_inclMatrix {n} (g : n → k) (J : Matrix k k A) : (inclMatrix A g)ᴴ * J * inclMatrix A g =
   J.submatrix g g := by simp [inclMatrix, mul_apply]
 
-lemma map_inclMatrix_eq_floorVolume (f : n → 𝔰.BesselIndex) (hf : Injective f := by intro; simp)
+lemma map_inclMatrix_eq_floorVolume (f : n → 𝔰.BasisIndex) (hf : Injective f := by
+                                                                                    intro; simp)
   (h : ∀ i, i ∈ Set.range f ↔ l ≤ floorOf i := by simp) : volume.map (inclMatrix A f *ᵥ ·) =
   floorVolume l := by simp (disch := fun_prop) [floorVolume, ← (measurePreserving_inclMatrix
   (.trans (.ofInjective f hf) (.subtypeEquivRight h))).2, Measure.map_map, mul_inclMatrix]; rfl
@@ -268,7 +270,7 @@ abbrev FloorPairs m := Fin m ⊕ {i : Fin 𝔰.ϱ // b.1 ≤ i}
 /-- The matrix whose columns are the basis of V_b formed by the given basis of V_ϱ and the pairs
 e_a, e*_a with a > b. -/
 def HyperbolicBasis.floorBasis :
-  Matrix 𝔰.BesselIndex (Fin 2 ⊕ FloorPairs b m ⊕ ι ⊕ FloorPairs b m) A := inclMatrix A (inr ∘ inl ⊕ᵥ
+  Matrix 𝔰.BasisIndex (Fin 2 ⊕ FloorPairs b m ⊕ ι ⊕ FloorPairs b m) A := inclMatrix A (inr ∘ inl ⊕ᵥ
   .map (↑) (inr ∘ (↑))) * F.basisMatrix.fromBlocks 0 0 (diagonal 1) * inclMatrix A (inl ∘ inl ⊕ᵥ
   (.map (inr ∘ inl) inl ⊕ᵥ (inl ∘ inr ∘ inr ∘ inl ⊕ᵥ .map (inr ∘ inr ∘ inr) inr)))
 
@@ -425,8 +427,8 @@ lemma exists_ne_zero_of_ae {p : _ → _} (h : ∀ᵐ x ∂μ, p x) (k : lintegra
 /-- The measure δ^(b) on the quadric h(v, v) = h(f_{b+1}, f_{b+1}) in V_b: the flat chart
 measure `Place.quadricMeasure` carried over by the basis of V_b. -/
 abbrev HyperbolicBasis.floorQuadric [H : IsHermUnit T.splitPairingMatrix]
-    (β := skewUnitMul (T.splitPairingMatrix (𝔰.besselFrame b)
-  (𝔰.besselFrame b))) := (quadricMeasure (hyperbolicPairingMatrix _ 1) β).map (F.floorBasis b *ᵥ ·)
+    (β := skewUnitMul (T.splitPairingMatrix (𝔰.frameIndices b)
+  (𝔰.frameIndices b))) := (quadricMeasure (hyperbolicPairingMatrix _ 1) β).map (F.floorBasis b *ᵥ ·)
 
 lemma HyperbolicBasis.isDisintegration_floorVolume [H : IsHermUnit T.splitPairingMatrix]
     {μ} (v : μ = floorVolume b) :
@@ -519,11 +521,11 @@ Known result: Isotropic flags in unitary groups: Heisenberg radicals, big Bruhat
 measure. -/
 lemma exists_big_cell_decomp [IsHermUnit T.splitPairingMatrix]
     [TraceOne A] (h : ∀ l, leadingMinor (T.framePairingMatrix γ) l ≠ 0) (j :
-  Fin 𝔰.n := ⟨_, .refl⟩) : ∃ᵉ (u ∈ besselU) (u' ∈ besselU) (p) (σ ∈ GT j), γ =
+  Fin 𝔰.n := ⟨_, .refl⟩) : ∃ᵉ (u ∈ levelUnipotent) (u' ∈ levelUnipotent) (p) (σ ∈ GT j), γ =
   u⁻¹ * (swapElem j p * σ) * u' := j.induction ⟨1, by simp, 1, by simp⟩ (by
   rintro j ⟨u, a, u', a', p, σ, s, rfl⟩
   let x := Units.mk0 (σ.1 (eStar j) (inl j)) fun z ↦ h ⟨_, by lia⟩
-    ((leadingMinor_framePairingMatrix_besselU_mul a a' _).trans (det_eq_zero_of_column_eq_zero ⊤ ((show ∀ c ≤
+    ((leadingMinor_framePairingMatrix_levelUnipotent_mul a a' _).trans (det_eq_zero_of_column_eq_zero ⊤ ((show ∀ c ≤
     j, T.framePairingMatrix _ c.castSucc j.castSucc = 0 by
                                                   simp_all [le_iff_eq_or_lt, ↓(commute_swapElem
     s).eq, swapElem, floorGroup_apply s]) ⟨_, by lia⟩ ·.is_le)))
@@ -531,8 +533,8 @@ lemma exists_big_cell_decomp [IsHermUnit T.splitPairingMatrix]
   have ⟨q, k⟩ := exists_heisenbergElem_mem_floorGroup (inv_mul_mem_of_orbitPoint_eq s
     (mul_mem (heisenbergElem_mem_floorUnipotent j v).1 (floorSwap_mem_floorGroup (c := ↑x)))
     (by simp_all [orbitPoint, floorSwap, funext_iff, field]) :)
-  exact ⟨_, mul_mem (inv_mem (unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent j v).2))
-    a, _, mul_mem (inv_mem (unipotentBelow_le_besselU (heisenbergElem_mem_floorUnipotent j
+  exact ⟨_, mul_mem (inv_mem (unipotentBelow_le_levelUnipotent (heisenbergElem_mem_floorUnipotent j v).2))
+    a, _, mul_mem (inv_mem (unipotentBelow_le_levelUnipotent (heisenbergElem_mem_floorUnipotent j
     q).2)) a', update p j x, _, k, by simp [swapElem_succ, swapElem_mul_left_comm,
     mem_inf.1 (heisenbergElem_mem_floorUnipotent ..)]⟩)
 include hσ
@@ -546,13 +548,14 @@ lemma framePairingMatrix_swapElem_mul : T.framePairingMatrix (swapElem 𝔰.ϱ p
   (T.framePairingMatrix σ 𝔰.top 𝔰.top)) := by
                                      simp [↓coe_swapElem_mul hσ, ↓forall_fin_succ', eq_comm]
 
-lemma big_cell_unique {v w : besselU × besselU} (e : v.1.1 * (swapElem 𝔰.ϱ p * σ) * v.2.1⁻¹ =
+lemma big_cell_unique {v w : levelUnipotent × levelUnipotent} (e : v.1.1 * (swapElem 𝔰.ϱ p * σ) * v.2.1⁻¹ =
     w.1.1 * (swapElem 𝔰.ϱ q * σ) * w.2.1⁻¹) : (∀ a : Fin 𝔰.ϱ, p a = q a) ∧ v = w := by
   obtain ⟨⟨⟨u, hu⟩, u', hu'⟩, rfl⟩ := mul_left_surjective v w
   simp [↓eq_mul_inv_iff_mul_eq] at e
   have k b : (∀ i, u.1 i (eStar b) = ite (i = eStar b) 1 0) ∧ p b = q b := by
     replace e i := congr($e.1 i (inl b))
-    simp [swapElem, Units.ext_iff, floorGroup_apply hσ, mem_besselU] at *
+    simp [swapElem, Units.ext_iff, floorGroup_apply hσ, mem_levelUnipotent] at *
     simp [*] at e; grind [Units.ne_zero]
-  cases eq_one_of_mem_besselU_of_fix hu (B := fromRows 0 (fromRows 0 1)) (by simp [k]) rfl
+  cases eq_one_of_mem_levelUnipotent_of_fix hu (B := fromRows 0 (fromRows 0 1)) (by
+                                                                             simp [k]) rfl
   simp_all [show swapElem 𝔰.ϱ q * σ = swapElem 𝔰.ϱ p * σ by ext; simp [swapElem, *]]

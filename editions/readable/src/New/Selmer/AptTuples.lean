@@ -69,9 +69,10 @@ lemma isSymmetric_tupleProj : (tupleProj O c).IsSymmetric :=
 lemma tupleProj_eq_self_of_mem_range : y ∈ (tupleProj O c).range → tupleProj O c y = y :=
   ((isCentralProj_tupleIdem _).1.map _).mem_range_iff.1
 
-lemma range_tupleProj_mem_invtSubmodule X : (tupleProj O c).range ∈ (O.heckePolyOnForms hw hS
+lemma range_tupleProj_mem_invtSubmodule X : (tupleProj O c).range ∈ (O.doubleCosetPolyOnForms hw hS
   X).invtSubmodule := O.range_groupAlgAction_mem_invtSubmodule fun _ _ ↦ (map_smul ..).trans
-  (congrArg _ (map_heckePolyOp (algFormRep _ _ _) X fun _ h ↦ by rw [← Module.End.mul_apply,
+  (congrArg _ (map_doubleCosetPolyOp (algFormRep _ _ _) X fun _ h ↦ by
+                                                                 rw [← Module.End.mul_apply,
   ← (commute_supportedOn_trivialOn h (by grind [liftResidue, mem_trivialOn, mem_supportedOn])).map,
   Module.End.mul_apply]).symm)
 

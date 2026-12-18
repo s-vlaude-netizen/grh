@@ -17,7 +17,7 @@ noncomputable section
 
 open NumberField MeasureTheory Matrix ComplexConjugate MvPolynomial Fintype Norms.L2Operator
   Classical Complex CompactlySupported Set Heisenberg.IsVacuum
-variable {E n n' ι : Type} [Field E] [CMType E] [WeilData E]
+variable {E n n' ι : Type} [Field E] [CMType E] [OscillatorData E]
   [Fintype n] [Fintype n'] [Fintype ι] {s : n → _} {t : n' → _} (γ γ' : InfinitePlace E → ℤ)
   (l : _ → n → ℤ) (l' : _ → n' → ℤ) {η : ι → _}
   (Ω : GInf E s × GInf E t → fockSpace (realSigns E η) →L[ℂ] fockSpace (realSigns E η))
@@ -54,10 +54,10 @@ def jointHarmonic {E n n' : Type} [Field E] [NumberField E] [Fintype n] [Fintype
   (epsilon (IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w))).rename (w, ·)
 
 variable {γ γ' l l' Ω} {π π' Φ : _ → _} [Nonempty n] [Nonempty n']
-attribute [local simp] realConv rep_apply_apply realPairWeil pairHomInf realWeil_piTensor mul_assoc
+attribute [local simp] realConv rep_apply_apply realPairOscillator pairHomInf realOscillator_piTensor mul_assoc
   ContinuousMultilinearMap.map_smul_univ
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma integral_piTensor_eq_integratedRep {A} (hu : ∀ w, IsUnitaryRep A (π w) realInner) (k : _ →
   _ → ℂ) (a : ∀ w, Continuous (k w)) (hk : ∀ w, Integrable fun g ↦ k w g * ‖g.1.1‖ ^ A) (v : _ →
   fockSpace η) {X} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X] (T : _ →L[ℂ] X) :
@@ -112,11 +112,11 @@ lemma isHalfEdge_of_oscillatorPair {T : _ → _} (hp : ∀ w, OscillatorPair (T 
 
 /-- In positive ranks, if each Φ_w is a joint harmonic (`IsJointHarmonic`) with parameters l'_w,
 −l_w for `FockDualPair.std` t s γ_w (−γ'_w), the Fock vector of ∏_w Φ_w (separate variables per
-place) is a `IsEdge` for `realPairWeil` γ γ' with kernels `typeKernel` of l, l'.
+place) is a `IsEdge` for `realPairOscillator` γ γ' with kernels `typeKernel` of l, l'.
 
 Known result: Joint harmonics and global theta lifts between discrete series types. -/
 lemma isEdge_of_isJointHarmonic (hΦ : ∀ w, IsJointHarmonic (.std t s (γ w) (-γ' w)) (l' w) (-l w) (Φ
-  w)) : IsEdge (realPairWeil γ γ') (typeKernel l s) (typeKernel l' t) ↑(∏ w, rename (w, ·) (Φ w)) :=
+  w)) : IsEdge (realPairOscillator γ γ') (typeKernel l s) (typeKernel l' t) ↑(∏ w, rename (w, ·) (Φ w)) :=
   piTensor_polyVector Φ ▸ ⟨neg_neg l ▸ isHalfEdge_of_oscillatorPair (fun _ ↦ .swap
   oscillatorPair_detTwist) (hΦ · |>.swap)
   (by simp), by simpa +unfoldPartialApp [typeKernel, ← conj_dsKernel_neg (hΦ _).gap',
@@ -127,5 +127,5 @@ lemma isEdge_of_isJointHarmonic (hΦ : ∀ w, IsJointHarmonic (.std t s (γ w) (
 the product `jointHarmonic` of joint harmonics is an edge e_l → e_{l'} for the real Weil
 representation of weights γ, γ'. -/
 lemma ParamsCorrespond.isEdge_jointHarmonic (h : ParamsCorrespond γ γ' l l' s t) :
-  IsEdge (realPairWeil γ γ') (typeKernel l s) (typeKernel l' t) (jointHarmonic γ γ' l l' s t) :=
+  IsEdge (realPairOscillator γ γ') (typeKernel l s) (typeKernel l' t) (jointHarmonic γ γ' l l' s t) :=
   isEdge_of_isJointHarmonic (epsilon_spec <| h · |>.exists_isJointHarmonic)

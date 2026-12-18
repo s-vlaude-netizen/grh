@@ -47,7 +47,8 @@ lemma hasTriangleCost_cyclotomicTwist [Fintype J] [LinearOrder J] {ν w τ φ t 
       rfl⟩, .single ⟨_, d⟩ 1, fun z y ↦ by simp [crysCocycles.apply_eq_zero_of_cyclotomicGp (𝒥 :=
       _) (cyclotomicTwist_smul e) y (s := ⟨_, d⟩) (ext (by
                                                      simp [*])) fun c ↦
-      (localChart ..).isWeilPair_zero_iff.2 (n ▸ IsFrob.conj (by tauto) x :)], rfl⟩] using
+      (localChart ..).isFrobeniusPowerPair_zero_iff.2 (n ▸ IsFrob.conj (by
+                                                                 tauto) x :)], rfl⟩] using
       C k x⁻¹ (x * g * x⁻¹)) ((relLength_bot _).le.trans' (if n :
     e.1 = 0 then relLength_mono (fun z k ↦ ⟨⟨(hS k).2, by simp [n]⟩,
     K k⟩) bot_le else have A {z} k :=

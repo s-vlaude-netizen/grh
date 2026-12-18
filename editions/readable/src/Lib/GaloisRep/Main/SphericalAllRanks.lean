@@ -15,7 +15,7 @@ the jumps of f's weight, and any Hecke polynomial there kills geometric Frobeniu
 Known result: Galois representations attached to forms on definite unitary groups. -/
 lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [EmbeddedNumberField E]
   [CMType E]
-  [Fintype n] [Nonempty n] [WeilData E] w : SphericalCompat E n (card n) w := fun P κ f hf h ↦ by
+  [Fintype n] [Nonempty n] [OscillatorData E] w : SphericalCompat E n (card n) w := fun P κ f hf h ↦ by
   let t := card n + 1
   -- two unramified characters of U(1) with different values at every split place (Kronecker)
   let c (i : Fin 2) u : ℤ := -torsionOrder E * ((-κ.2 u).toNat + ite (u = ofNonempty) i.1 0)
@@ -23,19 +23,19 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
     (by simp_all [c, _root_.zpow_mul, ← map_pow, _root_.pow_torsionOrder_eq_one]))
   have e {i} u : c i u ≤ κ.2 u := by simp [c]; grw [← (torsionOrder_pos E).nat_succ_le]; lia
   let θ i (l : Fin t) := (hμ i).toAlgebraic (card n + t) (t - l)
-  have X₀ {l l' w} (_ : w.IsSplit) : heckeCoeff (θ 0 l).1.1 ∅ w ≠ heckeCoeff (θ 1 l').1.1 ∅ w :=
+  have X₀ {l l' w} (_ : w.IsSplit) : ideleClassCharCoeff (θ 0 l).1.1 ∅ w ≠ ideleClassCharCoeff (θ 1 l').1.1 ∅ w :=
     fun e ↦ by
     choose n _ γ a k using ((hμ 0).mul (hμ 1).inv).exists_pow_eq_prod (divStar (locFullIdele w _))
       (Unitary.coe_mul_star_self 1)
     rcases a w, congrArg (w.valuation E) ((Φ _).injective (by simpa [c, mul_add] using (k.symm.trans
       congr($(div_eq_one.2
-      (Circle.ext (by simpa [θ, heckeCoeff, HasWeight.toAlgebraic, IdeleClassChar.finPart, abs_of_nonneg,
+      (Circle.ext (by simpa [θ, ideleClassCharCoeff, HasWeight.toAlgebraic, IdeleClassChar.finPart, abs_of_nonneg,
       Real.sqrt_eq_zero'] using! congr($e / ‖$e‖)))).1 ^ n))) : γ.1 ^ _ = 1)
     simp_all [coe_divStar, locFullIdele, ← map_inv, NeZero.ne]
   have N := (eventually_mostFrobenii h.2 fun y ↦ (· y.prime_q)).and (.all fun i ↦
     ((hμ i).toAlgebraic t t).eventually_avatar_frob.and (.all (eventually_avatar_frob <| θ i ·)))
-  let R i w := ∏ l, (X - C (heckeCoeff (θ i l).1.1 ∅ w))
-  choose! F hF o h' Q q e' using fun {i} ↦ exists_theta_lift_heckePoly (hμ i) e rfl ⟨f,
+  let R i w := ∏ l, (X - C (ideleClassCharCoeff (θ i l).1.1 ∅ w))
+  choose! F hF o h' Q q e' using fun {i} ↦ exists_theta_lift_doubleCosetPoly (hμ i) e rfl ⟨f,
     hf⟩ h.1 t.le_refl
   choose H σ s using
     (sphericalCompat_of_odd (by grind) w hF ⟨@o ·, by peel h.2 using q this.1 this⟩ |>.symm)
@@ -69,7 +69,7 @@ lemma sphericalCompat_std {ℓ E n} [ThePrime ℓ] [PadicIso ℓ] [Field E] [Emb
     (fun _ ↦ (·.rec (c i).1 fun _ ↦ .of_coeHom_comp <| .matrix_diagonal (by
     simp +instances; fun_prop))) (fun _ ↦ (·.rec (u i (T i) x) fun _ ↦ x)) (fun _ ↦ Option.rec (by
     convert! v _ (J i) y
-    simp [jumps, HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic, sum_ite, e, ← range_val,
+    simp [jumps, HasWeight.toAlgebraic, IsIdeleClassCharOfType.toAlgebraic, sum_ite, e, ← range_val,
       ← sum_multiset_singleton, ← Multiset.coe_mapAddMonoidHom, sum_range, Fin.sum_univ_add]
     apply congrArg₂ _ (by clear * -; grind); split
     exacts [by ring, sum_equiv Fin.revPerm _ _ (by simp +arith)]) fun _ ↦ y) (.inl inferInstance)

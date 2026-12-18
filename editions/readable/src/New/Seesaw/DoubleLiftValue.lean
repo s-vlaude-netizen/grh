@@ -14,7 +14,7 @@ attribute [local simp] formAdjoint_formAdjoint boxProd_integrated Std.map_integr
   Subgroup.mem_prod GradeZeroPart.splitting vecToMat entrywise mul_assoc
   realMap_flipCoords_polyVector realBoxProd_polyVector matToVec pairChar
 
-variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [WeilData E] [Fintype ι]
+variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [OscillatorData E] [Fintype ι]
   [Fintype ι'] [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype X₀] [Fintype q]
   {ε ε' ε'' N s s' s''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''}
   {Y : Grading V N X s} {Y' : Grading V' N X' s'} {Y'' : Grading V'' N X₀ s''}
@@ -27,17 +27,17 @@ over [U(X)] × [U(X')] gives coefficient t'' of the double lift. -/
 lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
   IsThetaLift κ e e' (rankTwist <| a ·) k) (hk' : IsThetaLift κ _ e'' (rankTwist <| b ·) k') u t :
   let L o := TensorProduct.lift (.flip (.compl₁₂ (.llcomp ..) (k' o) (k o))); ∃ t'', ∀ o y φ g, ∫ x,
-    algFormCoeff 1 t φ x * ∫ r, θ _ (tripleWeil (V'' := stdSpace E X₀) (a o) (b o) (x, r,
+    algFormCoeff 1 t φ x * ∫ r, θ _ (tripleOscillator (V'' := stdSpace E X₀) (a o) (b o) (x, r,
     g) (integrated _ u (arrowTensor y))) ∂(stdSpace E X').quotMeasure ∂(stdSpace E X).quotMeasure =
     algFormCoeff 1 t'' (L o y φ) g := by
   intro L; choose z _ hz using theta_arrowProduct (stdSpace E X) (stdSpace E X') (stdSpace E X₀)
   let F o (φ : AlgForm X κ e) g x := algFormCoeff 1 t φ (.fst x) • θ ((stdSpace E X').hom
-    (flipSum (stdSpace ..) (stdSpace E X₀))) ∘L tripleWeil (a o) (b o) (x.1, x.2, g)
+    (flipSum (stdSpace ..) (stdSpace E X₀))) ∘L tripleOscillator (a o) (b o) (x.1, x.2, g)
   have i {o φ g} f : Integrable (F o φ g · f) (.prod (stdSpace ..).quotMeasure
     (stdSpace ..).quotMeasure) := ((stdSpace ..).isAutomorphic_algFormCoeff φ).rec fun _ _ _ ↦
     integrable_of_cocompact (cocompact_prod (stdSpace ..).exists_isCompact_of_definite (stdSpace
-    ..).exists_isCompact_of_definite) (by simp [F, tripleWeil, -circleChar_inv_apply]; fun_prop)
-    (by simp_all [F, ↓theta_tripleWeil_rat_mul])
+    ..).exists_isCompact_of_definite) (by simp [F, tripleOscillator, -circleChar_inv_apply]; fun_prop)
+    (by simp_all [F, ↓theta_tripleOscillator_rat_mul])
   refine (isClosed_property denseRange_polyVector ((IsLinearMap.mk' (R := ℂ) (algFormCoeff 1 ·
     <| L · · ·) ⟨by tauto, by tauto⟩).range.closed_of_finiteDimensional.preimage_of_continuous (f :=
     fun u o y φ g ↦ strongIntegral (.prod (stdSpace ..).quotMeasure (stdSpace ..).quotMeasure)
@@ -48,7 +48,7 @@ lemma integral_theta_eq_lift₂ {κ e e' e'' O k k'} {a b : O → _} (hk :
     simpa [funext_iff, ← integral_const_mul, strongIntegral_apply, integral_prod, i] using! h.symm
   ext o y; simp; induction y <;> try simp [*]
   simp [↓strongIntegral_apply, ↓integral_prod_symm, i, L, -θ_apply, ← H, ← G, ← integral_const_mul]
-  congr!; rw [mul_rotate', mul_rotate, mul_rotate', mul_assoc, ← hz, arrowProduct_twistedPairWeil]
+  congr!; rw [mul_rotate', mul_rotate, mul_rotate', mul_assoc, ← hz, arrowProduct_twistedPairOscillator]
   simp [← p, ← q, arrowProduct, flipPoly, pairSign, MvPolynomial.rename_eq_aeval,
     MvPolynomial.bind₁_bind₁]; rfl
 
@@ -59,7 +59,7 @@ lemma ArrowPair.integral_constTermAtT_mul (D : ArrowPair X'' q Y Y' Y'') : ∃ z
   Y.IsGeneric P → let F g r := P (g * t) * Y.constTermAtT Y' (rankTwist a) f g r *
     Y'.constTermAtT Y'' (rankTwist b) f' r (Y''.inclX k)
   ∫ r, ∫ g, F g r ∂Y.besselMeasure ∂Y'.besselMeasure = ∫ g, P (Y.inclX g * t) * (z * ∫ r,
-    θ _ (tripleWeil a b (g, r, D.embX k) (D.splitting.zeroTerm (homHeisOp (stackedT Y Y' Y'')
+    θ _ (tripleOscillator a b (g, r, D.embX k) (D.splitting.zeroTerm (homHeisOp (stackedT Y Y' Y'')
     (arrowProduct f f')))) ∂(stdSpace E _).quotMeasure) ∂(stdSpace E X).quotMeasure := by
   obtain ⟨⟨z, h, M⟩, B, ⟨κ, K⟩, O, ⟨⟩, ⟨⟩, c⟩ := theta_arrowProduct V V' V'',
     Y.formAdjoint_apply Y', Y.integral_besselMeasure_eq_of_mean (.refl _), D.string_spec
@@ -92,11 +92,11 @@ lemma ArrowPair.integral_constTermAtT_mul (D : ArrowPair X'' q Y Y' Y'') : ∃ z
     (cocompact_prod Y'.isCocompact_ratBessel (stdSpace ..).exists_isCompact_of_definite)
     (by fun_prop) (by simp +contextual [*, ↓inclX_mem_ratBessel]))]; congr with x
   refine H (R _) C.along_snd (fun n o g ↦ ?_) (fun _ ↦ ⟨isContPeriodic_along_k .., by
-    simp_rw [← Splitting.zeroTerm_apply, ← D.zeroTerm_splitting_tripleWeil, stackedT,
-      homHeisOp_arrowProduct, ← arrowProduct_twistedPairWeil, pairWeil_homHeisOp,
+    simp_rw [← Splitting.zeroTerm_apply, ← D.zeroTerm_splitting_tripleOscillator, stackedT,
+      homHeisOp_arrowProduct, ← arrowProduct_twistedPairOscillator, pairOscillator_homHeisOp,
       inclX_mul_stringMap_mul_inclX_inv, ← homHeisOp_arrowProduct, ← smul_eq_mul, ← map_smul,
-      splitting, zeroTerm_comp]; rfl⟩) (by simp [tripleWeil, -circleChar_inv_apply]; fun_prop)
-    (one_mul x ▸ by simp +contextual [↓theta_tripleWeil_rat_mul])
+      splitting, zeroTerm_comp]; rfl⟩) (by simp [tripleOscillator, -circleChar_inv_apply]; fun_prop)
+    (one_mul x ▸ by simp +contextual [↓theta_tripleOscillator_rat_mul])
   rw [← θ_ϱ, ← zeroTerm_rho_iAdelic, ← zeroTerm_rho_kAdelic
     ((matToVec (stackedT Y Y' Y'' * (V'.ratCoordMatrix n - 1)) - _) ∘ val), (heisRep _).2,
     (by simp [D.homZeroPart.splitting.beta_eq_coords] : Heisenberg.β .. = 1), kAdelic_mulVec _ rfl,

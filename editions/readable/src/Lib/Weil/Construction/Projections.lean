@@ -11,7 +11,7 @@ namespace Space
 
 open MeasureTheory Matrix Set AddChar Prod Heisenberg Rep Gf Circle stdLattice _root_.Sum
   OrthogonalSum Set.Sum IsVacuum
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n}
   [Fintype n] {s} (V : Space E n s) {S : Set (FinPlace E)} {Y} [NormedAddCommGroup Y]
   [NormedSpace ℂ Y] [CompleteSpace Y] (g x y v w f f') (L : 𝒮 V →L[ℂ] Y)
 
@@ -20,7 +20,7 @@ variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
 
 attribute [local simp] IsOpen.measurableSet isOpen_stdLattice fst_sum snd_sum Measure.real
   mem_integralBox finVec idem_mul_self smul_smul idem_apply smul_mem_stdLattice idem_mul_mem_Ô
-  realVec rep_apply_apply stdForm finMultiplier_ne_zero finMultiplier_inv weilMultiplier
+  realVec rep_apply_apply stdForm finMultiplier_ne_zero finMultiplier_inv oscillatorMultiplier
   realMultiplier stdAddChar ω_ϱ finHeisOp
 
 lemma heisRep_right_rho : (V.heisRep.right (adelicSum E s)).ρ y =
@@ -60,7 +60,7 @@ lemma _root_.mulVec_finVec {n₁} [Fintype n₁] (m : Matrix n n₁ (𝔸 E)) y 
 @[simp] lemma omega_finHeisOp : V.ω g (V.finHeisOp x f) =
   V.finHeisOp (g.2 *ᵥ x) (V.ω g f) := by simp [semichar, mulVec_finVec]; rfl
 section
-omit [WeilData E]
+omit [OscillatorData E]
 @[simp] lemma idem_univ : idem univ = (1 : 𝔸f E) := by aesop
 lemma _root_.Gf.mulVec_mem_integralBox (g : Gf E n) (h : ∀ w ∈ S, atPlace w g ∈ Kw ..) {x} :
   g.1.1 *ᵥ x ∈ integralBox n S ↔ x ∈ integralBox n S := by
@@ -75,7 +75,7 @@ lemma map_projOn {f} {F : _ → _} (h : ∀ y ∈ stdLattice E n, L (V.finHeisOp
 
 @[simp] lemma projOn_ϱ {y} (h : ∀ i, ∀ w ∈ S.conjClosure, (y i).2 w = 0) f : V.projOn S (V.ϱ y f) =
   V.ϱ y (V.projOn S f) := (V.map_projOn 1).trans (V.map_projOn _ (by simp [adelicHeis,
-  ϱ_swap _ y, dotProduct, ← mul_rotate, show ∀ i, (y i).2 * idem S.conjClosure = 0 by aesop])).symm
+  ϱ_swap _ y, dotProduct, ← mul_rotate, show ∀ i a b, (y i).2 * a * (idem S.conjClosure * b) = 0 by intro i a b; rw [mul_mul_mul_comm]; simp [show (y i).2 * idem S.conjClosure = 0 by aesop]])).symm
 
 @[simp] lemma projOn_integrated : V.projOn S (V.integrated v f) =
   V.integrated v (V.projOn S f) := by apply map_integrated; bound
@@ -85,8 +85,8 @@ lemma map_projOn {f} {F : _ → _} (h : ∀ y ∈ stdLattice E n, L (V.finHeisOp
 
 /-- For g = (g_∞, g_f) in the adelic unitary group, ω(g)(v⊗f) = (ω(g_∞)v) ⊗ ω(g_f)f, where g_∞
 acts on the real datum v in the Fock model. -/
-lemma omega_integrated : V.ω g (V.integrated v f) = V.integrated (realWeil (blockU g.1) v)
-  (V.ω g.2 f) := have k g := weilRep_tmul _ adelicAction (realAction _)
+lemma omega_integrated : V.ω g (V.integrated v f) = V.integrated (realOscillator (blockU g.1) v)
+  (V.ω g.2 f) := have k g := oscillatorRep_tmul _ adelicAction (realAction _)
                    finAction congr($(realMultiplier_blockU _) * _).symm (mat_mulVec_adelicSum g)
   by congrm $((V.ext_of_vacElem 1 fun _ ↦ ?_ : _ * _ =
     V.integrated _ * _)) f; simp [-ω_ϱ]; erw [vacElem, ← (adelicSum ..).tmul_vacElem, heisOp_tmul,

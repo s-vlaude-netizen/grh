@@ -13,7 +13,7 @@ noncomputable section
 
 
 open CategoryTheory Function MonoidalCategory TensorProduct Finset Abelian Ext RingHom TrivSqZeroExt
-  Matrix exteriorPower Set Ideal Fin ULift witnessed HodgeTest Comparison H TotalH freeAb
+  Matrix exteriorPower Set Ideal Fin ULift witnessed FreeModulePair Comparison H TotalH freeAb
 set_option backward.isDefEq.respectTransparency false
 variable {k} [Field k] {d V} (f : V ⟶ sqZeroExt ⋙ affineSpace k d)
 
@@ -27,9 +27,9 @@ lemma exists_jouanolouRel_of_unimodular c v (h : v ∈ ((@unimodular k _ d).whis
   (v, l) ∈ (jouanolouRel (𝟙 _)).obj c :=
   «exists».2 (mem_span_range_iff_exists_fun.1 ((unimodular.map c.baseProj h).ge ⟨⟩))
 
-variable {R} (ω : freeAb.obj V ⟶ hodgeCoeff) (h : R ≤ jouanolouRel f) {c : HodgeTest k}
+variable {R} (ω : freeAb.obj V ⟶ exteriorCoeff) (h : R ≤ jouanolouRel f) {c : FreeModulePair k}
 
-instance : Module c.baseAlg (hodgeCoeff.obj c) := module' (M := ExteriorAlgebra ..)
+instance : Module c.baseAlg (exteriorCoeff.obj c) := module' (M := ExteriorAlgebra ..)
 
 /-- The map (v, l_1, …, l_d) ↦ det(l_1, …, l_d)·ω(v) from the free abelian group on points v
 with d witnesses l_i ∈ A^d to ⋀_A M. -/
@@ -53,12 +53,12 @@ def detCocycle := abCoker.desc (α := boundary (jouanolouRel f) d) (detCochain �
 
 /-- The natural map from the free abelian group on (A⊕M)^d to ⋀_A M sending a tuple (a_i,m_i) to
 m_1∧…∧m_d. -/
-def volumeForm : freeAb.obj (sqZeroExt ⋙ affineSpace k d) ⟶ hodgeCoeff := desc (fun _ v ↦
+def volumeForm : freeAb.obj (sqZeroExt ⋙ affineSpace k d) ⟶ exteriorCoeff := desc (fun _ v ↦
   ⟨(ιMulti _ d (snd ∘ v.1)).1⟩) fun _ _ _ _ ↦ congrArg _ (exteriorMap_iotaMulti ..).symm
 
 /-- The class [dT/T] ∈ Hdg^d(𝔸^d, 𝔸^d ∖ 0) of the cocycle det(l_1, …, l_d)·dT_1 ∧ … ∧ dT_d on
 tuples of linear forms with l_j(T) = 1. -/
-def symbolClass : HodgeH (_root_.relFreeAb (@unimodular k _ d)) d :=
+def symbolClass : ExteriorCohomology (_root_.relFreeAb (@unimodular k _ d)) d :=
   cocycleClass exists_jouanolouRel_of_unimodular (detCocycle _ volumeForm)
 
 attribute [-simp] map_smul zsmul_eq_mul
@@ -98,7 +98,7 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg} {f g α β}
       congr(_ • $((add_zero _).trans (exteriorMap_smul ..))).symm)
   have K i (r : c.baseAlg) m := @T (update (inr ∘ m) i (1, r • m i)) 1 (updateCol 1 i v)
     (by ext; simp [mulVec, dotProduct, update, apply_ite]) 0 fun _ φ ↦ .symm (relFreeAb.mk_eq_zero
-    (projSpace.span_eq_top_of_isUnit i (by simp [isUnit_iff_isUnit_fst, HodgeTest.sqZeroExt])))
+    (projSpace.span_eq_top_of_isUnit i (by simp [isUnit_iff_isUnit_fst, FreeModulePair.sqZeroExt])))
   simp [H.map, ← cramer_apply, smul_smul, ↓comp_update, comp_def, mul_comm] at K
   rw [(one_smul ..).symm.trans (T 1 (by simp [hf]) hα), T M hM hβ, ← sub_eq_zero,
     ← map_sub, ← ((Pi.basisFun ..).exteriorPower d).sum_repr (_ - _)]
@@ -109,7 +109,7 @@ lemma symbolClass_transformation {v : Fin d → c.baseAlg} {f g α β}
 
 variable (k d)
 
-lemma symbolClass_one : ∃ ω : _ ⋙ freeAb.obj unimodular.toFunctor ⟶ hodgeCoeff, (∀ c v, ∃ w,
+lemma symbolClass_one : ∃ ω : _ ⋙ freeAb.obj unimodular.toFunctor ⟶ exteriorCoeff, (∀ c v, ∃ w,
   (v.1.1 0).fst • w = (v.1.1 0).snd ∧ ω.app c (.of v) = ⟨.ι _ w⟩) ∧ @symbolClass k _ 1 =
   (relFreeAb.shortExact (unimodular.whisker _)).2.extClass.comp (.mk₀ ω) rfl :=
   (exists_map_extClass_comp (relFreeAb.shortExact _).2 shortExact_cokerBoundary.2 (detCocycle _
@@ -129,9 +129,9 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
 /-- In characteristic 0: under 𝔸^d × 𝔸^1 → 𝔸^{d+1}, which
 respects the complements of the origin, the class [dT/T] of
 degree d + 1 pulls back to the external product of the classes [dT/T] of degrees d and 1. -/
-lemma symbolClass_succ [CharZero k] : ∃ h, HodgeH.map (relFreeAb.prod ..)
+lemma symbolClass_succ [CharZero k] : ∃ h, ExteriorCohomology.map (relFreeAb.prod ..)
   (_root_.cup exteriorAlg.mulPairing (@symbolClass k _ d) symbolClass (add_comm ..) :) =
-  HodgeH.map (relFreeAb.map (affineSpace.snoc ..) h) symbolClass := by
+  ExteriorCohomology.map (relFreeAb.map (affineSpace.snoc ..) h) symbolClass := by
   refine (symbolClass_one k).elim fun ω ⟨hω, e₁⟩ ↦ e₁ ▸ ⟨?h, by
   let G := (@unimodular k _ 1).whisker sqZeroExt
   let f := sqZeroExt.whiskerLeft (affineSpace.snoc k d)

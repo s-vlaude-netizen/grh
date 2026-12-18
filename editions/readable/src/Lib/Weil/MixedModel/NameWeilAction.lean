@@ -14,7 +14,7 @@ open Heisenberg stdLattice Matrix IsVacuum NumberField Finset Submodule Space
 
 section
 
-variable {E} [Field E] [CMType E] [WeilData E] {n : Type*}
+variable {E} [Field E] [CMType E] [OscillatorData E] {n : Type*}
   [Fintype n] {s} {n₁ : Type*} [Fintype n₁]
 
 variable (E) in
@@ -73,10 +73,10 @@ vacuum of V₁ to the vacuum of V. -/
   ext (map_integral_and_map_vacuum D.beta_phi D.vacuumFn_apply).2
 /-- Let φ be a vacuum-preserving change of coordinates with twist σ. If φ(gx) = g₁φ(x) for all x
 and σ(Δ(g₁)) = c·Δ(g), then (ω(g₁)f)^φ = c·ω(g)(f^φ) for all f in 𝒮(V₁). -/
-lemma Std.ω_map {g g₁} (h : ∀ x, D.φ (g.mat *ᵥ x) = g₁.mat *ᵥ D.φ x) {c} (hc : σ (weilMultiplier
-  g₁) = c * weilMultiplier g) f : D.map (V₁.ω g₁ f) = c • V.ω g (D.map f) := IsVacuum.ext fun _ ↦ by
+lemma Std.ω_map {g g₁} (h : ∀ x, D.φ (g.mat *ᵥ x) = g₁.mat *ᵥ D.φ x) {c} (hc : σ (oscillatorMultiplier
+  g₁) = c * oscillatorMultiplier g) f : D.map (V₁.ω g₁ f) = c • V.ω g (D.map f) := IsVacuum.ext fun _ ↦ by
   erw [transport_apply]; show _ =
-    c * _; repeat erw [Space.ω, weilRep, IsVacuum.smul_apply, integrated_apply_eq_integral]
+    c * _; repeat erw [Space.ω, oscillatorRep, IsVacuum.smul_apply, integrated_apply_eq_integral]
   simp [hc, ← h, ← map_sub, beta_phi,
     map_integral_and_map_vacuum D.beta_phi D.vacuumFn_apply]; ring!
 /-- For a change of coordinates with archimedean part A and twist σ, the continuous σ-semilinear
@@ -95,7 +95,7 @@ def Std.starCoordEquiv {ι κ R} [Ring R] [TopologicalSpace R] [ContinuousMul R]
   [ContinuousStar R] (e : κ ≃ ι) (u : κ → Rˣ) : (ι → R) ≃ₜ+ (κ → R) := .mk (by
   use! fun x i ↦ u i * star x (e i), fun x ↦ star (fun i ↦ (u i)⁻¹ * x i) ∘ e.symm <;> cat_disch)
 
-variable {E : _} [Field E] [CMType E] [WeilData E] {n : _} [Fintype n]
+variable {E : _} [Field E] [CMType E] [OscillatorData E] {n : _} [Fintype n]
   {s n₁ : _} {n₂} [Fintype n₁] [Fintype n₂] {s₁ : _} {s₂} {V : Space E n s} {V₁ : Space E n₁ s₁} {V₂
   : Space E n₂ s₂} {S Ψ Ψ'} {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂)
 
@@ -148,7 +148,7 @@ end
 attribute [local simp ↓] Finsupp.lift_apply Finsupp.sum Function.comp_def LinearMap.funLeft
   Space.name_projOn idem_apply
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n}
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n}
   [Fintype n] {s} {S : Set (FinPlace E)} (hS : S.IsConjDisjoint) (V : Space E n s) {Ψ} [hΨ :
   IsSchwartzBruhat (n := n) S Ψ]
 

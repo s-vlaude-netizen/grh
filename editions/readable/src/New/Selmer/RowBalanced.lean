@@ -76,7 +76,7 @@ lemma relLength_obeyingCocycles_le {ℓ} [ThePrime ℓ] {X n R Γ G d : Type} [F
   X → G →* Matrix n n R} {ρ : G →* Matrix d d R} {F K U} (hZ : ∀ x, InClass F K U (matrixLattice ((u
   x).comp η))) m : let L := matrixLattice (ρ.comp η); InClass F K U L → relLength (obeyingCocycles u
     ρ (ℓ ^ m)) ((obeying (relationsOn (crysCocycles L.ρ)) _).comap (.funLeft R _ η)) ≤
-    relLength (crysCocycles L.tateDual.ρ) (cupOrthogonal (InClass F K U) _) := by
+    relLength (crysCocycles L.cyclotomicDual.ρ) (cupOrthogonal (InClass F K U) _) := by
   intro L H
   let τ := (mkQ (R ∙ (ℓ : R) ^ m)).compLeft d
   obtain ⟨⟨f, b⟩, o : Function.Surjective τ, ⟨⟩⟩ := exists_perfect_pairing (L := L),
@@ -106,7 +106,7 @@ lemma relLength_obeyingCocycles_le {ℓ} [ThePrime ℓ] {X n R Γ G d : Type} [F
   -- the form given by a lift `p` of the map to `L / ℓ^m`, and its coboundary divided by `ℓ^m`
   choose p P using Module.projective_lifting_property τ t o; subst P E
   simp at q
-  let ψ p : (y.tensor L.tateDual).tateDual := TensorProduct.lift (dualMap p).flip
+  let ψ p : (y.tensor L.cyclotomicDual).cyclotomicDual := TensorProduct.lift (dualMap p).flip
   have E g : (?_ : ℤ_[ℓ]) • ψ ?_ = GalLattice.ρ _ g (ψ p) - ψ p := by
     ext x l; simpa [ψ] using congr(l $((y.ρ.linHom L.ρ g p - p).codRestrictOfInjective_comp_apply
       (toLinearMap ..) (smul_right_injective _ out) (fun _ ↦ hτ.le (by simp [e, ← q])) x))

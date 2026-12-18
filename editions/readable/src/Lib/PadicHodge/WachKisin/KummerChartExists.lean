@@ -17,19 +17,20 @@ noncomputable section
 
 section
 
-variable {p} [ι : ThePrime p] {m m' Γ s t} [Group Γ] {j : Γ →* _} (h : IsWeilPair (j s) m)
+variable {p} [ι : ThePrime p] {m m' Γ s t} [Group Γ] {j : Γ →* _} (h : IsFrobeniusPowerPair (j s) m)
 include h
 
 /-- Weil pairs multiply: if (s, m) and (t, m') are Weil pairs, then so is (st, m + m'). -/
-lemma IsWeilPair.mul : IsWeilPair (j t) m' → IsWeilPair (j (s * t)) (m + m') :=
-  (by simpa [IsWeilPair, p.pow_add', ·.mul_iff])
+lemma IsFrobeniusPowerPair.mul : IsFrobeniusPowerPair (j t) m' → IsFrobeniusPowerPair (j (s * t)) (m + m') :=
+  (by simpa [IsFrobeniusPowerPair, p.pow_add', ·.mul_iff])
 
-lemma IsWeilPair.pow n :
-  IsWeilPair (j (s ^ n)) (n * m) := by simpa [← pow_mul'] using! IsFrob.pow h n
+lemma IsFrobeniusPowerPair.pow n :
+  IsFrobeniusPowerPair (j (s ^ n)) (n * m) := by
+                                       simpa [← pow_mul'] using! IsFrob.pow h n
 
 /-- If (s, m) is a Weil pair and s⁻¹ acts as x ↦ x^q modulo the maximal ideal of the valuation
 ring of Q̄_p, then q = p^m; in particular m = 0 if q = 1. -/
-lemma IsWeilPair.eq_pow_of_isFrob {q} (b : IsFrob (intQpBar p) q (j s)⁻¹) : q = p ^ m := by
+lemma IsFrobeniusPowerPair.eq_pow_of_isFrob {q} (b : IsFrob (intQpBar p) q (j s)⁻¹) : q = p ^ m := by
   let ⟨l, _, P⟩ := p.succ.exists_infinite_primes; have := Fact.mk P
   refine mod_cast (b.cycChar_eq l ?v).symm.trans (h.cycChar_eq l ?v)
   grind [Nat.prime_def, ι.out, valuation_natCast_eq_one]

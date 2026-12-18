@@ -27,7 +27,7 @@ class SplittingChar where
 /-- Weil data on a stably unramified E: ȷ = −ȷ̄ in E with Im τȷ > 0 and (1 − ȷ⁻¹)/2 integral, a
 finite idele α making Ô self-dual for ψ_f(ȷαᾱzu), and a splitting character υ equal to −1 at
 uniformisers of places w = w̄. -/
-class WeilData extends StablyUnram E, SplittingChar E where
+class OscillatorData extends StablyUnram E, SplittingChar E where
   j : E
   star_j : star j = -j
   im_pos w : 0 < (Φ w j).im
@@ -36,13 +36,13 @@ class WeilData extends StablyUnram E, SplittingChar E where
   isIntegral_traceOne : IsIntegral ℤ ((1 - j⁻¹) / 2)
   υ_inert w : star w = w → υ.atUnif w = -1
 
-attribute [simp] WeilData.star_j
+attribute [simp] OscillatorData.star_j
 
-namespace WeilData
+namespace OscillatorData
 
 export SplittingChar (υ υ_unit υ_star)
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 /-- The idele whose component at each infinite place τ is (2π Im τȷ)^(-1/2) and whose finite
 part is α. -/

@@ -41,17 +41,17 @@ variable {P} (D : Data P)
 lemma Data.card_X₀ : Fintype.card (D.X 0) = D.k := by grind [card_X, n]
 /-- An orthonormal frame with the signs of Y₀ (`Data.signsY` 0). -/
 instance Data.unitarySignFrameY : Frame _ (D.signsY 0 ·) := Nonempty.some <|
-  have ⟨_, a, b⟩ := exists_frame_gradedPairingMatrix D.shape.besselIndexEquiv (.id ℂ) one_pos
+  have ⟨_, a, b⟩ := exists_frame_gradedPairingMatrix D.shape.basisIndexEquiv (.id ℂ) one_pos
     ((D.card_neg_gridSigns false 0 0).trans (by grind)); ⟨@.mk _ _
     ⟨(.mkOfMulEqOne _ _ (b rfl))⁻¹, by convert! a; simp [← ext_iff, gradedPairingMatrix,
-    Shape.besselIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia⟩ ⟨b rfl, Units.inv_mul _⟩⟩
+    Shape.basisIndexEquiv, splitPairingMatrix, middlePairingMatrix, Fin.rev]; lia⟩ ⟨b rfl, Units.inv_mul _⟩⟩
 
 /-- For every infinite place v there is a Bessel system on G₁ with the formal degree and the
 reproducing property of the parameter ς(v) (doubled: `Data.paramW` v) and the U(X₀)-type with column
 numbers `Data.κ` v, in the sense of `Filling.IsBessel`.
 
 Real-place Bessel integrals: band limits, energy and open-cell bound. -/
-lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
+lemma Data.exists_equivariantSystem v : ∃ B : EquivariantSystem _ D.b D.f,
   IsBessel B (D.paramW v) (D.κ v) := by
   let w (_ : Unit) := D.κ v
   obtain ⟨ck : Fintype.card D.shape.κ = _, _, _ : D.k ≤ D.a, b1 : 1 ≤ D.b, u, h⟩ := D.card_X₀,
@@ -69,7 +69,7 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     CStarAlgebra.isStrictlyPositive_iff_eq_star_mul_self.1 (highestWeightRepPairingMatrix_posDef.isStrictlyPositive
     (n := WeylIndex D.shape.κ w)), isIdempotentKernel_psiInFrame (p := D.unitarySignFrameY.1) hg,
     Orbital.harish_chandra_degree_and_orbital (hg.mono D.le_of_hasLogBound),
-    D.shape.besselGraphMeasure_isMulRightInvariant, D.shape.besselGraphMeasure_finiteOnCompacts,
+    D.shape.equivarianceGraphMeasure_isMulRightInvariant, D.shape.equivarianceGraphMeasure_finiteOnCompacts,
     ((D.exists_isSteep false).choose_spec v).exists_isTwoFactor_besselPairHom (b :=
     D.b) (.swap (.inr ()) i) (by simpa using (L · |>.1)) D.le_of_hasLogBound
     (by grw [show D.κ .. ≤ D.a by grind [κ]]; use D.le_of_hasLogBound) D.le_of_hasLogBound
@@ -80,7 +80,8 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     conjTranspose_nonsing_inv, mul_assoc]
     using congr(B.1ᴴ⁻¹ * $(PolyRep.schur_conjTranspose_highestWeightRepPairingMatrix_schur .refl (κ := w) (fun _ ↦ h.1.1)
              fun _ ↦ h) * B⁻¹)⟩) (by simp [schur_mul_left])
-  obtain ⟨Y, hS⟩ := exists_isBesselFunction (rep := rep) (by simp [rep, φ]; fun_prop) (v :=
+  obtain ⟨Y, hS⟩ := exists_isEquivariantFunction (rep := rep) (by
+                                                             simp [rep, φ]; fun_prop) (v :=
     .toLp ..) (fun k ↦ (dotProduct_comm (_ *ᵥ B.1 *ᵥ highestVector w u) (star (_ *ᵥ _))).trans (by
     simpa [highestWeightRep, hG, q, rep, φ, ↓star_mulVec, ↓star_highestVector, highestVector,
       dotProduct_mulVec, mul_assoc, dsCoeff_of_mem_maxCompactU (h.hasGap () 0) (k := ⟨k, _⟩) k.2,
@@ -91,12 +92,12 @@ lemma Data.exists_besselSystem v : ∃ B : BesselSystem _ D.b D.f,
     _ ↦ (CStarRing.norm_of_mem_unitary (U_one_mem_unitaryGroup s.1.2)).trans_le D.le_of_hasLogBound)
   obtain ⟨F, V, fx, t⟩ := (pow_mul D.b .. ▸ hS).exists_cut_isCutPair hg hL D.f hR
     D.le_of_hasLogBound (ck ▸ D.nat_le_of_hasLogBound) D.le_of_hasLogBound D.nat_le_of_hasLogBound
-  have s := t.isBesselFunction .full
+  have s := t.isEquivariantFunction .full
   have k B := t.lintegral_sq_full_eq ▸ s.hasSchurBound_of_convolve_eq hg hL t.integrable B fx
   use ⟨_, _, _, d1, _, t, fun M H ↦ (scalar_of_commute_schur fun g a ↦ by
     simpa [rep] using! (H (U.of isUnit_one (g ()) (by simp [a]))).map φ.symm).imp (φ.commutes · ▸
     φ.eq_symm_apply.1 ·), (k · ∘ D.le_of_hasLogBound.trans), D.le_of_hasLogBound, _,
-    (hasBandLimits_of_isCutBessel ⟨t, rfl, D.le_of_hasLogBound.trans (le_self_pow₀ b1 nofun),
+    (hasBandLimits_of_isCutEquivariant ⟨t, rfl, D.le_of_hasLogBound.trans (le_self_pow₀ b1 nofun),
     (Nat.sub_add_cancel (m := _ + 2) (ck.ge.trans' D.nat_le_of_hasLogBound)).symm,
     lt_tsub_iff_right.2 (ck.ge.trans_lt' D.nat_lt_of_hasLogBound),
     ck.ge.trans' D.nat_le_of_hasLogBound, D.nat_le_of_hasLogBound, D.le_of_hasLogBound⟩ d1 ((k _
@@ -120,9 +121,9 @@ variable {P : _} (D : Data P)
 instance Data.instLbHPowRealNatOfNatϱHMulLb : D.HasLogLower (ofNat(2) ^ D.ϱ) (10 * D.logB) := ⟨by
   simp [← Real.le_log_iff_exp_le]; grw [← Real.log_two_gt_d9]; norm_num; use D.le_of_hasLogBound⟩
 /-- The filling data `Filling` attached to the admissible data D: its level N with π̄, primes
-g₀, g₁ with chosen places, ϖ, and Bessel systems chosen from `Data.exists_besselSystem`. -/
+g₀, g₁ with chosen places, ϖ, and Bessel systems chosen from `Data.exists_equivariantSystem`. -/
 def Data.filling := by refine' (Filling.mk (fintypeChosen := _) _ _ D.piIdele _ _ _ _
-  D.classAut_columnLevel_eq_bot (D.exists_besselSystem · |>.choose) (mod_cast D.piIdele_spec.1.symm)
+  D.classAut_columnLevel_eq_bot (D.exists_equivariantSystem · |>.choose) (mod_cast D.piIdele_spec.1.symm)
   D.N_prime (by grind [D.piIdele_spec.2, D.isSplitLevel_piPlaces.q_eq]) (coe_mem_Ô _) (⟨D.g_prime ·,
   D.nat_lt_of_hasLogBound.ne⟩) (D.g_mem · |>.1) (D.g_mem · |>.2)
   (@q_eq_g _ D · · ·.2) D.isConjApart_chosen.1 (IsChosen.not_star ·.1 ·.1) (fun r ↦ by

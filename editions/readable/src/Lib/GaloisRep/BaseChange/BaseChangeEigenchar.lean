@@ -120,7 +120,7 @@ lemma twisted_trace_identity [Fintype n] {σ : Gal(E'/E)} (hσ : σ ≠ 1) [IsSt
 def IsWeakBaseChange [Fintype n] μ {M M'} Z (f : Gf E n → M → ℂ) (f' : Gf E' n → M' → ℂ) :=
   Set.Finite Z ∧ ∀ w ∉ Z.conjClosure, ∀ u, .below E u = w → (IsStepUnramifiedAt E' μ w →
   f ∈ sphericalAt (rightRegular ℂ ..) w → f' ∈ sphericalAt (rightRegular ℂ ..)
-  u) ∧ (IsMatched E' μ w → ∀ hw P, HasHeckePolyAt f w hw P → ∃ hu, HasHeckePolyAt f' u hu P)
+  u) ∧ (IsMatched E' μ w → ∀ hw P, HasDoubleCosetPolyAt f w hw P → ∃ hu, HasDoubleCosetPolyAt f' u hu P)
 
 /-- Matching local data above a finite set Z: retracts G, G' of the adelic groups, compatible
 levels L, L', and bi-invariant functions F_j, F'_j that form pairs for j ∈ P at a level
@@ -153,7 +153,7 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
   (hM : IsLocalMatching μ Z a a' L L' P F F') (o : ι → J) (θ : ι → ℂ) j₀ (h₀ : j₀ ∈ P)
   : let ρ := ((stdSpace ..).formTranslation κ).comp a; let ρ' :=
       ((stdSpace E' n).formTranslation κ.baseChange).comp a'
-    let A j := heckeFun ρ L (F j); let A' j := heckeFun ρ' L' (F' j); let V := levelSpace ρ L
+    let A j := convolutionAction ρ L (F j); let A' j := convolutionAction ρ' L' (F' j); let V := levelSpace ρ L
         let V' := levelSpace ρ' L'; (∀ i j, (∀ x ∈ V, A i (A j x) = A j (A i x)) ∧ ∀ x ∈ V',
           A' i (A' j x) = A' j (A' i x)) → (∀ i, ∀ j ∈ P, ∃ k ∈ P, (∀ x ∈ V, A (o i) (A j x) =
           A k x) ∧ ∀ x ∈ V', A' (o i) (A' j x) = A' k x) → (∀ W : Subrepresentation ρ,
@@ -180,12 +180,12 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
     placesAbove _ Z) (by simp)).trans (eL ▸ trivialOn_le_localLevel), (stdSpace
     ..).finite_formTranslation_levelSpace κ (K := 𝓛.comap _) (continuous_baseChangeGf.1 _ oL),
     (stdSpace ..).finite_formTranslation_levelSpace κ.baseChange oL, exists_inf_trivialOn_le oL
-  choose e₁ w st cm R r₀ r₁ r₂ r₃ using exists_commuting_hecke_family a r (𝓛.comap _) (fun _ h ↦
+  choose e₁ w st cm R r₀ r₁ r₂ r₃ using exists_commuting_doubleCoset_family a r (𝓛.comap _) (fun _ h ↦
     baseChangeGf_mem_Kf.1 (kK (LK h))) (hF · |>.1) (·.2.2.1) (fun x : X ↦
     ⟨x.2.1.1, fun _ h ↦ kv x.2.1 .rfl (h.imp baseChangeGf_mem_Kf.2 baseChangeGf_mem_supportedOn)⟩)
     ha congr($hL ⊓ $((congrArg _ eL).trans (Subgroup.comap_inf ..))) (oZ <|
     baseChangeGf_mem_supportedOn <| ha.1 ·) (c · · |>.1)
-  choose e₂ _ _ cm' R' u₀ u₁ u₂ u₃ using exists_commuting_hecke_family _ _ 𝓛 (LK.trans kK)
+  choose e₂ _ _ cm' R' u₀ u₁ u₂ u₃ using exists_commuting_doubleCoset_family _ _ 𝓛 (LK.trans kK)
     (hF · |>.2) (X := X') (·.2.1) (by simp [X']) ha' (eL ▸ rfl) (oZ <| ha'.1 ·) (c · · |>.2)
   choose z z₀ t₀ htw tw tr using
     twisted_trace_identity hσ κ kK LK oL (by ext; simp [*]) fun s h e ↦ by
@@ -195,9 +195,9 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
     ext1 w
     by_cases w ∈ placesAbove _ Z <;> simp [*, atPlace_galoisGf σ _ rfl, show w.comap σ ∈ placesAbove
       E' Z ↔ w ∈ placesAbove _ Z by simp [placesAbove]]
-  choose D s₁ s₂ U hU s₃ using exists_hecke_stable_matching (n := n) (S := X) hσ fun _ ↦ .right
+  choose D s₁ s₂ U hU s₃ using exists_doubleCoset_stable_matching (n := n) (S := X) hσ fun _ ↦ .right
   choose Θ f' v t₁ t₂ t₅ t₃ t₄ using exists_eigenvector_of_trace_identity st rfl (.map o fun y : Σ'
-    y : X × _, Σ' c, f ∈ End.eigenspace (heckeSplit _ y.1.2.2.1 y.2) c ↦ y.1) (.map o fun y ↦
+    y : X × _, Σ' c, f ∈ End.eigenspace (splitDoubleCosetOperator _ y.1.2.2.1 y.2) c ↦ y.1) (.map o fun y ↦
     (j _ (hU _ ▸ y.1.1.2), y.1.2)) (.inl j₀) _ (Sum.elim θ _) cm cm'
     (by rw [e₁, iInf_sum, inf_inf_inf_comm]; exact (pos ⟨_ ⊓ _, fun k x h ↦
     ⟨(w k).1 _ h.1, (Submodule.mem_iInf _).2 (End.mapsTo_maxGenEigenspace_of_comm ((w k).2 _) _ <|
@@ -212,7 +212,7 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
     Sum.forall.2 ⟨(M · k p |>.imp fun _ ⟨a, b, c⟩ ↦ ⟨a, x, i, r₂ _ e b, u₂ _ d c⟩), fun y ↦
     ⟨k, p, _, s₃ _ x i .., r₃ _ e _ fun _ h ↦ oX (baseChangeGf_mem_supportedOn (Gf.supportedOn_mono
     (by simp) h)), u₃ _ d _ (oX.trans' (by simp [Gf.supportedOn_mono, placesAbove, j, *]))⟩⟩⟩)
-  have eig (x : X') := (hasHeckePolyAt_iff x.2.1).2 ⟨levelSpace_anti x.2.2.2 f'.2, _, rfl,
+  have eig (x : X') := (hasDoubleCosetPolyAt_iff x.2.1).2 ⟨levelSpace_anti x.2.2.2 f'.2, _, rfl,
     (congr($(t₄ <| .inr ⟨x, ·⟩)))⟩
   choose! H hH using (Exists.intro _ <| eig ⟨·, ·⟩)
   use f', H, ⟨by simpa, .mp (tendsto_place_comap_cofinite _ hZ.cj.compl_mem_cofinite)
@@ -223,13 +223,13 @@ lemma exists_isWeakBaseChange_of_matching [Fintype n] {μ} [hμ : IsStep (E := E
   rintro _ a u rfl; use fun b
     c ↦ by simpa [Subtype.ext_iff, -Gf.mem_supportedOn] using! levelSpace_anti (kv ⟨a,
     un _ b (by simpa [LE.le, funext_iff] using c)⟩) f'.2
-  simp_rw [hasHeckePolyAt_iff (f := f)]; rintro b hw _ ⟨c, t, rfl, ht⟩
+  simp_rw [hasDoubleCosetPolyAt_iff (f := f)]; rintro b hw _ ⟨c, t, rfl, ht⟩
   let x : X := ⟨_, ⟨a, un _ (fun u e ↦ ⟨⟨_, notMem_inertia_of_comap_ne ((b.2 u e).2 σ hσ)⟩,
     fun _ _ ↦ (e ▸ b).1 _⟩) (by simpa [Subtype.ext_iff, funext_iff, LE.le] using! c)⟩, hw, b⟩
   let P u := ∀ e i, Θ (.inr (j u e, i)) = t i
   have h u (a : P u) : P (u.comap σ) := fun e i ↦ .trans (t₁ _ _ (let := σ.toAlgHom.toAlgebra
-    by ext ψ : 2; exact (map_heckeSplit _ _ t₀ fun _ _ ↦
-      htw ..).trans (heckeSplit_comp_baseChangeGf _ _ (fun y ↦ ⟨adeleMap ↑σ⁻¹ (singleAdele u y)
+    by ext ψ : 2; exact (map_splitDoubleCosetOperator _ _ t₀ fun _ _ ↦
+      htw ..).trans (splitDoubleCosetOperator_comp_baseChangeGf _ _ (fun y ↦ ⟨adeleMap ↑σ⁻¹ (singleAdele u y)
       _, by erw [← adeleMap_apply, adeleMap_adeleMap, σ.toRingEquiv.comp_symm]; simp⟩)
       (levelSpace_anti (kv e.1) (tw _ ψ.2)) fun k h ↦ by simp [Gf.eq_of_supportedOn h (one_mem _)
       fun v ⟨a, b⟩ ↦ b.elim (v.ext (Ideal.comap_injective_of_surjective _ (MulAction.surjective σ)
@@ -308,15 +308,15 @@ lemma exists_baseChange_isIwahoriEigen (h : ∀ u', .below E u' = u.below E ↔ 
   (stdSpace ..).forms κ.baseChange, ∃ P, IsEigenform f'.1 P ∧
   IsWeakBaseChange μ {u.below E} f.1 f'.1 ∧ IsIwahoriEigen (localFormRep _ _ hu) (torusChar fun i ↦
   (θ i).comp (localNorm E u)) f' := have ⟨_, s, _⟩ :=
-    exists_iwahoriHeckeHom_injective (localFormRep (stdSpace _ m) κ.baseChange hu) (v_uniformizer u)
+    exists_iwahoriDoubleCosetHom_injective (localFormRep (stdSpace _ m) κ.baseChange hu) (v_uniformizer u)
   by refine have dN n (t : Fin n → _) : localNorm E u ∘ t ∈ dominantTorus ↔ t ∈ dominantTorus :=
       (by simp [dominantTorus, Monotone, ←
       toNormedField.norm_le_iff]); have M a t := (by constructor <;> intros <;> simp only [*,
-        SetLike.coe_mem, hecke_dominant_eq_iwahoriDegree_smul, map_smul, compactMean_mem_levelSpace,
+        SetLike.coe_mem, doubleCoset_dominant_eq_iwahoriDegree_smul, map_smul, compactMean_mem_levelSpace,
         iwahori_operator_mul (ρ := localFormRep ..), smul_smul] <;> simp
         <;> ring_nf); (exists_isWeakBaseChange_of_matching f (isLocalMatching_proIwahori hu h hD)
         (·) (fun a ↦ iwahoriDegree a.1 * torusChar θ (localNorm E u ∘ a)) ⟨_, s.monotone⟩ s (by
-        simp +contextual [M, mul_comm, -hecke_dominant_eq_iwahoriDegree_smul]) (fun a t ht ↦ ⟨a *
+        simp +contextual [M, mul_comm, -doubleCoset_dominant_eq_iwahoriDegree_smul]) (fun a t ht ↦ ⟨a *
         t, by simpa using! a.2.mul_strictMono ht (by simp [zero_lt_iff]) (by simp), M a t⟩) fun _ y
         _ ↦ trace_restrict_ne_zero (by simp [prod_ne_zero_iff]) (H.1 <| ·.le
         ⟨⟨H.2.1, by simpa using fun a h ↦ ⟨1, by simp [*, H.2, mul_smul]⟩⟩, y⟩) fun _ h ↦

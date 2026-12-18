@@ -39,7 +39,7 @@ lemma thickeningOver.shortExact_oneSubMu : ∃ w,
 /-- For d = 1, λ₁[dT/T] is `restrictToPairs` of the boundary, for the pair (𝔸¹, 𝔸¹ ∖ 0), of the
 pull-back along T of the extension 0 → R[1/p] → B^× → R[1/p]^× → 0, with B =
 `thickeningOver`, first map t ↦ 1 − μt. -/
-lemma hodgeTateMap_symbolClass : hodgeTateMap 1 symbolClass =
+lemma cyclotomicWeightMap_symbolClass : cyclotomicWeightMap 1 symbolClass =
   restrictToPairs (((relFreeAb.shortExact _).2.map_of_exact (restrictAlong _)).extClass.comp
   (H.map _ (genericOver.whiskerLeft Gm.ofCoord) 1 shortExact_oneSubMu.2.extClass) rfl) := by
   choose ω hω eω using symbolClass_one k
@@ -69,18 +69,18 @@ seal genericAlg thickeningOver
 /-- For k embedded in Q̄_p, λ_1 of the class of [1:0] in ℙ¹ comes from a degree-2 class η on
 p-adic tests such that x ↦ x × η has zero kernel on Ext^n(N, R[1/p]) for every flat-valued
 abelian functor N and every n. -/
-lemma projSpace.exists_hodgeTateMap_pointClass_line : ∃ η, hodgeTateMap 1 (pointClass 1
+lemma projSpace.exists_cyclotomicWeightMap_pointClass_line : ∃ η, cyclotomicWeightMap 1 (pointClass 1
   (@affinePoint k _ 1 _ 0 0)) = restrictToPairs η ∧ ∀ {N n} [HasFlatValues N] (x : H N genericCoeff
   n), _root_.cup (genericAlg ⋙ forget₂ ..).mulPairing x η (add_comm 2 n) = 0 → x = 0 := by
   have D {V U} [s : @IsChartCovered k _ 1 V] o : PairRestrictBijective (relFreeAb U) :=
-    (((Comparison.restrict ..).isClosedClass HodgeTatePair.toGeneric).2 _ (relFreeAb.shortExact U).2
+    (((Comparison.restrict ..).isClosedClass PadicFreeModulePair.toGeneric).2 _ (relFreeAb.shortExact U).2
     (s.comap U.ι (by simpa)).pairRestrictBijective).1 s.pairRestrictBijective
   obtain ⟨ξ, ⟨hX, h₁, E⟩, G⟩ := (stdChart k 1 0).exists_isLocalSymbol (z := affinePoint 0 0) (g :=
     X) (fun _ _ ↦ by simp [ComesFromPoints]; erw [mk_eq_mk_iff_cross_mul]; simp +contextual
     [Set.range_unique]) ((mk_mem_stdChart_iff _).2 isUnit_one)
   obtain ⟨⟨ξT, hξ⟩, G⟩ :=
-    (D isOpenSub_offPoints).exists_hodgeTateMap_eq 1 ξ, G.map_eq_smul_pointClass.symm
-  apply_fun hodgeTateMap 1 at E G; simp [hodgeTateMap_map, *, hodgeTateMap_symbolClass,
+    (D isOpenSub_offPoints).exists_cyclotomicWeightMap_eq 1 ξ, G.map_eq_smul_pointClass.symm
+  apply_fun cyclotomicWeightMap 1 at E G; simp [cyclotomicWeightMap_map, *, cyclotomicWeightMap_symbolClass,
     ← restrictToPairs_map] at *
   refine ⟨_, G, fun x s ↦
     DirectSum.of_injective _ ((comp_id.trans x.toTotalH.map_id).symm.trans ?_)⟩

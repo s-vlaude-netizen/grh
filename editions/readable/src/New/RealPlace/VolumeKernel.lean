@@ -77,7 +77,8 @@ lemma IsLabelledTerm.eq_of_frameImage_eq [S.IsAdmissible]
   refine (termsOver.eq_and_mem_classUnip₀ ⟨k, rfl, a⟩ ⟨_, Equiv.injective _
     (Prod.ext (QuotientGroup.eq.2 ?_) e), a'⟩ f).rec fun e x ↦ Prod.ext e (by rw [← o.1.2,
     (DoubleCoset.eq (b := p'.2)).2 ⟨_, mul_mem (inv_mem hu') hu, _, x, by group⟩, e, o'.1.2])
-  use k'⁻¹ * k, mem_besselS_iff_frameImage.2 (by erw [frameImage_inv_mul_eq_iff.2] <;> simp [*,
+  use k'⁻¹ * k, mem_equivarianceGroup_iff_frameImage.2 (by
+                                                 erw [frameImage_inv_mul_eq_iff.2] <;> simp [*,
     frameImage_termPosition]), by simp
 
 /-- Let γ, γ' have level j and equal Z, ξ rows of Z including all below min(j,ϱ). If the middle
@@ -138,7 +139,7 @@ def frameX₀Part := 𝔰.definiteColsᴴ * γ.1.1 * 𝔰.frameCols
 lemma frameVolume_pos : 0 < frameVolume γ := by
   simp_rw [frameVolume, norm_pos_iff, ← exists_mulVec_eq_zero_iff.not, ← mulVec_mulVec]; rintro ⟨⟩
   set w := γ⁻¹.1.1 *ᵥ _ with ← e
-  simpa [inclMatrix_pairingMatrix_eq_one besselFrame_injective, *] using congr(𝔰.frameColsᴴ *ᵥ γ *ᵥ $(e.trans
+  simpa [inclMatrix_pairingMatrix_eq_one frameIndices_injective, *] using congr(𝔰.frameColsᴴ *ᵥ γ *ᵥ $(e.trans
     (dotProduct_star_self_pos_iff.not_left.1 (have := e ▸ U.form_mulVec_mulVec ..
     by simp_all [-sub_mulVec, inclMatrix, entrywise, sum_univ_castSucc, funext_iff,
       forall_fin_succ', add_neg_eq_zero, J₁_eq, RCLike.conj_mul, not_lt_of_ge]))))
@@ -151,17 +152,17 @@ attribute [local simp ←] conjTranspose_submatrix
 
 /-- The volume Δ on G₁ is left invariant under 𝖴⁰: for u in the subgroup 𝖴⁰ of the Bessel
 unipotent group fixing every frame vector, and any y in G₁, Δ(uy) = Δ(y). -/
-lemma frameVolume_mul_left (hu : γ ∈ besselU0) y : frameVolume (γ * y) = frameVolume y := by
-  cases mem_besselU0_iff_unipotentOf.1 (inv_mem hu)
+lemma frameVolume_mul_left (hu : γ ∈ frameFixingUnipotent) y : frameVolume (γ * y) = frameVolume y := by
+  cases mem_frameFixingUnipotent_iff_unipotentOf.1 (inv_mem hu)
   simp [val_unipotentOf_coe, *]
 
 @[fun_prop] lemma continuous_frameVolume : Continuous (@frameVolume 𝔰) := by fun_prop [frameVolume]
 
-/-- Fix `besselSize` y ≤ θ, e: σ ↪ j, V; R, z = Z_j (leading block) invertible. Some measurable
+/-- Fix `equivarianceSize` y ≤ θ, e: σ ↪ j, V; R, z = Z_j (leading block) invertible. Some measurable
 K has ∫K ≤
 ((2θ²)^j/|det z|)^(k+n)(π^|σ|/(|σ|!θ^{2|σ|}|det R|²))^k, and (Δ(y)/Δ(γ⁻¹y))^(k+n) ≤ K(A)
 whenever Z(γ) = Z, `IsNormalForm` j γ, and γf₁, …, γf_j have X₀-components V + (AR,0)z. -/
-lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fintype.{0} σ] (e :
+lemma exists_kernel_frameVolume_le {y θ} (hθ : equivarianceSize y ≤ θ) {σ j} [Fintype.{0} σ] (e :
   σ ↪ Fin j) (R : Matrix σ σ ℂ) (hR : R.det ≠ 0) {Z : 𝔰.FrameMat} {l : j ≤ 𝔰.n} : let i := castLE l
   let z := Z.submatrix i i
   z.det ≠ 0 → ∀ V, ∃ K, Measurable K ∧ ∫⁻ a : Matrix 𝔰.κ σ ℂ, K a ≤ .ofReal (((2 * θ ^ 2) ^ j /
@@ -169,7 +170,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
     (θ ^ Fintype.card σ * ‖R.det‖) ^ 2) ^ 𝔰.k) ∧ ∀ γ A, realFramePairingMatrix γ = Z → IsNormalForm j γ →
     frameX₀Part γ * inclMatrix ℂ i = V + A * R * (inclMatrix ℂ e)ᴴ * z →
     .ofReal ((frameVolume y / frameVolume (γ⁻¹ * y)) ^ (𝔰.k + 𝔰.n)) ≤ K A := by
-  have ⟨ω, ι, g⟩ := _root_.exists_norm_le_of_besselSize_le hθ
+  have ⟨ω, ι, g⟩ := _root_.exists_norm_le_of_equivarianceSize_le hθ
   intro i z hD V
   have := (Units.norm_pos _).trans_le g
   let T := (θ • frameMatrix ω).submatrix i i
@@ -179,7 +180,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
   have hB := (mul_mul_eq_of_mul_eq rfl).symm.trans (nonsing_inv_mul _
     (norm_pos_iff.1 (frameVolume_pos y)).isUnit)
   set B := (_ : 𝔰.FrameMat) * (_ : type_of% 𝔰.frameColsᴴ)
-  let I := inclMatrix ℂ (𝔰.besselFrame ∘ i)
+  let I := inclMatrix ℂ (𝔰.frameIndices ∘ i)
   let p := Z.submatrix id i * z⁻¹
   have o : p.submatrix i id = 1 := mul_nonsing_inv _ hD.isUnit
   let C := T * pᴴ * B
@@ -201,7 +202,8 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
     use X, Y, ?_, by simpa using congr(√‖$u‖)
     convert congr((B + M * tᴴ * 𝔰.J₁) *ᵥ $e).symm <;> simp [← mul_inclMatrix, ← f, t,
       isHermitian.eq, ← U.form_mul_inv_eq, *]
-    simp [I, J₁_eq, (funext fun a ↦ besselFrame_castSucc ⟨a, by lia⟩ : 𝔰.besselFrame ∘ i = _)]
+    simp [I, J₁_eq, (funext fun a ↦ frameIndices_castSucc ⟨a, by
+                                                                lia⟩ : 𝔰.frameIndices ∘ i = _)]
   have k : I = _ := (mul_inclMatrix 𝔰.frameCols i).symm
   let Y := 𝔰.J₁ * t * Tᴴ - Cᴴ
   let W := 𝔰.definiteColsᴴ * Y
@@ -218,7 +220,7 @@ lemma exists_kernel_frameVolume_le {y θ} (hθ : besselSize y ≤ θ) {σ j} [Fi
   let D := C * y.1.1
   let Q := θ⁻¹ • (ω * y)⁻¹.1.1 * I
   convert (posSemidef_bessel (E := Q) (by grw [l2_opNorm_mul, norm_smul, U.norm_inv, g,
-    norm_inclMatrix_le_one] <;> simp [*, i, besselFrame_injective]) D).add
+    norm_inclMatrix_le_one] <;> simp [*, i, frameIndices_injective]) D).add
     (𝔰.zColᴴ * I * z⁻¹ * Tᴴ).posSemidef_conjTranspose_mul_self
   simp [(by simp +contextual [W, ← ext_iff, inclMatrix, J₁_eq] : 𝔰.frameColsᴴ * Y = 0 → Wᴴ * W =
     Yᴴ * (𝔰.J₁ * Y)) (by simp [Y, *, C, ← Matrix.mul_assoc, ← B.conjTranspose_mul]), Y, t,

@@ -6,11 +6,11 @@ field (known result; see Lib.ClassField.HeckeCharacter.SplittingCharExists).
 This file: Global characters of the determinant read through local components at chosen places. -/
 
 
-open Matrix Fintype WeilData Gf Finset
+open Matrix Fintype OscillatorData Gf Finset
 variable {E} [Field E] [CMType E] {n} [Fintype n] {s} {P : Finset _} {μ}
   (𝔠 : SplitTameChar E μ) {k : Gf E n}
 section
-variable [WeilData E]
+variable [OscillatorData E]
 @[simp] lemma upsilonU1_det_of_mem_Kf : k ∈ Kf .. → upsilonU1.1 (detFin s k) = 1 :=
   upsilonU1_hasWeight.apply_det_eq_one
 lemma spaceChar_rankTwist

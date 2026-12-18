@@ -10,8 +10,8 @@ noncomputable section
 
 
 open Matrix MeasureTheory Measure Units MulAction Space Splitting Submodule Pointwise Function Equiv
-  WeilData
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
+  OscillatorData
+variable {E} [Field E] [CMType E] [OscillatorData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
   [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
   {V' : Space E r' t'} (A : W'.Splitting W Unit) (X : V'.Splitting V Unit) (a b : AutChar E)
 
@@ -62,7 +62,7 @@ of A, of its theta integral over [U(V)] is the integral over h of the sum over r
 terms `constTermAt` of ω(g,h)f. -/
 lemma integral_thetaIntegral_lineRadical (h : IsTargetBounded _ V f) g : ∫ q,
   thetaIntegral _ V a b f (lineRadical A q * g) ∂radicalMeasure = ∫ h, ∑' x, constTermAt A
-  (replicateCol _ x) (pairWeil _ V a b (g, h) f) ∂V.quotMeasure := h.elim fun _ ⟨_, h⟩ ↦ by
+  (replicateCol _ x) (pairOscillator _ V a b (g, h) f) ∂V.quotMeasure := h.elim fun _ ⟨_, h⟩ ↦ by
   choose _ k _ _ o e using exists_isCompact_rat_mul_radicalElt_mem A
   simpa [(hasSum_constTermAt A a b).tsum_eq, ← pairTheta_mul] using! integral_integral_swap
     (.of_bound (by fun_prop) _ (.of_forall fun _ ↦ (h ..).trans ((exists_mul_height_pow_le
@@ -73,7 +73,7 @@ x (ω(g,h)f) dh is c times the integral of |t|^(rk V+1) Σ_{ξ∈E^×} θ(`lineT
 ideles mod E^×, [U(V)] and the maximal compact subgroup, when this integrand is integrable.
 
 Known result: Tower property: constant term of a theta lift along an isotropic line. -/
-lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h := pairWeil _ V' a b (g, h) f
+lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h := pairOscillator _ V' a b (g, h) f
   let T β ξ (p : _ × maxCompact E t') := θ _ (lineTerm A X β ξ (F (lineLevi X p.1 * p.2)))
   let Θ p := (ideleAbs p.1.1 ^ (Fintype.card r + 1) : ℝ) * ∑' ξ : Eˣ, T true ↑ξ p
   let ν := (((principalAdeleUnits E).qms haar).prod V.quotMeasure).prod haar
@@ -131,7 +131,7 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
       lintegral_prod]
     congr!; simp (disch := fun_prop) [↓lintegral_count, lintegral_tsum,
       ← lintegral_orbitMeasure_lintegral (ν := @count V.Γ _)]; rfl; repeat fun_prop
-  let k y h := ∑' x : (E ∙ ·) ⁻¹' {y}, constTermAt A (replicateCol _ x.1) (pairWeil _ _ a b (g,
+  let k y h := ∑' x : (E ∙ ·) ⁻¹' {y}, constTermAt A (replicateCol _ x.1) (pairOscillator _ _ a b (g,
     h) f)
   have ek : k (E ∙ X.k.col ()) = _ := funext fun h ↦ (((ofInjective _ ((smul_left_injective _ (mt
     (congrArg (_ * replicateCol _ ·)) (X.pairingMatrix_lk.trans_ne (by
@@ -150,8 +150,8 @@ lemma exists_unfold_constant_term : ∃ c ≠ (0 : ℝ), ∀ a b f g, let F h :=
     h ↦ ((hasSum_subtype_iff_of_support_subset fun y hy ↦ ?_).2 ((hasSum_constTermAt A a
     b).summable.hasSum.tsum_fiberwise _)).tsum_eq.symm)) (ek ▸ q ▸ (O (.inr p)).2.1)
   obtain ⟨⟨⟨⟩, rfl⟩, p, q, r⟩ := e, A.sourceTerm_levi V' (a / upsilonU1) b 1 1 n,
-    (X.homTarget_zeroTerm_pairWeil W · (b / upsilonU1) n 1 1 · · 1),
-    map_mul (pairWeil W' V' a b) (1, n) (g, h)
+    (X.homTarget_zeroTerm_pairOscillator W · (b / upsilonU1) n 1 1 · · 1),
+    map_mul (pairOscillator W' V' a b) (1, n) (g, h)
   clear * - p q r ek; simp_all [lineTerm, radicalElt_mul_iAdelic, η]
   obtain ⟨⟨x, rfl⟩, hx⟩ := not_forall.1 (hy <| tsum_congr · |>.trans tsum_zero)
   exact (V'.witt (.of_ne_zero (x := x) (hx <| · ▸ o _)) ⟨_, X.pairingMatrix_lk⟩ (X.pairingMatrix_kk ▸ by_contra

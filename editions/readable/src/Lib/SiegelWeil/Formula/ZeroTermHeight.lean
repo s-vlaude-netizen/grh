@@ -9,7 +9,7 @@ open ContinuousLinearMap ENNReal Filling Fintype Matrix Real Space Subsingleton 
 
 attribute [-simp] map_zero
 
-variable {E n m n₁ r : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] [Fintype n₁]
+variable {E n m n₁ r : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype m] [Fintype n₁]
   [Fintype r] {s t s₁} {S : Space E n s} {S₁ : Space E n₁ s₁} (T : Space E m t) {p : Type}
   [Fintype p] (D₁ : S.Splitting S₁ r) {A : Matrix n r E} (S' : Space E n s) (T' : Space E m t)
 
@@ -18,7 +18,7 @@ zero-dimensional complement, i.e. decompositions T = lE^p ⊕ kE^p. -/
 abbrev CompleteSplitting (p : Type) [Fintype p] := T.Splitting (stdSpace E Empty) p
 /-- The Weil representation of the pair (S,T) on Hom(S,T) with characters υ^{⌊n/2⌋} and 1, where
 n is the rank of S. -/
-abbrev splitWeil := pairWeil S' T' (1 * WeilData.upsilonU1 ^ (card n / 2)) 1
+abbrev splitOscillator := pairOscillator S' T' (1 * OscillatorData.upsilonU1 ^ (card n / 2)) 1
 /-- The type of E-subspaces L of E^n equal to their own orthogonal complement for the form x*Jy
 of S. -/
 abbrev Lagrangian := {L : Submodule E _ // ∀ y, y ∈ L ↔ ∀ x ∈ L, star x ⬝ᵥ S'.J *ᵥ y = 0}
@@ -29,13 +29,13 @@ variable (P : CompleteSplitting S p) (L : Lagrangian S) (γ : U S.J)
 
 section
 
-attribute [local simp] Splitting.comp splitWeil star_mulVec_dotProduct
+attribute [local simp] Splitting.comp splitOscillator star_mulVec_dotProduct
 
 attribute [simp] sourceTerm_zero ideleAbs_det_dyadicDiag_natCast sqrt_sq_eq_abs abs_of_nonneg
 
 attribute [local simp ←] ext_iff Matrix.mul_assoc
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[local simp↓] lemma forall_colSpan_dot_eq_zero_iff {y} : (∀ x ∈ colSpan A, star x ⬝ᵥ y = 0) ↔
   Aᴴ *ᵥ y = 0 := ⟨fun h ↦ funext (h _ ⟨_, A.mulVec_single_one ·⟩), by aesop⟩
 
@@ -50,7 +50,7 @@ def mixedValue x := θ _ ∘L P.sourceTerm T x
 def CompleteSplitting.lagrangian : Lagrangian S :=
   ⟨colSpan P.k, by simpa [iff_def, forall_and, eq_zero P.i] using exists_decomp_of_orth P⟩
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma Lagrangian.eq_of_le {L L' : Lagrangian S} : L.1 ≤ L' → L =
   L' := by grind +extAll [IsConcreteLE.le_iff]
 /-- For a Lagrangian L of S, a chosen rank r and splitting S = lE^r ⊕ kE^r into dual isotropic
@@ -77,8 +77,8 @@ lemma zeroTerm_lagrangian_eq_theta f : P.lagrangian.zeroTerm T f = θ _ ((P.homS
 complement is S itself, mapped in by γ. -/
 def isometrySplitting : S.Splitting S Empty := by use 0, 0, γ <;> simp [↓← mem_U]
 
-lemma zeroTerm_isometrySplitting f : ((isometrySplitting γ).homSource T).zeroTerm f = splitWeil S T
-  (S.ratEmbed γ⁻¹, 1) f := by ext; erw [zeroTerm_apply, pairWeil_of_mem_Gamma,
+lemma zeroTerm_isometrySplitting f : ((isometrySplitting γ).homSource T).zeroTerm f = splitOscillator S T
+  (S.ratEmbed γ⁻¹, 1) f := by ext; erw [zeroTerm_apply, pairOscillator_of_mem_Gamma,
   homSource_iAdelic, iCoord, eq_zero (kAdelic _), ← (S.ratEmbed γ).mat_inv] <;> simp [Γ]
 
 lemma exists_isometry_orthogonal (l : HasLeftInv A) (h : Aᴴ * S.J * A = 0) : ∃ γ : U S.J,
@@ -102,13 +102,13 @@ lemma exists_lagrangian_equiv_containing : ∃ σ : _ ≃ {L : Lagrangian S // c
   exacts [⟨x ⊕ᵥ 0, by simp⟩, ⟨0 ⊕ᵥ x, by simp⟩,
     by simpa using add_mem (L.2 ⟨_, rfl⟩) ((Lagrangian.completeSplitting _).2.le ⟨x ∘ .inr, rfl⟩ :)]
 
-lemma mixedValue_splitWeil h x f : mixedValue T P x (splitWeil S T (1, h) f) =
+lemma mixedValue_splitOscillator h x f : mixedValue T P x (splitOscillator S T (1, h) f) =
   mixedValue T P (h⁻¹.mat * x) f := by
-  simpa [P.card_eq, pairWeil, eq_one (G.onHom _)] using! congr($(P.sourceTerm_levi T 1 1 1 1 ..) 0)
+  simpa [P.card_eq, pairOscillator, eq_one (G.onHom _)] using! congr($(P.sourceTerm_levi T 1 1 1 1 ..) 0)
 /-- For x ∈ ℕ^p, the operator 2^{−f·rk T·∑x_i} ω(levi(diag 2^{x_i})), with 2 the archimedean
 idele and f the number of infinite places. -/
 def normalisedTorus (x : p → ℕ) := (((2 ^ numInfPlaces E) ^ ∑ i,
-  x i) ^ card m : ℂ)⁻¹ • splitWeil S T (P.levi (dyadicDiag (x ·), 1), 1)
+  x i) ^ card m : ℂ)⁻¹ • splitOscillator S T (P.levi (dyadicDiag (x ·), 1), 1)
 
 @[simp] lemma normalisedTorus_zero : normalisedTorus T P 0 = 1 := by simp [normalisedTorus,
   dyadicDiag, ← Pi.one_def]
@@ -117,7 +117,7 @@ def normalisedTorus (x : p → ℕ) := (((2 ^ numInfPlaces E) ^ ∑ i,
 A_x f)| ≤ N(h)‖f‖ for all h, f and x ∈ ℕ^p, where A_x = `normalisedTorus` T P x. -/
 lemma theta_normalisedTorus_le (hm : 2 * card p < card m) : ∃ N, Measurable N ∧ ∫⁻ h,
   N h ∂T.quotMeasure ≠ ⊤ ∧ ∀ h x f, ‖θ _
-  (splitWeil S T (1, h) (normalisedTorus T P x f))‖ₑ ≤ N h * ‖f‖ₑ := by
+  (splitOscillator S T (1, h) (normalisedTorus T P x f))‖ₑ ≤ N h * ‖f‖ₑ := by
   choose B k M hM using (P.homSource T).exists_tsum_mixedTerm_le
   have hB := (k.prod (isCompact_closedBall_prod_integral (E := E)).matrix).image_auto (fun (a,
     (c : Matrix p p (𝔸 E))) ↦ vecToMat a * c) (by fun_prop [vecToMat])
@@ -128,7 +128,7 @@ lemma theta_normalisedTorus_le (hm : 2 * card p < card m) : ∃ N, Measurable N 
   grw [← (P.hasSum_theta_sourceTerm ..).tsum_eq, enorm_tsum_le_tsum_enorm, mul_left_comm, mul_assoc,
     ← Set.encard_mono ?_, ← hM (.mk' (fun ξ ↦ matToVec ((T.toRatCoords h).1⁻¹.1 * ξ.map toAdele *
     (dyadicDiag (E := E) (x ·)).1)) (by open MatMul in simp [Matrix.map_add])),
-    ← ENNReal.tsum_mul_left, ← (θ _).le_opENorm]; gcongr; erw [mixedValue_splitWeil]
+    ← ENNReal.tsum_mul_left, ← (θ _).le_opENorm]; gcongr; erw [mixedValue_splitOscillator]
   simpa [← sourceTerm_eq_mixedTerm, normalisedTorus, P.card_eq, ← ofReal_norm, field, toRatCoords,
     G.mat] using! congr(‖$(P.sourceTerm_levi T 1 1 (dyadicDiag (x ·)) 1 1 ..) 0‖).le
   use fun ξ k ↦ ⟨(_, _), ⟨k, dyadicDiag_inv_mem x⟩, by simp⟩
@@ -139,17 +139,17 @@ seal CStarMatrix
 
 attribute [local simp ←] ext_iff Matrix.mul_assoc map_mul
 
-lemma norm_zeroTerm_parabolic_mul {E n m p} [Field E] [CMType E] [WeilData E] [Fintype n]
+lemma norm_zeroTerm_parabolic_mul {E n m p} [Field E] [CMType E] [OscillatorData E] [Fintype n]
   [Fintype m] [Fintype p] {s t} {S : Space E n s} {T : Space E m t} {P : CompleteSplitting S p} {g}
-  {a : GL p _} (hk : P.ActsOnFrame g a.1) g' f : ‖P.lagrangian.zeroTerm T (splitWeil S T (g * g', 1)
-  f)‖ = √(ideleAbs a.det) ^ card m * ‖P.lagrangian.zeroTerm T (splitWeil S T (g', 1) f)‖ := by
+  {a : GL p _} (hk : P.ActsOnFrame g a.1) g' f : ‖P.lagrangian.zeroTerm T (splitOscillator S T (g * g', 1)
+  f)‖ = √(ideleAbs a.det) ^ card m * ‖P.lagrangian.zeroTerm T (splitOscillator S T (g', 1) f)‖ := by
   rw [← Prod.mk_one_mul_mk_one, ← rep_apply_apply]
-  simp [zeroTerm_lagrangian_eq_theta, splitWeil, P.card_eq, -one_mul,
-    homSource_zeroTerm_pairWeil (g₀ := 1) (hk := hk)]
+  simp [zeroTerm_lagrangian_eq_theta, splitOscillator, P.card_eq, -one_mul,
+    homSource_zeroTerm_pairOscillator (g₀ := 1) (hk := hk)]
 
 lemma norm_zeroTerm_vacElem_pos g : 0 < ‖P.lagrangian.zeroTerm T
-  (splitWeil S T (g, 1) (vacElem _))‖ := by
-  simp [zeroTerm_lagrangian_eq_theta, pairWeil]; generalize P.homSource T = P,
+  (splitOscillator S T (g, 1) (vacElem _))‖ := by
+  simp [zeroTerm_lagrangian_eq_theta, pairOscillator]; generalize P.homSource T = P,
     G.onHom (g, 1) (s' := t) = g
   have ⟨g₀, h, _⟩ := P.exists_isAdapted_and_frame_eq 1
   choose κ H b _ e _ using P.iwasawa
@@ -166,7 +166,7 @@ f) has modulus ≤ R‖f‖·2^{d(∑u−∑x)rk T}, d the number of infinite pl
 lemma exists_zeroTerm_normalisedTorus_le (P' : CompleteSplitting S r) {K} (Z : Matrix r n (𝔸 E))
   (h : Z * P'.kAdelic = 1) (hK : IsCompact K) : ∃ R : NNReal, ∀ g ∈ K, ∀ x u : p → ℕ,
   Z * g.mat * P.kAdelic * (dyadicDiag (x ·)).1 = Z * g.mat * P.kAdelic * (dyadicDiag (u ·)).1 →
-  ∀ f, ‖P'.lagrangian.zeroTerm T (splitWeil S T (g, 1) (normalisedTorus T P x f))‖ ≤ R * ‖f‖ *
+  ∀ f, ‖P'.lagrangian.zeroTerm T (splitOscillator S T (g, 1) (normalisedTorus T P x f))‖ ≤ R * ‖f‖ *
   ((2 ^ numInfPlaces E) ^ (∑ i, u i - ∑ i, x i : ℤ)) ^ card m := by
   have c := (isCompact_closedBall_prod_integral (E := E)).matrix (m := p) (n := p)
   constructor; introv hg _; choose κ hκ a _ e _ using P'.iwasawa _

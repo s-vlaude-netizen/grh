@@ -6,8 +6,8 @@ see Lib.SiegelWeil.Tower.LargeSideConstantTerm).
 This file: Finite part of isotropic-line term for standard ramified data is a Gauss sum. -/
 
 
-open Matrix WeilData MeasureTheory SemilocalField Space Splitting Fintype MatMul
-variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n']
+open Matrix OscillatorData MeasureTheory SemilocalField Space Splitting Fintype MatMul
+variable {E n n' r r' b s s' t t'} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype n']
   [Fintype r] [Fintype r'] {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
   {V' : Space E r' t'} [Fintype b] (A : W'.Splitting W Unit) (σ' : b ⊕ r' ≃ n') (σ : b ⊕ r ≃ n)
 attribute [local simp] stdColDatum stdForm adaptedFrame mulVec dotProduct iCoord sum_prod_type

@@ -5,7 +5,7 @@ import Lib.Adelic.Transference.MassBasic
 
 Letters of this folder: f = (e₁, …, e_ϱ, z) is the frame, Z(γ) = (h(f_j, γf_l)), κ indexes X₀; 𝖴,
 𝖴⁰, H, S are
-`besselU`, `besselU0`, `besselH`, `besselS`; Gq = 𝖦 = `GRes`; standing hypotheses: `IsAdmissible`.
+`levelUnipotent`, `frameFixingUnipotent`, `frameStabilizer`, `equivarianceGroup`; Gq = 𝖦 = `GRes`; standing hypotheses: `IsAdmissible`.
 This file: Data record for filling, size hypotheses, names for groups, terms, amplitudes and
 constants. -/
 
@@ -23,7 +23,7 @@ structure Filling where
   (N : ℕ) (levelPrime : _ → ℕ) (piBar : (𝔸f E)ˣ) (ϖ : 𝓞 E) (b) chosenPlaces : Fin 2 → Set (FinPlace E)
   [fintypeChosen (i) : Fintype (chosenPlaces i)]
   (columnLevel) (aut_columnLevel (g) : classAut (stdSpace E 𝔰.κ).Γf columnLevel g = ⊥) [hasFiniteType_columnLevel : IsLevel columnLevel]
-  besselSys : InfinitePlace E → BesselSystem 𝔰 b (numInfPlaces E)
+  equivariantSys : InfinitePlace E → EquivariantSystem 𝔰 b (numInfPlaces E)
   piBar_mul_star : piBar * star piBar.1 = N
   N_prime : N.Prime
   N_split (w : FinPlace E) : v (piBar.1 w) = 1 ∨ w.q = N ∧ v (piBar.1 (star w)) = 1
@@ -88,11 +88,11 @@ abbrev GFin := (S.latMiddle (𝔸f E)).G
 /-- The finite group Gq (or 𝖦): the product, over i = 0,1 and the chosen places w above qᵢ, of
 the general linear groups of
 rank dim V over the residue fields at w. -/
-abbrev GRes := ∀ i (w : S.chosenPlaces i), GL 𝔰.BesselIndex (ResField w.1)
+abbrev GRes := ∀ i (w : S.chosenPlaces i), GL 𝔰.BasisIndex (ResField w.1)
 
 /-- The set of tuples choosing, for each infinite place v, one coordinate index of the Bessel
 system at v. -/
-abbrev BesselCoord := ∀ v, (S.besselSys v).I
+abbrev EquivariantCoord := ∀ v, (S.equivariantSys v).I
 
 /-- The set of double cosets U(X₀)(E⁺) \ U(X₀)(𝔸_f) / Kc, for the unitary group of the standard
 form on κ. -/
@@ -129,7 +129,7 @@ def kappa := (S.g * Φ v S.ϖ.val / (2 * π * .I)).re
 
 /-- The scales of the normalised basis at v: κ_v^(ϱ−a)/√N on e_a, 1 on κ, 1/√N on z, and the
 inverse of the scale of e_a on e*_a. -/
-def basisScale : 𝔰.BesselIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
+def basisScale : 𝔰.BasisIndex → ℂ := let s a := S.kappa v ^ (𝔰.ϱ - a) / √S.N; (s ·) ⊕ᵥ
     ((1 ⊕ᵥ fun _ ↦ s 𝔰.ϱ) ⊕ᵥ (s ·)⁻¹)
 
 attribute [local simp] zero_lt_iff forall_fin_succ' splitPairingMatrix middlePairingMatrix pow_mul' fieldEq
@@ -167,7 +167,7 @@ leading
 minors of Z(γ). -/
 abbrev termDisc := frameDisc ↑S.N (S.frameProducts γ)
 
-lemma basisScale_besselFrame : ∀ b, S.basisScale v (𝔰.besselFrame b) =
+lemma basisScale_frameIndices : ∀ b, S.basisScale v (𝔰.frameIndices b) =
   S.kappa v ^ (𝔰.ϱ - b) / √S.N := by simp [basisScale]
 
 lemma coe_kappa : S.kappa v = S.g * Φ v S.ϖ / (2 * π * .I) := conj_eq_iff_re.1 (by
@@ -222,7 +222,7 @@ def ratToFin := S.adelicToFin.comp S.ratToAdelic
 
 /-- The homomorphism including the finite adelic points of U(X₀) in the finite adelic unitary
 group of V, written in the lattice basis. -/
-def inclHFin := S.toLatBasis.toMonoidHom.comp (toBesselH ..)
+def inclHFin := S.toLatBasis.toMonoidHom.comp (toFrameStabilizer ..)
 
 instance : Fintype S.Classes := @ofFinite _ HasFiniteType.finite_classes
 
@@ -240,10 +240,10 @@ def termsOver := {γ | ∃ k, S.reduction k = s ∧ k = S.termPosition c c' γ}
 
 /-- The group 𝖴_c(g) of rational points u of the unipotent group 𝖴 with h_c⁻¹ u h_c ∈ K(g). -/
 def classUnip : Subgroup (S.G E) :=
-  besselU ⊓ (S.principalLevel.comap (MulAut.conj (S.h c)⁻¹)).comap S.ratToFin
+  levelUnipotent ⊓ (S.principalLevel.comap (MulAut.conj (S.h c)⁻¹)).comap S.ratToFin
 
 /-- The subgroup 𝖴⁰_c(g) of the elements of 𝖴_c(g) that fix every frame vector. -/
-def classUnip₀ := S.classUnip c ⊓ besselU0
+def classUnip₀ := S.classUnip c ⊓ frameFixingUnipotent
 
 /-- The number b^(2(ϱ+1)²), the size of the boxes. -/
 def boxSize := S.b ^ (2 * 𝔰.n ^ 2)
@@ -254,28 +254,28 @@ put y_v in `frameBox` `boxSize`; ∑_{γ∈𝖴_c(g)} a(γ)ω(γy) = 1 if a sums
 def IsBoxPartition (ω : _ → ENNReal) := Measurable ω ∧
   (∀ y v, ω y ≠ 0 → InCut (y v) S.b → y v ∈ frameBox S.boxSize) ∧ (∀ y (a : S.classUnip c → _),
   (∀ γ, ∑' u : (S.classUnip₀ c).subgroupOf _, a (u.1 * γ) = 1) → ∑' γ, a γ * ω (S.ratToInf γ *
-  y) = 1) ∧ (∀ y, ω y ≤ 1) ∧ ∀ s y, (∀ v, s v ∈ besselU0 ⊔ besselH) → ω (s * y) = ω y
+  y) = 1) ∧ (∀ y, ω y ≤ 1) ∧ ∀ s y, (∀ v, s v ∈ frameFixingUnipotent ⊔ frameStabilizer) → ω (s * y) = ω y
 
 /-- For y in G_∞ and a tuple i of indices, the product over infinite places v of the i_v-th
 coordinate of the local Bessel function at y_v. -/
-def besselFn (i : S.BesselCoord) := ∏ v, (S.besselSys v).W σ (y v) (i v)
+def equivariantFn (i : S.EquivariantCoord) := ∏ v, (S.equivariantSys v).W σ (y v) (i v)
 
 /-- For rational γ and y in G_∞, the tensor W(y) ⊗ W(γ⁻¹y)^*, with coordinates W_i(y)
 conj(W_j(γ⁻¹y)). -/
-def besselKernel : EuclideanSpace ℂ (S.BesselCoord × S.BesselCoord) :=
-  .toLp 2 fun i ↦ S.besselFn y i.1 * star (S.besselFn ((S.ratToInf γ)⁻¹ * y) i.2)
+def equivariantKernel : EuclideanSpace ℂ (S.EquivariantCoord × S.EquivariantCoord) :=
+  .toLp 2 fun i ↦ S.equivariantFn y i.1 * star (S.equivariantFn ((S.ratToInf γ)⁻¹ * y) i.2)
 
 /-- The number of classes times the number of index tuples of the Bessel systems: the dimension
 of the space of columns. -/
-def columnDim := card S.Classes * card S.BesselCoord
+def columnDim := card S.Classes * card S.EquivariantCoord
 
 /-- The product over infinite places of the constants deg of the local Bessel systems. -/
-def besselDegree := ∏ v, (S.besselSys v).deg
+def equivariantDegree := ∏ v, (S.equivariantSys v).deg
 
-lemma besselDegree_pos : 0 < S.besselDegree := prod_pos fun _ _ ↦ (besselSys ..).deg_pos
+lemma equivariantDegree_pos : 0 < S.equivariantDegree := prod_pos fun _ _ ↦ (equivariantSys ..).deg_pos
 
 /-- The real number 𝖽 = columnDim² / (besselDegree · mass), mass that of rank r. -/
-def mainEnergy := S.columnDim ^ 2 / (S.besselDegree * mass E 𝔰.r)
+def mainEnergy := S.columnDim ^ 2 / (S.equivariantDegree * mass E 𝔰.r)
 
 /-- The number g^{fϱ(2k+2ϱ+1)}, f the number of infinite places of E; used as the order of the
 reduction Ū of the integral points of the unipotent group 𝖴. -/
@@ -283,12 +283,12 @@ abbrev unipOrder := S.g ^ (numInfPlaces E * (𝔰.ϱ * (2 * 𝔰.k + 2 * 𝔰.ϱ
 
 /-- The constant a_* = |S̄| · g^(fϱ(2k + 2ϱ + 1)) · (number of classes) · c_*, with S̄ the image
 in Gq of the Bessel subgroup, k = |κ|, f the number of infinite places. -/
-def packetConst := Nat.card (S.reducedImage besselS) * S.unipOrder * card S.Classes * S.siegelConst
+def packetConst := Nat.card (S.reducedImage equivarianceGroup) * S.unipOrder * card S.Classes * S.siegelConst
 
 /-- The real number 𝖽₁ (or d₁) = |S̄| · `Filling.columnDim`,
 where S̄ is the image of the Bessel subgroup S in
 Gq. -/
-def besselEnergy : ℝ := Nat.card (S.reducedImage besselS) * S.columnDim
+def equivarianceEnergy : ℝ := Nat.card (S.reducedImage equivarianceGroup) * S.columnDim
 
 /-- The real number τ = b^{kf/4}, with k = |κ| and f the number of infinite places of E. -/
 def tailScale := S.b ^ (𝔰.k * numInfPlaces E / 4 : ℝ)
@@ -308,16 +308,16 @@ class IsAdmissible where
   abs_kappa_le v : |S.kappa v| ≤ S.b ^ 23
   N_le : S.N ≤ S.b ^ (60 * 𝔰.n)
   prod_band_le_inv_deg : ∏ v, 𝔰.bandConst * S.b ^ (7 * 𝔰.k) *
-    (|S.kappa v| ^ (2 * 𝔰.ϱ + 1) / (S.g * S.N)) ^ (𝔰.k - 𝔰.n ^ 7) ≤ S.besselDegree⁻¹
-  besselEnergy_le : S.tailScale ^ 44 * S.besselEnergy ≤ S.mainEnergy
-  mainEnergy_le : S.tailScale ^ 18 * S.codimFactor * S.mainEnergy ≤ S.besselEnergy
+    (|S.kappa v| ^ (2 * 𝔰.ϱ + 1) / (S.g * S.N)) ^ (𝔰.k - 𝔰.n ^ 7) ≤ S.equivariantDegree⁻¹
+  equivarianceEnergy_le : S.tailScale ^ 44 * S.equivarianceEnergy ≤ S.mainEnergy
+  mainEnergy_le : S.tailScale ^ 18 * S.codimFactor * S.mainEnergy ≤ S.equivarianceEnergy
   codimFactor_le_one : S.codimFactor ≤ 1
-  card_besselCoord_le : card S.BesselCoord ≤ S.b ^ (2 * 𝔰.k * numInfPlaces E)
+  card_equivariantCoord_le : card S.EquivariantCoord ≤ S.b ^ (2 * 𝔰.k * numInfPlaces E)
   le_relIndex : (S.N ^ 𝔰.k / S.b) ^ numInfPlaces E ≤
     (S.latStabilizer.comap S.inclHFin).relIndex (Kf E _)
   packetConst_mul_mass_le : S.packetConst ≤
-    (1 + S.b⁻¹ ^ 9) * S.mainEnergy * S.besselDegree * 𝔰.openCellConst ^ numInfPlaces E /
-    volÔ E ^ 𝔰.n * (S.unipCovolume * S.frameScaleProd / card S.BesselCoord) ^ 2
+    (1 + S.b⁻¹ ^ 9) * S.mainEnergy * S.equivariantDegree * 𝔰.openCellConst ^ numInfPlaces E /
+    volÔ E ^ 𝔰.n * (S.unipCovolume * S.frameScaleProd / card S.EquivariantCoord) ^ 2
 
 lemma adelicToInf_apply : (S.adelicToInf γ v).1 i j = (γ.1 i j).1 v *
   (S.basisScale v j / S.basisScale v i) := by simp! [adelicToInf, basisScaleGL, U.map, diagGL]
@@ -361,12 +361,12 @@ satisfying `Filling.IsBoxPartition` (arbitrary if there is none). -/
 /-- The amplitude of γ over the classes c, c': the integral over G_∞ of β_c(y) β_c'(γ⁻¹y) W(y) ⊗
 W(γ⁻¹y)^*. -/
 def amplitude := ∫ y,
-  (S.classCutoff c y * S.classCutoff c' ((S.ratToInf γ)⁻¹ * y)).toReal • S.besselKernel γ y
+  (S.classCutoff c y * S.classCutoff c' ((S.ratToInf γ)⁻¹ * y)).toReal • S.equivariantKernel γ y
 
 /-- The integral over G_∞ of β_c(y) β_c'(γ⁻¹y) ‖W(y) ⊗ W(γ⁻¹y)^*‖, in [0, ∞], with β_c the
 cutoffs `Filling.classCutoff` and W the full or cut Bessel function. -/
 def amplitudeAbs := ∫⁻ y,
-  S.classCutoff c y * S.classCutoff c' ((S.ratToInf γ)⁻¹ * y) * ‖S.besselKernel γ y‖ₑ
+  S.classCutoff c y * S.classCutoff c' ((S.ratToInf γ)⁻¹ * y) * ‖S.equivariantKernel γ y‖ₑ
 
 /-- The sum A_T(c, s, c') of the amplitudes of the elements of T that are terms over (c, s, c'). -/
 def amplitudeSum := ∑' γ : ↥(T ∩ S.termsOver c s c'), S.amplitude c c' γ
@@ -394,12 +394,12 @@ def unipotentChar (u : S.GFin) := S.selfDualChar (S.gIdele⁻¹ * simpleRootSum 
 
 /-- The element s of Gq agrees: integral u, u' ∈ 𝖴 with ū s = s ū' have the same value of
 `Filling.unipotentChar`. -/
-def Agrees := ∀ u u', u.1 ∈ besselU → u'.1 ∈ besselU → S.reduction u * s = s * S.reduction u' →
+def Agrees := ∀ u u', u.1 ∈ levelUnipotent → u'.1 ∈ levelUnipotent → S.reduction u * s = s * S.reduction u' →
   S.unipotentChar u = S.unipotentChar u'
 
 /-- A set T of rational elements is stable if u⁻¹γu' ∈ T for all γ ∈ T and all rational points
 u, u' of 𝖴. -/
-def IsStable := ∀ᵉ (u ∈ besselU) (u' ∈ besselU) (γ), u⁻¹ * γ * u' ∈ T ↔ γ ∈ T
+def IsStable := ∀ᵉ (u ∈ levelUnipotent) (u' ∈ levelUnipotent) (γ), u⁻¹ * γ * u' ∈ T ↔ γ ∈ T
 
 /-- The set of rational elements γ of the unitary group with 𝗀(γ) ≠ 0 (`frameDisc`) and link
 equal to Λ. -/

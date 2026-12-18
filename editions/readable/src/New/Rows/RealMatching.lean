@@ -46,10 +46,10 @@ abbrev posFockVector := polyVector (realSigns E (homSigns (n' := a) (blockSigns 
 include hγ
 attribute [local simp↓] mul_pow prod_ne_zero_iff posBlockEmb_spec diagTorus matchedPoly
   pairedDetProd stackedDetProd fst_prod snd_prod fst_sum C_mul' snd_sum smul_smul diagonal_apply
-  AlgHom.map_det realPairWeil_polyVector Nat.card_eq_fintype_card val_posBlockEmb_apply_coe
+  AlgHom.map_det realPairOscillator_polyVector Nat.card_eq_fintype_card val_posBlockEmb_apply_coe
   letterMinor injective_id inl_injective bind₁_bind₁ smul_pow prod_smul prod_pair _root_.funext_iff
 
-lemma realPairWeil_stackedDetProd k u : realPairWeil γ 0 (posBlockEmb j k,
+lemma realPairOscillator_stackedDetProd k u : realPairOscillator γ 0 (posBlockEmb j k,
   u) (posFockVector j (stackedDetProd e fun τ ↦ (η τ · * (k τ).1.1⁻¹ᵀ))) = (∏ τ,
   (k τ).1.1.det ^ card (ι τ))⁻¹ • posFockVector j (stackedDetProd e
   η) := have := congr(posFockVector j $(twoSidedSubst_stackedDetProd e η (u ·) (k⁻¹ ·)))
@@ -59,18 +59,18 @@ lemma realPairWeil_stackedDetProd k u : realPairWeil γ 0 (posBlockEmb j k,
 has κ such that, if ℓ_g(Ω(x)w) = ℓ_{gx₁}(w) and ℓ_x(v) = ℓ′(Q) whenever Ω(1, x)v_{Q₀} = v_Q, then
 κ·ℓ₁(`posFockVector` j (`stackedDetProd` e η)) = ℓ′(`matchedPoly` f j η) for all η. -/
 lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ) (ℓ' : _ →ₗ[ℂ] ℂ), (∀ g x w,
-  ℓ g (realPairWeil γ 0 x w) = ℓ (g * x.1) w) → (∀ x Q, realPairWeil (s := blockSigns f) γ 0 (1,
+  ℓ g (realPairOscillator γ 0 x w) = ℓ (g * x.1) w) → (∀ x Q, realPairOscillator (s := blockSigns f) γ 0 (1,
   x) (polyVector _ Q₀) = polyVector _ Q → ℓ x v = ℓ' Q) → ∀ η,
   κ * ℓ 1 (posFockVector j (stackedDetProd e η)) = ℓ' (matchedPoly (ι := ι) f j η) := by
   let η τ (_ : ι τ) := (1 : Matrix m m ℂ).submatrix (e ∘ inl) id
   let t z : GInf E 1 := fun _ ↦ diagTorus _ fun i ↦ z⁻¹ ^ ite (e.symm i).isLeft 2 1
   let r := j ∘ inl ∘ e ∘ inr
   let Ω y z := let o := diagTorus 1 (const a z⁻¹)
-    (∏ τ, o.1.1.det ^ card (ι τ)) • realPairWeil γ 0 (posBlockEmb j (t z), fun _ ↦ o) y
+    (∏ τ, o.1.1.det ^ card (ι τ)) • realPairOscillator γ 0 (posBlockEmb j (t z), fun _ ↦ o) y
   have : Continuous (posBlockEmb (E :=
     E) j) := by simp [continuous_pi_iff, continuous_U_iff_matrix]; fun_prop
   use matchedPoly f j η, (.imp (fun κ hκ ℓ ℓ' m hx ↦ ?_) <| isClosed_property denseRange_polyVector
-    ((isClosedMap_smul_left fun ℓ : {ℓ : _ →L[ℂ] ℂ // ∀ u w, ℓ (realPairWeil γ 0 (1, u) w) = ℓ w} ↦
+    ((isClosedMap_smul_left fun ℓ : {ℓ : _ →L[ℂ] ℂ // ∀ u w, ℓ (realPairOscillator γ 0 (1, u) w) = ℓ w} ↦
     ℓ.1 (posFockVector j (stackedDetProd e η))).isClosed_range.preimage_of_continuous (f :=
     fun y ℓ ↦ (2 * π)⁻¹ • ∫ θ in 0..2 * π, ℓ.1 (Ω y (.exp θ)))) (fun P ↦ ⟨_, funext fun ⟨ℓ, m⟩ ↦
     (mul_right_comm ..).trans (div_eq_of_eq_mul (fockPairing_star_self_pos (p := ∏ τ,
@@ -100,7 +100,7 @@ lemma real_matching : ∃ Q₀, ∀ v, ∃ κ, ∀ (ℓ : _ → _ →L[ℂ] ℂ)
         X (τ, j (inl i), f (inl k)))) y) = 0 ↔ _ := ?_
       (H · |>.1 ((mul_eq_zero_iff_left (fockPairing_star_self_pos (by simp [-letterMinor])).ne').1
         (fockPairing_polarisation (r := e ∘ inl) _ _ M _ 0 fun k ↦ .trans ?_ ((H _).2
-        (.trans (by simpa [m] using congr(κ * (ℓ (posBlockEmb j k) $(realPairWeil_stackedDetProd j e
+        (.trans (by simpa [m] using congr(κ * (ℓ (posBlockEmb j k) $(realPairOscillator_stackedDetProd j e
         hγ η k⁻¹ 1)))) (congr($hκ ⟨(_ : ℂ) • _, by simp [m]⟩).trans ?_))))))
     rw [← (evalₗ ℂ _).leftInverse_apply_of_inj (bot_unique fun _ ↦
       funext ∘ congrFun) (stackedDetProd ..)]

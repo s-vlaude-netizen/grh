@@ -132,10 +132,10 @@ G. -/
 @[simp] abbrev HasLevel {W S} [Membership _ S] (F : G E s → W) (K : S) :=
   ∀ k ∈ K, ∀ g, F (g * (1, k)) = F g
 
-/-- The j-th Hecke operator on a representation π of GL_n(E_w): the action (`heckeFun`) of
+/-- The j-th Hecke operator on a representation π of GL_n(E_w): the action (`convolutionAction`) of
 the indicator function of `basicDoubleCoset` j, for K = GL_n(O_w). -/
-def heckeGL {A W} [CommSemiring A] [AddCommMonoid W] [Module A W] (π : Representation A
-  (GL n (LocField w)) W) j := heckeFun π (Kw ..) ((basicDoubleCoset n w j).indicator 1)
+def doubleCosetOperatorGL {A W} [CommSemiring A] [AddCommMonoid W] [Module A W] (π : Representation A
+  (GL n (LocField w)) W) j := convolutionAction π (Kw ..) ((basicDoubleCoset n w j).indicator 1)
 
 lemma evalAt_star_GL h (g : GL n _) : (map (evalAt w) (star g)).1 =
   ((map (evalAt u) g).1.map (conjLoc h))ᵀ := by ext1; apply adeleMap_apply

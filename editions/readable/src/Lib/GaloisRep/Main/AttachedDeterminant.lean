@@ -89,10 +89,10 @@ split, where ννᶜ corresponds to χ at w.
 
 Known result: Grunwald–Wang theorem in prime exponent. -/
 lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E] {w :
-  FinPlace E} {A : ClosurePlace} [WeilData E] {p} (hw : w.IsSplit) (hA : IsPlaceOver A w) (hp :
+  FinPlace E} {A : ClosurePlace} [OscillatorData E] {p} (hw : w.IsSplit) (hA : IsPlaceOver A w) (hp :
   p.Prime) (χ : _ →* _) {x₀} (h₁ : χ x₀ ≠ 1) (hχ : ∀ x, χ x ^ p = 1) (ht : ∀ x, Valued.v x.1 = 1 →
   χ (x ^ (w.q - 1)) = 1) : ∃ ν : QZChar Gal(Ω/E), let E' := stepField ν; ∃ (u : FinPlace E')
-    (_ : WeilData E'), IsStep E' (ideleChar ν) ∧ Module.finrank E E' = p ∧ u.IsSplit ∧ (∀ u',
+    (_ : OscillatorData E'), IsStep E' (ideleChar ν) ∧ Module.finrank E E' = p ∧ u.IsSplit ∧ (∀ u',
     u'.below E = w ↔ u' = u) ∧ IsPlaceOver A u ∧ (∀ x, abelianLift ν (reciprocityAt _ w x) = 1) ∧
     ∀ x, abelianLift (symmetrise ν) (reciprocityAt _ w x) = χ x := by
   obtain ⟨_, ν, hν, h⟩ := Fact.mk hp, grunwald hp (((@finite_natCast_mem _ _ _ _ ⟨hp.ne_zero⟩
@@ -113,7 +113,7 @@ lemma exists_step_of_local_char {E} [Field E] [EmbeddedNumberField E] [CMType E]
   obtain ⟨_, ⟨⟩⟩ := isStep_stepField ν hp hν (e₀ ▸ h₁) (h · ∘ .inr)
   simp [← hA.ncard_above_mul_relIndex (ker (symmetrise ν)), Nat.prime_mul_iff,
     Set.ext_iff, LE.le] at hp hg₀
-  use ν, u, (nonempty_weilData_of_unramified fun v e ↦
+  use ν, u, (nonempty_oscillatorData_of_unramified fun v e ↦
     not_dvd_differentIdeal_stepField _ (h · ?_)).some <;> grind [below_star]
 open IsDedekindDomain HeightOneSpectrum Nat ZMod decompGroup QuadField algebraMap
 
@@ -222,7 +222,7 @@ lemma IsWeakBaseChange.exists_attached_descent {ℓ} [ThePrime ℓ] [PadicIso �
     i⟩ ↦ have D : _ ≤ N := x.isPlaceOver.decompGroup_le x.isFrob o (I _ x.isPlaceOver) (by bound)
     have G := x.isPlaceOver.split_completely fun _ h ↦ (D h).1
     (B ⟨_, _, _, (G u i).1 ▸ x.prime_q, a, (G u i).1 ▸ (e ▸ x.isFrob :)⟩ i (by tauto)).rec fun b d ↦
-      (show _ → _ → P' u = P x.w by simp_all [HasHeckePolyAt, heckePoly, he'.1, smul_left_inj]) d.2
+      (show _ → _ → P' u = P x.w by simp_all [HasDoubleCosetPolyAt, doubleCosetPoly, he'.1, smul_left_inj]) d.2
       ((hs.2 _ z u i).2 ⟨by simp [(x.isPlaceOver.reciprocityAt_trivial_iff_decompGroup_le _).2 fun _ h ↦
       (D h).2], G⟩ _ _ (y x.prime_q).2).2 ▸ b _ rfl))⟩
   choose Z h using c.2.1.exists_conj_of_trace_eq _ (.id ..) (h.2.1.comp N.subtype).hasSemiprimeSpan
@@ -245,7 +245,7 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
   (if σ = Φ (.mk σ) then 1 else -1) * (card n * κ.2 (.mk σ) + ∑ i ∈ .range (card n),
   i * κ.1 (.mk σ) i) - (card n).choose 2) ∧ (∀ w (hw : star w ≠ w) x, (Valued.v x.1 = 1 → ∀ {c : ℂ},
   rightRegular ℂ _ _ (atSplit hw (.scalar n x)) f = c • f → θ.1.1 (locIdele w x) = c) ∧
-  (Valued.v x.1 = .exp (-1) → ∀ {Q}, HasHeckePolyAt f w hw Q → θ.1.1 (locIdele w x) =
+  (Valued.v x.1 = .exp (-1) → ∀ {Q}, HasDoubleCosetPolyAt f w hw Q → θ.1.1 (locIdele w x) =
   (-1) ^ card n * Q.coeff 0)) ∧ ∀ g, (r g).1.det = AlgIdeleClassChar.avatar θ g := by
   let z := (scalarFin (E := E) n).comp divStar.1
   choose χ _ e using
@@ -255,7 +255,8 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
   have h x c (h : rightRegular ℂ _ _ (z x) f = c • f) : (χ x).1 =
     c := congr($(e ⟨(x, .mk0 c fun _ ↦ by
       simp_all [IsEigenform, ← inv_apply_eq_iff, eq_comm]), h⟩).1)
-  refine ⟨IsHeckeOfType.toAlgebraic (k := -2 * (card n).choose 2) (by simp; lia)
+  refine ⟨IsIdeleClassCharOfType.toAlgebraic (k := -2 * (card n).choose 2) (by
+                                                                      simp; lia)
     ⟨((rightStab f).comap z).isOpen_mono (e ⟨⟨·, 1⟩, by simpa using! funext ·⟩) (hf.1.preimage
     ((U.isClosedEmbedding_mat (by simp)).continuous_iff.2 (.matrix_diagonal (by simp; fun_prop)))),
     fun x ↦ ?_⟩, congrFun (toAdd_ofAdd _), (and_iff_left_of_imp fun H g ↦ ?_).2 fun w hw x ↦ ?_⟩
@@ -269,9 +270,10 @@ lemma Attached.exists_det_eq_avatar {E n} [Field E] [Fintype n] [CMType E] {κ �
       ((hr.tendsto_charpoly_coeff ..).const_mul _)
      ((tendsto_mostFrobeniiAt (AlgIdeleClassChar.avatar _ · |>.1)).congr' (mem_inf_of_left
       ((AlgIdeleClassChar.eventually_avatar_frob _).mp (eventually_mostFrobenii he.2 fun y a e ↦ e.trans
-      (by simpa [heckeCoeff] using congr(ιℓ $((H ..).2 (v_uniformizer _) (a y.prime_q).2))))))))
+      (by simpa [ideleClassCharCoeff] using congr(ιℓ $((H ..).2 (v_uniformizer _) (a y.prime_q).2))))))))
   have h := (Subtype.ext (Units.ext (by simp [z]; simp [atSplit, ← map_inv, locGL, locIdele, ←
     diagonal_one, star_eq_conjTranspose])) : z (locIdele w x) = atSplit hw (.scalar n x)) ▸ h _
   exact ⟨(by simp [·, h · ·]), fun hx _ ⟨m, _, _, ht⟩ ↦ by simp [*, h _ (by erw [← ht,
-    ← heckeSplit_dual hw 0 _ m hx (zero_add _).symm, heckeGL_zero (by rwa [← mem_sphericalAt_iff,
+    ← splitDoubleCosetOperator_dual hw 0 _ m hx (zero_add _).symm, doubleCosetOperatorGL_zero (by
+                                                                      rwa [← mem_sphericalAt_iff,
     sphericalAt, maxCompactAt, Gf.supportedOn_star])]), ← Complex.ofReal_pow, field, ← pow_mul']⟩

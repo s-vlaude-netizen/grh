@@ -9,7 +9,7 @@ A. Rapinchuk, MSRI Publ. 61 (2013).
 
 This file: Automorphic function invariant at a split place, compact group and torus is constant. -/
 
-open Matrix WeilData Space Splitting G Gf MulAction MatMul Set
+open Matrix OscillatorData Space Splitting G Gf MulAction MatMul Set
 attribute [local simp] smul_smul Prod.map
 attribute [-simp] Algebra.smul_mul_assoc
 
@@ -18,7 +18,7 @@ on S ∪ S̄ (S nonempty) and integral points off S. If invariance under the rad
 the Levi independent of the torus, then D is constant.
 
 Known result: Strong approximation for isotropic unitary groups. -/
-lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+lemma IsAutFunction.apply_eq_apply_one {E n m : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n]
   [Fintype m] {s s₀} {W : Space E n s} {W₀ : Space E m s₀} (H : W.Splitting W₀ Unit) {S D} (hD :
   IsAutFunction W D) (hS : S.Nonempty) (on : HasLevel D (supportedOn n S)) (hK :
   HasLevel D (Kf E n ⊓ trivialOn n S)) (h : (∀ c z g,

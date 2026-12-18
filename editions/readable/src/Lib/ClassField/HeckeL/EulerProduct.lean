@@ -106,7 +106,7 @@ variable {K : _} [Field K] [NumberField K] (ψ : (𝔸f K)ˣ →* ℂˣ) (n : _ 
 
 /-- The character ψ of the finite ideles is the finite part of a Hecke character of type n: its
 kernel is open and ψ(x) ∏_w (Φ_w(x)/|Φ_w(x)|)^{n_w} = 1 on K^×. -/
-def IsHeckeOfType [PlaceEmbedding K] := ψ.ker.IsOpen ∧ ∀ x, ψ (principalIdele x) * ∏ w,
+def IsIdeleClassCharOfType [PlaceEmbedding K] := ψ.ker.IsOpen ∧ ∀ x, ψ (principalIdele x) * ∏ w,
   (Φ w x.1 / ‖Φ w x‖) ^ n w = 1
 
 /-- The condition that the finite idele character ψ is trivial on the local units at the finite
@@ -115,7 +115,7 @@ def CharUnramifiedAt v := ∀ u, Valued.v u.1 = 1 → ψ (locIdele v u) = 1
 
 /-- The function on finite places sending v outside S to the value of ψ at the local idele of
 the chosen uniformiser at v, and v in S to 0. -/
-def heckeCoeff S := indicator Sᶜ fun v ↦ (ψ (locIdele v (uniformizer v))).1
+def ideleClassCharCoeff S := indicator Sᶜ fun v ↦ (ψ (locIdele v (uniformizer v))).1
 
 /-- The Euler product exp(−∑_v log(1 − a_v q_v^{−s})) over the primes of K, a function of real s
 > 1, extended to s = 1 by the limit from the right. -/

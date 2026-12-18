@@ -23,14 +23,15 @@ the cutoff β_c(uy) over u in 𝖴_∞, for the product Haar measure, equals the
 does not depend on c. -/
 lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [StablyUnram E] {𝔰}
   (S : Filling E 𝔰) c [S.IsAdmissible] (y : _ → _) :
-  ∫⁻ u, S.classCutoff c fun v ↦ u v * y v ∂(.pi fun _ ↦ 𝔰.besselInvariantMeasure) = .ofReal S.unipCovolume := by
+  ∫⁻ u, S.classCutoff c fun v ↦ u v * y v ∂(.pi fun _ ↦ 𝔰.levelUnipotentMeasure) = .ofReal S.unipCovolume := by
   let φ := MonoidHom.mk' (fun (γ : S.classUnip c) v ↦
-    (⟨_, γ.2.1.ratToInf_mem_unitriangularOn v⟩ : besselU)) (by aesop)
+    (⟨_, γ.2.1.ratToInf_mem_unitriangularOn v⟩ : levelUnipotent)) (by
+                                                               aesop)
   have n a (j : Subtype (@IsFreeEntry 𝔰 ⟨a, ·⟩)) : inl a ≠ j.1 ∧ j.1 ≠ eStar a := by grind
   let b := (classBasis c).1
   have ⟨M, e, u⟩ : ∃ m, b = fromBlocks 1 0 0 (fromBlocks m 0 0 1) ∧
     genIndex m.det = 1 / S.N ^ numInfPlaces E := by
-    use ?_, by simp [b, classBasis, toBesselH, besselLatticeBasis]; rfl
+    use ?_, by simp [b, classBasis, toFrameStabilizer, besselLatticeBasis]; rfl
     obtain _ := congr(genIndex $(c.out.2).det), congr(genIndex $S.piBar_mul_star),
       genIndex_pos c.out.1.det, genIndex_pos S.piBar
     simp_all [genIndex_natCast, ← sq, le_of_lt]
@@ -49,12 +50,12 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
   have p := ((((measurePreserving_sigma (.symm (.subtypeProdEquivSigmaSubtype
     (@IsFreeEntry 𝔰 ⟨·, ·⟩)))).comp measurePreserving_flip).prod measurePreserving_flip).comp
     (measurePreserving_arrowProdEquivProdArrow ..)).comp
-    (measurePreserving_pi _ _ fun _ : InfinitePlace E ↦ measurePreserving_freeEntries_besselInvariantMeasure)
+    (measurePreserving_pi _ _ fun _ : InfinitePlace E ↦ measurePreserving_freeEntries_levelUnipotentMeasure)
   have hB := (MeasurableSet.univ_pi hF).prod (.univ_pi hF')
   have o := existsUnique_mul_mem_box (V := (fun a ↦ .of (Subtype (IsFreeEntry ⟨a, ·⟩) →
     _)) ⊕ᵥ fun _ ↦ .of _) ((2 * ·.rev) ⊕ᵥ (2 * ·.rev + 1)) (fun u : InfinitePlace E → (𝔰.middlePairingMatrix
-    1).besselU ↦ Sum.rec (fun a j v ↦ (u v).1.1 (inl a) j) fun a v ↦ (freeEntries IsFreeEntry
-    (u v).1.1.1).2 a) (fun _ _ e ↦ funext fun v ↦ injective_freeEntries_besselU congr((($e (inl _)
+    1).levelUnipotent ↦ Sum.rec (fun a j v ↦ (u v).1.1 (inl a) j) fun a v ↦ (freeEntries IsFreeEntry
+    (u v).1.1.1).2 a) (fun _ _ e ↦ funext fun v ↦ injective_freeEntries_levelUnipotent congr((($e (inl _)
     ⟨_, ·.2⟩ v), swap ($e <| inr ·) v))) φ.range (Sum.rec _ _) (Sum.rec _ _) (Sum.rec uF uF') (by
     rintro (a | a) l ⟨x, hx⟩
     rw [← extend_comp Subtype.val_injective x 0] at hx
@@ -74,7 +75,7 @@ lemma Filling.lintegral_classCutoff_eq_unipCovolume {E} [Field E] [CMType E] [St
       simp at h
       clear * - h d
       have r k l : (∀ b, k = inl b → a < b ∨ j = eStar b) → (∀ d, l ≠ eStar d) →
-          (u v).1.1 k l = ite (k = l) 1 0 := by simp; grind [by simpa using mem_besselU.1 (u v).2]
+          (u v).1.1 k l = ite (k = l) 1 0 := by simp; grind [by simpa using mem_levelUnipotent.1 (u v).2]
       simpa [(by grind : inl a ≠ j), sub_eq_iff_eq_add'] using (sum_eq_zero fun k _ ↦
           mul_eq_zero.2 (or_not.imp (sub_eq_zero_of_eq ∘ x.2 _ k) fun n ↦ by
         have A c (_ : j = eStar c) :=

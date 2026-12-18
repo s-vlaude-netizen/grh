@@ -18,11 +18,11 @@ open AutChar ComplexConjugate Fintype G Gf MatMul Matrix MeasureTheory AuxPair P
   ThetaKernel
 
 variable {E r n N a l} [Field E] [CMType E] [Fintype r] [Fintype n] [Fintype N] [Fintype l]
-    [WeilData E] {O : AuxPair E r n} {z} (V : DividedSplitting N l a O z) {l₀} [Nonempty r] (hO :
+    [OscillatorData E] {O : AuxPair E r n} {z} (V : DividedSplitting N l a O z) {l₀} [Nonempty r] (hO :
   O.FitsParams l₀) (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1) {Ξ} (hM :
   ∀ (i) (v : (x : O.ChosenIndex) → _), v i ≠ 0 → (O.formAction.asAlgebraHom
   (piTensorElem fun i ↦ reflectionSum (O.ψ _) (v i))) Ξ = 0) (h0 : O.θ Ξ = 0) {w} {hw : _ ≠ w} {hS}
-  (hH : O.heckePolyOnForms hw hS (O.testValue w) Ξ = 0) (hn : 2 * card r + 2 * card N + 3 < card n)
+  (hH : O.doubleCosetPolyOnForms hw hS (O.testValue w) Ξ = 0) (hn : 2 * card r + 2 * card N + 3 < card n)
 
 include hO hQ hM h0 hH hn
 
@@ -33,23 +33,25 @@ lift zero to W ⊕ H^N (character aυ^N) for data that are the vacuum off the le
 
 Non-lifts sharing one Hecke root have zero theta periods. -/
 lemma descentsVanish_hypSum u : DescentsVanish (hypSum N O.W) (stdSpace E n) (O.a *
-  WeilData.upsilonU1 ^ card N) O.places.conjClosureᶜ (star (algFormCoeff 1 (pairingMatrixForm u) Ξ.1)) := by
-  have p := pairWeil_integrated O.W (stdSpace E n) O.a O.b
+  OscillatorData.upsilonU1 ^ card N) O.places.conjClosureᶜ (star (algFormCoeff 1 (pairingMatrixForm u) Ξ.1)) := by
+  have p := pairOscillator_integrated O.W (stdSpace E n) O.a O.b
   simp [theta_eq_smul_star_lift_swap, -card_pi] at h0
   refine' descentsVanish_add_planes (descentsVanish_of_reflectionSum _ hQ hM fun P ↦ funext fun g ↦
     highestVector_cyclic (O.isHCParam_paramV · |>.1) O.detExp (.proj g ∘ₗ liftBilin _ _ ∘ₗ ⟨⟨fun u ↦
     ⟨_, (isAutomorphic_star_algFormCoeff (pairingMatrixForm u) Ξ).mem_rapidFunctions⟩, _⟩, _⟩) u
     (.inr fun x ↦ _)) (removePlanes ..) _ hw _ (by grind [star_star]) (by simp [funext_iff,
     ← algFormCoeff_algFormRep, ↓mem_levelSpace.1 (Ξ.mem_sphericalAt hS)]) _
-    ((map_heckePolyOp ((starLinearEquiv ℂ).1 ∘ₛₗ _) _ (by simp [funext_iff,
+    ((map_doubleCosetPolyOp ((starLinearEquiv ℂ).1 ∘ₛₗ _) _ (by
+                                                          simp [funext_iff,
     algFormCoeff_algFormRep])).symm.trans ((congrArg _ congr(($hH).1)).trans (map_zero _))) hn
   any_goals simp [↓isAutomorphic_star_algFormCoeff, algFormCoeff,
     funext_iff, ↓HasWeight.charUnramifiedAt, testValue, frobValue]
   simpa [algFormCoeff_apply, ← pairingMatrixForm_conjWeylRep (e := O.detExp) x (highestVector _ _),
-    liftBilin, pairWeil_apply, realConv, lift, mul_left_comm _ _⁻¹, mul_assoc] using
+    liftBilin, pairOscillator_apply, realConv, lift, mul_left_comm _ _⁻¹, mul_assoc] using
     congrFun (((pairThetaKer ..).swap.lift_omega_left (isAutomorphic_star_algFormCoeff _ Ξ)
     (x⁻¹, 1)).symm.trans (congr(lift _ $(p ..) _).trans (((hO.isEdge.2.lift_isForm_and_eq_realConv _
-    (by simp [realPairWeil_polyVector, negCount])).choose_spec _ (by simp [p])
+    (by simp [realPairOscillator_polyVector, negCount])).choose_spec _ (by
+                                                                     simp [p])
     (isForm_ofAlgForm O.isHCParam_paramV Ξ.1).conj).2.trans (congrArg _ h0)))) g
 
 set_option backward.isDefEq.respectTransparency false
@@ -69,9 +71,9 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
   obtain ⟨o, s, t⟩ := (exists_reduceAt_mul_incl_eq hY e').choose_spec
   simp_rw [inner_pointForm] at hf; set A := Exists.choose _
   let D : _ →* G E 1 := blockEmb (e := ε) elim_one_one.symm
-  have ⟨y, z⟩ := not_forall.1 (eq_zero_of_realVec (f := pairWeil O.W (stdSpace ..) O.a b⁻¹ (g, 1,
+  have ⟨y, z⟩ := not_forall.1 (eq_zero_of_realVec (f := pairOscillator O.W (stdSpace ..) O.a b⁻¹ (g, 1,
     h₁) (vacElem _)).mt fun e ↦ by simpa using congr(dataInner _ $e $e))
-  rw [← θ_ϱ, varrho_pairWeil, ← pairTheta] at z
+  rw [← θ_ϱ, varrho_pairOscillator, ← pairTheta] at z
   set v := (O.W.hom (stdSpace E N)).ϱ _ _
   let φ j := (O.W.hom (stdSpace ..)).boxProd (homSigns_sum_target (e := ε) (by simp)) v (modDatum
     O.W (stdSpace ..) 𝔪 Ψ (polyVector _ (fockLetters O.signs O.ord (-1) (nablaBasis ℂ _ κ j))))
@@ -87,23 +89,23 @@ lemma stdClassSum_period_eq_zero (ε : N ⊕ l ≃ n) {κ Y e'} hY (C : _ →ₗ
     F h := congr(∑ j, $((pairThetaKer ..).swap.theta_rat_mul _ m h) * $((Y j).2 _ m h))
   have e y h : F (D (h₁, y, h)) = pairTheta _ _ O.a b⁻¹ v (g, h₁) * conj (f h) := by
     simp (disch := simp [blockEmb]) only [F, φ, pairTheta, D, ← inv_mul_cancel b,
-      theta_boxProd_target, mul_assoc, modDatum, pairWeil_boxProd_target (g₁ := (1, h₁)) (g₂ := (y,
-      h)) .., ← Finset.mul_sum, ← rep_apply_apply, pairWeil_integrated_right,
-      (by simp : (g, y, h) = (g, ↑h) * (1, y, 1)), realPairWeil_fockLetters]
+      theta_boxProd_target, mul_assoc, modDatum, pairOscillator_boxProd_target (g₁ := (1, h₁)) (g₂ := (y,
+      h)) .., ← Finset.mul_sum, ← rep_apply_apply, pairOscillator_integrated_right,
+      (by simp : (g, y, h) = (g, ↑h) * (1, y, 1)), realPairOscillator_fockLetters]
     erw [hf, ← pairingMatrixForm_conjWeylRep (D (1, y, h)).1⁻¹, hC _ y⁻¹ _ (by
                                                                       tauto),
       pi_eq_sum_univ' (conjWeylRep κ _ _ _), toLin'_apply, ← star_inj]
     simp [algFormCoeff_apply, mul_assoc, highestWeightRep, schur_map, -map_inv]; tauto
   have := (period_eq_zero (by fun_prop) hΓ (fun c m h ↦ sum_congr _ _ fun j ↦ by erw [← mul_one g, ←
-    mk_mul_mk, pairTheta_mul, pairWeil_eq_smul_of_projOn_eq _ (hφ j)] <;> simp [↓m,
+    mk_mul_mk, pairTheta_mul, pairOscillator_eq_smul_of_projOn_eq _ (hφ j)] <;> simp [↓m,
     upsilonU1_det_of_mem_Kf m.1, mul_assoc h, ← (commute_supportedOn_trivialOn
     o (supportedOn_compl.le m.2)).eq, ← algFormCoeff_algFormRep, Ξ.algFormRep_eq_self_of_mem
     (inf_trivialOn_le_levelOf ⟨m.1, supportedOn_compl.le m.2⟩)]) ε (by simp) (fun ψ hψ ↦ funext
     fun a ↦ .trans (by simp [hypSum, lift, F, theta_boxProd_source, pairTheta, Finset.mul_sum,
-    mul_comm O.a, pairWeil_boxProd_source, mul_assoc, -θ_apply]) ((integral_finsetSum _ fun j _ ↦
+    mul_comm O.a, pairOscillator_boxProd_source, mul_assoc, -θ_apply]) ((integral_finsetSum _ fun j _ ↦
     integrable_theta_mul _ (Y j).mem_rapidFunctions ..).trans (sum_eq_zero _ fun j ↦
     congrFun ((lift_omega_left _ (isAutomorphic_star_algFormCoeff _ Ξ) (1, x *
-    A)⁻¹).symm.trans (descentsVanish_hypSum hO hQ hM h0 hH hn _ _ (projOn_pairWeil
+    A)⁻¹).symm.trans (descentsVanish_hypSum hO hQ hM h0 hH hn _ _ (projOn_pairOscillator
     ((boxProd_projOn ..).symm.trans congr(boxProd homSigns_sum_source $hψ $(hφ j))) _ fun w m ↦
     onHom_atPlace_mem (by simp) ((not_or.1 m).elim (mem_supportedOn.1 (inv_mem o) w) ▸ one_mem _))))
     (.sum (a, g))))) h₁).symm.trans (integral_quotMeasure_eq_classSum (fun γ _ h ↦ .trans (by

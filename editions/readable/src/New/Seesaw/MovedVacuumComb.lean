@@ -9,7 +9,7 @@ open Matrix Complex AddSubgroup Finset
 /-- Let g be finite, cC = Δ_f(g), and g(x + Ô^n) ⊂ A. If dc/|Δ_f(g)|² is integral away from q
 and, under p, all |σc| ≤ 1, then ω(g)ϱ_f(x)vac is an admissible combination of the
 Cϱ_f(z)vac, z ∈ A, of denominator d and size 1. -/
-lemma isAdmissibleComb_weil_vacElem {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+lemma isAdmissibleComb_oscillator_vacElem {E n : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n]
   {s} (V : Space E n s) {q g x A p d C c} (e : c * C = finMultiplier g) (I : ∀ y ∈ stdLattice E n,
   g *ᵥ (x + y) ∈ A) (hc : (d : ℕ) * (c / ‖finMultiplier g‖ ^ 2) ∈ integralAway q) (hp : p →
   ∀ σ : ℂ ≃+* ℂ, ‖σ c‖ ≤ 1) : IsAdmissibleComb (C • V.finHeisOp

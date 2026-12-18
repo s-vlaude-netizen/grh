@@ -24,9 +24,9 @@ abbrev nthPowerSeq := kerComplex (M := .mk (of <| ℚ →+ (ringOf g ⋙ Gm) ·)
 
 /-- The Tate module of the multiplicative group: the functor sending c to the group of
 homomorphisms χ from ℚ to the units of g(c) with χ(1) = 1. -/
-abbrev tateModule := (nthPowerSeq g).X₁
+abbrev rootsOfUnityModule := (nthPowerSeq g).X₁
 
-instance : HasFlatValues (tateModule g) :=
+instance : HasFlatValues (rootsOfUnityModule g) :=
   ⟨fun c ↦ have : HasUniqueDiv (ℚ →+ (ringOf g ⋙ Gm).obj c) := ⟨fun n hn t t' h ↦
     AddMonoidHom.ext fun s ↦ by
       simpa [← map_nsmul, mul_div_cancel₀, hn, -Functor.comp_obj] using congr($h (s / n))⟩
@@ -50,23 +50,23 @@ def cyclotomicRootSystem : {χ : Multiplicative ℚ →* Aˣ // χ (.ofAdd 1) = 
   (by aesop) h) (ne ℓ)))).elim fun x _ ↦ ⟨(ℓ • x).toMultiplicativeLeft, by simpa [← map_nsmul, *]⟩)
 
 variable (g) in
-/-- The section of the Tate module `tateModule` given by a chosen χ: ℚ → Aˣ with χ(1) = 1 and
+/-- The section of the Tate module `rootsOfUnityModule` given by a chosen χ: ℚ → Aˣ with χ(1) = 1 and
 χ(1/ℓ) a root of the ℓ-th cyclotomic polynomial. -/
-def tateGen : freeAb (pointFunctor C) ⟶ tateModule g := freeAb.desc (fun c _ ↦
+def rootsOfUnityGen : freeAb (pointFunctor C) ⟶ rootsOfUnityModule g := freeAb.desc (fun c _ ↦
   ⟨.comp (.mk' .up (by tauto)) ((Units.map (algebraMap A (g c).1).1).comp _).toAdditiveRight,
   congrArg _ (congr(Units.map _ $(cyclotomicRootSystem.2.1)).trans
   (map_one _))⟩) (by intros; congr; ext; exact Gm.ext.2 ((g.map _).1.hom.2 _).symm)
 
 /-- Let ℓ be invertible in A. If ℓ kills S' and F satisfies Zariski descent along g, then the map
-S' → S'⊗T, x ↦ x⊗ε (T the Tate module, ε = `tateGen`), induces bijections on all Ext^n(−, F). -/
-lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZariskiDescent (ringOf g) F) :
-  IsCohomEquiv F (tensorPoint (tateGen g) S') := by
-  have D {c} (t : tateModule g c) : ℓ • t.1.comp (.mulRight ℓ⁻¹) = t.1 := by
+S' → S'⊗T, x ↦ x⊗ε (T the Tate module, ε = `rootsOfUnityGen`), induces bijections on all Ext^n(−, F). -/
+lemma isCohomEquiv_rootsOfUnityGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZariskiDescent (ringOf g) F) :
+  IsCohomEquiv F (tensorPoint (rootsOfUnityGen g) S') := by
+  have D {c} (t : rootsOfUnityModule g c) : ℓ • t.1.comp (.mulRight ℓ⁻¹) = t.1 := by
     ext; simp [← map_nsmul, mul_left_comm]
   refine LocalIso.isCohomEquiv ⟨fun c (s : S' c) e ↦ hF fun d f m M ↦ ?_,
     fun c t ↦ t.inductionOn (fun s t ↦ hF fun d f m M ↦ ?_) fun _ _ ↦ add_mem⟩
   all_goals
-    let ε := tateGen g c (.of ⟨⟩)
+    let ε := rootsOfUnityGen g c (.of ⟨⟩)
     let ψ := (algebraMap _ (Localization.AtPrime m)).comp ((ringOf g).map f.1).1
     let x := (restrictRootsOfUnity ψ ℓ).toAdditive.comp (.mk' (fun t ↦ ⟨(t.1 (1 / ℓ)).1,
       congr($(congr($(D t) 1).trans t.2).1)⟩) (by tauto))
@@ -74,7 +74,7 @@ lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZaris
     rcases mk (map_natCast φ ℓ ▸ (u.3.map φ).ne_zero),
       (IsTest.exists_valuationSubring_atPrime (by exact (g d).2) m).1
     have h : IsPrimitiveRoot (x ε).1 ℓ := .coe_units_iff.1 (isRoot_cyclotomic_iff.1 (by
-      simpa only [ε, tateGen, freeAb.desc_of] using
+      simpa only [ε, rootsOfUnityGen, freeAb.desc_of] using
         map_cyclotomic ℓ φ ▸ cyclotomicRootSystem.2.2.map))
   · obtain ⟨_, l⟩ := AddCommGroup.zmodModule (hS c), (h.zpowers_eq ▸ h.zmodEquivZPowers).symm
     use 1, m.one_notMem, fun _ _ _ ↦ (smul_eq_zero_iff_right (l.map_ne_zero_iff.2 (h.ne_one
@@ -89,36 +89,37 @@ lemma isCohomEquiv_tateGen (hS : ∀ c (x : S' c), ℓ • x = 0) (hF : HasZaris
       mul_one])⟩)).trans (by rw [← smul_tmul, hS, zero_tmul])))⟩
 
 /-- The action of the Tate module T on a coefficient M: the class in Ext⁰(M⊗T, M) whose
-pull-back along x ↦ x⊗ε, ε = `tateGen`, is the identity. -/
-def TorsionCoeff.tateAction (M : TorsionCoeff g) :=
-  Function.surjInv (isCohomEquiv_tateGen M.killed M.zariski_descent 0).2 (.mk₀ (𝟙 _))
+pull-back along x ↦ x⊗ε, ε = `rootsOfUnityGen`, is the identity. -/
+def TorsionCoeff.rootsOfUnityAction (M : TorsionCoeff g) :=
+  Function.surjInv (isCohomEquiv_rootsOfUnityGen M.killed M.zariski_descent 0).2 (.mk₀ (𝟙 _))
 
 variable {C'} [Category C'] (K : TorsionCoeff g) (φ : C' ⥤ C) (M' : TorsionCoeff (φ ⋙ g)) (T :
   TotalH (φ ⋙ K.F) M'.F) [HasFlatValues F]
 
-lemma TorsionCoeff.tateGen_comp_tateAction y : pullbackAlong (tensorPoint (tateGen g) S') (.comp
-  (.map _ y) K.tateAction.toTotalH) = y := by erw [← comp_assoc_of_sq (y.naturality _),
+lemma TorsionCoeff.rootsOfUnityGen_comp_rootsOfUnityAction y : pullbackAlong (tensorPoint (rootsOfUnityGen g) S') (.comp
+  (.map _ y) K.rootsOfUnityAction.toTotalH) = y := by
+                                              erw [← comp_assoc_of_sq (y.naturality _),
   y.map_id, homClass_comp_of, Function.surjInv_eq (f := H.map ..), y.comp_id]
 
 /-- For coefficients K along g and M' along g∘φ, every class T in total Ext(K∘φ, M') commutes
-with the actions `TorsionCoeff.tateAction` of the Tate module: T∘μ_K = μ_{M'}∘(T⊗1). -/
-lemma TorsionCoeff.tateAction_comm : mapThenComp (restrictAlong φ) T K.tateAction.toTotalH =
-  .comp (.map _ T) M'.tateAction.toTotalH := (isCohomEquiv_tateGen (S' := φ ⋙ _)
+with the actions `TorsionCoeff.rootsOfUnityAction` of the Tate module: T∘μ_K = μ_{M'}∘(T⊗1). -/
+lemma TorsionCoeff.rootsOfUnityAction_comm : mapThenComp (restrictAlong φ) T K.rootsOfUnityAction.toTotalH =
+  .comp (.map _ T) M'.rootsOfUnityAction.toTotalH := (isCohomEquiv_rootsOfUnityGen (S' := φ ⋙ _)
   (fun _ ↦ K.killed _) M'.zariski_descent).bijective_totalH.1 (by simpa only [map_comp_assoc,
-  map_homClass, id_comp, tateGen_comp_tateAction, CategoryTheory.Functor.map_id] using!
-  congr((TotalH.map (restrictAlong φ) $(K.tateGen_comp_tateAction (.homClass (𝟙 _)))).comp T))
+  map_homClass, id_comp, rootsOfUnityGen_comp_rootsOfUnityAction, CategoryTheory.Functor.map_id] using!
+  congr((TotalH.map (restrictAlong φ) $(K.rootsOfUnityGen_comp_rootsOfUnityAction (.homClass (𝟙 _)))).comp T))
 
 /-- For S flat, ξ in total Ext(P, T), T the Tate module: y ↦ y·ξ from total Ext(S, M) to Ext(S ⊗
-P, M), composing S ⊗ ξ, y ⊗ T, `TorsionCoeff.tateAction`. -/
+P, M), composing S ⊗ ξ, y ⊗ T, `TorsionCoeff.rootsOfUnityAction`. -/
 def TorsionCoeff.mulClass {S P : AbFunctor C} (M : TorsionCoeff g) [HasFlatValues S] (ξ : TotalH P
-  _) := (ξ.map (abTensor S)).comp.comp (mapThenComp (abTensor.flip _) M.tateAction.toTotalH)
+  _) := (ξ.map (abTensor S)).comp.comp (mapThenComp (abTensor.flip _) M.rootsOfUnityAction.toTotalH)
 
 lemma TorsionCoeff.mulClass_naturality {C C'} [Category C] [Category C'] {ℓ A} [CommRing A] {g :
   C ⥤ TestOver A} [u : InvertsPrime A ℓ] {S P : AbFunctor C} (K : TorsionCoeff g) (φ : C' ⥤ C) (M' :
   TorsionCoeff (φ ⋙ g)) (T : TotalH (φ ⋙ K.F) M'.F) [HasFlatValues S] ξ y : mapThenComp
   (restrictAlong φ) T (K.mulClass ξ y) = M'.mulClass (S := φ ⋙ S) (P := φ ⋙ P) (.map (restrictAlong
   φ) ξ) (mapThenComp (restrictAlong φ) T y) := .trans (by erw [map_comp_assoc, map_comp_assoc,
-  K.tateAction_comm, TotalH.map_map, TotalH.map_map (abTensor.flip _),
+  K.rootsOfUnityAction_comm, TotalH.map_map, TotalH.map_map (abTensor.flip _),
   ξ.map_map (restrictAlong φ) _, TotalH.map_map (restrictAlong φ)]; rfl)
   (congrArg _ (map_comp_assoc ..)).symm
 
@@ -235,7 +236,7 @@ def projLine.cocycle : Cocycle (freeAb (projLineAlong g)) (ringOf g ⋙ Gm) :=
 
 /-- The class η in Ext²(ℤ[P¹], T) along g, T the Tate module of G_m: the Yoneda product of the
 class of the cocycle of O(1) and the Kummer class. -/
-@[irreducible] def etaClass : H (freeAb (projLineAlong g)) (tateModule g) 2 :=
+@[irreducible] def etaClass : H (freeAb (projLineAlong g)) (rootsOfUnityModule g) 2 :=
   (projLine.cocycle g).shortExact_extension.extClass.comp (shortExact_nthPowerSeq _).extClass rfl
 
 /-- A chosen family of classes S ⊗ η in Ext²(S ⊗ ℤ[P¹], S ⊗ T), for all S and all functors to
@@ -244,7 +245,7 @@ abbrev TorsionCoeff.etaTensor :=
   Classical.indefiniteDescription _ (exists_tensor_class (etaClass (𝟭 (TestOver A))))
 
 /-- The family `TorsionCoeff.etaTensor` along g: for each S, the chosen class S ⊗ η in
-Ext²(S ⊗ ℤ[P¹], S ⊗ T), with T the Tate module `tateModule`. -/
+Ext²(S ⊗ ℤ[P¹], S ⊗ T), with T the Tate module `rootsOfUnityModule`. -/
 def etaHomClass := TorsionCoeff.etaTensor.1 C g
 
 variable {g : C ⥤ TestOver A} {Y : C ⥤ Type 1} (M : TorsionCoeff g)
@@ -289,21 +290,22 @@ lemma exists_etaClass_supported_diagonal (q q' : (projLineAlong g).sections) : �
     ⟨(span_singleton_eq_top.1 x.2).unit⟩) (by simp [Gm.ext]; tauto))))⟩
 
 /-- The homomorphism sending b: ℤ[pt] → ℤ[P¹] to the class in Ext²(M, M) given by M ⊗ b, then M
-⊗ η, then the action `TorsionCoeff.tateAction` of the Tate module. -/
+⊗ η, then the action `TorsionCoeff.rootsOfUnityAction` of the Tate module. -/
 @[irreducible] def TorsionCoeff.etaAt (M : TorsionCoeff g) :
   (freeAb (pointFunctor C) ⟶ freeAb (projLineAlong g)) →+ H M.F M.F 2 := .mk'
-  (fun b ↦ H.map _ (tensorPoint b _) 2 ((etaHomClass g _).comp M.tateAction rfl)) fun a b ↦ by
+  (fun b ↦ H.map _ (tensorPoint b _) 2 ((etaHomClass g _).comp M.rootsOfUnityAction rfl)) fun a b ↦ by
   simp [H.map, ← Ext.add_comp, ← Ext.mk₀_add]; congr; ext; apply tmul_add
 
 lemma TorsionCoeff.comp_etaAt b y : TotalH.comp y (M.etaAt b).toTotalH = pullbackAlong
   (tensorPoint b S') (TotalH.comp (etaHomClass g S').toTotalH (mapThenComp (abTensor.flip _)
-  M.tateAction.toTotalH y)) := by erw [etaAt, ← TotalH.comp_assoc_of_sq ((etaTensor.2 ..).1 ..),
+  M.rootsOfUnityAction.toTotalH y)) := by
+                                  erw [etaAt, ← TotalH.comp_assoc_of_sq ((etaTensor.2 ..).1 ..),
   ← TotalH.comp_assoc_of_sq (y.naturality _), y.map_id, comp_of, homClass_comp_of]; rfl
 
 lemma TorsionCoeff.etaAt_naturality (M' : TorsionCoeff (φ ⋙ g)) (T : TotalH (φ ⋙ M.F) M'.F) b :
     mapThenComp (restrictAlong φ) T (M.etaAt b).toTotalH =
   TotalH.comp T (M'.etaAt (φ.whiskerLeft b)).toTotalH := by
-  erw [comp_etaAt, ← M.tateAction_comm φ, etaAt, Ext.toTotalH, ← homClass_comp_of, ← comp_of,
+  erw [comp_etaAt, ← M.rootsOfUnityAction_comm φ, etaAt, Ext.toTotalH, ← homClass_comp_of, ← comp_of,
     map_comp_assoc, map_comp_assoc, map_homClass, (etaTensor.2 ..).2.2]; rfl
 
 variable {A : Type} [CommRing A] {g : C ⥤ TestOver A} {S : AbFunctor C} [InvertsPrime A ℓ] (M :

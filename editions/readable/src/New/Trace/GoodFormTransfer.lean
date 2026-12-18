@@ -24,7 +24,7 @@ attribute [local instance high] Finite.linearMap Finite.map
 /-- Assume `HasGap` for the signatures s, s' of V, V'. If a, a' times the series with terms
 `Data.rallisTerm` converge to B(z, y) on V and B'(z, y) on V' for all z, y, one p in
 `Data.doubleCosetAlgebra` has B = a⟨z, py⟩ and B' = a'⟨z, py⟩. -/
-lemma exists_common_hecke_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y,
+lemma exists_common_doubleCoset_rallis ϑ j {a a'} {B B' : _ → _ → ℂ} (h : ∀ z y,
   HasSum (a * D.rallisTerm ϑ j V z y ·) (B z y))
   (h' : ∀ z y, HasSum (a' * D.rallisTerm ϑ j _ z y ·) (B' z y)) : ∃ p : D.doubleCosetAlgebra,
   (∀ z y, B z y = a * inner ℂ z (p.1 V y)) ∧ ∀ z y, B' z y = a' * inner ℂ z (p.1 V' y) := by
@@ -53,15 +53,15 @@ principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebra` has the sam
 of V and of V'.
 
 Good forms on different unitary groups have equal traces. -/
-lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.heckeOnGood V' p) := by
+lemma trace_doubleCosetAlgebraOnGood_eq p : trace ℂ _ (D.doubleCosetAlgebraOnGood V p) = trace ℂ _ (D.doubleCosetAlgebraOnGood V' p) := by
   let F := ((D.finite_eigenPart V ⊤).union (D.finite_eigenPart V' ⊤)).toFinset
-  choose π hb using (D.exists_hecke_proj_eigenPart · F)
+  choose π hb using (D.exists_doubleCoset_proj_eigenPart · F)
   choose b e using (p * π · |>.2)
   choose Q l c using fun q w ↦ (exists_labelIdem_eq_off_irreducible (D.card_rowIndex.trans
     D.r_pow.choose_spec) (D.dvd_card_resField_sub_one w).1 · (o q w) (o' q w))
   have E {s} W [Module.Finite ℂ (@D.principalForms _ s W)] (m : D.occurringLabels W ≤
     D.occurringLabels V ⊔ D.occurringLabels V' ∧ ∀ d ∉ F,
-    D.eigenPart W d = ⊥ := by simp +contextual [F, top_inf_eq]) : trace ℂ _ (D.heckeOnGood W p) =
+    D.eigenPart W d = ⊥ := by simp +contextual [F, top_inf_eq]) : trace ℂ _ (D.doubleCosetAlgebraOnGood W p) =
     trace ℂ _ (∑ q ∈ F, (p * π q).1 W * (D.principalRep W).asAlgebraHom
     (D.e₀ - ∑ c ∈ D.goodTupleFamilies, tupleIdem D.RowIndex fun w ↦ Q q w (c w))) :=
     ((trace_comp_comm' (rangeRestrict _) ((goodForms ..).subtype ∘ₗ _)).trans (congrArg
@@ -91,20 +91,20 @@ lemma trace_heckeOnGood_eq p : trace ℂ _ (D.heckeOnGood V p) = trace ℂ _ (D.
 /-- For spaces V, V' satisfying `Data.HasRigidLabels`, with finite-dimensional spaces of forms of
 principal level g (by `HasGap`), each p in `Data.doubleCosetAlgebra` has the same determinant on the good
 forms of V and of V'. -/
-lemma det_heckeOnGood_eq p : (D.heckeOnGood V p).det = (D.heckeOnGood V' p).det := by
+lemma det_doubleCosetAlgebraOnGood_eq p : (D.doubleCosetAlgebraOnGood V p).det = (D.doubleCosetAlgebraOnGood V' p).det := by
   simp [← det_toMatrix (finBasis ℂ (D.goodForms V)),
     ← det_toMatrix (finBasis ℂ (D.goodForms V')), det_eq_prod_roots_charpoly]
   congr 2; apply (charpoly_eq_mul_of_trace_pow_add _ ∅ id _).trans (by simp; rfl)
-  simp [toMatrix_pow, ← trace_eq_matrix_trace, ← map_pow, D.trace_heckeOnGood_eq o o']
+  simp [toMatrix_pow, ← trace_eq_matrix_trace, ← map_pow, D.trace_doubleCosetAlgebraOnGood_eq o o']
 
 /-- Let V, V' satisfy `Data.HasRigidLabels` and have finite-dimensional spaces of forms of principal
 level g. If no nonzero good form on V' lies in the q-part (Hecke eigensystem q), then no
 nonzero good form on V does. -/
 lemma goodForms_inf_eigenPart_eq_bot {q} (e : D.goodForms V' ⊓ D.eigenPart _ q = ⊥) :
-  D.goodForms V ⊓ D.eigenPart V q = ⊥ := (D.exists_hecke_proj_eigenPart q
+  D.goodForms V ⊓ D.eigenPart V q = ⊥ := (D.exists_doubleCoset_proj_eigenPart q
   (D.finite_eigenPart V' ⊤).toFinset).elim fun π h ↦ bot_unique fun y a ↦ congr($(ker_eq_bot'.1
-  (equivOfDetNeZero _ (((D.det_heckeOnGood_eq o o' (1 - π)).trans (congrArg _ (a₂ := 1) (ext fun z ↦
-  Subtype.ext (sub_eq_self.2 (e.le ⟨(D.heckeOnGood _ π z).2, mem_comap.1 (((iSup_ne_bot_subtype
+  (equivOfDetNeZero _ (((D.det_doubleCosetAlgebraOnGood_eq o o' (1 - π)).trans (congrArg _ (a₂ := 1) (ext fun z ↦
+  Subtype.ext (sub_eq_self.2 (e.le ⟨(D.doubleCosetAlgebraOnGood _ π z).2, mem_comap.1 (((iSup_ne_bot_subtype
   _).trans (iSup_eigenPart ..)).ge.trans (iSup_le fun d v a ↦ by
   simpa [h d, a, top_inf_eq, ite_mem] using (· ▸ a)) ⟨⟩)⟩))))).trans_ne (by simp))).ker ⟨y, a.1⟩
   (Subtype.ext (sub_eq_zero.2 (by simp [h q _ y a.2])))).1)
@@ -115,4 +115,4 @@ omit o o'
 space of good forms on W_j. -/
 lemma finrank_rows_eq_finrank_goodForms (j : D.LiftIndex) : D.rowDim =
     finrank ℂ (D.goodForms (D.spaceW j)) := by
-  simpa using D.trace_heckeOnGood_eq D.hasRigidLabels_spaceY_zero (D.hasRigidLabels_spaceW j) 1
+  simpa using D.trace_doubleCosetAlgebraOnGood_eq D.hasRigidLabels_spaceY_zero (D.hasRigidLabels_spaceW j) 1

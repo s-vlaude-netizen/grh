@@ -43,29 +43,29 @@ lemma Filling.exists_frameImage_eq_of_isNormalForm {j : Fin (𝔰.ϱ + 2)} (h : 
   choose x z _ using i (by grind)
   use x + (y - z) j • X j, z + (y - z) j • Y j; simp; grind
 
-lemma IsNormalForm.besselU_mul (h : u ∈ besselU) : IsNormalForm j γ → IsNormalForm j (u * γ) :=
+lemma IsNormalForm.levelUnipotent_mul (h : u ∈ levelUnipotent) : IsNormalForm j γ → IsNormalForm j (u * γ) :=
   .imp fun _ ↦ .imp_right (forall₂_imp fun a _ ⟨x, y, _⟩ ↦ ⟨frameMatrix u *ᵥ x,
-  y, by simp_all [← submatrix_mul_besselFrame, frameImage_mulVec u.1.1]; rfl, by
+  y, by simp_all [← submatrix_mul_frameIndices, frameImage_mulVec u.1.1]; rfl, by
     grind [mulVec_apply_eq_sum, sum_eq_single a, Matrix.one_apply, frameMatrix_unitriangular]⟩)
 
-lemma Filling.link_besselU_mul (a : u ∈ besselU) (b : u' ∈ besselU) : link (u⁻¹ * γ * u') = link
+lemma Filling.link_levelUnipotent_mul (a : u ∈ levelUnipotent) (b : u' ∈ levelUnipotent) : link (u⁻¹ * γ * u') = link
   γ := have l {u w γ} : u ∈ _ → w ∈ _ → link γ ≤ link (u * γ * w⁻¹) := fun _ _ _ ↦
-    .imp' (u *ᵥ ·) (by simp_all [apply_inr_of_mem_besselU, ← mulVec_mulVec, inv_mulVec_eq_vec rfl,
+    .imp' (u *ᵥ ·) (by simp_all [apply_inr_of_mem_levelUnipotent, ← mulVec_mulVec, inv_mulVec_eq_vec rfl,
     mulVec_apply_eq_sum (Units.val _)])
   (l (inv_mem a) (inv_mem b)).antisymm' ((l a b).trans_eq (by group))
 
-lemma Filling.frameDisc_framePairingMatrix_besselU_mul (a : u ∈ besselU) (b : u' ∈ besselU) N :
+lemma Filling.frameDisc_framePairingMatrix_levelUnipotent_mul (a : u ∈ levelUnipotent) (b : u' ∈ levelUnipotent) N :
   frameDisc N (T.framePairingMatrix (u⁻¹ * γ * u').1.1) = frameDisc
   N (T.framePairingMatrix γ) := by
-                          erw [frameDisc, leadingMinor_framePairingMatrix_besselU_mul,
-  @id (det _ = _) (leadingMinor_framePairingMatrix_besselU_mul a b ⊤)] <;> tauto
+                          erw [frameDisc, leadingMinor_framePairingMatrix_levelUnipotent_mul,
+  @id (det _ = _) (leadingMinor_framePairingMatrix_levelUnipotent_mul a b ⊤)] <;> tauto
 
 variable {E} [Field E] [CMType E] {S : Filling E 𝔰}
 
 lemma Filling.isStable_hasLevel j : S.IsStable {γ | S.HasLevel j γ} := fun _ a _ b _ ↦ .and ⟨(by
-  simpa [mul_assoc] using ·.besselU_mul a |>.inv.besselU_mul b |>.inv),
-  (·.besselU_mul (inv_mem a) |>.inv.besselU_mul (inv_mem b)
-  |>.inv)⟩ (by simp [leadingMinor_framePairingMatrix_besselU_mul, frameDisc_framePairingMatrix_besselU_mul, *])
+  simpa [mul_assoc] using ·.levelUnipotent_mul a |>.inv.levelUnipotent_mul b |>.inv),
+  (·.levelUnipotent_mul (inv_mem a) |>.inv.levelUnipotent_mul (inv_mem b)
+  |>.inv)⟩ (by simp [leadingMinor_framePairingMatrix_levelUnipotent_mul, frameDisc_framePairingMatrix_levelUnipotent_mul, *])
 
 /-- The link of a rational γ in the unitary group of the filling data is Lagrangian: with T =
 diag(1, …, 1, −N), p lies in it iff p is orthogonal for T ⊕ (−T) to every q in the link. -/

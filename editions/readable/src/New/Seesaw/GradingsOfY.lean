@@ -54,7 +54,7 @@ lemma Data.thetaKernelY_omega_upsilonY {k k' g g'} (e : reduceFamily _ k = g) (e
   inclMatrix _ (D.inclY j) * (g x).1) : (thetaKernelY ϑ j).ω ((1, k), 1, k') (upsilonY ϑ j) =
   (∏ x, liftTame ϑ j _ (g' x).1.det / liftTame ϑ j _ (g x).1.det) • upsilonY ϑ j := by
   subst_vars; simp [upsilonY, ← modDatum_vacVector]
-  rw [pairWeil_modDatum_single _ _
+  rw [pairOscillator_modDatum_single _ _
     ((Modulus.matrix_ext_modulusResidue (D.levelPlaces ϑ).apart.1).2 fun x ↦ ?_)]
   simp [D.hasWeight_liftChar.hasWeight_rankTwist.apply_det_eq_prod (auxPair ..).apart.1
     (AuxPair.tame_eq_one _), -_root_.mul_inv_rev]; rfl
@@ -124,7 +124,7 @@ lemma Data.algFormRep_iota y k g (e : reduceFamily (D.levelPlaces ϑ).placeAt k 
       x).det_fintype
   have u x := left_ne_zero_of_mul (d x ▸ (g _).det_ne_zero)
   have e' := reduceFamily_liftResidue (.mkOfDetNeZero _ <| u ·)
-  erw [LinearMap.map_smul, (a .refl).1.formRep_formLift, pairWeil_integrated_fin,
+  erw [LinearMap.map_smul, (a .refl).1.formRep_formLift, pairOscillator_integrated_fin,
     thetaKernelY_omega_upsilonY _ _ e' e fun x ↦ (eq_inclMatrix_mul_iff .inl).2
     (·.rec (by simp) fun _ _ _ ↦ h _ (castSucc_lt_last _)),
     ih _ _ e' t h' (a <| Nat.lt_succ_of_lt ·)]
@@ -191,7 +191,7 @@ variable {P} {D : Data P}
 /-- For k < m, a chosen grading of Y_k as X_k plus a string of length m − 1 − k, with the
 indexing `Data.indexEquivY` and the constant c = −(ȷgϖ)⁻¹, ϖ a generator of the different. -/
 def Data.gradingY k (hk : k ≤ 2 * D.ϱ + 1 := by omega) := (⟨D.indexEquivY k (by grind), by grind
-  [spaceY], by simp [ne], -(WeilData.j * (D.gProd * P.ϖ D.s) : D.E)⁻¹, by
+  [spaceY], by simp [ne], -(OscillatorData.j * (D.gProd * P.ϖ D.s) : D.E)⁻¹, by
     simp [ne, ne_zero_of_differentIdeal_eq_span P.different_eq_span_varpi,
       ← coe_star_ringOfIntegers, P.star_ϖ]⟩ : Grading (D.spaceY k) D.N _ _)
 
@@ -214,7 +214,7 @@ abbrev Data.cutBound := D.gProd ^ (D.f * D.n D.m ^ 2)
 /-- For a tuple y of finite adelic group elements of the Y_k, the family of finite data Υ on
 Hom(Y_k, Y_{k+1}) moved by y under the twisted Weil action. -/
 def Data.translatedUpsilon ϑ (y : ∀ _, _) k :=
-  liftWeilFin (D.chainChar ϑ (k + 1)) (y k, y _) (upsilonY ϑ k)
+  liftOscillatorFin (D.chainChar ϑ (k + 1)) (y k, y _) (upsilonY ϑ k)
 
 /-- The finite evaluation `Data.pairEvalY` of pair i on the data of lifts 2i+1 and 2i+2, moved by
 (y_{2i}, y_{2i+1}) and (y_{2i+1}, y_{2i+2}) as in `Data.translatedUpsilon`. -/

@@ -53,7 +53,7 @@ stabiliser, harmonic ⊗ f lifts F_φ to β[K₀:K]⁻¹F_{φ'}, φ' the algebra
 
 Known result: Theta lift for a definite unitary pair as a class sum on algebraic modular forms. -/
 lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l' ea eb ec}
-  [WeilData E] (h : IsHCParam κ ec l) (h' : IsHCParam κ ea l') (hκ :
+  [OscillatorData E] (h : IsHCParam κ ec l) (h' : IsHCParam κ ea l') (hκ :
   IsLiftWeight n n' κ eb ec) {c} (hc : c ≠ 0) : ∃ β : ℂ, ∀ {a b : AutChar E} {ψ ψ'} {ha :
   a.HasWeight ea ψ} {hb : b.HasWeight eb ψ'} K [IsLevel K] k, thetaKernel hκ c ha hb K = k → ∀ f φ,
   lift (pairThetaKer (stdSpace ..) _ a b) (integrated _ (jointHarmonic ea eb l l' 1 1) f.1)
@@ -73,13 +73,13 @@ lemma exists_lift_ofAlgForm_eq_smul [CMType E] [Fintype n] [Fintype n'] {κ l l'
      apply_ite, highestWeightRepKernel, AlgHom.map_det, rowSubst, minor]; congr! 4; apply det_transpose)⟩
   let d := β / c ^ boxes κ (card n')
   use d / card (WeylIndex n κ); introv i
-  choose J _ H using exists_level_pairWeil a b f.2; ext ⟨y, z⟩
+  choose J _ H using exists_level_pairOscillator a b f.2; ext ⟨y, z⟩
   let L := d • pairingMatrixForm (highestVector κ l') ∘ₗ conjWeylRep κ ea y⁻¹
   rw [lift, integral_mul_eq_classIntegral h K ((pairThetaKer ..).isAutomorphic J
-    (by erw [pairWeil_integrated_fin, H · ·]; simp) _) (L.comp <| k.jetMatrix
+    (by erw [pairOscillator_integrated_fin, H · ·]; simp) _) (L.comp <| k.jetMatrix
     <| k.ω ⟨·, z⟩ f), map_classIntegral L 1 (k.integrand_mem_smoothInvariants f φ z)]
   iterate 2 simp [L, algFormCoeff, Kernel.lift, field]
-  simp [← e, pairWeil_integrated_all, realPairWeil_schurCoeffPoly hκ, pairingMatrixForm_apply, ← i,
+  simp [← e, pairOscillator_integrated_all, realPairOscillator_schurCoeffPoly hκ, pairingMatrixForm_apply, ← i,
     thetaKernel, star_highestVector, field, conjWeylRep,
     schurJet_jetSeries_eq_smul hκ c, ↓dotProduct_schurJet_mulVec, dotProduct_mulVec, -mulVec_mulVec]
 
@@ -88,7 +88,7 @@ of weights ea, eb, the lifts by the kernels `thetaKernel` are theta lifts in the
 `Space.IsThetaLift`.
 
 Known result: Theta lift for a definite unitary pair as a class sum on algebraic modular forms. -/
-lemma isThetaLift_thetaKernel [CMType E] [WeilData E] [Fintype n] [Fintype n'] {κ e ea eb} [Nonempty
+lemma isThetaLift_thetaKernel [CMType E] [OscillatorData E] [Fintype n] [Fintype n'] {κ e ea eb} [Nonempty
   n] [Nonempty n'] {O a c} {K : Subgroup (Gf E n)} [IsLevel K] {hκ : IsLiftWeight n n' κ eb e} (hc :
   c ≠ 0) {ψ ψ' : O → _} {ha hb : ∀ _, _} : IsThetaLift κ e ea a fun o ↦ (thetaKernel hκ c
   (ha o : (a o n).HasWeight _ (ψ o)) (hb o : (a o n').HasWeight _ (ψ' o)) K).lift := fun P t ↦ by
@@ -101,9 +101,9 @@ lemma isThetaLift_thetaKernel [CMType E] [WeilData E] [Fintype n] [Fintype n'] {
   simp_rw [algFormCoeff_apply, Finsupp.sum, LinearMap.sum_apply, ← algFormCoeff_apply,
     Finset.mul_sum]
   rw [integral_finsetSum]; rcongr x
-  have W := pairWeil_integrated (stdSpace E n) (stdSpace E n') (a o n) (a o n')
+  have W := pairOscillator_integrated (stdSpace E n) (stdSpace E n') (a o n) (a o n')
   have := W x 1 ↑(r x • P) Φ ▸ ((((g.paramsCorrespond_iff hκ).2
-    k).isEdge_jointHarmonic.lift_isForm_and_eq_realConv _ (by simp [↓realPairWeil_polyVector,
+    k).isEdge_jointHarmonic.lift_isForm_and_eq_realConv _ (by simp [↓realPairOscillator_polyVector,
     ← map_smul])).choose_spec (pairThetaKer ..) W (isForm_ofAlgForm g φ)).2
   rw [Prod.mk_one_one, ThetaKernel.lift_omega_left,
     (exists_lift_ofAlgForm_eq_smul g k hκ hc).choose_spec K _ rfl] at this
@@ -142,7 +142,7 @@ real translate, are proportional to c_o. If matched p span, so are the Λ_o of N
 against descents of f.
 
 Known result: Seesaw identity for periods of theta lifts. -/
-lemma seesaw_periods [WeilData E]
+lemma seesaw_periods [OscillatorData E]
     J {X Y : J → Type} {a a' 𝔪 W : ∀ _, _} {c : J → ℂ} {k l k' l' d d' Φ Φ' r} {Λ u
   ι y f N Ψ' : ∀ _ _, _} (hΛ : ∀ o (F : X o → ℂ), Λ o F = ∑ i ∈ W o, u o i * F (ι o (i : Y o))) (h :
   IsEdgeFamily a k l d Φ) (h' : IsEdgeFamily a' l' k' d' Φ') (H : ⊤ ≤ span ℂ {p | ∃ Q, ∃ Ψ M :
@@ -156,14 +156,14 @@ lemma seesaw_periods [WeilData E]
     (N o i) (h.1.form_mem_rapidFunctions (y o i))
   let L (v : ∀ _ _, _) := ContinuousLinearMap.pi fun o ↦ ∑ z ∈ W o, u o z •
     let i := ι o z; strongIntegral (S.quotMeasure.prod S'.quotMeasure) (fun (g, x) ↦
-      ((N o i).weightFn g * y o i g) • (θ _).smulRight (f o i x) ∘L pairWeil T' S' (a' o m')
+      ((N o i).weightFn g * y o i g) • (θ _).smulRight (f o i x) ∘L pairOscillator T' S' (a' o m')
       (a' o n') ((N o i).groupMap g, x)) ∘L (integrated _).flip (v o z)
   replace H v G u : L v u ∈ ℂ ∙ c :=
     denseRange_polyVector.induction_on u ((closed_of_finiteDimensional
     _).preimage (L v).2) fun _ ↦ span_le (p := (ℂ ∙ c).comap ((L v).1 ∘ₗ polyVector _)).2 G (H ⟨⟩)
   simp_all [-integral_const_mul, L, periodPairing, subset_def, mem_span_singleton, funext_iff,
     strongIntegral_apply, integral_prod, lift, ↓lift_mul_right, h'.isArrow_modDatum.2.coe_formLift,
-    modDatum, ← Prod.mk_one_one, pairWeil_integrated, ← integral_const_mul (_ * _)]
+    modDatum, ← Prod.mk_one_one, pairOscillator_integrated, ← integral_const_mul (_ * _)]
   refine (H _ (fun p Q Ψ M β hM ↦ ?_) _).imp fun _ ↦ (· · |>.symm)
   choose β H using β; choose α e using h.exists_lift_eq_realConv Q
   have K o i (U : T.Form (l d)) := U.2.isBoundedMeasurable.integrable_mul_comp (α.integrable (μ :=
@@ -180,7 +180,7 @@ lemma seesaw_periods [WeilData E]
 
 attribute [local simp] measureReal_univ_ne_zero indicator partialIntegral mem_localLevel
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 variable {a b S₀ J c} {T : Space E m t} {F γ' ψ y} (hF : IsSharp b S₀ F J c) [hb : b.HasWeight γ' ψ]
   (v : PairFock E s t) (hJ : HasLevel y J) (hy : y ∈ S.rapidFunctions) (hM : 2 * card n < card m)
@@ -189,34 +189,34 @@ variable {a b S₀ J c} {T : Space E m t} {F γ' ψ y} (hF : IsSharp b S₀ F J 
 include ψ hF hJ in
 /-- For F sharp of mass c, y right J-invariant, φ = v ⊗ F, u finite: c ≠ 0, and ∫⟨φ, ω(g)φ⟩⟨y',
 R(ug)y⟩ over g integral off S₀ equals c∫⟨v, Ω(x)v⟩⟨y', R(xu)y⟩dx over real points x, with Ω
-= `realPairWeil` γ γ'. -/
-lemma IsSharp.partialIntegral_eq γ y' u : c ≠ 0 ∧ partialIntegral S₀ᶜ (weilMatrixCoeff b
+= `realPairOscillator` γ γ'. -/
+lemma IsSharp.partialIntegral_eq γ y' u : c ≠ 0 ∧ partialIntegral S₀ᶜ (oscillatorMatrixCoeff b
   (integrated _ v F) * fun g ↦ S.petersson y' (rightRegular ℂ _ ℂ ((1, u) * g) y)) = c * ∫ x,
-  realInner v (realPairWeil γ γ' (x, 1) v) * S.petersson y' (y <| · * (x, 1) * (1, u)) := by
+  realInner v (realPairOscillator γ γ' (x, 1) v) * S.petersson y' (y <| · * (x, 1) * (1, u)) := by
   have o := J.isOpen_of_one_mem_interior ⟨_, ⟨isOpen_Kf.inter isOpen_ne.preimage_of_continuous,
     fun g k ↦ (ite_ne_right_iff.1 (mt (hF.coeffIntegrand_eq g (Kf_le_localLevel k.1)).trans
-    k.2)).1.1⟩, by simp [weilMatrixCoeff, hF.self_ne_zero]⟩
+    k.2)).1.1⟩, by simp [oscillatorMatrixCoeff, hF.self_ne_zero]⟩
   use by simp [← hF.mass_eq, hF.self_ne_zero, isCompact_Kf.relIndex_ne_zero o]
   rw [mul_comm c, ← (integral_indicator_const (μ := volume) (dataInner _ F F) (o.inter isOpen_Kf
     ).measurableSet).trans (hF.mass_eq.subst (by simp [measure_inter_eq_inv_relIndex isCompact_Kf o,
     Measure.real, field])), ← integral_prod_mul, partialIntegral,
     ← integral_indicator (isOpen_localLevel _).measurableSet]
   congr!
-  rw [indicator, Pi.mul_apply, weilMatrixCoeff, pairWeil_integrated_all, dataInner_integrated,
-    ← pairWeil_integrated_fin]
+  rw [indicator, Pi.mul_apply, oscillatorMatrixCoeff, pairOscillator_integrated_all, dataInner_integrated,
+    ← pairOscillator_integrated_fin]
   simp_all [hF.mem_finitePart, hF.coeffIntegrand_eq, petersson, Prod.mul_def, ← mul_assoc,
-    realPairWeil, mem_Kf_iff]
+    realPairOscillator, mem_Kf_iff]
   grind
 section
 include ψ hF hJ hy hM h0
 /-- Let S, T have ranks n, m with 2n < m, φ = v ⊗ F with F sharp for J, and y, y' automorphic
-and rapidly decreasing, y fixed by J with zero lift by φ. With Ω = `realPairWeil` γ γ',
+and rapidly decreasing, y fixed by J with zero lift by φ. With Ω = `realPairOscillator` γ γ',
 ∫⟨v, Ω(x)v⟩⟨y', R(x)y⟩ dx =
 0, x over real points.
 
 Known result: Non-vanishing of theta lifts in large rank. -/
 lemma integral_eq_zero_of_lift_eq_zero γ {y'} (hy' : y' ∈ S.rapidFunctions) : ∫ x,
-  realInner v (realPairWeil γ γ' (x, 1) v) * S.petersson y' (y <| · * (x, 1)) = 0 := have P :=
+  realInner v (realPairOscillator γ γ' (x, 1) v) * S.petersson y' (y <| · * (x, 1)) = 0 := have P :=
     (inner_product_formula hM a b (hF.clean v) hy hy' ·)
   by simpa [by simpa using hF.partialIntegral_eq v hJ γ y' 1] using (tendsto_partialIntegral S₀
           (P (integrated _ v F)).1).congr (f₂ :=
@@ -224,12 +224,12 @@ lemma integral_eq_zero_of_lift_eq_zero γ {y'} (hy' : y' ∈ S.rapidFunctions) :
     ·.finite_toSet.sdiff |>.elim fun f' _ ↦ by simpa [petersson, *, ↓← (integral_indicator
     (isOpen_localLevel _).measurableSet)] using (P f').2)
 /-- Let rk T > 2 rk S, F sharp for J, y automorphic, rapidly decreasing, J-invariant, with zero
-theta lift by v ⊗ F. If k(x) = ⟨v, Ω(x)v⟩ (Ω = `realPairWeil` γ γ') is integrable on the real
+theta lift by v ⊗ F. If k(x) = ⟨v, Ω(x)v⟩ (Ω = `realPairOscillator` γ γ') is integrable on the real
 points, then ∫k(x)y(gx)dx = 0 for all g.
 
 Known result: Non-vanishing of theta lifts in large rank. -/
 lemma realConv_eq_zero_of_lift_eq_zero γ (hk : Integrable (realInner v <|
-  realPairWeil γ γ' ⟨·, 1⟩ v)) : realConv (realInner v <| realPairWeil γ γ'
+  realPairOscillator γ γ' ⟨·, 1⟩ v)) : realConv (realInner v <| realPairOscillator γ γ'
   ⟨·, 1⟩ v) y = 0 := have m := IsBoundedMeasurable.of hy.2.bounded hy.1.1
   let ⟨A, b⟩ := isAutomorphic_realConv _ m hy.1.2 hy.1.3.choose_spec hk
   A.eq_zero_of_petersson_self (b.memLp_top.mono_exponent le_top)
@@ -242,7 +242,7 @@ that, for F sharp for J of mass c, the lift L by v ⊗ F kills no nonzero J-inva
 and ⟨Ly', Ly⟩ = Ac∑ρ(γ)⟨y', R(γ)y⟩ over cosets off S₀ (`cosetTerm`).
 
 Known result: Rallis inner product formula by doubling. -/
-lemma rallis_inner_product_euler {γ v e e'} (K : IsEdge (realPairWeil γ γ') e e' v) (hM : 2 * card
+lemma rallis_inner_product_euler {γ v e e'} (K : IsEdge (realPairOscillator γ γ') e e' v) (hM : 2 * card
   n < card m) : ∃ A ≠ 0, ∀ (a b : AutChar E) {ψ ψ' S₀ J F c} [a.HasWeight γ ψ] [b.HasWeight γ' ψ'],
   IsSharp b S₀ F J c → ∀ y : S.Form e, HasLevel y
   J → let L := formLift (pairThetaKer S T a b) e e' (integrated _ v F); (L y = 0 → y = 0) ∧ ∀ y',

@@ -87,7 +87,7 @@ lemma norm_det_compressedPairingMatrixOp_arch_le (e : L = (D.goodLift ϑ j).rang
                                                            simp [ζ, inner, coe_highestWeightRepNormSq,
     dotProduct, mulVec, mul_comm (conj _)], norm_map_inner_le, normSqAt_starProjection_le _ hw t
     D.isCentralProj_e₀ (e ▸ D.range_goodLift_le fun _ _ a _ k m ↦ ⟨D.range_tupleIdem_le k m,
-    heckePolyOnForms_testValue_eq_zero _ _ (D.lifts_auxLift _ a.2)⟩) (tst z), S, S] at this
+    doubleCosetPolyOnForms_testValue_eq_zero _ _ (D.lifts_auxLift _ a.2)⟩) (tst z), S, S] at this
   simpa [ζ, comp_def, abs_of_pos, field, ↓Complex.norm_real, le_of_lt, (sum_pos' (by simp)
     ((not_forall.1 (h.2 ∘ sep z ∘ PiLp.ext)).imp (⟨mem_univ ·,
     highestWeightRepPairingMatrix_posDef.re_dotProduct_pos <| by
@@ -118,7 +118,7 @@ lemma heightLe_liftVolume_ratio {θ} (O : D.IsFitFamily θ) (j : D.LiftIndex) :
   refine O.heightLe_of_eq_zpow_mul (.mul (y := fun ι ↦ u ((θ ι).powTwist j) / u 1) ⟨_, _,
     (_ : ℕ) * (D.r * β), T 1, d _ ▸ norm_det_compressedPairingMatrixOp_arch_le (sep 1)
     (fun | ⟨_, y, rfl⟩ => tst 1 y) rfl S, fun ι ↦ ?_, .of_forall
-    fun _ ↦ by simp [← mul_sum]; grw [g]; simp⟩ ((heightLe_inv_heckeValueProd_div O j).pow _))
+    fun _ ↦ by simp [← mul_sum]; grw [g]; simp⟩ ((heightLe_inv_twistedLValueProd_div O j).pow _))
     (by rw [← mul_add, ← mul_add]; gcongr; simpa [mul_sub, add_sub] using D.le_of_hasLogBound) fun ι
     n ↦ ⟨0, by
     have := div_ne_zero_iff.1 n; simp [← (H _).2, field, div_pow, V 1, *]

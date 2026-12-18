@@ -146,25 +146,27 @@ lemma exists_twist_algIdeleClassChar [PadicIso ℓ] [CMType E] (ω : AlgIdeleCla
   PadicRep _ ℓ} (hρ : Continuous ρ.rep) : ∃ ρ' : PadicRep _ ℓ, Continuous ρ'.rep ∧ ∀ w,
   (∀ σ, inducedPrime σ = w → ω.1.2.toAdd σ = d) → CharUnramifiedAt ω.1.1 w → let c :=
     (ω.1.1 (locIdele w (uniformizer w))).1; ∀ {R J q a t}, SphericalClause ρ.rep R J w
-    (heckePoly q a fun j ↦ ιℓ (t j * c⁻¹ ^ j)) → SphericalClause ρ'.rep R (fun τ ↦
-    (J τ).map (· + -ω.1.2.toAdd τ)) w ((heckePoly q a t).map ιℓ) := by
-  let θ := ω / show IsHeckeOfType 1 _ by simp [IsHeckeOfType, isOpen_iff_nhds].toAlgebraic (m :=
+    (doubleCosetPoly q a fun j ↦ ιℓ (t j * c⁻¹ ^ j)) → SphericalClause ρ'.rep R (fun τ ↦
+    (J τ).map (· + -ω.1.2.toAdd τ)) w ((doubleCosetPoly q a t).map ιℓ) := by
+  let θ := ω / show IsIdeleClassCharOfType 1 _ by
+                                         simp [IsIdeleClassCharOfType, isOpen_iff_nhds].toAlgebraic (m :=
     d) (by tauto)
   let ν := cycCharIn _ Ω ℓ ^ d * θ.avatar
   use ⟨twistByChar ν ρ.rep⟩, .of_coeHom_comp (.smul (by fun_prop) (by fun_prop))
   intro w hd hω c R J q a t h A hA
-  have ⟨x, b, p⟩ := show heckeCoeff θ.1.1 ∅ w = w.q ^ d * c by simp [heckeCoeff, θ, ← two_mul,
+  have ⟨x, b, p⟩ := show ideleClassCharCoeff θ.1.1 ∅ w = w.q ^ d * c by
+                                                               simp [ideleClassCharCoeff, θ, ← two_mul,
     _root_.zpow_mul, ← Complex.ofReal_pow, field] ▸ (avatarCompatAt_of_type_eq_zero θ
     (by aesop)).sphericalClause_of_unramified (fun _ ↦ by aesop) hA
   refine (local_clauses_twist A (μ := ν) (by tauto)).2.elim fun T ⟨U, V⟩ ↦ (h hA).imp (T · ⟨by
-    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.1, x.2.tate_twist d ?_⟩)
+    simpa +contextual [ν, cycChar_of_mem_inertiaGroup (A := A)] using x.1, x.2.cyclotomic_twist d ?_⟩)
     (.imp (U · fun l γ τ t u ↦ (jump_twist_cyclotomicGp (-d) ?_).subst
-    (.trans (by simp [Multiset.count_singleton, θ, IsHeckeOfType.toAlgebraic, ← eq_sub_iff_add_eq])
+    (.trans (by simp [Multiset.count_singleton, θ, IsIdeleClassCharOfType.toAlgebraic, ← eq_sub_iff_add_eq])
     (b t _))) fun h s hs ↦ V (c := ιℓ c) ((h s hs).of_dvd ⟨C _,
     by simp +contextual [Polynomial.ext_iff, c, apply_ite, pow_sub₀, field]⟩) (.of_dvd ⟨fun l ↦ by
     obtain := congr(algebraMap _ (PadicAlgCl ℓ) $(hs.cycChar_eq ℓ l)).symm, (p s hs).1
     simp_all [algebraMap_eq_diagonal, ν, diagonal_pow, funext_iff],
-    @fun l h k hk ↦ ((p s hs).2 hk).elim fun o q ↦ (And.intro · ?_) (o.tate_twist d ?_)⟩
+    @fun l h k hk ↦ ((p s hs).2 hk).elim fun o q ↦ (And.intro · ?_) (o.cyclotomic_twist d ?_)⟩
     ((C_mul_dvd (a := ↑w.q ^ d) (by simp)).2 dvd_rfl)))
   rotate_right 2
   rw [C_mul', eval₂_smul, ← q, eq_comm, linearFrob_twist_cyclotomicGp ‹_› hk d]
@@ -209,6 +211,6 @@ lemma exists_rep_span_diagonal {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E} [Field E]
   simpa [jump_eq_zero_iff] using fun h g hg ↦ g.ext fun w ↦ by
     simpa [-mulVec_single, intertwiner_mul_piMatrixUnit, mul_vecMulVec, vecMulVec_mul,
       vecMulVec_mulVec, ← map_mul, ht, ← Finset.sum_mul, ← Pi.single_mul, ← sum_mulVec, ← map_sum,
-      sum_piMatrixUnit, hodgeTateMaps.pull] using congr(∑ i, ∑ c, ∑ x, $(h _ (hodgeTateMaps.pull
+      sum_piMatrixUnit, cyclotomicWeightMaps.pull] using congr(∑ i, ∑ c, ∑ x, $(h _ (cyclotomicWeightMaps.pull
       (intertwiner f f' fun _ ↦ vecMulVec (f (piMatrixUnit i 0 c) *ᵥ w) (Pi.single x 1)).toLin'
       (by simp [← a, mul_intertwiner]) ⟨g, hg⟩).2) (f' (piMatrixUnit i c) *ᵥ Pi.single x 1))

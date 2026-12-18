@@ -8,16 +8,16 @@ This file: Orbit terms of theta kernel with standard ramified datum at parabolic
 the standard datum factors over the two summands. Equal-rank theta integral is constant; exchange
 identity at top of the tower. -/
 noncomputable section
-open Fintype MatMul Matrix MeasureTheory Prod SemilocalField Space WeilData Splitting
+open Fintype MatMul Matrix MeasureTheory Prod SemilocalField Space OscillatorData Splitting
 
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n} {a : Type} {b m} [Fintype n] [Fintype a]
+variable {E : Type} [Field E] [CMType E] [OscillatorData E] {n} {a : Type} {b m} [Fintype n] [Fintype a]
   [Fintype b] [Fintype m] {s t r} {X : Space E m r} (W₁ : Space E n s) (D : X.Splitting W₁ b)
   (V : Space E a t) [IsBaseAdapted D] {W : Space E a t} (D₁ : X.Splitting W Unit) {μ} (𝔠 :
   SplitTameChar E μ)
 /-- The functional v ↦ θ(ϱ(x)ω_{α,γ}(p)(v ⊗ F)) on real data of the pair (W₁,V), for a vector F,
 an adelic matrix x and a point p. -/
 def thetaOnRealData α γ F x p :=
-  θ _ ∘L ϱ _ (matToVec x) ∘L pairWeil W₁ V α γ p ∘L (integrated _).flip F
+  θ _ ∘L ϱ _ (matToVec x) ∘L pairOscillator W₁ V α γ p ∘L (integrated _).flip F
 
 /-- For an adapted splitting, rapid v and Schwartz–Bruhat Φ(y) = ε·1_O(y)χ⁻¹(det y(K|I)N), the
 terms of the theta kernel of v ⊗ Φ at a point n(c,z)m(q,g) are integrable, and each is an
@@ -60,12 +60,12 @@ lemma thetaTerm_stdDatum_spec {P A π} [Nontrivial (@LocProd E _ _ P)] (h : Read
 
 /-- For the target V′ ⊕ W₁ and product data, the theta term at the map (c; 0) is the term for V′ at
 c times the theta kernel of (W₁, W₁). -/
-lemma thetaOnRealData_boxProd_eq_mul {E n b} {s t'} [Field E] [CMType E] [WeilData E] [Fintype n]
+lemma thetaOnRealData_boxProd_eq_mul {E n b} {s t'} [Field E] [CMType E] [OscillatorData E] [Fintype n]
   [Fintype b] {W₁ : Space E n s} (V' : Space E b t') α β f F c g u φ v l : thetaOnRealData W₁
   (V'.sum W₁) α (α * β) (Space.boxProd homSigns_sum_target f F) (.fromRows c 0) (g, .sum (u, l))
   (realBoxProd (realSigns_comp_split homSigns_sum_target) φ v) =
   thetaOnRealData W₁ V' α β f c (g, u) φ * pairTheta W₁ W₁ α α (integrated _ v F) (g, l) := by
-  dsimp [thetaOnRealData]; erw [← boxProd_integrated, mul_comm, pairWeil_boxProd_target,
+  dsimp [thetaOnRealData]; erw [← boxProd_integrated, mul_comm, pairOscillator_boxProd_target,
     rho_boxProd, theta_boxProd_target, Heisenberg.Rep.rho_zero_apply] <;> bound
 
 /-- Equal rank: if X has even rank and an adapted splitting along an isotropic line, and v is rapid,
@@ -111,7 +111,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
     ∀ (B : GL b _) (z : _ˣ), (det <| atRealPlace B.1 ·) = z.1 → ∀ β f x g
     y, ∫ l, thetaOnRealData W₁ (V'.sum W₁) γ (γ * β) (boxProd homSigns_sum_target f
     (namedVector W₁ W₁ (stdColDatum 𝔠.χ 1) 𝔠.readsAt)) (fromRows x 0) (g, .sum (y, l))
-    (realPairWeil (card n / 2 - μ ·) 0 (1, (G.sum p).1 * h) (realSlice D (V'.sum W₁) (G.mat ((G.sum
+    (realPairOscillator (card n / 2 - μ ·) 0 (1, (G.sum p).1 * h) (realSlice D (V'.sum W₁) (G.mat ((G.sum
     p).1 * h, 1)⁻¹ * fromRows (m₂ := n) B.1 0) v)) ∂W₁.quotMeasure = ρ h * l 𝔠 / (𝔠.ν.baseChange.1
     (z.map (.inl ..)) * √(ideleAbs (z.map (.inl ..))) ^ card n) * thetaOnRealData W₁ V' γ β f x (g,
     y) (realSlice D V' B v')) (hz : (∀ x, realSlice D (V'.sum W₁) x v ≠ 0 → RepresentedBy t'
@@ -156,7 +156,7 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   let B := y⁻¹.toUnitary * Y
   let x := y.2⁻¹ * Y.map (.snd ..)
   conv_lhs => enter [2, l']; rw [show (_, _ * _) = ((_ : G ..), G.sum (y, l') * (_, 1)) * (1, 1, _)
-    by simp [mul_assoc]; trivial, ← rep_apply_apply, pairWeil_stdRowDatum_eq_self σ' L ‹_›,
+    by simp [mul_assoc]; trivial, ← rep_apply_apply, pairOscillator_stdRowDatum_eq_self σ' L ‹_›,
     O, show _ * Matrix.map _ _ =
     fromRows x 0 by simp [G.sum, U.sum, x], (by simp : IsIntMatrix .. ↔ IsIntMatrix (Ô E) x.1)]
   simp_rw [O' 1 _ Y rfl (by simp), show _ * Y.1.map snd = x by rfl, integral_const_mul]
@@ -167,11 +167,11 @@ lemma stdExchange_of_periods [IsBaseAdapted D₁] {σ' v v'} (l : _ → ℂ) (hn
   rw [(_ : namedVector .. = (ε * invOnUnits 𝔠.χ (evalPlaces _ x.det)) • _), (_ : namedVector .. =
     invOnUnits 𝔠.χ (evalPlaces _ (star x.det)) • _), rankTwist_eq_mul_of_splitting D]
   conv in (thetaOnRealData ..) _ => rw [thetaOnRealData, ← mul_one g, ← mk_mul_mk]; simp [↓map_mul,
-    ← map_inv, pairWeil_integrated_right, -θ_apply]
+    ← map_inv, pairOscillator_integrated_right, -θ_apply]
   erw [integral_const_mul, hc B (B.det.map (.fst ..)) (funext (evalInf · |>.map_det _)).symm,
     ← mul_inv_eq_of_eq_mul (_ : B.det = .map _ _ * finIdeleIncl x.det)]
   simp [thetaOnRealData, IdeleClassChar.finPart, ↓← eq_of_div_eq_one (𝔠.invOnUnits_mul_div_star o),
-    rankTwist, pairWeil, AutChar.spaceChar, (congr(𝔠.ν.1 ⟨_ *
+    rankTwist, pairOscillator, AutChar.spaceChar, (congr(𝔠.ν.1 ⟨_ *
     $(star_star _), _⟩) : 𝔠.ν.baseChange.1 (Unitary.toUnits _) = 𝔠.ν.1 (_ * _)), (Units.ext rfl :
     y.toUnitary.1.det = Unitary.toUnits y.det), ideleAbs_eq_one_of_mem_unitary, κ, N, B, G.mat,
     (ideleAbs_eq_prod_of_v_eq_one (mem_idelesUnitOff.1 o · id) : ideleAbs (finIdeleIncl x.det) = _)]

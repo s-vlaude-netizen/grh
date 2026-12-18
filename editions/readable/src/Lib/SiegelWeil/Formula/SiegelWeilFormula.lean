@@ -18,9 +18,9 @@ are summable over the Lagrangians L of S, and for every f, h ↦ θ(ω(1,h)f) is
 
 Known result: Siegel–Weil formula in the convergent range. -/
 lemma siegel_weil {E n m p} [Field E] [CMType E]
-    [WeilData E] [Fintype n] [Fintype m] [Fintype p] {s t} {S : Space E n s} (T : Space E m t) (P :
+    [OscillatorData E] [Fintype n] [Fintype m] [Fintype p] {s t} {S : Space E n s} (T : Space E m t) (P :
   CompleteSplitting S p) (hm : 2 * card p < card m) : Summable (‖zeroTerm (S :=
-  S) T ·‖) ∧ ∀ f, Integrable (θ _ <| splitWeil S T ⟨1, ·⟩ f) T.quotMeasure ∧ ∫ h, θ _ (splitWeil S T
+  S) T ·‖) ∧ ∀ f, Integrable (θ _ <| splitOscillator S T ⟨1, ·⟩ f) T.quotMeasure ∧ ∫ h, θ _ (splitOscillator S T
   (1, h) f) ∂T.quotMeasure = T.quotMeasure.real univ * tsum (zeroTerm T · f) := by
   induction' h : card n using Nat.strongRec with _ IH generalizing n p
   obtain ⟨⟨N, mN, hN, B⟩, ⟨Ω, hΩ, H⟩, b, u, hB⟩ := theta_normalisedTorus_le T P hm,
@@ -31,10 +31,10 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
   have sm f : Summable (‖Lagrangian.zeroTerm T · f‖) := (hs.of_norm.mapL (.apply ℂ _ f)).norm
   refine let ℓ : _ →L[ℂ] ℂ := T.quotMeasure.real univ • _ - strongIntegral ..
     have hℓ f : ℓ f = _ - integral .. := congrArg₂ (_ * · - ·) (ContinuousLinearMap.map_tsum
-      (.apply ℂ _ f) hs.of_norm) (strongIntegral_apply _ (θ _ ∘L splitWeil S T ⟨1, ·⟩) i f)
+      (.apply ℂ _ f) hs.of_norm) (strongIntegral_apply _ (θ _ ∘L splitOscillator S T ⟨1, ·⟩) i f)
     ⟨hs, (⟨i ·, ?_⟩)⟩
   cases isEmpty_or_nonempty n
-  simp [Lagrangian.zeroTerm, mixedValue, Splitting.zeroTerm_apply, pairWeil, eq_one (G.onHom _),
+  simp [Lagrangian.zeroTerm, mixedValue, Splitting.zeroTerm_apply, pairOscillator, eq_one (G.onHom _),
     eq_zero (_ + _), sum_subsingleton _ P.lagrangian]
   have key {C} (c : IsCompact C) ι : (atTop.comap (·.1 ι)).Tendsto (fun z : _ × C ↦ ℓ
     (normalisedTorus T P z.1 z.2.1)) (nhds 0) := by
@@ -69,14 +69,14 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
       D₁.lCoord := by ext1; simpa [dyadicDiag, ← map_inv, lCoord, kAdelic,
       e] using! congr($(P.lCoord_mul_mat (P.levi_mul_kAdelic (dyadicDiag (x ·)) 1)) ι _)
     rw [← (by simpa using D₁.sourceTerm_levi T _ 1 1 1 h 0 _ :
-      _ = splitWeil _ T _ _), θ_apply, Splitting.zeroTerm_apply, ← edist_eq_enorm_sub]
+      _ = splitOscillator _ T _ _), θ_apply, Splitting.zeroTerm_apply, ← edist_eq_enorm_sub]
     refine (convex_closedEBall ..).integral_mem isClosed_closedEBall (.of_forall fun q ↦ (((by
       simpa : (M : E) ≠ 0).isUnit.map toAdele).smul_bijective.2 q.out).elim fun b e ↦ (H b).elim
       fun c r ↦ .trans (.trans_eq' (B h x _) (.trans ?_ congr(edist $((isContPeriodic_along_k ..).2
       _ (nsmul_mem r.1 M) _) _))) (mul_right_mono (le_sSup ⟨(_, _), ⟨r.2, f.2⟩, congr(‖ϱ _ (_ *ᵥ
       $(show _ = star (twoAtInfinity E ^ x ι)⁻¹.1 • (M • c + q.out) by ext <;> simp [← e,
       twoAtInfinity, mul_add])) _ - _‖ₑ)⟩))) (isContPeriodic_along_k ..).integrable_out
-    simp [-mulVec_add, normalisedTorus, varrho_pairWeil, -θ_apply, *, ← mul_sub, ← θ_ϱ, splitWeil,
+    simp [-mulVec_add, normalisedTorus, varrho_pairOscillator, -θ_apply, *, ← mul_sub, ← θ_ϱ, splitOscillator,
       D₁.card_eq,
       ↓mulVec_smul, kronecker_mulVec_eq_matToVec, homSource_kAdelic, edist_eq_enorm_sub]; rfl
     obtain ⟨⟨_, D'⟩, rfl⟩ := L.completeSplitting
@@ -91,8 +91,9 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
     apply ((tendsto_pow_atTop hm.ne_bot).comp ((tendsto_pow_atTop_atTop_of_one_lt
       (mod_cast by simp)).comp tendsto_comap)).const_div_atTop
   refine (sub_eq_zero.1 (hℓ _ ▸ eq_zero_of_le_tsum_zeroTerm P hm ?_ sm fun f ↦ ?_)).symm
-  intros; simpa [hℓ, Lagrangian.zeroTerm, mixedValue_splitWeil] using! thetaIntegral_pairWeil _ 1
-  have c : Continuous (splitWeil S T ⟨·, 1⟩ f) := by fun_prop
+  intros; simpa [hℓ, Lagrangian.zeroTerm, mixedValue_splitOscillator] using! thetaIntegral_pairOscillator _ 1
+  have c : Continuous (splitOscillator S T ⟨·, 1⟩ f) := by
+                                                     fun_prop
   apply ((((Finite.pi' fun ι ↦ Nat.cofinite_eq_atTop.le (eventually_comap.1 (key (hΩ.image (.smul
     (.inv₀ (by fun_prop) (norm_zeroTerm_vacElem_pos T P · |>.ne')) c)) ι (closedBall_mem_nhds 0
     one_pos)))).image _).isCompact.mul hΩ).image (ℓ.2.comp c)).isBounded.exists_pos_norm_le.imp
@@ -106,5 +107,5 @@ lemma siegel_weil {E n m p} [Field E] [CMType E]
     norm_zeroTerm_parabolic_mul (levi_mul_kAdelic ..), rep_apply_apply, field,
     div_le_iff₀ (norm_zeroTerm_vacElem_pos ..), mul_assoc] using j ⟨x, _, κ, k, rfl⟩ rfl
   rw [hℓ, ← (σ.trans (.subtypeUnivEquiv (by simp [isometrySplitting, colSpan]))).tsum_eq]
-  simp [hℓ, o, zeroTerm_isometrySplitting, rep_apply_apply, mul_assoc, splitWeil,
+  simp [hℓ, o, zeroTerm_isometrySplitting, rep_apply_apply, mul_assoc, splitOscillator,
     (pairThetaKer ..).theta_rat_mul _ ⟨γ, rfl⟩]

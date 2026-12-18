@@ -11,14 +11,16 @@ section
 
 variable {E 𝔰} [Field E] [CMType E] {S : Filling E 𝔰} [σ : Side] {γ}
 
-@[fun_prop] lemma continuous_besselFn i : Continuous (S.besselFn · i) := by fun_prop [besselFn]
+@[fun_prop] lemma continuous_equivariantFn i : Continuous (S.equivariantFn · i) := by
+                                                                            fun_prop [equivariantFn]
 
-@[fun_prop] lemma continuous_besselKernel :
-  Continuous (S.besselKernel γ) := by fun_prop [besselKernel]
+@[fun_prop] lemma continuous_equivariantKernel :
+  Continuous (S.equivariantKernel γ) := by
+                                      fun_prop [equivariantKernel]
 
-lemma enorm_besselKernel y : ‖S.besselKernel γ y‖ₑ =
-  (∏ v, ‖(S.besselSys v).W σ (y v)‖ₑ) * ∏ v, ‖(S.besselSys v).W σ (((S.ratToInf γ)⁻¹ * y) v)‖ₑ := by
-  simp [enorm]; norm_cast; simp [← sq_eq_sq₀, PiLp.nnnorm_eq_of_L2, besselKernel, besselFn,
+lemma enorm_equivariantKernel y : ‖S.equivariantKernel γ y‖ₑ =
+  (∏ v, ‖(S.equivariantSys v).W σ (y v)‖ₑ) * ∏ v, ‖(S.equivariantSys v).W σ (((S.ratToInf γ)⁻¹ * y) v)‖ₑ := by
+  simp [enorm]; norm_cast; simp [← sq_eq_sq₀, PiLp.nnnorm_eq_of_L2, equivariantKernel, equivariantFn,
     mul_pow, ← Finset.prod_pow, Fintype.sum_prod_type, Fintype.prod_sum, Fintype.sum_mul_sum]
 
 lemma enorm_amplitude_le c c' : ‖S.amplitude c c' γ‖ₑ ≤ S.amplitudeAbs c c' γ := by grw [amplitude,
@@ -39,7 +41,7 @@ lemma isIntMatrix_middleBaseChange_mul {m} {l : Matrix _ m _} : (IsIntMatrix (Ô
 
 lemma forall_inclHFin_sub_one_iff (P : _ → _) : P 0 → ((∀ a b, P (((S.inclHFin k).1.1 - 1) a b)) ↔
   ∀ a b, P ((middleBaseChange 𝔰 S.piBar * ((k.1.1 - 1) * scaleAt (star S.piBar⁻¹.1) 𝔰.k₀) :) a
-  b)) := by simp_all [inclHFin, toLatBasis, besselLatticeBasis, toBesselH, mul_sub, sub_mul,
+  b)) := by simp_all [inclHFin, toLatBasis, besselLatticeBasis, toFrameStabilizer, mul_sub, sub_mul,
   ← star_mul]; congr! 3 <;> grind
 
 attribute [-simp] Matrix.sub_apply in

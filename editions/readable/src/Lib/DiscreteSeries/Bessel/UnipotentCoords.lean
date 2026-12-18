@@ -29,7 +29,7 @@ on X₀ and −1 at z; G₁ is its unitary group. -/
 abbrev Shape.J₁ := (𝔰.middlePairingMatrix (1 : ℂ)).splitPairingMatrix
 
 /-- The complex matrix whose columns are the frame vectors e₁, …, e_ϱ, z in the standard basis. -/
-abbrev Shape.frameCols := inclMatrix ℂ 𝔰.besselFrame
+abbrev Shape.frameCols := inclMatrix ℂ 𝔰.frameIndices
 
 /-- The complex matrix with ϱ+1 columns: the basis vectors e*₁, …, e*_ϱ, then the chosen basis
 vector of X₀ of index k₀. -/
@@ -37,14 +37,14 @@ abbrev Shape.dualFrameCols := inclMatrix ℂ (Fin.snoc eStar (𝔰.indexX₀ �
 
 /-- The complex matrix whose columns are the standard basis vectors e₁, …, e_ϱ of the first
 block. -/
-abbrev Shape.isotropicCols := inclMatrix ℂ (.inl : _ → 𝔰.BesselIndex)
+abbrev Shape.isotropicCols := inclMatrix ℂ (.inl : _ → 𝔰.BasisIndex)
 
 /-- The complex matrix whose columns are the standard basis vectors of X₀, indexed by κ. -/
 abbrev Shape.definiteCols := inclMatrix ℂ 𝔰.indexX₀
 
 /-- The complex matrix whose columns are the standard basis vectors e*₁, …, e*_ϱ of the last
 block. -/
-abbrev Shape.dualCols := inclMatrix ℂ (eStar : _ → 𝔰.BesselIndex)
+abbrev Shape.dualCols := inclMatrix ℂ (eStar : _ → 𝔰.BasisIndex)
 
 /-- The complex matrix with a single column, the standard basis vector z. -/
 abbrev Shape.zCol := inclMatrix ℂ fun _ : Unit ↦ 𝔰.z
@@ -57,7 +57,7 @@ variable {𝔰} (y : 𝔰.G₁) (a : Fin (𝔰.ϱ + 1)) {j}
 
 /-- For y in G₁, the a-th vector y⁻¹f_a of the frame moved by y⁻¹, as a vector of the standard
 Euclidean space. -/
-def frameVector : EuclideanSpace ℂ 𝔰.BesselIndex := .toLp 2 (y⁻¹.1 · (𝔰.besselFrame a))
+def frameVector : EuclideanSpace ℂ 𝔰.BasisIndex := .toLp 2 (y⁻¹.1 · (𝔰.frameIndices a))
 
 /-- For y∈G₁, the (ϱ+1)×(ϱ+1) complex matrix Z(y) of products h(f_j, y f_l) of the frame with
 its translate. -/
@@ -65,8 +65,8 @@ abbrev realFramePairingMatrix := (𝔰.middlePairingMatrix 1).framePairingMatrix
 
 /-- The continuous ℝ-linear map sending a matrix M to its entries M(e_a, i) at the positions (a,
 i) satisfying p, together with the imaginary parts of the entries M(e_a, e*_a). -/
-@[simps apply_fst apply_snd] def freeEntries (p : Fin 𝔰.ϱ × 𝔰.BesselIndex → _) :
-    Matrix 𝔰.BesselIndex 𝔰.BesselIndex ℂ →L[ℝ] (Subtype p → ℂ) × (Fin 𝔰.ϱ → ℝ) where
+@[simps apply_fst apply_snd] def freeEntries (p : Fin 𝔰.ϱ × 𝔰.BasisIndex → _) :
+    Matrix 𝔰.BasisIndex 𝔰.BasisIndex ℂ →L[ℝ] (Subtype p → ℂ) × (Fin 𝔰.ϱ → ℝ) where
   toFun M := (fun x ↦ M (.inl x.1.1) x.1.2, fun a ↦ (M (.inl a) (eStar a)).im)
   map_add' := by simp [funext_iff]
   map_smul' := by simp [funext_iff]
@@ -78,13 +78,13 @@ middle block or column e*_j for j>a. -/
 /-- The matrix positions (a,i), a among the first ϱ rows, with column e_j or e*_j for j>a, or
 any column of the middle block. -/
 def IsFreeEntry :
-  Fin 𝔰.ϱ × 𝔰.BesselIndex → Prop | (a, .inl b) | (a, eStar b) => a < b | (_, .inr (.inl _)) => True
+  Fin 𝔰.ϱ × 𝔰.BasisIndex → Prop | (a, .inl b) | (a, eStar b) => a < b | (_, .inr (.inl _)) => True
 
 attribute [simp] IsFreeEntry.eq_1 IsFreeEntry.eq_2 IsFreeEntry.eq_3
 
 /-- The matrix 1 − CCᴴ + ChCᴴ; for orthonormal columns C it acts by h on their span and fixes
 the orthogonal complement. -/
-def actOnCols {m} [Fintype m] (C : Matrix 𝔰.BesselIndex m ℂ) (h :
+def actOnCols {m} [Fintype m] (C : Matrix 𝔰.BasisIndex m ℂ) (h :
   Matrix m m ℂ) := 1 - C * Cᴴ + C * h * Cᴴ
 
 /-- The space of complex families indexed by the pairs a < b among j indices: the entries of a
@@ -140,7 +140,7 @@ lemma lintegral_bruhat_coords {n f} (hf : Measurable f) : ∫⁻ c : Fin n → �
 open MatMul Norms.L2Operator
 
 attribute [local simp] forall_fin_succ' Matrix.mul_apply frameMatrix inclMatrix
-  val_toBesselH_apply_coe
+  val_toFrameStabilizer_apply_coe
 
 variable {𝔰 : Shape} {s u : 𝔰.G₁} {l m n o : Type} [Fintype n] {e : m → n} {e' : l → n}
   (q : 𝔰.UnipotentParams) {M : Matrix m o ℂ} (x : UpperEntries 𝔰.n) {A : Matrix l n ℂ} {B :
@@ -169,7 +169,7 @@ lemma J₁_eq : 𝔰.J₁ = 𝔰.isotropicCols * 𝔰.dualColsᴴ + 𝔰.dualCol
   𝔰.definiteCols * 𝔰.definiteColsᴴ - 𝔰.zCol * 𝔰.zColᴴ := by aesop
 
 attribute [local simp] FI.level Fin.ne_of_gt J₁_eq inclMatrix_pairingMatrix_mul_eq_zero
-  inclMatrix_pairingMatrix_mul_eq_self mem_besselU mem_besselU0_iff unitriMatrix
+  inclMatrix_pairingMatrix_mul_eq_self mem_levelUnipotent mem_frameFixingUnipotent_iff unitriMatrix
 
 /-- For q = (a, b), a complex ϱ×κ, b real ϱ×ϱ: the isometry 1 + XaWᴴ − WaᴴDᴴ + X(sk b − ½aaᴴ)Dᴴ,
 where X, W, D have columns e_i, x_i, e*_i and sk = `skewOfReal`. -/
@@ -179,7 +179,7 @@ def unipotentOf : 𝔰.G₁ := U.of IsHermUnit.isUnit (1 + 𝔰.isotropicCols * 
 
 /-- For h in the unitary group U(κ), the element of G₁ acting as h on X₀ and as the identity on
 the other basis vectors. -/
-abbrev embedH h := (toBesselH 𝔰 1 h : 𝔰.G₁)
+abbrev embedH h := (toFrameStabilizer 𝔰 1 h : 𝔰.G₁)
 
 lemma norm_embedH_mul h : ‖(embedH h * u).1.1‖ = ‖u.1.1‖ := CStarRing.norm_mem_unitary_mul _
     (by simp [unitary, star, ← U.inv_val_eq_conjTranspose])
@@ -201,15 +201,17 @@ attribute [simps (attr := local simp) (rhsMd := .default) -isSimp coe_val,
 
 lemma coe_embedH h : (embedH h).1.1 = actOnCols 𝔰.definiteCols h := by simp [actOnCols]
 
-lemma unipotentOf_mem_besselU0 : unipotentOf q ∈ besselU0 := by simp; lia
+lemma unipotentOf_mem_frameFixingUnipotent : unipotentOf q ∈ frameFixingUnipotent := by
+                                                                simp; lia
 
 /-- The block of the lift of x on the rows and columns of the frame (e₁, …, e_ϱ, z) is the upper
 unitriangular matrix with entries x above the diagonal. -/
 @[simp] lemma frameMatrix_liftUnitri : frameMatrix (liftUnitri x) = unitriMatrix x := by simp; grind
 
 /-- For every family x of entries above the diagonal of a (ϱ+1)×(ϱ+1) complex matrix, the lift
-of x lies in the subgroup 𝖴 (`Shape.Form.besselU`) of G₁. -/
-lemma liftUnitri_mem_besselU : liftUnitri x ∈ besselU := by simp; grind [by simpa using
+of x lies in the subgroup 𝖴 (`Shape.Form.levelUnipotent`) of G₁. -/
+lemma liftUnitri_mem_levelUnipotent : liftUnitri x ∈ levelUnipotent := by
+                                                            simp; grind [by simpa using
   (unitriGroup_dual_row (s := liftUnitri x) (by simp [mem_unitriGroup]; lia) <| isLt ·)]
 
 /-- If B has ϱ columns that span an isotropic space and are dual to the frame sf (h(sf_a, B_b) =
@@ -222,23 +224,24 @@ lemma exists_mul_unipotentOf_dualCols_eq {B} (a : (s.1.1 * 𝔰.frameCols)ᴴ * 
 
 lemma exists_embedH_eq_of_fix_frameCols (H : s.1.1 * 𝔰.frameCols = 𝔰.frameCols) : ∃ q h,
   s * unipotentOf q = embedH h := (@exists_mul_unipotentOf_dualCols_eq _ s 𝔰.dualCols
-  (by simp [↓H]) (by simp)).imp fun q _ ↦ have := (unipotentOf_mem_besselU0 q).2
-  exists_toBesselH_eq (by simp_all [mem_floorGroup, -val_unipotentOf_coe])
+  (by simp [↓H]) (by simp)).imp fun q _ ↦ have := (unipotentOf_mem_frameFixingUnipotent q).2
+  exists_toFrameStabilizer_eq (by
+                          simp_all [mem_floorGroup, -val_unipotentOf_coe])
 
-lemma mem_besselU0_iff_unipotentOf : u ∈ besselU0 ↔ ∃ q, u = unipotentOf q :=
+lemma mem_frameFixingUnipotent_iff_unipotentOf : u ∈ frameFixingUnipotent ↔ ∃ q, u = unipotentOf q :=
   ⟨(fun H ↦ (exists_embedH_eq_of_fix_frameCols (by simp_all [-inv_mem_iff]; grind)).imp fun q ⟨_,
-  e⟩ ↦ inv_mul_eq_one.1 (e ▸ by ext : 2; simpa [e] using mul_mem H (unipotentOf_mem_besselU0 q))) ∘
-  inv_mem, by grind [unipotentOf_mem_besselU0]⟩
+  e⟩ ↦ inv_mul_eq_one.1 (e ▸ by ext : 2; simpa [e] using mul_mem H (unipotentOf_mem_frameFixingUnipotent q))) ∘
+  inv_mem, by grind [unipotentOf_mem_frameFixingUnipotent]⟩
 
 /-- The measure on 𝖴⁰ that is the image of Lebesgue measure on the parameter space
 `Shape.UnipotentParams` under the parametrisation `unipotentOf`. -/
-def Shape.besselInvariantMeasure₀ := volume.map (β := besselU0) (⟨_, @unipotentOf_mem_besselU0 𝔰 ·⟩)
+def Shape.frameFixingUnipotentMeasure := volume.map (β := frameFixingUnipotent) (⟨_, @unipotentOf_mem_frameFixingUnipotent 𝔰 ·⟩)
 
 /-- The measure on 𝖴 that is the image of dx du under (x, u) ↦ u·x̃, with x unitriangular, x̃
-its lift, dx Lebesgue measure and du = `Shape.besselInvariantMeasure₀`. -/
-def Shape.besselInvariantMeasure := (volume.prod 𝔰.besselInvariantMeasure₀).map (β := besselU) fun q ↦
-  ⟨_, mul_mem q.2.2.1 (liftUnitri_mem_besselU q.1)⟩
+its lift, dx Lebesgue measure and du = `Shape.levelUnipotentMeasure₀`. -/
+def Shape.levelUnipotentMeasure := (volume.prod 𝔰.frameFixingUnipotentMeasure).map (β := levelUnipotent) fun q ↦
+  ⟨_, mul_mem q.2.2.1 (liftUnitri_mem_levelUnipotent q.1)⟩
 
 /-- The measure on G₁ that computes integrals over 𝖴\G₁: Haar measure weighted by a chosen
-cutoff for the measure `Shape.besselInvariantMeasure` on 𝖴. -/
-abbrev besselQuotMeasure : Measure 𝔰.G₁ := orbitMeasure 𝔰.besselInvariantMeasure volume
+cutoff for the measure `Shape.levelUnipotentMeasure` on 𝖴. -/
+abbrev levelUnipotentQuotMeasure : Measure 𝔰.G₁ := orbitMeasure 𝔰.levelUnipotentMeasure volume

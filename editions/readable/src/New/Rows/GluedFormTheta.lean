@@ -150,7 +150,7 @@ structure DividedLattice {E r n} [Field E] [CMType E] [Fintype r] [Fintype n] (O
   integral a b : O.genIdele * γ⁻¹.1.1 a b ∈ Ô E
 
 variable {E r n N m a} [Field E] [CMType E] [Fintype r] [Fintype n] [Fintype N] [Fintype m] [Fintype
-  a] [WeilData E] {O : AuxPair E r n} {z} (V : DividedSplitting N m a O z) (s :
+  a] [OscillatorData E] {O : AuxPair E r n} {z} (V : DividedSplitting N m a O z) (s :
   Matrix a N O.chosenModulusSq.ResRing) (L : DividedLattice O)
 /-- The reduction of the integral matrix ϖγ⁻¹ modulo M², the square of the product of the chosen
 places. -/
@@ -158,11 +158,11 @@ def DividedLattice.reducedInverse := of fun a b ↦
   O.chosenModulusSq.reduction ⟨_, L.integral a b⟩
 /-- The number χ(δ)|δ|^(−r/2), with δ the idele equal to det γ at the chosen places and 1
 elsewhere, r the rank of W, χ = `AutChar.spaceChar` of O.a and r. -/
-def DividedLattice.weilScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.1
+def DividedLattice.oscillatorScalar : ℂ := let δ := detOn (Set.range O.chosenPlace) L.γ.1
                       (O.a.spaceChar (card r)).1 δ / √(ideleAbs δ) ^ card r
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 /-- If j ∈ K₀ is 1 modulo M², then γ⁻¹jγ lies in K₀ and reduces to 1 at every chosen place. -/
 lemma DividedLattice.reduceAt_conj_eq_one j (t : O.chosenModulusSq.reductionK₀ j = 1) : ∃ h, ∀ i,
@@ -294,19 +294,19 @@ variable {L : DividedLattice O} {s : Matrix a N O.chosenModulusSq.ResRing} {b b'
   V.IsGlued s L) (hb : b * b' = O.b)
 
 omit [Fintype a] in
-/-- The theta lift of the point form of v at hγ is conj(β_L·K), β_L = `DividedLattice.weilScalar`,
+/-- The theta lift of the point form of v at hγ is conj(β_L·K), β_L = `DividedLattice.oscillatorScalar`,
 K the kernel at h
 with polynomial P_v̄ and datum ∏_Q ψ(det S_e) where GS = ϖ·inc mod ϖ², else 0; G =
 `DividedLattice.reducedInverse`. -/
 lemma DividedSplitting.theta_pointForm e v g h :
   O.θ (pointForm (h * L.γ) (fun _ ↦ inclMatrix_mulVecLin_injective O.incl _) e v) g = conj
-  (L.weilScalar * modKernelI O.W O.a O.b (O.levelModulus 2) (fun S ↦
+  (L.oscillatorScalar * modKernelI O.W O.a O.b (O.levelModulus 2) (fun S ↦
   ite (L.reducedInverse * S.map reduceToR₀ = V.genResidue • inclMatrix _ O.incl) (∏ i, O.ψ _
   ((S.map (levelResidueAt (inr i))).submatrix e id).det) 0) (O.harmonicPoly (star v)) g h) := by
   erw [_root_.theta_pointForm, ← mul_one g, ← Prod.one_mk_mul_one_mk, modKernel, ← Prod.mk_mul_mk,
     pairTheta_mul,
-    pairWeil_integrated_fin, pairWeil_name_on (disjoint_places_star _), (_ : detOn _ _ = _)]
-  simp [pairTheta, ← V.genResidue_smul_eq_iff, DividedLattice.weilScalar]; congr with y
+    pairOscillator_integrated_fin, pairOscillator_name_on (disjoint_places_star _), (_ : detOn _ _ = _)]
+  simp [pairTheta, ← V.genResidue_smul_eq_iff, DividedLattice.oscillatorScalar]; congr with y
   simp [liftFn_apply, vecToMat, ← ext_iff, mul_apply, DividedLattice.reducedInverse, ← map_mul,
     ← map_sum, Matrix.map]
   split <;> rename_i h
@@ -334,7 +334,7 @@ include H hb
 conjugate of β_L·S, with S the sum, over Y ≡ 1 mod ϖ, of the Y-translates of a product of
 kernels on V″ (for y) and V° (for η). -/
 lemma DividedSplitting.theta_productForm h h' y η g : O.θ (V.productForm L (h, h') y η) g = conj
-  (L.weilScalar * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
+  (L.oscillatorScalar * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
   modKernelI O.W O.a b _ (columnDatum (charOfTamePart _ O.ψ) reduceToR₀ (V.stackOverGenScalar s)
     V.fixedEmb) (letterPoly O.signs O.ord 1 _ (star y)) g h *
   modKernelI O.W O.a b' O.chosenModulusSq (Pi.single (inclMatrix _ z) 1)
@@ -364,7 +364,7 @@ conj(β_L c)·∑_Y conj(`cosetKernelSum`(y)·θ^{W,V°}[1_{inc z}, η̄](·, h�
 Y ≡ 1 mod M, Ỹ lifts. -/
 lemma DividedSplitting.theta_stdClassSum_productForm h' c y η g : O.θ (stdClassSum (rowFixingLevel _
   (V.stackOverGenScalar s) V.fixedEmb) fun h ↦ V.productForm L (h, h') (star (c • y h)) η) g = conj
-  (L.weilScalar * c) * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
+  (L.oscillatorScalar * c) * ∑ Y : V.congruenceGroup, let g := g * (liftMod Y.1).1
   conj (cosetKernelSum O b (V.stackOverGenScalar s) V.fixedEmb y g * modKernelI O.W O.a b'
     O.chosenModulusSq (Pi.single (inclMatrix _ z) 1) (letterPoly O.signs O.ord (-1) _ (star η)) g
     h') := show (.proj g ∘ₗ O.θ) _ = _ by simp [cosetKernelSum, map_classSum, ← classSum_sum,

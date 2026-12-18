@@ -18,7 +18,7 @@ lemma x_inv_mulVec_matToVec {E ι ι'} [Field E] [CMType E] [Fintype ι] [Fintyp
 
 section
 
-open Matrix Kronecker Space Splitting Subtype WeilData MatMul
+open Matrix Kronecker Space Splitting Subtype OscillatorData MatMul
 variable {E n n₀ : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀]
   {t t₀ m g g₀ u N s} {U : Space E n t} {V₀ : Space E n₀ t₀} {wt : n → ℤ}
   (D : U.Splitting V₀ {i // 0 < wt i}) (hD : D.k = inclMatrix E val)
@@ -29,9 +29,9 @@ attribute [local simp] ratCoordMatrix_eq map_inclMatrix kAdelic iAdelic HasDegre
 @[simp] lemma ratCoordMatrix_onHom : (U.hom V₀).ratCoordMatrix (.onHom (g, g₀)) =
   V₀.ratCoordMatrix g₀ ⊗ₖ (U.ratCoordMatrix g⁻¹)ᵀ := by simp [hom]
 
-lemma pairWeil_homHeisOp [WeilData E] a b w f : pairWeil U _ a b (g, g₀) (homHeisOp w f) =
-  homHeisOp (V₀.ratCoordMatrix g₀ * w * U.ratCoordMatrix g⁻¹) (pairWeil U V₀ a b
-  (g, g₀) f) := by simp [pairWeil, homHeisOp, ω_ϱ, homAtPoint, ↓G.onHom_mulVec]
+lemma pairOscillator_homHeisOp [OscillatorData E] a b w f : pairOscillator U _ a b (g, g₀) (homHeisOp w f) =
+  homHeisOp (V₀.ratCoordMatrix g₀ * w * U.ratCoordMatrix g⁻¹) (pairOscillator U V₀ a b
+  (g, g₀) f) := by simp [pairOscillator, homHeisOp, ω_ϱ, homAtPoint, ↓G.onHom_mulVec]
 
 lemma det_ratCoordMatrix g : (U.ratCoordMatrix g).det = g.det := det_units_conj ..
 
@@ -55,7 +55,7 @@ lemma actsOnFrame_submatrix_ratCoordMatrix (h : ∀ i l, wt i < 1 → 0 < wt l �
   l = 0) : D.ActsOnFrame g (submatrix (U.ratCoordMatrix g) val val) := by erw [ActsOnFrame,
   kAdelic_mul_submatrix D hD ((U.ratCoordMatrix g).submatrix id _)] <;> simp_all [← mul_inclMatrix]
 
-lemma zeroTerm_omega_of_inclMatrix [WeilData E]
+lemma zeroTerm_omega_of_inclMatrix [OscillatorData E]
     {C} (h : HasDegreeGe 0 wt 0 (U.ratCoordMatrix g - C)) (h' :
   HasDegreeGe wt (0 ⊓ wt) 1 (C - 1)) (hu : C.det = u.1) (e : HasDegreeGe wt 0 1
   (U.ratCoordMatrix g * D.i.map toAdele - D.i.map toAdele * V₀.ratCoordMatrix g₀)) f :
@@ -68,11 +68,11 @@ lemma zeroTerm_omega_of_inclMatrix [WeilData E]
   all_goals simp_all [ratMap, submatrix] <;> grind
 end
 
-open Fintype LinearMap MatMul Matrix Space Submodule TensorProduct Weil WeilData
+open Fintype LinearMap MatMul Matrix Space Submodule TensorProduct Oscillator OscillatorData
 
 attribute [local simp ←] smul_eq_diagonal_mul smul_eq_mul_diagonal mul_smul Std.map_ϱ map_inv
 
-variable {E ι ι' ι'' : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [Fintype ι'] [Fintype
+variable {E ι ι' ι'' : Type} [Field E] [CMType E] [OscillatorData E] [Fintype ι] [Fintype ι'] [Fintype
   ι''] {ε ε' ε''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} (f : 𝒮 (V.hom V'))
   (f' : 𝒮 (V'.hom V'')) (a b : AutChar E) (g) (t :
   (V.hom V').finitePart ⊗[ℂ] (V'.hom V'').finitePart)
@@ -86,7 +86,7 @@ def arrowProduct := (V'.hom (flipSum V V'')).boxProd homSigns_sum_target (V₂ :
 /-- The Weil operator of (g₂, g₁ ⊕ g₃) on Hom(V', V⁻ ⊕ V''), times a_V(det g₂) a_{V'}(det g₁)⁻¹
 b_{V'}(det g₃) b_{V''}(det g₂)⁻¹ υ(det g₁)^{rk V'} υ(det g₂)^{−rk V}, where a_V = aυ^⌊rk
 V/2⌋. -/
-def tripleWeil := (pairChar (rankTwist a ι) (rankTwist a ι') (.fst g, g.2.1) *
+def tripleOscillator := (pairChar (rankTwist a ι) (rankTwist a ι') (.fst g, g.2.1) *
   pairChar (rankTwist b ι') (rankTwist b ι'') g.2 * pairChar (upsilonU1 ^ card ι') (upsilonU1 ^ card
   ι) (g.2.1, g.1)) • (V'.hom (flipSum V V'')).ω (.onHom (g.2.1, .sum (g.1.neg, g.2.2)))
 /-- The linear map induced by `arrowProduct` from the tensor product of the finite parts 𝒲_f of
@@ -95,8 +95,8 @@ def arrowTensor :=
   lift arrowProduct.toLinearMap₁₂ ∘ₗ mapIncl (V.hom V').finitePart (V'.hom V'').finitePart
 /-- The Weil representation of the finite adelic U(V) × U(V') ∋ (g, h) on the finite part 𝒲_f of
 Hom(V,V'), twisted by (aυ^⌊rk V/2⌋)(det h) (aυ^⌊rk V'/2⌋)(det g)⁻¹. -/
-abbrev liftWeilFin := pairWeilFinite V V' (rankTwist a ι) (rankTwist a ι')
-attribute [local simp] rho_boxProd flipSpace_x arrowTensor arrowProduct tripleWeil
+abbrev liftOscillatorFin := pairOscillatorFinite V V' (rankTwist a ι) (rankTwist a ι')
+attribute [local simp] rho_boxProd flipSpace_x arrowTensor arrowProduct tripleOscillator
 
 @[simp] lemma ratCoordMatrix_flipSpace g : (flipSpace V).ratCoordMatrix g.neg =
   V.ratCoordMatrix g := by simp [ratCoordMatrix_eq, ← star_mul]
@@ -123,9 +123,9 @@ lemma finHeisOp_arrowProduct y : finHeisOp _ y (arrowProduct f f') =
 @[simp] lemma arrowProduct_vacElem : arrowProduct (V.hom V').vacElem (V'.hom V'').vacElem =
   vacElem _ := by simp
 
-lemma arrowProduct_twistedPairWeil g g' g'' : arrowProduct (twistedPairWeil (rankTwist a) (g, g') f)
-  (twistedPairWeil (rankTwist b) (g', g'') f') = tripleWeil a b (g, g', g'')
-  (arrowProduct f f') := by simp [pairWeil, flipCoords_map_omega]; rw [omega_boxProd]; module; aesop
+lemma arrowProduct_twistedPairOscillator g g' g'' : arrowProduct (twistedPairOscillator (rankTwist a) (g, g') f)
+  (twistedPairOscillator (rankTwist b) (g', g'') f') = tripleOscillator a b (g, g', g'')
+  (arrowProduct f f') := by simp [pairOscillator, flipCoords_map_omega]; rw [omega_boxProd]; module; aesop
 
 lemma leftInverse_arrowTensor : arrowTensor.leftInverse (arrowTensor t) = t :=
   leftInverse_apply_of_inj (ker_eq_bot'.2 fun t
@@ -141,11 +141,11 @@ lemma range_arrowTensor : arrowTensor.range = (V'.hom (flipSum V V'')).finitePar
   exact (starMulAut.1.trans (normNegOne.map (Ô E).subtype.1).mulLeft).surjective.comp_left.forall.2
     ((smul_mem_iff _ (by simp)).1 <| subset_span ⟨matToVec <| flip ·.curry ⊕ᵥ vecToMat ·, rfl⟩)
 
-lemma arrowTensor_map_liftWeilFin p q r : arrowTensor
-  (.map (liftWeilFin a (p, q)) (liftWeilFin b (q, r)) t) = tripleWeil a b ((1, p), (1, q), 1, r)
-  (arrowTensor t) := by induction t with simp_all [arrowProduct_twistedPairWeil, -arrowProduct]
+lemma arrowTensor_map_liftOscillatorFin p q r : arrowTensor
+  (.map (liftOscillatorFin a (p, q)) (liftOscillatorFin b (q, r)) t) = tripleOscillator a b ((1, p), (1, q), 1, r)
+  (arrowTensor t) := by induction t with simp_all [arrowProduct_twistedPairOscillator, -arrowProduct]
 
-lemma theta_tripleWeil_rat_mul f : let F x := (V'.hom (flipSum V V'')).θ (tripleWeil a b x f); ∀ γ ∈
+lemma theta_tripleOscillator_rat_mul f : let F x := (V'.hom (flipSum V V'')).θ (tripleOscillator a b x f); ∀ γ ∈
     V.Γ, ∀ δ ∈ V'.Γ, ∀ g g' k, F (γ * g, δ * g', k) = F (g, g', k) := fun γ h@⟨_, e⟩ δ k@⟨_, d⟩ g g'
-  l ↦ by simpa [pairWeil, ← e, ← d, ← G.sum.map_mul] using (pairThetaKer _ _ 1 1).4 (γ' := .sum
+  l ↦ by simpa [pairOscillator, ← e, ← d, ← G.sum.map_mul] using (pairThetaKer _ _ 1 1).4 (γ' := .sum
   (γ.neg, 1)) k (by simpa [↓sum_mem_Γ, mem_Gamma_iff_ratCoordMatrix] using h) g' (.sum (g.neg, l)) f

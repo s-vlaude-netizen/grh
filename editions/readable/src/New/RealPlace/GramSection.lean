@@ -67,7 +67,7 @@ lemma exists_eq_mul_pairingMatrixSection_mul {γ} (y : realFramePairingMatrix γ
     ∃ q k r l, γ = unipotentOf q * embedH k * pairingMatrixSection Z * (unipotentOf r * embedH l)⁻¹ := by
   have A {s} (z : realFramePairingMatrix s = Z) : (framePair s)ᴴ * 𝔰.J₁ * framePair s =
     fromBlocks (diagLast 0 - 1) Z Zᴴ
-    (diagLast 0 - 1) := by simpa [← z] using congr(submatrix $(s.2) 𝔰.besselFrame 𝔰.besselFrame)
+    (diagLast 0 - 1) := by simpa [← z] using congr(submatrix $(s.2) 𝔰.frameIndices 𝔰.frameIndices)
   have B {s} z := HasLeftInv.of_isUnit_pairingMatrix (isUnit_of_mul_isUnit_right (x := fromBlocks 0 Zᴴ⁻¹
     Z⁻¹ 0) (by rw [@A s z]; simp [h.1]; rw [det_of_isUpperTriangular] <;> simp [BlockTriangular,
     conj_mul', ← conjTranspose_nonsing_inv] <;> norm_cast <;> grind [cornerDefect_pos h,

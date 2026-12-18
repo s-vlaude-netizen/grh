@@ -15,11 +15,11 @@ This file: The jet series of a Weil vector is the Taylor series of its theta fun
 products along tight frames: translates, jets, integral values, relation to the vacuum. -/
 
 open Finset CMLattice Complex ComplexConjugate Fintype MeasureTheory MvPowerSeries NormedSpace
-  NumberField Space WeilData
+  NumberField Space OscillatorData
 
 /-- For V with all signs 1 and f in the finite part, the Taylor series at 0 of u ↦ Θ_f(u·a·v) is
 obtained from T_a f by substituting v_i·u for each variable z_i. -/
-lemma Space.taylor_line_eq_subst_jetSeries {E n} [Field E] [CMType E] [WeilData E] [Fintype n] {V :
+lemma Space.taylor_line_eq_subst_jetSeries {E n} [Field E] [CMType E] [OscillatorData E] [Fintype n] {V :
   Space E n 1} {f} (hf : f ∈ V.finitePart) a v : taylorAtZero (entireTheta f <| a • · • v) =
   (V.jetSeries a f).subst (linearSeries fun _ ↦ v ·) := by
   ext k
@@ -39,7 +39,7 @@ lemma Space.taylor_line_eq_subst_jetSeries {E n} [Field E] [CMType E] [WeilData 
 
 variable {P s} {E : Type} {n} [Fintype n] {ε} (V : Space (Parameters.E P s) n ε) [i : V.IsStd]
 
-lemma Space.eq_zero_of_jetSeries_eq_zero [Field E] [CMType E] [WeilData E] {V : Space E n 1} {f}
+lemma Space.eq_zero_of_jetSeries_eq_zero [Field E] [CMType E] [OscillatorData E] {V : Space E n 1} {f}
   (hf : f ∈ V.finitePart) {a} (ha : a ≠ 0) (h : V.jetSeries a f = 0) : f = 0 := eq_zero_of_realVec
   fun y ↦ by simpa [entireTheta, realVac, *] using congr($(eq_of_taylorAtZero_eq (g := 0) (by
   fun_prop (disch := aesop)) (by simp) ((taylor_line_eq_subst_jetSeries hf a y).trans
@@ -48,7 +48,7 @@ lemma Space.eq_zero_of_jetSeries_eq_zero [Field E] [CMType E] [WeilData E] {V : 
 /-- Let all signs be +, f ∈ 𝒲_f, G_i entire, and Θ_f(cz) = ∏G_i(μ_{c,i}·z) for all c, z. Then
 θ(f) = ∏G_i(0), and for every c the series T_c f is the product of the Taylor series of the
 G_i at the linear forms μ_{c,i}·z. -/
-lemma Space.jetSeries_eq_prod [Field E] [CMType E] [WeilData E] {V : Space E n 1} {f} (hf :
+lemma Space.jetSeries_eq_prod [Field E] [CMType E] [OscillatorData E] {V : Space E n 1} {f} (hf :
   f ∈ V.finitePart) {I} [Fintype I] {G : I → _} {μ : ℂ → I → _} (hG : ∀ i, Differentiable ℂ (G i))
   (h : ∀ c z, entireTheta f (c • z) = ∏ i, G i (μ c i ⬝ᵥ z)) : V.θ f = ∏ i, G i 0 ∧ ∀ c,
   V.jetSeries c f = ∏ i, (taylorAtZero (G i)).subst (linearSeries (μ c i)) :=
@@ -66,7 +66,7 @@ lemma Space.jetSeries_eq_prod [Field E] [CMType E] [WeilData E] {V : Space E n 1
     smul_smul, ← sum_smul, PowerSeries.rescale_eq_subst]
   tauto⟩
 
-attribute [local simp] Parameters.areaScale WeilData.j dotProduct funext_iff mul_assoc
+attribute [local simp] Parameters.areaScale OscillatorData.j dotProduct funext_iff mul_assoc
   thetaShift_prod
 
 lemma Parameters.latticeModule_cmCurve : P.cmCurve.latticeModule =

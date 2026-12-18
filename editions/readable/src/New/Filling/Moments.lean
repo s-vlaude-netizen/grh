@@ -37,9 +37,9 @@ variable {E} [Field E] [CMType E] {𝔰} {S : Filling E 𝔰} [ok :
 
 /-- Let x be a central idempotent of ℂ[𝖦_i] with Re x(1) ≤ b⁻⁸/2. Then Re ∑_s x(s)·ν⁻¹∑_c tr
 A_S(c,s⁻¹,c) ≤ b⁻⁴D_c, where A_S sums the amplitudes of terms in the Bessel subgroup. -/
-lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx :
+lemma re_trace_equivarianceGroup_le [OscillatorData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdmissible] {i x} (hx :
   IsCentralProj x) (b : (x.coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) :
-  (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (S.ratMiddle E).besselS y.1
+  (∑ s, x.coeff s * ∑ y : _ × _, S.amplitudeSum (S.ratMiddle E).equivarianceGroup y.1
   (Pi.mulSingle i s)⁻¹ y.1 (y.2, y.2) / S.unipCovolume).re ≤ (S.b ^ 4)⁻¹ * S.columnDim := by
   let T := univ.biUnion fun p : Σ i, S.chosenPlaces i ↦ {p.2.1, star p.2.1}
   have : T.StarStable := ⟨by aesop⟩
@@ -83,33 +83,34 @@ lemma re_trace_besselS_le [WeilData E] {𝔰} (S : Filling E 𝔰) [ok : S.IsAdm
     lift k to S.latStabilizer using mem_latStabilizer_iff.2 ⟨o.1, by
       simpa using div_mem (mem_latStabilizer_iff.1 l.2).2 (unitaryLevel_le_unitaryLevel_one e)⟩
     simp [↓hF.psi_simpleRootSum_eq_unipotentChar, o, by simpa [(G ..).2 e] using
-      (amplitudeSum_besselU_mul isStable_besselS (u := 1) (one_mem _)
-      (o.2.1 b) · 1), amplitudeSum_besselS_one, S.unipCovolume_pos.ne', columnDim]
+      (amplitudeSum_levelUnipotent_mul isStable_equivarianceGroup (u := 1) (one_mem _)
+      (o.2.1 b) · 1), amplitudeSum_equivarianceGroup_one, S.unipCovolume_pos.ne', columnDim]
   have {c} : IsEmpty ↥(_ ∩ S.termsOver c (S.reduction l)⁻¹ c) :=
-    ⟨fun ⟨_, a, k, e, f⟩ ↦ have ⟨_, hu, δ, _⟩ := exists_besselU_mul_toBesselH a; hs ?_⟩
+    ⟨fun ⟨_, a, k, e, f⟩ ↦ have ⟨_, hu, δ, _⟩ := exists_levelUnipotent_mul_toFrameStabilizer a; hs ?_⟩
   simp [amplitudeSum, tsum_empty]
   let y := c.out⁻¹ * stdEmbFin δ * c.out
-  have f : k * (S.inclHFin y)⁻¹ ∈ besselU := by simpa [*, y, termPosition, ratToFin_toBesselH,
-    mul_assoc] using hu.termPosition_mem_besselU _
+  have f : k * (S.inclHFin y)⁻¹ ∈ levelUnipotent := by
+                                                simpa [*, y, termPosition, ratToFin_toFrameStabilizer,
+    mul_assoc] using hu.termPosition_mem_levelUnipotent _
   cases eq_one_of_reduceAt_eq_one le_rfl _ _ ((forall_congr'
-    (S.reduction_inclHFin_eq_one_iff (mem_unitaryLevel_of_besselU_mul f (inclHFin_mem_besselH y)
+    (S.reduction_inclHFin_eq_one_iff (mem_unitaryLevel_of_levelUnipotent_mul f (inclHFin_mem_frameStabilizer y)
     (unitaryLevel_one.ge (by simpa [latStabilizer] using k.2))).1 (i + 1))).1
-    fun _ ↦ by ext a b; cases (besselH_apply_eq_or f (inclHFin_mem_besselH y) a b) <;> simp [*, l,
+    fun _ ↦ by ext a b; cases (frameStabilizer_apply_eq_or f (inclHFin_mem_frameStabilizer y) a b) <;> simp [*, l,
     reduction_apply_congr k, reduction_apply_congr 1, -Matrix.one_apply])
-  exact ⟨_, (by simpa [y] using f : k⁻¹.1 ∈ besselU).map_mem_unitriangularOn _,
+  exact ⟨_, (by simpa [y] using f : k⁻¹.1 ∈ levelUnipotent).map_mem_unitriangularOn _,
     (G k⁻¹ _).1 (by simp [*])⟩
 
 /-- Main-term estimate: under the standing hypotheses, for every set Σ of chosen places
 above q₀, the `Filling.energy` of all terms over `Filling.fixingSet` Σ is
 at most (1 − b⁻⁴)(1 + 9b⁻⁴)·𝖽·b^{−6k|Σ|}, where k = |κ|. -/
-lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :
+lemma energy_fixingSet_le [OscillatorData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] Sg D :
   energy (S.amplitudeSum .univ) (fixingSet Sg D) ≤ (1 - (S.b ^ 4)⁻¹) *
   ((1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #Sg) := S.of_size_bounds (by
   intros; set y : ℝ := _ ^ #Sg
   obtain ⟨⟨x, u, e⟩, a, c⟩ := exists_nonneg_add_of_le S.thousand_le_b, S.ϱ_le_k,
     S.card_chosenPlaces 0 ▸ Sg.card_le_univ
-  have hy : S.tailScale ^ 20 * S.besselEnergy ≤ y * S.mainEnergy := by
-    grw [← IsAdmissible.besselEnergy_le]; simp [y, field]; grw [c, pow_mul _ 4 6,
+  have hy : S.tailScale ^ 20 * S.equivarianceEnergy ≤ y * S.mainEnergy := by
+    grw [← IsAdmissible.equivarianceEnergy_le]; simp [y, field]; grw [c, pow_mul _ 4 6,
       tailScale_pow_four]; ring_nf; rfl; bound
   grw [energy_le_of_linkEnergy_le _ (by tauto) (by tauto) (by simp) (fun s k ↦ ⟨Sg.image
     fun w ↦ (⟨0, w⟩, (D w).1), (prod_image (by simp)).ge, forall_mem_image.2 (⟨_, k.1 · ·⟩)⟩)
@@ -131,7 +132,7 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
   simp (disch := bound) only [← ofReal_norm, ← ENNReal.ofReal_pow, ← F.sum_coe_sort,
     ← ENNReal.ofReal_sum_of_nonneg]; gcongr; cases' hk : 𝔰.k with k; omega
   let r := (∏ v, √𝔰.openCellConst * ∏ a : Fin 𝔰.n,
-    S.frameScaleSq v a ^ (k + 2 * a.rev)) / card S.BesselCoord
+    S.frameScaleSq v a ^ (k + 2 * a.rev)) / card S.EquivariantCoord
   have c0 := 𝔰.openCellConst_pos; choose τ hτ using (Real.range_exp.ge <| S.frameScaleSq_pos · ·)
   refine le_of_tendsto_of_frequently (tendsto_finsetSum _ fun j _ ↦ (H j).norm.pow 2)
     (Filter.frequently_atTop.2 fun A ↦ let T₀ := A.biUnion univ.image ∪ univ.image t
@@ -153,9 +154,9 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
       simpa only [← sum_subtype_eq_sum_filter, ht, subtype_univ, Subtype.prop (p := (t · = _)),
         sum_map, Nat.not_succ_le_self] using! M i ⟨V.2, isCompact_closedBall .., zero_mem V⟩)
   · unfold packetConst siegelConst; positivity
-  · obtain D := ‹0 ≤ S.mainEnergy›, S.besselDegree_pos, volÔ_ne_zero (E := E)
+  · obtain D := ‹0 ≤ S.mainEnergy›, S.equivariantDegree_pos, volÔ_ne_zero (E := E)
     simp [prod_range]
-    grw [← besselDegree, prod_comm, IsAdmissible.packetConst_mul_mass_le, ← sq_sqrt c0.le,
+    grw [← equivariantDegree, prod_comm, IsAdmissible.packetConst_mul_mass_le, ← sq_sqrt c0.le,
       (?_ : (1 + _) ^ _ ≤ 1 + S.b⁻¹ ^ 9), ← c]
     simp only [y, frameScaleProd, hk, pow_add, prod_mul_distrib, prod_pow, fieldLe, ← e, inv_pow,
       ← hτ, card_univ, prod_const, Fin.val_rev, Nat.succ_sub_succ, pow_mul]
@@ -166,10 +167,10 @@ lemma energy_fixingSet_le [WeilData E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissib
   · -- the correlation integrals of the product vector are the products of the local ones
     intro i j; ext
     rw [Finset.prod_congr rfl fun v _ ↦
-      (S.besselSys v).band_limits.2 _ ((ht j).1.ratToInf_mem_unitriangularOn v) _ _ ?_ ?_]
+      (S.equivariantSys v).band_limits.2 _ ((ht j).1.ratToInf_mem_unitriangularOn v) _ _ ?_ ?_]
     simp_rw [normCorrelation, gram_apply, inner_smul_left_eq_smul, inner_smul_right_eq_smul,
       real_smul]
-    simp only [inner, besselFn, besselCorrelation, Pi.mul_apply, Pi.inv_apply, star_def,
+    simp only [inner, equivariantFn, equivariantCorrelation, Pi.mul_apply, Pi.inv_apply, star_def,
       prod_univ_sum, ratToInf_swapElem_mul, prod_mul_distrib, ← map_prod, sum_prod_type,
       ← integral_fintype_prod_volume_eq_prod, ← ofReal_prod]; rfl'
     repeat simp [ht, frameScaleSq, padTuple, unitOrOne, j.2]
@@ -186,11 +187,12 @@ attribute [-simp] mul_re univ_unique Fintype.card_pi
 /-- Second moment bound: under `Filling.IsAdmissible`, for i = 0, 1, the energy `Filling.energy` of
 the terms outside the Bessel subgroup S(E⁺), over the s whose i-th component is that of an element
 of the image S̄ of S, is at most b⁻¹²d₁, d₁ = |S̄|·D_c, D_c = `Filling.columnDim`. -/
-lemma energy_compl_besselS_le [StablyUnram E] i :
-    energy (S.amplitudeSum (S.ratMiddle E).besselSᶜ) {s | ∃ t ∈ S.reducedImage besselS, s i = t i} ≤
-  (S.b ^ 12)⁻¹ * S.besselEnergy := S.of_size_bounds (by
-  intros; obtain _ := S.ϱ_le_k, @besselFrame_castSucc 𝔰 ⟨0, pos_of_gt S.ϱ_le⟩
-  grw [energy_le_of_linkEnergy_le (by bound) (by grind [IsStable, S.isStable_besselS]) ?_ (by simp)
+lemma energy_compl_equivarianceGroup_le [StablyUnram E] i :
+    energy (S.amplitudeSum (S.ratMiddle E).equivarianceGroupᶜ) {s | ∃ t ∈ S.reducedImage equivarianceGroup, s i = t i} ≤
+  (S.b ^ 12)⁻¹ * S.equivarianceEnergy := S.of_size_bounds (by
+  intros; obtain _ := S.ϱ_le_k, @frameIndices_castSucc 𝔰 ⟨0, pos_of_gt S.ϱ_le⟩
+  grw [energy_le_of_linkEnergy_le (by bound) (by grind [IsStable, S.isStable_equivarianceGroup]) ?_ (by
+                                                                                              simp)
     (fun s h ↦ ⟨image (.map (.mk i) id) ⊤, (prod_image (by intro; grind)).ge,
     forall_mem_image.2 fun p _ ↦ ⟨⟨Pi.single (0 : Fin (𝔰.ϱ + 1)) 1, by simp⟩,
     .symm ?_⟩⟩) le_rfl le_rfl ∅ (by
@@ -200,20 +202,20 @@ lemma energy_compl_besselS_le [StablyUnram E] i :
   · rintro ⟨γ, n, c, c', _, ⟨_, ⟨t, ht, rfl⟩, hs⟩, ⟨k, rfl, hk⟩, ζ, hζ, h⟩
     choose X Y e h using (h · bot_le)
     have h3 : (1⁻¹ * stdEmbFin (U.of isUnit_one (scalar Unit ζ) (by simp [mul_comm, hζ])) *
-        1).1 () () = k.1.1 (𝔰.besselFrame 0) (𝔰.besselFrame 0) := by
-      obtain _ := congrFun (e 0) (𝔰.besselFrame 0),
-        congrFun₂ (hk ▸ frameImage_termPosition) (𝔰.besselFrame 0) 0
+        1).1 () () = k.1.1 (𝔰.frameIndices 0) (𝔰.frameIndices 0) := by
+      obtain _ := congrFun (e 0) (𝔰.frameIndices 0),
+        congrFun₂ (hk ▸ frameImage_termPosition) (𝔰.frameIndices 0) 0
       simp_all [classCoord_eq_fromBlocks, mul_apply, U.of, mulVec_eq_sum, Fin.sum_univ_succ]
     have := S.eq_one_of_reduceAt_eq_one (by simp; omega) _ (mem_Kf.2 fun _ _ ↦
       h3 ▸ k.2.isIntMatrix _ _) fun w ↦ by
       ext; convert hs ▸ reduction_apply_congr 1 i w
-        (mem_besselS_iff_frameImage.1 ht (𝔰.besselFrame 0) 0 bot_le)
+        (mem_equivarianceGroup_iff_frameImage.1 ht (𝔰.frameIndices 0) 0 bot_le)
       use congr(reduceAt _ ⟨$h3, _⟩); simp
     cases (by simpa [U.of] using congr($this.1 () ()) : ζ = 1)
-    cases n (mem_besselS_iff_frameImage.2 fun j ↦
+    cases n (mem_equivarianceGroup_iff_frameImage.2 fun j ↦
       wellFounded_lt.fix fun b ↦ by clear * - e h; grind [congrFun
       (e b) j, mulVec_apply_eq_sum, Fintype.sum_eq_single b, Matrix.one_apply, submatrix_apply])
-  obtain ⟨_, ⟨k, hk, rfl⟩, h⟩ := h; have := (mem_besselS_iff_frameImage.1 hk · 0)
+  obtain ⟨_, ⟨k, hk, rfl⟩, h⟩ := h; have := (mem_equivarianceGroup_iff_frameImage.1 hk · 0)
   simp [h, ← intGL_map_reduceAboveG, Units.smul_def]; simp_all [funext_iff, mulVec_eq_sum,
     inclMatrix, -Sum.forall, ite_eq_iff', ← Submonoid.one_def, ← ZeroMemClass.zero_def])
 
@@ -223,7 +225,7 @@ fixes given nonzero frame vectors modulo w or w̄ for all w ∈ A (chosen places
 ∑Θ ≤ (1 + 9b⁻⁴)·𝖽·b^(−6|κ||A|).
 
 Second moment of the Poincaré series with constant one. -/
-lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ Θ s) (u : _ → V) (hu :
+lemma sum_le_of_positive_type [OscillatorData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ Θ s) (u : _ → V) (hu :
   ∀ a b, ⟪u a, u b⟫_ℂ = Θ (a⁻¹ * b)) A (D : ∀ _, _) (hB : ∀ Ω, ∑ s with s ∈ Ω, Θ s ≤ energy
   (S.amplitudeSum .univ) Ω) (hA : ∀ s, Θ s ≠ 0 → ∀ w ∈ A, s ∈ S.vectorFixer (i := 0) w (D w)) :
   ∑ s, Θ s ≤ (1 + 9 / S.b ^ 4) * S.mainEnergy * (S.b ^ (6 * 𝔰.k))⁻¹ ^ #A := by
@@ -260,34 +262,35 @@ lemma sum_le_of_positive_type [WeilData E] {Θ : _ → ℝ} (h0 : ∀ s, 0 ≤ �
 of the block matrix (∑_t x(t)ν⁻¹A_T(c, t⁻¹, c')), T the complement of 𝖲(E⁺), sum to at most
 b⁻⁴D_c, D_c = `Filling.columnDim`. -/
 lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : ∑ a :
-  _ × _, ‖WithLp.toLp 2 fun b : _ × _ ↦ ∑ t, x.coeff t * (S.amplitudeSum (S.ratMiddle E).besselSᶜ
+  _ × _, ‖WithLp.toLp 2 fun b : _ × _ ↦ ∑ t, x.coeff t * (S.amplitudeSum (S.ratMiddle E).equivarianceGroupᶜ
   a.1 (Pi.mulSingle i t)⁻¹ b.1 (a.2, b.2) / S.unipCovolume)‖ ≤ (S.b ^ 4)⁻¹ * S.columnDim := by
   let φ : _ →* S.GRes := .mulSingle _ i; have := S.thousand_le_b
   let Y s := ∑ c, ∑ c', ‖∑ t,
-    x.coeff t • S.amplitudeSum (S.ratMiddle E).besselSᶜ c ((φ t)⁻¹ * s) c'‖ ^ 2 / S.unipCovolume ^ 2
-  have h := ((card_nsmul_le_sum {s | s ∈ S.reducedImage besselS} Y (Y 1) fun σ
-    h ↦ ?_).trans ?_).trans (S.energy_compl_besselS_le (i + 1))
-  · simp [besselEnergy, ← card_subtype, field] at h
+    x.coeff t • S.amplitudeSum (S.ratMiddle E).equivarianceGroupᶜ c ((φ t)⁻¹ * s) c'‖ ^ 2 / S.unipCovolume ^ 2
+  have h := ((card_nsmul_le_sum {s | s ∈ S.reducedImage equivarianceGroup} Y (Y 1) fun σ
+    h ↦ ?_).trans ?_).trans (S.energy_compl_equivarianceGroup_le (i + 1))
+  · simp [equivarianceEnergy, ← card_subtype, field] at h
     grw [← sq_le_sq₀, sq_sum_le_card_mul_sum_sq, show ∑ _, _ = Y 1 by simp [Y, φ, norm_sq_eq,
-      sum_prod_type, ← sum_div, div_pow, mul_div, @sum_comm S.Classes _ S.BesselCoord],
+      sum_prod_type, ← sum_div, div_pow, mul_div, @sum_comm S.Classes _ S.EquivariantCoord],
       (le_div_iff₀ _).2 h] <;> simp [columnDim, field, sum_nonneg'] <;> bound
-  choose p σ₀ h₀ h₁ using (exists_besselS_mem_termsOver · (mem_filter.1 h).2)
+  choose p σ₀ h₀ h₁ using (exists_equivarianceGroup_mem_termsOver · (mem_filter.1 h).2)
   apply congr(∑ c, $(sum_bijective p (Finite.injective_iff_bijective.1 fun c d h ↦
-    (eq_and_mem_classUnip_of_besselS (by aesop)
+    (eq_and_mem_classUnip_of_equivarianceGroup (by
+                                         aesop)
     (mul_inv_cancel σ ▸ termsOver.mul (h₁ c) (.inv (h ▸ h₁ d)))).1) _ _ fun d ↦ .symm ?_)).le
-  obtain ⟨u, hu, η, hη, e⟩ := mem_besselS.1 (h₀ d)
-  choose k hk using fun v ↦ exists_toBesselH_eq (hη.ratToInf_mem_unitriangularOn v)
-  let A v := (S.besselSys v).rep (k v); let := @instDecidableEqProd
+  obtain ⟨u, hu, η, hη, e⟩ := mem_equivarianceGroup.1 (h₀ d)
+  choose k hk using fun v ↦ exists_toFrameStabilizer_eq (hη.ratToInf_mem_unitriangularOn v)
+  let A v := (S.equivariantSys v).rep (k v); let := @instDecidableEqProd
   rw [← Unitary.norm_map ⟨_, Unitary.map_mem (toEuclideanCLM (𝕜 := ℂ)) (kronecker_mem_unitary
     (one_mem _) (UnitaryGroup.map_star ⟨(S.unipotentChar (S.ratToFin u))⁻¹ • kroneckerPi (A ·), by
     erw [mem_unitaryGroup_iff, star_smul, smul_mul_smul, ← kroneckerPi_one, ← funext (A · |>.2.2),
       kroneckerPi_mul, mul_conj', norm_inv, norm_selfDualChar]
     ext; simp [mul_apply, kroneckerPi]⟩).2)⟩, map_sum]
-  congr! 4; rw [map_smul, ← amplitudeSum_move (by grind [IsStable, S.isStable_besselS]) _
+  congr! 4; rw [map_smul, ← amplitudeSum_move (by grind [IsStable, S.isStable_equivarianceGroup]) _
     (S.classUnip _).one_mem.2 _ (h₁ _)] <;> simp [h₀, mul_mem_cancel_right]
-  intros; ext; simp [e, besselKernel, mul_assoc, besselFn_ratToInf_mul hu, mulVec_apply_eq_sum,
+  intros; ext; simp [e, equivariantKernel, mul_assoc, equivariantFn_ratToInf_mul hu, mulVec_apply_eq_sum,
     sum_prod_type]
-  simp [besselFn, hk, ((besselSys ..).tail.isBesselFunction _).3, kroneckerPi, ↓mulVec_eq_sum,
+  simp [equivariantFn, hk, ((equivariantSys ..).tail.isEquivariantFunction _).3, kroneckerPi, ↓mulVec_eq_sum,
     Fintype.prod_sum, mul_sum]; ac_rfl
   simp_rw [Y, energy, ← @sum_comm S.GRes, ← sum_div]; gcongr
   refine .trans ?_ (by simpa [apply_ite, sum_ite] using
@@ -298,23 +301,23 @@ lemma sum_norm_amplitudeSum_le [StablyUnram E] i {x} (hx : IsCentralProj x) : �
 /-- Filling: let ρ be unitary, ⟨ρ(s)Qe_y, Qe_x⟩ = c·(amplitude sums), c > 0, R = ρ(∏g_i) for
 central idempotents with Re(1−g_i)(1) ≤ b⁻⁸/2, rank R ≤ |𝖦|·deg·mass. Each subspace F of im
 R, of share φ, has an s with dim (Rρ(s)Q)⁻¹F ≤ ½(1 + φ + 19b⁻⁴)D_c. -/
-lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite ℂ V] {ρ :
+lemma Fits.exists_translate_finrank_comap_le [OscillatorData E] {g c} [Module.Finite ℂ V] {ρ :
   Representation ℂ _ V} (hρ : ∀ s x y, ⟪ρ s x, ρ s y⟫_ℂ = ⟪x, y⟫_ℂ) {Q :
   EuclideanSpace ℂ (_ × _) →ₗ[ℂ] V} (hQ : ∀ s x y, ⟪ρ s (Q (.single y 1)), Q (.single x 1)⟫_ℂ =
   ofReal c * S.amplitudeSum .univ x.1 s y.1 (x.2, y.2)) (hg : ∀ i, IsCentralProj (g i)) (hb : ∀ i,
   ((1 - g i).coeff 1).re ≤ (S.b ^ 8)⁻¹ / 2) (hc : 0 < c) (hD : finrank ℂ (ρ.asAlgebraHom
-  (piTensorElem g)).range ≤ Nat.card S.GRes * S.besselDegree * mass E 𝔰.r) : IsSpread
+  (piTensorElem g)).range ≤ Nat.card S.GRes * S.equivariantDegree * mass E 𝔰.r) : IsSpread
   ((ρ.asAlgebraHom (piTensorElem g)).rangeRestrict ∘ₗ ρ · ∘ₗ Q) (19 / 2 * (S.b ^ 4)⁻¹) := by
   set R := ρ.asAlgebraHom (piTensorElem g); intro F φ; apply S.of_size_bounds; intros
   obtain ⟨⟨t, ht⟩, G, B, o⟩ := (isSquare_iff.2 (mul_pos hc S.unipCovolume_pos).le).inv,
-    IsCentralProj.piTensorElem hg, S.amplitudeSum_split .univ (S.ratMiddle E).besselSᶜ,
+    IsCentralProj.piTensorElem hg, S.amplitudeSum_split .univ (S.ratMiddle E).equivarianceGroupᶜ,
     (hg · |>.one_sub); let P := t • Q
   have hu a b x y : ⟪ρ b (P (.single y 1)), ρ a (P (.single x 1))⟫_ℂ =
       S.amplitudeSum .univ x.1 (a⁻¹ * b) y.1 (x.2, y.2) / S.unipCovolume := hρ a⁻¹ .. ▸ by
     simp [← End.mul_apply, ← map_mul, P, ← mul_assoc, ← ofReal_mul, ← ht, hQ, field, hc.ne']
   have pr {z} (hz : IsCentralProj z) y : ⟪_, _⟫_ℂ = _ :=
     (hz.self_adjoint ρ 1 (innerₛₗ ℂ) hρ y _).trans congr(⟪y, $(hz.1.map ρ.asAlgebraHom) y⟫_ℂ)
-  have hb' i := add_le_add (S.re_trace_besselS_le (o i) (hb i)) ((sum_norm_amplitudeSum_le i
+  have hb' i := add_le_add (S.re_trace_equivarianceGroup_le (o i) (hb i)) ((sum_norm_amplitudeSum_le i
     (o i)).trans' (sum_le_sum fun a _ ↦ (PiLp.norm_apply_le _ a).trans' (re_le_norm _)))
   refine (exists_le_of_sum_le univ_nonempty (g := fun _ ↦ S.columnDim / 2 * (1 + 9 * (S.b ^ 4)⁻¹ +
     φ)) ((sum_le_sum fun s _ ↦ finrank_sub_le_re_inner_dyadSum (stdOrthonormalBasis ..) (ρ s ∘ₗ P)
@@ -323,7 +326,7 @@ lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite �
     fun _ ↦ (⟨_, F.smul_mem t ·, by simp [P, R]⟩)).trans ?_)).imp fun s h ↦ ?_
   · congr! 2; ext; rw [← basisFun_inner]
     simp [inner_sub_right, LinearMap.adjoint_inner_right, inner_single_left, hu,
-      amplitudeSum_besselS_one, ite_div, add_div, B, apply_ite, S.unipCovolume_pos.ne',
+      amplitudeSum_equivarianceGroup_one, ite_div, add_div, B, apply_ite, S.unipCovolume_pos.ne',
       Finsupp.single_apply, MonoidAlgebra.one_def]; grind
   · grw [← re_sum, ← sum_inner, re_le_norm, norm_inner_le_norm, ← sq_le_sq₀, mul_pow,
       @norm_sq_eq_re_inner ℂ, inner_sum_sum_eq_card_mul (energy (S.amplitudeSum .univ) {·}) ?H]
@@ -332,9 +335,9 @@ lemma Fits.exists_translate_finrank_comap_le [WeilData E] {g c} [Module.Finite �
       _ = _ from div_mul_cancel_of_imp (mod_cast by bound [F.finrank_le]), orthonormal_iff_ite.1]
     grw [sum_le_of_positive_type (fun _ ↦ by unfold energy; positivity) _ ?H ∅ (fun _ ↦
       ⟨⊤, 1, by simp⟩) _ nofun, hD, ← four_mul_le_sq_add]
-    simp [mainEnergy]; field_simp [mass_pos, besselDegree_pos, ne_of_gt]; any_goals positivity
+    simp [mainEnergy]; field_simp [mass_pos, equivariantDegree_pos, ne_of_gt]; any_goals positivity
     repeat norm_num [energy, sum_filter, norm_sq_eq, sum_prod_type, sum_div, hu, div_pow,
-      @sum_comm S.Classes _ S.BesselCoord, @sum_comm S.GRes]
+      @sum_comm S.Classes _ S.EquivariantCoord, @sum_comm S.GRes]
   have k := univ.sum_nonneg' fun y ↦ pr (.piTensorElem o) (P (.single y 1)) ▸ inner_self_nonneg
   simp [add_div, show piTensorElem (1 - g ·) = ∑ i,
     piTensorElem (Pi.mulSingle i (1 - g i)) - (1 - piTensorElem g) by

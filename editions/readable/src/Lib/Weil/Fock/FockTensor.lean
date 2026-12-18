@@ -20,7 +20,7 @@ abbrev fockSpace ε := Model (@realHeis ι _ ε)
 
 /-- The Weil representation of U(ε) on the Fock space 𝓕: ω₀(u)c = conj(det d) ∫ c(y) ϱ(uy)e dy,
 d the negative block of u, e the Gaussian. -/
-abbrev realWeil : USign ε →* fockSpace ε →L[ℂ] fockSpace ε := weilRep (realAction ε)
+abbrev realOscillator : USign ε →* fockSpace ε →L[ℂ] fockSpace ε := oscillatorRep (realAction ε)
 
 /-- For x in ℂ^ι, the bounded operator on 𝓕 sending c to z ↦ β(x,z)c(z−x). -/
 abbrev realHeisOp (x : ι → ℂ) : fockSpace ε →L[ℂ] fockSpace ε := heisOp x
@@ -144,7 +144,7 @@ variable {ι : _} [Fintype ι] {ε : _} {ι₁ ι₂ T : Type*} [Fintype ι₁] 
   {e : ι₁ ⊕ ι₂ ≃ ι} (he : ε ∘ e = ε₁ ⊕ᵥ ε₂) (u : T → USign ε) (v : T → fockSpace ε)
 
 attribute [local simp] modelInner_apply realVac add_div exp_add dotProduct eval_rename signMatrix
-  holCoord_eq integral_map_equiv norm_eq sum_prod_type weilRep integrated_apply_eq_integral comp_def
+  holCoord_eq integral_map_equiv norm_eq sum_prod_type oscillatorRep integrated_apply_eq_integral comp_def
   tmul_apply realMultiplier
 
 attribute [local simp ←] exp_sum sum_div integral_fintype_prod_eq_prod volume_pi_pi norm_prod
@@ -188,7 +188,7 @@ block diagonal matrices. -/
 
 lemma realMultiplier_blockU : realMultiplier (blockU u) = ∏ τ, realMultiplier (u τ) := by simp
 
-lemma realWeil_piTensor : realWeil (blockU u) (piTensor v) = piTensor fun τ ↦ realWeil (u τ)
+lemma realOscillator_piTensor : realOscillator (blockU u) (piTensor v) = piTensor fun τ ↦ realOscillator (u τ)
   (v τ) := by ext; simp [realAction]; simp [mulVec, blockDiagonal, realHeis, diagonal]; tauto
 
 lemma realBoxProd_polyVector P Q : realBoxProd he (polyVector _ P) (polyVector _ Q) =

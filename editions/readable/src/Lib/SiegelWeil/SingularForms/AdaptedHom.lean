@@ -21,8 +21,8 @@ noncomputable section
 
 namespace Space.Splitting
 
-open Matrix WeilData ComplexOrder MatMul G MeasureTheory QuotientAddGroup IsDualFamily
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n n₀ p} [Fintype n] [Fintype n₀] [Fintype p]
+open Matrix OscillatorData ComplexOrder MatMul G MeasureTheory QuotientAddGroup IsDualFamily
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n n₀ p} [Fintype n] [Fintype n₀] [Fintype p]
   {s s₀} {W : Space E n s} {W₀ : Space E n₀ s₀} (H : W.Splitting W₀ p)
 
 /-- For an adelic p×p matrix M, the element 1 + k(M − M*)k*ε of the centre of the unipotent
@@ -48,7 +48,7 @@ matrices M modulo rational ones, z = `Space.Splitting.radicalCentre`. -/
 def centreCoeff (T : Matrix ..) (D : _ → ℂ) g := quotMean (ratMatrices ..) fun M ↦
   stdAddChar E (T.map toAdele * M).trace * D (H.radicalCentre M * g)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma iwasawa_of_witt {wt : p → ℕ} {S} [CommRing S] [StarRing S] {A : Matrix n n S} {P : Set _} {C :
   Set (U A)} (f : _ →+* S) u (hP : ∀ {X : Matrix n p S}, HasLeftInv X → ∃ b ∈ parabolic (R := S) wt,
   P (X * b.1)) (hW : ∀ {X Y}, P X → P Y → Xᴴ * A * X = 0 → Yᴴ * A * Y = 0 → ∃ κ ∈ C, κ.1.1 * X =
@@ -78,7 +78,7 @@ lemma iwasawa g (wt : p → ℕ := 0) : ∃ κ ∈ maxCompact E s, ∃ b, b.1.Bl
     (H.exists_eq_radicalElt_mul_levi ?e).imp (by simp [↓Units.val_inj]; tauto)⟩
   apply matrix_ext_𝔸 <;> simpa only [Matrix.map_mul]
 
-variable {E : _} [Field E] [CMType E] [WeilData E] {n p n₀ : _} [Fintype n] [Fintype p] [Fintype n₀]
+variable {E : _} [Field E] [CMType E] [OscillatorData E] {n p n₀ : _} [Fintype n] [Fintype p] [Fintype n₀]
   {s : _} (W : Space E n s) (D : _ → ℂ)
 
 /-- D is a continuous function on the adelic unitary group of W that is left invariant under the
@@ -123,8 +123,8 @@ lemma centreCoeff_sub {D'} (h' : IsAutFunction W D') c Y : let F := (D <| · * Y
 
 end Space.Splitting
 
-open MeasureTheory Measure WeilData MatMul Matrix Kronecker Space Splitting Equiv
-variable {E} [Field E] [CMType E] [WeilData E] {n m} [Fintype n] [Fintype m] {s t}
+open MeasureTheory Measure OscillatorData MatMul Matrix Kronecker Space Splitting Equiv
+variable {E} [Field E] [CMType E] [OscillatorData E] {n m} [Fintype n] [Fintype m] {s t}
   {V' : Space E m t} {V : Space E n s} (D : V'.Splitting V Unit)
 
 instance : CompactSpace (maxCompact E t) := isCompact_maxCompact.compactSpace
@@ -168,7 +168,7 @@ attribute [local simp ←] conjTranspose_mul
 lemma frameAt_homSource : (A.homSource T).frameAt 1 (adaptedHomBasis p T) =
   ((1 ⊗ₖ A.kCoordᵀ).fromCols (stdForm E t ⊗ₖ A.lCoordᵀ)).fromCols
   (1 ⊗ₖ A.iCoordᵀ) := by simp [frameAt, homSource_iAdelic, mul_assoc, dualFrame]
-lemma sourceTerm_eq_adapted_mixedTerm [WeilData E] x : A.sourceTerm T x =
+lemma sourceTerm_eq_adapted_mixedTerm [OscillatorData E] x : A.sourceTerm T x =
   (A.homSource T).mixedTerm ((adaptedHomBasis p T)⁻¹.1ᴴ *ᵥ matToVec x) := by
   simp [mixedTerm, sourceTerm, kronecker_mulVec_eq_matToVec]
 

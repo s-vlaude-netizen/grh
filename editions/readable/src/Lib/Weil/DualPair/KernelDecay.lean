@@ -11,7 +11,7 @@ formula: the first term identity, Ann. Math. 140 (1994).
 This file: Rapid decay of theta kernels for data supported on full-rank maps at split places. -/
 
 
-open MeasureTheory Matrix Kronecker WeilData Space Prod G IsDualFamily Heisenberg ENNReal MatMul
+open MeasureTheory Matrix Kronecker OscillatorData Space Prod G IsDualFamily Heisenberg ENNReal MatMul
 variable {E : Type} [Field E] [CMType E] {n n' p q : Type} [Fintype n] [Fintype n'] {s s'}
   (S : Space E n s) (T : Space E n' s') (a b) (g : G E s) (c : Matrix n q E)
 
@@ -46,7 +46,7 @@ lemma Space.exists_short_isotropic (h : 2 < S.height g) : ∃ x ≠ 0, xᴴ * S.
   use replicateCol _ x, by simpa, funext₂ fun _ _ ↦ (form_eq_zero_of_norm_mul_lt_one hx hx (by
     simp [← sq, e.trans h]) :), by bound
 
-variable [WeilData E] [Fintype q] {P} (hP' : Set.IsConjDisjoint P) {Ψ} [hΨ :
+variable [OscillatorData E] [Fintype q] {P} (hP' : Set.IsConjDisjoint P) {Ψ} [hΨ :
   IsSchwartzBruhat (E := E) (n := n' × n) P Ψ] {S T}
 
 @[simp] lemma apply_vecAtPoint (f : 𝒮 S) γ : f (S.vecAtPoint γ) =
@@ -78,7 +78,7 @@ L_h, L_g, one of them isotropic, |d_i||c_j|H ≤ 2Zρ, ℓ invariant under the r
 c*J_S, and, for d′ = h⁻¹x_T⁻¹d, c′ = g⁻¹x_S⁻¹c, either d′_f* y c′_f ≠ 0 whenever Ψ(y) ≠ 0,
 or |Lf| ≤ sup_z |L(f − ϱ(d′zc′*ε)f)| (z adelic, ε the standard form) for all f. -/
 lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, ∀ v g h (ℓ : _ →L[ℂ] ℂ) ρ H,
-  let L := ℓ ∘L pairWeil S T a b (g, h); weightedNorm (N + A) v ≠ ⊤ → 1 ≤ ρ → 0 < H → (∀ f, ‖L f‖ ≤
+  let L := ℓ ∘L pairOscillator S T a b (g, h); weightedNorm (N + A) v ≠ ⊤ → 1 ≤ ρ → 0 < H → (∀ f, ‖L f‖ ≤
     Y * ‖f‖ * (ρ * H) ^ A) → (2 < H → ∃ d c x y, (∀ i : p, d.col i ∈ (T.move h).latticeBall x) ∧
     (∀ j : q, c.col j ∈ (S.move g).latticeBall y) ∧ x * y ≤ Z * ρ * (2 / H) ∧ (dᴴ * T.J * d = 0 ∨
     cᴴ * S.J * c = 0) ∧ (∀ (z : Matrix _ q E) f, ℓ (ϱ _ (matToVec (T.ratMap S (z * cᴴ * S.J))) f) =
@@ -103,7 +103,7 @@ lemma exists_norm_name_le {f₀} (hf : f₀ ∈ finitePart _) N A Y Z : ∃ C, �
     cases h₂ <;> simp only [coordMatrix, pairingMatrix_mul (mat _), mat_preserves_stdForm,
       pairingMatrix_at_point_eq_map, *] <;> simp
   have hp f : IsContPeriodic (_root_.ratVectors ..) fun d ↦ L (ϱ _ (K *ᵥ d) f) := ⟨by fun_prop, by
-    rintro _ ⟨ξ, ⟨⟩⟩ _; simpa [↓← mul, K, L, ↓kronecker_mulVec_eq_matToVec, pairWeil, ω_ϱ, -Rep.mul,
+    rintro _ ⟨ξ, ⟨⟩⟩ _; simpa [↓← mul, K, L, ↓kronecker_mulVec_eq_matToVec, pairOscillator, ω_ϱ, -Rep.mul,
       coordMatrix, ratMap, ← h.mat.mul_assoc, ← mat_mul, S.map_J,
       g⁻¹.mat_preserves_stdForm] using! h₃ (d * vecToMat ξ) _⟩
   clear_value L

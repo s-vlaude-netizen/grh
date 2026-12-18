@@ -42,7 +42,7 @@ structure IsTestVector 𝔑 (π : Representation ℂ (GL (Fin a) (𝔸f E)) W) (
 /-- Let 𝔑 ≠ 0, w̄ ∤ 𝔑, K(𝔑) ∩ GL(E_w) ≤ ker χ ≤ J ≤ GL(O_w), z central, zt in `GUPlus`.
 Some Hecke element b supported on Jzt sends K(𝔑)-fixed vectors to χ-eigenvectors, and Tz⁻¹bx
 = y whenever T(jt·x) = χ(j)y for all j in J. -/
-lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J ≤ Kw ..) (χ :
+lemma exists_local_doubleCoset_element (π : Representation ℂ _ W) {w J z} (c : J ≤ Kw ..) (χ :
   J →* ℂ) (hχ : ∀ g, conjAtSplit w g ∈ levelGU (Fin a) 𝔑 → ∃ h, χ ⟨g, h⟩ = 1) (hw :
   𝔑 ∉ (star w.1).1) t (cz : ∀ g, Commute g z)
   (o : z * conjAtSplit w t ∈ GUPlus E _) : let r (j : J) := conjAtSplit w j * (z * conjAtSplit w t)
@@ -59,7 +59,7 @@ lemma exists_local_hecke_element (π : Representation ℂ _ W) {w J z} (c : J �
     o, by simp_all [r]⟩) fun _ _ _ _ _ x l ↦ ((hχ _ l.2).2 ▸ H.2.1 x _ :)⟩) ⟨sum_smul_mem _ _ (by
     aesop (add simp spanOn)),
     fun _ _ _ π _ h ↦ ?_, by simp_all [f, r, ← smul_assoc, (cz _).left_comm]⟩⟩
-  simpa [r, heckeFun] using heckeFun_mem_levelSpace (χ' := χ.domRestrict ⊤) (π := π.comp
+  simpa [r, convolutionAction] using convolutionAction_mem_levelSpace (χ' := χ.domRestrict ⊤) (π := π.comp
     (.domRestrict ..)) (toFinite _) (fun _ k ↦ by simp [f, (hχ k k.2.1).2]) (by simp [*, field])
     (map_mem_levelSpace_of_commute (fun k : U ↦ by simpa using h ⟨_, k.2.2⟩) fun _ ↦ (cz _).map π)
 
@@ -69,14 +69,14 @@ K(𝔑)-fixed vectors to χ-eigenvectors of J at w₀. -/
 lemma exists_test_function {w₀ w₁ J χ π} {φ : W} (h₂ : φ ∈ levelSpace π (levelGU (Fin a) 𝔑)) :
   IsTestVector 𝔑 π φ _ w₁ χ → ∀ {c : doubleCosetAlgebra _ ℂ 𝔑}, c.1 ∈ spanOn ℂ (GU E _ ⊓ (dualComponent
   w₁).ker).carrier → π.asAlgebraHom c φ = φ → ∃ b, ∀ m, π.asAlgebraHom ((b * c) ^ m).1
-  φ ≠ 0 ∧ let f := (b * c) ^ (m + 1); IsRegularHecke f ∧ ↑f ∈ fixedToEigen (levelGU _ 𝔑)
+  φ ≠ 0 ∧ let f := (b * c) ^ (m + 1); IsRegularAlgebraElem f ∧ ↑f ∈ fixedToEigen (levelGU _ 𝔑)
     (conjAtSplit w₀) J χ := fun ⟨⟨h, n₀, n₁, hw₁'⟩, ⟨hK, hJ⟩, _, M, h₁, h₃, h₄⟩ c hc hv ↦ by
   let ρ := Rep.of (smoothVectorRep (π.comp (conjAtSplit w₁))); have ⟨t, ht, I⟩ :=
-    exists_iwahoriHeckeHom_injective ρ (v_uniformizer _)
+    exists_iwahoriDoubleCosetHom_injective ρ (v_uniformizer _)
   have ⟨N, n, hz⟩ := exists_forall_mul_mem_Ô (conjAtSplit _ (diagGL t)).2.uncurry
-  have ⟨b₀, u₀, a₀⟩ := exists_local_hecke_element π hJ χ (fun g hg ↦
+  have ⟨b₀, u₀, a₀⟩ := exists_local_doubleCoset_element π hJ χ (fun g hg ↦
     ⟨hK hg, smul_left_injective _ h₁ ((h₃ _).symm.trans (h₂ ⟨_, hg⟩))⟩) n₀ 1 .one_right (by simp)
-  obtain ⟨b₁, u₁, a₁⟩ := exists_local_hecke_element π (z :=
+  obtain ⟨b₁, u₁, a₁⟩ := exists_local_doubleCoset_element π (z :=
     (.scalar _ (principalIdele (.mk0 N (mod_cast n))))⁻¹) (sep_subset ..) 1 (by simpa) hw₁' _
     (by simp [commute_scalar_GL]) ⟨mul_mem ⟨N * N, by simpa, 1, pairingMatrix_inv_of_pairingMatrix_eq (by
     simp [smul_one_eq_diagonal, -map_natCast])⟩ (by simp), by simpa [← nsmul_eq_mul'] using! hz⟩
@@ -128,7 +128,7 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
   d₀)ˣ, ξ (.scalar _ (star (x.map i))) = (∏ s, s x ^ (-A s)) • 1) ∧ ∀ σ, σ.comp i = s₀ → ∀ z ∈ jumps
   κ a σ, 0 ≤ z + μ ∧ ∀ [Ψ : CMBase E] {𝔑 w₀ w₁ J χ φ} {θ : SafePlace 𝔑 → ℕ → ℂ}, Ψ.Φ v₀ = σ →
   (∀ v ≠ v₀, (Ψ.Φ v).comp i ≠ (Ψ.Φ v₀).comp i) → IsNeat (Fin a) 𝔑 → IsTestVector 𝔑 (rightRegular ..)
-  φ w₀ w₁ (J := J) χ → φ ∈ definiteForms 𝔑 ξ → (∀ w j, (rightRegular ..).asAlgebraHom (heckeSum _ ℂ
+  φ w₀ w₁ (J := J) χ → φ ∈ definiteForms 𝔑 ξ → (∀ w j, (rightRegular ..).asAlgebraHom (subspaceIsogenySum _ ℂ
   w.1 j) φ = θ w j • φ) → OccursInWeight a N.succ θ (z + μ).toNat := have := NeZero.of_pos ha.pos
   have hu :=
     eq_univ_of_card {star s₀, s₀} (by simp [NumberField.Embeddings.card, QuadField.finrank_K])
@@ -184,15 +184,16 @@ lemma exists_occursInWeight {E} [Field E] [CMType E] {a d₀} [HasQuadSubfield d
     ↑d by simp [d, hm, k, u, diagramWeight_apply, Fintype.card_pos]; clear * - o; grind]
   clear_value ξ; clear * - ha V hl d
   use by simp, @fun Ψ 𝔑 _ w₁ _ _ φ θ h hΨ hN hs hφ _ s c e H ↦ ?_
-  have A L := List.prod_hom_rel L (f := tauHecke) (g := ↿θ) (r := fun x t ↦
+  have A L := List.prod_hom_rel L (f := tauDoubleCosetElem) (g := ↿θ) (r := fun x t ↦
     ↑x ∈ spanOn ℂ (GU E (Fin a) ⊓ (dualComponent w₁).ker).carrier ∧
     (rightRegular ℂ ..).asAlgebraHom x.1 φ = t • φ) ⟨subset_span ⟨1, by bound⟩, by simp⟩
     fun p _ _ h ↦ ⟨spanOn.mul tau_mem_spanOn h.1 fun _ ⟨U, Q⟩ ↦ Q ▸ fun _ ↦ Subgroup.mul_mem _
-    ⟨(heckeIsogeny_mem_GUPlus ..).1, by clear * - hs; simp [heckeIsogeny, dualComponent]; erw
+    ⟨(subspaceIsogeny_mem_GUPlus ..).1, by
+                                        clear * - hs; simp [subspaceIsogeny, dualComponent]; erw
     [evalAt_centralScalar_of_ne, evalAt_conjAtSplit_of_ne] <;> simp <;> grind only [IsSafe,
-    below_star, star_star, hs.places]⟩, by simp [tauHecke, *, smul_smul, mul_comm]; rfl⟩
+    below_star, star_star, hs.places]⟩, by simp [tauDoubleCosetElem, *, smul_smul, mul_comm]; rfl⟩
   obtain ⟨b, hb⟩ :=
-    And.elim (exists_test_function hφ.2 hs (c := ∑ L ∈ s, c L • (L.map tauHecke).prod)) (by
+    And.elim (exists_test_function hφ.2 hs (c := ∑ L ∈ s, c L • (L.map tauDoubleCosetElem).prod)) (by
     simp [*, sum_mem, smul_mem, smul_smul, ← sum_smul, -SubmonoidClass.coe_list_prod])
   have T := trace_definiteForms ξ hN; cases T 1 1
   refine ((definiteForms.rep 𝔑 ξ _).isNilpotent_iff_charpoly.2

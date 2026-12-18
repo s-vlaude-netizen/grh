@@ -13,8 +13,8 @@ representation. Space of maps between hermitian spaces, Weil action of the pair,
 
 noncomputable section
 
-open Circle Classical Complex Equiv Heisenberg Matrix NumberField Space WeilData IsVacuum Kronecker
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type _}
+open Circle Classical Complex Equiv Heisenberg Matrix NumberField Space OscillatorData IsVacuum Kronecker
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n : Type _}
   [Fintype n] {s : n → ℤˣ} (V : Space E n s) (x y : n → 𝔸 E) {n' : Type _} [Fintype n']
   {s' : n' → ℤˣ}
 
@@ -95,7 +95,7 @@ abbrev ϱ := V.heisRep.ρ y
 
 /-- The Weil representation: the homomorphism from the adelic unitary group G to bounded
 operators on 𝒮(V) given by ω(g)c = Δ(g) ∫ c(y) ϱ(gy)vac dy. -/
-def ω : G E s →* 𝒮 V →L[ℂ] 𝒮 V := weilRep adelicAction
+def ω : G E s →* 𝒮 V →L[ℂ] 𝒮 V := oscillatorRep adelicAction
 
 /-- The bounded sesquilinear form ⟨c, c′⟩ = ∫ c̄ c′ over 𝔸^n on 𝒮(V), conjugate-linear in the
 first variable. -/
@@ -124,7 +124,8 @@ quotient. -/
 lemma isThetaFunctional_rawTheta : V.IsThetaFunctional V.rawTheta :=
   dite_mem (s := {θ | V.IsThetaFunctional θ}).2 ⟨fun h ↦ exists_isThetaFunctional_signedSpace (E :=
   E) (s := s).choose_spec.1.comp _ _ (.mk' (.smul h.choose) (by simp))
-  h.choose_spec (weilRep_heisOp adelicAction _) (by simp [vacuumFn]), fun _ ↦ choose_spec _⟩
+  h.choose_spec (oscillatorRep_heisOp adelicAction _) (by
+                                                    simp [vacuumFn]), fun _ ↦ choose_spec _⟩
 
 instance : FunLike (𝒮 V) (n → 𝔸 E) ℂ :=
   ⟨fun f x ↦ V.rawTheta (V.ϱ x f), V.isThetaFunctional_rawTheta.injective_apply_heisOp⟩
@@ -150,7 +151,7 @@ abbrev projReal := V.integrated vacVector
 def ratMap (V' : Space E _ s') (i : Matrix n n' _) := V.x⁻¹.1 * i.map (toAdele (E := E)) * V'.x.1
 
 open ComplexConjugate IsVacuum
-variable {E : Type _} [Field E] [CMType E] [WeilData E]
+variable {E : Type _} [Field E] [CMType E] [OscillatorData E]
   {n : Type _} [Fintype n] {s : n → ℤˣ} (V : Space E n s) (g : G E s) (c : ℂ) (x : n → 𝔸 E)
   (y : n → 𝔸 E) (f f' : 𝒮 V)
 
@@ -175,11 +176,11 @@ lemma apply_vecAtPoint_add γ x : (adelicHeis E s).β (V.vecAtPoint γ) x * f (V
 
 /-- The Weil representation is jointly continuous: the map (g, f) ↦ ω(g)f from G × 𝒮(V) to 𝒮(V)
 is continuous. -/
-@[fun_prop] lemma continuous_ω : Continuous fun p ↦ V.ω (.fst p) p.2 := continuous_weilRep ..
+@[fun_prop] lemma continuous_ω : Continuous fun p ↦ V.ω (.fst p) p.2 := continuous_oscillatorRep ..
 
 /-- The Weil operators intertwine the Heisenberg operators: ω(g)ϱ(x)f = ϱ(gx)ω(g)f for g in G, x
 an adelic vector and f in 𝒮(V). -/
-lemma ω_ϱ : V.ω g (V.ϱ x f) = V.ϱ (g.mat *ᵥ x) (V.ω g f) := weilRep_heisOp ..
+lemma ω_ϱ : V.ω g (V.ϱ x f) = V.ϱ (g.mat *ᵥ x) (V.ω g f) := oscillatorRep_heisOp ..
 
 /-- The form ⟨f, f'⟩ on 𝒮(V) equals the mean of conj(f(x)) f'(x) over adelic vectors x modulo
 the rational vectors of V, data being read as functions by f(x) = θ(ϱ(x)f). -/
@@ -190,7 +191,7 @@ lemma dataInner_rho : V.dataInner (V.ϱ x f) (V.ϱ x f') = V.dataInner f f' := m
 
 /-- The Weil operators preserve the inner product: ⟨ω(g)f, ω(g)f′⟩ = ⟨f, f′⟩ for g in G and f,
 f′ in 𝒮(V). -/
-lemma dataInner_omega : V.dataInner (V.ω g f) (V.ω g f') = V.dataInner f f' := modelInner_weilRep ..
+lemma dataInner_omega : V.dataInner (V.ω g f) (V.ω g f') = V.dataInner f f' := modelInner_oscillatorRep ..
 
 lemma eq_zero_of_dataInner_self {f} : V.dataInner f f = 0 → f = 0 := eq_zero_of_modelInner_self
 
@@ -204,12 +205,13 @@ lemma dataInner_rho_of_vacElem : V.dataInner V.vacElem (V.ϱ y V.vacElem) = vacu
 /-- For every g in G, the matrix coefficient ⟨vac, ω(g)vac⟩ is the inverse of the complex
 conjugate of Δ(g). -/
 lemma dataInner_omega_of_vacElem : V.dataInner V.vacElem (V.ω g V.vacElem) =
-  (conj (weilMultiplier g))⁻¹ := by erw [modelInner_vacElem,
-  eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem ..), adelicAction]
+  (conj (oscillatorMultiplier g))⁻¹ := by
+                                    erw [modelInner_vacElem,
+  eq_inv_of_mul_eq_one_right (conj_delta_mul_oscillatorRep_vacElem ..), adelicAction]
 
 attribute [simp] ϱ_apply θ_apply add_apply smul_apply zero_apply dataInner_rho dataInner_omega
   dataInner_vacElem_vacElem dataInner_rho_of_vacElem dataInner_omega_of_vacElem Prod.mk_one_one
-  Circle.norm_coe WeilData.j_ne_zero v_uniformizer U.norm_det
+  Circle.norm_coe OscillatorData.j_ne_zero v_uniformizer U.norm_det
 
 /-- For f in 𝒮(V) and an adelic vector y, θ(ϱ(y)f) is the value f̃(y) of the function on 𝔸^n
 attached to f. -/
@@ -273,7 +275,7 @@ adelic frame the Kronecker product x_T ⊗ x_S^{-T}. -/
 
 /-- The restriction of υ to the norm-one ideles, as a character of U(1)(𝔸) trivial on rational
 points. -/
-def WeilData.upsilonU1 :
+def OscillatorData.upsilonU1 :
     AutChar E := ⟨υ.1.comp ⟨Unitary.toUnits, .of_coeHom_comp (by fun_prop)⟩, fun _ ↦ (υ.2 _ ·)⟩
 
 /-- For a character a of [U(1)] and a natural number k, the Hecke character x ↦ a(x/x̄)
@@ -288,9 +290,10 @@ def pairChar : G E s × G E s' →* ℂ :=
   coeHom.comp ((b⁻¹.1.1.comp G.det).coprod (a.1.1.comp G.det))
 /-- The representation (g,h) ↦ a(det h) b(det g)⁻¹ ω(x ↦ hxg⁻¹) of the product of the two adelic
 unitary groups on the data space of Hom(S,T). -/
-def pairWeil := MonoidHom.mk ⟨fun p ↦ pairChar a b p • (S.hom T).ω (.onHom p), by simp⟩
+def pairOscillator := MonoidHom.mk ⟨fun p ↦ pairChar a b p • (S.hom T).ω (.onHom p), by
+                                                                                  simp⟩
     (by simp [← smul_mul_smul])
 
 /-- The theta kernel θ^{S,T}_{a,b}(f)(g, h) = θ(ω_{a,b}(g,h)f), for f in 𝒮(Hom(S,T)) and θ the
 theta functional of Hom(S,T). -/
-def pairTheta f p := Space.θ _ (pairWeil S T a b p f)
+def pairTheta f p := Space.θ _ (pairOscillator S T a b p f)

@@ -10,8 +10,8 @@ primitive label at a chosen place over g. -/
 open Matrix Polynomial Finset minpoly
 variable {P n} (D : Data P) {s : D.RowIndex → ℤˣ} (V : Space D.E _ s) [Fintype n]
 
-lemma Data.isEigenform_of_hasHeckePolyAt {M} {f : Gf _ n → M → ℂ} (h0 : f ≠ 0) {Q} (h : ∀ w
-    (h : D.IsSplitOffLevel w), HasHeckePolyAt f w h.1 (Q w)) : IsEigenform f Q :=
+lemma Data.isEigenform_of_hasDoubleCosetPolyAt {M} {f : Gf _ n → M → ℂ} (h0 : f ≠ 0) {Q} (h : ∀ w
+    (h : D.IsSplitOffLevel w), HasDoubleCosetPolyAt f w h.1 (Q w)) : IsEigenform f Q :=
   ⟨h0, (eventually_notMem_star_notMem 1 (image D.chosen ⊤)).mono
   fun w _ q ↦ ⟨_, h w ⟨isSplit_of_q_prime q, by simp_all⟩⟩⟩
 
@@ -26,7 +26,7 @@ lemma Data.occurringLabels_subsingleton {v : _ ↪ n} {S J χ' κ ν} {L : _ →
   b} χ ψ (hk : ∀ y, HasParahoricType (s := m) (L y).toSmoothForm.1 (D.isConjApart_chosen.2 x x) v b
   ψ χ fun g ↦ (L (D.principalRep V (Pi.mulSingle x g) y)).1.1) (hχ : χ.Injective) (hψ : ψ ^ P.Mω D.s
   = 1) (hM : ∀ l, χ l ^ P.Mω D.s = 1) : (D.occurringLabels V p x).Subsingleton := fun _ J _ J' ↦ by
-  choose! t e using fun w (h : _ ≠ w) ↦ exists_heckeSplit_eq_smul (hw := h) (π :=
+  choose! t e using fun w (h : _ ≠ w) ↦ exists_splitDoubleCosetOperator_eq_smul (hw := h) (π :=
     rightRegular ℂ (Gf _ n) (WeylIndex n κ → ℂ)) (F w)
   let T := faithfulChar (ResField (D.chosen x))
   obtain ⟨_ : ThePrime 2, _ : PadicIso 2, s, G⟩ := {},
@@ -37,7 +37,8 @@ lemma Data.occurringLabels_subsingleton {v : _ ↪ n} {S J χ' κ ν} {L : _ →
     have H := (hk y).hasProductLabel ((AlgForm ..).subtype.domRestrict _ ∘ₗ L) (fun _ _ h ↦
       hL congr(⟨⟨$h, _⟩, _⟩)) a.2 hχ fun _ ↦
       z.2.1.not_isRoot_of_natDegree_ne_one (z.1.2.2.1 ▸ D.nat_lt_of_hasLogBound.ne')
-    have E := D.isEigenform_of_hasHeckePolyAt (H.2.2.2.2 <| by simp [·]) (hF y a.1 · · |> fun b ↦
+    have E := D.isEigenform_of_hasDoubleCosetPolyAt (H.2.2.2.2 <| by
+                                                               simp [·]) (hF y a.1 · · |> fun b ↦
       ⟨b.1, _, rfl, e _ _ _ b⟩)
     (⟨z, (sphericalCompat_std x.2 (L y).toSmoothForm.2 E).1, fun {r} h ↦
       (Attached.isLabelledAt (r := r) (L y).toSmoothForm.2 E h H G.1).2.2 G⟩ : _ ∧ _ ∧ _)

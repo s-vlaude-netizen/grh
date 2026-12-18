@@ -12,7 +12,7 @@ hermitischen Formen, Abh. Math. Sem. Hamburg 14 (1941).
 This file: Siegel's mean value formula for representing one number by a sum of norms. -/
 seal Finset.univ Finset.sum Finset.prod
 
-open NumberField Real Matrix MeasureTheory Complex Finset Function WeilData Space Int AddChar
+open NumberField Real Matrix MeasureTheory Complex Finset Function OscillatorData Space Int AddChar
   GaussianFourier FractionalIdeal CompleteSplitting Splitting Prod Fintype Lagrangian Nat
   FourierTransform MatMul
 attribute [-simp] map_vadd vadd_fst vadd_snd setIntegral_measure_zero measure_univ
@@ -38,7 +38,7 @@ lemma integral_fourierChar_mul_inv_pow {k} (hk : 1 ≤ k) {x} (hx : 0 ≤ x) : �
 totally positive. Then ∑_{x∈E^n, x*x=α} Φ₀(h⁻¹x) converges, and its K-class sum is (class sum of
 1)·|D_E|^{1/4}·∏_v π^n α_v^{n−1}/(n−1)!·∫∫Φ₀(x)ψ_f(z(x*x−α)/2) dx dz, z = z̄ a finite adele,
 measures `volÔ`, `volume_codifferent`. -/
-lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype κ]
+lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [OscillatorData E] [Fintype κ]
   (hk : 3 ≤ card κ) (K : Subgroup (Gf E κ)) [ho : IsLevel K] (Φ₀ : LocallyConstant _ NNReal)
   (hi : ∀ k ∈ K, ∀ x, Φ₀ (↑k *ᵥ x) = Φ₀ x) (b : HasCompactSupport Φ₀) {α : E} (hα : star α = α)
   (hα' : ∀ v, 0 < (Φ v α).re) : let F (z : selfAdjoint _) := ∫ x,
@@ -74,7 +74,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
     D])
   choose hs _ H using siegel_weil _ D (by simpa); have := s.surjective.countable
   let o z :=
-    (stdAddChar E ((2⁻¹ : E) * (p z * α)))⁻¹ • splitWeil _ _ (D.radicalElt 0 (p z • 1), 1) f
+    (stdAddChar E ((2⁻¹ : E) * (p z * α)))⁻¹ • splitOscillator _ _ (D.radicalElt 0 (p z • 1), 1) f
   have N z x : mixedValue _ D (replicateCol _ x) (o z) = γ x * Φ₀ (x · |>.2) * stdAddChar E ((2⁻¹ :
     E) * (p z * (star x ⬝ᵥ x - α))) := .trans (by
     simp [o, sourceTerm_radicalElt, mul_sub]; ring) congr($hf (replicateCol _ x) * _)
@@ -111,9 +111,9 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
   simp [← s.tsum_eq, W, (Lagrangian.zeroTerm ..).integral_comp_comm io] at hP
   let g := (cexp (∑ v, (Φ v α).re) * √√|discr E|) • ∫ z in Ω ×ˢ codifferent E 1,
     o z ∂volume.prod volume
-  have A ξ h : mixedValue _ D (replicateCol _ (1 *ᵥ toAdele ∘ ξ)) (splitWeil _ _ (1, h) g) =
+  have A ξ h : mixedValue _ D (replicateCol _ (1 *ᵥ toAdele ∘ ξ)) (splitOscillator _ _ (1, h) g) =
     σ h.2 ξ := by
-    simp_rw [one_mulVec, mixedValue_splitWeil, ← replicateCol_mulVec, g, map_smul,
+    simp_rw [one_mulVec, mixedValue_splitOscillator, ← replicateCol_mulVec, g, map_smul,
       ← (mixedValue ..).integral_comp_comm io, N, γ, σ, by simpa [↓move_vecAtPoint] using
       ((stdSpace ..).move h).stdForm_vecAtPoint, ← map_sub]
     split_ifs with q
@@ -148,7 +148,7 @@ lemma classSum_norm_eq {E κ : Type} [Field E] [CMType E] [WeilData E] [Fintype 
                                dotProduct, field, add_eq_zero_iff_neg_eq] using (L.2 y).1 hy y hy)⟩,
     eq_of_le fun _ ↦ forall_exists_index.2 fun t e ↦ ?_
   convert L.1.smul_mem (t () / y (.inl ())) hy; simp [← e, D', D, field]
-  have ⟨t, _⟩ : IsUnit ((fun w ↦ √(2 * π * (Φ w j).im)⁻¹, (WeilData.α * u⁻¹).1) : 𝔸 E) := by
+  have ⟨t, _⟩ : IsUnit ((fun w ↦ √(2 * π * (Φ w j).im)⁻¹, (OscillatorData.α * u⁻¹).1) : 𝔸 E) := by
     simp [Prod.isUnit_iff, Pi.isUnit_iff, ne_of_gt]
   let D := D.homSource (stdSpace E κ)
   choose g c h using (D.exists_isAdapted_and_frame_eq (star t • 1)).imp fun _ ↦

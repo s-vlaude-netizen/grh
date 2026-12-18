@@ -21,8 +21,8 @@ structure Size where
   zero_one_mem_ofSize i : 0 ∈ ofSize i ∧ 1 ∈ ofSize i
   pairingMatrix_mem_ofSize : (∀ i j, T.splitPairingMatrix i j ∈ ofSize 1) ∧ ∀ i j, T.splitPairingMatrix⁻¹ i j ∈ ofSize 1
 
-variable {T} {c d i j} {s g x u : T.G} {v w : 𝔰.BesselIndex → A} {a :
-  Fin 𝔰.ϱ} {p q} {r : Aˣ} {S : Size T} {X Z : Matrix l 𝔰.BesselIndex A}
+variable {T} {c d i j} {s g x u : T.G} {v w : 𝔰.BasisIndex → A} {a :
+  Fin 𝔰.ϱ} {p q} {r : Aˣ} {S : Size T} {X Z : Matrix l 𝔰.BasisIndex A}
 
 /-- The element w_q⁻¹w_p of the unitary group of V over A, for the Weyl elements w_p, w_q of
 length j. -/
@@ -38,7 +38,7 @@ lemma swapRatio_inv : (swapRatio j p q : T.G)⁻¹ = swapRatio j q p := rfl
 /-- For a < ϱ, the number of basis indices of floor (`floorOf`) at least a + 1 is k + 1
 + 2(ϱ − (a + 1)), the rank of the orthogonal complement of the first a + 1 hyperbolic
 planes. -/
-lemma card_succ_le_floorOf : card {i : 𝔰.BesselIndex // a + 1 ≤ floorOf i} = 𝔰.k + 1 + 2 *
+lemma card_succ_le_floorOf : card {i : 𝔰.BasisIndex // a + 1 ≤ floorOf i} = 𝔰.k + 1 + 2 *
   (𝔰.ϱ - (a + 1)) := by simp [card_congr .subtypeSum, Fintype.card_subtype, filter_lt_eq_Ioi]; lia
 
 namespace Size
@@ -67,7 +67,8 @@ lemma sub_mem_ofSize : α ∈ S.ofSize i → β ∈ S.ofSize i → α - β ∈ S
 lemma HasMatSize.mono (h : S.HasMatSize i X) (e : i ≤ j := by lia) : S.HasMatSize j X :=
   (S.mem_ofSize_mono <| h · ·)
 
-lemma HasMatSize.one : S.HasMatSize i (1 : Matrix 𝔰.BesselIndex 𝔰.BesselIndex A) := by simp
+lemma HasMatSize.one : S.HasMatSize i (1 : Matrix 𝔰.BasisIndex 𝔰.BasisIndex A) := by
+                                                                                       simp
 
 lemma HasMatSize.sub : S.HasMatSize i X → S.HasMatSize i Z →
   S.HasMatSize (i + 1) (X - Z) := by simp_all [sub_mem_ofSize]
@@ -79,7 +80,7 @@ lemma dotProduct_mem_ofSize (h : ∀ a, v a ≠ 0 → w a ∈ S.ofSize i) (k : v
 lemma HasMatSize.mulVec : S.HasMatSize i X → v ∈ S.vecsOfSize j →
   X *ᵥ v ∈ S.vecsOfSize (i + j + 1) := fun h k _ ↦ dotProduct_mem_ofSize (by tauto) k
 
-lemma HasMatSize.mul {Y : Matrix 𝔰.BesselIndex n A} : S.HasMatSize i X → S.HasMatSize j Y →
+lemma HasMatSize.mul {Y : Matrix 𝔰.BasisIndex n A} : S.HasMatSize i X → S.HasMatSize j Y →
   S.HasMatSize (i + j + 1) (X * Y) := fun h k _ b ↦ h.mulVec (k · b) _
 
 lemma det_mem_ofSize : ∀ Z : Matrix (Fin j) _ A, j ≤ 𝔰.ϱ → S.HasMatSize 7 Z →

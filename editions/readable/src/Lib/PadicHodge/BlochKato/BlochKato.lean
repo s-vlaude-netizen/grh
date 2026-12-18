@@ -39,7 +39,7 @@ lemma crysCocycles.finrank_eq (h : IsPotCrys ρ) {J} (hJ : HasJumps (overZp ρ) 
   finrank ℤ_[p] T + 𝒥.toGp.range.index * J.countP (· < 0) := (fun H ↦ ⟨(free_finite_of_rank_le
   (maximalIdeal_eq_span_p.trans span_insert_zero.symm) (isHausdorff_of_injective_pi _ (crysCocycles
   (overZp ρ)).subtype) (by simp) _ H.le).2, finrank_eq_of_rank_eq H⟩) (let ε := finBasis ℤ_[p] T
-  (h.exists_hodge_basis ε).elim fun k ⟨N, hk, A, h₀, _⟩ ↦ by
+  (h.exists_tScaled_basis ε).elim fun k ⟨N, hk, A, h₀, _⟩ ↦ by
   simp at A
   let D := d0 (coordAction (B := Bcris) ρ ε)
   let u := N.1 ∘ₗ (toAlgHom _ Bcris _).toLinearMap.compLeft _
@@ -62,7 +62,7 @@ lemma crysCocycles.finrank_eq (h : IsPotCrys ρ) {J} (hJ : HasJumps (overZp ρ) 
     ← map_comap_eq, inf_of_le_left (by rintro _ ⟨c, rfl⟩; simpa [u, Submodule.Quotient.eq, skolem,
     range_comp, forall_and] using! fun x ↦ fundamental_sequence_surjective _ _),
     ← (quotKerEquivRange _).rank_eq, show ker _ = (id.prodMap (funLeft _ _ ((↑) : {i // k i < 0} →
-    _))).ker by ext; simpa [w, qpBar_mem_hodgeFil_iff] using!
+    _))).ker by ext; simpa [w, qpBar_mem_tAdicFil_iff] using!
     (fun _ ↦ h₀ (w ∘ _)), (quotKerEquivOfSurjective _ (by simp [surjective_id, coe_prodMap,
     funLeft_surjective_of_injective])).rank_eq, rank_map_eq fun _ ↦ by simp [ε.ext_elem_iff],
     rank_range_of_injective _ fun _ ↦ by simp, rank_eq_of_surjective (M := _ × _) fst_surjective, ←
@@ -116,7 +116,7 @@ attribute [local simp] Algebra.smul_def eq_sub_iff_add_eq
 vanishes at every s with ρ(s) = 1, provided j(s) lies in inertia when a = 0. -/
 lemma crysCocycles.apply_eq_zero_of_cyclotomicGp {a : ℕ} (h : ∀ g x, ρ g x =
   (χ g ^ (-a : ℤ)).1 • x) {c}
-  (hc : c ∈ crysCocycles ρ) {s} (e : ρ s = 1) (hs : a = 0 → IsWeilPair (toGp s) 0) : c s = 0 := by
+  (hc : c ∈ crysCocycles ρ) {s} (e : ρ s = 1) (hs : a = 0 → IsFrobeniusPowerPair (toGp s) 0) : c s = 0 := by
   cases a
   -- a coordinate of `c` is `g y - y`; then `φ y - y` is invariant, so `y ∈ A_inf[1/p]`
   apply eval_apply_injective ℤ_[p]; ext l

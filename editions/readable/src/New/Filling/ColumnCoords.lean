@@ -10,14 +10,15 @@ open Equiv Grading Matrix
 
 namespace Filling.Fits
 
-attribute [local simp] adelicEquiv adelicToFin inclHFin basisScale inclX Shape.besselIndexEquiv
-  U.map U.reindex U.sum Units.ext_iff toBesselH
+attribute [local simp] adelicEquiv adelicToFin inclHFin basisScale inclX Shape.basisIndexEquiv
+  U.map U.reindex U.sum Units.ext_iff toFrameStabilizer
 
 variable {E 𝔰} [Field E] [CMType E] {S : Filling E 𝔰} {ε l kw V Y η} [Frame 𝔰 ε]
   (h : S.Fits V l kw Y η)
 
-lemma mem_unipotent_iff {g} : (g ∈ Y.unipotent ↔ h.adelicEquiv g ∈ besselU) ∧ (g ∈ Y.besselGroup ↔
-  h.adelicEquiv g ∈ besselS) := by constructor <;> apply forall₂_congr <;> simp! [h.index_eq,
+lemma mem_unipotent_iff {g} : (g ∈ Y.unipotent ↔ h.adelicEquiv g ∈ levelUnipotent) ∧ (g ∈ Y.besselGroup ↔
+  h.adelicEquiv g ∈ equivarianceGroup) := by
+                                   constructor <;> apply forall₂_congr <;> simp! [h.index_eq,
   gradeOf, FI.level, Functor.map, Space.ratCoordMatrix] <;> grind-ring -linarith
 
 lemma adelicToFin_adelicEquiv_inclX a : S.adelicToFin (h.adelicEquiv (Y.inclX a)) =
@@ -27,15 +28,15 @@ lemma adelicToFin_adelicEquiv_inclX a : S.adelicToFin (h.adelicEquiv (Y.inclX a)
 lemma finiteEquiv_inclX a : h.finiteEquiv (Y.inclX a).2 = S.inclHFin a.2 := by
   rw [finiteEquiv_eq_adelicToFin, adelicToFin_adelicEquiv_inclX, ((h.5 _).map _).inv_mul_cancel]
 
-lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toBesselH 𝔰 1 ⟨a.1 ·,
+lemma adelicToInf_inclX a : S.adelicToInf (h.adelicEquiv (Y.inclX a)) = (toFrameStabilizer 𝔰 1 ⟨a.1 ·,
   @signMatrix_one .. ▸ (a.1 _).2⟩) := by
   ext _ (_ | (_ | _) | _) (_ | (_ | _) | _) <;>
     simp [h.index_eq, adelicToInf_apply, one_apply, apply_ite Prod.fst, ite_apply] <;>
     first | rfl | lia | (split_ifs <;> simp_all; lia)
 /-- A linear isomorphism A from Weyl coordinates of type kw to Bessel coordinates with Av·W(gy)
 = A(S_kw(gᵀ)v)·W(y) for g in ∏_v U(X₀), W the Bessel function, S_kw the Schur matrix. -/
-def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.besselFn
-  ((toBesselH 𝔰 1 <| g ·) * y) = A (schur kw (g · |>.1.1ᵀ) *ᵥ v) ⬝ᵥ S.besselFn y} := by
+def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ S.equivariantFn
+  ((toFrameStabilizer 𝔰 1 <| g ·) * y) = A (schur kw (g · |>.1.1ᵀ) *ᵥ v) ⬝ᵥ S.equivariantFn y} := by
   choose A A' _ _ t using (h.1 · |>.2)
   let e := (funUnique Unit (WeylIndex 𝔰.κ kw)).symm.trans (piComm _)
   use toLinearEquivRight'OfInv (?_ : (kroneckerPi A').submatrix id e * (kroneckerPi A).submatrix e
@@ -47,5 +48,5 @@ def weylBesselEquiv : {A : _ ≃ₗ[ℂ] _ // ∀ (g : _ → _) y v, A v ⬝ᵥ 
 coordinates): evaluate at class representatives, then change coordinates by
 `Filling.Fits.weylBesselEquiv`. -/
 def columnCoords : levelSpace (algFormRep kw 0) S.columnLevel ≃ₗ[ℂ] EuclideanSpace ℂ
-  (S.Classes × S.BesselCoord) := freeLevelEquiv _ _ 1 S.aut_columnLevel ≪≫ₗ .piCongrRight (fun _ ↦
+  (S.Classes × S.EquivariantCoord) := freeLevelEquiv _ _ 1 S.aut_columnLevel ≪≫ₗ .piCongrRight (fun _ ↦
   h.weylBesselEquiv.1) ≪≫ₗ .symm (WithLp.linearEquiv .. ≪≫ₗ .curry ..)

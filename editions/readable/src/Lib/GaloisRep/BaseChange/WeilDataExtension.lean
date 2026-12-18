@@ -91,15 +91,15 @@ lemma exists_global_root {E E' n} [Field E] [CMType E] [Field E'] [Algebra E E']
     cj, K _ (_ * (c * d)), map_mul, ← mul_assoc, ← cj, b, ← map_mul, mul_left_comm, K] <;> simp [*,
     -hr, -Y, K _ 0, ← mul_assoc, mul_inverse_cancel_right, (star_star_mul ..).symm.trans (G _)]
 
-open WithZero Valued IsDedekindDomain HeightOneSpectrum FiniteMultiplicity Finset WeilData RingHom
+open WithZero Valued IsDedekindDomain HeightOneSpectrum FiniteMultiplicity Finset OscillatorData RingHom
 
 attribute [local simp] prime of_prime_left differentIdeal_ne_bot im_pos
 
 /-- If E carries Weil data, so does every stably unramified CM extension L with compatible CM
 type such that no place v = v̄ of L divides the relative different. -/
-lemma nonempty_weilData_of_unramified {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
-    [h : CMOver E L] [WeilData E] [StablyUnram L]
-  (hu : ∀ v : FinPlace L, star v = v → ¬v.1 ∣ differentIdeal (𝓞 E) _) : Nonempty (WeilData L) := by
+lemma nonempty_oscillatorData_of_unramified {E L : Type} [Field E] [CMType E] [Field L] [Algebra E L]
+    [h : CMOver E L] [OscillatorData E] [StablyUnram L]
+  (hu : ∀ v : FinPlace L, star v = v → ¬v.1 ∣ differentIdeal (𝓞 E) _) : Nonempty (OscillatorData L) := by
   obtain ⟨⟨_, -, -, g, -, _, H⟩, ⟨⟩, _⟩ :=
     @exists_reduction_and_idele_generator L _ _ (differentIdeal ℤ _) (by simp),
     exists_wellFoundedLT (FinPlace L), (by simpa [RingHom.ext_iff] using h.2 <| Φ ·)

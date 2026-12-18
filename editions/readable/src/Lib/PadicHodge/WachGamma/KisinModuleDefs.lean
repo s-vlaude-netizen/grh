@@ -227,7 +227,7 @@ on A_inf. -/
 /-- The A_inf-module of the x in A_inf[1/τ] ⊗ L with μ(φ^n x) in B_dR^+ for all n ≥ 1 and all μ
 in `Lift.RootTowerChart.JumpLattice.forms`. -/
 def kisinAinf := saturateBy (.powers tau) L.ainfLattice ⊓ ⟨⟨⟨{x | ∀ n, ∀ μ ∈ L.forms, μ (φ ^ (n + 1)
-  • x) ∈ hodgeFil 0}, by aesop⟩, by simp⟩, by simp_all [frobGroup_smul_smul, smul_of_tower_mem]⟩
+  • x) ∈ tAdicFil 0}, by aesop⟩, by simp⟩, by simp_all [frobGroup_smul_smul, smul_of_tower_mem]⟩
 
 /-- The invariant functionals μ (`Lift.RootTowerChart.JumpLattice.forms`) whose restriction to 1 ⊗ L
 comes from a Z_p-linear map of L into the crystalline period ring B. -/
@@ -280,7 +280,7 @@ def letterProj := ⅟(card Letter : ℤ_[p]) • ∑ n ∈ .range (card Letter),
 
 /-- The A_inf-linear μ: W(C^♭) ⊗ L → B_dR that are Γ'-equivariant on 1 ⊗ L and send the
 projection of 1 ⊗ L to the letter i into t^{−u}B_dR^+. -/
-def formsOfType := {μ ∈ L.forms | ∀ t, μ (L.letterProj i (.mk 1 t)) ∈ hodgeFil (-u)}
+def formsOfType := {μ ∈ L.forms | ∀ t, μ (L.letterProj i (.mk 1 t)) ∈ tAdicFil (-u)}
 
 /-- The total multiplicity of the Hodge–Tate jump u of L over all embeddings γ of O in ℂ_p above
 the letter i, that is, with γ(ζ) = θ(ω(i)). -/

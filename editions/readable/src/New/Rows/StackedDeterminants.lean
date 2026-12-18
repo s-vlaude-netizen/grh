@@ -23,7 +23,7 @@ determinants, their substitution law, and coordinates in a Schur basis. -/
 
 noncomputable section
 
-open Matrix NumberField ComplexConjugate Fintype Subgroup Space WeilData Sum MatMul
+open Matrix NumberField ComplexConjugate Fintype Subgroup Space OscillatorData Sum MatMul
 section
 
 variable {E r n : Type} [Field E] [NumberField E] [IsCMField E] [Fintype r] [Fintype n] (S :
@@ -49,7 +49,7 @@ def auxLevel : Subgroup (∀ i, GL n (ResField (S.placeAt i))) := pi .univ (rec
 end
 
 variable (E r n : Type) [Field E] [CMType E] [Fintype r] [Fintype n] (S : LevelPlaces E) (u : r ↪ n)
-  [WeilData E]
+  [OscillatorData E]
 
 /-- An auxiliary pair: places M and Q, a space W of rank r with numbered basis vectors, an
 embedding of indices into n > r, weights k⁺, k⁻ given by the numbers `colsPlus`, `colsMinus` of
@@ -120,7 +120,7 @@ def tensorPoly := Fintype.linearCombination ℂ fun p : WeylIndex n _ × WeylInd
   letterPoly O.signs O.ord 1 O.colsPlus (Pi.single p.1 1) * letterPoly O.signs O.ord (-1)
   O.colsMinus (Pi.single p.2 1)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[simp] lemma tensorPoly_vecMulVec a b : O.tensorPoly (vecMulVec b a).vec =
   letterPoly O.signs O.ord 1 _ a * letterPoly O.signs O.ord (-1) _ b
   := by rw [pi_eq_sum_univ' a, pi_eq_sum_univ' b]; simp [tensorPoly, linearCombination_apply,
@@ -164,15 +164,15 @@ variable {w : FinPlace E} (hw : _ ≠ w) (hS : w ∉ O.places.conjClosure)
 
 /-- The operator H_w(X) = ∑_{i≤n} (−X)^i q^{i(i−1)/2} T_{w,i} on the forms on V, with q the norm
 of w. -/
-def heckePolyOnForms (X : ℂ) : Module.End ℂ O.FormV :=
-  (heckePolyOp (algFormRep ..) hw X).restrict fun _ h ↦ have := (heckeSplit_mem_levelSpace
+def doubleCosetPolyOnForms (X : ℂ) : Module.End ℂ O.FormV :=
+  (doubleCosetPolyOp (algFormRep ..) hw X).restrict fun _ h ↦ have := (splitDoubleCosetOperator_mem_levelSpace
     hw · (LevelPlaces.LevelForm.mem_sphericalAt ⟨_, h⟩ hS) levelOf_le_Kf h)
-  by simp [heckePolyOp, heckePolyEval, sum_mem, Submodule.smul_mem, *]
+  by simp [doubleCosetPolyOp, doubleCosetPolyEval, sum_mem, Submodule.smul_mem, *]
 
-omit [WeilData E] in
-lemma heckePolyOnForms_eq_smul {y p} (h : IsSphericalWith (rightRegular ..) hw p y.1.1) X :
-  O.heckePolyOnForms hw hS X y = p X • y := Subtype.ext
-  (Subtype.ext ((map_heckePolyOp (Submodule.subtype _) _).trans (h.2 X)))
+omit [OscillatorData E] in
+lemma doubleCosetPolyOnForms_eq_smul {y p} (h : IsSphericalWith (rightRegular ..) hw p y.1.1) X :
+  O.doubleCosetPolyOnForms hw hS X y = p X • y := Subtype.ext
+  (Subtype.ext ((map_doubleCosetPolyOp (Submodule.subtype _) _).trans (h.2 X)))
 
 /-- The difference of ranks t = n − r = dim V − dim W (truncated at zero) of the auxiliary pair. -/
 abbrev rankDiff (_ : AuxPair E r n) := card n - card r
@@ -184,8 +184,8 @@ def testValue w := (O.a.frobValue r w * w.q ^ (O.rankDiff - 1))⁻¹
 /-- At each split w with w, w̄ off the places, y is spherical with Hecke polynomial ∏_{l<n−r}(1
 − q^l νT) · H_{z(w)}(q^{n−r} νT/ν'), ν, ν' the `AutChar.frobValue` of a, b in ranks r, n. -/
 def Lifts (y : O.FormV) (z : _ → _) := ∀ w (hw : _ ≠ w), w ∉ O.places.conjClosure →
-  IsSphericalWith (rightRegular ..) hw (fun T ↦ trivialHecke w.q O.rankDiff (O.a.frobValue r w *
-  T) * heckePolyEval r w (z w) (w.q ^ O.rankDiff * O.a.frobValue r w / O.b.frobValue n w * T)) y.1.1
+  IsSphericalWith (rightRegular ..) hw (fun T ↦ trivialDoubleCosetPoly w.q O.rankDiff (O.a.frobValue r w *
+  T) * doubleCosetPolyEval r w (z w) (w.q ^ O.rankDiff * O.a.frobValue r w / O.b.frobValue n w * T)) y.1.1
 
 end AuxPair
 
@@ -279,7 +279,7 @@ abbrev unitModulus : Modulus E := ⟨⊤, top_ne_bot, (by simp [·.2.1])⟩
 end
 
 variable {Φ l n n' : Type} [Fintype l] [Fintype n'] (τ : Φ) (j : l ⊕ n' → n) (E : Type) [Field E]
-  [CMType E] [WeilData E] (m : ℕ)
+  [CMType E] [OscillatorData E] (m : ℕ)
 /-- The carrier: the theta lift of the constant 1 from U(I_m⁻) to the unitary group of signature
 (2m, m), characters υ^m and 1, modulus 1, polynomial ∏_τ det(y⁻_τ)^{2m}. -/
 def carrierForm := lift (pairThetaKer (stdSpace ..).neg (signedSpace E (1 ⊕ᵥ -1 :

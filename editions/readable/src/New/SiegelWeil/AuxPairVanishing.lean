@@ -56,7 +56,7 @@ attribute [-simp] Sum.elim_inl Sum.elim_inr map_sub submatrix_id_mul
 /-- Suppose ψ ≠ 1 at each place of Q, the reflection sums of all nonzero rows at M kill y, and
 the conjugate u-coordinate of y has zero descent to W for all data P ⊗ Υ. Then its descents
 vanish for all data vacuum off M, Q and conjugates. -/
-lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
+lemma AuxPair.descentsVanish_of_reflectionSum [OscillatorData E]
     {y} u (hQ : ∀ i, O.ψ (O.twistPlace i) ≠ 1)
     (hM : ∀ i (v : ∀ _, _), v i ≠ 0 → O.formAction.asAlgebraHom (piTensorElem fun i ↦
   reflectionSum (O.ψ _) (v i)) y = 0) (h0 : ∀ P, lift (pairThetaKer _ _ O.a 1).swap (integrated _
@@ -87,9 +87,9 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
       ..).substr ((isUnit_of_mapMatrix (residue _) ⟨_, (X j).1⟩).map detMonoidHom)))
     lift k to Kf E n using (mem_Kf_iff_of_supportedOn hk).2 fun _ ⟨j, h⟩ ↦ h ▸ ⟨_, congr($e.symm j)⟩
     refine .trans ?_ (mul_one g ▸ K.lift_equivariant hy _ k ..).symm
-    erw [pairWeil_integrated_fin _ _ _ _ 1 k.1, pairWeil_name_of_mem hS (one_mem _) k.2]
+    erw [pairOscillator_integrated_fin _ _ _ _ 1 k.1, pairOscillator_name_of_mem hS (one_mem _) k.2]
     refine congr(lift _ (integrated _ _ (name _ _ $(funext fun x ↦ if_congr ?_ rfl rfl) $(by
-      simp [↓pairWeil_eq_smul_of_projOn_eq ⊤]))) (star $((congrArg _
+      simp [↓pairOscillator_eq_smul_of_projOn_eq ⊤]))) (star $((congrArg _
       (smul_chosenGLRep_eq y _ (funext (reduceAt_eq_of_atPlace congr($e ·))) fun j ↦
       (mul_inclMatrix ..).trans <| ((eq_inclMatrix_mul_iff _).2 (X j).2.2).trans ((X j).2.1 ▸ by
       cases j <;> rfl))).trans (funext (algFormCoeff_algFormRep u k)))) _)
@@ -132,8 +132,8 @@ lemma AuxPair.descentsVanish_of_reflectionSum [WeilData E]
         ← evalAt_apply] using (v.map_sum_lt one_ne_zero fun c ↦ by simpa [field] using!
         (mul_lt_of_le_one_of_lt (idem_mul_mem_Ô.1 (h _) _ ⟨i, rfl⟩) (ha i (N i) (.inr c) _)))
       have e := congrFun (h0 P) (g * A)
-      erw [lift_mul_right, hL, pairWeil_integrated_fin (k := A), auxDatum, Subtype.coe_mk,
-        liftFn_eq_residueDatum places_levelModulus, places_levelModulus, pairWeil_name_on hS hA'
+      erw [lift_mul_right, hL, pairOscillator_integrated_fin (k := A), auxDatum, Subtype.coe_mk,
+        liftFn_eq_residueDatum places_levelModulus, places_levelModulus, pairOscillator_name_on hS hA'
         (by simp), map_smul, map_smul, ← hL, (congr(D.flip y $(.trans (by simp [Ψ]) h)) : lift
         .. = _), map_sum, sum_eq_card_nsmul fun q ↦ (map_smul ..).trans ∘ H q ∘ hF q, ← H z hz] at e
       exact (by simpa [hz] using e :).resolve_left (hz <| h ▸ · ▸ by simp)

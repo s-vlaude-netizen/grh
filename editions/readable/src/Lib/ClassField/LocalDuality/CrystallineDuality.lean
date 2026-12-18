@@ -82,7 +82,7 @@ lemma IsPotCrys.relIndex_dvd_of_orthogonal [IsTopologicalGroup Γ]
   let M := {L with ρ := smulMonoidHom.comp ((χ ^ N).prod L.ρ)}
   let M' := {L' with ρ := smulMonoidHom.comp ((χ ^ (-N)).prod L'.ρ)}
   have ⟨t, t'⟩ : IsPotCrys M.ρ ∧
-    IsPotCrys M'.ρ := by constructor <;> apply IsAdmissible.tate_twist <;> tauto
+    IsPotCrys M'.ρ := by constructor <;> apply IsAdmissible.cyclotomic_twist <;> tauto
   have B g x y : b (M'.ρ g x) (M.ρ g y) = χ g • b x y := by simp [M, M', hb, Units.smul_def]
   have e g x : q (M.ρ g x) = V.ρ g (q x) := e₀ .. ▸ (l.2 ..).trans congr($(show
     toPermHom ℤ_[ℓ]ˣ V _ = 1 by simp [N, zpow_mul, -toPermHom_apply]) _)

@@ -141,47 +141,50 @@ end
 
 open Matrix Fin Sum Function FI
 variable {A} [CommRing A] {𝔰 : Shape} {T : 𝔰.Form A} [StarRing A] {x x' γ : T.G} {m n}
-  (hx' : x' ∈ besselU)
+  (hx' : x' ∈ levelUnipotent)
 
-attribute [local simp] forall_fin_succ' level frameMatrix mem_besselU Matrix.mul_apply framePairingMatrix
+attribute [local simp] forall_fin_succ' level frameMatrix mem_levelUnipotent Matrix.mul_apply framePairingMatrix
 
-@[simp] lemma besselFrame_castSucc a : 𝔰.besselFrame a.castSucc = inl a := by simp [besselFrame]
+@[simp] lemma frameIndices_castSucc a : 𝔰.frameIndices a.castSucc = inl a := by
+                                                                              simp [frameIndices]
 
-@[simp] lemma besselFrame_last : 𝔰.besselFrame 𝔰.top = 𝔰.z := snoc_last ..
+@[simp] lemma frameIndices_last : 𝔰.frameIndices 𝔰.top = 𝔰.z := snoc_last ..
 
-lemma level_besselFrame : ∀ a, level (𝔰.besselFrame a) = a := by simp
+lemma level_frameIndices : ∀ a, level (𝔰.frameIndices a) = a := by
+                                                                 simp
 
-lemma besselFrame_injective : 𝔰.besselFrame.Injective := by simp [Injective]
+lemma frameIndices_injective : 𝔰.frameIndices.Injective := by
+                                                            simp [Injective]
 
-lemma frameMatrix_unitriangular : x ∈ besselU → ∀ a, ∀ b ≤ a, frameMatrix x a b =
+lemma frameMatrix_unitriangular : x ∈ levelUnipotent → ∀ a, ∀ b ≤ a, frameMatrix x a b =
   (1 : Matrix ..) a b := by simp; grind
 
-lemma mem_besselU0_iff : x ∈ besselU0 ↔ x ∈ besselU ∧
-  frameMatrix x = 1 := by simp [besselU0, ← ext_iff]; grind
+lemma mem_frameFixingUnipotent_iff : x ∈ frameFixingUnipotent ↔ x ∈ levelUnipotent ∧
+  frameMatrix x = 1 := by simp [frameFixingUnipotent, ← ext_iff]; grind
 
 include hx'
 
 /-- For x' in 𝖴, the entries in rows outside the first block and columns outside the last block
 are those of the identity: x' keeps the span X of the e_a and is trivial on X^⊥/X. -/
-lemma apply_inr_of_mem_besselU i j : (∀ a, j ≠ eStar a) → x'.1 (inr i) j = ite (inr i = j) 1 0 := by
+lemma apply_inr_of_mem_levelUnipotent i j : (∀ a, j ≠ eStar a) → x'.1 (inr i) j = ite (inr i = j) 1 0 := by
   simp_all; grind
 
 /-- An element of the unipotent group 𝖴 that fixes ϱ vectors whose coordinates at e*₁, …, e*_ϱ
 form the identity matrix is 1. -/
-lemma eq_one_of_mem_besselU_of_fix {B : Matrix 𝔰.BesselIndex (Fin 𝔰.ϱ) A} (h : x'.1.1 * B = B)
+lemma eq_one_of_mem_levelUnipotent_of_fix {B : Matrix 𝔰.BasisIndex (Fin 𝔰.ϱ) A} (h : x'.1.1 * B = B)
     (e : B.toRows₂.toRows₂ = 1) : x' = 1 := by
   have b a := congrFun₂ x'.2 (eStar a)
   ext : 2; simp_all [↓← ext_iff, splitPairingMatrix, apply_ite star,
-    apply_inr_of_mem_besselU hx', -mem_besselU]
+    apply_inr_of_mem_levelUnipotent hx', -mem_levelUnipotent]
 
-lemma submatrix_mul_besselFrame (M : Matrix m _ A) (e : n → m) :
-  (M * x'.1.1).submatrix e 𝔰.besselFrame = M.submatrix e 𝔰.besselFrame * frameMatrix x' :=
-  ext (by simp [sum_univ_castSucc, apply_inr_of_mem_besselU hx'])
+lemma submatrix_mul_frameIndices (M : Matrix m _ A) (e : n → m) :
+  (M * x'.1.1).submatrix e 𝔰.frameIndices = M.submatrix e 𝔰.frameIndices * frameMatrix x' :=
+  ext (by simp [sum_univ_castSucc, apply_inr_of_mem_levelUnipotent hx'])
 
 lemma frameMatrix_mul : frameMatrix (x * x') = frameMatrix x * frameMatrix x' :=
-  submatrix_mul_besselFrame hx' ..
+  submatrix_mul_frameIndices hx' ..
 
-lemma framePairingMatrix_inv_mul_mul (hx : x ∈ besselU) : T.framePairingMatrix (x'⁻¹ * γ * x).1 =
+lemma framePairingMatrix_inv_mul_mul (hx : x ∈ levelUnipotent) : T.framePairingMatrix (x'⁻¹ * γ * x).1 =
   (frameMatrix x')ᴴ * T.framePairingMatrix γ * frameMatrix x
-  := by simpa [submatrix_mul_besselFrame hx, ← mul_assoc, ← U.form_mul_inv_eq]
-  using congr($(submatrix_mul_besselFrame hx' (T.splitPairingMatrix * γ.1.1)ᴴ _)ᴴ * _)
+  := by simpa [submatrix_mul_frameIndices hx, ← mul_assoc, ← U.form_mul_inv_eq]
+  using congr($(submatrix_mul_frameIndices hx' (T.splitPairingMatrix * γ.1.1)ᴴ _)ᴴ * _)

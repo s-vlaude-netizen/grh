@@ -54,9 +54,9 @@ lemma exists_hasPrimeDensity_ray_char (h : W.IsOpen) (h' : ∀ x, IsTotallyPosit
   cases exists_mul_prod_eq_one (ψ.comp principalIdele) (fun w ↦
     ⟨⟨fun x ↦ Φ w x.1 / ‖Φ w x‖, by simp⟩, by simp [field]⟩) fun x H ↦ l (h' x fun φ ↦ not_le.1
     (H (.mk (Complex.ofRealHom.comp φ)) <| by simp [Φ, abs_of_nonpos ·, IsSelfAdjoint, ext_iff]))
-  exact (IsHeckeOfType.exists_hasPrimeDensity (n := piecewise ‹_› 1 0)
+  exact (IsIdeleClassCharOfType.exists_hasPrimeDensity (n := piecewise ‹_› 1 0)
     ⟨ψ.ker_toHomUnits.substr (isOpen_mono l h), by simp_all [piecewise, ext_iff]⟩ Set.finite_empty
-    (‹¬_› <| by ext ⟨⟩; congrm $(·) _)).2.imp (by simp [heckeCoeff]; tauto)
+    (‹¬_› <| by ext ⟨⟩; congrm $(·) _)).2.imp (by simp [ideleClassCharCoeff]; tauto)
 
 /-- Second inequality: for L/K Galois, an open subgroup W of the finite ideles containing
 totally positive elements and norms from L has finite index at most [L:K], and every coset

@@ -24,7 +24,7 @@ lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (
     trivialLift, apply_eq_evalForm, classSum, mul_sum,
     map_rat_smul, -MonoidHom.coe_range]; congr! 2 with g
   have := congr((schurJet
-    _ $((he ▸ h1) _ (pairWeilFinite _ _ 1 X.auxPair.b (g.out, h) X.auxPair.auxDatum).2) *ᵥ 1) i)
+    _ $((he ▸ h1) _ (pairOscillatorFinite _ _ 1 X.auxPair.b (g.out, h) X.auxPair.auxDatum).2) *ᵥ 1) i)
   rw [(_ : L _ = (_ : ℂ) • _), (_ : ∀ F, schurJet _ (.rename _ F) =
     (schurJet Y.auxPair.κ F).submatrix (e.piCongrLeft' _) (e.piCongrLeft' _)),
     submatrix_mulVec_equiv, schurJet_jetSeries_eq_smul Y.isLiftWeight] at this
@@ -34,7 +34,7 @@ lemma LValueData.map_trivialLift {P s} n [Fintype n] (S : LevelPlaces (E P s)) (
   intro; ext; apply jet_rename (Equiv.prodCongr _ 1).toEmbedding
   rw [map_schur Y.isLiftWeight.1, schur_apply_eq_prod X.isLiftWeight.1, ← e.symm.prod_comp,
     schur_apply_eq_prod Y.isLiftWeight.1]; simp; rfl
-  simp_rw [pairWeilFinite_apply_apply_coe, pairWeil_apply]
+  simp_rw [pairOscillatorFinite_apply_apply_coe, pairOscillator_apply]
   rw [show onHom ((_, _ * _), _) = _ by simpa using ((map_mul _ ((1, _), 1, h) _).trans
       congr(_ * $(onHom_scalarFin z⁻¹ 1))), onHom_fin, ← fst_mul_snd (_, _)]
   simp only [map_smulₛₗ, snd_mul, ← one_mk_mul_one_mk, mul_apply_eq_comp, *, omega_mem_finitePart,
@@ -60,7 +60,7 @@ lemma Data.Pair.log_norm_map_norm_sq_trivialLift {P} (D : Data P) n [Fintype n] 
   obtain ⟨C, h⟩ := Y.inner_trivialLift_self_eq_L H.1.symm H.2
   set ℓ := ν⁻¹.L ..
   have : ℓ ≠ 0 ∧ _ :=
-    abs_log_norm_eulerProd_le hν.inv.isHeckeOfType.norm_heckeCoeff_le le_rfl (mod_cast H.2)
+    abs_log_norm_eulerProd_le hν.inv.isIdeleClassCharOfType.norm_ideleClassCharCoeff_le le_rfl (mod_cast H.2)
   simp [finrank_eq_two_mul_card_infinitePlace, abs_le, -Set.Sum.elim_range] at this C
   use log (Fintype.card (WeylIndex n Y.auxPair.κ)) +
     log ‖ℓ‖, by grw [← log_natCast_nonneg]; linarith!,

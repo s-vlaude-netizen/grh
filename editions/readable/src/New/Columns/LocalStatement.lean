@@ -47,12 +47,12 @@ include H hQ
 /-- Hecke transfer. For good Ψ, p prime to Q, l in a marked set, j < m, some c_i ∈ O_ι serve all
 terms of Ψ: datum j is target-spherical at l, and ∑_{i≤𝔯} c_iT_{l,i}Cφ = p^δ·CT_{l,𝔯}φ for
 l-spherical φ, C the chain of j+1 lifts, δ = `Data.deltaP` p. -/
-lemma Data.IsGoodDatum.exists_hecke_transfer (hΛ : D.IsMarked Λ) l (hl : l ∈ Λ) (hw : _ ≠ l) j :
+lemma Data.IsGoodDatum.exists_doubleCoset_transfer (hΛ : D.IsMarked Λ) l (hl : l ∈ Λ) (hw : _ ≠ l) j :
   ∃ c : ℕ → ℂ, (j < D.m → ∀ i, c i ∈ embValRing) ∧ ∀ x ∈
   Ψ.support, let C := chain (D.liftKernel ϑ) (translateDatum x) (j + 1); (∀ b ∈ maxCompactAt _ l,
     (D.liftKernel ϑ j).ω (1, b) (translateDatum x j) = D.translateDatum x j) ∧ ∀ φ ∈ levelSpace
-    (smoothFormRep ..) (maxCompactAt _ l), ∑ i ≤ D.ceilLogM p, c i • heckeSplit (smoothFormRep ..)
-    hw i (C φ) = (p : ℂ) ^ D.deltaP p • C (heckeSplit (smoothFormRep ..) hw (D.ceilLogM p) φ) := by
+    (smoothFormRep ..) (maxCompactAt _ l), ∑ i ≤ D.ceilLogM p, c i • splitDoubleCosetOperator (smoothFormRep ..)
+    hw i (C φ) = (p : ℂ) ^ D.deltaP p • C (splitDoubleCosetOperator (smoothFormRep ..) hw (D.ceilLogM p) φ) := by
   obtain ⟨_, N, m, h, o⟩ := hp.1.pos, hΛ.not_dvd_gProd_mul_N, hΛ.p_mem hl,
     D.m_even.two_dvd.trans (hΛ.2 ⟨l, hl⟩).m_dvd_orderOf
   have q : l.q = (p ^ h) ^ 2 := by simp_all [q_eq_inert m (hΛ.2 ⟨l, hl⟩).1, pow_mul']
@@ -75,19 +75,20 @@ lemma Data.IsGoodDatum.exists_hecke_transfer (hΛ : D.IsMarked Λ) l (hl : l ∈
     fun x i ↦ have z {j} := D.projOn_translateDatum (j := j) (S := {l}) (D.mem_integralAfter
     (H.support_subset x i) (by simp_all [star_eq_iff_star_eq, IsChosen,
       l.2.mul_mem_iff_mem_or_mem])); ⟨by simp_all [Subtype.ext_iff, liftKernel_ω, -Prod.mk_one_one,
-      pairWeil_eq_smul_of_projOn_eq {l}, hu.det_maxCompactAt_eq_one], fun φ u ↦ by
+      pairOscillator_eq_smul_of_projOn_eq {l}, hu.det_maxCompactAt_eq_one], fun φ u ↦ by
     have S e : let F := chain (D.liftKernel ϑ) (D.translateDatum x) e; F φ ∈ levelSpace
         (smoothFormRep ..) (maxCompactAt _ l) ∧ ∀ U X, X = -U * y e 1 →
-        heckePolyOp (smoothFormRep ..) hw X (F φ) = (∏ a ∈ range e, ∏ k ∈ range (D.t + 1),
+        doubleCosetPolyOp (smoothFormRep ..) hw X (F φ) = (∏ a ∈ range e, ∏ k ∈ range (D.t + 1),
       (1 + .X * l.q ^ k • (p ^ h) ^ D.n j • C ⟨_, I a.succ⟩) : embValRing[X]).aeval U •
-      F (heckePolyOp (smoothFormRep ..) hw (-U * y 0 1) φ) := by
+      F (doubleCosetPolyOp (smoothFormRep ..) hw (-U * y 0 1) φ) := by
       induction' e with e ih; simp [chain, compUpTo, u]
-      refine (hecke_transfer_of_pairing (k := D.t + 1) (by clear * -; grind [card_X, n]) hu hu hw z
+      refine (doubleCoset_transfer_of_pairing (k := D.t + 1) (by
+                                                           clear * -; grind [card_X, n]) hu hu hw z
         _ _ (⟨_, rfl, lift_equivariant _ · · _ · |>.symm⟩) ih.1).imp_right fun E U _ o ↦ (E _).trans
         (.trans (congrArg _ (congrArg _ (ih.2 U _ ?_))) ?_) <;> simp [*, AutChar.frobValue, y, n,
         ↓spaceChar_rankTwist, ↓card_X, mul_smul, IdeleClassChar.atUnif, prod_range_succ_comm _ e]
       swap; congr! 3; all_goals field [NeZero.ne]
-    simp [heckePolyOp, heckePolyEval, mul_smul, mul_pow, -map_prod] at S
+    simp [doubleCosetPolyOp, doubleCosetPolyEval, mul_smul, mul_pow, -map_prod] at S
     have S := congr((p ^ D.deltaP p / y 0 (D.ceilLogM p)) • $(sum_coeff_invOfUnit_smul_eq (r :=
       D.ceilLogM p) (by simp [coeff_zero_prod]) ?_ (S j.succ).2))
     simp [smul_sum, smul_smul, y, q, NeZero.ne, PowerSeries.coeff_mul_X_pow', apply_ite,
@@ -156,21 +157,23 @@ lemma Data.IsGoodDatum.exists_move_markOperator j {L : List Λ} (hn : L.Nodup) :
   induction' hn with l L hl _ ih
   use 1, fun x h ↦ ⟨by simp, by tauto, fun _ _ ↦ by simpa using H.mem_raises hQ hΛ h j⟩
   choose t e f ih using ih; have z := hΛ.star_ne l.2
-  choose a ha u k using H.exists_hecke_transfer hQ hΛ _ l.2 z j
+  choose a ha u k using H.exists_doubleCoset_transfer hQ hΛ _ l.2 z j
   let ρ := (D.liftKernel ϑ j).ω.comp (.inr ..); let s : ℂ := p ^ markExponent l.1 / p ^ D.deltaP p
-  use (∑ i ≤ D.ceilLogM p, (a i * s) • heckeSplit ρ z i) * t; intro x r
+  use (∑ i ≤ D.ceilLogM p, (a i * s) • splitDoubleCosetOperator ρ z i) * t; intro x r
   have h :
     t (D.translateDatum x j) ∈ levelSpace ρ (maxCompactAt _ l.1) := by simp +contextual [ρ, *]
   use fun a b c ↦ ?_, fun y ↦ ?_, fun g hj hc ↦ ?_
   simp [← e x r, c, ρ, by simpa [Kernel.ω_ω] using
-    (map_heckeSplit z · ((D.liftKernel ϑ j).ω (a, 1)) (π' := ρ) (by simp [Kernel.ω_ω]) |>.symm.trans
-    (congrArg _ (heckeSplit_comm_of_atPlace_mem z _ h (mem_Kf_iff.1 c l))))]
+    (map_splitDoubleCosetOperator z · ((D.liftKernel ϑ j).ω (a, 1)) (π' := ρ) (by
+                                                                    simp [Kernel.ω_ω]) |>.symm.trans
+    (congrArg _ (splitDoubleCosetOperator_comm_of_atPlace_mem z _ h (mem_Kf_iff.1 c l))))]
   refine .trans ?_ ((k x r _ (levelSpace_anti (hΛ.maxCompactAt_le_columnLevel l.2)
     (s • (L.map hΛ.markOperator).prod y).2)).trans ?_) <;>
     simp [← f x r, smul_smul, s, NeZero.ne, mul_div_cancel₀, IsMarked.markOperator]
-  congr!; exact map_heckeSplit _ _ ((D.liftKernel ϑ j).lift.flip _) (by simp [ρ,
+  congr!; exact map_splitDoubleCosetOperator _ _ ((D.liftKernel ϑ j).lift.flip _) (by
+                                                                        simp [ρ,
     ← lift_equivariant _ 1])
-  simp [heckeSplit, heckeGL, heckeFun_sum, smul_sum]; refine sum_mem fun i c ↦ sum_mem fun k h ↦ ?_
+  simp [splitDoubleCosetOperator, doubleCosetOperatorGL, convolutionAction_sum, smul_sum]; refine sum_mem fun i c ↦ sum_mem fun k h ↦ ?_
   simp at h; simp [h, Kernel.ω_ω, ρ, ← map_mul,
     ← @id (atSplits hΛ.1 _ = _) (MonoidHom.noncommPiCoprod_mulSingle ..)]
   refine smul_mem_raises _ (ih x r _ hj ?_) ?_

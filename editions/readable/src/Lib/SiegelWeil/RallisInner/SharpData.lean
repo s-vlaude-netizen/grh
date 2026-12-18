@@ -38,8 +38,8 @@ noncomputable section
 section
 
 open ComplexConjugate ContinuousLinearMap Filter Fintype Gf Kronecker Lagrangian stdLattice MatMul
-  Matrix MeasureTheory Space Valued WeilData Splitting Std Weil NumberField CompactlySupported
-variable {E n m : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] {s t}
+  Matrix MeasureTheory Space Valued OscillatorData Splitting Std Oscillator NumberField CompactlySupported
+variable {E n m : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype m] {s t}
   {S : Space E n s} {T : Space E m t} (b : AutChar E)
 
 /-- The coefficient ρ(g) = b(det g)⁻¹·conj(Δ_f(g⁻¹))^{−M} of a finite point g; for M = rk T it
@@ -72,9 +72,9 @@ R = `formRep` (right translation) and ρ
 def cosetTerm M b A {e} (y' y : S.Form e) (γ : Gf E n ⧸ localLevel n A) := vacuumCoeff M b
     (cosetRep γ).1 * inner ℂ y' (S.formRep _ (cosetRep γ) y)
 
-/-- The matrix coefficient g ↦ ⟨f′, ω(g, 1)f⟩ on the adelic unitary group of S, for ω = `pairWeil`
+/-- The matrix coefficient g ↦ ⟨f′, ω(g, 1)f⟩ on the adelic unitary group of S, for ω = `pairOscillator`
 with characters 1 and b; by default f′ = f. -/
-abbrev weilMatrixCoeff f (f' := f) g := dataInner _ f' (pairWeil S T 1 b (g, 1) f)
+abbrev oscillatorMatrixCoeff f (f' := f) g := dataInner _ f' (pairOscillator S T 1 b (g, 1) f)
 
 /-- F is clean: S is definite, or F is named by a Schwartz–Bruhat function Ψ on places A
 disjoint from Ā, supported on matrices that are injective at one place w. -/
@@ -88,13 +88,13 @@ structure IsSharp S₀ (F : 𝒮 (S.hom T)) J c where
   mem_finitePart : F ∈ finitePart _
   vacuum_off A v : Disjoint S₀ A → projOn _ A (integrated _ v F) = integrated _ v F
   coeffIntegrand_eq : ∀ g ∈ localLevel n S₀ᶜ,
-    weilMatrixCoeff b F F g = if g ∈ J ⊓ Kf E n then dataInner _ F F else 0
+    oscillatorMatrixCoeff b F F g = if g ∈ J ⊓ Kf E n then dataInner _ F F else 0
   mass_eq : dataInner _ F F / stdLevelIndex J = c
   clean v : IsClean (integrated _ v F)
 
 lemma zeroTerm_graphSplitting δ f f' : (graphSplitting S δ).lagrangian.zeroTerm T
-  (doubleDatum f' f) = weilMatrixCoeff b f f' (S.ratEmbed δ⁻¹) := by
-  rw [weilMatrixCoeff, dataInner_eq_quotMean, ← quotMean_comp (_root_.ratVectors E (m × n))
+  (doubleDatum f' f) = oscillatorMatrixCoeff b f f' (S.ratEmbed δ⁻¹) := by
+  rw [oscillatorMatrixCoeff, dataInner_eq_quotMean, ← quotMean_comp (_root_.ratVectors E (m × n))
     ((S.hom T).x⁻¹.1 * (T.J⁻¹ ⊗ₖ S.Jᵀ).map toAdele).toLin'
     (by apply (isThetaFunctional_rawTheta _).1.isContPeriodic (isThetaFunctional_rawTheta _).1)
     (by simp_all [map_mulVec_mem_ratVectors, mem_ratVectors_iff])
@@ -103,7 +103,7 @@ lemma zeroTerm_graphSplitting δ f f' : (graphSplitting S δ).lagrangian.zeroTer
     zeroTerm_lagrangian_eq_theta, θ_apply, Splitting.zeroTerm_apply]; congr!
   dsimp [kAdelic, homSource, -θ_apply]
   rw [← θ_ϱ, rho_boxProd, theta_boxProd_source, _root_.smul_apply, map_smul, ← Std.map_ϱ,
-    (exists_theta_negSource ..).choose_spec.2, pairWeil_of_mem_Gamma]
+    (exists_theta_negSource ..).choose_spec.2, pairOscillator_of_mem_Gamma]
   simp_rw [hom_point_inv_mul_kronecker, kronecker_mulVec_eq_matToVec, mat_ratEmbed]
   any_goals simp [Γ, sum, Space.neg, ← U.form_mul_inv_eq]
   congr; apply inv_smul_smul (normNegOneIdele E)
@@ -113,7 +113,7 @@ attribute [-simp] conjTranspose_map_toAdele
 /-- Let f be clean (`IsClean`). If the zero term along a Lagrangian L of S ⊕ S⁻ is nonzero on
 ω(g, 1)f ⊠ conj f′, then L is a graph {(u, −δu)} for a rational isometry δ of S. -/
 lemma exists_graph_eq_of_zeroTerm_ne_zero {a b f g f'} (hf : IsClean f) L (h :
-  Lagrangian.zeroTerm T L (doubleDatum f' (pairWeil S T a b (g, 1) f)) ≠ 0) :
+  Lagrangian.zeroTerm T L (doubleDatum f' (pairOscillator S T a b (g, 1) f)) ≠ 0) :
   ∃ δ, (graphSplitting S δ⁻¹).lagrangian = L := by
   obtain ⟨⟨_, D⟩, rfl⟩ := L.completeSplitting
   have e := D.k.fromRows_toRows.symm; generalize toRows₁ _ = K, toRows₂ _ = K' at e
@@ -124,9 +124,9 @@ lemma exists_graph_eq_of_zeroTerm_ne_zero {a b f g f'} (hf : IsClean f) L (h :
     obtain hs | ⟨A, Ψ, w, f, hA, _, hy, rfl⟩ := hf
     exacts [ext_col fun j ↦ eq_zero_of_isotropic_of_definite hs _ (by
       simpa [i, ← cᴴ.mul_assoc, ← conjTranspose_mul] using! congr((cᴴ * $k * c) j j)), by_contra
-      fun o ↦ let F := doubleDatum f' ∘L pairWeil S T a b (g, 1); h <| name_eq_zero_of_invariant hA
+      fun o ↦ let F := doubleDatum f' ∘L pairOscillator S T a b (g, 1); h <| name_eq_zero_of_invariant hA
         _ (S.coordMatrix g _) (ℓ := zeroTerm T _ ∘L F) (fun z f ↦ by
-        simpa [F, homSource_kAdelic, pairWeil, ω_ϱ,
+        simpa [F, homSource_kAdelic, pairOscillator, ω_ϱ,
           zeroTerm_lagrangian_eq_theta, show (c.map toAdele)ᴴ * D.lCoord = (fromCols
           ((S.coordMatrix 1 (K * c))ᴴ * stdForm E s) 0) by simp [lCoord, kAdelic, ← map_inv, *,
           sum, ← stdForm_sum, ← (c.map _)ᴴ.mul_assoc, ← conjTranspose_mul, ← Matrix.map_mul],
@@ -149,28 +149,29 @@ on U(S)(𝔸), and ⟨θ_{f′}y′, θ_f y⟩ is vol[U(T)] times its integral.
 Known result: Rallis inner product formula by doubling. -/
 lemma inner_product_formula (h : 2 * card n < card m) a b {f} (hf : IsClean f) {y y'} (hy :
   y ∈ S.rapidFunctions) (hy' : y' ∈ S.rapidFunctions) (f' :=
-  f) : let k g := weilMatrixCoeff b f f' g * S.petersson y' (rightRegular ℂ _ ℂ g y); Integrable k ∧
+  f) : let k g := oscillatorMatrixCoeff b f f' g * S.petersson y' (rightRegular ℂ _ ℂ g y); Integrable k ∧
     T.petersson (lift (pairThetaKer S T a b) f' y') (lift (pairThetaKer S T a b) f y) =
     T.quotMeasure.real .univ * ∫ g, k g := by
   choose _ η hη hB using ((pairThetaKer S T 1 b).swap.exists_rat_norm_le_height 1).exists
   let u (y : _ → ℂ) g := y g • (pairThetaKer S T 1 b).swap.ω (1, η g * g)
   let d g g' := doubleDatum (u y' g' f') (u y g f)
-  have q g g' h : θ _ (splitWeil _ T (1, h) (d g g')) =
-    conj (θ _ (pairWeil S T a b (g', h) f') * y' g') * (θ _ (pairWeil S T a b (g, h) f) * y g) := by
-    dsimp [d, u, -θ_apply]; rw [show ∀ c, splitWeil _ T _ =
-      pairWeil _ T (a * (a⁻¹ * upsilonU1 ^ card n)) c (.sum (1, G.neg 1), h) by simp [pairWeil,
-      ← two_mul], pairWeil_boxProd_source, theta_boxProd_source, mul_comm, _root_.smul_apply,
-      map_smul, pairWeil_negSource a b, (exists_theta_negSource ..).choose_spec.2,
+  have q g g' h : θ _ (splitOscillator _ T (1, h) (d g g')) =
+    conj (θ _ (pairOscillator S T a b (g', h) f') * y' g') * (θ _ (pairOscillator S T a b (g, h) f) * y g) := by
+    dsimp [d, u, -θ_apply]; rw [show ∀ c, splitOscillator _ T _ =
+      pairOscillator _ T (a * (a⁻¹ * upsilonU1 ^ card n)) c (.sum (1, G.neg 1), h) by
+                                                                                simp [pairOscillator,
+      ← two_mul], pairOscillator_boxProd_source, theta_boxProd_source, mul_comm, _root_.smul_apply,
+      map_smul, pairOscillator_negSource a b, (exists_theta_negSource ..).choose_spec.2,
       ← (pairThetaKer ..).theta_rat_mul _ (hη g') g', ← (pairThetaKer ..).theta_rat_mul _ (hη g) g]
-    simp [pairWeil, ← map_mul]; ring_nf
+    simp [pairOscillator, ← map_mul]; ring_nf
   obtain ⟨⟨V, W⟩, ⟨N, i, o, H⟩, _, _⟩ := siegel_weil T (graphSplitting S 1) h,
     theta_normalisedTorus_le T (graphSplitting S 1) h, hy.1.1, hy'.1.1
-  let Φ := fun (x, g) ↦ weilMatrixCoeff b f f' g * (conj (y' x) * y (x * g))
+  let Φ := fun (x, g) ↦ oscillatorMatrixCoeff b f f' g * (conj (y' x) * y (x * g))
   let ε g g' := Equiv.trans (β := S.Γ) (.ofInjective _ S.ratEmbed_injective) (.trans
     (.mulLeft ⟨_, hη g'⟩⁻¹) (.mulRight ⟨_, hη g⟩))
   have e g g' δ : (graphSplitting S δ⁻¹).lagrangian.zeroTerm T (d g g') =
     Φ (g', g'⁻¹ * (ε g g' δ * g)) := by
-    rw [zeroTerm_graphSplitting b, weilMatrixCoeff, ← dataInner_pairWeil _ _ 1 b ((η g' * g')⁻¹, 1)]
+    rw [zeroTerm_graphSplitting b, oscillatorMatrixCoeff, ← dataInner_pairOscillator _ _ 1 b ((η g' * g')⁻¹, 1)]
     simp [Φ, u, hy.1.2]; erw [Equiv.trans_apply]; simp; ring!
   have k {y} (r : S.IsRapid y) g := show ‖u y g‖ₑ ≤ .ofReal _ by
     grw [← ofReal_norm, norm_smul, hB, mul_left_comm, (r _).choose_spec]
@@ -194,7 +195,7 @@ lemma inner_product_formula (h : 2 * card n < card m) a b {f} (hf : IsClean f) {
     simpa [d, u, -doubleDatum] using fun _ _ ↦ exists_graph_eq_of_zeroTerm_ne_zero hf L,
     funext (e _ _)]; rfl
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma isOpen_localLevel A : IsOpen {g : G E s | g.2 ∈ localLevel n A} :=
     (Subgroup.isOpen_mono (by simp_all [LE.le]) isOpen_Kf).preimage_of_continuous
 
@@ -206,23 +207,23 @@ def partialIntegral A (Φ : G E s → ℂ) := ∫ g in {g | g.2 ∈ localLevel n
 K_B, the t_γ ∈ G_A representing G_f/K_A. Then ∑ ρ(t_γ)∫_D Φ_{c(t_γ ·)} sums to ∫_B Φ_c, with
 ρ = `vacuumCoeff`, ∫_B = `partialIntegral` B. -/
 lemma hasSum_partialIntegral_coset B {D A ι b f c} (t : ι → supportedOn n A) (hf :
-  projOn (S.hom T) A f = f) (hΦ : Integrable (weilMatrixCoeff b f * c)) (o : supportedOn n A ≤
+  projOn (S.hom T) A f = f) (hΦ : Integrable (oscillatorMatrixCoeff b f * c)) (o : supportedOn n A ≤
   localLevel n B) (e : localLevel n D = localLevel n A ⊓ localLevel n B) (ht : ∀ g, ∃! γ, (t
   γ).1⁻¹ * g ∈ localLevel n A) : HasSum (fun γ ↦ vacuumCoeff (card m) b (t γ).1 * partialIntegral D
-  (weilMatrixCoeff b f * (c <| (t γ).1 * ·))) (partialIntegral B (weilMatrixCoeff b f * c)) := by
+  (oscillatorMatrixCoeff b f * (c <| (t γ).1 * ·))) (partialIntegral B (oscillatorMatrixCoeff b f * c)) := by
   unfold partialIntegral; have M := isOpen_localLevel (s := s) D; have O γ :=
     isOpenMap_mul_left ↑(t γ).1 _ M
   have := Pairwise.countable_of_isOpen_disjoint ?d O fun _ ↦ ⟨_, 1, by simp, rfl⟩
   convert! hasSum_integral_iUnion (O · |>.measurableSet) ?d hΦ.restrict
   rw [(measurePreserving_mul_left ..).setIntegral_image_emb (measurableEmbedding_mulLeft _),
     ← integral_const_mul, ← setIntegral_congr_fun M.measurableSet fun g k ↦ ?_]
-  erw [Pi.mul_apply, weilMatrixCoeff, ← Prod.mk_one_mul_mk_one, map_mul, pairWeil_apply, map_smul,
-    ← congr(dataInner _ $hf), dataInner_projOn, G.onHom_fin, projOn_ω _ _ (projOn_pairWeil hf
+  erw [Pi.mul_apply, oscillatorMatrixCoeff, ← Prod.mk_one_mul_mk_one, map_mul, pairOscillator_apply, map_smul,
+    ← congr(dataInner _ $hf), dataInner_projOn, G.onHom_fin, projOn_ω _ _ (projOn_pairOscillator hf
     _)] <;> simp [finMultiplier_onHom_left, vacuumCoeff, field]; congrm _ * b.1 ?_ / _; ext <;> simp
   all_goals simp [Set.ext_iff, Pairwise, e, mul_mem_cancel_left, o (t _).2, -localLevel,
     (ht _).exists] <;> grind [(ht _).unique]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- For Φ integrable, the integral of Φ over the points integral at the places of R outside B
 tends, as the finite set R exhausts the places, to its integral over the points integral at
 all places outside B. -/
@@ -236,7 +237,7 @@ n of whose rows form the identity matrix. -/
 lemma exists_integral_isotropic_frame (h : 2 * card n ≤ card m) : ∃ x : Matrix m n _,
   (∀ i j, x i j ∈ Ô E) ∧ xᴴ * x = 0 ∧ ∃ u : n ↪ m, ∀ i, x (u i) = Pi.single i 1 := by
   have ⟨ι⟩ := @Function.Embedding.nonempty_of_card_le (n ⊕ n) m _ _ (by simp; lia)
-  use inclMatrix _ (ι ∘ .inl) + (inclMatrix _ (ι ∘ .inr)).map (Weil.normNegOne.1.1 * ·), ?_, ?_,
+  use inclMatrix _ (ι ∘ .inl) + (inclMatrix _ (ι ∘ .inr)).map (Oscillator.normNegOne.1.1 * ·), ?_, ?_,
     .trans .inl ι <;> simp [inclMatrix, entrywise, apply_ite star, ite_add_ite, funext_iff, eq_comm]
 
 /-- Let rk T > 2 rk S, and let f be a vacuum above the finite set A (fixed by
@@ -244,7 +245,7 @@ lemma exists_integral_isotropic_frame (h : 2 * card n ≤ card m) : ∃ x : Matr
 0 for other g. -/
 lemma exists_dual_datum (h : 2 * card n < card m) {f A} (hf : projOn (S.hom T) A f = f) (hA :
   A.Finite) : ∃ f', ∀ g,
-  weilMatrixCoeff b f f' g = if g.2 ∈ localLevel n A then weilMatrixCoeff b f f g else 0 := by
+  oscillatorMatrixCoeff b f f' g = if g.2 ∈ localLevel n A then oscillatorMatrixCoeff b f f g else 0 := by
   obtain ⟨⟨x, _, _, u, _⟩, N, _, hN⟩ := exists_integral_isotropic_frame (E := E) h.le,
     @exists_forall_mul_mem_Ô E _ _ _ hA.cj (singleAdele ·.1 (uniformizer _).1⁻¹ * (j⁻¹ : E))
   let z := idem A.conjClosure * (j / N : E)
@@ -255,10 +256,10 @@ lemma exists_dual_datum (h : 2 * card n < card m) {f A} (hf : projOn (S.hom T) A
   use finHeisOp _ (idem A.conjClosure • ∑ k, Pi.single (u k,
     k) 1) (ω _ κ (finMultiplier κ.2⁻¹ • f)), inv_surjective.forall.2 fun g ↦ ?_; split_ifs with c
   · unfold κ; erw [G.onHom_fin]
-    rw [weilMatrixCoeff, ← projOn_pairWeil hf _, ← finHeisOp_projOn, dataInner_finHeisOp,
+    rw [oscillatorMatrixCoeff, ← projOn_pairOscillator hf _, ← finHeisOp_projOn, dataInner_finHeisOp,
       ← dataInner_projOn, projOn_ω] <;>
       simp +contextual [atPlace, *, z, finMultiplier_ne_zero, Units.ext_iff, ← ext_iff, apply_ite]
-  simp [weilMatrixCoeff, pairWeil, finMultiplier_ne_zero]; contrapose c
+  simp [oscillatorMatrixCoeff, pairOscillator, finMultiplier_ne_zero]; contrapose c
   have K w (_ : w ∈ A.conjClosure) i k : v (g.2.1 i k w) ≤ 1 := (@Finite.exists_max _ _ _ ⟨k⟩ _
     (v <| g.2.1 i · w)).elim fun l hp ↦ (hp k).trans (_root_.not_lt.1 fun o ↦
     have Z : 1 < v (z w) := by simpa [z, ← map_natCast (algebraMap E (𝔸f E)), -map_natCast, field,
@@ -281,7 +282,7 @@ attribute [local simp] G.mat_scalarFin Modulus.disjoint_places_star dataInner_na
   matToVec
 
 variable {E n m : Type} [Field E] [CMType E] [Fintype n] [Fintype m]
-  {s t : _} [WeilData E] (𝔪 : Modulus E) (S : Space E n s) (T : Space E m t)
+  {s t : _} [OscillatorData E] (𝔪 : Modulus E) (S : Space E n s) (T : Space E m t)
 
 /-- The scalar matrix ū / u in the finite adelic unitary group of rank n, where u is α times the
 chosen idele generating 𝔪. -/
@@ -300,7 +301,7 @@ lemma Modulus.exists_modKernel_flip (c : (Ô E)ˣ) (hc : star c.1.1 * c = -1) V
   (flipPoly t s P) h (g * (1, 𝔪.flipScalar m)) := by
   have H w := congr(_ • name _ _ $((𝔪.liftFn_single w).trans (by
     ext; simp [boxIndicator, mem_integralBox, mem_Ô, vecToMat, scalarFin, idem_apply]
-    congr! 6; grind [generator_spec, disjoint_places_star])) _).trans (pairWeil_name_on (a :=
+    congr! 6; grind [generator_spec, disjoint_places_star])) _).trans (pairOscillator_name_on (a :=
     a) (b := b) 𝔪.disjoint_places_star (Ψ := (boxIndicator _ 𝔪.places <| · + -𝔪.generator⁻¹.1 •
     (↑) ∘ w)) (g := scalarFin _ (divStar (star 𝔪.generator))) (by simp_all [Gf.atPlace, scalarFin,
     generator_spec, map_mul, Units.ext_iff, map_zero]) (one_mem _) (V.hom S).vacElem).symm
@@ -313,7 +314,7 @@ lemma Modulus.exists_modKernel_flip (c : (Ô E)ˣ) (hc : star c.1.1 * c = -1) V
   erw [← (𝔪.reduction_surjective.comp_left.comp_left v).choose_spec, modKernelBilin_apply,
     modKernel, modDatum, Pi.single_comp_equiv (.curry ..), smul_eq_mul, ← map_smul, ← map_smul,
     ← map_smul, H, ← isSchwartzBruhat_boxIndicator.schrodingerAct_idem,
-    name_schrodingerAct_boxIndicator, ← pairWeil_integrated_fin, ← pairTheta, ← pairTheta_mul, ← hF,
+    name_schrodingerAct_boxIndicator, ← pairOscillator_integrated_fin, ← pairTheta, ← pairTheta_mul, ← hF,
     projOn_vacElem, map_integrated, ← (apply_finVec (flipCoords ..) _).trans (congrArg _ ?_), map_ϱ,
     map_vacElem, ← projOn_vacElem, ← 𝔪.name_char_eq_translate_projOn _
     (-star c.1 • matToVec _ ∘ .swap), realMap_flipCoords_polyVector]; congr with x
@@ -349,7 +350,7 @@ lemma exists_modKernel_flip_line u 𝔪 b a' k : ∃ ψ, ∃ c : ℂˣ, ‖c.1�
   mul_comm 1⁻¹, modKernel_twist]; simp [field]⟩⟩ <;> fin_cases u <;>
   simp [signedSpace, ← Matrix.ext_iff, normNegOneIdele, normNegOne_inv, mul_comm normNegOne.1.1]
 
-variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n]
+variable {E n n' : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n]
   [Fintype n'] (l : InfinitePlace E → _) (s : n → _) {s'}
 
 /-- The pair formed by the kernels `typeKernel` of the parameter l (at false) and of −l (at
@@ -374,10 +375,10 @@ variable {S T P Ψ} {I : Type*} (a : I → ∀ n [Fintype n], AutChar E) (k : Bo
 
 /-- Let k, k' be integral finite points of the two unitary groups and x = k'⁻¹yk modulo 𝔪. Then
 (k, k') sends the datum v ⊗ 1_x ⊗ vac to a(det k') b(det k)⁻¹ times the datum v ⊗ 1_y ⊗ vac. -/
-lemma pairWeil_modDatum_single {a b x y v} k k' (h : x =
+lemma pairOscillator_modDatum_single {a b x y v} k k' (h : x =
   (𝔪.reductionK₀ k')⁻¹.1 * y * (𝔪.reductionK₀ k).1 := by simp; rfl) :
-  let g := ((1, k.1), 1, k'.1); pairWeil S T a b g (modDatum S T 𝔪 (Pi.single x 1) v) =
-  pairChar a b g • modDatum S T 𝔪 (Pi.single y 1) v := by simp [pairWeil_modDatum_Kf, h, funext
+  let g := ((1, k.1), 1, k'.1); pairOscillator S T a b g (modDatum S T 𝔪 (Pi.single x 1) v) =
+  pairChar a b g • modDatum S T 𝔪 (Pi.single y 1) v := by simp [pairOscillator_modDatum_Kf, h, funext
   (Pi.single_apply _ _), Matrix.mul_left_inj_of_invertible, Matrix.mul_right_inj_of_invertible]
 
 /-- The two functions k(false), k(true) on G_∞ are complex conjugates of each other, and each
@@ -385,12 +386,12 @@ satisfies `IsCuspKernel` of order 0. -/
 def IsConjKernelPair := ∀ d, IsCuspKernel 0 (k d) ∧ k (!d) = star (k d)
 
 /-- k, k′ are conjugate cuspidal pairs; a(i, n), a(i, n′) have weights γ, γ′ free of i and equal
-tame parts; (k d, k′ d, v_Φ) is a `IsEdge` for `realPairWeil`. -/
+tame parts; (k d, k′ d, v_Φ) is a `IsEdge` for `realPairOscillator`. -/
 def IsEdgeFamily d Φ := IsConjKernelPair k ∧ IsConjKernelPair k' ∧ ∃ γ γ', ∃ ψ : I → _,
   (∀ i, (a i n).HasWeight γ (ψ i)) ∧
-  (∀ i, (a i n').HasWeight γ' (ψ i)) ∧ IsEdge (realPairWeil γ γ') (k d) (k' d) (polyVector _ Φ)
+  (∀ i, (a i n').HasWeight γ' (ψ i)) ∧ IsEdge (realPairOscillator γ γ') (k d) (k' d) (polyVector _ Φ)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma isConjKernelPair_kernelPair {d} [Nonempty n] (h : ∀ w,
   (toHCParam s (negIf d l w)).HasLargeGap 0) : IsConjKernelPair (kernelPair l s) := by
   have := (h · |>.neg)
@@ -406,7 +407,7 @@ lemma isEdgeFamily_of_paramsCorrespond [Nonempty n] [Nonempty n'] {γ : ∀ n [F
 
 variable {a k k' d} (h : IsEdgeFamily a k k' d P) {i}
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma IsConjKernelPair.form_mem_rapidFunctions (h : IsConjKernelPair k) (y : S.Form (k d)) :
   ↑y ∈ S.rapidFunctions := y.2.mem_rapidFunctions (h _).1
 
@@ -425,7 +426,7 @@ lemma IsEdgeFamily.exists_lift_eq_realConv Q : ∃ α : C_c(_, ℂ), ∀ i S T �
   realConv α (modLift S T (a i) P x (k d) (k' d) y) := have ⟨_, _, _, _, _, v⟩ := h.2.2
   (v.lift_isForm_and_eq_realConv _ ⟨Q,
     rfl⟩).imp (by introv m; simpa [h.isArrow_modDatum.1.coe_formLift] using!
-    (m _ (pairWeil_integrated _ _ _ _) y.2).2)
+    (m _ (pairOscillator_integrated _ _ _ _) y.2).2)
 
 /-- Along an edge with polynomial P, each polynomial Q has a constant κ, free of spaces and
 finite data, such that the Petersson product on T of z with the conjugate of the Q-lift of ȳ
@@ -443,7 +444,7 @@ end
 attribute [local simp↓] Modulus.disjoint_places_star Modulus.localInner_liftFn Space.dataInner_name
 
 variable {E n m : Type} [Field E] [CMType E] {𝔪 : Modulus E} [Fintype n] [Fintype m] {s t}
-  [WeilData E] {S : Space E n s} (T : Space E m t) {w : FinPlace E}
+  [OscillatorData E] {S : Space E n s} (T : Space E m t) {w : FinPlace E}
 
 /-- Suppose the signs of S agree or 𝔪 ≠ (1), b has trivial tame part off 𝔪, and F ≠ 0 on
 matrices mod 𝔪 has Ly = 1 on its support, L fixed. Then F ⊗ vac is sharp for principal level
@@ -459,10 +460,10 @@ lemma isSharp_modDatum b (hn : (∀ i j, s i = s j) ∨ Nonempty 𝔪.places) (L
     ?_, by simp [Modulus.stdLevelIndex_levelOfSubgroup]; rfl, fun _ ↦ hn.imp_right fun ⟨w⟩ ↦ ⟨_, _,
     _, _, by simp, inferInstance, fun _ ↦ (q w.2 ·|>.2.imp (by tauto)), integrated_name ..⟩⟩
   by_cases k :
-    g ∈ Kf E n; erw [weilMatrixCoeff, ← modDatum_vacVector, pairWeil_modDatum_Kf _ _ _ _ _ ⟨g, k⟩ 1]
+    g ∈ Kf E n; erw [oscillatorMatrixCoeff, ← modDatum_vacVector, pairOscillator_modDatum_Kf _ _ _ _ _ ⟨g, k⟩ 1]
   split <;> simp_all [hb.apply_det_eq_charOfTamePart hψ ⟨g, k⟩]
   exact .inr (Finset.sum_eq_zero (by simp; grind [=_ Matrix.mul_assoc, Units.val_eq_one]))
-  rw [weilMatrixCoeff, pairWeil_apply, (omega_name ..).2, map_smul, dataInner_name,
+  rw [oscillatorMatrixCoeff, pairOscillator_apply, (omega_name ..).2, map_smul, dataInner_name,
     localInner, MeasureTheory.setIntegral_eq_zero_of_forall_eq_zero] <;> simp_intro .. [k]
   by_contra! c
   have o w h : IsPrimitiveMatrix _ (g.atPlace w).1 :=
@@ -473,7 +474,7 @@ lemma isSharp_modDatum b (hn : (∀ i j, s i = s j) ∨ Nonempty 𝔪.places) (L
 each sign on a split pair. -/
 def realZetaCoeff (w : FinPlace E) : ℂ := ite (WellOrderingRel w (star w)) (-1) 1
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma realZetaCoeff_factor_mul (hw : w.IsSplit) x :
   (1 - realZetaCoeff (star w) * x) * (1 - realZetaCoeff w * x) = 1 - x ^ 2 := by
   grind [realZetaCoeff, star_star, trichotomous_of WellOrderingRel, @asymm _ WellOrderingRel]
@@ -484,7 +485,7 @@ w̄, of U(1)(𝔸_f) modulo elements integral at w, `vacuumCoeff`(2k, νυ^k) su
 `AutChar.baseChange` ν. -/
 lemma exists_hasSum_vacuumCoeff_at_place {ν l ψ k} (hν : ν.HasWeight l ψ) (hψ : ψ w = 1) (hψ' :
   ψ (star w) = 1) (hk : 1 < k) : ∃ (ι : Type) (t : ι → Gf.supportedOn _ {w}), (∀ g, ∃! γ,
-  (t γ).1⁻¹ * g ∈ localLevel Unit {w}) ∧ HasSum (vacuumCoeff (2 * k) (ν * WeilData.upsilonU1 ^ k) <|
+  (t γ).1⁻¹ * g ∈ localLevel Unit {w}) ∧ HasSum (vacuumCoeff (2 * k) (ν * OscillatorData.upsilonU1 ^ k) <|
   t ·|>.1) (∏ u ∈ {w, star w}, (1 - realZetaCoeff u / u.q ^ k) / (1 - (ν.baseChange.atUnif u)⁻¹ /
   u.q ^ k)) := have m g : g ∈ Kw Unit w ↔ (Valued.v g.1.det).log =
     0 := mem_intGL_iff_det.trans (by simp [← @WithZero.exp_eq_one ℤ, -Matrix.det_unique]; aesop)

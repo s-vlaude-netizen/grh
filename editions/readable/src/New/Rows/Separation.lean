@@ -22,7 +22,7 @@ ratio. Level and holomorphic weight of the twist-free theta form. -/
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 
-open NumberField Multiset Data Int Fintype Real WeilData Data.Pair Additive Function Matrix Sum
+open NumberField Multiset Data Int Fintype Real OscillatorData Data.Pair Additive Function Matrix Sum
 variable {P} {D : Data P}
 
 @[simp] lemma cmSign_star σ : @cmSign D.E _ _ (star σ) = -cmSign σ := by
@@ -57,7 +57,7 @@ def Data.linePair {P : Parameters} {D : Data P} (j : D.LiftIndex) : Option ℤˣ
     w_le_two_mul_b]
 /-- The product, over the three pairs (ν, z) of `Data.linePair`, of `lValueProd`((νϑ^{±1})⁻¹, z)
 off the chosen places and Q; the exponent is −1 only for the sign −1. -/
-def Data.heckeValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏ i,
+def Data.twistedLValueProd {P} {D : Data P} (j : D.LiftIndex) (ϑ : D.Twist) := ∏ i,
     (lValueProd ({w | D.IsChosen w} ∪ ϑ.Q) ((linePair j i).ν * ϑ.toAutChar ^ (i.getD 1).1)⁻¹
   (linePair j i).z : ℂ)
 
@@ -95,13 +95,13 @@ end Data
 attribute [local simp] Data.regroupEquiv Data.negIndex Data.detRows
 
 /-- For 1 ≤ j ≤ m there are C (not shown non-zero here) and numbers c_ϑ with |c_ϑ|² = C /
-`Data.heckeValueProd`(ϑ) such that
+`Data.twistedLValueProd`(ϑ) such that
 c_ϑ times `cosetKernelSum`, for w and the vectors `Data.lineMultiplier` of the choice i, equals F♮_i
 (`Data.fNatural`) whenever the matrix of i is uw for some u.
 
 Twisted theta forms lie on one line. -/
 lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C, ∃ c : D.Twist → ℂ,
-  ∀ ϑ, ‖c ϑ‖ ^ 2 = C / heckeValueProd j ϑ ∧ ∀ (u : Matrix _ a (D.untwistedModulus 2).ResRing) i g
+  ∀ ϑ, ‖c ϑ‖ ^ 2 = C / twistedLValueProd j ϑ ∧ ∀ (u : Matrix _ a (D.untwistedModulus 2).ResRing) i g
   (w : Matrix a _ (D.untwistedModulus 2).ResRing), u * w = i.1 → fNatural j i g = c ϑ *
   cosetKernelSum (D.auxPair ϑ j) (bigChar ϑ j) w (.trans .inl .inl) (lineMultiplier ϑ j i) g := by
   have' hs : _ = blockSigns (.ofBijective (regroupEquiv j ∘ Sum.map (D.basisVec ∘ Fin.val (n :=
@@ -121,7 +121,7 @@ lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C
     repeat ext; simp [entrywise, inclMatrix, posRowIndex] <;> split <;> rfl))), ?_⟩
   simp_rw [@classSum_comm (Gf _ (BigIndex j)), ← mul_classSum]
   refine congrArg _ (.trans ?_ congr(stdClassSum _ fun _ ↦ _ * $(stdClassSum_rowStabilizer_eq hν (by
-    rw [hs]; simpa [-regroupEquiv] using! realPairWeil_stackedDetProd _ _
+    rw [hs]; simpa [-regroupEquiv] using! realPairOscillator_stackedDetProd _ _
       (funext (by simp [← card_detIndex_add_bigCharExp j])) (detRows j i.2) 1) (forgetTwist _) w
     (.trans .inl .inl) (F := fun y ↦ ∑ k : GL _ _, traceChar i.1 (y.map (forgetTwist _) * k.1))
     fun A a ↦ by simp [traceChar, Matrix.mul_assoc, trace_mul_comm (A.1.map _), ← H, a.2])))
@@ -142,7 +142,7 @@ lemma Data.cosetKernelSum_eq_fNatural {P} {D : Data P} {a} [Fintype a] j : ∃ C
   simpa [Prod.map_comp_map, ← comp_assoc, -regroupEquiv] using!
     stdClassSum_carrierXi_eq_lineMultiplier j _ inl (inr ∘ inr)
   apply G.ext_mat; simp [entrywise, Prod.ext_iff, funext_iff, U.sum]; iterate 3 aesop
-  simp [← Complex.ofReal_pow, mul_pow, div_pow, heckeValueProd, places_modulus_eq_union, *,
+  simp [← Complex.ofReal_pow, mul_pow, div_pow, twistedLValueProd, places_modulus_eq_union, *,
     linePair, eSign, ← division_def,
     div_right_comm _ (_ * _), div_mul_div_comm]; with_reducible congr
   any_goals clear * -; apply_fun ofMul; simp [bigChar, liftChar, twistedChi, carrierChar, μ₀];
@@ -172,7 +172,7 @@ lemma mul_fNatural_mem_rapidOfLevel_and_hol i : F * fNatural j i ∈ rapidOfLeve
     (goodForms_mem_rapidOfLevel F) _ _ _ ((auxPair ..).tame_eq_one · <|
       places_levelModulus.ge.mt ·), (.sum _ fun _ ↦ isAdelicHol_pairTheta
     (mem_holomorphicData_of_highestVector (e' := 0) (_ ∘ₗ _) (by simp [Injective, Fin.val_inj]) (by
-      intros; erw [realPairWeil_fockLetters, star_mulVec]; simp [letterPoly, highestWeightRep,
+      intros; erw [realPairOscillator_fockLetters, star_mulVec]; simp [letterPoly, highestWeightRep,
         ← mulVec_transpose, comp_def, conjTranspose_transpose])
       (letterPoly_highestVector_holomorphic isPosFirstOrder_orderW (paramW_lt_of_orderW_lt 1)
       (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsPlus_eq_zero).2) ·)⟩
@@ -203,7 +203,7 @@ lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftI
     erw [← e', (exists_theta_to_principalForms ..).choose_spec j.2]
     simpa [θ, conjKernel, classSum, Rat.smul_def] using! (.sum _ fun _ ↦
       isAdelicHol_pairTheta (mem_holomorphicData_of_highestVector (_ ∘ₗ _) (J · |>.gap.1)
-      (realPairWeil_harmonicPoly _) (congr(polyVector _
+      (realPairOscillator_harmonicPoly _) (congr(polyVector _
       $k).substr (prod_mem_holomorphicData o paramW_lt_of_orderW_lt (J · |>.2) rfl).2)) ·)
   choose w6 w3 w2 w5 w4 using conjHolWeight_kernelWeight_bounds j
   choose lG hG using mul_fNatural_mem_rapidOfLevel_and_hol F
@@ -219,7 +219,7 @@ lemma Data.eq_zero_of_integral_fNatural_tableTheta {P} {D : Data P} {j : D.LiftI
     (by simp [N]; omega) .inl (letterPoly_highestVector_holomorphic o (paramW_lt_of_orderW_lt 1)
     (G.paramsCorrespond 1).2.1 (G.ord_eq 1) _ G.colsMinus_eq_zero) (fun _ ↦ fockLetters (D.signsW j)
     (untwistedAuxPair j).ord (-1) ∘ nablaBasis ℂ _ (untwistedAuxPair j).colsMinus)
-    (by intros; erw [realPairWeil_fockLetters]; clear * -; aesop (add safe sum_mem,
+    (by intros; erw [realPairOscillator_fockLetters]; clear * -; aesop (add safe sum_mem,
     simp [toPoly, linearCombination_apply])) z).choose_spec _ (star_star F.1.1.1 ▸
     mul_sum_mem_rapidOfLevel lG :)).trans (sum_eq_zero _ fun c ↦ ?_)⟩)))
   simp [mul_assoc, Finset.sum_mul]

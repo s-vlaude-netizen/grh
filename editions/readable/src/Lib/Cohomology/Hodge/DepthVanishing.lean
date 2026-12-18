@@ -8,7 +8,7 @@ This file: Local cohomology vanishes below the depth; Zariski descent for Hodge 
 open Localization CategoryTheory Fin Function Ideal IsLocalizedModule LinearMap MvPolynomial RingHom
   ConcreteCategory CategoryTheory.Functor IsLocalization.Away RingTheory.Sequence
 
-variable {k ι : Type} [CommRing k] {c : HodgeTest k} {n} [Fintype ι] {f : ι → c.baseAlg} {d}
+variable {k ι : Type} [CommRing k] {c : FreeModulePair k} {n} [Fintype ι] {f : ι → c.baseAlg} {d}
 
 /-- For a pair c = (A,M) and a family (f_i) in A, the subfunctor of h_c of morphisms whose ring
 map sends some f_i to a unit. -/
@@ -32,7 +32,7 @@ sequence l, the cohomology with coefficients ⋀M of h_c relative to the locus w
 is a unit vanishes below the length of l. -/
 lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (.range f)) (hn :
   n < l.length) (h : IsWeaklyRegular c.baseAlg l) :
-  Subsingleton (H (relFreeAb (someUnitLocus f)) hodgeCoeff n) := by
+  Subsingleton (H (relFreeAb (someUnitLocus f)) exteriorCoeff n) := by
   let L {C} [Category C] (φ : C ⥤ _) x s : C ⥤ Comma (𝟭 _) (coyoneda ⟨c⟩) :=
     .mk (⟨x ⟶ ·, _, ↾(s ≫ φ.map ·)⟩) fun a ↦ .mk (↾(· ≫ a)) (φ.map a)
   let ψ := L (𝟭 _) c (𝟙 _); let P := ObjectProperty.ι fun B : CommAlg c.baseAlg ↦
@@ -46,11 +46,11 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (
     (hP.2 _ (relFreeAb.shortExact W).2 (hP.freeAb_iSup
     (.range U) (by simpa [h] using (⟨· * ·, by ext; simp [U]⟩)) (by simp))).1
     ((hP.iff_of_isIso (freeAb.map (Subfunctor.ι ⊤))).1 (by simpa [U] using! h 1))
-  let γ : Comparison hodgeCoeff (piAbFunctor fun _ ↦ moduleCoeff (asModules P ⋙ tensorWith c.baseAlg
-    _)) := ⟨P ⋙ restrictAlg k _ ⋙ HodgeTest.withIndex c.Index, fun B ↦ (AddEquiv.ulift.trans
+  let γ : Comparison exteriorCoeff (piAbFunctor fun _ ↦ moduleCoeff (asModules P ⋙ tensorWith c.baseAlg
+    _)) := ⟨P ⋙ restrictAlg k _ ⋙ FreeModulePair.withIndex c.Index, fun B ↦ (AddEquiv.ulift.trans
     ((Pi.basisFun B.1 c.Index).ExteriorAlgebra.equivFun.toAddEquiv.trans (.piCongrRight fun _ ↦
     .symm (.trans .ulift (TensorProduct.lid ..).toAddEquiv)))).toAddCommGrpIso.hom,
-    fun B D a ↦ by ext; congrm (⟨1 ⊗ₜ $(HodgeTest.repr_withIndex_map a.1 _ ·)⟩)⟩
+    fun B D a ↦ by ext; congrm (⟨1 ⊗ₜ $(FreeModulePair.repr_withIndex_map a.1 _ ·)⟩)⟩
   let ψ' := L γ.φ ⟨.of .., .self⟩ ⟨ofHom ⟨.id _, by tauto⟩, .id⟩
   let η : ψ' ⟶ γ.φ ⋙ ψ := .mk fun B ↦ .mk (ψ' B).3 (𝟙 _)
   refine (by ext; simp [W, Subfunctor.whisker]; rfl : W.whisker ψ = someUnitLocus f) ▸ have :=
@@ -64,17 +64,17 @@ lemma DepthVanishing.subsingleton_of_isWeaklyRegular l (hl : ofList l ≤ span (
       M r) Quot.exists_rep (·.2.rTensor_preserves_injective_linearMap _ h) i) hl hn (.of ..) h)
     ((H.pi_bijective ..).comp (ind (γ.isClosedClass η) (fun g ↦ ((γ.isBijective_congr (pointMap_comp
       _ (whiskerRight η (U g).toFunctor)) (.of_bijective (pointMap_bijective_of_existsUnique
-      ((U g).whisker ψ) _ (HodgeTest.existsUnique_lift_away _ g isLocalization.1)))
+      ((U g).whisker ψ) _ (FreeModulePair.existsUnique_lift_away _ g isLocalization.1)))
       (.of_bijective (bij ⟨.of .., .self⟩ g))).2 (γ.isBijective_of_repr (u :=
       pointMap ⟨𝟙 _⟩) ⟨𝟙 _⟩ (pointMap_id_bijective_of_fullyFaithful (𝟭 _) _) (.comp
-      (AddEquiv.bijective _) (bijective_of_isIso (hodgeCoeff.map (_ ≫ _))))) :)) n)).1.subsingleton
+      (AddEquiv.bijective _) (bijective_of_isIso (exteriorCoeff.map (_ ≫ _))))) :)) n)).1.subsingleton
   rintro B ⟨⟨y⟩⟩; cases show y = structureMap by ext
   exact (Comparison.isBijective_of_repr _ (bij B _) (ULift.map_bijective.2 (congr(Bijective $(show _
     = lTensor .. by ext; simp [TensorProduct.smul_tmul']; rfl)).mp (isBaseChange (.powers (f i)) _
     ((TensorProduct.assoc ..).1 ∘ₗ TensorProduct.map (TensorProduct.mk c.baseAlg _ _ 1)
     (IsScalarTower.toAlgHom _ B.1 (Away (algebraMap _ _ (f i)))).toLinearMap))))).eqv
 
-lemma isCohomEquiv_someUnitLocus (h : span (.range f) = ⊤) : IsCohomEquiv hodgeCoeff
+lemma isCohomEquiv_someUnitLocus (h : span (.range f) = ⊤) : IsCohomEquiv exteriorCoeff
   (freeAb.map (someUnitLocus f).ι) := (relFreeAb.isCohomEquiv_iff_subsingleton _).2 fun n ↦
   DepthVanishing.subsingleton_of_isWeaklyRegular
   (.replicate n.succ 1) (by aesop) (by simp) ⟨by simp⟩
@@ -82,8 +82,8 @@ lemma isCohomEquiv_someUnitLocus (h : span (.range f) = ⊤) : IsCohomEquiv hodg
 /-- For a pair c = (R, M) over k and étale coordinates x_1, …, x_{2d} on R, the cohomology of
 h_c with coefficients ⋀M and supports in the common zeros of the x_i − x_{d+i} vanishes in
 degrees below d. -/
-lemma hodge_vanishing_along_diagonal {x : _ → c.baseAlg} (hx : (polyEval x).Etale) (hn : n < d) :
-  Subsingleton (H (relFreeAb (someUnitLocus (x ∘ castAdd d - x ∘ natAdd d))) hodgeCoeff n) :=
+lemma exteriorCohomology_vanishing_along_diagonal {x : _ → c.baseAlg} (hx : (polyEval x).Etale) (hn : n < d) :
+  Subsingleton (H (relFreeAb (someUnitLocus (x ∘ castAdd d - x ∘ natAdd d))) exteriorCoeff n) :=
   DepthVanishing.subsingleton_of_isWeaklyRegular _ (by simp [ofList, Set.range, algebraMap])
   (by simpa) (@.of_flat _ _ _ _ (_) (Flat.comp (.of_bijective (f := (bind₁ (append (X ∘ castAdd d
   - X ∘ natAdd d) (-X ∘ natAdd d))).1) (Involutive.bijective (by apply ·.induction_on <;> simp_all
@@ -95,8 +95,8 @@ lemma hodge_vanishing_along_diagonal {x : _ → c.baseAlg} (hx : (polyEval x).Et
 
 /-- Open covers are dense for Hodge cohomology: the coefficients (A,M) ↦ ⋀_A M satisfy Zariski
 descent `HasZariskiDescent` for the rings A ⊕ M. -/
-lemma hasZariskiDescent_hodgeCoeff : HasZariskiDescent (@HodgeTest.sqZeroExt k _ ⋙ forget₂ _ _)
-  hodgeCoeff := fun Y U h X y ↦ ((span_eq_top_iff_finite _).1
+lemma hasZariskiDescent_exteriorCoeff : HasZariskiDescent (@FreeModulePair.sqZeroExt k _ ⋙ forget₂ _ _)
+  exteriorCoeff := fun Y U h X y ↦ ((span_eq_top_iff_finite _).1
   (ne_top_iff_exists_maximal.not_right.2 fun ⟨m, l, e⟩ ↦ (h X y m l).elim fun _ a ↦ a.1
   (e (subset_span a.2)))).elim fun s ⟨l, e⟩ ↦ (IsCohomDense.mono (U := someUnitLocus fun i : s ↦
   X.baseProj _) (fun _ g ↦ isCohomEquiv_someUnitLocus (by erw

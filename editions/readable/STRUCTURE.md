@@ -38,7 +38,7 @@ Written by hand from [`../../analysis/cones.md`](../../analysis/cones.md) and [`
 * **Two large exclusive strands below `star_inequality`**, each held by a short statement:
   * **Galois representations:** `sphericalCompat_of_odd` (52 lines) → `sphericalCompat_of_split` (74) → `exists_rep_of_cuspidal_type` carry **16,336 lines** (19.6 %, 2,364 declarations): `Lib.Shimura` 5.8K, `Lib.Cohomology` 5.3K, `Lib.PadicComparison` 2.6K, `Lib.General` 1.8K. Inside it `Model.exists_galois_rep` alone holds 8.9K and `nonempty_universalFamily` 1.9K.
   * **Theorem C, "integral forms are long":** `Data.integral_forms_long` (12 lines) carries **14,816 lines** (17.7 %, 1,526 declarations): `New.Selmer` 3.2K, `New.Rows` 2.3K, `New.Lift` 1.5K, `New.Exchange` 1.4K. Inside it `exists_isFitFamily` holds 9.1K (with `ribet_columns` 3.5K), `heightLe_volume_ratio_sq` 3.3K and `heightLe_volume_rows` 1.4K.
-* **Smaller exclusive towers:** `Data.ramifiedColumns_fill_rows` 4.4K (`New.Filling`), `Data.exists_family_covolumeSq_le` 2.6K (contains Theorem A, `short_forms`, 2.6K: `New.TwistedHecke`, `New.Columns`, `New.Seesaw`), `exchange_theorem` 2.4K, `Data.seesaw` 2.0K, `Data.exists_besselSystem` 1.1K.
+* **Smaller exclusive towers:** `Data.ramifiedColumns_fill_rows` 4.4K (`New.Filling`), `Data.exists_family_covolumeSq_le` 2.6K (contains Theorem A, `short_forms`, 2.6K: `New.TwistedHecke`, `New.Columns`, `New.Seesaw`), `exchange_theorem` 2.4K, `Data.seesaw` 2.0K, `Data.exists_equivariantSystem` 1.1K.
 * **The shared base:** 30.9K lines (37 % of the whole) in towers of under 1,000 lines each that hang directly under `star_inequality`: lemmas that several of the big towers use. No single statement supports them.
 
 ## The proof as nine reading units
@@ -54,7 +54,7 @@ Written by hand from [`../../analysis/cones.md`](../../analysis/cones.md) and [`
 | 5 | `Data.exists_family_covolumeSq_le` | 270 | 2,613 | 3.1 % | 30 | New.TwistedHecke 1.1K, New.Columns 774, New.Seesaw 372 |
 | 6 | `exchange_theorem` | 246 | 2,391 | 2.9 % | 40 | New.Exchange 970, Lib.SiegelWeil 607, Lib.Weil 530 |
 | 7 | `Data.seesaw` | 237 | 1,978 | 2.4 % | 33 | New.Seesaw 1.2K, Lib.Weil 711, New.Filling 35 |
-| 8 | `Data.exists_besselSystem` | 97 | 1,114 | 1.3 % | 15 | New.RealPlace 594, Lib.DiscreteSeries 250, New.DiscreteSeries 184 |
+| 8 | `Data.exists_equivariantSystem` | 97 | 1,114 | 1.3 % | 15 | New.RealPlace 594, Lib.DiscreteSeries 250, New.DiscreteSeries 184 |
 | 9 | The shared rest below `star_inequality` | 5,500 | 30,907 | 37.0 % | 449 | Lib.DiscreteSeries 3.7K, Lib.Weil 3.5K, Lib.Adelic 3.2K |
 
 The lines are source lines of declarations (doc comments included), not the challenge's line score; a module can serve several units, so the module counts overlap.

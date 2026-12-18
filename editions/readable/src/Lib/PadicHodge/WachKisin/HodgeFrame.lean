@@ -35,9 +35,9 @@ variable (γ) in lemma exists_algHom_lift : ∃ δ : R →ₐ[ℤ_[p]] PadicAlgC
 
 /-- Let R be algebraic over Z_p and let the s_i span T over R. If a γ-semilinear f: T → C_p
 satisfies f(g s_i) = χ(g)^(−u)·g f(s_i) for g near 1, for each i, then f lies in
-`hodgeTateMaps` for u. -/
-lemma mem_hodgeTateMaps_of_span {s : ι → T} (hs : span R (range s) = ⊤) {f u} (h : ∀ i, ∀ᶠ g in
-    nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).1 • toGp g • f (s i)) : f ∈ hodgeTateMaps ρ γ u :=
+`cyclotomicWeightMaps` for u. -/
+lemma mem_cyclotomicWeightMaps_of_span {s : ι → T} (hs : span R (range s) = ⊤) {f u} (h : ∀ i, ∀ᶠ g in
+    nearOne Γ, f (ρ g (s i)) = (χ g ^ (-u)).1 • toGp g • f (s i)) : f ∈ cyclotomicWeightMaps ρ γ u :=
   (exists_algHom_lift
   γ).rec fun δ _ x ↦ by refine span_induction ?_ ?_ (fun _ _ _ _ ↦ (·.mp <| ·.mp ?_)) (fun r _ _ ↦
   (·.mp ((eventually_nearOne_apply_eq Γ (δ r)).mp ?_))) (hs.ge ⟨⟩ : x ∈ _) <;> simp_all
@@ -48,8 +48,8 @@ variable [F : Module.Finite R T]
 instance : Module.Finite ℂ_[p] (T →ₛₗ[toRingHom γ] ℂ_[p]) := let ⟨_, x, h⟩ := F.exists_fin
   .of_injective (pi (id.flip <| x ·)) fun _ _ ↦ ext_on_range h ∘ congrFun
 
-lemma hodgeTateMaps.mem_span_same_weight {k : ι → ℤ} {f} (hf : ∀ i,
-  f i ∈ hodgeTateMaps ρ γ (k i)) {u φ} (hφ : φ ∈ hodgeTateMaps ρ γ u) (h
+lemma cyclotomicWeightMaps.mem_span_same_weight {k : ι → ℤ} {f} (hf : ∀ i,
+  f i ∈ cyclotomicWeightMaps ρ γ (k i)) {u φ} (hφ : φ ∈ cyclotomicWeightMaps ρ γ u) (h
   : φ ∈ span ℂ_[p] (range f)) : φ ∈ span (PadicAlgCl p) (f '' {i | k i = u}) := by
   obtain ⟨⟨_, x, hx⟩, _, a, _, e, hi⟩ := F.exists_fin, exists_linearIndependent' ℂ_[p] f
   have := hi.finite; obtain ⟨c, rfl⟩ := (mem_span_range_iff_exists_fun _).1 (e.ge h)
@@ -61,13 +61,14 @@ lemma hodgeTateMaps.mem_span_same_weight {k : ι → ℤ} {f} (hf : ∀ i,
    (by simpa [e] using H i)).rec (by aesop (add simp PadicComplex.coe_eq))
    else by simp [tate_eq_zero_of_chi_twist (neg_add_eq_zero.1.mt e) (by simpa using H i)]
 
-instance finite_hodgeTateMaps u : Module.Finite (PadicAlgCl p) (hodgeTateMaps ρ γ u) :=
+instance finite_cyclotomicWeightMaps u : Module.Finite (PadicAlgCl p) (cyclotomicWeightMaps ρ γ u) :=
   (exists_fun_fin_finrank_span_eq ..).elim fun _ ⟨h, e, _⟩ ↦ .of_fg ((fg_span (toFinite _)).of_le
-  fun _ m ↦ hodgeTateMaps.mem_span_same_weight h m (e.ge (subset_span m)))
+  fun _ m ↦ cyclotomicWeightMaps.mem_span_same_weight h m (e.ge (subset_span m)))
 
-lemma hasJumps_of_basis [Fintype ι] {u} {b : Basis ι ℂ_[p] _} (h : ∀ i, b i ∈ hodgeTateMaps ρ γ
+lemma hasJumps_of_basis [Fintype ι] {u} {b : Basis ι ℂ_[p] _} (h : ∀ i, b i ∈ cyclotomicWeightMaps ρ γ
   (u i)) : HasJumps ρ γ (univ.1.map u) := fun v ↦ by erw [jump, ← span_eq_of_le _
-  (by grind [SetLike.mem_coe]) fun _ ↦ (hodgeTateMaps.mem_span_same_weight h · (by simp)),
+  (by grind [SetLike.mem_coe]) fun _ ↦ (cyclotomicWeightMaps.mem_span_same_weight h · (by
+                                                                                   simp)),
   image_eq_range, univ.1.count_map, finrank_span_eq_card
   ((b.linearIndependent.restrict_scalars' _).comp _ (by simp))]; simp [eq_comm, card_def]
 
@@ -303,20 +304,20 @@ variable {p} [ThePrime p] {ι} [Fintype ι] {A} [CommRing A] [Algebra A (PadicAl
   [Algebra A BdR] [IsScalarTower A (PadicAlgCl p) BdR]
 
 /-- For a square matrix W over B_dR^+ and integers k_i, the matrix W·diag(t^k_i) over B_dR. -/
-def hodgeMatrix (W : Matrix ι ι BdRPlus) (k : ι → ℤ) := W.map (↑) * diagonal (tUnit ^ k · |>.1)
+def tScaledMatrix (W : Matrix ι ι BdRPlus) (k : ι → ℤ) := W.map (↑) * diagonal (tUnit ^ k · |>.1)
 
 /-- For square matrices N, P over C_p, integers k_i and g in G_p, the relation
 N·gP·diag(χ(g)^k_i) = P. -/
-abbrev IsHodgeTateFrame (N P : Matrix ι ι ℂ_[p]) (k : ι → ℤ) g :=
+abbrev IsCyclotomicWeightFrame (N P : Matrix ι ι ℂ_[p]) (k : ι → ℤ) g :=
   ∀ w, P *ᵥ (fun i ↦ (cyclotomicGp g ^ (-k i)).1 • g • w i) = N *ᵥ g • P *ᵥ w
 
-attribute [local simp] hodgeMatrix smul_sum comp_def Matrix.mul_apply diagonal dotProduct mul_sum
+attribute [local simp] tScaledMatrix smul_sum comp_def Matrix.mul_apply diagonal dotProduct mul_sum
   mulVec sum_mul mul_assoc Algebra.smul_def
 
 /-- Let W be a matrix over B_dR^+, k_i integers, N a matrix over Q̄_p and g in G_p. If H =
 W·diag(t^k_i) satisfies N·gH = H, then N·gθ(W)·diag(χ(g)^k_i) = θ(W) over C_p. -/
-lemma isHodgeTateFrame_of_hodgeMatrix {W k} {N : Matrix ι ι A} {g} (h : N.map (↑) * g • hodgeMatrix
-  W k = hodgeMatrix W k) : IsHodgeTateFrame (N.map ((↑) : A → PadicAlgCl p)) (W.map thetaBdR) k g :=
+lemma isCyclotomicWeightFrame_of_tScaledMatrix {W k} {N : Matrix ι ι A} {g} (h : N.map (↑) * g • tScaledMatrix
+  W k = tScaledMatrix W k) : IsCyclotomicWeightFrame (N.map ((↑) : A → PadicAlgCl p)) (W.map thetaBdR) k g :=
   fun _ ↦ by ext i; simpa [← (by simpa [algebraMap_apply A (PadicAlgCl p) BdR, smul_tUnit_zpow,
   ← mul_assoc, ← sum_mul, ← map_mul, ← map_sum, algebraMap_apply _ BdRPlus
                                    BdR, -val_zpow_eq_zpow_val] using congrFun₂ h i)] using! sum_comm
@@ -324,10 +325,10 @@ lemma isHodgeTateFrame_of_hodgeMatrix {W k} {N : Matrix ι ι A} {g} (h : N.map 
 /-- Hodge frame: let j have open image, F be coarser than the near-1 filter, U in GL(B_dR) with
 N(g)·gU = U for F-almost all g, N(g) over Q̄_p. Then UY = W·diag(t^k_i), again invariant,
 with W in GL(B_dR^+) and Y in SL(Z̄_p) fixed for F-almost all g. -/
-lemma exists_hodge_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F) {U} {N : Γ → Matrix ι ι
+lemma exists_tScaled_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F) {U} {N : Γ → Matrix ι ι
   A} (hU : IsUnit U) (h : ∀ᶠ g in F, (N g).map ((↑) : A → BdR) * U.map (toGp g • ·) = U) : ∃ Y :
   SpecialLinearGroup ι _, ∃ W k, IsUnit W ∧ (∀ᶠ g in F, Y.1.map (toGp g) = Y) ∧ U * Y.1.map (↑) =
-  hodgeMatrix W k ∧ (∀ᶠ g in F, (N g).map (↑) * toGp g • hodgeMatrix W k = hodgeMatrix W k) ∧
+  tScaledMatrix W k ∧ (∀ᶠ g in F, (N g).map (↑) * toGp g • tScaledMatrix W k = tScaledMatrix W k) ∧
   ∀ i l, ‖Y i l‖ ≤ 1 := by
   choose b W hW using IsLocalization.exist_integer_multiples_of_finite BdRPlus⁰ U.uncurry
   have t := prime_tPeriod
@@ -338,9 +339,10 @@ lemma exists_hodge_frame Γ [Group Γ] [OverGp Γ p] {F} (hF : nearOne Γ ≤ F)
     fun W ⟨⟨Y, k, hY, hg, e⟩, hm⟩ ↦ ⟨Y, W, k, (fun H ↦ ⟨?_, hg, e, H, hY⟩) (h.mp (hg.mono
     fun g y h ↦ e ▸ .trans (by simp [← ext_iff]) congr($h * $(y).map _)))⟩
   simp [isUnit_iff_isUnit_det, thetaBdR.map_det, ← exists_mulVec_eq_zero_iff]
-  refine fun _ ↦ mt (le_of_hodgeTate_stable ((nhds_one_le_map_nearOne Γ).trans (map_mono hF)) _
+  refine fun _ ↦ mt (le_of_cyclotomicWeight_stable ((nhds_one_le_map_nearOne Γ).trans (map_mono hF)) _
     (toLin' _).ker ⊥ (fun v y ↦ H.mono fun _ h ↦
-    (isHodgeTateFrame_of_hodgeMatrix h v).trans (by aesop)) (fun a i z n _ _ f ↦ ?_) ·)
+    (isCyclotomicWeightFrame_of_tScaledMatrix h v).trans (by
+                                                    aesop)) (fun a i z n _ _ f ↦ ?_) ·)
   choose V w using fun m ↦ associated_xi_tPeriod.dvd'.trans ((thetaBdR_eq_zero_iff (x :=
     (↑) ∘ a ⬝ᵥ W m)).1 (by simpa [mul_comm] using congr($z m)))
   have hd := (funext w ▸ det_updateCol_sum W i _).symm.trans (det_updateCol_smul ..)

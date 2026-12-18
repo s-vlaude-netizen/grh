@@ -66,7 +66,7 @@ lemma unitaryLevel_one_le_normalizer {y} : y ∈ unitaryLevel R 1 J → x ∈ un
   y * x * y⁻¹ ∈ unitaryLevel R u J
   | ⟨h, _⟩ => .imp (by aesop) (by simpa using h.isIntMatrix.mul · |>.mul h.isIntMatrix_inv)
 
-lemma mem_besselU : x ∈ T.besselU ↔ ∀ i j, FI.level j ≤ FI.level i → x.1 i j =
+lemma mem_levelUnipotent : x ∈ T.levelUnipotent ↔ ∀ i j, FI.level j ≤ FI.level i → x.1 i j =
   (1 : Matrix ..) i j := .rfl
 
 attribute [local simp] IsIntMatrix splitPairingMatrix IsUnimodular unitaryLevel mem_intGL
@@ -126,26 +126,26 @@ include h1 hb
 /-- Let O be a valuation subring of a field F, K = GL_n(O), f K-bi-invariant on finitely many
 cosets, B a GL_n(F)-invariant pairing, σ-semilinear in the first variable. For K-fixed v,
 v', f*(g) = σ(f(g⁻¹)) has the same property and B(fv, v') = B(v, f*v'). -/
-lemma IsBiInvariant.heckeFun_adjoint (hB : ∀ g x y, B (π g x) (π' g y) =
+lemma IsBiInvariant.convolutionAction_adjoint (hB : ∀ g x y, B (π g x) (π' g y) =
   B x y) : letI K := intGL n O.1; v' ∈ levelSpace π' K → IsBiInvariant K (σ <| f ·⁻¹) ∧
-    B (heckeFun π K f v) v' = B v (heckeFun π' K (σ <| f ·⁻¹) v') := fun h ↦ by
+    B (convolutionAction π K f v) v' = B v (convolutionAction π' K (σ <| f ·⁻¹) v') := fun h ↦ by
   choose b _ using fun q : _ ⧸ intGL n O.1 ↦
     exists_invTransposeGL_inv_eq (isValuationPair_valuationSubring O) q.out⁻¹
-  simp_all [heckeFun_eq_sum_pullback _ h hb.1.toFinset invTransposeGL (fun _ ↦
+  simp_all [convolutionAction_eq_sum_pullback _ h hb.1.toFinset invTransposeGL (fun _ ↦
     ⟨invTransposeGL⁻¹ ·, _⟩) (by grind [=_ invTransposeGL_mem_intGL]),
-    ← fun g y ↦ hB g⁻¹ v (π' g y), IsBiInvariant, heckeFun_sum]
+    ← fun g y ↦ hB g⁻¹ v (π' g y), IsBiInvariant, convolutionAction_sum]
 
 include h'
 
 /-- Gelfand's trick: for a valuation subring O of a field F and K = GL_n(O), K-bi-invariant
-functions f, f' on GL_n(F), supported on finitely many cosets, commute in their action `heckeFun` on
+functions f, f' on GL_n(F), supported on finitely many cosets, commute in their action `convolutionAction` on
 a K-fixed vector v.
 
 Known result: Commutativity of the spherical Hecke algebra of GL_n. -/
-lemma IsBiInvariant.heckeFun_comm : letI T := heckeFun π (intGL n O.1); T f (T f' v) =
+lemma IsBiInvariant.convolutionAction_comm : letI T := convolutionAction π (intGL n O.1); T f (T f' v) =
     T f' (T f v) := by
   choose b _ using exists_invTransposeGL_inv_eq (n := n) (isValuationPair_valuationSubring O)
-  simp_all [↓heckeFun_heckeFun, ← finsum_eq_sum_of_support_subset, not_imp_not]; congr with x
+  simp_all [↓convolutionAction_convolutionAction, ← finsum_eq_sum_of_support_subset, not_imp_not]; congr with x
   convert! finsum_comp_equiv (Quotient.congr (invTransposeGL.1.trans (.mulLeft (x * b x))) _) with
     _ q
   erw [← q.out_eq, (mk_out_eq_mul (intGL ..) (_ * _)).choose_spec,

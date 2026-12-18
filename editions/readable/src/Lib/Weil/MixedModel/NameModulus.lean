@@ -21,7 +21,7 @@ structure Modulus E [Field E] [NumberField E] [IsCMField E] where
   ne_bot : ideal ≠ ⊥
   not_le_star (w : FinPlace E) : ideal ≤ w → ¬ideal ≤ star w
 
-variable {E : Type _} [Field E] [CMType E] [WeilData E]
+variable {E : Type _} [Field E] [CMType E] [OscillatorData E]
 
 namespace Modulus
 
@@ -138,7 +138,7 @@ attribute [local simp] generator_spec liftFn_apply mul_add mul_mem mem_integralB
   add_mem_cancel_left idem_apply
 
 variable {E : Type _} [Field E] [CMType E] {n : Type _} [Fintype n] (𝔪 : Modulus E)
-  (Ψ : (n → _) → ℂ) (x : ↥(Ô E)) [WeilData E]
+  (Ψ : (n → _) → ℂ) (x : ↥(Ô E)) [OscillatorData E]
 
 instance isSchwartzBruhat_liftFn : IsSchwartzBruhat 𝔪.places (𝔪.liftFn Ψ) := ⟨by simp [← mul_assoc,
   idem_mul_self, mem_Ô], pi_eq_sum_univ' Ψ ▸ (map_sum ..).substr (sum_induction _ _ .add (.const 0)

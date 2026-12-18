@@ -17,13 +17,13 @@ noncomputable section
 section
 
 open Matrix Space Splitting Fintype Equiv
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n m p q n₁ : Type} [Fintype n] [Fintype m]
+variable {E : Type} [Field E] [CMType E] [OscillatorData E] {n m p q n₁ : Type} [Fintype n] [Fintype m]
   [Fintype p] [Fintype q] [Fintype n₁] {s : n → ℤˣ} {t : m → ℤˣ} {V' : Space E m t}
   {V : Space E n s} (D : V'.Splitting V p) [h : IsBaseAdapted D]
 
 instance : IsBaseAdapted D.symm := ⟨h.1.of_eq_submatrix_mul (.map .swap _) .one (by aesop)⟩
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma isIntMatrix_kAdelic_and_lCoord : let O := (Ô E).comap (.snd ..); IsIntMatrix O D.kAdelic ∧
     IsIntMatrix O D.lCoord := h.rec
   (by simp_all [IsOrthoIntegral, IsIntMatrix, lCoord, stdForm, star_mem_Ô])
@@ -56,16 +56,16 @@ end
 
 namespace Space.Splitting
 
-open Matrix MatMul WeilData
+open Matrix MatMul OscillatorData
 
 section
 
-variable {E n n₂ p : Type _} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₂] [Fintype p]
+variable {E n n₂ p : Type _} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype n₂] [Fintype p]
   {s : n → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s} {W₂ : Space E n₂ s₂}
   {W₀ : Space E _ (hypSigns p ⊕ᵥ s₂)} (A : W.Splitting W₀ Unit) (B : W₀.Splitting W₂ p)
   (T : Matrix p p E) (f : G E s → ℂ)
 section
-omit [WeilData E]
+omit [OscillatorData E]
 @[simp] lemma symm_adelic (A : W.Splitting W₂ p) : A.symm.kAdelic = A.lAdelic ∧ A.symm.iAdelic =
   A.iAdelic ∧ A.symm.lCoord = A.kCoord ∧ A.symm.iCoord = A.iCoord ∧ A.symm.symm = A := by tauto
 @[simp] lemma comp_lCoord : (A.comp B).lCoord =
@@ -83,7 +83,7 @@ def RadicalInvariant (e : 𝔸 E) g := ∀ ⦃σ ν⦄ (c : Matrix Unit n (𝔸 
 
 end
 
-variable {E n n₁ n₂ p : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₁]
+variable {E n n₁ n₂ p : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype n₁]
   [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {W : Space E n s}
   {W₀ : Space E _ (hypSigns p ⊕ᵥ s₂)} {W₁ : Space E n₁ s₁} {W₂ : Space E n₂ s₂}
   {A : W.Splitting W₀ Unit} {B : W₀.Splitting W₂ p} {D : W.Splitting W₁ p}
@@ -161,7 +161,7 @@ lemma centreCoeff_eq_zero_of_shearElt (hT : det T ≠ 0) {X} (H : ∀ x σ, A.bo
 
 end Space.Splitting
 
-open AddSubgroup Matrix Circle RingHom NumberField WeilData G Gf Space Splitting Prod MatMul
+open AddSubgroup Matrix Circle RingHom NumberField OscillatorData G Gf Space Splitting Prod MatMul
   stdLattice
 variable {E n n₁ n₂ p : Type} [Field E] [CMType E]
   [Fintype n] [Fintype n₁] [Fintype n₂] [Fintype p] {s : n → ℤˣ} {s₁ : n₁ → ℤˣ}
@@ -200,10 +200,10 @@ instance : IsStarStable (closureIntegers S) := ⟨(by simpa [closureIntegers] us
   idemAdele S.conjClosure • g.mat + (1 - idemAdele S.conjClosure) • 1 := by
   ext <;> simp [closurePart, componentOn, U.cutAt, cutGL] <;> bound
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 variable (E) in
-/-- The idele ȷκκ̄, with κ = `WeilData.scaleIdele`; its finite part is ȷαᾱ. -/
+/-- The idele ȷκκ̄, with κ = `OscillatorData.scaleIdele`; its finite part is ȷαᾱ. -/
 def invDifferentIdele :=
   .map (toAdele (E := E)) (.mk0 (j : E) j_ne_zero) * scaleIdele E * star (scaleIdele E)
 

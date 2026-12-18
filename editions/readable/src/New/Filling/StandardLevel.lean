@@ -72,10 +72,10 @@ structure IntegralPlace.IsLatticeLevel where
   integral_data : IsUnimodular R T.splitPairingMatrix ∧ IsIntMatrix R F.basisMatrix ∧ F.g.1 ∈ R ∧
     star F.g.1 = F.g
   box_eq : volume P.intUnits ≤ F.θ F.boxSet ∧ F.boxSet = unitaryLevel R 1 T.splitPairingMatrix ∧
-    F.measureH F.boxSet = 1 ∧ F.𝔅 = intVectors P.R 𝔰.BesselIndex ∧ F.positions =
-    {y⁻¹ * u * y | (y) (u ∈ T.besselU)} * F.congGroup
-  exists_isotropic : ∃ u, star u ᵥ* T.splitPairingMatrix = Pi.single (𝔰.besselFrame 𝔰.top) 1 ∧
-    u (𝔰.besselFrame 𝔰.top) = 0
+    F.measureH F.boxSet = 1 ∧ F.𝔅 = intVectors P.R 𝔰.BasisIndex ∧ F.positions =
+    {y⁻¹ * u * y | (y) (u ∈ T.levelUnipotent)} * F.congGroup
+  exists_isotropic : ∃ u, star u ᵥ* T.splitPairingMatrix = Pi.single (𝔰.frameIndices 𝔰.top) 1 ∧
+    u (𝔰.frameIndices 𝔰.top) = 0
 
 /-- A lattice level with m+1 further hyperbolic pairs, ζ_R(m)^(ϱ+1) ≤ 1 + 2^(−ϱ−1), m < 9(ϱ+1)
 and 13(ϱ+1) ≤ |ι|, in a unimodular unitary group. -/
@@ -101,7 +101,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddlePairingMatri
     rw [pairingMatrix_mul, pairingMatrix_inclMatrix]
     simp [entrywise, latMiddlePairingMatrix, diagonal, (f _).2.symm, Subtype.val_inj]
     grind, by lia, by grind [md_det_eq_one, u.2]⟩
-  let l := 𝔰.besselFrame 𝔰.top; let x : 𝔰.BesselIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
+  let l := 𝔰.frameIndices 𝔰.top; let x : 𝔰.BasisIndex → A := Pi.single (𝔰.indexX₀ 𝔰.k₀) (-1)
   let J := (latMiddlePairingMatrix 𝔰 N).splitPairingMatrix; let φ p :=
     F.floorBasis 𝔰.top *ᵥ flatChart (hyperbolicPairingMatrix _ 1) (P.skewUnitMul (J l l)) p
   obtain ⟨t, hx⟩ : (∀ p, φ p 𝔰.z = p.1.1) ∧ star x ᵥ* J = Pi.single l 1 ∧ x l = 0 :=
@@ -110,7 +110,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddlePairingMatri
     U.of IsHermUnit.isUnit _ (exists_eichler_orbitPoint_eq (e := φ p) hx).1) (by fun_prop)
   have C := isClosed_of_entries_eq_one (J := J) (mem_floorGroup (l := 𝔰.n))
   have w := MeasurableEmbedding.subtype_coe C.measurableSet
-  let ν : Measure besselH := .inv (haarMeasure ⟨⟨_, unitaryLevel_open_compact.2.inv.preimage_val
+  let ν : Measure frameStabilizer := .inv (haarMeasure ⟨⟨_, unitaryLevel_open_compact.2.inv.preimage_val
     C⟩, 1, by simp [unitaryLevel_open_compact.1.preimage_val.interior_eq]⟩)
   have n := (w.map_apply ν (unitaryLevel R 1 J)).trans ((inv_apply ..).trans haarMeasure_self)
   refine ⟨.mk F _ _ g _ _ _ (neZero_measureH := ⟨(by simp [·] at n)⟩) ⟨(ae_map_iff M.aemeasurable
@@ -123,7 +123,7 @@ lemma IntegralPlace.exists_isLatticeLevel {N} [IsHermUnit (latMiddlePairingMatri
     fun s k ↦ (mconv_dirac ..).trans ((w.2.measurePreserving _).of_semiconj
     (measurePreserving_mul_right ν ⟨s, k⟩) (by tauto) (by fun_prop)).2, fun y ↦ by
     simp_rw [← n, w.map_apply]; exact measure_le_of_div_mem fun x ⟨v, b, c⟩ ↦ ⟨x, fun k ⟨w, e, f⟩ ↦
-      mem_unitaryLevel_of_besselU_mul (mul_mem e ((besselS_le_normalizer_besselU
+      mem_unitaryLevel_of_levelUnipotent_mul (mul_mem e ((equivarianceGroup_le_normalizer_levelUnipotent
       (mem_unitriGroup_of_mem_floorGroup (k / x).2) _).1 (inv_mem b))) (k / x).2 (by
       simpa [div_eq_mul_inv] using div_mem f c)⟩⟩ hg.2 ⟨intVectors_open_compact_vol.1, by simp,
     intVectors_open_compact_vol.2.1.closure⟩ ⟨unitaryLevel_open_compact.2,
@@ -165,7 +165,7 @@ R, and Λ = 2/md(α). -/
       F.orthonormalPart * Y) (by simp [mul_apply, G.1 _, Y, hV.isIntMatrix _])
     have : (u⁻¹.1.1 - 1) * N * Y = 0 := Matrix.ext (Sum.rec (z <| inr <| inr ·) fun i j ↦ by
       rw [Matrix.mul_assoc, mul_apply]
-      simp [apply_inr_of_mem_besselU (inv_mem hu), -Subgroup.coe_inv, -InvMemClass.coe_inv,
+      simp [apply_inr_of_mem_levelUnipotent (inv_mem hu), -Subgroup.coe_inv, -InvMemClass.coe_inv,
         fun a ↦ show (N * Y) (eStar a) j = 0 from z (inr (inl a)) j])
     simp [N] at this
     simpa [*, W, ← smul_neg, (Matrix.ext (z <| inl ·) : v * Y = 0), -fromRows_mulVec] using!
@@ -216,16 +216,17 @@ lemma ascConv_unitaryLevel (hg : g.1 ∈ R ∧ star g.1 = g) j : j ≤ 𝔰.ϱ �
   F.floorModulus l g := j.rec (by simp) fun j i a ↦ by rw [Finset.prod_range_succ, ← i (by lia),
   ← heisenbergMeasure_eq_floorModulus hg ⟨j, a⟩ le_rfl, ← ascConv_mconv_unfolding]; simp
 
-lemma unfold_besselU {c} {θ : Measure T.G} [SFinite θ] (hg : g.1 ∈ R ∧ star g.1 = g) :
+lemma unfold_levelUnipotent {c} {θ : Measure T.G} [SFinite θ] (hg : g.1 ∈ R ∧ star g.1 = g) :
     (ascConv heisenbergMeasure (𝔰.ϱ + 2) ∗ₘ θ) {y | y * c ∈ unitaryLevel R g _} =
-  (∏ l ∈ .range 𝔰.ϱ, F.floorModulus l g) * θ {y | ∃ u ∈ T.besselU, u * (y * c) ∈ unitaryLevel R g
-  _} := by simp [↓ascConv_mconv_unfolding, unipotentBelow_eq_besselU, h.ascConv_unitaryLevel hg]
+  (∏ l ∈ .range 𝔰.ϱ, F.floorModulus l g) * θ {y | ∃ u ∈ T.levelUnipotent, u * (y * c) ∈ unitaryLevel R g
+  _} := by simp [↓ascConv_mconv_unfolding, unipotentBelow_eq_levelUnipotent, h.ascConv_unitaryLevel hg]
 
 /-- For a standard level F at a finite place, the group K of integral isometries has measure
 M(K) at most 1 + 2^(−(ϱ+1)). -/
 lemma groupMeasure_boxSet_le : F.groupMeasure F.boxSet ≤ .ofReal (1 + 2⁻¹ ^ 𝔰.n) :=
   h.zeta_rank.1.trans' (.trans (by simpa [h.box_eq, floorModulus, IsNear, stackMeasure_zero_eq]
-  using (h.unfold_besselU (g := 1) (c := 1) (by simp)).le) (F.upperMeasure_isNear_le
+  using (h.unfold_levelUnipotent (g := 1) (c := 1) (by
+                                                simp)).le) (F.upperMeasure_isNear_le
   (h.gauge.floorMassLe_one · (Gauge.hasFibreBound_floorQuadric_of_le
   (quadricMeasure_cone_le (le_two_of_pow_le_ofReal h.zeta_rank.1) (by simp) (1 ^ _))) ·
   |>.trans_eq (by simp [volume_O])) 0 1))

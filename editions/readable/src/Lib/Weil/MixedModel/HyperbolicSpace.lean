@@ -7,7 +7,7 @@ This file: Framed hyperbolic space; matrices unitary at infinity and integral at
 
 open stdLattice MatMul Matrix
 
-variable {E : Type _} [Field E] [CMType E] [WeilData E]
+variable {E : Type _} [Field E] [CMType E] [OscillatorData E]
   {n : Type _} [Fintype n] {p : Type _} [Fintype p] {m q : Type _} [Fintype m]
 
 /-- The sign function on two copies of p that is +1 on the first copy and −1 on the second. -/
@@ -21,7 +21,7 @@ variable (E p) in
 /-- Hyperbolic space of rank 2p: Gram matrix with blocks (0, 1; 1, 0), signs +1 on the first p
 and −1 on the last p coordinates, with an explicit adelic frame. -/
 @[simps J] noncomputable def hypSpace :
-  Space E _ (hypSigns p) := let c := Weil.normNegOne.1.1; let ϵ : 𝔸f E := traceOneAdele
+  Space E _ (hypSigns p) := let c := Oscillator.normNegOne.1.1; let ϵ : 𝔸f E := traceOneAdele
     by refine ⟨fromBlocks 0 1 1 0, mkAdelicGL (fun _ ↦ ⟨(√2 : ℂ)⁻¹ • fromBlocks 1 (-1) 1 1,
       (√2 : ℂ)⁻¹ • fromBlocks 1 1 (-1) 1, ?_, ?_⟩, ⟨fromBlocks 1 (-c • 1) (ϵ • 1)
       ((c * star ϵ) • 1), fromBlocks (star ϵ • 1) 1 ((star c * ϵ) • 1) (-star c • 1), ?_, ?_⟩),
@@ -37,7 +37,7 @@ entries have integral finite part. -/
 
 lemma isOrthoIntegral_hypSpace : IsOrthoIntegral (hypSpace E p).x.1 ∧ IsOrthoIntegral (hypSpace E
   p).x⁻¹.1 := by simp [hypSpace, ← map_inv, ite_mem, star_mem_Ô, traceOneAdele_mem]; grind
-omit [WeilData E]
+omit [OscillatorData E]
 lemma IsOrthoIntegral.of_stdForm s :
   IsOrthoIntegral (n := n) (stdForm E s) := by simp [stdForm, apply_ite]
 lemma IsOrthoIntegral.one : IsOrthoIntegral (1 : Matrix n n (𝔸 E)) := by aesop
@@ -48,7 +48,7 @@ include hA
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma IsOrthoIntegral.mul {B : Matrix n q (𝔸 E)} : IsOrthoIntegral B → IsOrthoIntegral (A * B) := by
   simp_all [-ext_iff, ← (A.map _)ᴴ.mul_assoc, Prod.snd_sum, sum_mem]

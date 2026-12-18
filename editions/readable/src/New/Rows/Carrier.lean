@@ -35,9 +35,9 @@ Exchange of theta kernels with explicit determinant polynomials and Hecke L-valu
 theta class sums equal Hecke-value multiples of a constant and of the carrier. -/
 seal Finset.univ Finset.sum Finset.prod
 
-open Subgroup Fintype IsLevel MatMul Matrix MeasureTheory Space WeilData Ideal.Quotient
+open Subgroup Fintype IsLevel MatMul Matrix MeasureTheory Space OscillatorData Ideal.Quotient
 
-variable {E n b : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype b] {𝔪}
+variable {E n b : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype b] {𝔪}
 section
 variable {s t}
 lemma isRapid_modKernel (S : Space E n s) (V : Space E b t) a β (h𝔪 : Nonempty 𝔪.places) {Ψ}
@@ -78,7 +78,7 @@ end
 H = `rowStabilizer`. The class sum at level K₀ of the kernel with datum χ(det x″)F(x″⁻¹x′) equals
 that at level H with datum `columnDatum`(x″_e)·1[x″ is 1 off e]·F(x′). -/
 lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ χ P g} {W : Space E _
-  s} (hα : IsTameFor 𝔪 α γ χ) (hP : ∀ u, realPairWeil (s := s) (s' := 1) γ 0 (1, u) (polyVector _
+  s} (hα : IsTameFor 𝔪 α γ χ) (hP : ∀ u, realPairOscillator (s := s) (s' := 1) γ 0 (1, u) (polyVector _
   P) = polyVector _ P) (φ : 𝔪.ResRing →+* S) (w : Matrix c b S) (e : r ↪ b) {F : Matrix b n _ → ℂ}
   (hF : ∀ A ∈ rowStabilizer φ w e, ∀ y, F (A.1 * y) = F y) : stdClassSum
   (𝔪.levelOfSubgroup (rowStabilizer φ w e)) (modKernelI W α β 𝔪 (fun x ↦ columnDatum χ φ w e
@@ -91,7 +91,7 @@ lemma stdClassSum_rowStabilizer_eq {r c S} [Fintype r] [CommRing S] {s α β γ 
   simp [Rat.smul_def, 𝔪.stdLevelIndex_levelOfSubgroup, index]
   dsimp; rotate_left 2
   · rintro _ ⟨δ, rfl⟩ h; refine .trans ?_ ((pairThetaKer ..).swap.theta_rat_mul _ ⟨δ, rfl⟩ h)
-    nth_rw 1 [modKernelI, modKernel, modDatum, ← hP (ratEmbed _ δ).1, ← pairWeil_integrated_right
+    nth_rw 1 [modKernelI, modKernel, modDatum, ← hP (ratEmbed _ δ).1, ← pairOscillator_integrated_right
       (ha := hα.2.choose_spec.1), ← pairTheta_mul]; simp [modDatum, pairTheta, embFin, Prod.mul_def]
   rintro _ ⟨k, m, rfl : k.1 = _⟩ h
   all_goals
@@ -109,7 +109,7 @@ each tame α of weight |l| − |ι_τ| has c, |c|² = C/`lValueProd`(α⁻¹υ^{
 β, η, g, χ⁻¹-partners Φ, Ψ.
 
 Exchange of theta kernels with explicit determinant polynomials. -/
-lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fintype n] [Fintype m]
+lemma explicit_matching {E} [Field E] [CMType E] [OscillatorData E] {n m a b p l} [Fintype n] [Fintype m]
   [Fintype a] [Fintype b] [Fintype p] [Fintype l] {s} (W : Space E n s) (f : p ⊕ l ≃ b) (V' : Space
   E _ (blockSigns f)) σ e (j : m ⊕ l ≃ n) (hj : s = blockSigns j) {d} (hd : card a = card b + 2 * d)
   (hn : 2 * card l + 2 ≤ card n) ι [∀ τ, Fintype (ι τ)] : ∃ C, ∀ {𝔪 α γ χ}, IsTameFor 𝔪 α γ χ →
@@ -125,16 +125,16 @@ lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fin
   choose c _ q hc using H 𝔪 _ _ (hα.inv.mul (hasWeight_upsilonU1_pow _))
   use κ x / c, by rw [norm_div, div_pow, q, div_div], fun η Φ Ψ hP β g ↦ ?_
   obtain ⟨⟨L, hL⟩, hv⟩ := (pairThetaKer W (stdSpace E a) α 1).swap.exists_clm_lift
-    (isAutomorphic_const _ 1).mem_rapidFunctions, realPairWeil_stackedDetProd j e rfl η 1
+    (isAutomorphic_const _ 1).mem_rapidFunctions, realPairOscillator_stackedDetProd j e rfl η 1
   simp [rankTwist, Space.lift, ↓mul_inv,
     (by omega : card n / 2 = card b + d), -Prod.forall] at hc hL hv
   change ∀ f g, thetaIntegral .. = _ at hL; specialize hκ x
     ((L · ∘L .flip (integrated _) _) ∘ (g * ⟨·, 1⟩)) (c • ⟨⟨(∫ x, modKernelBilin V' W α α 𝔪 x g
     Ψ · ∂V'.quotMeasure), by simp [integral_add, map_add, (isRapid_modKernel V' W α α
     o (hP.2 · · |>.elim (by grind [invFirstRows_mul_firstCols σ ·])) _ g).integrable
-    (by fun_prop [modKernel])]⟩, by simp⟩) (by simp [← hL, ← pairWeil_integrated _ _ α 1,
-    thetaIntegral_pairWeil, mul_assoc]) (fun x Q h ↦ (hL .. ▸ hc _ _ hP _).trans
-    (by simp [modKernel, modDatum, ← h, ← pairWeil_integrated_right α α, ← pairTheta_mul])) η
+    (by fun_prop [modKernel])]⟩, by simp⟩) (by simp [← hL, ← pairOscillator_integrated _ _ α 1,
+    thetaIntegral_pairOscillator, mul_assoc]) (fun x Q h ↦ (hL .. ▸ hc _ _ hP _).trans
+    (by simp [modKernel, modDatum, ← h, ← pairOscillator_integrated_right α α, ← pairTheta_mul])) η
   erw [← hL, thetaIntegral, integral_quotMeasure_eq_classSum (f :=
     modKernelI W α 1 𝔪 Φ _ g) (pairThetaKer ..).swap.theta_rat_mul
     (fun _ ↦ integral_eq_const (.of_forall fun x ↦ ?_)) (Kf ..) ?_] at hκ
@@ -142,12 +142,12 @@ lemma explicit_matching {E} [Field E] [CMType E] [WeilData E] {n m a b p l} [Fin
   simpa [↓modKernel_twist, ← mul_classSum, field] using hκ
   intro k m _; rw [modKernelI, modKernel_mul_Kf_right (k := ⟨k, m⟩), hα.apply_det]; congr with
   simpa [χ.inv_apply, Ring.inverse_inverse] using hP.left_mul (inv_mem (by simp [mem_intGL]))
-  rw [modKernelI, modKernel, modDatum, ← hv x, ← pairWeil_integrated_right α, ← pairTheta_mul]
+  rw [modKernelI, modKernel, modDatum, ← hv x, ← pairOscillator_integrated_right α, ← pairTheta_mul]
   repeat simp [negCount] <;> lia
 
 attribute [local simp] carrierForm Modulus.disjoint_places_star Modulus.liftFn_one Space.lift
   name_boxIndicator carrierXi modDatum letterMinor stackedDetProd pairedDetProd matchedPoly
-  pairTheta pairWeil
+  pairTheta pairOscillator
 
 variable (E) {m : ℕ} [NeZero m]
 

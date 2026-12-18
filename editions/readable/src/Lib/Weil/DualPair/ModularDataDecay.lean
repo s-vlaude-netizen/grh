@@ -48,7 +48,7 @@ lemma isPrimitiveMatrix_of_liftFn_ne_zero {ι Ψ} (e : Matrix n' n ι) (l : ∀ 
 
 lemma Space.height_sum_le g h : (S.sum T).height (.sum (g, h)) ≤ S.height g * T.height h := by
   simp [height, field, firstMinimum_pos, inf_le_firstMinimum_sum.trans']
-variable [WeilData E]
+variable [OscillatorData E]
 lemma modDatum_eq_sum Ψ v : modDatum S T 𝔪 Ψ v = ∑ x,
   Ψ x • modDatum S T 𝔪 (Pi.single x 1) v := by nth_rw 1 [pi_eq_sum_univ' Ψ]; simp [-Pi.single_apply,
   modDatum, comp_def, ← Finset.sum_fn, ← Pi.smul_def, -smul_eq_mul]

@@ -109,9 +109,9 @@ lemma _root_.Kernel.smul_mem_raises {c' Φ d d' z} (h : Φ ∈ k.raises d d' c) 
 
 /-- For characters a, b with given weights and tame parts, the action ω of a pair (g,h) of
 finite points integral above p preserves the set Std_δ of data on Hom(I_n, I_{n'}) at ι. -/
-lemma pairWeil_mem_standardData {δ f} (ha : a.HasWeight e ψ) (hb : b.HasWeight ea ψ') (hf :
+lemma pairOscillator_mem_standardData {δ f} (ha : a.HasWeight e ψ) (hb : b.HasWeight ea ψ') (hf :
   f ∈ standardData _ δ) {g h} (hg : g ∈ integralAbove n p) (hh : h ∈ integralAbove n' p) :
-  pairWeil (stdSpace ..) (stdSpace ..) a b ((1, g), 1, h) f ∈ standardData _
+  pairOscillator (stdSpace ..) (stdSpace ..) a b ((1, g), 1, h) f ∈ standardData _
   δ := (standardData ..).smul_mem ⟨_, show ‖_‖ ≤ 1 by simp [AutChar.HasWeight.norm_padic_det, *]⟩
   (G.onHom_fin g h ▸ omega_mem_standardData (by simp_all [localLevel]) hf)
 
@@ -130,7 +130,7 @@ lemma mem_raises_of_jet_bound {Ψ δ} (hΦ : Ψ.1 ∈ standardData _ δ) {x d y}
     ← highestWeightRepGauge_embFin _ γ, ← highestWeightRepGauge_mul _ (inv_mem k)]
   simp_all (maxDischargeDepth := 4) [-smul_mulVec, thetaKernel, rep_apply_apply, ιₚ.map_mulVec,
     ← mul_assoc, highestWeightRepGauge, comp_def, highestWeightRep, norm_mulVec_le, Units.smul_def, mul_mem,
-    schur_diagonal_eq_prod, pairWeil_mem_standardData ha hb]
+    schur_diagonal_eq_prod, pairOscillator_mem_standardData ha hb]
 
 /-- For a theta kernel of scale c·per and δ ≠ 0, a datum Φ ∈ Std_δ multiplies gauges at ι by at
 most |ι(c)/ι(δ̄d)|^L, L the number of boxes in columns of κ of height below the rank n'. -/
@@ -180,7 +180,7 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
   refine have hψ z := ?_; have hϱ := ?_; have h := ?_
         have e x := by simpa [hϱ, Wv, rho_finVec_mem_finitePart]
           using congr(constantCoeff $(h _ (rho_finVec_mem_finitePart x Wv)))
-        (semilinear_intertwines_weil (B σ) hR hψ hϱ).elim fun hB ⟨k, o, hk, hω, hn⟩ ↦ ⟨_, k, o,
+        (semilinear_intertwines_oscillator (B σ) hR hψ hϱ).elim fun hB ⟨k, o, hk, hω, hn⟩ ↦ ⟨_, k, o,
           V.finitePart.subtype ∘ₛₗ L, ht V σ, (exists_intVacuum_ne_zero.choose_spec <| by
           simpa [·, hk, intVacuum] using e _), h, hω, fun x g y ↦ ?_, hn⟩
   choose n h H using exists_natCast_smul_mem_of_isCompact (P.E s) (Set.toFinite {1,
@@ -197,14 +197,14 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
     sqrt_le_sqrt (norm_dataInner_le (hB.smul_bijective.2.forall.2 (e · ▸ norm_intVacuum_le σ)))
   grw [c, ← le_add_of_nonneg_right (by positivity)]; set C := Exists.choose _
   simp [*, rep_apply_apply, intVacuum, omega_mem_finitePart, smul_smul, sqrt_mul_self_eq_abs, by
-    simpa [WeilData.upsilonU1_hasWeight.norm_map_eq_one,
+    simpa [OscillatorData.upsilonU1_hasWeight.norm_map_eq_one,
       funext_iff] using congr(√‖$(multiplierRatio_sq σ g)‖)] at k ⊢
   -- The supremum of the unit vacuum `ω g vacElem`.
   set g := (_, g * _); clear * - k
-  let T := {γ | ∀ i, WeilData.α⁻¹.1 * ((V.move g).vecAtPoint γ i).2 ∈ Ô _}
+  let T := {γ | ∀ i, OscillatorData.α⁻¹.1 * ((V.move g).vecAtPoint γ i).2 ∈ Ô _}
   choose hs hl using tsum_le_of_separated (I := T) one_pos (Nat.cast_nonneg _)
     (fun γ δ _ ↦ (one_le_firstMinimum).trans (map_sub (V.move g).archCoords .. ▸ firstMinimum_le (by
-    simpa [WeilData.α, baseLattice, ↓← nsmul_eq_mul, mul_sub] using fun i ↦ mul_mem P.N₁_mul_α_mem
+    simpa [OscillatorData.α, baseLattice, ↓← nsmul_eq_mul, mul_sub] using fun i ↦ mul_mem P.N₁_mul_α_mem
       (sub_mem (γ.2 i) (δ.2 i))) (by simpa [-nsmul_eq_mul, ne, sub_ne_zero, coe_inj]))) (fun _ ↦
     one_le_exp (norm_nonneg _)) (by grw [map_nsmul, norm_nsmul_le, lt_add_one ‖archCoords _ ·‖,
     add_one_le_exp]) (lt_add_one _) (by simpa using add_one_le_exp _)
@@ -217,7 +217,7 @@ lemma exists_semilinear_isJetConjugate [i : V.IsStd] {R} (hR : Set.IsConjDisjoin
     ← sub_nonneg]
   cases card n <;> rify <;> ring_nf <;> bound
   by_cases γ ∈ T <;> simp_all [T, -Heisenberg.Rep.mul, ϱ_swap _ _ (y + _),
-    vacuumFn, -Complex.ofReal_exp, ← exp_mul, WeilData.j, dataInner_omega_left, ω_ϱ,
+    vacuumFn, -Complex.ofReal_exp, ← exp_mul, OscillatorData.j, dataInner_omega_left, ω_ϱ,
     rep_apply_apply, ← move_vecAtPoint, ← sum_prod_type_right',
     ← exp_add, ← Finset.mul_sum, extend_val_apply, sqrt_div_self]
   field [pos]

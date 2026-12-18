@@ -36,9 +36,9 @@ lemma AutChar.HasWeight.baseChange_finPart_locIdele (h : μ.HasWeight e ψ) (hw 
   μ.baseChange.finPart (locIdele w x) = ψ w (IsLocalRing.residue _ ⟨x, hx.le⟩) := by
   simp [↓(h.exists_baseChange_finPart_locIdele ..).2, reduceAt, locFullIdele, ← map_inv, *, symm]
 
-namespace WeilData
+namespace OscillatorData
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 instance upsilonU1_hasWeight : upsilonU1.HasWeight (E := E) 1 1 :=
   ⟨by simp, fun _ h ↦ (υ_unit _ ⟨h, star_mem_Ô h⟩).trans (by simp)⟩

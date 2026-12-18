@@ -9,7 +9,7 @@ open Algebra QZChar ComplexOrder Fintype Ideal MonoidHom Polynomial QuotientGrou
   Valued WithZero
 
 attribute [local simp] Pi.mulSingle_apply Subring.mem_centralizer_iff Units.ext_iff funext_iff
-  heckeGL norm_locField_eq_q_zpow coe_normAbsChar_locField
+  doubleCosetOperatorGL norm_locField_eq_q_zpow coe_normAbsChar_locField
 
 variable {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E n} [Field E] [CMType E] {w} [Fintype n] {κ P ξ} {hw :
   _ ≠ w} {f : (stdSpace E n).forms κ} (H :
@@ -34,7 +34,7 @@ jumps of κ, and ∏(X − ιξ_i(x)) kills each s of degree k ≥ 0 with Artin 
 k.
 
 Known result: Local-global compatibility at tame level, away from and at l. -/
-lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
+lemma Attached.local_global_of_eigencharacter [Nonempty n] [OscillatorData E]
     [EmbeddedNumberField E] {r : GalRep ℓ E n} {A :
   ClosurePlace} (he : IsEigenform f.1 P) (hr : Attached P r) (hs : Antitone (‖ξ · (uniformizer
   w) |>.1‖)) (hA : IsPlaceOver A w) (s : decompGroup _ A) x (k : ℕ) (hQ : IsFrob A (w.q ^ k) s.1⁻¹)
@@ -50,7 +50,8 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
                   [commutes]⟩ (z.1 l) (by simp) (by simpa using! G · · |>.1 l), @fun j d _ c ↦ ?_
     obtain ⟨⟨f, hf, -⟩, p⟩ := w.exists_q_eq_pow (hA.valuation_natCast_lt_one_iff.1
       (j.inducesPlace.1.1 ▸ valuation_comap_intQpBar_lt_one _)), a.2
-    have W : IsWeilPair (j.toGp φ⁻¹) f := by simpa [IsWeilPair, j.isFrob_iff, ← hf]
+    have W : IsFrobeniusPowerPair (j.toGp φ⁻¹) f := by
+                                             simpa [IsFrobeniusPowerPair, j.isFrob_iff, ← hf]
     use p, eval₂_eq_zero_of_pos_pow ⟨_, forall_mem_range.2 (commute_coefEnd_linearFrob p c)⟩ ⟨_,
       forall_mem_range.2
       (commute_coefEnd_linearFrob p W)⟩ (z.2 W).2 (by simp) fun n h ↦ linearFrob_pow p W _ ▸
@@ -70,16 +71,16 @@ lemma Attached.local_global_of_eigencharacter [Nonempty n] [WeilData E]
       eq_top_iff', mem_zpowers_iff, ← zpow_mul] at G
     cases Int.eq_one_of_dvd_one k.cast_nonneg ((G (uniformizer w)).imp (by simp +contextual))
     exact isUnitary_localFormRep |> fun b ↦ (H.exists_isExponent b self_mem_cyclicSpan).elim fun u
-      ⟨h, o, l⟩ ↦ hasHeckePolyAt_iff_localFormRep.2 ⟨compactMean_mem_levelSpace u, fun
+      ⟨h, o, l⟩ ↦ hasDoubleCosetPolyAt_iff_localFormRep.2 ⟨compactMean_mem_levelSpace u, fun
       j ↦ Multiset.esymm (List.ofFn (ξ · x |>.1)) j / w.q ^ j.choose 2,
-      (Multiset.prod_X_sub_X_eq_sum_esymm (List.ofFn (ξ · x |>.1))).trans (by simp [heckePoly,
+      (Multiset.prod_X_sub_X_eq_sum_esymm (List.ofFn (ξ · x |>.1))).trans (by simp [doubleCosetPoly,
       mul_div_cancel₀, mul_assoc]), fun j ↦ sub_eq_zero.1 (Not.imp_symm (b.1 _) (by
       simp +contextual (maxDischargeDepth := 4) [-mem_levelSpace, (isBiInvariant_basicDoubleCoset
-        j).heckeFun_adjoint _ _ b.2, IsBiInvariant, ↓(isBiInvariant_basicDoubleCoset
-      j).heckeFun_adjoint _ (compactMean_mem_levelSpace u) b.2 (compactMean_mem_levelSpace u),
-        IsBiInvariant.heckeFun_mem, compactMean_mem_levelSpace, b.compactMean_adjoint,
-        ← (isBiInvariant_basicDoubleCoset j).heckeFun_comm, by
-        simpa [partialHecke_zero_eq_heckeGL, -mem_levelSpace] using (l.apply_partialHecke (x := ·)
+        j).convolutionAction_adjoint _ _ b.2, IsBiInvariant, ↓(isBiInvariant_basicDoubleCoset
+      j).convolutionAction_adjoint _ (compactMean_mem_levelSpace u) b.2 (compactMean_mem_levelSpace u),
+        IsBiInvariant.convolutionAction_mem, compactMean_mem_levelSpace, b.compactMean_adjoint,
+        ← (isBiInvariant_basicDoubleCoset j).convolutionAction_comm, by
+        simpa [partialCosetOperator_zero_eq_doubleCosetOperatorGL, -mem_levelSpace] using (l.apply_partialCosetOperator (x := ·)
           hv · bot_le j)]))⟩ |> fun k ↦ ((sphericalCompat_std w (by simp) (he.of_mem_cyclicSpan (by
       simpa using compactMean_mem_cyclicSpan 1 h) fun c ↦ o (l.eq_zero_of_eq_zero_on_spherical hv
       (fun y ↦ (by simpa [·, eq_comm] using G y)) hs (by simp [c, ← compactMean_eq_self (H := Kw ..)

@@ -22,14 +22,15 @@ variable {K K' f} {J : Subgroup G'} {F} (a : G' →* G) (L : W →ₗ[A] W') (h 
   HasFiniteCosets K f) {π'} (hf : ∀ g (k : K), f (g * k) = f g) (hf' : ∀ g k, χ' k * f (k * g) =
   f g) (h1 : v ∈ levelSpace (A := A) π K)
 
-lemma heckeFun_sum v : heckeFun π K f v = ∑ q ∈ h.toFinset, f q.out • π q.out v := by
-  rw [heckeFun, finsum_eq_sum_of_support_subset] <;> aesop
+lemma convolutionAction_sum v : convolutionAction π K f v = ∑ q ∈ h.toFinset, f q.out • π q.out v := by
+  rw [convolutionAction, finsum_eq_sum_of_support_subset] <;> aesop
 
-attribute [local simp] indicator heckeFun_sum mem_doubleCoset
+attribute [local simp] indicator convolutionAction_sum mem_doubleCoset
 
 include h in
-lemma map_heckeFun : (∀ g, L (π g v) = π' g (L v)) →
-    L (heckeFun π K f v) = heckeFun π' K f (L v) := by aesop
+lemma map_convolutionAction : (∀ g, L (π g v) = π' g (L v)) →
+    L (convolutionAction π K f v) = convolutionAction π' K f (L v) := by
+                                                       aesop
 
 lemma levelSpace_anti : K ≤ K' → levelSpace π K' ≤ levelSpace π K := by aesop_cat
 
@@ -51,51 +52,53 @@ distinct and cover the support of f, then f lives on finitely many cosets and ac
 f(r_i)π(r_i)v.
 
 Known result: Abstract Hecke operators of a pair (G,K), level eigenspaces, weighted class sums. -/
-lemma heckeFun_eq_sum {ι s} {r : ι → G} (hr : InjOn (@mk _ _ K <| r ·) (SetLike.coe s))
-    (hs : ∀ g, f g ≠ 0 → ∃ i ∈ s, (r i : G ⧸ K) = g) : HasFiniteCosets K f ∧ heckeFun π K f v =
+lemma convolutionAction_eq_sum {ι s} {r : ι → G} (hr : InjOn (@mk _ _ K <| r ·) (SetLike.coe s))
+    (hs : ∀ g, f g ≠ 0 → ∃ i ∈ s, (r i : G ⧸ K) = g) : HasFiniteCosets K f ∧ convolutionAction π K f v =
   ∑ i ∈ s, f (r i) • π (r i) v := have H := (out_eq' · ▸ mem_image.2 ∘ hs _)
-  ⟨(toFinite _).subset H, (axiomOfChoice (mk_out_eq_mul K)).rec (by simp_all [heckeFun,
+  ⟨(toFinite _).subset H, (axiomOfChoice (mk_out_eq_mul K)).rec (by simp_all [convolutionAction,
     finsum_eq_sum_of_support_subset _ (H · ∘ left_ne_zero_of_smul)])⟩
 
 /-- Let f(gk) = f(g) for k in K, v fixed by K, and θ : G' → G induce an injection G'/J → G/K
 covering the support of f. If f(θq) = 0 off a finite set s of cosets, f lives on finitely many
 cosets and sends v to ∑_{q∈s} f(θq)π(θq)v. -/
-lemma heckeFun_eq_sum_pullback s (θ : _ → G) (hθ : ∀ g, f g ≠ 0 → ∃ x, (θ x : G ⧸ K) = g)
+lemma convolutionAction_eq_sum_pullback s (θ : _ → G) (hθ : ∀ g, f g ≠ 0 → ∃ x, (θ x : G ⧸ K) = g)
     (H : ∀ a b, (θ a)⁻¹ * θ b ∈ K ↔ a⁻¹ * b ∈ J) (hs : ∀ q ∉ s, f (θ (q : _ ⧸ J).out) = 0) :
-    HasFiniteCosets K f ∧ heckeFun π K f v = ∑ q ∈ s, f (θ q.out) • π (θ q.out) v := by
-  apply heckeFun_eq_sum hf <;> simp_all [← QuotientGroup.eq, exists_mk]; peel hθ
+    HasFiniteCosets K f ∧ convolutionAction π K f v = ∑ q ∈ s, f (θ q.out) • π (θ q.out) v := by
+  apply convolutionAction_eq_sum hf <;> simp_all [← QuotientGroup.eq, exists_mk]; peel hθ
   grind [@QuotientGroup.eq _ _ K, mul_inv_cancel_left, Quotient.out_eq]
 
 /-- Let a : G' → G be surjective, a⁻¹(K) = J, f(gk) = f(g) and π(k)v = v for k in K, and F = f∘a
 nonzero on finitely many cosets gJ. If ρ(g)v = π(a(g))v, then F via ρ and f via π send v to the same
 vector. -/
-lemma heckeFun_comp (hF : HasFiniteCosets J F) (ha : Surjective a) (hK : ∀ g, a g ∈ K ↔ g ∈ J) {ρ}
-    (hρ : ∀ g, ρ g v = π (a g) v) (e : ∀ g, F g = f (a g)) : heckeFun ρ J F v = heckeFun π K f v :=
-  by simp_all [heckeFun_eq_sum_pullback _ _ hF.toFinset a (ha.forall.2 _), ← hK]
+lemma convolutionAction_comp (hF : HasFiniteCosets J F) (ha : Surjective a) (hK : ∀ g, a g ∈ K ↔ g ∈ J) {ρ}
+    (hρ : ∀ g, ρ g v = π (a g) v) (e : ∀ g, F g = f (a g)) : convolutionAction ρ J F v = convolutionAction π K f v :=
+  by simp_all [convolutionAction_eq_sum_pullback _ _ hF.toFinset a (ha.forall.2 _), ← hK]
 
 include h
 
-lemma apply_heckeFun x : HasFiniteCosets K (f <| x⁻¹ * ·) ∧ heckeFun π K (f <| x⁻¹ * ·) v = π x
-  (heckeFun π K f v) := by simp_all [heckeFun_eq_sum_pullback _ h1 h.toFinset (x * ·) (fun _ ↦
+lemma apply_convolutionAction x : HasFiniteCosets K (f <| x⁻¹ * ·) ∧ convolutionAction π K (f <| x⁻¹ * ·) v = π x
+  (convolutionAction π K f v) := by
+                           simp_all [convolutionAction_eq_sum_pullback _ h1 h.toFinset (x * ·) (fun _ ↦
   ⟨x⁻¹ * ·, _⟩)]
 
 /-- Let f, f' be nonzero at finitely many representatives of G/K, f right K-invariant, v fixed
-by K. Then f'(fv) = (f' ∗ f)v for the action `heckeFun`, where (f' ∗ f)(x) = ∑
+by K. Then f'(fv) = (f' ∗ f)v for the action `convolutionAction`, where (f' ∗ f)(x) = ∑
 f'(g)f(g⁻¹x) over the representatives g.
 
 Known result: Abstract Hecke operators of a pair (G,K), level eigenspaces, weighted class sums. -/
-lemma heckeFun_heckeFun {f'} (h' : HasFiniteCosets K f') : heckeFun π K f' (heckeFun π K f v) =
-  heckeFun π K
-  (fun x ↦ ∑ q ∈ h'.toFinset, f' q.out * f (q.out⁻¹ * x)) v := have := apply_heckeFun h hf h1
-  by simp_all [↓heckeFun_sum, heckeFun, sum_smul, finsum_sum_comm, fun_smul_left (this _).1,
+lemma convolutionAction_convolutionAction {f'} (h' : HasFiniteCosets K f') : convolutionAction π K f' (convolutionAction π K f v) =
+  convolutionAction π K
+  (fun x ↦ ∑ q ∈ h'.toFinset, f' q.out * f (q.out⁻¹ * x)) v := have := apply_convolutionAction h hf h1
+  by simp_all [↓convolutionAction_sum, convolutionAction, sum_smul, finsum_sum_comm, fun_smul_left (this _).1,
     fun_smul_right]
 
 include hf'
 
-lemma heckeFun_mem_levelSpace : heckeFun π K f v ∈ levelSpace π _ χ' := (by
-  simp [↓← (apply_heckeFun h hf h1 _).2, heckeFun, ← hf' (_ * _) ·, fun_smul_left h])
+lemma convolutionAction_mem_levelSpace : convolutionAction π K f v ∈ levelSpace π _ χ' := (by
+  simp [↓← (apply_convolutionAction h hf h1 _).2, convolutionAction, ← hf' (_ * _) ·, fun_smul_left h])
 
 omit h hf hf'
 
-lemma IsBiInvariant.heckeFun_mem (hb : IsBiInvariant K f) :
-  heckeFun π K f v ∈ levelSpace π K := by simp_all [↓heckeFun_mem_levelSpace]
+lemma IsBiInvariant.convolutionAction_mem (hb : IsBiInvariant K f) :
+  convolutionAction π K f v ∈ levelSpace π K := by
+                                          simp_all [↓convolutionAction_mem_levelSpace]

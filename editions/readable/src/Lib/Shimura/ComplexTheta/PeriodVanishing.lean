@@ -11,7 +11,7 @@ periods of automorphic forms and special values of standard automorphic L-functi
 
 This file: Vanishing theta descent to the split group forces zero period over the stabiliser. -/
 
-open ContinuousMap Subgroup AddChar G Gf MatMul Matrix MeasureTheory Space WeilData Splitting
+open ContinuousMap Subgroup AddChar G Gf MatMul Matrix MeasureTheory Space OscillatorData Splitting
 
 attribute [local simp ←] Circle.coe_inv_eq_conj conjTranspose_mul ext_iff add_mul map_add map_mul
 
@@ -23,7 +23,7 @@ the part of K₀ = `Kf` above T ∪ T̄, and satisfy `DescentsVanish` for ℍ^{n
 period ∫Y(h₁u)du over [U(I_{n₂})] vanishes for every h₁ in the first block.
 
 Known result: Fourier coefficients of theta lifts as periods over stabilisers. -/
-lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n₁]
+lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype n₁]
     [Fintype n₂] {T Y} (c : Continuous Y) (hY : (stdSpace E n).Γ.FixesLeft Y) (hK : HasLevel Y
     (Kf E n ⊓ supportedOn n T)) (o : n₁ ⊕ n₂ ≃ n) hs (h :
   DescentsVanish (hypSpace E n₁) (stdSpace ..) (1 * upsilonU1 ^ Fintype.card
@@ -92,7 +92,7 @@ lemma period_eq_zero {E n n₁ n₂} [Field E] [CMType E] [WeilData E] [Fintype 
     simp [lAdelic, kAdelic, A, hyperbolicSplitting])⟩).mixedTerm_omega_vacElem
   simpa [-mulVec_smul, ↓sourceTerm_levi, sourceTerm_eq_adapted_mixedTerm, by simpa [V] using hc, η,
     t, hm, e, Φ, V, c0, centreCoeff, invDifferentIdele, star_mulVec, dotProduct_mulVec,
-    pairWeil_apply, integrable_const_mul_iff, mul_left_comm _ c',
+    pairOscillator_apply, integrable_const_mul_iff, mul_left_comm _ c',
     adelicHeis, vacElem_apply_eq_prod_lineTheta, Finset.univ_eq_empty, thetaTerm,
     Subsingleton.eq_one (onHom (1, _)), funext_iff] using!
     A.centreCoeff_eq_integral_stabilizer (IsFiniteMeasure.lintegral_lt_top_of_bounded_to_ennreal

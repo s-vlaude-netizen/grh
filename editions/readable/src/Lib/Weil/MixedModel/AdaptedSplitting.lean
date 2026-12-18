@@ -27,14 +27,14 @@ variable (V V₀)
 
 lemma Space.ratMap_mul_ratMap i k : V.ratMap V₀ i * V₀.ratMap V₁ k = V.ratMap V₁ (i * k) := by simp
 
-lemma Space.map_mulVec_mem_ratVectors [Fintype p] [WeilData E] c : ∀ b ∈ _root_.ratVectors E p,
+lemma Space.map_mulVec_mem_ratVectors [Fintype p] [OscillatorData E] c : ∀ b ∈ _root_.ratVectors E p,
   .map c toAdele *ᵥ b ∈ _root_.ratVectors E q | _, ⟨a, rfl⟩ => ⟨_, funext (toAdele.map_mulVec c a)⟩
 
 variable [Fintype p] [Fintype q]
 
-variable {V V₀} [WeilData E] (D : V.Splitting V₀ p) (D' : V₀.Splitting V₁ q)
+variable {V V₀} [OscillatorData E] (D : V.Splitting V₀ p) (D' : V₀.Splitting V₁ q)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma Space.Splitting.comp_kAdelic : (D.comp D').kAdelic =
   D.kAdelic.fromCols (D.iAdelic * D'.kAdelic) := by simp
 
@@ -57,7 +57,7 @@ lemma Space.Splitting.zeroTerm_congr (D' : V.Splitting _ q) (hk : D.kᴴ * V.J *
   D.kAdelic).toLin' _ (V.pairingMatrix_at_point_eq_map .. ▸ map_mulVec_mem_ratVectors _) (⟨D.kCoord *ᵥ
   D'.kAdelic *ᵥ ·, _⟩)] <;> simp_all [iCoord, lCoord, ↓conjTranspose_mul, ↓isContPeriodic_along_k]
 
-variable {E : Type} [Field.{0} E] [CMType E] [WeilData E] {n : Type} (p : Type) [Fintype n]
+variable {E : Type} [Field.{0} E] [CMType E] [OscillatorData E] {n : Type} (p : Type) [Fintype n]
   [Fintype.{0} p] {s : n → ℤˣ} (V : Space E n s)
 
 /-- Every q×p matrix k over E with a left inverse and k*Jk = 0, J the Gram matrix of V, is the

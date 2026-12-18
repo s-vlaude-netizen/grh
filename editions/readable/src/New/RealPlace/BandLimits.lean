@@ -6,10 +6,10 @@ New.Filling.FillingData).
 This file: Band limits and energy bound for cut Bessel function at a real place. -/
 
 
-open Matrix MeasureTheory Measure Fintype Real ENNReal InnerProductSpace Finset IsCutBessel Function
+open Matrix MeasureTheory Measure Fintype Real ENNReal InnerProductSpace Finset IsCutEquivariant Function
   Norms.L2Operator Level Gauge
 variable {𝔰 : Shape} {s I} [Fintype I] {rep ρ b n} {F W : C(𝔰.G₁, EuclideanSpace ℂ I)}
-  (hF : IsCutBessel F rep ρ s b W n) {p}
+  (hF : IsCutEquivariant F rep ρ s b W n) {p}
 
 variable (F) in
 /-- The vector Ξ(p) = ω(p)J_F(γ_p) (`normCorrelation`), with γ_p = w_{(p₁,…,p_ϱ)}·w_ϱ(p_n/min(1,
@@ -21,9 +21,9 @@ attribute [local simp] swapRatio ContinuousLinearMap.inner_map_map_of_mem_unitar
   Unitary.map_mem cellDensity sqrt_eq_zero' abs_of_pos normCorrelation embedH_mem_floorGroup
   cellChart_mem swapElem_mul_left_comm
 
-/-- If F satisfies `IsCutBessel`, the normalised Bessel integral Ξ(p) = `sieveVector` F p is a
+/-- If F satisfies `IsCutEquivariant`, the normalised Bessel integral Ξ(p) = `sieveVector` F p is a
 continuous function of p. -/
-lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at fun p ↦ by
+lemma IsCutEquivariant.continuous_sieveVector : Continuous (sieveVector F) := .of_at fun p ↦ by
   choose L _ a _ using hF.exists_gauge_isHead _ p p 0
   refine have : Continuous fun c : (_ → ℂˣ) × 𝔰.G₁ ↦ cellChart 𝔰 𝔰.ϱ (c.1 𝔰.ϱ) :=
       continuous_U_iff_matrix.2 (.congr ?_ fun _ ↦ by simp [cellChart, field]; rfl); .smul
@@ -34,19 +34,19 @@ lemma IsCutBessel.continuous_sieveVector : Continuous (sieveVector F) := .of_at 
     · ▸ by simp))).continuousAt ((Set.finite_Iic _).eventually_all.2 fun i l ↦ (ContinuousAt.norm
     ?_).eventually_le_const ((a i l).trans_lt (by simp)))) <;> fun_prop (disch := simp [ne_of_gt])
 
-/-- Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutBessel`. If W
+/-- Let W, F be a cut pair of Bessel functions with the numerical conditions of `IsCutEquivariant`. If W
 has Schur's bound with constant deg⁻¹|I|, where 0 < deg and deg·Θ ≤ b^{4r²} (Θ =
 `Shape.bandConst`), then F has the band
 limits `HasBandLimits` for some forms J.
 
 Real-place Bessel integrals: band limits, energy and open-cell bound. -/
-lemma hasBandLimits_of_isCutBessel [Nonempty I]
+lemma hasBandLimits_of_isCutEquivariant [Nonempty I]
     {deg} (hd : 0 < deg) (hS : SchurLe W (.ofReal deg⁻¹ * card I))
   (hD : deg * 𝔰.bandConst ≤ b ^ (4 * 𝔰.r ^ 2)) : ∃ J, HasBandLimits b F deg J := by
   let δ := hF.complexLevel.upperPairing 0 (translatePairing F W 1) 1
   obtain ⟨c, Γ, ⟨_, _, a⟩, ⟨_, _, d⟩, hW, b2, _, B, _, v, H, l⟩ := hF.isCut_complexLevel, hF.gauge,
-    hF.isCut_complexLevel.1.1, (hF.isBesselFunction .full).1, hF.isBesselFunction .full,
-    hF.two_le_b, hF.k_eq, hF.isBesselFunction .cut, hF.invariantMeasureRatio_spec
+    hF.isCut_complexLevel.1.1, (hF.isEquivariantFunction .full).1, hF.isEquivariantFunction .full,
+    hF.two_le_b, hF.k_eq, hF.isEquivariantFunction .cut, hF.invariantMeasureRatio_spec
   choose _ _ x y _ using (hF.exists_gauge_isHead 𝔰.ϱ · · 0)
   refine ⟨fun i p q ↦ ite (i ≤ 𝔰.ϱ) (hF.formConst * hF.complexLevel.floorForm i p q
     F 1) ⟪sieveVector F p, sieveVector F q⟫_ℂ, ⟨by simp [wave], fun i p q ξ hi ↦
@@ -60,7 +60,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     by_cases! t : ‖(p 𝔰.ϱ).1‖ ≤ 1
     simp [sieveVector, *]
     obtain ⟨k, k', rfl⟩ := cartan_decomposition h e t
-    simp [sieveVector, *, inner_besselCorrelation _ c F.2 (x p q)]
+    simp [sieveVector, *, inner_equivariantCorrelation _ c F.2 (x p q)]
     nth_rw 2 [← integral_mul_left_eq_self _ (embedH k, embedH k)]; simp [mul_assoc, ← map_inv _ k',
       -map_inv, B.3, swapElem_mul_left_comm]⟩
   obtain h | rfl := hi.lt_or_eq
@@ -72,7 +72,7 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
       | _, ⟨z, rfl⟩ => ?_)
   by_cases! hl : ‖z.1‖ ≤ 1; simp [sieveVector, *]
   erw [← stackMeasure_top, (by simp [descConv_add] : _ ∗ₘ _ = hF.complexLevel.groupMeasure), v]
-  simp [sieveVector, inner_besselCorrelation _ c F.2 (x p q) (y p q), prod_smul_left,
+  simp [sieveVector, inner_equivariantCorrelation _ c F.2 (x p q) (y p q), prod_smul_left,
     prod_smul_right, realFramePairingMatrix_cellChart hl,
     mul_left_comm _ (wave _), ← mul_assoc _ _ (integral ..)]
   rw [← (measurePreserving_prod_mul_swap ..).hasLaw.integral_comp (by fun_prop)]
@@ -105,8 +105,8 @@ lemma hasBandLimits_of_isCutBessel [Nonempty I]
     ← ENNReal.mul_div_cancel_right' id (e.trans_ne coe_ne_top).elim, div_le_of_le_mul]
   grw [← sq, mul_assoc, mul_assoc, ← hS _ i, ← hF.lintegral_sq_cut_le, ← sq_lintegral_le
     (by fun_prop) (Measurable.aemeasurable (by fun_prop)) fun z ↦ (mul_pow ..).le, ← mul_pow, ← H _
-    (by fun_prop) (by simp +contextual [B.enorm_besselS_mul (mem_unitriGroup_of_mem_besselU _),
-    hW.enorm_integral_besselS_mul (mem_unitriGroup_of_mem_besselU _)]), e,
+    (by fun_prop) (by simp +contextual [B.enorm_equivarianceGroup_mul (mem_unitriGroup_of_mem_levelUnipotent _),
+    hW.enorm_integral_equivarianceGroup_mul (mem_unitriGroup_of_mem_levelUnipotent _)]), e,
     ofReal_le_enorm, ← Complex.ofRealLI.enorm_map, ← LinearIsometry.integral_comp_comm,
     integral_congr_ae (.of_forall fun x ↦ .trans (b := β x * δ x) (by by_cases x ∈ s <;> simp [β, *,
     RCLike.conj_mul]) (integral_const_mul ..).symm), integral_integral_swap ⟨by fun_prop,

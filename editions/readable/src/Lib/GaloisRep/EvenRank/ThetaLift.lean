@@ -23,14 +23,14 @@ some F ≠ 0 of weight κ' on I_{n+s} is spherical where f is; its rescaled Heck
 P·∏_{l<s}(X − θ_l(ϖ)), with θ_l given by `AutChar.HasWeight.toAlgebraic`.
 
 Known result: Theta lift to larger rank, the step that reduces even rank to odd rank. -/
-lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Fintype n] [Nonempty n]
+lemma exists_theta_lift_doubleCosetPoly {E n} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Nonempty n]
   {κ κ' e s c}
   {b : AutChar E} (hb : b.HasWeight c 1) (hc : c ≤ e) (hκ : κ' = fun v h ↦ ite (h < card n) (κ v h)
   (ite (h = card n) (e v - c v).toNat 0)) (f : AlgForm n κ e) (h₀ : f.1 ≠ 0) (hs : card n < s) : ∃ F
   ∈ (stdSpace E (Fin (card n + s))).forms (κ', 0), F ≠ 0 ∧ ∀ {w}, f.1 ∈ sphericalAt
-  (rightRegular ℂ ..) w → F ∈ sphericalAt (rightRegular ℂ ..) w ∧ ∀ {hw P}, HasHeckePolyAt f.1 w hw
-  P → ∃ Q, HasHeckePolyAt F w hw Q ∧ Q.scaleRoots (heckeCoeff (hb.toAlgebraic s s).1.1 ∅ w) =
-  P * ∏ l : Fin s, (X - C (heckeCoeff (hb.toAlgebraic (card n + s) (s - l)).1.1 ∅ w)) := by
+  (rightRegular ℂ ..) w → F ∈ sphericalAt (rightRegular ℂ ..) w ∧ ∀ {hw P}, HasDoubleCosetPolyAt f.1 w hw
+  P → ∃ Q, HasDoubleCosetPolyAt F w hw Q ∧ Q.scaleRoots (ideleClassCharCoeff (hb.toAlgebraic s s).1.1 ∅ w) =
+  P * ∏ l : Fin s, (X - C (ideleClassCharCoeff (hb.toAlgebraic (card n + s) (s - l)).1.1 ∅ w)) := by
   let W := stdSpace E (Fin (card n + s))
   let H : OpenSubgroup _ := ⟨rightStab f.1, f.2.1⟩
   obtain ⟨⟨x, _, _, ρ, _⟩, ⟨B, o, h₂⟩, N, _, h₃⟩ :=
@@ -40,14 +40,14 @@ lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Finty
   -- a sharp datum for a level inside the stabiliser `H` of `f`, off the poles of `z`
   have ⟨_, _, _, L⟩ : ∃ F J c,
     IsSharp (S := stdSpace E n) (T := W) b {w | 1 < v (z w)} F (H.1 ⊓ J) c := by
-    refine ⟨_, (MulAction.stabilizer ..).comap ((pairWeil (stdSpace ..) W ..).comp (.prod (.inr ..)
+    refine ⟨_, (MulAction.stabilizer ..).comap ((pairOscillator (stdSpace ..) W ..).comp (.prod (.inr ..)
       1)).toHomUnits, _, by simp,
       finHeisOp_mem_finitePart (matToVec (z • x)) vacElem_mem_finitePart, fun A _ a ↦ by
       simp [← mul_assoc, *, (@idem_mul_mem_Ô _ _ _ A.conjClosure z).2 (by
       rintro _ (h | h) <;> simpa [← v_star_apply, z] using a.le_compl_left h)],
       fun g c ↦ .symm (ite_eq_iff'.2 ⟨(congrArg _ ·.1.2.symm), fun r ↦ ?_⟩), rfl, by tauto⟩
     set D := g⁻¹.1.1 - 1 with ← e; simp [sub_eq_iff_eq_add] at e
-    erw [weilMatrixCoeff, pairWeil_apply, onHom_fin, omega_finHeisOp, omega_vacElem,
+    erw [oscillatorMatrixCoeff, pairOscillator_apply, onHom_fin, omega_finHeisOp, omega_vacElem,
       ← dataInner_finHeisOp _ (-matToVec (z • x))]; simp
     erw [← projOn_vacElem, dataInner_projOn, map_projOn_eq_const _ (projOn _ ⊤ ∘L finHeisOp .. ∘L
       _), map_zero] <;> simp [rep_apply_apply]; intro u _ q; have q p := q (ρ p)
@@ -59,9 +59,9 @@ lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Finty
     simp (disch := simp [*]) at q; have k := inv_mem_iff (x := g).1 (mem_Kf.2 (by simp [*]))
     cases r ⟨⟨(mul_mem_cancel_left (h₃ ⟨componentOn_mem_Kf (inv_mem k), (⟨_, q · ·, by
       erw [← smul_def (N : E)]; simp [z, *, componentOn, U.cutAt, cutGL, sub_smul]; rfl⟩)⟩)).1
-      (h₂ (by simp_all [componentOn_mem_Kf])), (pairWeil_apply ..).trans (.trans (by
-      erw [omega_finHeisOp, ← map_smul, kronecker_mulVec_eq_matToVec, ← pairWeil_apply,
-        pairWeil_eq_smul_of_projOn_eq ⊤] <;> simp [hb.apply_det_eq_one, *,
+      (h₂ (by simp_all [componentOn_mem_Kf])), (pairOscillator_apply ..).trans (.trans (by
+      erw [omega_finHeisOp, ← map_smul, kronecker_mulVec_eq_matToVec, ← pairOscillator_apply,
+        pairOscillator_eq_smul_of_projOn_eq ⊤] <;> simp [hb.apply_det_eq_one, *,
       x.mul_add, Dᴴ.mul_assoc, ↓vecToMat_matToVec, add_comm]) (congrArg _ (finHeisOp_vacElem (y :=
       matToVec (x * z • D)) fun _ ↦ sum_mem (by simp [*]))))⟩, k⟩
   obtain ⟨⟨_, h⟩, g⟩ := Exists.intro _ (isHCParam_hcParameter n κ e),
@@ -75,17 +75,17 @@ lemma exists_theta_lift_heckePoly {E n} [Field E] [CMType E] [WeilData E] [Finty
       (toAlgForm _ g _).2, Z, fun {w}
       W ↦ have K := L.vacuum_off {w} _ (by simp [z, smul_def, o w (by simpa [funext_iff, LE.le,
         H] using W)]); ⟨fun k ↦ congr($(toAlgForm_formRep ..).1).symm.trans (by
-    rw [A.formRep_formLift 1, pairWeil_eq_smul_of_projOn_eq _ K] <;> simp),
+    rw [A.formRep_formLift 1, pairOscillator_eq_smul_of_projOn_eq _ K] <;> simp),
         fun ⟨_, r, e, u⟩ ↦ have G := (isSphericalWith_toAlgForm_iff ..).2 (isSphericalWith_formLift
           (card_fin _) (by simp [CharUnramifiedAt]) (hb.charUnramifiedAt rfl rfl) ‹_› K A
-          ((isSphericalWith_toAlgForm_iff ..).1 (isSphericalWith_of_heckeSplit W
-          u))); have a := (exists_heckeSplit_eq_smul ..).choose_spec _ G; (fun K ↦
+          ((isSphericalWith_toAlgForm_iff ..).1 (isSphericalWith_of_splitDoubleCosetOperator W
+          u))); have a := (exists_splitDoubleCosetOperator_eq_smul ..).choose_spec _ G; (fun K ↦
             ⟨_, K, eq_of_infinite_eval_eq _ _ (infinite_of_finite_compl
             ((eventually_cofinite_ne 0).mono fun x z ↦ ?_))⟩) ⟨G.1, _, rfl, a⟩⟩⟩
-  rw [e, eval_mul, eval_heckePoly, ← mul_div_cancel₀ x, scaleRoots_eval_mul, (K.isMonicOfDegree
-    Z).1, eval_heckePoly, ← mul_assoc, ← mul_pow,
-    ((smul_left_inj Z).1 ((isSphericalWith_of_heckeSplit G.1 a).2 _ ▸ G.2 _ :)).trans (mul_comm ..),
-    eval_prod, card_fin, pow_add, ← Fin.prod_const s, trivialHecke, mul_mul_mul_comm,
+  rw [e, eval_mul, eval_doubleCosetPoly, ← mul_div_cancel₀ x, scaleRoots_eval_mul, (K.isMonicOfDegree
+    Z).1, eval_doubleCosetPoly, ← mul_assoc, ← mul_pow,
+    ((smul_left_inj Z).1 ((isSphericalWith_of_splitDoubleCosetOperator G.1 a).2 _ ▸ G.2 _ :)).trans (mul_comm ..),
+    eval_prod, card_fin, pow_add, ← Fin.prod_const s, trivialDoubleCosetPoly, mul_mul_mul_comm,
     Finset.prod_range, ← Finset.prod_mul_distrib] <;> congr! 3 <;> simp [frobValue, field,
-    HasWeight.toAlgebraic, w.q_eq_sqrt_sq, IdeleClassChar.atUnif, heckeCoeff, spaceChar,
+    HasWeight.toAlgebraic, w.q_eq_sqrt_sq, IdeleClassChar.atUnif, ideleClassCharCoeff, spaceChar,
     zpow_add₀, zpow_sub₀, zpow_mul (_ : ℂ), z]; ring

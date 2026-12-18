@@ -12,7 +12,7 @@ unitary quotient. -/
 noncomputable section
 open MatMul Space Matrix MeasureTheory Measure Subgroup Fintype
 variable {E ι ι' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] {ε ε'} {V : Space E ι ε}
-  {V' : Space E ι' ε'} [A : WeilData E] (x y) (a : ∀ n [Fintype n], AutChar E)
+  {V' : Space E ι' ε'} [A : OscillatorData E] (x y) (a : ∀ n [Fintype n], AutChar E)
 /-- The additive map y ↦ x'⁻¹ y x, taking an adelic matrix V → V' in rational coordinates to its
 coordinates in the adelic frame of Hom(V, V'). -/
 def Space.homAtPoint (V : Space E ι ε) (V' : Space E _ ε') := show Matrix ι' ι
@@ -23,9 +23,9 @@ variable (V V') in
 rational coordinates. -/
 abbrev Space.homBicharacter :=
   (adelicHeis E (homSigns ε ε')).β (V.homAtPoint V' x) (V.homAtPoint V' y)
-/-- The representation `pairWeil` of U(V) × U(V′) on 𝒮(Hom(V, V′)) with twist (a ι)(det h)·(a
+/-- The representation `pairOscillator` of U(V) × U(V′) on 𝒮(Hom(V, V′)) with twist (a ι)(det h)·(a
 ι′)(det g)⁻¹, where ι, ι′ index the bases of V, V′. -/
-abbrev Space.twistedPairWeil := pairWeil V V' (a ι) (a ι')
+abbrev Space.twistedPairOscillator := pairOscillator V V' (a ι) (a ι')
 lemma Space.homBicharacter_eq : V.homBicharacter V' x y = stdAddChar E
   (toAdele (A.j / 2) * (V.formAdjoint V' y * x).trace) := by simp [homBicharacter, adelicHeis,
   homAtPoint, kronecker_mulVec_eq_matToVec, formAdjoint, map_J_inv, map_J, V.x.1.trace_mul_cycle']
@@ -37,11 +37,11 @@ lemma Space.finCoord_homAtPoint : finCoord (V.homAtPoint V' x) =
 adelic matrix x : V → V′ given in rational coordinates. -/
 abbrev Space.homHeisOp := (V.hom V').ϱ (V.homAtPoint V' x)
 /-- The k o are theta lifts for the characters a o: for every polynomial P and functional t, some t′
-satisfies ∫ θ(`twistedPairWeil` (a o) (g, h)(v_P ⊗ Φ))·t(g_∞⁻¹φ(g_f)) dg = t′(h_∞⁻¹(k o Φ φ)(h_f))
+satisfies ∫ θ(`twistedPairOscillator` (a o) (g, h)(v_P ⊗ Φ))·t(g_∞⁻¹φ(g_f)) dg = t′(h_∞⁻¹(k o Φ φ)(h_f))
 for all o, Φ, φ, h. -/
 def Space.IsThetaLift {O : Type*} κ e e' (a : O → _) (k : O → ((stdSpace E ι).hom
   (stdSpace E ι')).finitePart →ₗ[ℂ] AlgForm (E := E) ι κ e →ₗ[ℂ] AlgForm ι' κ e') := ∀ P t, ∃ t',
-  ∀ o Φ φ h, ∫ g, θ _ (twistedPairWeil (a o) (g, h) (integrated _ (polyVector _ P) Φ.1)) *
+  ∀ o Φ φ h, ∫ g, θ _ (twistedPairOscillator (a o) (g, h) (integrated _ (polyVector _ P) Φ.1)) *
   algFormCoeff 1 t φ g ∂(stdSpace ..).quotMeasure = algFormCoeff 1 t' (k o Φ φ) h
 
 namespace Grading

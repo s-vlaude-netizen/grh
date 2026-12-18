@@ -19,7 +19,7 @@ lemma Parameters.herm_mem_quadInt x (h : finiteImage id x ∈ Ô (P.E s)) (k :
   (relDifferent_spec isPrimitiveRoot_zetaInt).2.1.ge ⟨x * star y, by
   simpa [Submodule.mem_span_singleton, -map_inv₀] using ⟨⟨_, algebraMap_mem_Ô.1 (by
   convert mul_mem (mem_Ô.2 (v_alpha_mul_relDifferentGen · |>.le))
-    (mul_mem h (star_mem_Ô k)); simp [finiteImage, WeilData.α]
+    (mul_mem h (star_mem_Ô k)); simp [finiteImage, OscillatorData.α]
   grind [Units.mul_inv, star_mul, star_one])⟩, div_eq_of_eq_mul (by simp) rfl⟩, rfl⟩)
 
 omit [PadicPlace p] in
@@ -39,7 +39,7 @@ lemma Parameters.norm_iota_periodFactor τ : ‖ιₚ (P.periodFactor s)‖ = �
     (@valuation_map_relDifferentGen P s (galOfPlaceInt u) (MulAction.injective _) _)
   rw [← pow_left_inj₀ _ _ (ne (Fintype.card (P.Φ s))), ← norm_pow, ← map_pow] <;> simp_all
     [periodFactor, div_pow, P.cmCurve.chowla_selberg.choose_spec, NNReal.eq_iff,
-    WeilData.norm_map_chiFin, vacuumRoot, apply_ite, @starRingEnd_apply (P.E s), ← phi_mul,
+    OscillatorData.norm_map_chiFin, vacuumRoot, apply_ite, @starRingEnd_apply (P.E s), ← phi_mul,
     (show Φ · (P.c₀InE s).val = _ from phi_algebraMap ..)]
 lemma Parameters.norm_periodFactor_mul_conj_le_one (h :
   finiteImage id y ∈ Ô (P.E s)) τ : ‖ιₚ (P.periodFactor s * conj (Φ τ y))‖ ≤ 1 := by
@@ -144,4 +144,4 @@ lemma Parameters.exists_isTightFrame {m R} (hR : (P.d * P.N₁ s) ^ 6 * (R + 1) 
                simpa [field, -coe_zetaInt] using mod_cast by grobner
   by_cases g : P.c₀InE s ∈ v.1 <;> [convert I (relDifferentGen ..) ⟨t * V l, by grind⟩; convert I
     (P.c₀InE s ^ N) (.mul_right ⟨n * e * w + f * (-z) ^ N * t, by grind [mul_pow, congr((t + $he,
-    t + $hf))]⟩ _)] <;> simp [finiteImage, WeilData.α, α, g, v.valuation_eq_one_iff_notMem.2]
+    t + $hf))]⟩ _)] <;> simp [finiteImage, OscillatorData.α, α, g, v.valuation_eq_one_iff_notMem.2]

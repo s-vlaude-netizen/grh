@@ -32,12 +32,12 @@ variable {O Γ} [OverGp Γ p] (F) (K : Γ → _ → Prop) (U : _ → Finset ℤ)
 
 /-- The twisted dual L^∨(1) = Hom_O(L, O(1)) of a lattice L, with Γ acting on O(1) through the
 cyclotomic character. -/
-abbrev GalLattice.tateDual := mk _ (L.ρ.linHom (actionRep O O χ))
+abbrev GalLattice.cyclotomicDual := mk _ (L.ρ.linHom (actionRep O O χ))
 
 /-- Y is admissible for periods fixed both near 1 and F-almost everywhere, has jumps in U(g) at
 each embedding g, and Q kills (s, 0) whenever K(s, Q) and j(s) is in inertia. -/
 def InClass := IsAdmissible Y.ρ (nearOne Γ ⊔ F) ∧ (∀ g u, jump Y.ρ g u ≠ 0 → u ∈ U g) ∧
-  ∀ s Q, K s Q → IsWeilPair (toGp s) 0 → IsKilledBy Y.ρ s 0 Q
+  ∀ s Q, K s Q → IsFrobeniusPowerPair (toGp s) 0 → IsKilledBy Y.ρ s 0 Q
 
 lemma InClass.isPotCrys (h : InClass F K U Y) : IsPotCrys Y.ρ := h.1.mono (by simp)
 
@@ -47,7 +47,7 @@ abbrev GalLattice.tensor := mk _ (Y.ρ.tprod L.ρ)
 /-- A pairing of Y and L modulo p^m: an O-linear ψ: Y ⊗ L → O(1) with gψ − ψ = p^m c(g) for a
 crystalline cocycle c, and a Z_p-linear f: O → Z_p. -/
 structure Pairing where
-  (m) (integralForm) (toZp : Dual ℤ_[p] O) (thirdClass : crysCocycles (Y.tensor L).tateDual.ρ)
+  (m) (integralForm) (toZp : Dual ℤ_[p] O) (thirdClass : crysCocycles (Y.tensor L).cyclotomicDual.ρ)
   pow_smul_thirdClass g : p ^ m • thirdClass.1 g = ρ _ g integralForm - integralForm
 
 variable {Y L} (P : Pairing Y L) [Free ℤ_[p] O]

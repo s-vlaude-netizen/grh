@@ -6,7 +6,7 @@ New.Exchange.ExchangeTheorem).
 
 This file: If coefficients at unimodular indices vanish, all standard ramified data are killed. -/
 
-open G Gf MatMul Matrix RingHom SemilocalField WeilData Space.Splitting
+open G Gf MatMul Matrix RingHom SemilocalField OscillatorData Space.Splitting
 
 attribute [local simp] conjTranspose_nonsing_inv isUnit_iff_isUnit_det Matrix.map_neg map_smul'
   Units.smul_def add_mul mul_add mul_assoc mul_sub smul_smul star_idem star_invDifferentIdele_inv
@@ -15,7 +15,7 @@ attribute [local simp] conjTranspose_nonsing_inv isUnit_iff_isUnit_det Matrix.ma
 M, and that ȷT-coefficients of 𝒟Ψ vanish on the parabolic for T = J_{V′} at unimodular
 lattices and for invertible T off the real class of V′. Then 𝒟 kills every standard datum of
 an integral z. -/
-lemma IsEquivariantLift.apply_stdColDatum_eq_zero {E} [Field E] [CMType E] [H : WeilData E] {n a b
+lemma IsEquivariantLift.apply_stdColDatum_eq_zero {E} [Field E] [CMType E] [H : OscillatorData E] {n a b
   m} [Fintype n] [Fintype a] [Fintype b] [Fintype m] {s t r μ} {𝔠 : SplitTameChar E μ} {ρ} {X :
   Space E m r} {W₁ : Space E n s} {W : Space E a t} {M 𝒟} (h : IsEquivariantLift 𝔠 X ρ M 𝒟) (D :
   X.Splitting W₁ b) (D₁ : W₁.Splitting W Unit) [IsBaseAdapted D] [IsBaseAdapted D₁] {t'} (V' : Space

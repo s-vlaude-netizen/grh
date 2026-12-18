@@ -30,7 +30,7 @@ def middleBaseChange := (scaleAt (star p.1) 𝔰.k₀).fromRows (of fun () j ↦
 
 /-- The invertible matrix whose columns are the basis e_a; x_i (i ≠ k₀), v, z; e*_a in standard
 coordinates, where v = x_{k₀}/p̄ + z/(p p̄). -/
-def besselLatticeBasis : GL 𝔰.BesselIndex
+def besselLatticeBasis : GL 𝔰.BasisIndex
   R := by use fromBlocks 1 0 0 (((scaleAt (star p⁻¹.1) 𝔰.k₀).fromBlocks 0 (of fun _ j ↦ ite (j =
   𝔰.k₀) ↑(p * star p)⁻¹ 0) 1).fromBlocks 0 0 1), fromBlocks 1 0 0 (((middleBaseChange 𝔰 p).fromCols
   (fromRows 0 1)).fromBlocks 0 0 1) <;> simp [middleBaseChange, ← star_mul,
@@ -156,20 +156,20 @@ lemma frameImage_one_mulVec : @frameImage A 𝔰 1 *ᵥ i' = init i' ⊕ᵥ ((0 
 lemma frameImage_mulVec γ x : @frameImage A 𝔰 γ *ᵥ x =
   γ *ᵥ frameImage 1 *ᵥ x := by simp [← mul_inclMatrix]
 
-lemma exists_star_vecMul_eq [StarRing A] (J : Matrix 𝔰.BesselIndex _ A) [h : IsHermUnit J] l :
+lemma exists_star_vecMul_eq [StarRing A] (J : Matrix 𝔰.BasisIndex _ A) [h : IsHermUnit J] l :
     ∃ v, star v ᵥ* J = l := ⟨star (l ᵥ* ↑h.2.unit⁻¹), by simp [-coe_units_inv]⟩
 
 variable {A : Type} [CommRing A] [StarRing A] {T : Shape.Form 𝔰 A} {v} in
 /-- Let x = r∑_b j_b f_b with j_b = 0 for b ≥ a, and m = h(v, ·) vanish at f_b for b < a. The
 Eichler map 1 + x h(v, ·) − (v + τh(v,v)x) h(x, ·) is an element u of 𝖴 with σ(u) = r∑_b j_b
 m(f_{b+1}); f is the frame, σ = `simpleRootSum`, τ = `TraceOne.τ` has trace 1. -/
-lemma exists_mem_besselU_eq_eichlerMap [h : IsHermUnit T.splitPairingMatrix] [TraceOne A] a j r {m} (Z :
-  star v ᵥ* T.splitPairingMatrix = m) (l : ∀ b ≥ a, j b = 0) (H : ∀ b < a, m (𝔰.besselFrame b) = 0) :
-  ∃ u ∈ T.besselU, simpleRootSum u = r * m ∘ 𝔰.besselFrame ⬝ᵥ cons 0 (init j) ∧ u.1.1 =
+lemma exists_mem_levelUnipotent_eq_eichlerMap [h : IsHermUnit T.splitPairingMatrix] [TraceOne A] a j r {m} (Z :
+  star v ᵥ* T.splitPairingMatrix = m) (l : ∀ b ≥ a, j b = 0) (H : ∀ b < a, m (𝔰.frameIndices b) = 0) :
+  ∃ u ∈ T.levelUnipotent, simpleRootSum u = r * m ∘ 𝔰.frameIndices ⬝ᵥ cons 0 (init j) ∧ u.1.1 =
   eichlerMap T.splitPairingMatrix (r • frameImage 1 *ᵥ j) v (TraceOne.τ * star v ⬝ᵥ T.splitPairingMatrix *ᵥ v) := by
   refine (exists_unitary_eq_eichlerMap h.1 ?_ ?_ (by simp [star_form h.1, ← add_mul])).imp fun u e ↦
     ⟨?_, ?_, e⟩ <;> simp_all [← Z, eichlerMap, frameImage_one_mulVec, le_last, simpleRootSum,
-    vecMulVec, FI.level, mem_besselU, init, splitPairingMatrix, vecMul,
+    vecMulVec, FI.level, mem_levelUnipotent, init, splitPairingMatrix, vecMul,
     entrywise, forall_fin_succ', sum_univ_succ, mul_sum]
   iterate 2 grind [sum_eq_zero, star_zero]
   congr with x

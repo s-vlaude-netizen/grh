@@ -7,7 +7,7 @@ import New.Rows.CartanIntegrality
 noncomputable section
 
 
-open Finset Real ComplexConjugate Data WeilData Submodule Function.Embedding MeasureTheory LinearMap
+open Finset Real ComplexConjugate Data OscillatorData Submodule Function.Embedding MeasureTheory LinearMap
   Fintype LevelPlaces AuxPair
 variable {P} {D : Data P} (j : D.LiftIndex)
 seal Subgroup.one levelSpace highestWeightRepGauge
@@ -74,7 +74,7 @@ set_option backward.isDefEq.respectTransparency false in
   map_add' := by simp [↓classAut_rowFixingLevel_eq_bot]
   map_smul' a := by simp [↓classAut_rowFixingLevel_eq_bot, smul_comm a, ← smul_sum]
 
-/-- Let β₁ = `lineScale`, β_L = `DividedLattice.weilScalar`, yQ_i = `Data.lineMultiplier` ϑ j i.
+/-- Let β₁ = `lineScale`, β_L = `DividedLattice.oscillatorScalar`, yQ_i = `Data.lineMultiplier` ϑ j i.
 If F♮_i = κ·`cosetKernelSum` of the vectors yQ_i for all choices i, then for good F: κ̄⟨F,
 (θ_j^*)^† gl ζ⟩ = #Γ·g^loss·conj(β₁)·∑_i conj(β_{L_i}) ∫ conj(F F♮_i)·θo(ζ(i, ·)), with
 L_i = `glueLattice`, gl = `comparisonForm`, Γ the r×r matrices mod ϖ² congruent to 1 mod ϖ. -/
@@ -82,7 +82,7 @@ lemma inner_adjoint_comparisonForm {κ} (e : ∀ i g, D.fNatural j i g =
   κ * cosetKernelSum _ (bigChar ϑ j) ((splittingV j ϑ).stackOverGenScalar i.1)
   (.trans inl inl) (lineMultiplier ϑ j i) g) F ζ : conj κ * inner ℂ F ((D.goodLift ϑ j).adjoint
   (comparisonForm j ϑ ζ)) = Nat.card (splittingV j 1).congruenceGroup * D.gProd ^
-  (splittingV j 1).loss * conj (lineScale j).1 * ∑ i, conj (glueLattice j 1 i).1.weilScalar *
+  (splittingV j 1).loss * conj (lineScale j).1 * ∑ i, conj (glueLattice j 1 i).1.oscillatorScalar *
   ∫ g, conj (F.1.1 g * D.fNatural j i g) * tableTheta j (ζ ⟨i, ·⟩) g ∂(D.spaceW j).quotMeasure := by
   obtain _ := rank_bounds_card_bigIndex j, D.card_V, D.m_eq_two_mul_varrho_add_two
   let V := splittingV j 1
@@ -98,7 +98,7 @@ lemma inner_adjoint_comparisonForm {κ} (e : ∀ i g, D.fNatural j i g =
   erw [adjoint_inner_right, inner_auxLift, ← integral_const_mul]
   refine (congrArg _ (funext fun g ↦ ?_)).trans ((integral_finsetSum univ fun x _ ↦
     (R x).2.const_mul
-    (D.gProd ^ V.loss * conj ((glueLattice j 1 x.1.1).1.weilScalar * lineScale j))).trans ?_)
+    (D.gProd ^ V.loss * conj ((glueLattice j 1 x.1.1).1.oscillatorScalar * lineScale j))).trans ?_)
   erw [comparisonForm_apply, map_smul, map_sum, Pi.smul_apply, Finset.sum_apply,
     funext fun _ ↦ DividedSplitting.theta_stdClassSum_productForm _ (glueLattice j ϑ _).2 ..]
   simp [*, mul_assoc, mul_sum, ← sum_prod_type', mul_left_comm (conj (F.1.1 _)),
@@ -169,7 +169,7 @@ evaluated at `AuxPair.testValue` w, and
 orthogonal to the lifts of good forms, then the functions θ°ζ_i (`Data.tableTheta`) of the table
 ζ = gl* Ξ, gl = `comparisonForm`, all vanish. -/
 lemma tableTheta_adjoint_eq_zero {w} {hw : _ ≠ w} {hS Ξ} (h : Ξ ∈ (groupAlgAction _ D.e₀).range ⊓
-  ((D.auxPair ϑ j).heckePolyOnForms hw hS ((D.auxPair ϑ j).testValue w)).ker ⊓
+  ((D.auxPair ϑ j).doubleCosetPolyOnForms hw hS ((D.auxPair ϑ j).testValue w)).ker ⊓
   (D.goodLift ϑ j).rangeᗮ) i g : tableTheta j ((comparisonForm j ϑ).adjoint Ξ ⟨i, ·⟩) g = 0 := by
   obtain ⟨⟨⟨x, a⟩, z⟩, N, _⟩ := h, rank_bounds_card_bigIndex j, D.card_V
   have H := (splittingV j ϑ).stdClassSum_inner_productForm_eq_zero (D.fitsParams_auxPair _ j)
@@ -192,14 +192,14 @@ lemma tableTheta_adjoint_eq_zero {w} {hw : _ ≠ w} {hS Ξ} (h : Ξ ∈ (groupAl
   simpa [↓classAut_rowFixingLevel_eq_bot, inner_smul_left, sum_inner] using
     .inr (sum_eq_zero fun _ _ ↦ sum_eq_zero fun _ _ ↦ by split_ifs; exacts [H .., by simp])
 
-/-- Comparison forms: there are γ_ϑ ≠ 0 with |γ_ϑ/γ_1|² = Γ(ϑ)/Γ(1) (`Data.heckeValueProd`), a
+/-- Comparison forms: there are γ_ϑ ≠ 0 with |γ_ϑ/γ_1|² = Γ(ϑ)/Γ(1) (`Data.twistedLValueProd`), a
 linear surjection A from tables onto good forms on U(W_j), and linear Ξ_ϑ with u_ϑ*Ξ_ϑ = γ_ϑA
 (`Data.goodLift`), Ξ_ϑA*y tested, Ξ_ϑζ φ-integral for l prime to `ϑ.levelNorm` and ζ̄ integral at
 φ∘conj, and 𝗁‖Ξ_1ζ‖²_σ ≤ exp(2rB₀)∑_a‖σζ_a‖² (𝗁 = `smallHookNumber`).
 
 Integral comparison forms seeing the twist through one number. -/
 lemma exists_comparison_forms : ∃ (γ : _ → ℂ) (A : Tables j →ₗ[ℂ] D.goodForms _) (gl : ∀ _, _
-    →ₗ[ℂ] _), (∀ ϑ, γ ϑ ≠ 0 ∧ ‖γ ϑ / γ 1‖ ^ 2 = heckeValueProd j ϑ / heckeValueProd j 1) ∧
+    →ₗ[ℂ] _), (∀ ϑ, γ ϑ ≠ 0 ∧ ‖γ ϑ / γ 1‖ ^ 2 = twistedLValueProd j ϑ / twistedLValueProd j 1) ∧
   (∀ ϑ : D.Twist, (D.goodLift ϑ j).adjoint ∘ₗ gl ϑ = γ ϑ • A) ∧ Function.Surjective A ∧ (∀ (ϑ :
   D.Twist) y, AuxPair.IsTested _ D.e₀ (D.goodLift ϑ j).rangeᗮ (gl ϑ (A.adjoint y))) ∧
   (∀ ϑ ζ l [Fact l.Prime] (φ : PadicPlace l), l.Coprime ϑ.levelNorm → (∀ a, highestWeightRepGauge (ι :=
@@ -223,6 +223,6 @@ lemma exists_comparison_forms : ∃ (γ : _ → ℂ) (A : Tables j →ₗ[ℂ] D
   · have := (U ..).symm.trans (mul_eq_zero_of_right _
       (inner_eq_zero_symm.1 (m _ ⟨.toLp 2 fun b ↦ ite (b.1 = i) ζ 0 b.2, rfl⟩)))
     rw [Fintype.sum_eq_single i (by simp +contextual [tableTheta, ← modKernelBilin_apply])] at this
-    simpa [(lineScale j).2.1, DividedLattice.weilScalar, NeZero.ne]
+    simpa [(lineScale j).2.1, DividedLattice.oscillatorScalar, NeZero.ne]
   · rw [← adjoint_inner_left, adjoint_inner_right, inner_eq_zero_symm]
     simpa [hκ, tableTheta_adjoint_eq_zero _ _ m] using U 1 F ((comparisonForm j ϑ).adjoint Ξ)

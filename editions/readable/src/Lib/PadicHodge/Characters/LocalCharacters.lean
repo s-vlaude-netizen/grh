@@ -32,7 +32,8 @@ lemma isFiniteTypeAt_char [Unique m] (c : Continuous μ) (H :
   have I := ((H.sep (· ≠ 1)).isClosed.preimage c).compl_mem_nhds (by simp)
   have K [l : PadicPlaceEmbedding ..] := isPotCrys_of_unramified_char l.inducesPlace.2.1 (ν :=
     μ.domRestrict (decompGroup ..)) (c.comp continuous_subtype_val)
-    (.mono (continuousAt_subtype_val I) (by aesop (add simp l.isWeilPair_zero_iff))) (by simp)
+    (.mono (continuousAt_subtype_val I) (by aesop (add simp l.isFrobeniusPowerPair_zero_iff))) (by
+                                                                                         simp)
   ⟨⟨fun _ ↦ .mono I (by aesop), K.1⟩, by simp [JumpsRelAt, K, hasJumps_of_cyclotomicGp_zpow 0 _ _],
   fun _ ↦ ⟨by aesop, K.2.2 _ _⟩⟩
 
@@ -50,12 +51,12 @@ def AvatarCompatAt := ∀ ⦃A⦄, IsPlaceOver A w → let r := (scalar (Fin 1))
 w equals ι of the value of θ at the local idele of the chosen uniformiser at w. -/
 lemma AlgIdeleClassChar.avatar_frob (hA : IsPlaceOver A w) (l : ↑ℓ ∉ w.1) (u :
   CharUnramifiedAt θ.1.1 w) {s} (hs : IsFrob A w.q s⁻¹) : (avatar θ s).1 =
-  ιℓ (heckeCoeff θ.1.1 ∅ w) := (hA.exists_localReciprocity_eq hs 1).elim fun z e ↦ by
+  ιℓ (ideleClassCharCoeff θ.1.1 ∅ w) := (hA.exists_localReciprocity_eq hs 1).elim fun z e ↦ by
                                                                                 simp [e,
-  u.apply_locIdele_eq_zpow z, heckeCoeff, θ.avatar_localReciprocity hA (.inl l) e.2]
+  u.apply_locIdele_eq_zpow z, ideleClassCharCoeff, θ.avatar_localReciprocity hA (.inl l) e.2]
 
 lemma AlgIdeleClassChar.eventually_avatar_frob : ∀ᶠ y in mostFrobenii E, (avatar θ y.frob).1 =
-  ιℓ (heckeCoeff θ.1.1 ∅ y.w) := eventually_mostFrobenii ((eventually_unramified _ θ.2.1).and
+  ιℓ (ideleClassCharCoeff θ.1.1 ∅ y.w) := eventually_mostFrobenii ((eventually_unramified _ θ.2.1).and
   (finite_natCast_mem ℓ).compl_mem_cofinite) fun y ⟨a, b⟩ ↦ θ.avatar_frob y.isPlaceOver b a y.isFrob
 
 /-- Local-global compatibility `AvatarCompatAt` holds at A over w for the ℓ-adic avatar of an
@@ -75,8 +76,8 @@ avatar is unramified (crystalline above ℓ), has jump −n(ι⁻¹τ) at τ, an
 every geometric Frobenius. -/
 lemma AvatarCompatAt.sphericalClause_of_unramified {θ} (H : AvatarCompatAt w θ) (h :
   CharUnramifiedAt θ.1.1 w) : SphericalClause ((scalar (Fin 1)).comp (avatar θ)) Eq
-  ({-θ.1.2.toAdd ·}) w (X - C (ιℓ (heckeCoeff θ.1.1 ∅ w))) := by
+  ({-θ.1.2.toAdd ·}) w (X - C (ιℓ (ideleClassCharCoeff θ.1.1 ∅ w))) := by
   peel 2 H
   choose a b x e _ p using this
-  simpa [isGoodAt_iff, *, heckeCoeff, h.apply_locIdele_eq_zpow (x ..)] using
+  simpa [isGoodAt_iff, *, ideleClassCharCoeff, h.apply_locIdele_eq_zpow (x ..)] using
     And.intro (p · 0 bot_le <| inv_mem ·) (p · 1)

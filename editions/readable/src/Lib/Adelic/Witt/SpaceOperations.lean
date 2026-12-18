@@ -177,20 +177,21 @@ def G.reindex : G E s ≃* G E t := toUnitary.trans ((U.reindex e (h ▸ by simp
 
 /-- The chosen element of norm −1 of Ô, the finite part of `normNegOneIdele`, as a unit with inverse
 minus its conjugate. -/
-def Weil.normNegOne [StablyUnram E] :
+def Oscillator.normNegOne [StablyUnram E] :
   (Ô E)ˣ := have e := exists_norm_eq_Ô (u := -1) (by simp) (by simp)
   .mkOfMulEqOne e.choose (-star e.choose.1) (by ext1; simp; grind)
 
-/-- For stably unramified E, the chosen unit ε = `Weil.normNegOne` of Ô satisfies ε̄ε = −1 in the
+/-- For stably unramified E, the chosen unit ε = `Oscillator.normNegOne` of Ô satisfies ε̄ε = −1 in the
 finite adeles of E. -/
 @[simp] lemma star_normNegOne_mul_self [StablyUnram E] :
-    star Weil.normNegOne.1.1 * Weil.normNegOne.1.1 = (-1 : 𝔸f E) := by simp [Weil.normNegOne]; grind
+    star Oscillator.normNegOne.1.1 * Oscillator.normNegOne.1.1 = (-1 : 𝔸f E) := by
+                                                                       simp [Oscillator.normNegOne]; grind
 
 variable (E) [StablyUnram E]
 
 /-- For stably unramified E, a chosen idele that is 1 at the infinite places and whose finite
 part is an integral ε with ε̄ε = −1. -/
-def normNegOneIdele : (𝔸 E)ˣ := Weil.normNegOne.map (.prod 1 (Ô E).subtype.1)
+def normNegOneIdele : (𝔸 E)ˣ := Oscillator.normNegOne.map (.prod 1 (Ô E).subtype.1)
 
 end
 

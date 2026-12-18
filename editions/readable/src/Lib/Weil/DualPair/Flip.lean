@@ -4,11 +4,11 @@ result; see Lib.Weil.DualPair.KernelDecay).
 
 This file: Adjoint map exchanges the two groups of a dual pair, up to a phase. -/
 noncomputable section
-open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn Std WeilData
+open Matrix Fintype G Int stdLattice MvPolynomial NumberField Sgn Std OscillatorData
 
 attribute [-simp] matToVec_smul
 
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n a : Type}
+variable {E : Type} [Field E] [CMType E] [OscillatorData E] {n a : Type}
   [Fintype n] [Fintype a] {s t t'} {c : (Ô E)ˣ} (hc : star c.1.1 * c = -1) (ht : t' = -t)
   (V : Space E a t) (W : Space E n s)
 /-- For a sign t and a unit c of Ô, the idele with component t at every infinite place and
@@ -17,7 +17,7 @@ finite part cα/ᾱ. -/
     (𝔸 E)ˣ := MulEquiv.prodUnits.symm (t.map (castRingHom _).1, c.map (Ô E).subtype * α * star α⁻¹)
 
 attribute [local simp] sum_prod_type Matrix.mul_assoc Prod.ext_iff starCoordEquiv _root_.funext_iff
-  pairSign realVac val_flipIdele pairWeil
+  pairSign realVac val_flipIdele pairOscillator
 /-- For a unit c of Ô with c̄c = −1 and signs t′ = −t, the change of coordinates x ↦ (1, cα/ᾱ)
 ε_s x* ε_t from signs t′_i s_j to signs s_j t_i. -/
 def flipCoords : Std E (.id ℂ) (homSigns t s) (homSigns s t') := by
@@ -43,9 +43,9 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
   pairChar (upsilonU1 ^ card n)
   (upsilonU1 ^ card a) (h, g) • (W.hom V').ω (onHom (h, .neg g)) ((flipCoords hc rfl).map f) := by
   apply ω_map <;> simp [↓onHom_mulVec, flipCoords_apply, mat_inv]
-  convert weilMultiplier_neg _ (onHom (g, h))⁻¹.mat_neg; iterate 2 simp [← adelicAction_Δ,
+  convert oscillatorMultiplier_neg _ (onHom (g, h))⁻¹.mat_neg; iterate 2 simp [← adelicAction_Δ,
     det_onHom]
-  rw [weilMultiplier, finMultiplier, ((saturatingElem _).2.map_of_le_comap
+  rw [oscillatorMultiplier, finMultiplier, ((saturatingElem _).2.map_of_le_comap
     (reindexRingEquiv _ (.prodComm ..)).toRingHom (by tauto)).glMultiplier_transpose]
   congr 2 with
   rw [realMultiplier, ← principalMinor_submatrix (.prodComm ..), ← principalMinor_transpose]; congr
@@ -54,7 +54,8 @@ lemma flipCoords_map_omega {V'} g h f : (flipCoords hc rfl).map ((V.hom W).ω (o
 /-- The opposite space of V = (J, x): matrix −J, opposite signs, point x scaled by the idele (1,
 c̄ᾱ/α), c the fixed finite idele with c̄c = −1. -/
 @[simps -isSimp] def flipSpace : Space E _ (-t) := ⟨-V.J, .scalar _
-  (star (flipIdele Weil.normNegOne 1)) * V.x, by simp [Matrix.map_neg, V.pairingMatrix_point, stdForm,
+  (star (flipIdele Oscillator.normNegOne 1)) * V.x, by
+                                                 simp [Matrix.map_neg, V.pairingMatrix_point, stdForm,
             ← smul_eq_diagonal_mul, ← diagonal_smul]; grind [star_normNegOne_mul_self, star_mul,
   star_one, α.mul_inv]⟩
 

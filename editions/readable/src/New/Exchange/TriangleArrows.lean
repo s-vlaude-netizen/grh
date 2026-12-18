@@ -14,8 +14,8 @@ Set-up for this proof: general results applied to the objects of this proof.
 This file: The lifts and descents of the data form a triangle with two laws. -/
 
 noncomputable section
-open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap WeilData Space Modulus ComplexInnerProductSpace
-variable {E N N'} [Field E] [CMType E] [WeilData E] [Fintype N] [Fintype N'] {s s'}
+open MeasureTheory Matrix Complex ComplexConjugate Fintype LinearMap OscillatorData Space Modulus ComplexInnerProductSpace
+variable {E N N'} [Field E] [CMType E] [OscillatorData E] [Fintype N] [Fintype N'] {s s'}
   (S : Space E N s) (T : Space E N' s') {I} {a : I → _} {P} (D : Data P) (z ϑ i n)
 
 /-- The linear isometry from forms of parameter l on S to forms of parameter l on the opposite
@@ -96,7 +96,7 @@ lemma hasSum_inner_triLift (h : i < D.m) : ∃ C,
     (1 : GL (Fin (D.t - z.toNat)) _)))
   erw [inner_formRep, one_smul, p, p, ← (gridSpace ..).inner_formRep k.1]
   repeat erw [(isEdgeFamily_of_paramsCorrespond (D.gridChar · _ _) _
-    e).isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_single (y :=
+    e).isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairOscillator_modDatum_single (y :=
     inclMatrix _ .inl) o k (by erw [f, ← map_inv]; simp [inclMatrix_inl]; rfl))]
   erw [inner_smul_left, inner_smul_right, ← mul_assoc, conj_mul', r, ← triNegEquiv_formRep,
     Circle.norm_coe, one_pow, one_mul]; rfl
@@ -168,7 +168,7 @@ theorem exists_isTriangle : ∃ d, IsTriangle D.m (D.triangleOrder z) D.CostsSqu
     have K := congr(conj $(M₀ ..)).trans (by erw [map_mul, ← A, inner_conj_symm, K, ((formRep
       ..).inv_self_apply (u _) _).symm.trans
       (congrArg _ (h₀.isArrow_modDatum.1.formRep_formLift_of_eq_smul (k := u _) (by
-      erw [pairWeil_apply, G.onHom_scalarFin]) _)), (formRep ..).self_inv_apply, inner_eq_petersson,
+      erw [pairOscillator_apply, G.onHom_scalarFin]) _)), (formRep ..).self_inv_apply, inner_eq_petersson,
       h₂.isArrow_modDatum.2.coe_formLift, funext (formRep_apply _ _),
       ← ThetaKernel.lift_omega_left _ (h₁'.1.form_mem_rapidFunctions _).1 (1, u _)])
     erw [← inner_formRep (u n)⁻¹, inner_eq_petersson, funext (formRep_apply _ _),

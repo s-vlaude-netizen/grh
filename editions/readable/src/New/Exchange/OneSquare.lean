@@ -14,7 +14,7 @@ This file: Up-then-down and down-then-up theta lifts agree on partner data up to
 attribute [-simp] Space.θ_apply
 
 
-open MeasureTheory Matrix Fintype Space WeilData
+open MeasureTheory Matrix Fintype Space OscillatorData
 variable {E n n' n₁ n₂} [Field E] [CMType E] [Fintype n] [Fintype n'] [Fintype n₁]
   [Fintype n₂] {s s' s₁ s₂} (A' : Space E n s) {A : Space E n' s'} {U₁ : Space E n₁ s₁}
   {U₂ : Space E n₂ s₂}
@@ -43,8 +43,8 @@ lemma exists_integrable_kernel_bound {y y'} (r : y ∈ U₁.rapidFunctions) (r' 
   grw [norm_mul, h, le_abs_self C, height_sum_le, ← r', ← le_abs_self a, ← r] <;>
     simp [le_of_lt, mul_pow, field, *]
 
-variable [WeilData E] (A U₁ U₂)
-attribute [local simp] modKernel pairTheta pairWeil_apply
+variable [OscillatorData E] (A U₁ U₂)
+attribute [local simp] modKernel pairTheta pairOscillator_apply
 
 /-- One square. Let rk A = rk A′ + 2e, q = q(U₁) + q(U₂) = q(A) + q(A′) negative signs,
 2q + 2 ≤ n = rk U₁ + rk U₂ ≤ 2μ + 2q, ν tame of weight μ, and the four products of characters equal
@@ -102,12 +102,12 @@ lemma one_square {k₁ k₂ d k Φ₁ Φ₂ k' Φ₁' Φ₂' I} {a b ν 𝔪 χ 
     simpa using card_congr σ,
     (((ht i).inv.mul (hasWeight_upsilonU1_pow _)).inv (ν := rankTwist _ (n₁ ⊕ n₂)))
   use c, c₀, c₁, fun f l ↦ ⟨fun u x ↦ apply_eq_mul_of_formRep_one
-    (h₁.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_single 1 _) _)
-    (h₂.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairWeil_modDatum_single 1 (liftMod u)⁻¹) _)
+    (h₁.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairOscillator_modDatum_single 1 _) _)
+    (h₂.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairOscillator_modDatum_single 1 (liftMod u)⁻¹) _)
     (by simpa [← hE i rfl, ← map_inv] using t.apply_det (liftMod u)), fun u x ↦
     apply_eq_mul_of_formRep_one
-    (h₄.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairWeil_modDatum_single (liftMod u) 1) _)
-    (h₃.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairWeil_modDatum_single _ 1) _)
+    (h₄.isArrow_modDatum.2.formRep_formLift_of_eq_smul (pairOscillator_modDatum_single (liftMod u) 1) _)
+    (h₃.isArrow_modDatum.1.formRep_formLift_of_eq_smul (pairOscillator_modDatum_single _ 1) _)
     (by simpa [← e] using t.apply_det (liftMod u)), fun Φ Ψ hP ↦ ?_⟩
   simp only [← smul_eq_mul, ← map_smul, ← map_sum]
   refine congrArg l (ext_inner_left ℂ fun z ↦ ?_); let f' := conjForm (d.not_not ▸ (h₂.1 _).2) z

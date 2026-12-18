@@ -14,11 +14,11 @@ seal CategoryTheory.Abelian.Ext CategoryTheory.Abelian.Ext.instAddCommGroup
   CategoryTheory.Abelian.Ext.mapExactFunctor in
 /-- Künneth: over a field k of characteristic 0, if X has an atlas of dimension d, every class
 in Hdg^n(X × X) is a finite sum of cross products x × y of Hodge classes on X. -/
-lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH _ n) :
+lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : ExteriorCohomology _ n) :
     z ∈ AddSubmonoid.closure {z | ∃ a b e,
-  ∃ (x : HodgeH (freeAb.obj X) a) (y : HodgeH (freeAb.obj X) b), z = .map (freeAb.prod X X)
+  ∃ (x : ExteriorCohomology (freeAb.obj X) a) (y : ExteriorCohomology (freeAb.obj X) b), z = .map (freeAb.prod X X)
   (_root_.cup (@exteriorAlg k _).mulPairing x y e :)} := hX.exists_isCharting.elim fun V ⟨h, t⟩ ↦ by
-  have hU := hasZariskiDescent_hodgeCoeff (h.whisker _)
+  have hU := hasZariskiDescent_exteriorCoeff (h.whisker _)
   have u {P} (hP : IsClosedClass P) (h : ∀ c, P (freeAb _)) : P (freeAb (V.whisker _).toFunctor) :=
     t _ (hP.comap (restrictAlong _)) fun b _ ↦
     hP.of_bijective _ b.exists_univPoint.choose_spec.2 (h _)
@@ -34,8 +34,8 @@ lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH
   refine (bijective_iff_of_comm_sq (·.induction_linear (by simp [↓map_zero])
     (by simp_all [↓map_add]) fun _ r ↦ ?_) (curryAddEquiv.trans
     (mapRange.addEquiv (b.repr.symm.toAddEquiv.trans (.trans (.symm .ulift) (sectionEquiv
-    hodgeCoeff _))))).bijective (u (isClosedClass_lerayHirsch (Φ := abTensor.flip _) (θ := fun j ↦
-    mk₀ ((abTensor _).map ((homReprEquiv c hodgeCoeff).symm ⟨b j⟩) ≫ exteriorAlg.mulPairing)))
+    exteriorCoeff _))))).bijective (u (isClosedClass_lerayHirsch (Φ := abTensor.flip _) (θ := fun j ↦
+    mk₀ ((abTensor _).map ((homReprEquiv c exteriorCoeff).symm ⟨b j⟩) ≫ exteriorAlg.mulPairing)))
     fun c' ↦ ?_)).1 (Finsupp.domLCongr (.prodComm ..) ≪≫ₗ curryLinearEquiv k ≪≫ₗ
     mapRange.linearEquiv (DFinsupp.basis fun _ ↦ ofVectorSpace ..).repr.symm).bijective
   simp [DFinsupp.basis]
@@ -51,14 +51,15 @@ lemma kunneth {k} [Field k] [CharZero k] {X d n} [hX : HasAtlas d X] (z : HodgeH
   let z : (reprBy c' ⊗ reprBy c) ⟨c'.baseAlg ⊗ c.baseAlg, _ ⊕ₗ _⟩ :=
     (⟨ofHom includeLeft, semilinearOfBasis _
     ((Pi.single · 1) ∘ .inl)⟩, ⟨ofHom includeRight, semilinearOfBasis _ ((Pi.single · 1) ∘ .inr)⟩)
-  let s {c I} g (ε : I → ℤˣ) := ((HodgeTest.formBasis.reindex g).groupSMul
-    ε).repr.symm.toAddEquiv.trans (.trans (.symm .ulift) (sectionEquiv (@hodgeCoeff k _) c))
+  let s {c I} g (ε : I → ℤˣ) := ((FreeModulePair.formBasis.reindex g).groupSMul
+    ε).repr.symm.toAddEquiv.trans (.trans (.symm .ulift) (sectionEquiv (@exteriorCoeff k _) c))
   refine' ((of_isIso (freeAb.map (isoOfAppBijective (pointMap z) fun B ↦ .of_existsUnique _
     fun ⟨⟨f⟩, ⟨g⟩⟩ ↦ (existsUnique_tensor_desc f.1 g.1).elim fun _ ⟨a, b⟩ _ ↦ by
-    refine' ⟨⟨_, semilinearOfBasis _ (Sum.rec _ _)⟩, congr((⟨$(HodgeTest.hom_ext a _)⟩,
-      ⟨$(HodgeTest.hom_ext b _)⟩)), _⟩ <;> try exact fun _ ↦
+    refine' ⟨⟨_, semilinearOfBasis _ (Sum.rec _ _)⟩, congr((⟨$(FreeModulePair.hom_ext a _)⟩,
+      ⟨$(FreeModulePair.hom_ext b _)⟩)), _⟩ <;> try exact fun _ ↦
       (congrArg _ (semilinearOfBasis_single ..)).trans (semilinearOfBasis_single ..)
-    rintro _ ⟨⟩; exact congr(⟨$(HodgeTest.hom_ext (by tauto)
+    rintro _ ⟨⟩; exact congr(⟨$(FreeModulePair.hom_ext (by
+                                                      tauto)
       (by rintro ⟨⟩ <;> exact .symm ((semilinearOfBasis_single ..).trans (congrArg _
       (semilinearOfBasis_single ..)))))⟩)).1 ≫ freeAb.prod ..)).bijective_totalH.of_comp_iff' _).1
     ((bijective_iff_of_comm_sq (curryAddEquiv.surjective.forall.2 (·.induction_linear

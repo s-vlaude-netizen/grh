@@ -21,19 +21,19 @@ def letterMinor := (Matrix.of fun a b ↦ @MvPolynomial.X ℂ _ _ (τ, i a, j b)
   0 := by simpa [Matrix.det_apply, letterMinor] using (MvPolynomial.rename_injective (τ, ·.map i j)
   (by aesop_cat)).ne (Matrix.det_mvPolynomialX_ne_zero l ℂ)
 /-- For natural numbers q, m and a complex number X, the product of 1 − q^l·X over 0 ≤ l < m. -/
-@[simp] abbrev trivialHecke (q m : ℕ) (X : ℂ) := ∏ l ∈ range m, (1 - q ^ l * X)
+@[simp] abbrev trivialDoubleCosetPoly (q m : ℕ) (X : ℂ) := ∏ l ∈ range m, (1 - q ^ l * X)
 /-- The number (−X)^d q^{d(d−1)/2} attached to a subspace U of k^n of dimension d, with q the
 number of elements of the field k (0 if k is infinite). -/
-abbrev heckePolyCoeff {n k} [Field k] (X : ℂ) (U : Submodule k (n → k)) :=
+abbrev doubleCosetPolyCoeff {n k} [Field k] (X : ℂ) (U : Submodule k (n → k)) :=
   (-X) ^ finrank k U * Nat.card k ^ (finrank k U).choose 2
 
 /-- The q-binomial theorem for subspaces: for a subspace W of a finite vector space over a field
 with q elements, ∑_{U ⊆ W} (−X)^{dim U} q^{binom(dim U, 2)} = ∏_{l < dim W} (1 − q^l X) for
 X ∈ ℂ. -/
 lemma q_binomial_submodule n k [Finite n] [Field k] [Finite k] (W : Submodule k (n → k)) X :
-    ∑ U with U ≤ W, heckePolyCoeff X U = trivialHecke (.card k) (finrank k W) X :=
+    ∑ U with U ≤ W, doubleCosetPolyCoeff X U = trivialDoubleCosetPoly (.card k) (finrank k W) X :=
   ((@le_iff_reflTransGen_covBy _ _
-  Fintype.toLocallyFiniteOrder ⊥ W).1 bot_le).rec (by simp [filter_eq', heckePolyCoeff]) @fun H W _
+  Fintype.toLocallyFiniteOrder ⊥ W).1 bot_le).rec (by simp [filter_eq', doubleCosetPolyCoeff]) @fun H W _
   ⟨⟨l, n⟩, h⟩ ih ↦ have m U {v} (a : U ≤ W) (c : v ∈ U ∧ v ∉ U ⊓ H) : U ⊓ H ⊔ k ∙ v = U := by rw [
     inf_sup_assoc_of_le, eq_of_le_of_not_lt _ (h (left_lt_sup.2 _))] <;> aesop
   by rw [← sum_sdiff, ih, sum_congr rfl, (fun t ↦ @sum_comm' _ _ _ _ _ t (t W) ({U | U ≤ W ∧ · ∈
@@ -41,7 +41,7 @@ lemma q_binomial_submodule n k [Finite n] [Field k] [Finite k] (W : Submodule k 
     (· ⊓ H) (· ⊔ k ∙ v) _ _ _ _ (by tauto)).trans (ih ▸ mul_sum _ _ (-X / (Nat.card k - 1))).symm]
     <;> intros <;> simp_all [(disjoint_span_singleton_of_notMem _).symm.eq_bot,
     l.trans', -Submodule.coe_inf,
-    prod_range_succ, heckePolyCoeff, Nat.choose, fun U a b ↦ have ⟨_, c⟩ := Set.not_subset.1 b
+    prod_range_succ, doubleCosetPolyCoeff, Nat.choose, fun U a b ↦ have ⟨_, c⟩ := Set.not_subset.1 b
     m U a c ▸ finrank_sup_span_singleton c.2, congr(finrank k $(inf_of_le_right l)),
     sup_inf_assoc_of_le, ↓@card_eq_pow_finrank k (Set.Elem _), cast_card_sdiff,
     Submodule.mem_sup_right, subset_iff] <;> field [Fintype.one_lt_card.ne']

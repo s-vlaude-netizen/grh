@@ -25,7 +25,7 @@ lemma LValueData.twistedCentralOp_kernelForm g : Y.twistedCentralOp z⁻¹ (Y.ke
   Y.kernelForm (g * z) := Subtype.ext
   (by ext k : 2; let ν := U.det (by simp) z⁻¹; simpa [kernelValue, ← mul_apply_eq_comp, ← map_mul,
   eq_inv_smul_iff₀, show scalarFin _ ν = z⁻¹ by ext; simp [ν, Gf.atPlace, scalarFin, U.det]] using!
-  congr(Y.kernelValue 1 ($(pairWeilFinite_scalarFin Y.auxPair.a Y.auxPair.b ν ν) _).1 (g * z) k))
+  congr(Y.kernelValue 1 ($(pairOscillatorFinite_scalarFin Y.auxPair.a Y.auxPair.b ν ν) _).1 (g * z) k))
 
 lemma LValueData.twistedCentralOp_trivialLift : Y.twistedCentralOp z Y.trivialLift =
   Y.trivialLift := (map_classSum ..).trans (by simp [Y.trivialLift_eq_stdClassSum_translate z⁻¹,
@@ -52,7 +52,7 @@ lemma DenominatorLe.rank_one_bound {l : PrimePadicIso} {β} (h :
     hw hS _ ⟨⟨E, hH⟩, m⟩ ↦ by simp [inner_sum, inner_twistedCentralOp, ← sum_inner]; exact hΞ'.2 _
                                 hw hS _ ⟨sum_mem fun _ _ ↦ Submodule.smul_mem _ _
     ⟨AuxPair.range_groupAlgAction_mem_invtSubmodule _ (fun _ _ ↦ (map_smul ..).trans congr(_ •
-    $((commute_scalarFin _).map (algFormRep ..)) _)) E, Subtype.ext ((map_heckePolyOp
+    $((commute_scalarFin _).map (algFormRep ..)) _)) E, Subtype.ext ((map_doubleCosetPolyOp
     (algFormRep _ _ _) _ fun _ _ ↦ by simpa using congr($((commute_scalarFin _).map (algFormRep ..))
                                         _)).symm.trans congr((Y.centralRep _
     $hH).1))⟩, funext fun ⟨_, g⟩ ↦ by simpa [hA, twistedCentralOp_kernelForm, mul_comm' g,

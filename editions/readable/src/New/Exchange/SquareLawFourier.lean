@@ -43,7 +43,7 @@ lemma isForm_neg_iff_and_integral_neg (S : Space E _ (-s)) (Γ : ∀ g, G.neg g 
 /-- If the points of W and W₁ differ by a rational matrix and k in G, and V, V₁ have the same
 signs, the theta integral for (W, V) at g is that for (W₁, V₁) at kg times a constant of
 modulus 1. -/
-lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
+lemma thetaLarge_move [OscillatorData E] (c : GL n E) (k : G E s) (hk : W.x =
   (c.map toAdele)⁻¹ * W₁.x * k.toUnitary) {μ} (𝔠 : SplitTameChar E μ) : ∃ u : Circle, ∀ v Φ g,
   thetaLarge W V 𝔠 v Φ g = u * thetaLarge W₁ V₁ 𝔠 v Φ (k * g) := by
   obtain ⟨⟨c', k', w, _⟩, a, q⟩ := V₁.exists_eq_move V, (W.hom V).exists_mapsTo_ratVectors
@@ -53,7 +53,7 @@ lemma thetaLarge_move [WeilData E] (c : GL n E) (k : G E s) (hk : W.x =
     ((MulAut.conj k').subtypeEquiv (by simp [Γ, reindex_equiv (U.conj _ w), *])))
     (measurePreserving_mul_left _ k') (by simp [Subgroup.smul_def, mul_assoc])
     ((pairThetaKer ..).swap.theta_rat_mul _ ·.2)).integral_eq, ← integral_const_mul]
-  congr!; simp [← Prod.mk_mul_mk, pairTheta, pairWeil, -θ_apply]
+  congr!; simp [← Prod.mk_mul_mk, pairTheta, pairOscillator, -θ_apply]
   rw [← ext_of_vacElem _ a (T := (W₁.hom V₁).θ ∘L ω _ (onHom (k, k'))) fun z ↦
     (congrArg _ (rep_apply_apply ..)).trans ((theta_vacElem_eq_prod_lineTheta (fun y h ↦ ?_)
     z).trans (theta_vacElem_eq_prod_lineTheta q z).symm)]

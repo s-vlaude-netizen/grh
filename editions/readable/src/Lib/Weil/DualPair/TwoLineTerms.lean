@@ -12,10 +12,10 @@ mixed models along isotropic lines: Levi action and Poisson equality of sums. -/
 
 noncomputable section
 
-open NumberField Matrix MvPolynomial ComplexConjugate WeilData Space Weil Std Modulus Fintype
+open NumberField Matrix MvPolynomial ComplexConjugate OscillatorData Space Oscillator Std Modulus Fintype
   Function Pi Ideal.Quotient
 variable {E : Type} [Field E] [CMType E] {n} {n' n₁ n₂ : Type} [Fintype n]
-  [Fintype n'] [Fintype n₁] [Fintype n₂] [WeilData E] {s : n → ℤˣ} {s' : n' → ℤˣ}
+  [Fintype n'] [Fintype n₁] [Fintype n₂] [OscillatorData E] {s : n → ℤˣ} {s' : n' → ℤˣ}
   {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} (S : Space E n s) (T : Space E n' s') (a b : AutChar E)
   (𝔪 : Modulus E) (V : Space E n₁ s₁)
 
@@ -24,7 +24,7 @@ unitary group to GL_n(O_E/𝔪). -/
 def Modulus.reductionK₀ {E : Type} [Field E] [NumberField E] [IsCMField E] {n : _} [Fintype n]
     (𝔪 : Modulus E) := Kf.map n 𝔪.reduction
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[simp] lemma Modulus.factor_reductionK₀ {𝔪 𝔫 h} {k : Kf E n} :
     (reductionK₀ 𝔫 k).1.map (factor h) = (reductionK₀ 𝔪 k).1 := by ext; simp [reductionK₀]
 
@@ -60,24 +60,24 @@ def modKernelBilin g
 /-- Twisting the characters: for characters μ, μ′ of [U(1)], θ_{aμ,bμ′}[Ψ,P](g,h) = μ(det h)
 μ′(det g)⁻¹ θ_{a,b}[Ψ,P](g,h), for all Ψ modulo 𝔪, polynomials P, and g, h. -/
 lemma modKernel_twist μ μ' Ψ P g h : modKernel S T (a * μ) (b * μ') 𝔪 Ψ P g h =
-  μ.1 h.det / μ'.1 g.det * modKernel S T a b 𝔪 Ψ P g h := by simp [pairWeil, field]
+  μ.1 h.det / μ'.1 g.det * modKernel S T a b 𝔪 Ψ P g h := by simp [pairOscillator, field]
 
 /-- For integral finite k in U(S) and k′ in U(T), ω_{a,b}(k, k′) sends the datum (Ψ mod 𝔪, v) to
 a(det k′) b(det k)⁻¹ times the datum (x ↦ Ψ(k′⁻¹xk), v), with k, k′ reduced modulo 𝔪. -/
-lemma pairWeil_modDatum_Kf k k' Ψ v : pairWeil S T a b ((1, k.1), 1, k'.1) (modDatum S T 𝔪 Ψ v) =
+lemma pairOscillator_modDatum_Kf k k' Ψ v : pairOscillator S T a b ((1, k.1), 1, k'.1) (modDatum S T 𝔪 Ψ v) =
   (a.1 (detFin s' k'.1) * (b.1 (detFin s k.1))⁻¹).1 • modDatum S T 𝔪 (Ψ <|
   (𝔪.reductionK₀ k')⁻¹.1 * · * (𝔪.reductionK₀ k).1) v := by
-  erw [pairWeil_integrated_fin, pairWeil_name_of_mem, pairWeil_eq_smul_of_projOn_eq ⊤] <;> simp
+  erw [pairOscillator_integrated_fin, pairOscillator_name_of_mem, pairOscillator_eq_smul_of_projOn_eq ⊤] <;> simp
   congr with x; simpa using! liftIntegralFn_mul (M := idem 𝔪.places • _) _ _
     (Kf.map _ (.id _) k) (Kf.map _ (.id _) k'⁻¹)
 
 lemma modKernel_mul_Kf_left k Ψ P g h : modKernel S T a b 𝔪 Ψ P (g * (1, k.1)) h =
   modKernel S T a b 𝔪 ((b.1 (detFin s k.1) : ℂ)⁻¹ • (Ψ <| · * (𝔪.reductionK₀ k).1)) P g h := by
-  simpa using (pairWeil_modDatum_Kf S T a b _ k 1 .. ▸ pairTheta_mul (p := (g, h)) .. :)
+  simpa using (pairOscillator_modDatum_Kf S T a b _ k 1 .. ▸ pairTheta_mul (p := (g, h)) .. :)
 
 lemma modKernel_mul_Kf_right k Ψ P g x h : modKernel S T a b 𝔪 Ψ P g (x, h * k.1) = modKernel S T a
   b 𝔪 ((a.1 (detFin s' k.1) : ℂ) • (Ψ <| (𝔪.reductionK₀ k)⁻¹.1 * ·)) P g (x, h) := by
-  simpa using (pairWeil_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
+  simpa using (pairOscillator_modDatum_Kf S T a b _ 1 .. ▸ pairTheta_mul (p := (g, x, h)) .. :)
 
 /-- Seesaw identity in the second space: the kernel of (S, T ⊕ V) for characters a, bb′, the
 product ΨΨ′ on the two row blocks and PP′, at (g, h ⊕ h′), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
@@ -86,7 +86,7 @@ lemma modKernel_sum_right b' Ψ Ψ' P P' g h h' :
   modKernel S (T.sum V) a (b * b') 𝔪 (fun x ↦ Ψ x.toRows₁ * Ψ'
   x.toRows₂) (renameRowsCols .inl id P * renameRowsCols .inr id P') g (.sum (h, h')) = modKernel S T
   a b 𝔪 Ψ P g h * modKernel S V a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target signs_comp_refl,
-  ← pairWeil_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
+  ← pairOscillator_boxProd_target, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
 
 /-- Seesaw identity in the first space: the kernel of (S ⊕ V, T) for characters aa′, b, the
 product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is θ^{S,T}_{a,b}[Ψ,P](g,h) ·
@@ -94,10 +94,10 @@ product ΨΨ′ on the two column blocks and PP′, at (g ⊕ g′, h), is θ^{S
 lemma modKernel_sum_left a' Ψ Ψ' P P' g g' h : modKernel (S.sum V) T (a * a') b 𝔪 (fun x ↦ Ψ
   x.toCols₁ * Ψ' x.toCols₂) (renameRowsCols id .inl P * renameRowsCols id .inr P') (.sum (g, g')) h
   = modKernel S T a b 𝔪 Ψ P g h * modKernel V T a' b 𝔪 Ψ' P' g' h := by erw [← theta_boxProd_source,
-  ← pairWeil_boxProd_source, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
+  ← pairOscillator_boxProd_source, boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop
 
 /-- The unit of O_E/𝔪 that is the reduction of the chosen element of norm −1 of Ô. -/
-def Modulus.normNegOne := Weil.normNegOne.map 𝔪.reduction.1
+def Modulus.normNegOne := Oscillator.normNegOne.map 𝔪.reduction.1
 
 /-- Negating S conjugates kernels: for some c of modulus one depending only on S and T,
 θ^{S⁻,T}_{a⁻¹υⁿ,b⁻¹υ^{n′}}[Ψ′, P̄](g,h) is c times the conjugate of θ^{S,T}_{a,b}[Ψ,P](g,h),
@@ -107,7 +107,7 @@ lemma exists_modKernel_neg_left : ∃ c, ‖c‖ = 1 ∧ ∀ a b 𝔪 Ψ P g h, 
   𝔪.normNegOne⁻¹ • ·) (map conj P) (.neg g) h := by
   peel exists_theta_negSource S T
   simp_intro ..
-  rw [← this, map_smul, ← pairWeil_negSource, map_integrated, map_name]; congr!; ext
+  rw [← this, map_smul, ← pairOscillator_negSource, map_integrated, map_name]; congr!; ext
   all_goals simp [realMap, isVacuum_realVac (ε := 1).4, map_eval, comp_def, negSource,
     ContinuousAddEquiv.mk',
     smul_comm (idem _), mul_smul_comm, apply_dite conj, apply_ite, holCoord_eq, neg_eq_iff_eq_neg,
@@ -131,7 +131,7 @@ by sign-compatible bijections e, e′ and Ψ, P, g, h are relabelled accordingly
 lemma modKernel_reindex e he e' he' Ψ P g h : modKernel (S.reindex (t := s₁) e he) (T.reindex (t :=
   s₂) e' he') a b 𝔪 (Ψ <| ·.submatrix e' e) (renameRowsCols e' e P) (.reindex e he g)
   (.reindex _ he' h) = modKernel S T a b 𝔪 Ψ P g h := by
-  subst_vars; simp [pairWeil, G.det, U.det, ← G.mat.eq_1]
+  subst_vars; simp [pairOscillator, G.det, U.det, ← G.mat.eq_1]
   convert mul_one _
   rw [← (_ : θ _ (ω _ 1 (integrated _ (polyVector _ 1) (name (stdSpace E Empty) _ (𝔪.liftFn 1)
     _))) = 1), ← theta_boxProd (e := .trans (.sumEmpty ..) (e'.prodCongr e)), ← omega_boxProd,
@@ -146,7 +146,7 @@ and Ψ′, P′ on the n₂ rows, θ^{T,I_n}_{a,bb′}[ΨΨ′, PP′](g, h₁ �
 lemma modKernelI_block (ε : n₁ ⊕ n₂ ≃ n) b' Ψ Ψ' P P' g h h' : modKernelI T a (b * b') 𝔪 (fun x ↦ Ψ
     (x.submatrix (ε ∘ .inl) id) * Ψ' (x.submatrix (ε ∘ .inr) id)) (renameRowsCols (ε ∘ .inl) id P *
   renameRowsCols (ε ∘ .inr) id P') g (U.block ε (h, h')) = modKernelI T a b 𝔪 Ψ P g h * modKernelI T
-  a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target (e := ε), ← pairWeil_boxProd_target,
+  a b' 𝔪 Ψ' P' g h' := by erw [← theta_boxProd_target (e := ε), ← pairOscillator_boxProd_target,
   boxProd_integrated, realBoxProd_polyVector, boxProd_name] <;> aesop (add simp (reindex_equiv ε))
 
 open Kronecker Splitting MatMul
@@ -154,7 +154,7 @@ open Kronecker Splitting MatMul
 attribute [-simp] map_inv₀ inv_mul_cancel₀ Unitary.mul_star_self_of_mem Algebra.smul_mul_assoc
   map_zero
 
-variable {E : _} [Field E] [CMType E] [WeilData E] {n n' r r' : Type} [Fintype n] [Fintype n']
+variable {E : _} [Field E] [CMType E] [OscillatorData E] {n n' r r' : Type} [Fintype n] [Fintype n']
   [Fintype r] [Fintype r'] {s : n → ℤˣ} {s' : n' → ℤˣ} {t : r → ℤˣ} {t' : r' → ℤˣ} {W : Space E n s}
   {W' : Space E n' s'} {V : Space E r t} {V' : Space E r' t'} (A : W'.Splitting W Unit)
   (X : V'.Splitting V Unit)
@@ -171,14 +171,14 @@ attribute [local simp] pow_add lineTerm sourceTerm removePlanes
 /-- If u = 1 or rk V = rk W, the Levi elements (u, g), (c, h) pass through `lineTerm`:
 with x = cu, ξ becomes ξx for β true and ξx̄⁻¹ otherwise, up to `AutChar.spaceChar` a (rk W) at
 x⁻¹ and powers of |u|, |x|. -/
-lemma lineTerm_pairWeil_levi {u} (hu : u = 1 ∨ card r = card n) a β ξ g c h f : let x := c * u
-  lineTerm A X β ξ (pairWeil _ _ (a * upsilonU1) (a * upsilonU1) (A.levi (.scalar _ u, g),
+lemma lineTerm_pairOscillator_levi {u} (hu : u = 1 ∨ card r = card n) a β ξ g c h f : let x := c * u
+  lineTerm A X β ξ (pairOscillator _ _ (a * upsilonU1) (a * upsilonU1) (A.levi (.scalar _ u, g),
     lineLevi X (c, h)) f) = (√(ideleAbs u) ^ (2 * card r + 2) /
     ((a.spaceChar (card n)).1 x * √(ideleAbs x) ^ (card n + ite β 0 2)) :
-    ℂ) • pairWeil W V a a (g, h) (lineTerm A X β (ξ * ite β ↑x (star ↑x⁻¹)) f) := by
-  rcases @homTarget_zeroTerm_pairWeil (hk := X.levi_mul_kAdelic (.scalar _ c⁻¹) h),
-    @homSource_zeroTerm_pairWeil (hk := A.levi_mul_kAdelic (.scalar _ u) g)
-  revert β; simp_all [lineLevi, A.card_eq, X.card_eq, Pi.star_def, smul_smul, varrho_pairWeil,
+    ℂ) • pairOscillator W V a a (g, h) (lineTerm A X β (ξ * ite β ↑x (star ↑x⁻¹)) f) := by
+  rcases @homTarget_zeroTerm_pairOscillator (hk := X.levi_mul_kAdelic (.scalar _ c⁻¹) h),
+    @homSource_zeroTerm_pairOscillator (hk := A.levi_mul_kAdelic (.scalar _ u) g)
+  revert β; simp_all [lineLevi, A.card_eq, X.card_eq, Pi.star_def, smul_smul, varrho_pairOscillator,
     pow_mul', conjTranspose_coord, G.mat_inv, ← smul_eq_diagonal_mul, mul_pow,
     AutChar.spaceChar, -matToVec_smul, Splitting.levi, -Subtype.forall]
   cases hu <;> simp [*] <;> constructor <;> field_simp <;> ring

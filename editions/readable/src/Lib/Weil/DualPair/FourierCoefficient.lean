@@ -17,8 +17,8 @@ seal Finset.univ Finset.sum Finset.prod
 
 section
 
-open Matrix NumberField WeilData Space Splitting Prod MatMul Heisenberg IsVacuum
-variable {E} [Field E] [CMType E] [WeilData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p]
+open Matrix NumberField OscillatorData Space Splitting Prod MatMul Heisenberg IsVacuum
+variable {E} [Field E] [CMType E] [OscillatorData E] {n n₀ p : Type} [Fintype n] [Fintype n₀] [Fintype p]
   {s s₀} {V : Space E n s} {V₀ : Space E n₀ s₀} {D : V.Splitting V₀ p} {t} (h : D.IsAdapted 1 t)
 
 @[simp] lemma scaleIdele_ne_zero v : (scaleIdele E).1.1 v ≠ 0 := Units.ne_zero _
@@ -67,13 +67,13 @@ end
 namespace Space.Splitting
 
 open Complex Matrix ENNReal ContinuousLinearMap MeasureTheory MatMul
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+variable {E : Type} [Field E] [CMType E] [OscillatorData E]
   {n n' n₀ p} [Fintype n] [Fintype n'] [Fintype n₀] [Fintype p] {s s' s₀} {S : Space E n s} {S₀ :
   Space E n₀ s₀} (D : S.Splitting S₀ p) (T : Space E n' s') (a b f g γ) (x : Matrix n' p E) (h)
 /-- For split S and a rational matrix x, the term θ((ω_{a,b}(g,h)f)[x_T⁻¹x]) of the theta
 kernel, x_T the point of T, [·] being the mixed model along the isotropic subspace spanned by k. -/
 def thetaTerm :=
-  θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) (pairWeil S T a b (g, h) f))
+  θ _ (D.sourceTerm T (T.x⁻¹.1 * x.map toAdele) (pairOscillator S T a b (g, h) f))
 
 /-- The property that h ↦ Σ_x |θ((ω_{a,b}(g,h)f)[x_T⁻¹x])·y(h)|, summed over rational matrices x,
 has finite integral over [U(T)]; by default y = 1. -/
@@ -86,7 +86,7 @@ embedded in the adelic group, and every adelic h. -/
 lemma thetaTerm_ratEmbed_mul : (delta% D.thetaTerm T a b f g (γ.1.1 * x)
   (T.ratEmbed γ * h)) = delta% D.thetaTerm T a b f g x h :=
   by erw [← one_mul g, ← Prod.mk_mul_mk, ← rep_apply_apply, ← div_mul_cancel a, ← D.levi.map_one,
-  sourceTerm_levi, ← map_inv, map_smul, ratMap_mul_toAdele, pairWeil_of_mem_Gamma] <;> simp [Γ]
+  sourceTerm_levi, ← map_inv, map_smul, ratMap_mul_toAdele, pairOscillator_of_mem_Gamma] <;> simp [Γ]
 
 /-- For split S and fixed g, there are C ≥ 0 and B such that Σ_x |θ((ω_{a,b}(g,h)f)[x_T⁻¹x])| ≤
 C‖f‖·ht(h)^B for all f and h, the sum running over rational matrices x. -/
@@ -126,7 +126,7 @@ lemma hasIntegrableTerms_integrated_name {P} (hP : P.IsConjDisjoint) {Ψ} (hΨ :
     simpa [coordMatrix, Nat.cast_smul_eq_nsmul, Matrix.map_smul, ← ext_iff, (isUnit_natCast_finAdele
       hd).mul_right_eq_zero] using T.coordMatrix_mul_ne_zero h0 1 <| h · ·)⟩)))⟩
 
-variable {E n n₀ : _} {m} {p : _} [Field E] [CMType E] [H : WeilData E] [Fintype n] [Fintype n₀]
+variable {E n n₀ : _} {m} {p : _} [Field E] [CMType E] [H : OscillatorData E] [Fintype n] [Fintype n₀]
   [Fintype m] [Fintype p] {s s₀ : _} {t} {W : Space E n s} {W₀ : Space E n₀ s₀} (D :
   W.Splitting W₀ p) {V : Space E m t} {a b f g : _} {y} (hi : D.HasIntegrableTerms V a b f g y)
 

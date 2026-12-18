@@ -33,15 +33,15 @@ lemma linSubst_letterMinor {i} {c : p → n} {κ} (hi : ∀ a, s' (i a) = κ) (h
     @Matrix.mul_apply p, sum_prod_type, mul_eq_one_iff_eq_inv']
   rw [sum_of_injective c] <;> aesop
 
-lemma realInner_realPairWeil_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP :
+lemma realInner_realPairOscillator_eq_holMinorsPi (s : n → _) (s' : n' → _) P (hP :
   P ∈ supported ℂ {p | realSigns E (homSigns s s') p = 1}) {ν c : _ → ℕ} γ e (h : ∀ u : GInf E s,
   linSubst (complexLinearPart (pairHomInf (s' := s') (u⁻¹, 1))) P =
   (∏ w, principalMinor (u w) (s · = 1) ^ ν w * principalMinor (u w) (s · = -1) ^ c w) • P) u :
   let v w i := ite (s i = 1) (-ν w : ℤ) ↑(card n' - negCount s') - c w - e w
   let k w i : ℤ := ite (s i = 1) (-(c w + negCount s')) 0
-  let C u y := realInner P (realPairWeil (s' := s') γ e (u, y) P)
+  let C u y := realInner P (realPairOscillator (s' := s') γ e (u, y) P)
   C u 1 = C 1 1 * holMinorsPi s v u * conj (holMinorsPi s k u) := by
-  simp [holMinorsPi, ite_sub, negCount, ← card_subtype_compl, realPairWeil]
+  simp [holMinorsPi, ite_sub, negCount, ← card_subtype_compl, realPairOscillator]
   rw [← fockMatrixCoeff, fockMatrixCoeff_eq_realInner (d := const _ 0),
     ← congrArg (linSubst _) ((inv_smul_eq_iff₀ _).2 (h u⁻¹))]
   any_goals grind [_root_.pderiv_comm,
@@ -61,12 +61,12 @@ lemma prod_letterMinor_mem_holomorphicData {O} (ho : @IsPosFirstOrder (p ⊕ q) 
     IsLayering.joint_highest_prod_det (l := 0) ⟨const _ i.2, ?_, ?_, by tauto⟩
     ⟨const (Fin d) inl_injective, ?_, ?_, ?_⟩ rfl <;> simp [filter_eq']
 
-lemma realPairWeil_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y) d γ y :
-  realPairWeil (s := 1 ⊕ᵥ -1) (s' := 1) γ 0 (1, y) (polyVector _ (∏ w, ∏ _ : Fin d,
+lemma realPairOscillator_mem_span_pairedDetProd i {Y : Matrix n' n' E} (hY : IsUnit Y) d γ y :
+  realPairOscillator (s := 1 ⊕ᵥ -1) (s' := 1) γ 0 (1, y) (polyVector _ (∏ w, ∏ _ : Fin d,
   letterMinor w i (@inl p q))) ∈ span ℂ (.range fun I : _ → Fin d → _ ↦
   polyVector _ (pairedDetProd (X ⟨·, ·, inl ·⟩) fun w k ↦ (Y.map (Φ w)).submatrix (I w k) id)) := by
   choose M e using fun w ↦ (hY.map (Φ w).mapMatrix).unit.mulRight.surjective (y w).1.1ᵀ
-  rw [realPairWeil_polyVector]; simp_rw [map_prod]; rw [prod_congr _ _ fun w ↦
+  rw [realPairOscillator_polyVector]; simp_rw [map_prod]; rw [prod_congr _ _ fun w ↦
     prod_congr _ _ fun _ ↦ .trans ?_ ((detRowAlternating.restrictScalars ℂ).map_sum fun a c ↦
     M w (i a) c • fun b ↦ ∑ k, C (Φ w (Y c k)) * X (w, k, inl b))]
   simp_rw [MultilinearMap.map_smul_univ, Fintype.prod_sum, prod_smul]
@@ -97,11 +97,11 @@ at each class. For each x, ψ ↦ ∫ψ(xh)m(h)dh on rapid level-N ψ combines t
 θ^{S,I_{n′}}_{c,b}[1_e,Q] linearly.
 
 Known result: Basis problem in the stable range, as a reproducing formula. -/
-lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN : 𝔪.ideal =
+lemma reproducing_formula_modKernel [OscillatorData E] {𝔪 N} [Fact (N ≠ 0)] (hN : 𝔪.ideal =
   .span {N}) (h𝔪 : Nonempty 𝔪.places) (S : Space E n s) {c b γ' γ u} (hc : c.HasWeight γ' 1) (hb :
   b.HasWeight γ 1) (hd : ∀ w, IsKDominant s O (u w)) (hi : Integrable (holMinorsPi s u)) (hn : 2 *
   card n < card n') (e : n ↪ n') {Q₀} (hQ : Q₀ ≠ 0 ∧ polyVector _ Q₀ ∈ holomorphicData s 1 O u γ' γ)
-  {ι} [Fintype ι] (Q : StdClasses (principalLevel _ N) → ι → _) (hs : ∀ p y, realPairWeil (s :=
+  {ι} [Fintype ι] (Q : StdClasses (principalLevel _ N) → ι → _) (hs : ∀ p y, realPairOscillator (s :=
   s) (s' := 1) γ' 0 (1, y) (polyVector _ Q₀) ∈ span ℂ (.range (polyVector _ <| Q p ·))) x :
   ∃ a : _ × ι → ℂ, ∀ ψ ∈ rapidOfLevel S N, ∫ h, ψ (x * (h, 1)) * holMinorsPi s u h = ∑ i, a i * ∫ g,
   ψ g * modKernelI S c b 𝔪 (Pi.single (inclMatrix _ e) 1) (Q i.1 i.2) g i.1.out ∂S.quotMeasure := by
@@ -116,14 +116,14 @@ lemma reproducing_formula_modKernel [WeilData E] {𝔪 N} [Fact (N ≠ 0)] (hN :
     ext y; choose p g w _ using
       exists_eq_map_mul_rep_mul T.embFin (principalLevel _ N) (·.out_eq) y.2
     rw [show y = T.ratEmbed g * ↑p.out * ↑w * ((T.ratEmbed g⁻¹ * y).1, 1) by aesop, lift_mul_right,
-      lift_mul_right, ThetaKernel.fixesLeft_lift _ _ ⟨g, rfl⟩, pairWeil_integrated_right c,
+      lift_mul_right, ThetaKernel.fixesLeft_lift _ _ ⟨g, rfl⟩, pairOscillator_integrated_right c,
       (by simpa [hc.apply_det_eq_one w.2.1, modDatum, (𝔪.mem_principalLevel_iff hN _).1] using
-      (pairWeil_modDatum_Kf S T c b 𝔪 1 ⟨_, w.2.1⟩) :)]
+      (pairOscillator_modDatum_Kf S T c b 𝔪 1 ⟨_, w.2.1⟩) :)]
     exact mem_span.1 (hs p _) (.proj _ ∘ₗ (pairThetaKer ..).liftBilin.flip _ ∘ₗ
       ((integrated _).flip _).1).ker (by aesop)) γ' _) x; revert this
   all_goals simp [*, (hQ.2 (realInner Q₀)).eq_holMinorsPi_mul ho hd (by
-    rw [conj_modelInner, ← modelInner_weilRep (realAction _) <| pairHomInf ⟨·, 1⟩]
-    simp [realPairWeil, rep_apply_apply, ← map_mul, inv_eq_conj]), hi.mul_const, mul_assoc, mul_add,
+    rw [conj_modelInner, ← modelInner_oscillatorRep (realAction _) <| pairHomInf ⟨·, 1⟩]
+    simp [realPairOscillator, rep_apply_apply, ← map_mul, inv_eq_conj]), hi.mul_const, mul_assoc, mul_add,
     eq_zero_of_modelInner_self.mt, mul_left_comm (holMinorsPi ..), integral_add,
     fun ψ : rapidOfLevel S N ↦
     IsBoundedMeasurable.integrable_mul_comp (.of ψ.2.1.2.bounded ψ.2.1.1.1) hi (x * ⟨·, 1⟩)]

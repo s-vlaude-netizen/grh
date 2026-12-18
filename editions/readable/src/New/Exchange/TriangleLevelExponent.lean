@@ -99,7 +99,7 @@ lemma isIntegralMeasure_intAlgPart : ϑ.IsIntegralMeasure (intAlgPart H) := let 
   rintro ⟨⟩ rfl
   rw [sum_prod_type]; simp [intAlgPart, ← coe_algebraMap, ← inner_self_eq_norm_sq_to_K, inner,
     LevelForm.innerAt_eq_stdClassSum, mul_sum, sum_div, classSum_sum, ← coe_inv_eq_conj,
-    ← mul_classSum, trivialLift_apply, TameChar.pow, kernelValue, pairWeil_apply,
+    ← mul_classSum, trivialLift_apply, TameChar.pow, kernelValue, pairOscillator_apply,
     rankTwist, ↓map_div]
   congr with; congr with; ring!⟩
 

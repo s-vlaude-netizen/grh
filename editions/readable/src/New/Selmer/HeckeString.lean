@@ -49,10 +49,10 @@ include hf h₀ h
 /-- Let every g have eigenvalue 1 on the normalised representation of the eigenform f. At a
 split w ∤ ℓ of prime norm q where f has Hecke polynomial S, the numbers ν q^i, i < n − r,
 are roots of S, ν = `AutChar.frobValue` of `AuxPair.a`. -/
-lemma isRoot_hecke_string {w hw S i} (hℓ : ↑ℓ ∉ w.1) (hS : HasHeckePolyAt f.1 w hw S) :
+lemma isRoot_doubleCoset_string {w hw S i} (hℓ : ↑ℓ ∉ w.1) (hS : HasDoubleCosetPolyAt f.1 w hw S) :
   i < O.rankDiff → S.IsRoot (O.a.frobValue r w * w.q ^ i) := by
   obtain ⟨⟨s, b⟩, y, _, e, a⟩ := w.isPlaceOver_placeOver.exists_isFrob (AbsGal D),
-    hasHeckePolyAt_iff_localFormRep.1 hS
+    hasDoubleCosetPolyAt_iff_localFormRep.1 hS
   exact isRoot_string_of_norm isUnitary_localFormRep y h₀ e a (.of_map (by
     simpa [↓chiOneInv_spec w.isPlaceOver_placeOver hℓ 1, b] using
       isRoot_of_isRoot_charpoly (P := comp _ ((chiOneInv O s⁻¹).1⁻¹ • .X)) (by
@@ -65,21 +65,21 @@ lemma isRoot_hecke_string {w hw S i} (hℓ : ↑ℓ ∉ w.1) (hS : HasHeckePolyA
 all with root 1. At generic geometric Frobenii σ (`mostFrobenii`): if char
 u(σ) ≡ S·∏_{i<n−r}(X − cyc(σ)^{−i}) with ‖S(1)‖ ≥ 1, the rescaled Hecke polynomial is
 ∏_{i<n−r}(X − q^i)·T, and ιT divides an integral e with e(1) = 1. -/
-lemma eventually_heckePoly_eq_string_mul (z : ∀ g i, ‖(normalisedRep O x.galRep g).1.charpoly.coeff
+lemma eventually_doubleCosetPoly_eq_string_mul (z : ∀ g i, ‖(normalisedRep O x.galRep g).1.charpoly.coeff
   i‖ ≤ 1) : ∀ᶠ y in mostFrobenii _, ∀ S, 1 ≤ ‖eval 1 S‖ → (∀ i, ‖(normalisedRep O x.galRep
   y.frob).1.charpoly.coeff i - coeff (S * ∏ i ∈ .range O.rankDiff, (X
-  - C (cycInv ℓ _ _ y.frob ^ i))) i‖ < 1) → ∃ e, HasRootString (x.heckePolyAt y.w) (.map (algebraMap
+  - C (cycInv ℓ _ _ y.frob ^ i))) i‖ < 1) → ∃ e, HasRootString (x.doubleCosetPolyAt y.w) (.map (algebraMap
   EllAdicIntegers _) e) y.w.q (ιℓ.symm (chiOneInv O y.frob).1)⁻¹ O.rankDiff ∧ e.eval 1 = 1 := by
   filter_upwards [(x.attached_galRep hf h₀).2.2.2 _ one_half_pos, eventually_mostFrobenii
     ((x.isEigenform hf h₀).2.and (eventually_notMem_star_notMem ℓ ∅))] with w a ⟨k, _, _, l⟩ _ b e
   refine (Finset.prod_dvd_of_coprime ((pairwise_coprime_X_sub_C (pow_right_strictMono₀ (by
     simp)).injective).set_pairwise _)
     (by simpa [chiOneInv_spec w.isPlaceOver l 1, w.isFrob, ↓dvd_iff_isRoot] using (fun
-    _ ↦ isRoot_hecke_string hf h₀ h l (k w.prime_q).2))).elim fun T y ↦
+    _ ↦ isRoot_doubleCoset_string hf h₀ h l (k w.prime_q).2))).elim fun T y ↦
     (exists_integral_multiple_eval_one (A := chiOneInv O w.frob ^ card n • 1 * T.map ιℓ)
     (monic_prod_X_sub_C ..) (z _) (fun i ↦ ?_) e b).imp fun _ : (intQpBar ℓ)[X] ↦ .imp_left (⟨T,
     y, by simpa [Polynomial.map_map] using! map_dvd (mapEquiv ιℓ.symm) <| dvd_of_mul_left_dvd ·⟩)
-  generalize x.heckePolyAt _ = H at *
+  generalize x.doubleCosetPolyAt _ = H at *
   by_cases! i ≤ card n <;> simpa [‹_›, cycInv_eq_of_isFrob w l, pow_sub₀, Units.smul_def, ← mul_sub,
     ← by simpa [Polynomial.map_prod, mul_comm _ T] using congr(mapEquiv ιℓ $y), norm_sub_rev,
     charpoly_smul_coeff, coeff_eq_zero_of_natDegree_lt, mul_assoc, mul_comm (ιℓ _),

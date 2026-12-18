@@ -44,17 +44,18 @@ lemma isReflection_eigenReflection {y : GL n E} (hz : y.1.charpoly.Separable) :
   all_goals simp_all [← ext_iff, diagonal_apply, vecMulVec, mul_comm]
   repeat grind [dotProduct, sum_eq_single i]
 
-lemma doubleCosetAlgebra.heckeCosetFn_conj (h : x ∈ levelGU n 𝔑) : heckeCosetFn f (x⁻¹ * g * x) =
-  heckeCosetFn f g := by simpa [h] using! congr($(f.2.2 single_one_mem_levelSpace ⟨x, h⟩).1 g)
+lemma doubleCosetAlgebra.doubleCosetOperatorFn_conj (h : x ∈ levelGU n 𝔑) : doubleCosetOperatorFn f (x⁻¹ * g * x) =
+  doubleCosetOperatorFn f g := by
+                         simpa [h] using! congr($(f.2.2 single_one_mem_levelSpace ⟨x, h⟩).1 g)
 
-lemma doubleCosetAlgebra.mem_GUPlus_of_ne_zero : heckeCosetFn f g ≠ 0 → g ∈ GUPlus E n :=
+lemma doubleCosetAlgebra.mem_GUPlus_of_ne_zero : doubleCosetOperatorFn f g ≠ 0 → g ∈ GUPlus E n :=
     (spanOn.exists_mem_of_cosetFn_ne_zero f.2.1 · |>.rec fun _ ⟨d,
   e⟩ ↦ by simpa using mul_mem d (mem_GUPlus_of_mem_levelGU (QuotientGroup.eq.1 e)))
 
 lemma countTerm_mk {μ w y} : countTerm ε f w ⟦(x, y, μ)⟧ =
-  ite (IsSignedFrame x (eigenReflection ε y μ)) (heckeCosetFn f (γ y x) * w
+  ite (IsSignedFrame x (eigenReflection ε y μ)) (doubleCosetOperatorFn f (γ y x) * w
   y.1.charpoly μ) 0 := (@mk_out _ (orbitRel _ (MarkedTriple _ n)) (⟦x⟧, y, μ)).rec fun z
   (e : (⟦_⟧, z * y * _, μ) = _) ↦ (QuotientGroup.mk_out_eq_mul _ (toFinGL z * x)).rec fun k h ↦ by
-  rw [← doubleCosetAlgebra.heckeCosetFn_conj k.2, countTerm, ← e]
+  rw [← doubleCosetAlgebra.doubleCosetOperatorFn_conj k.2, countTerm, ← e]
   simp [h, γ, ← ratConj_eigenReflection, mul_assoc _ _ k.1,
     ← isSignedFrame_mul_iff z k⁻¹.2.1]; group

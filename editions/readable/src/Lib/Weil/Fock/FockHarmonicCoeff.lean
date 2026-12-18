@@ -37,18 +37,18 @@ lemma exists_enorm_le_mul_weightedNorm_of_sub N : ∃ C : NNReal, ∀ t (ℓ : @
   any_goals fun_prop
   intro; simp [u, -neg_smul, sq]; nth_grw 1 [enorm_add_le]; simp [← ofReal_norm]; ring; rfl
 
-@[simp] lemma realWeil_vacVector_zero : realWeil u vacVector 0 = (principalMinor u (ε · =
-  -1))⁻¹ := by erw [eq_inv_of_mul_eq_one_right (conj_delta_mul_weilRep_vacElem ..), conj_conj]
+@[simp] lemma realOscillator_vacVector_zero : realOscillator u vacVector 0 = (principalMinor u (ε · =
+  -1))⁻¹ := by erw [eq_inv_of_mul_eq_one_right (conj_delta_mul_oscillatorRep_vacElem ..), conj_conj]
 /-- The matrix coefficient ⟨v_P, ω₀(u)v_Q⟩ on Fock space, conjugate-linear in P, for u in U(ε)
 and complex polynomials P, Q with Fock vectors v_P, v_Q (`polyVector`). -/
-@[simp] abbrev fockMatrixCoeff := realInner P (realWeil u Q)
+@[simp] abbrev fockMatrixCoeff := realInner P (realOscillator u Q)
 lemma fockMatrixCoeff_raiseOp_lowerOp j : fockMatrixCoeff u Q (raiseOp ε j P) = ∑ i,
   u.1 i j * ε i * fockMatrixCoeff u (lowerOp ε i Q) P ∧ ε j * fockMatrixCoeff u Q
   (lowerOp ε j P) = ∑ i, conj (u.1 i j) * fockMatrixCoeff u (raiseOp ε i Q) P := by
   have h c :=
-    ((hasDerivAt_realHeisOp (Pi.single j c) P).map_clm (realInner Q ∘L realWeil u)).unique (by
+    ((hasDerivAt_realHeisOp (Pi.single j c) P).map_clm (realInner Q ∘L realOscillator u)).unique (by
     convert ((hasDerivAt_realHeisOp (-c • col u j) Q).map_clm (modelInner _)).star
-    simp [weilRep_heisOp, conj_modelInner]; convert modelInner_heisOp ..; simp)
+    simp [oscillatorRep_heisOp, conj_modelInner]; convert modelInner_heisOp ..; simp)
   simp_all [heisDeriv, conj_modelInner, apply_ite, mul_assoc, ← mul_sum]
   grind [I_sq, h 1, conj_I]
 
@@ -118,7 +118,7 @@ lemma fockMatrixCoeff_eq_realInner {κ} {d : ι → κ} (hd : ∀ i j, d i ≠ d
     (polyVector ε (linSubst (complexLinearPart u)⁻¹ Q)) P := by
   refine harmonic_induction ⟨⟨⟨{Q | _}, ?_⟩, ?_⟩, ?_⟩ (harmonic_induction ⟨⟨⟨{P | _}, ?_⟩, ?_⟩, ?_⟩
     ?_ fun _ _ _ h ↦ star_inj.1 (by simpa [conj_modelInner, -polyVector_one, rep_apply_apply] using
-    (modelInner_weilRep (realAction ε) u ..).trans (fockMatrixCoeff_X_mul u⁻¹ (by
+    (modelInner_oscillatorRep (realAction ε) u ..).trans (fockMatrixCoeff_X_mul u⁻¹ (by
     simp [↓U.coe_inv IsHermInvolution.mul_self, signMatrix]; tauto) 1 h))) ?_ <;> simp_all
     [fockMatrixCoeff_X_mul u hd, ↓← conjTranspose_nonsing_inv] <;> clear * - <;>
     grind [_root_.pderiv_comm]

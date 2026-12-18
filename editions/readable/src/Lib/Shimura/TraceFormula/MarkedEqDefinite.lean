@@ -39,7 +39,7 @@ for any weight w the marked and definite orbit sums agree.
 
 Known result: Simple trace formula: Hecke trace on a definite group; non-elliptic terms vanish. -/
 lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype n] {𝔑 : 𝓞 E} (hN :
-  IsNeat n 𝔑) (hn : Odd (card n)) {f : doubleCosetAlgebra n ℂ 𝔑} (hr : IsRegularHecke f) {w₀ J χ} (hχ :
+  IsNeat n 𝔑) (hn : Odd (card n)) {f : doubleCosetAlgebra n ℂ 𝔑} (hr : IsRegularAlgebraElem f) {w₀ J χ} (hχ :
   IsCuspidalType J χ) (hJ : ↑f ∈ fixedToEigen (levelGU n 𝔑) (conjAtSplit w₀) J χ) w (fin : ∀ ε,
   (countTerm ε f 1).support.Finite) : ∑ᶠ c, countTerm True f w c = ∑ᶠ c, countTerm False f w c := by
   let u P := ite (Irreducible P) 0 (w P)
@@ -75,7 +75,7 @@ lemma sum_countTerm_marked_eq_definite {E n} [Field E] [Ψ : CMBase E] [Fintype 
   have hF {a} : countTerm ε f u ⟦r s a⟧ = _ :=
     countTerm_mk.trans ((ite_eq_left (by simp [isSignedFrame_mul_iff 1, ratConj, l])).trans
       (congrArg
-    (heckeCosetFn f ⟦·⟧ * _) (show _ = conjAtSplit _ ((A g a)⁻¹ * g * A g a) * _ by
+    (doubleCosetOperatorFn f ⟦·⟧ * _) (show _ = conjAtSplit _ ((A g a)⁻¹ * g * A g a) * _ by
     simpa [g, G] using
       eq_mul_of_mul_inv_eq (conj_conjAtSplit (doubleCosetAlgebra.mem_GUPlus_of_ne_zero l.2.1).1 _))))
   have R : .ker (r s) = leftRel (K.comap ((conjAtSplit _).comp (A g))) := by

@@ -15,7 +15,7 @@ open Fintype G Gf Kronecker Matrix NumberField Space Unitary
 
 section
 
-attribute [local simp] onHom_snd mem_Kf_iff pairWeil
+attribute [local simp] onHom_snd mem_Kf_iff pairOscillator
 
 section
 
@@ -62,7 +62,7 @@ end
 variable {E : Type*} [Field E] [CMType E] {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ}
   {s' : n' → ℤˣ} {A : Set (FinPlace E)} (hA : A.IsConjDisjoint) {Ψ : (n' × n → 𝔸f E) → ℂ}
   [hΨ : IsSchwartzBruhat (E := E) (n := n' × n) A Ψ] {p : G (n := n) E s × G (n := n') E s'}
-  {w : FinPlace E} (g : Gf E n) [WeilData E] {S : Space E n s} {T : Space E _ s'} {a : AutChar E}
+  {w : FinPlace E} (g : Gf E n) [OscillatorData E] {S : Space E n s} {T : Space E _ s'} {a : AutChar E}
   {b : AutChar E} {g : _} {h} {f : 𝒮 (S.hom T)}
 
 /-- The finite multiplier Δ_f of (g, 1), acting on Hom(S,T) by x ↦ x g⁻¹, is Δ_f(g_f⁻¹)^(n'),
@@ -72,23 +72,24 @@ lemma finMultiplier_onHom_left {g : G E s} : finMultiplier (onHom (s' := s') (g,
   ((saturatingElem _).2.map_of_le_comap (by use! (1 ⊗ₖ ·) <;> simp [kronecker_add]) fun _ _ _ ↦ _),
   ← map_pow] <;> congr <;> aesop
 
-lemma pairWeil_eq_smul_of_projOn_eq A (hf : projOn _ A f = f) (hg : g ∈ Kf .. ⊓ supportedOn n A)
-  (hh : h ∈ Kf .. ⊓ supportedOn _ A) : pairWeil S T a b (g, h) f = (a.1 (detFin s' h) *
+lemma pairOscillator_eq_smul_of_projOn_eq A (hf : projOn _ A f = f) (hg : g ∈ Kf .. ⊓ supportedOn n A)
+  (hh : h ∈ Kf .. ⊓ supportedOn _ A) : pairOscillator S T a b (g, h) f = (a.1 (detFin s' h) *
   (b.1 (detFin s g))⁻¹).1 • f := by simp; rw [onHom_fin, ω_of_mem_Kf _ _ hf] <;> aesop
 
-lemma projOn_pairWeil (hf : projOn _ A f = f) p (h : ∀ w ∈ A, (onHom p).2.atPlace w ∈ Kw .. := by
-  aesop) : projOn _ A (pairWeil S T a b p f) = pairWeil S T a b p f := by simp_all [← ω_projOn]
+lemma projOn_pairOscillator (hf : projOn _ A f = f) p (h : ∀ w ∈ A, (onHom p).2.atPlace w ∈ Kw .. := by
+  aesop) : projOn _ A (pairOscillator S T a b p f) = pairOscillator S T a b p f := by
+                                                                          simp_all [← ω_projOn]
 
 include hA
 
 /-- For A ∩ Ā = ∅, Ψ Schwartz–Bruhat above A, and finite g, h supported on A ∪ Ā:
 ω_{a,b}(g,h)(Ψ⊗f) = χ_S(det h_A) χ_T(det g_A)⁻¹ |det g_A|^{n′/2} |det h_A|^{−n/2} ·
 Ψ(h⁻¹·g)⊗f, with n = rk S, n′ = rk T, and χ_S, χ_T given by `AutChar.spaceChar`. -/
-lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A) f : pairWeil S T a b
+lemma pairOscillator_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A) f : pairOscillator S T a b
   (g, h) (name _ A Ψ f) = ((a.spaceChar (card n)).1 (detOn A h.1) / (b.spaceChar (card n')).1
   (detOn A g.1) * √(ideleAbs (detOn A g.1)) ^ card n' / √(ideleAbs (detOn A h.1)) ^ card n : ℂ) •
   name _ A (Ψ <| matToVec <| h⁻¹.1.1 * vecToMat · * g.1.1) f := by
-  rw [pairWeil_apply, onHom_fin, ω_name_on, smul_smul, eq_div_of_mul_eq'
+  rw [pairOscillator_apply, onHom_fin, ω_name_on, smul_smul, eq_div_of_mul_eq'
     (by aesop : detOn A _ * detOn A g.1 ^ card n' = detOn A h.1 ^ card n)] <;>
     simp [det_of_supportedOn hA, AutChar.spaceChar, AutChar.baseChange_apply_coe_toFun, *]
   congr 1; simp [chiAdelic, mul_pow, field, ← Complex.inv_eq_conj]
@@ -96,14 +97,14 @@ lemma pairWeil_name_on (hg : g ∈ supportedOn n A) (hh : h ∈ supportedOn n' A
 /-- Let A ∩ Ā = ∅, Ψ be Schwartz–Bruhat above A, and g, h adelic with finite parts g_f, h_f
 integral at all finite places (in K₀). Then ω_{a,b}(g,h)(Ψ ⊗ f) = Ψ′ ⊗ ω_{a,b}(g,h)f, with
 Ψ′(x) = Ψ(h_f⁻¹xg_f). -/
-lemma pairWeil_name_of_mem (hg : g.2 ∈ Kf ..) (hh : h.2 ∈ Kf ..) f : pairWeil S T a b (g, h)
-    (name _ A Ψ f) = name _ A (Ψ <| matToVec <| h.2⁻¹.1.1 * vecToMat · * g.2.1.1) (pairWeil S T a b
-  (g, h) f) := by rw [pairWeil_apply, (omega_name ..).2, (funext _ : (boxIndicator _ _ <| _ *ᵥ ·) =
+lemma pairOscillator_name_of_mem (hg : g.2 ∈ Kf ..) (hh : h.2 ∈ Kf ..) f : pairOscillator S T a b (g, h)
+    (name _ A Ψ f) = name _ A (Ψ <| matToVec <| h.2⁻¹.1.1 * vecToMat · * g.2.1.1) (pairOscillator S T a b
+  (g, h) f) := by rw [pairOscillator_apply, (omega_name ..).2, (funext _ : (boxIndicator _ _ <| _ *ᵥ ·) =
   _), name_boxIndicator, ω_projOn] <;> simp_all [name_projOn, mulVec_mem_integralBox, -onHom_snd]
 
 end
 
-variable {E : Type} [Field E] [CMType E] [WeilData E] {n n₁ n₂ : Type _} [Fintype n] [Fintype n₁]
+variable {E : Type} [Field E] [CMType E] [OscillatorData E] {n n₁ n₂ : Type _} [Fintype n] [Fintype n₁]
   [Fintype n₂] {s : n → ℤˣ} {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {σ : ℂ →+* ℂ} [RingHomIsometric σ]
   (D : Std (n₁ := n₁) E σ s₁ s) {W V : Space E n s} (V₁ : Space E n₁ s₁)
 
@@ -159,20 +160,20 @@ end
 
 attribute [-simp] map_zero
 
-open NumberField Matrix WeilData Space Equiv Std Fintype G ComplexConjugate Weil Int
-variable {E : Type} [Field E] [CMType E] [WeilData E]
+open NumberField Matrix OscillatorData Space Equiv Std Fintype G ComplexConjugate Oscillator Int
+variable {E : Type} [Field E] [CMType E] [OscillatorData E]
   {n n' n₁ n₂ : Type} [Fintype n] [Fintype n'] [Fintype n₁] [Fintype n₂] {s : n → ℤˣ} {s' : n' → ℤˣ}
   {s₁ : n₁ → ℤˣ} {s₂ : n₂ → ℤˣ} {e : n₁ ⊕ n₂ ≃ n} (hs : s ∘ e = s₁ ⊕ᵥ s₂) {S V : Space E n s}
   {V₁ : Space E n₁ s₁} {V₂ : Space E n₂ s₂} {T : Space E n' s'} (a b b' : AutChar E) {g : G E s}
   {g₁ : G E s₁} {g₂ : G E s₂}
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma Space.mem_ratVectors_hom {x} : x ∈ (S.hom T).ratVectors ↔
   T.x.1 * vecToMat x * S.x⁻¹.1 ∈ ratMatrices .. := by simp [mem_ratVectors_iff, hom,
   kronecker_mulVec_eq_matToVec, mem_ratVectors, mem_ratMatrices, matToVec]
 
-attribute [local simp] funext_iff pairSign pairWeil mat_inv stdForm mem_ratVectors_hom
-  weilMultiplier realMultiplier U.principalMinor_compl ContinuousAddEquiv.mk' Subtype.ext_iff
+attribute [local simp] funext_iff pairSign pairOscillator mat_inv stdForm mem_ratVectors_hom
+  oscillatorMultiplier realMultiplier U.principalMinor_compl ContinuousAddEquiv.mk' Subtype.ext_iff
 
 attribute [local simp ←] ext_iff Complex.inv_eq_conj AddChar.map_neg_eq_inv
 
@@ -194,19 +195,20 @@ def negSource : Std E conj (homSigns s s') (homSigns (-s) s') := by
     intVectors, mem_Ô, isUnit_Ô.1, Subring.smul_def, normNegOneIdele, mul_left_comm, realHeis,
     stdLattice, signMatrix, normNegOne_inv, mul_comm normNegOne.1.1, mul_assoc]
 
-lemma weilMultiplier_neg {t} {g₁ : G E t} : s = -t → g.mat = g₁.mat → conj (weilMultiplier g₁) =
-  upsilonU1.1 g₁.det * weilMultiplier g := by rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
+lemma oscillatorMultiplier_neg {t} {g₁ : G E t} : s = -t → g.mat = g₁.mat → conj (oscillatorMultiplier g₁) =
+  upsilonU1.1 g₁.det * oscillatorMultiplier g := by
+                                              rintro ⟨⟩ h; erw [ext_mat (h.trans g₁.mat_neg.symm),
   upsilon_eq_prod_mul_of_v_eq, G.neg] <;> simp -implicitDefEqProofs
  [MulEquiv.prodCongr, field, -coe_det, ← units_ne_iff_eq_neg, ← upsilon_mul_finMultiplier]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[simp] lemma G.det_neg : g.neg.det = g.det := by simp
 
 /-- The negation map from data on Hom(S,T) to data on Hom(S⁻,T) carries ω_{a,b}(g,h) to ω_{a⁻¹υ^n,
 b⁻¹υ^(n')}(g.neg,h), with n, n' the ranks of S, T. -/
-lemma pairWeil_negSource h f : pairWeil S.neg T (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card
-  n') (g.neg, h) (negSource.map f) = negSource.map (pairWeil S T a b (g, h) f) := by
-  simp; rw [ω_map _ _ (weilMultiplier_neg ..), det_onHom]; match_scalars; simp [field]
+lemma pairOscillator_negSource h f : pairOscillator S.neg T (a⁻¹ * upsilonU1 ^ card n) (b⁻¹ * upsilonU1 ^ card
+  n') (g.neg, h) (negSource.map f) = negSource.map (pairOscillator S T a b (g, h) f) := by
+  simp; rw [ω_map _ _ (oscillatorMultiplier_neg ..), det_onHom]; match_scalars; simp [field]
   repeat simp [negSource, ← map_inv]
 
 variable (S T)
@@ -231,15 +233,15 @@ lemma theta_boxProd_source f f' : ((V₁.sum V₂).hom T).θ (boxProd homSigns_s
 /-- The Weil action of a pair respects a sum in the first space: on Hom(V₁ ⊕ V₂, T),
 ω_{bb',a}(diag(g₁,g₂), h)(f ⊠ f') = ω_{b,a}(g₁,h)f ⊠ ω_{b',a}(g₂,h)f' for data f on
 Hom(V₁,T) and f' on Hom(V₂,T). -/
-lemma pairWeil_boxProd_source h f f' : pairWeil (V₁.sum V₂) T (b * b') a (.sum (g₁, g₂),
-  h) (boxProd homSigns_sum_source f f') = boxProd homSigns_sum_source (pairWeil V₁ T
-  b a (g₁, h) f) (pairWeil V₂ T b' a (g₂, h) f') := by
+lemma pairOscillator_boxProd_source h f f' : pairOscillator (V₁.sum V₂) T (b * b') a (.sum (g₁, g₂),
+  h) (boxProd homSigns_sum_source f f') = boxProd homSigns_sum_source (pairOscillator V₁ T
+  b a (g₁, h) f) (pairOscillator V₂ T b' a (g₂, h) f') := by
   simp [show (sum (g₁, g₂)).det = g₁.det * g₂.det by simp]; rw [omega_boxProd]; module; simp
 /-- If g is block diagonal with blocks g₁, g₂ along the splitting e of coordinates, then on
 Hom(T,V), ω_{a,bb'}(h,g)(f ⊠ f') = ω_{a,b}(h,g₁)f ⊠ ω_{a,b'}(h,g₂)f' for data f, f' on
 Hom(T,V₁), Hom(T,V₂). -/
-lemma pairWeil_boxProd_target (H : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat) h f f' :
-  pairWeil T V a (b * b') (h, g) (boxProd (homSigns_sum_target hs) f f') = boxProd
-  (homSigns_sum_target hs) (pairWeil T V₁ a b (h, g₁) f) (pairWeil T V₂ a b' (h, g₂) f') := by
+lemma pairOscillator_boxProd_target (H : g.mat.submatrix e e = fromBlocks g₁.mat 0 0 g₂.mat) h f f' :
+  pairOscillator T V a (b * b') (h, g) (boxProd (homSigns_sum_target hs) f f') = boxProd
+  (homSigns_sum_target hs) (pairOscillator T V₁ a b (h, g₁) f) (pairOscillator T V₂ a b' (h, g₂) f') := by
   simp [show g.det =
     g₁.det * g₂.det by simpa using congr(det $H)]; rw [omega_boxProd]; module; aesop

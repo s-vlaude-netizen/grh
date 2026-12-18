@@ -10,11 +10,11 @@ This file: Definition of tight frames in the unimodular lattice, with multiplici
 orthogonality relation between translates of the vacuum and of a finite vector. Relation: jets of
 one vector are Galois conjugates of those of another. -/
 
-variable {E I : Type} [Field E] [CMType E] [WeilData E] (w : I → E) [Fintype I]
+variable {E I : Type} [Field E] [CMType E] [OscillatorData E] (w : I → E) [Fintype I]
 
 /-- The finite image of γ in E^n: the finite adelic vector α⁻¹γ, with α the idele of the Weil
 data. -/
-noncomputable def finiteImage := (‹WeilData E›.α⁻¹.1 • Algebra.linearMap E (𝔸f E)).compLeft I
+noncomputable def finiteImage := (‹OscillatorData E›.α⁻¹.1 • Algebra.linearMap E (𝔸f E)).compLeft I
 
 /-- The w_i lie in the lattice E ∩ αÔ and, taken m_i times, form a tight frame of length M: ∑
 m_i σ(w_i)·conj(τ(w_i)) = Mδ_{στ} for σ, τ in the CM type. -/
@@ -27,7 +27,7 @@ lemma IsTightFrame.repeat_vectors {m M} (h : IsTightFrame w m M) : IsTightFrame 
 /-- Orthogonality data for F: N^{2fn} > 0 finite vectors x_j with δx_j integral (f infinite
 places, rank n), and m ∈ ℕ with ∑_j m·ℓ(ϱ(αx_j)vac)·ϱ(−αx_j)F = N^{2fn}·ℓ(F)·vac for all
 linear forms ℓ. -/
-structure Space.VacuumExpansion {E n : Type} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (V :
+structure Space.VacuumExpansion {E n : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] {s} (V :
   Space E n s) (δ : E) (N F) where
   (Index) [fintypeIndex : Fintype Index] [nonempty : Nonempty Index] (shift : Index → n →
     𝔸f E) (multiplier : ℕ) mul_shift_mem j i : δ * shift j i ∈ Ô E
@@ -37,7 +37,7 @@ structure Space.VacuumExpansion {E n : Type} [Field E] [CMType E] [WeilData E] [
 
 /-- The series T_t f with σ applied to its coefficients equals T_{t'} f' with the places of its
 variables renamed by π⁻¹. -/
-abbrev Space.IsJetConjugate [Field I] [CMType I] [WeilData I] {n : Type} [Fintype n] {s} {V :
+abbrev Space.IsJetConjugate [Field I] [CMType I] [OscillatorData I] {n : Type} [Fintype n] {s} {V :
   Space I n s} σ (π : Equiv.Perm _) t t' f f' := (V.jetSeries t f).map σ =
   (V.jetSeries t' f').rename (.map π.symm id)
 

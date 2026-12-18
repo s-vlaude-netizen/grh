@@ -13,8 +13,9 @@ noncomputable section
 
 /-- The bijection from κ ⊔ {0, …, 2ϱ} to the basis indices: κ is kept, and 0, …, 2ϱ go to e_0,
 …, e_{ϱ−1}, z, e*_{ϱ−1}, …, e*_0. -/
-def Shape.besselIndexEquiv (𝔰 : Shape) :
-  𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BesselIndex := by refine .symm (.ofBijective
+def Shape.basisIndexEquiv (𝔰 : Shape) :
+  𝔰.κ ⊕ Fin (2 * 𝔰.ϱ + 1) ≃ 𝔰.BasisIndex := by
+                                                refine .symm (.ofBijective
   (.elim (.inr ⟨·, ?_⟩) (.elim (.elim .inl fun _ ↦ .inr ⟨𝔰.ϱ, ?_⟩) (.inr ⟨2 * 𝔰.ϱ - ·, ?_⟩)))
   ?_) <;> simp [↓Fintype.bijective_iff_injective_and_card, Function.Injective] <;> grind
 
@@ -56,7 +57,7 @@ def chosenIdele :=
 
 /-- The finite idele α/π_g, with π_g generating (π₀π₁) at the conjugates of the chosen places and 1
 elsewhere; it generates the fractional ideal 𝔞 = 𝔞₀/π₀π₁. -/
-def ideleA := WeilData.α / star D.chosenIdele
+def ideleA := OscillatorData.α / star D.chosenIdele
 
 /-- The principal finite idele of E given by the nonzero element π. -/
 def piIdele := principalIdele (.mk0 D.π (by simp) : D.Eˣ)
@@ -72,7 +73,8 @@ def latticeScale := divStar D.ideleA ^ ((D.m - j + 1) / 2)
 /-- For j<m, a bijection from the indices of X_j plus 2ϱ+1−j string indices to those of Y_j:
 explicit for j=0, arbitrary by cardinality otherwise. -/
 def indexEquivY : ∀ j < D.m, D.X j ⊕ Fin (2 * D.ϱ + 1 - j) ≃ D.Y j
-  | 0, _ => D.shape.besselIndexEquiv | _ + 1, _ => Fintype.equivOfCardEq (by simp; grind [n])
+  | 0, _ => D.shape.basisIndexEquiv | _ + 1, _ => Fintype.equivOfCardEq (by
+                                                                             simp; grind [n])
 
 /-- There is a space with the signs of Y_j that has J = 1 and x = 1 if j ≥ m, and for j < m has
 Gram matrix `gradedPairingMatrix` and finite frame `gradedLatticeBasis`·k, with k integral and ≡ 1 at the

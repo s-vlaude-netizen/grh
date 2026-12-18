@@ -8,7 +8,7 @@ This file: Theta function of a real vacuum datum is entire and determines the da
 
 open Complex ComplexConjugate Matrix Prod
 
-variable {E} [Field E] [CMType E] [WeilData E] {n} [Fintype n] {s} {V : Space E n s} {f : 𝒮 V}
+variable {E} [Field E] [CMType E] [OscillatorData E] {n} [Fintype n] {s} {V : Space E n s} {f : 𝒮 V}
 
 omit [Fintype n] in
 @[fun_prop] lemma Space.continuous_realVec : Continuous (realVec : _ → n → 𝔸 E) := by continuity

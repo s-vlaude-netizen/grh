@@ -53,8 +53,8 @@ theorem denominatorLe_rowBudget {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso
     Ξ Ξ' hl hΞ ↦ norm_pairingMatrix_det_le_of_operators hZ toSmoothForm (innerₛₗ ℂ ∘ Ξ) (by
                                                                                    simp)
         (D.chosenGroupOrder ^ 3) fun _ m₀ o ↦ ?_
-  have T {S} (k : S ⊆ A) w h s X : span ℂ S ∈ (O.heckePolyOnForms h s X).invtSubmodule :=
-    span_le.2 fun y m ↦ (O.heckePolyOnForms_eq_smul h s ((k m).2.2.choose_spec.1 w h s)
+  have T {S} (k : S ⊆ A) w h s X : span ℂ S ∈ (O.doubleCosetPolyOnForms h s X).invtSubmodule :=
+    span_le.2 fun y m ↦ (O.doubleCosetPolyOnForms_eq_smul h s ((k m).2.2.choose_spec.1 w h s)
     X).symm.subst (smul_mem _ _ (subset_span m))
   have hT := hZ ▸ T le_rfl
   let N (x : Isotypic (stdSpace _ n) (O.κ, O.detExp)) := normalisedRep O x.galRep
@@ -105,7 +105,7 @@ theorem denominatorLe_rowBudget {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso
     inter_mem_inf ((eventually_mostFrobenii ((eventually_notMem_star_notMem ℓ (badPlaces D ℓ)).and
     (B.eventually_isOffLevel (L := ![])))).and <| .all fun x : {x : B.Eigensystem _ // (∀ g k, ‖((N
     x g).1.charpoly.coeff - (N x₀ g).1.charpoly.coeff) k‖ < 1) ∧ x ∈ s} ↦ x.1.2.elim fun f m ↦
-    eventually_heckePoly_eq_string_mul (x := x.1.1) m.1.1 m.2 x.2.2 (cp _)) (preimage_mem_comap hσ)⟩
+    eventually_doubleCosetPoly_eq_string_mul (x := x.1.1) m.1.1 m.2 x.2.2 (cp _)) (preimage_mem_comap hσ)⟩
   -- `ν` beats the constant that `exists_diagOp_mem_ellIntegralForms` names below
   choose! ν hν using @ENNReal.exists_nat_gt _
   have w (a : EllAdicIntegers) : a.1 = algebraMap _ _ a := rfl
@@ -145,20 +145,21 @@ theorem denominatorLe_rowBudget {D : Data P} {ℓ} [ThePrime ℓ] (ι : PadicIso
     choose w ok hv hS using ((B.eventually_isOffLevel (L := ![])).and_frequently
       (frequently_isSplit_notMem_places O)).exists
     refine le_of_isotypic_mem (Z :=
-      (tupleProj O c).range ⊓ Zᗮ ⊓ (_ ⊓ (O.heckePolyOnForms hv hS (O.testValue w)).ker)ᗮ) (by
-      iterate 2 intros; apply_rules only [Sublattice.inf_mem, orthogonal_mem_invtSubmodule_hecke,
+      (tupleProj O c).range ⊓ Zᗮ ⊓ (_ ⊓ (O.doubleCosetPolyOnForms hv hS (O.testValue w)).ker)ᗮ) (by
+      iterate 2 intros; apply_rules only [Sublattice.inf_mem, orthogonal_mem_invtSubmodule_doubleCoset,
         range_tupleProj_mem_invtSubmodule, hT]
-      intro; simp +contextual [O.heckePolyOnForms_comm hv]) (fun x v r a ↦ by_contra fun H ↦
+      intro; simp +contextual [O.doubleCosetPolyOnForms_comm hv]) (fun x v r a ↦ by_contra fun H ↦
       inner_self_ne_zero.2 (ne_zero_of_map a.2) (r.2 v ⟨r.1, ?_⟩)) ⟨⟨⟨_, rfl⟩,
       isSymmetric_tupleProj.orthogonalComplement_mem_invtSubmodule (hw.trans (sInf_le fun v m ↦
       (z m).elim (by simp [·]) (by simp [tupleProj_eq_self_of_mem_range ·.1, m.1]))) (by simp)⟩,
       fun _ a ↦ by rw [← isSymmetric_tupleProj, tupleProj_eq_self_of_mem_range a.1.1,
       sub_mem ((hΞ b).2 _ _ _) (orthogonal_le inf_le_right (by simp)) _ ⟨⟨le a.1.1, a.2⟩, a.1.2⟩]⟩
     let y {J L} := @ξ J L x v r.1.1 a
-    choose z t e u using hasHeckePolyAt_of_mem_eigenformsAt (ok.2.2.2 _ y.2 ⟨a.1, sp _ r.1.1⟩) hv
-    simpa [O.heckePolyOnForms_eq_smul _ _ (isSphericalWith_of_heckeSplit z u), ne_zero_of_map a.2,
-      e, eval_heckePoly, AuxPair.testValue, AutChar.frobValue, IdeleClassChar.atUnif] using
-      isRoot_hecke_string a.1 a.2 (by_contra fun h ↦ H <| by simp [E, B.diagOp_apply s y a.1,
+    choose z t e u using hasDoubleCosetPolyAt_of_mem_eigenformsAt (ok.2.2.2 _ y.2 ⟨a.1, sp _ r.1.1⟩) hv
+    simpa [O.doubleCosetPolyOnForms_eq_smul _ _ (isSphericalWith_of_splitDoubleCosetOperator z u), ne_zero_of_map a.2,
+      e, eval_doubleCosetPoly, AuxPair.testValue, AutChar.frobValue, IdeleClassChar.atUnif] using
+      isRoot_doubleCoset_string a.1 a.2 (by_contra fun h ↦ H <| by
+                                                             simp [E, B.diagOp_apply s y a.1,
       k y (hz' ⟨y, h⟩)]) ok.2.2.1 ⟨z, t, e, u⟩ (by simp [O.rank_lt]))
   simpa [nsmul_eq_mul, ← PadicComplex.norm_extends ℓ D.chosenGroupOrder, inner_smul_right_eq_smul,
     field] using (Ξ a).norm_inner_le_one (D.chosenGroupOrder • D.chosenGroupOrder • w) ⟨(algebraMap

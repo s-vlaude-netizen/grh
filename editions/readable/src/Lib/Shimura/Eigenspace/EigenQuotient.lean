@@ -52,7 +52,7 @@ lemma IsEigenQuotient.isCrystalline : IsCrystalline (matrixRep r) :=
   isAdmissible_of_one_tmul_mem_span (eq_top_iff'.1 h.2.1 · |> closure_induction
   (by simp) (by simp +contextual [tmul_add, add_mem]) fun c _ ⟨⟨i, x⟩, e⟩ ↦ e ▸ (hρ
   i).baseChange_mem_span_fixedPeriods (ρ' := matrixRep r) (f := c • F i) (by simp [← h.1]) (1 ⊗ₜ x))
-lemma IsEigenQuotient.isKilledBy {f g} (hg : IsWeilPair (toGp g) f) (hφ : ∀ i y, ∑ k ∈ s,
+lemma IsEigenQuotient.isKilledBy {f g} (hg : IsFrobeniusPowerPair (toGp g) f) (hφ : ∀ i y, ∑ k ∈ s,
   m k • baseChange _ ((T i (t k)).restrictScalars _) (linearFrob (ρ i) (g ^ d k) (d k * f) y) = 0) :
   IsKilledBy (matrixRep r) g f (∑ k ∈ s, C (m k * θ (t k)) * X ^ d k) := have P :=
     (h.isCrystalline hρ).isPotCrys; ⟨P, AlgebraTensorModule.ext fun
@@ -66,13 +66,13 @@ lemma IsEigenQuotient.isKilledBy {f g} (hg : IsWeilPair (toGp g) f) (hφ : ∀ i
 end
 /-- Let θ cut r out of crystalline ρ_i (toGp Γ open, the T_s commuting with each other and with Γ),
 and η = γθ. If u is no jump of r at γ, some polynomial c with c(η) = 1 has c(T) killing the weight u
-vectors (`HasHodgeTateWeight`) of each ℂ_ℓ ⊗ V_i. -/
+vectors (`HasCyclotomicWeight`) of each ℂ_ℓ ⊗ V_i. -/
 lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero {γ : _ →ₐ[_] ℂ_[ℓ]} {u} {a : Gp ℓ} (ha : ∀ x,
   γ x = a x) (hc : ∀ i s g, Commute (T i s) (ρ i g)) (hc' : ∀ i s t, Commute (T i s) (T i t)) (e :
   jump (matrixRep r) γ u = 0) : ∃ c : List σ →₀ _, (c.sum fun L z ↦ z * (L.map (a ∘ θ)).prod) = 1 ∧
-  ∀ i y, HasHodgeTateWeight (ρ i) u y
+  ∀ i y, HasCyclotomicWeight (ρ i) u y
   → (c.sum fun L z ↦ z • ((L.map (T i)).prod.restrictScalars _).baseChange ℂ_[ℓ]) y = 0 := by
-  let Φ v L : End _ (∀ i, hodgeTateMaps (ρ i) (toAlgHom ..) v) := piMap fun i ↦ hodgeTateMaps.pull
+  let Φ v L : End _ (∀ i, cyclotomicWeightMaps (ρ i) (toAlgHom ..) v) := piMap fun i ↦ cyclotomicWeightMaps.pull
     (List.map (T i) L).prod (by simp_all [← End.mul_apply, (Commute.list_prod_left ..).eq])
   have := IsLocalization.isAlgebraic ℚ_[ℓ] ℤ_[ℓ]⁰
   refine (exists_words_comb_eq_zero (Φ u) (by aesop)
@@ -81,17 +81,18 @@ lemma IsEigenQuotient.exists_word_kill_of_jump_eq_zero {γ : _ →ₐ[_] ℂ_[�
     (⟨f · |>.1.1, by simp [Algebra.smul_def]⟩) fun _ s _ ↦ by
     simpa [ha, RingHom.toModule_smul, Algebra.smul_def] using! congr(($(hf s) _).1 _)).elim fun φ
     hφ ↦ by ext; simp_all; exact hφ .. ▸ congr($(jump_eq_zero_iff.1 e ⟨_, φ.2⟩
-              (mem_hodgeTateMaps_of_span h.2.1 (by simpa [↓h.1, ← hφ] using! (f _).2 ·.2))) _)).imp
+              (mem_cyclotomicWeightMaps_of_span h.2.1 (by
+                                                   simpa [↓h.1, ← hφ] using! (f _).2 ·.2))) _)).imp
     fun c ↦ .imp_right fun _ i y hy ↦ ?_
   have ⟨_, w, _, _, b, hb, _⟩ :=
-    (hρ i).isPotCrys.exists_isHodgeTateFrame (finBasis ..) (toAlgHom ..)
+    (hρ i).isPotCrys.exists_isCyclotomicWeightFrame (finBasis ..) (toAlgHom ..)
   let Λ := liftBaseChange ℂ_[ℓ] (.restrictScalars ℤ_[ℓ] (S := ℚ_[ℓ])
     ⟨(b.constr ℕ b).flip.1, by simp⟩)
   refine (forall_dual_apply_eq_zero_iff ℂ_[ℓ] _).1 fun φ ↦ (show φ = Λ.flip ⟨(((liftBaseChangeEquiv
     _).symm φ).extendScalarsOfIsLocalization _⁰ ℚ_[ℓ]).1, by simp [Algebra.smul_def]⟩ by
     ext; simp [Λ]) ▸ congr($(b.ext (f₂ := 0) fun l ↦ ?_) _)
   let z := c.sum (fun L ↦ (· • Φ _ L)) (Pi.single i ⟨_, hb l⟩) i
-  exact congr($(show Λ.flip _ ∘ₗ _ = Λ.flip z by ext; simp +zetaDelta [hodgeTateMaps.pull,
+  exact congr($(show Λ.flip _ ∘ₗ _ = Λ.flip z by ext; simp +zetaDelta [cyclotomicWeightMaps.pull,
     Finsupp.sum]) y).trans (if e : w l = u then by aesop (erase simp finsupp_sum_apply) else
     have ⟨_, _, x, _⟩ := y.exists_sum_tmul_eq
     tate_eq_zero_of_chi_twist (e ∘ neg_inj.1) (nhds_one_le_map_nearOne Γ ((Filter.Eventually.all

@@ -27,11 +27,11 @@ lemma exists_inf_trivialOn_le {H} (hH : H.IsOpen) : ∃ S : Finset _,
 
 /-- A form f has Hecke polynomial P at a split place w if and only if K_w fixes f and there are
 scalars t_j with T_{w,j} f = t_j f for all j and P = Σ(−1)^j q_w^{j(j−1)/2} t_j X^{n−j}. -/
-lemma hasHeckePolyAt_iff {f w} hw {P} : HasHeckePolyAt f.1 w hw P ↔
+lemma hasDoubleCosetPolyAt_iff {f w} hw {P} : HasDoubleCosetPolyAt f.1 w hw P ↔
   f ∈ sphericalAt (V.formTranslation κ) w ∧ ∃ t, P
-  = heckePoly w.q (Fintype.card n) t ∧ ∀ j, heckeSplit (V.formTranslation κ) hw j f = t j • f := by
-  simp [HasHeckePolyAt, Subtype.ext_iff]
-  congr!; exact .symm (map_heckeSplit _ _ (V.forms κ).subtype)
+  = doubleCosetPoly w.q (Fintype.card n) t ∧ ∀ j, splitDoubleCosetOperator (V.formTranslation κ) hw j f = t j • f := by
+  simp [HasDoubleCosetPolyAt, Subtype.ext_iff]
+  congr!; exact .symm (map_splitDoubleCosetOperator _ _ (V.forms κ).subtype)
 /-- For a split place w, the open subgroup of the g in G_f that lie in H once their components
 at w and w̄ are replaced by 1. -/
 def offPartComap (H : OpenSubgroup (Gf E n)) := H.comap
@@ -42,12 +42,13 @@ def offPartComap (H : OpenSubgroup (Gf E n)) := H.comap
 under all T_{w,j} at split w with w, w̄ ∉ S, is spanned by its elements that are Hecke
 eigenvectors off S (`IsSphericalOff`). -/
 lemma le_span_isSphericalOff {S : Finset _} M (h : M ≤ levelSpace (V.formTranslation κ) (Kf .. ⊓
-  Gf.trivialOn n S)) [Module.Finite ℂ M] (T : ∀ w hw, w ∉ S → star w ∉ S → ∀ j, ∀ f ∈ M, heckeSplit
+  Gf.trivialOn n S)) [Module.Finite ℂ M] (T : ∀ w hw, w ∉ S → star w ∉ S → ∀ j, ∀ f ∈ M, splitDoubleCosetOperator
   (V.formTranslation κ) (w := w) hw j f ∈ M) : M ≤ .span ℂ {f ∈ M | ∃ P, IsSphericalOff S f.1 P} :=
-  ((V.exists_isUnitary_formTranslation κ).choose_spec.le_span_hecke_eigenvectors (by grind
+  ((V.exists_isUnitary_formTranslation κ).choose_spec.le_span_doubleCoset_eigenvectors (by
+                                                                                     grind
   [star_star]) (fun w (o : w.IsSplit ∧ _) ↦ h.trans (And.elim levelSpace_le_sphericalAt o.2)) (by
   tauto)).trans (Submodule.span_le.2 fun _ ⟨m, c, _⟩ ↦ by_cases (by aesop) (Submodule.subset_span
-  ⟨m, _, ·, by simpa [Subtype.ext_iff] using h m, fun w _ a b ↦ (hasHeckePolyAt_iff _).2
+  ⟨m, _, ·, by simpa [Subtype.ext_iff] using h m, fun w _ a b ↦ (hasDoubleCosetPolyAt_iff _).2
   ⟨levelSpace_le_sphericalAt a b (h m), dite _ (c ⟨⟨w, ·⟩, ·⟩) default, rfl, by aesop⟩⟩))
 
 variable {E n : _} [Field E] [CMType E] [Fintype n]
@@ -86,20 +87,20 @@ place w. -/
 lemma IsEigenform.of_mem_cyclicSpan {y P} (h : IsEigenform x.1 P) (hy :
   y ∈ cyclicSpan (localFormRep V κ hw).ρ x) (_ : y ≠ 0) : IsEigenform
   y.1 P := ⟨by simpa, h.2.mp (.mono ((toFinite {w}).star.insert w).compl_mem_cofinite fun _ _ ↦ (by
-  peel ·; rw [hasHeckePolyAt_iff, mem_span] at *
+  peel ·; rw [hasDoubleCosetPolyAt_iff, mem_span] at *
   use hy _ (by simp [-mem_supportedOn]; intros; rw [← mul_apply, ← map_mul,
     commute_supportedOn_trivialOn ‹_›] <;> aesop)
-  peel this.2; simpa using hy (eigenspace ..) (by simp_all [← heckeSplit_comm_of_trivialOn])))⟩
+  peel this.2; simpa using hy (eigenspace ..) (by simp_all [← splitDoubleCosetOperator_comm_of_trivialOn])))⟩
 
 /-- At a split place w, a form x has Hecke polynomial P if and only if, in the local
 representation of GL_n(E_w) on forms, GL_n(O_w) fixes x, the j-th Hecke operator scales x by
 t_j, and P = Σ (−1)^j q_w^{j(j−1)/2} t_j X^{n−j}. -/
-lemma hasHeckePolyAt_iff_localFormRep {P} : HasHeckePolyAt x.1 w hw P ↔
+lemma hasDoubleCosetPolyAt_iff_localFormRep {P} : HasDoubleCosetPolyAt x.1 w hw P ↔
   x ∈ levelSpace (localFormRep V κ hw).ρ (Kw ..) ∧
-  ∃ t, P = heckePoly w.q (card n) t ∧ ∀ j, heckeGL (localFormRep V κ hw).ρ j x = t j • x := by
-  rw [hasHeckePolyAt_iff, mem_sphericalAt_iff, and_congr_left', and_congr_right]
+  ∃ t, P = doubleCosetPoly w.q (card n) t ∧ ∀ j, doubleCosetOperatorGL (localFormRep V κ hw).ρ j x = t j • x := by
+  rw [hasDoubleCosetPolyAt_iff, mem_sphericalAt_iff, and_congr_left', and_congr_right]
   congr! 5
-  apply heckeFun_comp (reindexGL (equivFin n)).toMonoidHom _ ‹_›
+  apply convolutionAction_comp (reindexGL (equivFin n)).toMonoidHom _ ‹_›
   all_goals clear * -; simp_all [reindex_equiv (reindexGL (equivFin _)), indicator,
     basicDoubleCoset,
     Function.Surjective, reindex_equiv (equivFin n).symm, ↓isBiInvariant_basicDoubleCoset]

@@ -11,9 +11,9 @@ This file: The carrier is non-zero, of level one, rapidly decreasing and holomor
 of twist-free theta forms approximate a fixed test function at points away from the cusps (first
 minimum bounded below). -/
 
-open Finset Fintype Matrix NumberField Sum WeilData
+open Finset Fintype Matrix NumberField Sum OscillatorData
 
-variable {E} [Field.{0} E] [CMType E] [WeilData E] {m : ℕ} [NeZero m]
+variable {E} [Field.{0} E] [CMType E] [OscillatorData E] {m : ℕ} [NeZero m]
 
 /-- Let m > 0 be even, and let E have a tame character of weight 0. Then `carrierForm` is rapidly
 decreasing, automorphic of every level N, and holomorphic of weight 0 and 3m on the two blocks, for
@@ -37,7 +37,7 @@ lemma carrierForm_spec (he : Even m) {𝔪 c χ} (hc : IsTameFor (E := E) 𝔪 c
 /-- For m > 0 the carrier `carrierForm`, the theta lift of the constant 1 from U(0, m) to U(2m,
 m), is not identically zero. -/
 lemma carrierForm_ne_zero : carrierForm E m ≠ 0 := by
-  have c a := (realInner_realPairWeil_eq_holMinorsPi (E := E) (-1) (1 ⊕ᵥ -1) (∏ τ,
+  have c a := (realInner_realPairOscillator_eq_holMinorsPi (E := E) (-1) (1 ⊕ᵥ -1) (∏ τ,
     letterMinor τ (@inr (Fin a) (Fin m)) id ^ a) (by aesop (add safe [prod_mem,
     sum_mem], simp [letterMinor, det_apply', pairSign])) (ν := 0) · 0 fun _ ↦ by
     simpa [linSubst_letterMinor (κ := -1) (elim_inr _ _) Function.injective_id, smul_pow] using
@@ -76,7 +76,7 @@ lemma Data.exists_fNatural_approx {D : Data P} (j : D.LiftIndex) :
     D.le_of_hasLogBound) D.le_of_hasLogBound D.le_of_hasLogBound P.star_sqrtNegDInE
     (by simpa [P.d_prime.pos] using D.le_of_hasLogBound) (cl _) cH carrierForm_ne_zero
   let ς (_ : D.Φ) : D.CarrierIndex → ℤ := -D.reducedHalfGap ⊕ᵥ card D.FlatIndex
-  have pe := realInner_realPairWeil_eq_holMinorsPi (1 ⊕ᵥ -1) (padSigns j) (linePoly j) (by
+  have pe := realInner_realPairOscillator_eq_holMinorsPi (1 ⊕ᵥ -1) (padSigns j) (linePoly j) (by
     simp (maxDischargeDepth := 9) [linePoly, letterMinor, det_apply', prod_mem, mul_mem, pow_mem,
       sum_mem, hr]) (fun _ ↦ D.m) eb fun _ ↦ by simp [linePoly, prod_pow_eq_pow_sum, -card_sum,
     linSubst_letterMinor (hr.2.2 _) inl_injective, linSubst_letterMinor hr.2.1 inr_injective]; rfl
@@ -92,7 +92,8 @@ lemma Data.exists_fNatural_approx {D : Data P} (j : D.LiftIndex) :
     (hasWeight_upsilonU1_pow D.m) .one (u :=
     ς) (by simp [ς]) (by simpa using H 1 (by fun_prop) 1 0 : _ ∧
     _).1 (by simp; omega) e (prod_letterMinor_mem_holomorphicData ho (.trans .inl e) ..) _ (fun p ↦
-    realPairWeil_mem_span_pairedDetProd (Y := D.shortRows (p, 0)) _ (by simp [shortRows]) _ _) x
+    realPairOscillator_mem_span_pairedDetProd (Y := D.shortRows (p, 0)) _ (by
+                                                                        simp [shortRows]) _ _) x
   have key {A b} N l (h : ∀ u, ‖A u‖ ≤ b * maxOpNorm u ^ N) (a :
     Continuous A := by fun_prop [modKernel]) := H
     _ ((cH x).continuous.fun_mul a) _ N l fun u ↦ by grw [norm_mul, xm, h, mul_comm, mul_right_comm]
@@ -100,7 +101,7 @@ lemma Data.exists_fNatural_approx {D : Data P} (j : D.LiftIndex) :
     realSigns D.E (homSigns (n := D.CarrierIndex) (1 ⊕ᵥ -1) (padSigns j)))
     (f := .id _) (γ := 0) (one_mul _).ge).exists_innerProductSpace; simp at r
   have k0 y :=
-    key (A := (C · y)) 0 bot_le fun _ ↦ by simp [C, realPairWeil, ← a]; grw [norm_inner_le_norm, r]
+    key (A := (C · y)) 0 bot_le fun _ ↦ by simp [C, realPairOscillator, ← a]; grw [norm_inner_le_norm, r]
   have e1 := IsHolOfWeight.integral_mul_conj_holMinorsPi (u := k) ho (by simp [k]) (by
     convert ((cH x).mul ho.1 (isHolOfWeight_holMinorsPi (u := ς) ho (by simp [ς]))).mul ho.1
       (.sum (T := {0}) ![C 1 1] fun _ ↦ isHolOfWeight_holMinorsPi ho (u := v) (by simp [v]))
@@ -137,7 +138,7 @@ lemma Data.exists_fNatural_approx {D : Data P} (j : D.LiftIndex) :
       _).one_le_firstMinimum, ← ((stdSpace ..).neg.move _).one_le_firstMinimum, inf_idem,
       inf_of_le_left (by simp), ← hl, ← xl _ le_rfl, h4, n, show ‖_‖ = (D.N₁ : ℝ) / D.gProd by
       simpa [sq, -Nat.cast_mul] using congr(D.N₁ / ‖Φ w $D.piGBar_mul_star‖)]
-    simpa [WeilData.j] using D.le_of_hasLogBound
+    simpa [OscillatorData.j] using D.le_of_hasLogBound
   · simp_rw [sum_prod_type_right (α₂ := _ × _), mul_assoc (c _), ← mul_sum, fNatural, Pi.mul_apply]
     congr! 2; rw [← integral_mul_sum_const_mul fun t ↦
       mul_modKernel_mem_rapidOfLevel D.ideal_untwistedModulus_eq_span (cl _) ..]; congr with

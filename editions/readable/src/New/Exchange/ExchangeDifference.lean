@@ -7,13 +7,13 @@ New.Exchange.ExchangeTheorem).
 This file: Difference of both theta integrals is an equivariant functional of one partner datum. -/
 
 
-open RingHom Matrix Pi WeilData SemilocalField Fintype SplitTameChar GeneralLinearGroup
-variable {E} [Field E] [CMType E] [WeilData E] {n a b} [Fintype n] [Fintype a] [Fintype b]
+open RingHom Matrix Pi OscillatorData SemilocalField Fintype SplitTameChar GeneralLinearGroup
+variable {E} [Field E] [CMType E] [OscillatorData E] {n a b} [Fintype n] [Fintype a] [Fintype b]
   {s t t' μ} (W : Space E n s) (V : Space E a t) (V' : Space E b t') (𝔠 : SplitTameChar E μ)
 
 /-- The theta integral over [U(V)], characters νυ^⌊rk W/2⌋ and υ^{rk V}, of the datum with real
 part v and y ↦ Ψ(yᵀ), read through conjugation at the places conjugate to 𝔠.S;
-υ = `WeilData.upsilonU1`. -/
+υ = `OscillatorData.upsilonU1`. -/
 noncomputable abbrev thetaSmall v (Ψ : _ → ℂ) :=
   thetaIntegral W V (rankTwist 𝔠.ν n) (upsilonU1 ^ card a) (localDatum W V v (Ψ ·ᵀ) 𝔠.readsAt.star)
 
@@ -43,18 +43,18 @@ lemma exists_isEquivariantLift σ (hn : 2 ∣ card n) {v v'} (hv : IsRapidDatum 
     (r'.isTargetBounded hv' m.1.2.transpose_mem_schwartzBruhat).isAutFunction_thetaIntegral c 1).1
   intro g hg; have q := matchingPairs.translate_mem _ σ m (atPlaces _ g⁻¹); use ⟨_, q,
     rfl⟩; erw [e q]
-  any_goals simp only [sub_def, Pi.smul_apply, ← thetaIntegral_pairWeil (_, 1, 1)]
-  simp +contextual [localDatum, ↓pairWeil_integrated_fin, ↓pairWeil_name_on r.1 (hΨ :=
-    r.isSchwartzBruhat q.1.1), ↓pairWeil_name_on r'.1 (hΨ :=
+  any_goals simp only [sub_def, Pi.smul_apply, ← thetaIntegral_pairOscillator (_, 1, 1)]
+  simp +contextual [localDatum, ↓pairOscillator_integrated_fin, ↓pairOscillator_name_on r.1 (hΨ :=
+    r.isSchwartzBruhat q.1.1), ↓pairOscillator_name_on r'.1 (hΨ :=
     r'.isSchwartzBruhat q.1.2.transpose_mem_schwartzBruhat), Gf.mem_supportedOn.1 hg, ↓detOn_star,
     AutChar.spaceChar, ← Pi.smul_def,
     eq_mul_inv_of_mul_eq (spaceChar_rankTwist hn), -smul_eq_mul, ↓localChar_det, υ_star, -coe_comp]
   simp [sq, mul_pow, ← card_congr σ, field, pow_add, thetaIntegral, pairTheta]
-  simp_all [↓r.pairWeil_localDatum_of_mem_Kf m.1.1, ↓r'.pairWeil_localDatum_of_mem_Kf
+  simp_all [↓r.pairOscillator_localDatum_of_mem_Kf m.1.1, ↓r'.pairOscillator_localDatum_of_mem_Kf
     m.1.2.transpose_mem_schwartzBruhat, rankTwist, -coe_comp]
   any_goals simp [localDatum, ← add_def, ← Pi.smul_def, -smul_eq_mul]
   ext x; obtain ⟨⟨k, _, rfl⟩, d, _⟩ := 𝔠.exists_atPlaces_eq g, r.isTargetBounded hv hΦ,
     r.isSchwartzBruhat hΦ
-  erw [H d, ← mul_one x, ← thetaIntegral_pairWeil (1, ↑k⁻¹),
-    ← H (Exists₂.imp (by simp_all [pairTheta, pairWeil, rep_apply_apply, ← map_mul]) d),
-    pairWeil_integrated_fin, pairWeil_name_on] <;> simp_all [r.1, spaceChar_rankTwist]
+  erw [H d, ← mul_one x, ← thetaIntegral_pairOscillator (1, ↑k⁻¹),
+    ← H (Exists₂.imp (by simp_all [pairTheta, pairOscillator, rep_apply_apply, ← map_mul]) d),
+    pairOscillator_integrated_fin, pairOscillator_name_on] <;> simp_all [r.1, spaceChar_rankTwist]

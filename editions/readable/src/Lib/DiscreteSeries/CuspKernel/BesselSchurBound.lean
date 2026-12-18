@@ -16,13 +16,13 @@ def convolve {G E} [Group G] [MeasureSpace G] [NormedAddCommGroup E] [NormedSpac
 variable {𝔰 : Shape} {I} [Fintype I] (rep : U (1 : Matrix 𝔰.κ _ ℂ) →* unitaryGroup I ℂ)
 
 /-- Bessel function: F : G₁ → ℂ^I bounded measurable, F(ny) = exp(σ(n) − conj σ(n))F(y) for n in
-`besselU`, σ = `simpleRootSum`, and F(hy) = rep(h)F(y) for h in U(κ). -/
-structure IsBesselFunction (F : 𝔰.G₁ → EuclideanSpace ℂ I) extends IsBoundedMeasurable F where
-  map_U : ∀ n ∈ besselU, ∀ y, F (n * y) = wave (simpleRootSum n) • F y
+`levelUnipotent`, σ = `simpleRootSum`, and F(hy) = rep(h)F(y) for h in U(κ). -/
+structure IsEquivariantFunction (F : 𝔰.G₁ → EuclideanSpace ℂ I) extends IsBoundedMeasurable F where
+  map_U : ∀ n ∈ levelUnipotent, ∀ y, F (n * y) = wave (simpleRootSum n) • F y
   map_H h y : F (embedH h * y) = toEuclideanCLM (𝕜 := ℂ) (rep h) (F y)
 /-- The unitary matrix representation rep of U(κ), read as a homomorphism to the continuous
 linear operators on the Euclidean space ℂ^I. -/
-def besselValueRep :=
+def equivariantValueRep :=
   (Unitary.map (.ofClass (toEuclideanCLM (𝕜 := ℂ)))).toMonoidHom.comp rep
 
 attribute [local simp] Complex.mul_conj' integral_div integral_smul mul_smul convolve

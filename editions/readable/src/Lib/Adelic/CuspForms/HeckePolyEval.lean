@@ -5,6 +5,6 @@ forms.
 
 This file: Two normalisations of the Hecke polynomial are reciprocal to each other. -/
 
-lemma eval_heckePoly {E n} [Field E] [NumberField E] [Fintype n] (w : FinPlace E) t {x} (h :
-  x ≠ 0) : (heckePoly w.q (Fintype.card n) t).eval x = x ^ Fintype.card n * heckePolyEval n w t
+lemma eval_doubleCosetPoly {E n} [Field E] [NumberField E] [Fintype n] (w : FinPlace E) t {x} (h :
+  x ≠ 0) : (doubleCosetPoly w.q (Fintype.card n) t).eval x = x ^ Fintype.card n * doubleCosetPolyEval n w t
   x⁻¹ := by erw [Polynomial.eval_finsetSum, Finset.mul_sum]; congr!; simp_all [pow_sub₀]; ring

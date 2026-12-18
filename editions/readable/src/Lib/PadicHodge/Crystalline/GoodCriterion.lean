@@ -14,7 +14,7 @@ inertia fixes each element of D_pcris(T), the elements of B⊗T fixed near 1, th
 crystalline. -/
 lemma IsPotCrys.isCrystalline_of_inertia_fixes {p} [ThePrime p] {Γ R T} [Group Γ] [CommRing R]
   [AddCommGroup T] [Module R T] [Algebra ℤ_[p] R] [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [𝒥 :
-  OverGp Γ p] {ρ : Representation R Γ T} (h : IsPotCrys ρ) (hI : ∀ s, IsWeilPair (toGp s) 0 →
+  OverGp Γ p] {ρ : Representation R Γ T} (h : IsPotCrys ρ) (hI : ∀ s, IsFrobeniusPowerPair (toGp s) 0 →
   linearFrob ρ s 0 = 1) : IsCrystalline ρ := eq_top_mono (span_le.2 fun y a ↦ by
   let ⟨V, W⟩ := is_nonarchimedean _ (nhds_one_le_map_nearOne Γ (Filter.image_mem_map a))
   let U := id (OpenSubgroup.mk (inertiaGroup _ (intQpBar p) ⊔ V.1) (isOpen_mono le_sup_right V.2))
@@ -31,7 +31,7 @@ lemma IsPotCrys.isCrystalline_of_inertia_fixes {p} [ThePrime p] {Γ R T} [Group 
     isLocalGalois_padic.4 g ▸ h.conj g⟩).1 m
   obtain ⟨t, w, rfl⟩ := W v
   erw [← div_mul_cancel g t, map_mul, mul_apply, w, ← linearFrob_apply h, hI] <;>
-    simp [isWeilPair_zero_iff, ← e, k, a]) h
+    simp [isFrobeniusPowerPair_zero_iff, ← e, k, a]) h
 
 variable {ℓ E m A} [ThePrime ℓ] [Field E] [EmbeddedNumberField E] [Fintype m] {r : GalRep ℓ E m}
 
@@ -51,7 +51,7 @@ is of finite type and X − 1 kills every element of inertia. -/
 lemma isGoodAt_iff : IsGoodAt r A ↔ IsFiniteTypeAt r A ∧ ∀ s ∈ inertiaGroup _ A,
   PolyKillsAt r A s (Polynomial.X - 1) := ⟨fun ⟨h, g⟩ ↦
   ⟨⟨by aesop, g.isPotCrys⟩, fun s i ↦ ⟨by aesop, fun t ↦ by simp_all [← (ℓ.pow_right_inj Fact.out).1
-  (t.eq_pow_of_isFrob (PadicPlaceEmbedding.isWeilPair_zero_iff.2 i)), IsKilledBy,
+  (t.eq_pow_of_isFrob (PadicPlaceEmbedding.isFrobeniusPowerPair_zero_iff.2 i)), IsKilledBy,
   IsCrystalline.isPotCrys, IsCrystalline.linearFrob_eq_one]⟩⟩, fun ⟨h, g⟩ ↦
   ⟨by simp_all [PolyKillsAt], h.2.isCrystalline_of_inertia_fixes fun s t ↦ by simpa using
-  ((g _ (PadicPlaceEmbedding.isWeilPair_zero_iff.1 t)).2 t).2⟩⟩
+  ((g _ (PadicPlaceEmbedding.isFrobeniusPowerPair_zero_iff.1 t)).2 t).2⟩⟩

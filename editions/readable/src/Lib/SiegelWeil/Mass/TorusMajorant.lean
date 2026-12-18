@@ -65,7 +65,7 @@ seal ψf
 over self-conjugate finite adeles b is at most ζ_Ô(μ)·volÔ^|n|; the measure gives {b :
 ψ_f(bÔ) = 1} mass 1. -/
 lemma lintegral_gauss_sum_le_idealZeta {E : _} [Field E] [CMType E]
-    [WeilData E] (hμ : idealZeta (Ô E) μ ≤ 2) [Fintype
+    [OscillatorData E] (hμ : idealZeta (Ô E) μ ≤ 2) [Fintype
   n] (hd : 2 * (μ + 1) ≤ card n) Γ : ∫⁻ b : selfAdjoint _, ‖∫ w in SetLike.coe (stdLattice E n), (ψf
   E ((2⁻¹ : E) * (b.1 * (star w ⬝ᵥ w - Γ))) : ℂ)‖ₑ ≤ idealZeta (Ô E) μ * volÔ E ^ card n := let ξ :=
     ((AddMonoidHom.mul.compr₂ (coeHom.compAddChar (ψf E)).toAddMonoidHom).compl₂ (Ô E).subtype)

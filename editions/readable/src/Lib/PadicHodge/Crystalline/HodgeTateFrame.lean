@@ -68,7 +68,7 @@ lemma fixedPeriods.map [MulSemiringAction (Gp p) B] [SMulCommClass (Gp p) ℤ_[p
   x ∈ fixedPeriods ρ' Bcris F := (·.mp (hf.mono (by grind [tensorAction_periodTensorMap])))
 
 include e in
-lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y, tensorAction Bcris (ofAdd n,
+lemma exists_cyclotomic_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y, tensorAction Bcris (ofAdd n,
   toGp g) (σ g) (t.1 • y) = (t * P ^ (n * -c)).1 • tensorAction _ (ofAdd n, toGp g) (ρ g) y :=
   exists_tPeriod.rec fun τ ⟨A, B, _⟩ ↦ BPlus.isUnit_p.map (algebraMap ..) |> fun P ↦
   ((A.map (algebraMap ..)).isUnit (by simpa [-isUnit_map_iff] using!
@@ -80,8 +80,8 @@ lemma exists_tate_twist_unit : ∃ t P : Bcrisˣ, P.1 = p ∧ ∀ (n : ℕ) g y,
 include h e in
 /-- Tate twists: if B⊗T is spanned over B by the elements fixed under ρ by F-almost all g, the
 same holds for the twist σ = χ^c ρ, for any integer c. -/
-lemma IsAdmissible.tate_twist : IsAdmissible σ F :=
-  (exists_tate_twist_unit c e).elim fun _ ⟨_, _, H⟩ ↦ eq_top_mono (span_le.2 fun _
+lemma IsAdmissible.cyclotomic_twist : IsAdmissible σ F :=
+  (exists_cyclotomic_twist_unit c e).elim fun _ ⟨_, _, H⟩ ↦ eq_top_mono (span_le.2 fun _
   a ↦ (smul_mem_iff'' _).1 (subset_span (a.mono fun _ _ ↦ (H ..).trans (by simpa)))) h
 
 /-- If B⊗T is spanned over B by the elements fixed by F-almost all g, the same holds for every
@@ -96,7 +96,7 @@ lemma IsAdmissible.baseChange_mem_span_fixedPeriods (h : IsAdmissible ρ F) {f :
 lemma IsCrystalline.isPotCrys : IsCrystalline ρ → IsPotCrys ρ := (·.mono le_top)
 
 lemma isAdmissible_of_cyclotomicGp_zpow : (∀ g x, ρ g x = (χ g ^ c).1 • x) → IsAdmissible ρ F :=
-  (isAdmissible_of_one_tmul_mem_span (ρ := 1) (by simp [fixedPeriods, mem_span_of_mem])).tate_twist
+  (isAdmissible_of_one_tmul_mem_span (ρ := 1) (by simp [fixedPeriods, mem_span_of_mem])).cyclotomic_twist
   _
 
 /-- For a homomorphism φ: Γ' → Γ and a filter F on Γ', the invariants along F for (j∘φ, ρ∘φ)
@@ -118,20 +118,20 @@ variable {p : ℕ} [ThePrime p] {Γ R T : Type*} [Group Γ] [CommRing R] [AddCom
 
 /-- If N·g(P)·diag(χ(g)^{k_i}) = P for matrices N, P over C_p with P invertible and g in G_p,
 then the (i,l) entry of P⁻¹N is χ(g)^{−k_i} times g applied to the (i,l) entry of P⁻¹. -/
-lemma inv_mul_apply_of_isHodgeTateFrame {N k g} {P : GL ι _} (h : IsHodgeTateFrame N P.1 k g) i l :
+lemma inv_mul_apply_of_isCyclotomicWeightFrame {N k g} {P : GL ι _} (h : IsCyclotomicWeightFrame N P.1 k g) i l :
   (P⁻¹.1 * N) i l = (cyclotomicGp g ^ (-k i)).1 • g • P⁻¹ i l := by simpa [↓mulVec_mulVec,
   one_apply, mulVec_apply_eq_sum] using congr((P.2 *ᵥ $(h (P.2 *ᵥ col 1 l))) i).symm
 
 /-- For j of open image, R algebraic over Z_p, T with finite basis e: if Q is invertible over
 C_p and Q·γ(ρ(g)) = diag(χ(g)^(−k_i))·gQ near 1, the k_i are the jumps at γ and the rows of
-Q give a basis of γ-semilinear forms, the i-th in `hodgeTateMaps` for k_i. -/
+Q give a basis of γ-semilinear forms, the i-th in `cyclotomicWeightMaps` for k_i. -/
 lemma hasJumps_of_rows {γ} (Q : GL ι _) k (h : ∀ᶠ g in nearOne Γ, ∀ i l,
     (Q.1 * ((ρ g).toMatrix e e).map γ) i l = (χ g ^ (-k i)).1 • toGp g • Q i l) : HasJumps ρ γ
-  (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧ ∀ i l, b i (e l) =
+  (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ cyclotomicWeightMaps ρ γ (k i)) ∧ ∀ i l, b i (e l) =
   Q i l := have he i l : Basis.ofEquivFun (evalOnBasis e ≪≫ₗ toLinearEquivRight'OfInv Q.3 Q.4) i _ =
     _ := congr($((evalOnBasis e).4 _) l).trans (by simp)
   (fun H ↦ ⟨hasJumps_of_basis (F := .of_basis e) H, _, H, he⟩) fun i ↦
-    mem_hodgeTateMaps_of_span e.span_eq
+    mem_cyclotomicWeightMaps_of_span e.span_eq
   fun l ↦ h.mono fun g ↦ toLin_toMatrix e e (ρ g) ▸ by simp_all [↓toLin_self, mul_apply, mul_comm]
 
 variable [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T]
@@ -151,15 +151,15 @@ lemma IsPotCrys.top_le_span_fixed (h : IsPotCrys ρ) (δ : R →ₐ[ℤ_[p]] Pad
 
 /-- For j of open image, R algebraic over Z_p, T potentially crystalline with finite basis: some
 invertible P over C_p has γ(ρ(g))·gP·diag(χ(g)^k_i) = P near 1, the k_i are the jumps at γ,
-and the rows of P⁻¹ give a basis of γ-semilinear forms, the i-th in `hodgeTateMaps` for k_i. -/
-lemma IsPotCrys.exists_isHodgeTateFrame (h : IsPotCrys ρ) (γ : R →ₐ[_] _) : ∃ P : GL ι _, ∃ k,
-  (∀ᶠ g in nearOne Γ, IsHodgeTateFrame (((ρ g).toMatrix e e).map γ) P.1 k (toGp g)) ∧
-  HasJumps ρ γ (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ hodgeTateMaps ρ γ (k i)) ∧ ∀ i l,
+and the rows of P⁻¹ give a basis of γ-semilinear forms, the i-th in `cyclotomicWeightMaps` for k_i. -/
+lemma IsPotCrys.exists_isCyclotomicWeightFrame (h : IsPotCrys ρ) (γ : R →ₐ[_] _) : ∃ P : GL ι _, ∃ k,
+  (∀ᶠ g in nearOne Γ, IsCyclotomicWeightFrame (((ρ g).toMatrix e e).map γ) P.1 k (toGp g)) ∧
+  HasJumps ρ γ (univ.1.map k) ∧ ∃ b : Basis ι ℂ_[p] _, (∀ i, b i ∈ cyclotomicWeightMaps ρ γ (k i)) ∧ ∀ i l,
   b i (e l) = P⁻¹ i l := (exists_GL_col_mem_of_span _ (h.top_le_span_fixed ..)).rec
-  fun U u ↦ (exists_hodge_frame Γ le_rfl U.isUnit (.mono (.all u) fun _ ↦ ext_col)).elim fun _ ⟨_,
+  fun U u ↦ (exists_tScaled_frame Γ le_rfl U.isUnit (.mono (.all u) fun _ ↦ ext_col)).elim fun _ ⟨_,
   k, P, _, _, E, _⟩ ↦ (fun H ↦ ⟨.map thetaBdR P.unit, k, H, hasJumps_of_rows e _ _ (H.mono fun _ ↦
-  inv_mul_apply_of_isHodgeTateFrame)⟩) (funext (exists_algHom_lift γ).choose_spec ▸ E.mono fun _ ↦
-  isHodgeTateFrame_of_hodgeMatrix)
+  inv_mul_apply_of_isCyclotomicWeightFrame)⟩) (funext (exists_algHom_lift γ).choose_spec ▸ E.mono fun _ ↦
+  isCyclotomicWeightFrame_of_tScaledMatrix)
 
 /-- Let j have open image, R be algebraic over Z_p, and T be finite free over R and potentially
 crystalline. Then at each γ: R → C_p the jumps of T, with multiplicity, form a multiset of
@@ -169,4 +169,5 @@ Known result: Potentially crystalline representations, Hodge–Tate weights, Wei
 Frobenius. -/
 lemma IsPotCrys.exists_hasJumps (h : IsPotCrys ρ) [Free R T] [Module.Finite R T] γ : ∃ J, J.card =
   finrank R T ∧ HasJumps ρ γ J := let :=
-    γ.domain_nontrivial; (h.exists_isHodgeTateFrame (finBasis ..) γ).rec (by bound)
+    γ.domain_nontrivial; (h.exists_isCyclotomicWeightFrame (finBasis ..) γ).rec (by
+                                                                             bound)

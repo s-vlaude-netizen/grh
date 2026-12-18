@@ -12,7 +12,7 @@ equal-rank theta constant is a nonzero multiple of Hecke L-values. -/
 section
 
 open Matrix Fintype Space Splitting MeasureTheory MatMul MixedModel
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r' p b} [Fintype n] [Fintype n'] [Fintype r]
+variable {E} [Field E] [CMType E] [OscillatorData E] {n n' r r' p b} [Fintype n] [Fintype n'] [Fintype r]
   [Fintype r'] [Fintype p] [Fintype b] {s s' t t' u} {W : Space E n s} {W' : Space E n' s'} (U :
   Space E b u) (V' : Space E r' t') (A : W'.Splitting W p) (B : W.Splitting V' r) [IsBaseAdapted A]
 
@@ -67,16 +67,16 @@ lemma exists_stdExchange_removing_planes [Nonempty p] μ {ℓ} k j (V : Space E 
     (stdColDatum_mem_schwartzBruhat 𝔠.χ i).transpose_mem_schwartzBruhat,
     (stdColDatum_mem_schwartzBruhat 𝔠.χ hz).transpose_mem_schwartzBruhat
   have K x := r.sourceTerm_localDatum A U (G :=
-    (invOnUnits _ <| det <| z * ·.toCols₂ᵀ)) m' ((WeilData.scaleIdele E)⁻¹ • x) y
+    (invOnUnits _ <| det <| z * ·.toCols₂ᵀ)) m' ((OscillatorData.scaleIdele E)⁻¹ • x) y
     fun _ _ ↦ if_congr forall_comm (by simp [adaptedFrame, iCoord, stdForm]; congr; aesop) rfl
   erw [integral_thetaIntegral_lineRadical A _ _ (r.isTargetBounded k m'), ← integral_const_mul,
     ← integral_const_mul]
   congr with h; erw [tsum_eq_single 0 fun x o ↦ by_contra fun H ↦ ?_, constTermAt_zero]
   swap; obtain ⟨_, _, _, X, _⟩ := exists_splitting U (.of_ne_zero o) (ite_ne_right_iff.1 H).1
   rcases (constTermAt_smul_k A X one_ne_zero (f := ·)), (name_eq_zero_of_invariant r.1 (hΨ :=
-    r.isSchwartzBruhat m) (h⁻¹.mat * X.kAdelic) 1 (ℓ := θ _ ∘L (X.homTarget W).zeroTerm ∘L pairWeil
+    r.isSchwartzBruhat m) (h⁻¹.mat * X.kAdelic) 1 (ℓ := θ _ ∘L (X.homTarget W).zeroTerm ∘L pairOscillator
     _ _ · · (g, h)) (fun z f ↦ by simp [← zeroTerm_rho_kAdelic (matToVec (vecToMat z *
-    stdForm E s * g⁻¹.mat * W.dualFrame.2)) (pairWeil _ _ _ _ _ f), varrho_pairWeil,
+    stdForm E s * g⁻¹.mat * W.dualFrame.2)) (pairOscillator _ _ _ _ _ f), varrho_pairOscillator,
     homTarget_kAdelic, kronecker_mulVec_eq_matToVec, G.mat])
     fun _ ↦ (U.coordMatrix_mul_ne_zero (by aesop) 1 <| m.2.2 ·))
   iterate 2 simp_all [lineTerm, integrated_name, stdColDatum, IsIntMatrix, @forall_comm n,
@@ -89,13 +89,13 @@ lemma exists_stdExchange_removing_planes [Nonempty p] μ {ℓ} k j (V : Space E 
 
 end
 
-open Matrix MeasureTheory Fintype Std Weil ExistsContDiffBumpBase
+open Matrix MeasureTheory Fintype Std Oscillator ExistsContDiffBumpBase
 
 /-- Exchange with implicit constant: let rk W = rk U + rk V be even, W₁ = ℍ ⊕ X be W plus
 adapted planes, signs add, z, y rapid. For some real C and rapid v, each tame ν has c with I
 = cI′ on partners (Ψ locally constant) and C|c|² = Π(rk V − rk W/2)·`equalRankThetaRatio`(W₁, z);
 I, I′ are the theta integrals over [U(V)], [U(U)], and Π = `lValueProdInt`. -/
-lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fintype n] [Fintype m]
+lemma exchange_of_partners {E} [Field E] [CMType E] [OscillatorData E] {n m r p b} [Fintype n] [Fintype m]
     [Fintype r] [Fintype p] [Fintype b] {s s' t u} {W : Space E n s} {X : Space E m s'} (U : Space E
     b u) μ [Nonempty p] (A : (hypSum Unit X).Splitting W p) [IsBaseAdapted A] (V : Space E r t) (σ :
   b ⊕ r ≃ n) {z y} (r₁ : IsRapidDatum z) (hy : IsRapidDatum y) (hs : 1 + negCount s' = card p +
@@ -138,17 +138,17 @@ lemma exchange_of_partners {E} [Field E] [CMType E] [WeilData E] {n m r p b} [Fi
     (stdColDatum_mem_schwartzBruhat _ i).1 (isPartner_stdRowDatum_stdColDatum σ i)).imp_right
     (by simp [*])) j i e 1 (by simp) _).2)))
     g) using 1 <;> simp [thetaIntegral, isForm_neg_iff_and_integral_neg U (flipSpace U), pairTheta,
-    pairWeil, rankTwist, ↓this, *, ← integral_const_mul]
+    pairOscillator, rankTwist, ↓this, *, ← integral_const_mul]
   repeat congr with; field
 open Space Equiv Subsingleton ENNReal MixedModel Heisenberg Sum OrthogonalSum IsIntMatrix Finset
-variable {E n} [Field E] [CMType E] [WeilData E] [Fintype n] {s} (W : Space E n s) (μ : _ → ℤ)
+variable {E n} [Field E] [CMType E] [OscillatorData E] [Fintype n] {s} (W : Space E n s) (μ : _ → ℤ)
 
 lemma name_vacElem_of_isEmpty [IsEmpty n] (𝔠 : SplitTameChar E μ) Φ : W.name 𝔠.S Φ W.vacElem =
   Φ 0 • W.vacElem := by
   nth_rw 1 [(funext (by simp [eq_zero ·]) : Φ = Φ 0 • boxIndicator _ 𝔠.S)]
   simp [name_boxIndicator 𝔠.readsAt.1]
 
-attribute [local simp] name_vacElem_of_isEmpty localDatum stdColDatum pairTheta pairWeil_apply
+attribute [local simp] name_vacElem_of_isEmpty localDatum stdColDatum pairTheta pairOscillator_apply
   funext_iff vacElem_apply_eq_prod_lineTheta measureReal_univ_ne_zero
   IsIntMatrix.one lValueProdInt_pos invOnUnits thetaIntegral dvd_add
 
@@ -176,7 +176,7 @@ lemma exists_equalRankThetaRatio_value k (hk : card n = 2 * k + 2 * negCount s) 
     simp_intro .. [realSlice]; exact And.elim (fun i R ↦ .trans (by
       congr with
       rw [IsVacuum.map_eq_integral]
-      convert! (θ _ ∘L (pairWeil ..) _ ∘L (integrated _).flip _).integral_comp_comm i
+      convert! (θ _ ∘L (pairOscillator ..) _ ∘L (integrated _).flip _).integral_comp_comm i
       rw [map_smul, map_smul]
       convert! congrArg _ (thetaOnRealData_boxProd_eq_mul ..)
       erw [← heisOp_tmul, tmul_vacElem]) ((thetaLarge_eq_apply_one_of_even_rank P _ ?q R _).trans
@@ -184,8 +184,8 @@ lemma exists_equalRankThetaRatio_value k (hk : card n = 2 * k + 2 * negCount s) 
       (lintegral_weightedNorm_smul_le fun y ↦ by grw [weightedNorm_smul, weightedNorm_realHeisOp_le,
       ← ofReal_norm, (thetaOnRealData ..).le_opNorm, Heisenberg.Rep.norm_map,
       (enorm_le_iff_norm_le.2 (pi_norm_comp_le y _) : ‖Prod.snd _‖ₑ ≤ _), mul_comm, mul_rotate])).mt
-      (by simp [mul_eq_top, isRapidDatum_vacVector _, realPairWeil, weightedNorm_smul,
-      isRapidDatum_slice _ _ r _, (eq_top_mono (weightedNorm_realWeil_le ..)).mt]))⟩) ?_).2.2.rec
+      (by simp [mul_eq_top, isRapidDatum_vacVector _, realPairOscillator, weightedNorm_smul,
+      isRapidDatum_slice _ _ r _, (eq_top_mono (weightedNorm_realOscillator_le ..)).mt]))⟩) ?_).2.2.rec
     fun _ K ↦ ⟨_, isRapidDatum_vacVector, 1, ?_,
     fun 𝔠 ↦ by simpa [↓isIntegralUnit_iff_v_eq_one, univ_eq_empty, @eq_one (G ..),
     (id rfl : stdRowDatum (sumEmpty ..) _ 1 _ = stdColDatum _ 1 1)] using

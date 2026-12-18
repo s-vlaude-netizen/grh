@@ -64,11 +64,11 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
     N, j, ·⟩)) (have := (stdSpace ..).finite_formTranslation_levelSpace μ K.2 χ
     (fun _ o ⟨k, a, b⟩ ↦ by simp at b; simp [χ, *, o ⟨k, by simpa [b] using h₂ ⟨a, mem_trivialOn.2
       b.2⟩, a⟩]) |> fun J ↦ le_span_isSphericalOff (levelSpace _ _ χ) J (fun _ _ a b _ _ h ↦
-      heckeSplit_mem_levelSpace _ _ (levelSpace_le_sphericalAt a b (J h)) inf_le_right h) g)),
+      splitDoubleCosetOperator_mem_levelSpace _ _ (levelSpace_le_sphericalAt a b (J h)) inf_le_right h) g)),
     eventually_mostFrobenii (.and (eventually_notMem_star_notMem ℓ
     (insert v S)) he.2) fun y ↦ And.imp_right (· y.prime_q), exists_padic_field_of_form_values hf
   choose r Q μ M g w q k J hr hU hw using (y · |>.2)
-  choose b hb c T using exists_padicModel_hecke_contraction κ
+  choose b hb c T using exists_padicModel_doubleCoset_contraction κ
   choose! d m using fun x h X j o o' (l : _ → x = u) e ↦ CanLift.prf (β := N) _ (m (_, _)
     ((T x h j).imp fun _ ↦ .imp_right fun T ↦ ⟨T 1 X e (by simp [← map_mul]), fun i ↦ w i ▸ T _ _
     ((q i).2.2 _ _ o o') fun _ ↦ k i _ fun _ h ↦ padicComponents_atSplit _ _ _ (l · ▸ h)⟩))
@@ -76,7 +76,7 @@ lemma sphericalCompat_of_split {ℓ E a D} [ThePrime ℓ] [PadicIso ℓ] [Field 
     L.toSubmodule.complete_of_finiteDimensional (fun _ ↦ mem_inf_of_left (O.mono fun _ ⟨_, _, e⟩ ↦
     by simp [*]; have ⟨c, _, _, t⟩ := e
        simp (maxDischargeDepth := 3) [*, eq_div_of_mul_eq F congr($(t _) _ _).symm, mul_mem,
-         heckeSplit, heckeGL_eq_sum ((mem_sphericalAt_iff _).1 c), div_mem,
+         splitDoubleCosetOperator, doubleCosetOperatorGL_eq_sum ((mem_sphericalAt_iff _).1 c), div_mem,
          _root_.sum_mem, -Int.cast_mul])) hr fun g i ↦ tendsto_map' ((tendsto_mostFrobeniiAt (r
     i · |>.1.trace)).congr' (mem_inf_of_left ((hU i).mp (O.mono (by simp +contextual [*,
     trace_eq_neg_charpoly_coeff])))))).rec fun R ⟨hR, hN, hT⟩ ↦ ⟨hR, hN, .id, fun η k ↦
@@ -117,7 +117,7 @@ lemma sphericalCompat_of_odd [PadicIso ℓ] {E} [Field E] [EmbeddedNumberField E
   choose F _ Z hs _ using fun {T} ↦
     exists_isWeakBaseChange_of_matching (hμ := @hμ T) ⟨_, hf⟩ isLocalMatching_empty ![] 0 _ rfl (by
     simp) nofun fun _ a _ ↦ trace_restrict_ne_zero one_ne_zero (he.1 congr($(·.le ⟨by simp, a⟩)))
-    fun _ _ ↦ eigenspace_le_maxGenEigenspace (by simp [heckeFun, @Fintype.card_unique _ (.mk' _)])
+    fun _ _ ↦ eigenspace_le_maxGenEigenspace (by simp [convolutionAction, @Fintype.card_unique _ (.mk' _)])
   choose _ e hu _ hr using fun {T x A} a m ↦ (IsPlaceOver.exists_above a).imp fun u e ↦
     And.intro e.2 ((sphericalCompat_of_split ha
     (H · <| ·.elim (mem_of_dvd _ (by simp [n])) (by simpa [·, ← e.2] using m)) (@F
@@ -188,7 +188,7 @@ lemma avatarCompatAt_of_stablyUnram [PadicIso ℓ] {E} [Field E]
   obtain ⟨f, ⟨-, P, hP⟩, -⟩ := have := e.symm.finiteDimensional; not_forall₂.1
     (Submodule.nontrivial_iff_ne_bot.1 e.nontrivial <| eq_bot_mono (levelSpace_anti
       (.trans (by simp) inf_trivialOn_le_levelOf) |> (le_span_isSphericalOff (S := {v}) _ · (by
-    intros; apply_rules [heckeSplit_mem_levelSpace, levelSpace_le_sphericalAt, levelOf_le_Kf]))) <|
+    intros; apply_rules [splitDoubleCosetOperator_mem_levelSpace, levelSpace_le_sphericalAt, levelOf_le_Kf]))) <|
       Submodule.span_eq_bot.2 ·)
   have he : IsEigenform _ P := ⟨hP.1,
     (eventually_notMem_star_notMem 1 {v}).mono (by grind [IsSphericalOff, isSplit_of_q_prime])⟩

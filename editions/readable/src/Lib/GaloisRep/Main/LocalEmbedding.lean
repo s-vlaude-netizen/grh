@@ -38,7 +38,7 @@ def IsFiniteTypeAt := (A.valuation ℓ = 1 → ∀ᶠ s in nhds 1, s ∈ inertia
 /-- P kills s at A: P(r(s)) = 0 if ℓ is a unit at A, and `IsKilledBy` holds for every Weil
 pair (s, k) along every embedding in ℚ̄_ℓ inducing A. -/
 def PolyKillsAt s P := (A.valuation ℓ = 1 → Polynomial.aeval (r s).1 P = 0) ∧
-  ∀ [L : PadicPlaceEmbedding ..] ⦃h k⦄, IsWeilPair (L.toGp ⟨s, h⟩) k →
+  ∀ [L : PadicPlaceEmbedding ..] ⦃h k⦄, IsFrobeniusPowerPair (L.toGp ⟨s, h⟩) k →
   IsKilledBy (decompRep r A) ⟨s, h⟩ k P
 
 /-- For each embedding inducing A above ℓ, each compatible τ: E → Q̄_ℓ and each integer u, R
@@ -71,8 +71,8 @@ lemma PadicPlaceEmbedding.isFrob_iff {q s} : IsFrob (intQpBar ℓ) q (h.toGp s) 
     ⟨by tauto, (isClosed_property (denseRange_emb_padicAlgCl e) (isClosed_imp (Valued.isOpen_integer
     (PadicAlgCl ℓ)) (IsUltrametricDist.isClosed_ball ..).preimage_of_continuous) ·)⟩
 
-lemma PadicPlaceEmbedding.isWeilPair_zero_iff {s} : IsWeilPair (h.toGp s) 0 ↔
-  s ∈ inertiaGroup _ A := _root_.isWeilPair_zero_iff.trans isFrob_iff
+lemma PadicPlaceEmbedding.isFrobeniusPowerPair_zero_iff {s} : IsFrobeniusPowerPair (h.toGp s) 0 ↔
+  s ∈ inertiaGroup _ A := _root_.isFrobeniusPowerPair_zero_iff.trans isFrob_iff
 
 lemma PadicPlaceEmbedding.cyclotomicGp_eq_cycChar g : cyclotomicGp (h.toGp g) = cycChar Ω ℓ g.1 :=
   (cycChar_eq_of_equivariant ℓ (symm ∘' h.inducesPlace.1.2 g)).symm

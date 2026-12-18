@@ -53,8 +53,9 @@ lemma enorm_upperPairing_le : ‖F.upperPairing l k g y‖ₑ ≤ F.pivotModulus
 lemma upperPairing_invariant (hl : j ≤ l) (hs : s ∈ unitriGroup l ⊓ GT j) :
   F.upperPairing l k (s * g) (s * y) = F.upperPairing l k g y := by
   induction' e : 𝔰.ϱ + 2 - l generalizing l s g y
-  have := @hk.law 𝔰.n s s; simp_all [upperPairing, descConv, unipotentBelow_eq_besselU,
-    hk.conj_eq_self, unitriGroup_top_eq_besselU.le (unitriGroup_anti (by lia) hs.1)]
+  have := @hk.law 𝔰.n s s; simp_all [upperPairing, descConv, unipotentBelow_eq_levelUnipotent,
+    hk.conj_eq_self, unitriGroup_top_eq_levelUnipotent.le (unitriGroup_anti (by
+                                                                         lia) hs.1)]
   repeat rw [hk.upperPairing_eq_integral_succ.2]
   apply IdentDistrib.integral_eq ⟨_, _, ext_of_lintegral _ fun _ _ ↦ by rw [lintegral_map, eq_comm,
     lintegral_map, ← lintegral_floorMeasure_mul_right (floorGroup_anti hl) _ hs] <;> first

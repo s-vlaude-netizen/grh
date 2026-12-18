@@ -15,12 +15,12 @@ killing polynomials. -/
 open TensorProduct Filter Classical Submodule Finsupp Module LinearMap Function Polynomial Lift Free
   Bcris Multiplicative IsPrincipal Fint Multiset
 attribute [-simp] Set.forall_neg_mem _root_.map_eq_zero map_smul_of_tower smul_assoc
-attribute [local simp] isWeilPair_zero_iff tensorAction_smul
+attribute [local simp] isFrobeniusPowerPair_zero_iff tensorAction_smul
 variable {p} [ThePrime p] {Γ R'} [Group Γ] [CommRing R'] [Algebra ℤ_[p] R'] [𝒥 : OverGp Γ p] {F} (hF
   : nearOne Γ ≤ F) {s t m k R T T' T''} [CommRing R] [AddCommGroup T] [Module R T] [Algebra ℤ_[p] R]
   [Module ℤ_[p] T] [IsScalarTower ℤ_[p] R T] [AddCommGroup T'] [Module R' T'] [Module ℤ_[p] T']
   [IsScalarTower ℤ_[p] R' T'] {ρ σ : Representation R Γ T} {ρ' : Representation R' Γ _} {ι κ :
-  Type*} (h : IsPotCrys ρ) (hs : IsWeilPair (𝒥.toGp s) m) {b : Bcris} [Finite κ] {S : κ → _} [∀ i,
+  Type*} (h : IsPotCrys ρ) (hs : IsFrobeniusPowerPair (𝒥.toGp s) m) {b : Bcris} [Finite κ] {S : κ → _} [∀ i,
   AddCommGroup (S i)] [∀ i, Module R (S i)] [∀ i, Module ℤ_[p] (S i)] [∀ i, IsScalarTower ℤ_[p] R (S
   i)] {τ : ∀ _, Representation R Γ _} {P} (hA : ∀ i, IsAdmissible (τ i) F) (f : ∀ i, T' →ₗ[ℤ_[p]] S
   i) (hf : ∀ i, ∀ᶠ g in F, ∀ x, f i (ρ' g x) = τ i g (f i x)) (hi : ∀ x, (∀ i, f i x = 0) → x = 0)
@@ -41,7 +41,8 @@ lemma map_eq_zero_of_roots {K A} [Field K] [IsAlgClosed K] [CharZero K] [Ring A]
   (RingHom.ker φ)).1 (by aesop)), mem_iff_generator_dvd, =_ RingHom.mem_ker, mem_roots', IsRoot.dvd,
   Separable.ne_zero, nodup_roots, le_iff_subset, subset_iff, = IsAlgClosed.dvd_iff_roots_le_roots]
 
-lemma IsWeilPair.inv : IsWeilPair (toGp s) 0 → IsWeilPair (toGp s⁻¹) 0 := by simp
+lemma IsFrobeniusPowerPair.inv : IsFrobeniusPowerPair (toGp s) 0 → IsFrobeniusPowerPair (toGp s⁻¹) 0 := by
+                                                                             simp
 
 include hi in
 open AlgebraTensorModule in
@@ -115,7 +116,7 @@ include hs
 
 /-- Let j have open image and let (j(s), m) be a Weil pair. If b in B is fixed by j(g) for all g
 near 1, then φ^m j(s) fixes b. -/
-lemma IsWeilPair.smul_eq_of_fixed_nearOne (h : ∀ᶠ g in nearOne Γ, toGp g • b = b) :
+lemma IsFrobeniusPowerPair.smul_eq_of_fixed_nearOne (h : ∀ᶠ g in nearOne Γ, toGp g • b = b) :
   (ofAdd m, toGp s) • b = b := by
   obtain ⟨f, n, w, e⟩ := exists_witt_ratio one_ne_zero (nhds_one_le_map_nearOne Γ (by simpa))
   simpa [← smul_algebraMap_eq_algebraMap_smul, ← by simpa using e, (NeZero.of_faithfulSMul ℚ_[p]
@@ -135,7 +136,7 @@ include h
 
 /-- Multiplicativity of the linear Frobenius: for j with open image, T potentially crystalline,
 and Weil pairs (j(s), m) and (j(t), k), one has β_{st, m+k} = β_{s,m} β_{t,k}. -/
-lemma linearFrob_mul (ht : IsWeilPair (toGp t) k) : linearFrob ρ (s * t) (m + k) =
+lemma linearFrob_mul (ht : IsFrobeniusPowerPair (toGp t) k) : linearFrob ρ (s * t) (m + k) =
   linearFrob ρ s m * linearFrob ρ t k := ext_on h fun d hd ↦ .trans (by simp_all [↓hs.mul,
   tensorAction_tensorAction]) (linearFrob_apply h hs (linearFrob_apply h
   ht hd ▸ ((tendsto_comap_iff.2 (by convert (tendsto_comap.const_mul _).mul_const (toGp t) <;>
@@ -162,9 +163,10 @@ lemma commute_coefEnd_linearFrob a : Commute (coefEnd R T a) (linearFrob ρ s m)
 and σ the twist of ρ by χ^(−d), the operator β_{s,m} of σ equals p^(md) times that of ρ. -/
 lemma linearFrob_twist_cyclotomicGp (d : ℕ) (e : ∀ g x, σ g x = (χ g ^ (-d : ℤ)).1 • ρ g x) :
   linearFrob σ s m = (p : Bcris) ^ (m * d) • linearFrob ρ s m :=
-  ext_on h fun y a ↦ let ⟨_, _, l, k⟩ := exists_tate_twist_unit _ e
+  ext_on h fun y a ↦ let ⟨_, _, l, k⟩ := exists_cyclotomic_twist_unit _ e
   by simpa [*, mul_smul, zpow_mul, pow_mul] using
-    (linearFrob_apply (h.tate_twist _ e) hs (a.out.mono fun g a ↦ k 0 g y ▸ by simpa)).trans (k ..)
+    (linearFrob_apply (h.cyclotomic_twist _ e) hs (a.out.mono fun g a ↦ k 0 g y ▸ by
+                                                                               simpa)).trans (k ..)
 
 end
 
@@ -182,7 +184,7 @@ lemma IsKilledBy.of_jointly_injective (k : nearOne Γ ⊔ pure s ≤ F) (h : ∀
 
 /-- For j with open image, T crystalline and j(s) in inertia, the operator β_{s,0} on B⊗T is the
 identity. -/
-lemma IsCrystalline.linearFrob_eq_one (h : IsCrystalline ρ) (hs : IsWeilPair (toGp s) 0) :
+lemma IsCrystalline.linearFrob_eq_one (h : IsCrystalline ρ) (hs : IsFrobeniusPowerPair (toGp s) 0) :
   linearFrob ρ s 0 = 1 :=
   ext_on h fun _ hd ↦ linearFrob_apply h.isPotCrys hs ((nearOne Γ).univ_mem' hd) ▸ hd s
 
@@ -194,7 +196,7 @@ variable [AddCommGroup T''] [Module R T''] [Module ℤ_[p] T''] [IsScalarTower �
 that j(g) is close enough to 1 and lies in inertia. -/
 lemma IsPotCrys.eventually_linearFrob_eq_one [Module.Finite R T] [Free.{0} R T]
     (h : IsPotCrys ρ) : ∀ᶠ g in nearOne Γ,
-  IsWeilPair (toGp g) 0 → linearFrob ρ g 0 = 1 := by
+  IsFrobeniusPowerPair (toGp g) 0 → linearFrob ρ g 0 = 1 := by
   choose n a d hd using (mem_span_set'.1 <| h.ge (x := 1 ⊗ₜ chooseBasis R T ·) ⟨⟩)
   filter_upwards [Eventually.all fun l ↦ .all (d l · |>.2)] with g k s
   ext t; rw [← (chooseBasis R T).sum_repr t]
@@ -233,7 +235,7 @@ Known result: Potentially crystalline representations, Hodge–Tate weights, Wei
 Frobenius. -/
 lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
     (w : IsAdmissible ρ F) (b : T'' ≃ₗ[R] T →ₗ[R] R) (H : ∀ g x y,
-  b (σ g x) (ρ g y) = (χ g ^ c).1 • b x y) : IsAdmissible σ F ∧ ∀ s Q, IsWeilPair (toGp s) 0 →
+  b (σ g x) (ρ g y) = (χ g ^ c).1 • b x y) : IsAdmissible σ F ∧ ∀ s Q, IsFrobeniusPowerPair (toGp s) 0 →
   IsKilledBy ρ s 0 Q → IsKilledBy σ s⁻¹ 0 Q := by
   let B := b.restrictScalars₁₂ ℤ_[p] ℤ_[p]
   have A {F : Filter Γ} : IsAdmissible (charRep R (χ ^ c)) F :=
@@ -247,7 +249,7 @@ lemma IsAdmissible.of_pairing [Module.Finite R T] [Free.{0} R T]
     |>.2.mono fun g h x ↦ (congrArg _ h).symm.trans (baseChangePairing_map _ (H g) ..)) (Ψ ∘ₗ pi
     fun l ↦ ∑ k, a l k • proj ⟨l, k⟩) (by simpa [← hd, LinearMap.pi, by simpa using q 1] using! r)
   use v, fun s Q hs ⟨P, K⟩ ↦ (fun v ↦ ⟨v, ext fun x ↦ r.injective (funext ?_)⟩) (v.mono hF)
-  obtain _ := linearFrob_pow v hs 0, fun s (h : IsWeilPair (toGp s) 0) ↦
+  obtain _ := linearFrob_pow v hs 0, fun s (h : IsFrobeniusPowerPair (toGp s) 0) ↦
     congr($(linearFrob_baseChangePairing P h v B ‹_› A) ∘ₗ linearFrob σ s⁻¹ 0)
   simp_all [DFunLike.ext_iff, ← End.mul_apply, ← linearFrob_mul, IsCrystalline.linearFrob_eq_one A]
   simpa [eval₂_eq_sum_range, ← linearFrob_pow, pow_mem, *,

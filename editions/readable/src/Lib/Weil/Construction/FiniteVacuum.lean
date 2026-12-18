@@ -46,7 +46,7 @@ lemma smul_mem_stdLattice {r} : r ∈ Ô E → x ∈ stdLattice .. →
 lemma dot_mem : y ∈ stdLattice .. → z ∈ stdLattice .. → star z ⬝ᵥ y ∈ Ô E :=
   (sum_mem <| by simp [· _, · _])
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 lemma semichar_add x y : semichar x * semichar y * (finHeis E ι).β x y = psi₀ E (star traceOneAdele
   * star y ⬝ᵥ x) * semichar (x + y) := by simp [semichar, finHeis, ← map_add_eq_mul]; grind

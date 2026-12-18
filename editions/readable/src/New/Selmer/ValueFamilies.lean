@@ -42,17 +42,17 @@ lemma Data.Pair.exists_isIntegralMeasure (p : D.Pair) (r : p.IsRamified) : ∃ F
       @levelNorm_mem_and_notMem_of_mem_Q _ D ϑ' v, @levelNorm_mem_and_notMem_of_mem_Q _ D ϑ'
       (star v), (p.hasWeight.mul ϑ.hasWeight).atUnif_star (w := v)
     simp [mul_assoc, L, *]
-    convert (eulerProd_erase (p.hasWeight.mul ϑ.hasWeight).inv.isHeckeOfType.norm_heckeCoeff_le {v,
+    convert (eulerProd_erase (p.hasWeight.mul ϑ.hasWeight).inv.isIdeleClassCharOfType.norm_ideleClassCharCoeff_le {v,
       star v}).2.2 p.z (mod_cast hz)
-    · simp [funext_iff, heckeCoeff, Set.indicator]; grind [star_star]
-    repeat simp_all [atUnif, heckeCoeff, cpow_neg, Ne.symm, places_modulus_eq_union,
+    · simp [funext_iff, ideleClassCharCoeff, Set.indicator]; grind [star_star]
+    repeat simp_all [atUnif, ideleClassCharCoeff, cpow_neg, Ne.symm, places_modulus_eq_union,
       IsChosen] <;> grind
   let c := (p.c · - 1)
   have h ϑ := ((p.hasWeight.mul (TameChar.hasWeight ϑ)).mul_upsilonU1_pow 1).of_weight_eq (e' :=
     (-c ·)) (by grind [le_c, add_zero])
   obtain ⟨⟨N, _, J⟩, C, K⟩ := exists_modKernel_integral_bound (Fin 2) (Fin 2) D (univ.sum c * 2),
     stdClassSum_det_modKernel_eq _ even_two c
-  let Λ ϑ := detPeriod (Fin 2) (p.ν * ϑ.toAutChar * WeilData.upsilonU1 ^ 1) c (D.𝔪 ϑ 2) (p.ψ * ϑ.ψ)
+  let Λ ϑ := detPeriod (Fin 2) (p.ν * ϑ.toAutChar * OscillatorData.upsilonU1 ^ 1) c (D.𝔪 ϑ 2) (p.ψ * ϑ.ψ)
   choose γ b e using (K <| isTameFor_of_hasWeight (c := 2) · (h _) r)
   have a ϑ : ‖_ * Λ _‖ = _ := congr(‖$(e ϑ 1)‖)
   simp [places_modulus_eq_union, inv_mul_cancel_comm] at a b
@@ -91,7 +91,7 @@ variable [PadicIso ℓ]
 lemma invAvatar_eq_of_reciprocityMap_eq {τ : D.TameChar} {x} {g : AbsGal D} (H :
   reciprocityMap (AbsGal D) x = g) : τ.invAvatar g = ιℓ
   (τ.toAutChar.baseChange.finPart x)⁻¹ := ((exists_avatar.choose_spec _).2 x g H).trans
-  (by simp [HasWeight.toAlgebraic, IsHeckeOfType.toAlgebraic])
+  (by simp [HasWeight.toAlgebraic, IsIdeleClassCharOfType.toAlgebraic])
 lemma exists_tameChar_invAvatar_eq {I} (hI : IsAuxiliary (badPlaces D ℓ) I) {ψ} (h :
   IsFromU1 (placesDividing _ ℓ) I ψ) : ∃ τ :
   D.TameChar, τ.Q = I ∧ ψ = τ.invAvatar := have ⟨_, φ, a, b, c⟩ := h
@@ -135,7 +135,7 @@ lemma exists_isFamily {w} (hw : D.IsChosen w) (hℓ : w ∉ placesDividing _ ℓ
       sum_le_card_nsmul _ _ _ fun (k, ε) _ ↦ (hc (k, -ε) (s * ε)).trans_eq' (by
      simp (maxDischargeDepth := 5) [TameChar.invAvatar, avatar_frob _ hA,
        HasWeight.charUnramifiedAt_toAlgebraic, τ.5, p.6, *]
-     simp [atUnif, heckeCoeff, HasWeight.toAlgebraic, mul_zpow, _root_.zpow_mul, ↓← ofReal_zpow]
+     simp [atUnif, ideleClassCharCoeff, HasWeight.toAlgebraic, mul_zpow, _root_.zpow_mul, ↓← ofReal_zpow]
      ring), card_le_univ] <;> norm_num +contextual [τ.5, add_le_add, mul_le_mul', *]
   · apply ellVal_le_ellVal; simp [hu, HasWeight.toAlgebraic,
       avatar_localReciprocity _ w.isPlaceOver_placeOver (.inl hℓ) h₀, p.6, hw.not_star,

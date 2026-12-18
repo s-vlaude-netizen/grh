@@ -28,7 +28,7 @@ lemma relIndex_latStabilizer : (comap D.filling.inclHFin D.filling.latStabilizer
     h.isIntMatrix (.inr ()) j⟩ - ite (j = D.shape.k₀) 1 0)).trans forall₂_comm
 
 lemma card_classes_filling : card D.filling.Classes =
-  Nat.card (D.filling.reducedImage besselH) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k := by
+  Nat.card (D.filling.reducedImage frameStabilizer) * (D.N ^ D.k - 1) ^ D.f * mass D.E D.k := by
   erw [card_eq_nat_card, card_classes_eq_classSum D.classAut_columnLevel_eq_bot,
     classSum_one_of_le IsLevel.le, columnLevel_zero_eq_comap, ← relIndex_mul_relIndex _ _ _
     (comap_mono (map_subtype_le _)) fun _ ↦ ((inclHFin_mem_latStabilizer _).1 · |>.1),
@@ -39,17 +39,17 @@ lemma card_classes_filling : card D.filling.Classes =
 /-- The filling data of D satisfies `Filling.IsAdmissible`. -/
 instance : D.filling.IsAdmissible := by
   obtain ⟨m, f, p, _⟩ := @mass_pos D.E, @nsmul_le_nsmul_right ℝ, sub_pos.2 (one_lt_pow₀
-    (D.lt_of_hasLogBound (G := D.N)) D.k_pos.ne'), pos D.gProd, D.filling.besselDegree_pos,
-    rootDiscr_pos D.E, D.filling.frameScaleProd_pos, @Nat.card_pos (D.filling.reducedImage besselH)
-    _ _, @card_pos D.filling.BesselCoord _ _, D.N_prime.two_le, Nat.le_self_pow D.k_pos.ne'
-    D.N, D.log_N_mem_Icc, D.k_le_r, D.k_pos, log_natCast_nonneg (card D.filling.BesselCoord),
+    (D.lt_of_hasLogBound (G := D.N)) D.k_pos.ne'), pos D.gProd, D.filling.equivariantDegree_pos,
+    rootDiscr_pos D.E, D.filling.frameScaleProd_pos, @Nat.card_pos (D.filling.reducedImage frameStabilizer)
+    _ _, @card_pos D.filling.EquivariantCoord _ _, D.N_prime.two_le, Nat.le_self_pow D.k_pos.ne'
+    D.N, D.log_N_mem_Icc, D.k_le_r, D.k_pos, log_natCast_nonneg (card D.filling.EquivariantCoord),
     congr(D.k * D.m * $(mul_div_cancel₀ (∑ v, log (D.nominalWeight v)) (ne ↑D.f)))
-  obtain _ := D.card_besselCoord_mul_factorial_le, m D.k, m D.r,
+  obtain _ := D.card_equivariantCoord_mul_factorial_le, m D.k, m D.r,
     f (log_natCast_nonneg (D.k - 1).factorial) D.f, f (log_le_log (by positivity)
     (D.le_of_hasLogBound : D.b ^ 19 ≤ D.gProd)) (D.f * D.k), f (log_le_log p (sub_one_lt
     _).le) D.f, (nsmul_right_mono D.f).mapsTo_Icc ⟨(log_le_sub_one_of_pos (div_pos (p.trans
     (sub_one_lt _)) p)).trans (by field_simp; norm_cast; lia),
-    (D.le_of_hasLogBound : 2 / D.N ≤ D.logB)⟩, D.log_filling_besselDegree_mem_Icc,
+    (D.le_of_hasLogBound : 2 / D.N ≤ D.logB)⟩, D.log_filling_equivariantDegree_mem_Icc,
     congr(D.f * ∑ i ∈ $(D.k.Ico_pred_singleton ‹_›), log i.factorial), (nsmul_right_mono (D.f *
     D.k)).mapsTo_Icc D.log_N_mem_window, ((abs_sum_le_sum_abs _ (Ico D.k D.r)).trans (sum_le_sum
     fun i _ ↦ abs_log_mass_ratio_sub_le D.E i D.ϱ D.nat_le_of_hasLogBound (by grind))).trans (by
@@ -65,7 +65,7 @@ instance : D.filling.IsAdmissible := by
     D.filling_fits.reduction_finiteEquiv_iff _ · |>.2 ⟨_, reduceFamily_liftResidue
     (w := D.chosen) _⟩ |>.2⟩) : _ → _)
   rify [card_X₀, @id (D.filling.g = D.gProd) rfl, abs_kappa_eq, ← InfinitePlace.apply, mk_Φ,
-    besselEnergy, codimFactor, columnDim, tailScale, packetConst, card_reducedImage_besselS,
+    equivarianceEnergy, codimFactor, columnDim, tailScale, packetConst, card_reducedImage_equivarianceGroup,
     card_classes_filling, D.relIndex_latStabilizer, siegelConst, Filling.unipCovolume,
     openCellConst, bandConst, ↓card_rowIndex, volU, Shape.k, mainEnergy, volÔ_eq,
     abs_discr_eq_rootDiscr_pow, prod_mul_distrib, prod_div_distrib, prod_pow, prod_pow_eq_pow_sum]

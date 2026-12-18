@@ -31,20 +31,21 @@ lemma lintegral_freeGaussian_ascConv {l} (hl : l ≤ 𝔰.ϱ) : ∫⁻ ν : 𝔰
   all_goals simp_all [Complex.conj_eq_iff_im.1 (star_form IsHermUnit.conjTranspose_eq ..), ne_of_gt,
     inclMatrix_val_mulVec, -mulVec_mulVec, Fin.ext_iff, Nat.lt_of_succ_le] <;> grind [floorOf]
 
-/-- The measure `Shape.besselInvariantMeasure` on 𝖴, viewed on G₁, equals the convolution η₀∗⋯∗η_{ϱ−1} of the
+/-- The measure `Shape.levelUnipotentMeasure` on 𝖴, viewed on G₁, equals the convolution η₀∗⋯∗η_{ϱ−1} of the
 measures of the floors.
 
 Known result: Isotropic flags in unitary groups: Heisenberg radicals, big Bruhat cell, Haar
 measure. -/
-lemma ascConv_heisenbergMeasure_eq_besselInvariantMeasure : ascConv Place.heisenbergMeasure 𝔰.ϱ =
-  𝔰.besselInvariantMeasure.map .val := ext_of_lintegral _ fun f hf ↦ by
+lemma ascConv_heisenbergMeasure_eq_levelUnipotentMeasure : ascConv Place.heisenbergMeasure 𝔰.ϱ =
+  𝔰.levelUnipotentMeasure.map .val := ext_of_lintegral _ fun f hf ↦ by
   trans ∫⁻ y, ∫⁻ x,
-    freeGaussian 𝔰.ϱ (y⁻¹.1 * x) * f y ∂ascConv complexPlace.heisenbergMeasure 𝔰.ϱ ∂𝔰.besselInvariantMeasure
+    freeGaussian 𝔰.ϱ (y⁻¹.1 * x) * f y ∂ascConv complexPlace.heisenbergMeasure 𝔰.ϱ ∂𝔰.levelUnipotentMeasure
   rw [eq_comm, lintegral_lintegral_swap, lintegral_congr_of_ae_imp ae_ascConv_mem_unipotentBelow
-    (lintegral_mul_left_eq_self _ ⟨·, unipotentBelow_le_besselU ·⟩ |>.symm.trans (by aesop)),
+    (lintegral_mul_left_eq_self _ ⟨·, unipotentBelow_le_levelUnipotent ·⟩ |>.symm.trans (by
+                                                                                     aesop)),
     lintegral_lintegral_swap, lintegral_congr fun y ↦ ?_, lintegral_mul_const,
-    measurePreserving_freeEntries_besselInvariantMeasure.lintegral_comp, lintegral_gaussian_eq_one, one_mul]
-  all_goals first | fun_prop | simp (disch := first | fun_prop | simp [unipotentBelow_eq_besselU]) [
+    measurePreserving_freeEntries_levelUnipotentMeasure.lintegral_comp, lintegral_gaussian_eq_one, one_mul]
+  all_goals first | fun_prop | simp (disch := first | fun_prop | simp [unipotentBelow_eq_levelUnipotent]) [
     lintegral_mul_const, ← lintegral_mconv_dirac, ← lintegral_dirac_mconv, lintegral_map,
     ascConv_heisenbergMeasure_invariant, lintegral_freeGaussian_ascConv]
   erw [freeGaussian, U.coe_inv IsHermInvolution.mul_self,

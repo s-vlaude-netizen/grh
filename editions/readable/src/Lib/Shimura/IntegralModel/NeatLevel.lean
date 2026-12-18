@@ -122,7 +122,7 @@ abbrev SafePlace := {w : SplitFinPlace E // IsSafe 𝔑 w}
 
 /-- For a subspace U of k_vⁿ of dimension r, the conjugate of the r-th power of `unifNorm`
 at v, inverted, times `conjAtSplit` of the transpose of `basicCosetRep` U. -/
-def heckeIsogeny U := centralScalar (n := n) (unifNorm v ^ finrank (ResField v.1)
+def subspaceIsogeny U := centralScalar (n := n) (unifNorm v ^ finrank (ResField v.1)
   (SubmoduleElem U))⁻¹ * conjAtSplit v (transposeGL (basicCosetRep U))
 
 end
@@ -137,10 +137,10 @@ variable {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] (n : Type) [Fint
 /-- The principal level K(𝔑): the similitudes in GL_n(Ô) that are congruent to 1 modulo 𝔑Ô. -/
 def levelGU := GU E n ⊓ congruenceGL (Ô E ∙ algebraMap _ _ 𝔑) id
 
-/-- The element τ_{v,j} of the group ring over k: the sum of the elements `heckeIsogeny` over
+/-- The element τ_{v,j} of the group ring over k: the sum of the elements `subspaceIsogeny` over
 all j-dimensional subspaces U of k_vⁿ. -/
-def heckeSum j := ∑ U with finrank (ResField v.1) (SubmoduleElem U) = j,
-  MonoidAlgebra.of k (GL n _) (heckeIsogeny v U)
+def subspaceIsogenySum j := ∑ U with finrank (ResField v.1) (SubmoduleElem U) = j,
+  MonoidAlgebra.of k (GL n _) (subspaceIsogeny v U)
 
 /-- The Hecke algebra: the subalgebra of elements ∑ a_g [g] of k[G] supported on GUPlus E n whose
 function ∑ a_g 1_{gK} is left K-invariant. -/
@@ -154,7 +154,7 @@ variable {n 𝔑} (f : doubleCosetAlgebra n ℂ 𝔑) (ω : _ → n → ℂ)
 
 /-- For an element f = ∑ a_g [g] of the Hecke algebra of level 𝔑, the combination of cosets ∑
 a_g [gK], K = K(𝔑): the function ∑ a_g 1_{gK}. -/
-abbrev heckeCosetFn {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type}
+abbrev doubleCosetOperatorFn {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type}
     [Fintype.{0} n] {𝔑 : 𝓞 E} (f : doubleCosetAlgebra n ℂ 𝔑) := cosetFn (levelGU n 𝔑) f.1
 
 /-- On a GL_n(E)-orbit of triples, with chosen representative (xK, y, i): f(x⁻¹y⁻¹xK)·ω(P_y, i),
@@ -163,13 +163,13 @@ P_y the characteristic polynomial, if x satisfies `IsSignedFrame` at v₀ for J 
 def countTerm (c : orbitRel.Quotient (GL n E) (MarkedTriple (levelGU n 𝔑) n)) := let (q, y, μ) :=
     c.out
   ite (IsSignedFrame q.out (eigenReflection ε y μ))
-    (heckeCosetFn f (γ y q.out) * ω y.1.charpoly μ) 0
+    (doubleCosetOperatorFn f (γ y q.out) * ω y.1.charpoly μ) 0
 
 /-- Regularity of f: whenever f(x⁻¹y⁻¹x) ≠ 0 with y in GL_n(E) and x adelic, the characteristic
 polynomial of y is separable. -/
-def IsRegularHecke {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type} [Fintype.{0} n]
+def IsRegularAlgebraElem {E : Type} [Field.{0} E] [NumberField E] [IsCMField E] {n : Type} [Fintype.{0} n]
     {𝔑 : 𝓞 E} (f : doubleCosetAlgebra n ℂ 𝔑) :=
-  ∀ ⦃y : GL n E⦄ ⦃x⦄, heckeCosetFn f (γ y x) ≠ 0 → y.1.charpoly.Separable
+  ∀ ⦃y : GL n E⦄ ⦃x⦄, doubleCosetOperatorFn f (γ y x) ≠ 0 → y.1.charpoly.Separable
 
 /-- The root r at the embedding t belongs to the Lie algebra: r = μ at t = Φ_{v₀}, r ≠ μ̄ at its
 conjugate, and t = Φ_v above any other place v. -/

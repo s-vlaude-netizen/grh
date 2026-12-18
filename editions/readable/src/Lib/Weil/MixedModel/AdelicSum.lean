@@ -10,7 +10,7 @@ the lattice indicator. Adelic Heisenberg datum with vacuum splits as real part p
 noncomputable section
 
 open NumberField Filter MeasureTheory Matrix ComplexConjugate AddSubgroup QuotientAddGroup
-  OpenAddSubgroup Quotient stdLattice Submodule AddChar Set Prod WeilData Finset Fintype Complex
+  OpenAddSubgroup Quotient stdLattice Submodule AddChar Set Prod OscillatorData Finset Fintype Complex
   Real
 
 section
@@ -87,12 +87,12 @@ variable {E : Type*} [Field E] [CMType E] {n : Type _} [Fintype n] (S : Set (Fin
 
 /-- The Schrödinger model above S: y acts on functions by Ψ ↦ (x ↦ χ(½ y*(2x + y)_S) Ψ(x + y)),
 where χ(z) = ψ_f(ȷ α ᾱ z). -/
-def schrodingerAct [WeilData E] (y : n → 𝔸f E) : Module.End ℂ ((n → 𝔸f E) → ℂ) :=
+def schrodingerAct [OscillatorData E] (y : n → 𝔸f E) : Module.End ℂ ((n → 𝔸f E) → ℂ) :=
   .pi fun x ↦ psi₀ E (half * star y ⬝ᵥ idem S • (x + (x + y))) • .proj (x + y)
 
 /-- The linear map sending finitely supported coefficients c_y to the function ∑ c_y
 `schrodingerAct` S y applied to the indicator of vectors integral on S. -/
-abbrev schrodingerComb [WeilData E] := Finsupp.lift _ ℂ _ (schrodingerAct S · (boxIndicator n S))
+abbrev schrodingerComb [OscillatorData E] := Finsupp.lift _ ℂ _ (schrodingerAct S · (boxIndicator n S))
 
 /-- The inner product ∫ conj(Ψ) Ψ′ over the finite adelic vectors integral off S, for the Haar
 measure giving Ô^n mass one. -/
@@ -104,7 +104,7 @@ omit [Fintype n] in
 lemma integralBox_compl_inter : SetLike.coe (integralBox n Sᶜ) ∩ integralBox n S =
   stdLattice E n := by grind [mem_integralBox, mem_stdLattice, mem_Ô, SetLike.mem_coe]
 
-lemma isLocallyConstant_psi₀ [WeilData E] :
+lemma isLocallyConstant_psi₀ [OscillatorData E] :
     IsLocallyConstant (psi₀ E) := isLocallyConstant_of_eventually_add
   ((isOpen_Ô.eventually_mem (by simp)).mono (by simp_all [map_add_eq_mul, psi₀_eq_one_of_mem]))
 
@@ -175,7 +175,7 @@ lemma idem_mul_star : idem S * star (idem S) = 0 := by aesop
 
 lemma idem_conjClosure_eq_add_star : idem S.conjClosure = idem S + star (idem S) := by aesop
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 attribute [local simp, local grind .] schrodingerAct idem_mul_star idem_conjClosure_eq_add_star
 
@@ -233,10 +233,10 @@ end IsSchwartzBruhat
 
 end
 
-variable (E : Type*) [Field E] [CMType E] [WeilData E] {n : Type*}
+variable (E : Type*) [Field E] [CMType E] [OscillatorData E] {n : Type*}
   [Fintype n] (s : n → ℤˣ)
 
-lemma WeilData.conj_scaleIdele_mul w :
+lemma OscillatorData.conj_scaleIdele_mul w :
   starRingEnd ℂ ((scaleIdele E).1.1 w) * (scaleIdele E).1.1 w * (2 * π * (Φ w j).im) =
   1 := by simp [val_scaleIdele_fst, field, ← ofReal_pow, pi_pos, im_pos, le_of_lt, (im_pos ..).ne']
 

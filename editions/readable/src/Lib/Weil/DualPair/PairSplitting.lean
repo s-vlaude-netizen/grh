@@ -22,7 +22,7 @@ and unipotent action, theta expansion. -/
 noncomputable section
 seal Finset.univ Finset.sum Finset.prod
 
-open Fintype G Kronecker MatMul Matrix RingHom Space WeilData Splitting
+open Fintype G Kronecker MatMul Matrix RingHom Space OscillatorData Splitting
 
 section
 
@@ -32,7 +32,7 @@ variable {E : Type*} [Field E] [CMType E] {n p : Type _} [Fintype n] {s : n → 
 
 seal dotProduct in
 section
-variable [WeilData E] (γ : U V.J)
+variable [OscillatorData E] (γ : U V.J)
 lemma Space.theta_omega_ratEmbed_of_mul_k (D :
   V.Splitting (stdSpace E Empty) p) (a : GL p E)
   (h : γ.1.1 * D.k = D.k * a.1) f : V.θ (V.ω (V.ratEmbed γ) f) = V.θ f := ((splittingOfPairingMatrix _
@@ -154,29 +154,30 @@ lemma G.onHom_mem_Gamma {h} : g ∈ S.Γ → h ∈ T.Γ → onHom (g, h) ∈ (S.
 @[simp] lemma AutChar.apply_det_ratEmbed γ :
     a.1 (S.ratEmbed γ).det = 1 := a.2 _ ⟨_, (map_det ..).trans (det_units_conj ..).symm⟩
 
-variable (p : G E s × G E s') [WeilData E]
+variable (p : G E s × G E s') [OscillatorData E]
 
 section
 
-@[local simp] lemma pairWeil_apply f : pairWeil S T a b p f = pairChar a b p • ω _ (onHom p) f :=
+@[local simp] lemma pairOscillator_apply f : pairOscillator S T a b p f = pairChar a b p • ω _ (onHom p) f :=
   rfl
 
-@[fun_prop] lemma continuous_pairWeil : Continuous fun q ↦ pairWeil S T a b (Prod.fst q) q.2 := by
+@[fun_prop] lemma continuous_pairOscillator : Continuous fun q ↦ pairOscillator S T a b (Prod.fst q) q.2 := by
   simp [pairChar, -circleChar_inv_apply]; fun_prop
 
-@[simp] lemma dataInner_pairWeil f f' : dataInner _ (pairWeil S T a b p f) (pairWeil S T a b p f') =
+@[simp] lemma dataInner_pairOscillator f f' : dataInner _ (pairOscillator S T a b p f) (pairOscillator S T a b p f') =
   dataInner _ f f' := by simp [field, RCLike.mul_conj]
 
 /-- For rational points g of U(S) and h of U(T), every f in 𝒮(Hom(S,T)) and every adelic matrix
 x satisfy (ω_{a,b}(g,h)f)~(x) = f̃(h⁻¹xg). -/
-lemma pairWeil_of_mem_Gamma {h} :
-    g ∈ S.Γ → h ∈ T.Γ → ∀ f x, pairWeil S T a b (g, h) f x = f (h⁻¹.mat ⊗ₖ g.matᵀ *ᵥ x) := by
+lemma pairOscillator_of_mem_Gamma {h} :
+    g ∈ S.Γ → h ∈ T.Γ → ∀ f x, pairOscillator S T a b (g, h) f x = f (h⁻¹.mat ⊗ₖ g.matᵀ *ᵥ x) := by
   rintro ⟨u, ⟨⟩⟩ ⟨v, ⟨⟩⟩ f x
   rw [← θ_ϱ, ← theta_omega_ratEmbed, (onHom_mem_Gamma S T ⟨u⁻¹, rfl⟩ ⟨v⁻¹, rfl⟩).choose_spec]
   simp [ω_ϱ, rep_apply_apply, ← map_mul]
 
 lemma pairTheta_mul f p q : pairTheta S T a b f (p * q) =
-  pairTheta S T a b (pairWeil S T a b q f) p := by simp [pairTheta]
+  pairTheta S T a b (pairOscillator S T a b q f) p := by
+                                                   simp [pairTheta]
 
 /-- For spaces S, T and characters a, b of [U(1)], the theta kernel θ^{S,T}_{a,b}(f)(g,h) is
 jointly continuous in the datum f in 𝒮(Hom(S,T)) and the adelic group elements g, h. -/
@@ -197,9 +198,9 @@ variable {n₀ p : Type} [Fintype n₀] [Fintype p] {s₀ : n₀ → ℤˣ} {V :
   {V₀ : Space E n₀ s₀} (D : V.Splitting V₀ p) (T : Space E n' s') {q : Type} [Fintype q]
   {V₁ : Space E n₁ s₁} (D' : V₀.Splitting V₁ q)
 
-lemma Space.varrho_pairWeil (T : Space E n₀ s₀) (a b : AutChar E) q x f :
-  ϱ _ x (pairWeil V T a b q f) = pairWeil V T a b q
-  (ϱ _ (matToVec (q.2⁻¹.mat * vecToMat x * q.1.mat)) f) := by simp [pairWeil, ω_ϱ, ↓mat_onHom, mat]
+lemma Space.varrho_pairOscillator (T : Space E n₀ s₀) (a b : AutChar E) q x f :
+  ϱ _ x (pairOscillator V T a b q f) = pairOscillator V T a b q
+  (ϱ _ (matToVec (q.2⁻¹.mat * vecToMat x * q.1.mat)) f) := by simp [pairOscillator, ω_ϱ, ↓mat_onHom, mat]
 
 namespace Space.Splitting
 /-- From a splitting (k, l, ι) of V over V₀, the splitting of Hom(V,T) over Hom(V₀,T) with
@@ -236,7 +237,7 @@ lemma zeroTerm_homSource_comp f : ((D.comp D').homSource T).zeroTerm f = (D'.hom
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 lemma homSource_kAdelic : (D.homSource T).kAdelic = ↑T.dualFrame⁻¹ ⊗ₖ D.lCoordᵀ := by simp
 
@@ -260,7 +261,7 @@ variable {n n' : Type} [Fintype n] [Fintype n'] {s : n → ℤˣ} {s' : n' → �
 ϱ(x̃)f, where x̃ ∈ Hom(V,T) has x̃k = x and kills l, ι. -/
 def sourceTerm x := (D.homSource T).zeroTerm ∘L ϱ _ (matToVec (x * D.kCoord))
 attribute [local simp] homSource_iAdelic homSource_kAdelic homSource_lAdelic homTarget_iAdelic
-  homTarget_kAdelic levi mixedTerm sourceTerm varrho_pairWeil υ_star mul_pow smul_smul chiAdelic
+  homTarget_kAdelic levi mixedTerm sourceTerm varrho_pairOscillator υ_star mul_pow smul_smul chiAdelic
 
 /-- For an adelic n′×p matrix x and x_T the point of T, the map `Space.Splitting.sourceTerm` at
 x_T⁻¹x equals the mixed model of the induced splitting `Space.Splitting.homSource` of Hom(V,T) at x,
@@ -286,7 +287,7 @@ lemma sourceTerm_varrho x y f : D.sourceTerm T x (ϱ _ (matToVec y) f) =
 
 include hk hi
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma det_eq_divStar_mul : g.det = divStar m.det * g₀.det := Subtype.ext (.trans (by
   rw [coe_det, ← det_conj_of_mul_eq_one _ (by simpa [← fromCols_mul_fromRows] using
     D.sum_frame_mul_coord_eq_one),
@@ -295,19 +296,19 @@ lemma det_eq_divStar_mul : g.det = divStar m.det * g₀.det := Subtype.ext (.tra
 /-- Suppose gk = km, m ∈ GL_p(𝔸), and gι = ιg₀ + kc. On Hom(V,T), ev ω_{aυ^p,b}(g,h)f = χ_T(det
 m)⁻¹ |det m|^(n′/2) ω_{a,b}(g₀,h) ev f, with n′ the rank of T and χ_T(x) =
 b(x/x̄)υ(x)^(−n′). -/
-lemma homSource_zeroTerm_pairWeil h f : (D.homSource T).zeroTerm (pairWeil V T (a * upsilonU1 ^ card
-  p) b (g, h) f) = (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairWeil
+lemma homSource_zeroTerm_pairOscillator h f : (D.homSource T).zeroTerm (pairOscillator V T (a * upsilonU1 ^ card
+  p) b (g, h) f) = (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairOscillator
   _ T a b (g₀, h) ((D.homSource T).zeroTerm
-  f) := by simp [pairWeil, D.det_eq_divStar_mul _ _ _ hk hi, iCoord, lCoord, ↓map_mul, ↓map_pow,
+  f) := by simp [pairOscillator, D.det_eq_divStar_mul _ _ _ hk hi, iCoord, lCoord, ↓map_mul, ↓map_pow,
   ← hi, mat_inv, -coord_mul_frame_mul, by simpa using congr($hkᴴ * stdForm E s),
   (D.homSource T).zeroTerm_omega (.onHom (g₀, h)) _ _ (Unitary.toUnits h.det ^
   _ * star m.det ^ _) (by rw [det_kronecker' _ mᴴᵀ, det_units_conj T.dualFrame]; aesop)]; field_simp
 
 /-- Suppose gk = km, m ∈ GL_p(𝔸), and gι = ιg₀ + kc. On Hom(T,V), ev ω_{a,bυ^p}(h,g)f = χ(det m)
 |det m|^(n′/2) ω_{a,b}(h,g₀) ev f, with n′ the rank of T and χ(x) = a(x/x̄)υ(x)^(−n′). -/
-lemma homTarget_zeroTerm_pairWeil h f : (D.homTarget T).zeroTerm (pairWeil T V a (b * upsilonU1 ^
-  card p) (h, g) f) = (((a.spaceChar (card n')).1 m.det).1 * √(ideleAbs m.det) ^ card n') • pairWeil
-  T _ a b (h, g₀) ((D.homTarget T).zeroTerm f) := by simp [pairWeil, ↓map_mul, ↓map_pow,
+lemma homTarget_zeroTerm_pairOscillator h f : (D.homTarget T).zeroTerm (pairOscillator T V a (b * upsilonU1 ^
+  card p) (h, g) f) = (((a.spaceChar (card n')).1 m.det).1 * √(ideleAbs m.det) ^ card n') • pairOscillator
+  T _ a b (h, g₀) ((D.homTarget T).zeroTerm f) := by simp [pairOscillator, ↓map_mul, ↓map_pow,
   D.det_eq_divStar_mul _ _ _ hk hi, iCoord, -coord_mul_frame_mul, ← hi, *,
   (D.homTarget T).zeroTerm_omega (.onHom (h, g₀)) _ _ (m.det ^ _ * Unitary.toUnits h⁻¹.det ^ _) (by
   rw [det_kronecker' m, det_transpose, h⁻¹.mat.det_units_conj T.dualFrame]; rfl)]; field_simp
@@ -317,16 +318,16 @@ omit hk hi
 /-- For the Levi element g with gk = km, gι = ιg₀: (ω_{aυ^p,b}(g,h)f)[x] = χ_T(det m)⁻¹ |det
 m|^(n′/2) ω_{a,b}(g₀,h) f[h⁻¹xm], with n′ the rank of T and χ_T(y) = b(y/ȳ)υ(y)^(−n′). -/
 lemma sourceTerm_levi g₀ h x f :
-  D.sourceTerm T x (pairWeil V T (a * upsilonU1 ^ card p) b (D.levi (m, g₀), h) f) =
-  (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairWeil _ T a b (g₀, h)
-  (D.sourceTerm T (h⁻¹.mat * x * m.1) f) := by simp [D.homSource_zeroTerm_pairWeil _ _ _ _ g₀ m]
+  D.sourceTerm T x (pairOscillator V T (a * upsilonU1 ^ card p) b (D.levi (m, g₀), h) f) =
+  (((b.spaceChar (card n')).1 m.det).1⁻¹ * √(ideleAbs m.det) ^ card n') • pairOscillator _ T a b (g₀, h)
+  (D.sourceTerm T (h⁻¹.mat * x * m.1) f) := by simp [D.homSource_zeroTerm_pairOscillator _ _ _ _ g₀ m]
 
 /-- For the unipotent element u = `Space.Splitting.radicalElt` c z, z hermitian, (ω_{a,b}(u,1)f)[x]
 = ψ(½ tr(z x*ε′x)) ϱ(x c* ε₀) f[x], where ε′, ε₀ are the standard forms of T and V₀. -/
-lemma sourceTerm_radicalElt c z x f : D.sourceTerm T x (pairWeil V T a b (D.radicalElt c z, 1) f) =
+lemma sourceTerm_radicalElt c z x f : D.sourceTerm T x (pairOscillator V T a b (D.radicalElt c z, 1) f) =
   (stdAddChar E (toAdele (2⁻¹) * (z * (xᴴ * stdForm E s' * x)).trace)).1 • ϱ _
   (matToVec (x * cᴴ * stdForm E s₀)) (D.sourceTerm T x f) := by
-  erw [zeroTerm.comp_apply, varrho_pairWeil, ← div_mul_cancel a, homSource_zeroTerm_pairWeil _ _ _ _
+  erw [zeroTerm.comp_apply, varrho_pairOscillator, ← div_mul_cancel a, homSource_zeroTerm_pairOscillator _ _ _ _
     _ 1 1, (by simpa [-conjTranspose_mul] using D.sourceTerm_varrho T 0 :)] <;> simp [radicalElt]
   rw [← stdAddChar_half, eq_comm, ← stdAddChar_half]; congr 3
   simp [← trace_conjTranspose, cᴴ.trace_mul_comm, (stdForm E _).trace_mul_comm,

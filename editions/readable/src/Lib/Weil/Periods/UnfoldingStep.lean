@@ -17,7 +17,7 @@ noncomputable section
 
 section
 
-open Finite Finset MatMul Matrix Space WeilData
+open Finite Finset MatMul Matrix Space OscillatorData
 
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero IsOrderedRing.toIsStrictOrderedRing
 
@@ -28,7 +28,7 @@ attribute [local grind] HasDegreeGe sum_eq_zero Grading.hasDegreeGe_neg_one_stri
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X']
   {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
-  (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) [WeilData E]
+  (Y : Grading V N X s) (Y' : Grading V' N X' (s - 1)) [OscillatorData E]
 
 /-- β(Tu, T) = β(wu, w) for every unipotent u with u − 1 of degree ≥ 2 and w(u − 1) of degree ≥
 1 for target weights D; T = `Grading.stringMap`. -/
@@ -58,7 +58,7 @@ lemma Grading.eq_of_survives {w D} (H : Y.Survives Y' D w) v k (h : (∀ p,
       mul_comm t (toAdele _)] using
       H u hu (by simp [e, Y.vecMul_J_apply, vecMulVec_apply, x, -single_vecMul]; grind))
 
-omit [WeilData E] [Fintype X] in
+omit [OscillatorData E] [Fintype X] in
 /-- Let s = s' + 1, and k a string index of Y' of grade ≥ 0. Some index a of Y one grade higher and
 adelic unit t give m·(w e_a) = m_k t whenever w satisfies `Grading.AgreesWithT` and m vanishes in
 grades above that of k. -/
@@ -68,7 +68,7 @@ lemma Grading.exists_gradeOf_succ_isUnit_stringMap : ∀ k, ite (Y'.indexEquiv.s
   m k * Y.stringMap Y' k a := by simpa [reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv,
   stringMap, dotProduct] using fun k _ ↦ ⟨⟨k, by lia⟩, by grind [sum_eq_single k]⟩
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma Grading.agreesWithT_mul_iff {w γ} (hγ : γ ∈ Y.besselGroup) (hw : Y.AgreesWithT Y' w) : ∀ δ,
   Y.AgreesWithT Y' (V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ)) ↔
   δ ∈ Y'.besselGroup := suffices ∀ {δ}, _ from (⟨fun h ↦ Y'.mem_besselGroup_iff_sub_one.2 fun b ↦
@@ -116,14 +116,14 @@ end
 
 attribute [-instance] IsAddTorsionFree.of_isDomain_charZero instCharZeroOfIsSemireal
 
-open Matrix QuotientAddGroup Subtype WeilData Function Space Splitting Circle Set Heisenberg MatMul
+open Matrix QuotientAddGroup Subtype OscillatorData Function Space Splitting Circle Set Heisenberg MatMul
   MeasureTheory Subgroup MulAction ProbabilityTheory ENNReal ContinuousLinearMap
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X']
   {s : ℕ} {s' : ℕ} {N : E} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {V : Space E ι ε} {V' : Space E ι' ε'}
-  (Y : Grading V N X s) (Y' : Grading V' N X' s') (d : ι' → ℤ) [WeilData E]
+  (Y : Grading V N X s) (Y' : Grading V' N X' s') (d : ι' → ℤ) [OscillatorData E]
   (α : (n : Type) → [Fintype n] → AutChar E) (f : 𝒮 (V.hom V'))
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma Space.mul_mem_ratMatrices {γ δ w} : γ ∈ V.Γ → δ ∈ V'.Γ → w ∈ ratMatrices E ι' ι →
   V'.ratCoordMatrix δ * (w * V.ratCoordMatrix γ) ∈ ratMatrices .. := by simp +contextual [Γ,
   ratCoordMatrix, ratEmbed, ratMatrices, U.map, comm, ← Matrix.map_mul]
@@ -141,8 +141,8 @@ def constTerm w := quotMean (_root_.ratVectors ..) (homHeisOp w f <| V.homAtPoin
   {r | 0 < Y.mapDegree d r}.indicator ·)
 
 /-- The constant term at T, along the maps of positive degree from Y to Y', of the Weil translate
-ω(g,h)f, ω = `Space.twistedPairWeil` for α. -/
-abbrev constTermAtT g h := Y.constTerm Y'.gradeOf (twistedPairWeil α (g, h) f) (Y.stringMap Y')
+ω(g,h)f, ω = `Space.twistedPairOscillator` for α. -/
+abbrev constTermAtT g h := Y.constTerm Y'.gradeOf (twistedPairOscillator α (g, h) f) (Y.stringMap Y')
 
 /-- The unfolded function P'_x(h): the integral over r in [B] of P(rx) times the constant term
 at T of ω(rx, h)f, B the Bessel subgroup of Y. -/
@@ -229,33 +229,33 @@ omit [Fintype X'] in
 grades and δ − 1 raises d. -/
 lemma constTerm_mul (o : γ ∈ Y.ratBessel ∧ δ ∈ V'.ratParabolic d ∨ γ ∈ Y.unipotent ∧
   HasDegreeGe d d 1 (V'.ratCoordMatrix δ - 1)) g h w : Y.constTerm d
-  (twistedPairWeil α (γ * g, δ * h) f) w = Y.constTerm d (twistedPairWeil α (g, h) f)
+  (twistedPairOscillator α (γ * g, δ * h) f) w = Y.constTerm d (twistedPairOscillator α (g, h) f)
   (V'.ratCoordMatrix δ⁻¹ * (w * V.ratCoordMatrix γ)) := by
   choose _ _ _ D H P L using Y.exists_splitting_constTerm hd
-  have t f : D.zeroTerm (twistedPairWeil α (γ, δ) f) 0 = D.zeroTerm f 0; obtain ⟨p, q⟩ | ⟨p, q⟩ := o
+  have t f : D.zeroTerm (twistedPairOscillator α (γ, δ) f) 0 = D.zeroTerm f 0; obtain ⟨p, q⟩ | ⟨p, q⟩ := o
   · choose c e using mem_ratMatrices.2
       (mem_Gamma_iff_ratCoordMatrix.1 (G.onHom_mem_Gamma _ _ (inv_mem p).1 (inv_mem q).1))
     have k : D.ActsOnFrame _ ((c.toBlock _ _).map toAdele) :=
       e ▸ actsOnFrame_submatrix_ratCoordMatrix D H (by
       have := (inv_mem q).2; simp_all [parabolic, BlockTriangular]; grind [HasDegreeGe,
         Y.hasDegreeGe_zero_of_mem_besselGroup p.2])
-    simpa [D.zeroTerm_apply, ← k, pairWeil_of_mem_Gamma _ _ _ _ p.1 q.1] using
+    simpa [D.zeroTerm_apply, ← k, pairOscillator_of_mem_Gamma _ _ _ _ p.1 q.1] using
       quotMean_comp _ (toLin' _).toAddMonoidHom (D.isContPeriodic_along_k f 0)
       (map_mulVec_mem_ratVectors _) (mulVec_surjective_iff_isUnit.2 k.isUnit)
   have U : HasDegreeGe (Y.mapDegree d) (Y.mapDegree d) 1 ((V.hom V').ratCoordMatrix (.onHom (γ,
     δ)) - 1) := by have := Y.mem_unipotent.1 (inv_mem p); simp_all [HasDegreeGe]; grind
-  simp [pairWeil_apply, det_eq_one_of_hasDegreeGe_one q, det_eq_one_of_hasDegreeGe_one
+  simp [pairOscillator_apply, det_eq_one_of_hasDegreeGe_one q, det_eq_one_of_hasDegreeGe_one
     (Y.mem_unipotent.1 p), det_eq_one_of_hasDegreeGe_one U, zeroTerm_omega_of_inclMatrix _ H
     (g₀ := 1) (fun _ _ _ ↦ sub_self _) (U · · ∘ by simp) (det_ratCoordMatrix _)
     (by simpa using U.mul (d' := 0) (by simpa [HasDegreeGe, ← ext_iff] using congr($P.symm * D.i)))]
-  simp [L, ← t (homHeisOp (_ * _) _), pairWeil_homHeisOp, rep_apply_apply, ← Matrix.mul_assoc,
+  simp [L, ← t (homHeisOp (_ * _) _), pairOscillator_homHeisOp, rep_apply_apply, ← Matrix.mul_assoc,
     ← map_mul, w.mul_assoc]
 
 lemma IsGeneric.unipotent_mul_constTerm (hP : Y.IsGeneric P) {u w} (hu : u ∈ Y.unipotent) (h₁ :
   HasDegreeGe Y.gradeOf Y.gradeOf 2 (V.ratCoordMatrix u - 1)) (h₂ : HasDegreeGe d Y.gradeOf 1 (w *
-  (V.ratCoordMatrix u - 1))) x g h : P (u * x) * Y.constTerm d (twistedPairWeil α (u * g, h) f) w
+  (V.ratCoordMatrix u - 1))) x g h : P (u * x) * Y.constTerm d (twistedPairOscillator α (u * g, h) f) w
   = V.homBicharacter V' (Y.stringMap Y' * V.ratCoordMatrix u) (Y.stringMap Y') / V.homBicharacter V'
-  (w * V.ratCoordMatrix u) w * (P x * Y.constTerm d (twistedPairWeil α (g, h)
+  (w * V.ratCoordMatrix u) w * (P x * Y.constTerm d (twistedPairOscillator α (g, h)
   f) w) := by simp [hP.3, one_mul h ▸ constTerm_mul hd (.inr ⟨hu, by simp [HasDegreeGe]⟩) g h,
   Y.constTerm_eq_homBicharacter_mul hd _ w (by simpa using h₂), homBicharacter_eq,
   formAdjoint_stringMap_mul_stringMap, ← Matrix.mul_assoc, *, field]
@@ -278,10 +278,11 @@ lemma isGeneric_unfoldStep (hP : Y.IsGeneric P) (hc : Y'.c = Y.c) :
   Y'.IsGeneric (Y.unfoldStep Y' α f P x) := by
   obtain ⟨_, _, _, U, D, _, _, L⟩ := hP.1, Y.exists_splitting_constTerm Y'.gradeOf_stringReversal
   use .congr (by fun_prop) fun h ↦ (strongIntegral_apply Y.besselMeasure (fun r ↦
-    P (r * x) • θ _ ∘L D.zeroTerm ∘L homHeisOp (Y.stringMap Y') ∘L twistedPairWeil α (r * x, 1))
+    P (r * x) • θ _ ∘L D.zeroTerm ∘L homHeisOp (Y.stringMap Y') ∘L twistedPairOscillator α (r * x, 1))
     (fun f ↦ integrable_of_cocompact Y.isCocompact_ratBessel (by simp; fun_prop) fun
     γ o r ↦ by simp [← L, mul_assoc, hP.2 γ o, ← constTermAtT_rat_mul ⟨_, o⟩ 1 (r * x)])
-    (twistedPairWeil α (1, h) f)).trans (by simp [unfoldStep, L, rep_apply_apply]), fun _ o ↦
+    (twistedPairOscillator α (1, h) f)).trans (by
+                                            simp [unfoldStep, L, rep_apply_apply]), fun _ o ↦
     (by simp [unfoldStep, ← constTermAtT_rat_mul 1 ⟨_, o⟩ _ ·]), fun _ _ _ hb ↦ ?_
   erw [← integral_const_mul, unfoldStep]; congr! 2
   rw [constTermAtT, constTerm_eq_homBicharacter_mul Y'.gradeOf_stringReversal _ _
@@ -291,7 +292,7 @@ lemma isGeneric_unfoldStep (hP : Y.IsGeneric P) (hc : Y'.c = Y.c) :
 
 variable {E ι ι' X X' : Type} [Field E] [CMType E] [Fintype ι] [Fintype ι'] [Fintype X] [Fintype X']
   {s : ℕ} {ε : ι → ℤˣ} {ε' : ι' → ℤˣ} {N : E} {V : Space E ι ε} {V' : Space E ι' ε'}
-  {Y : Grading V N X s} (Y' : Grading V' N X' (s - 1)) {P : G E ε → ℂ} [WeilData E]
+  {Y : Grading V N X s} (Y' : Grading V' N X' (s - 1)) {P : G E ε → ℂ} [OscillatorData E]
   (α : (n : Type) → [Fintype n] → AutChar E) (Φ : 𝒮 (V.hom V')) (hP : Y.IsGeneric P) (x : G E ε)
   {y : G E ε' → ℂ} (hy : V'.IsAutomorphic y) (hy' : V'.IsRapid y) (d : ι' → ℤ)
 
@@ -312,16 +313,16 @@ k_w dr if A ⊆ B, with B∖A stable under `Grading.ratBessel` and satisfying th
 `Grading.Survives` at d. -/
 lemma tsum_integral_eq_of_not_survives (hd : ∀ b, d (Y'.stringReversal b) = -d b) (hS : d ≤
   Y'.gradeOf ⊔ 0) {k} (hk : k = fun (w : _ ⧸ Y.nonnegMaps d) h (r : Y.besselGroup) ↦ P (r * x) *
-  Y.constTerm d (twistedPairWeil α (r.1 * x, h) Φ) w.out * y h) : (∀ h (A B : Set _), A ⊆ B
+  Y.constTerm d (twistedPairOscillator α (r.1 * x, h) Φ) w.out * y h) : (∀ h (A B : Set _), A ⊆ B
   → (∀ w ∈ B \ A, ¬Y.Survives Y' d w.out ∧ ∀ γ, ((γ, 1) : Y.ratBessel × V'.ratParabolic d) • w ∈ B \
   A) → ∑' w : A, Y.besselMeasure[k w h] = ∫ r, ∑' w : B, k w.1 h r ∂Y.besselMeasure) ∧
   (∀ (γ : Y.ratBessel × V'.ratParabolic d) w, (∀ h r, k (γ • w) (γ.2 * h) (⟨_, γ.1.2.2⟩ * r) =
   k w h r) ∧ (Y.AgreesWithT Y' (γ • w).out ↔ Y.AgreesWithT Y' (V'.ratCoordMatrix γ.2 * (w.out.1 *
   V.ratCoordMatrix γ⁻¹.1)))) ∧ (∀ w, Continuous ↿(k w)) ∧ ∃ a : NNReal, ∀ h (δ : V'.ratParabolic d)
-  (S : Set _) r, ∑' w : S, ‖k w.1 h r‖ₑ ≤ ‖y h • pairWeil V V' (α ι) (α ι') (1, δ * h)‖ₑ * a := by
+  (S : Set _) r, ∑' w : S, ‖k w.1 h r‖ₑ ≤ ‖y h • pairOscillator V V' (α ι) (α ι') (1, δ * h)‖ₑ * a := by
   choose _ K hK γ n i using And.intro hP.1 Y.isCocompact_ratBessel
   obtain ⟨⟨_, b, s⟩, ⟨a, ha⟩, _, _, _, _, _, ⟨⟩⟩ := Y.hasSum_constTerm hd (f := Φ),
-    hK.bddAbove_image (f := fun r ↦ ‖P (r.1 * x) • twistedPairWeil α (r.1 * x, 1) Φ‖₊)
+    hK.bddAbove_image (f := fun r ↦ ‖P (r.1 * x) • twistedPairOscillator α (r.1 * x, 1) Φ‖₊)
     (by with_reducible fun_prop), hy.1, Y.exists_splitting_constTerm hd
   refine (fun e m ↦ (fun hb ↦ ⟨fun h A B hA hZ ↦ ?_, e, m, b * a, hb⟩) fun h δ S r ↦ ?_)
     (fun γ w ↦ have o := (γ • w).out_eq'.trans (congrArg _ w.out_eq'.symm)
@@ -357,7 +358,7 @@ converges absolutely.
 Known result: Transfer of Bessel and Fourier–Jacobi periods under a theta lift (one unfolding
 step). -/
 lemma integral_besselGroup_unfold : let F := Y.unfoldStep Y' α Φ P x * y; Integrable F
-    Y'.ratBessel.qms ∧ ∫ r, P (r * x) * ∫ h, θ _ (twistedPairWeil α (val r * x, h) Φ) * y
+    Y'.ratBessel.qms ∧ ∫ r, P (r * x) * ∫ h, θ _ (twistedPairOscillator α (val r * x, h) Φ) * y
     h ∂V'.quotMeasure ∂Y.besselMeasure = Y'.ratBessel.qms[F] := by
   choose _ _ R Q using ((pairThetaKer V V' _ _).exists_rat_norm_le_height 1).exists
   obtain ⟨⟨k, hk⟩, L⟩ := exists_eq, tsum_integral_eq_of_not_survives Y' α Φ hP x hy

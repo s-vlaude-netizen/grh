@@ -50,10 +50,10 @@ lemma unfoldStage_even i (h : 2 * i < 2 * D.ϱ + 1) {X q s} [Fintype X] [Fintype
   simp_rw [evaluatedDatum, e, R.arrowTensor_finEval]
   simp +instances [unfoldStage, Grading.unfoldStep, *, isGeneric_unfoldStage, constTermAtT,
     ← integral_mul_const, ← mk_mul_mk, arrowProduct,
-    pairWeil_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
+    pairOscillator_integrated_all (ξ _), Std.map_integrated, boxProd_integrated]
   refine .trans congr(∫ g, $(a o φ y b g) * _ ∂_) (by rfl)
   cases i; exacts [⟨(dotProductBilin ℂ ℂ).flip _ ∘ₗ D.filling_fits.weylBesselEquiv.1.1,
-    fun ϑ φ y a g ↦ by simpa [simpleRootSum_eq_zero_of_mem_besselH] using!
+    fun ϑ φ y a g ↦ by simpa [simpleRootSum_eq_zero_of_mem_frameStabilizer] using!
     (D.filling_fits.poincare_bessel_normal_form (D.centralRep (D.latticeScale 0) φ) (one_mem _) g
     (x := (_, _)) a).trans congr(_ * D.filling_fits.weylBesselEquiv.1 (conjWeylRep _ _ _
     (φ.1.1 $(inv_mul_cancel_right ..))) ⬝ᵥ _)⟩, H _ .refl _ _ (dite_eq_left (by omega)) _]
@@ -97,7 +97,7 @@ lemma hasNearLines_of_unfoldStage_ne_zero (φ : D.ramifiedColumns) (y₀ :
   replace ht := by simpa only [unfoldStage_update, update_self, le_rfl,
     ← evaluatedDatum_out _ (update _ _ _),
     (apply_update fun _ ↦ QuotientGroup.mk)] using fun ψ x ↦ ht ϑ ψ (update y (2 * j + 2) x) y₀
-  have := by simpa [twoKernelAction, liftKernel_ω, pairWeilFinite_scalarFin,
+  have := by simpa [twoKernelAction, liftKernel_ω, pairOscillatorFinite_scalarFin,
     (D.charUnramifiedAt_rankTwist_of_N_mem _ _ _ _ (D.isSplitLevel_piPlaces.natCast_mem _
     w.2)).det_maxCompactAt_eq_one (D.isSplitLevel_piPlaces.star_notMem
     _ w.2 <| ·.symm ▸ w.2) (D.scalarFin_centralGen_mem ..)] using

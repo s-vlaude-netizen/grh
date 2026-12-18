@@ -13,7 +13,7 @@ uniqueness of the invariant theta functional; Poisson-type sum over rational poi
 noncomputable section
 
 open Set Function MeasureTheory NumberField Submodule Complex ComplexOrder Gf Heisenberg.IsVacuum
-variable {E ι : Type*} [Field E] [CMType E] [WeilData E] [Fintype ι]
+variable {E ι : Type*} [Field E] [CMType E] [OscillatorData E] [Fintype ι]
 
 /-- The action of G_f on finite adelic vectors by matrix multiplication, as a
 `Heisenberg.MultiplierAction` for the finite vacuum, with multiplier Δ_f and cocycle
@@ -64,7 +64,7 @@ lemma stdLattice.exists_gauss_sum_finProjAction (g s : Gf E ι) : ∃ (Q : Modul
     continuous_add), isOpen_stdLattice.prod isOpen_stdLattice]
 
 variable {E ι : Type _} [Field E] [CMType E] [Fintype ι]
-  [WeilData E] ⦃s : Gf E ι⦄
+  [OscillatorData E] ⦃s : Gf E ι⦄
 
 lemma stdLattice.finProjAction_cocycle_eq_one_of_mem (hs : s ∈ Kf E ι) g :
   finProjAction.1 g s = 1 := by
@@ -85,11 +85,11 @@ lemma stdLattice.mem_cocycleRadical :
     (by simp_all; exact ((saturatingElem s⁻¹.1).2.map_evalAt w).1))).1 (this _
     (mul_mem (by simp) hs) (by simpa [h] using! ((saturatingElem s⁻¹.1).2.map_evalAt _).2.1))
   intro g; obtain ⟨⟨M, _, γ, e, c⟩, N, a, _, R, hb, rfl, -⟩ :=
-    exists_gauss_sum_finProjAction g s, congr((fun v ↦ √‖modelInner v v‖) ($(weilOp_triple
+    exists_gauss_sum_finProjAction g s, congr((fun v ↦ √‖modelInner v v‖) ($(oscillatorOp_triple
     finProjAction.2 g s) isVacuum_finVac.vacElem)).symm, g.exists_supportedOn_mul_trivialOn {w}
   have := @finMultiplier_ne_zero E ι
   simp [← (commute_supportedOn_trivialOn hs hb).right_comm, *, mul_mem, field,
-    finProjAction_cocycle_eq_one_of_mem, -weilOp,
+    finProjAction_cocycle_eq_one_of_mem, -oscillatorOp,
     isVacuum_finVac.2, show finMultiplier (_ * R) =
     finMultiplier _ * finMultiplier _ from glMultiplier_mul (atPlace_eq_one_or _ hb)] at e N
   let t := Subtype.mk _ (idem_mem_Ô (star {w})ᶜ)
@@ -100,14 +100,14 @@ lemma stdLattice.mem_cocycleRadical :
   simp [by simpa [sub_smul, k, (by ext1; simp [t, idem_apply]; grind : (1 - star t.1) *
     (1 - t) = 0)] using c (1 - t), finMultiplier_eq_of_supportedOn (S := {w}), mul_mem, *, chiFin,
     chiAdelic, field, by simpa [← eq_div_iff, finMultiplier_ne_zero] using e]; bound
-  obtain ⟨⟨r, e', _⟩, i, _, _⟩ := StablyUnram.exists_sq_eq_q_of_inert hw, ‹WeilData E›.exists_i_c₀
-  have d t (m : t ∈ supportedOn ι {w}) := by simpa [WeilData.υ_inert, hw, ← e',
+  obtain ⟨⟨r, e', _⟩, i, _, _⟩ := StablyUnram.exists_sq_eq_q_of_inert hw, ‹OscillatorData E›.exists_i_c₀
+  have d t (m : t ∈ supportedOn ι {w}) := by simpa [OscillatorData.υ_inert, hw, ← e',
     ← finMultiplier.eq_1] using (glMultiplier_eq_pow_of_local
     (mem_supportedOn.1 m · · (by grind [star_star])) ((saturatingElem _).2.map_evalAt _))
   apply eq_one_of_orbits (algebraMap _ (Ô E) i • ·) (psi₀ E ∘ γ) (-r) (by grind [Int.ModEq])
     (by simpa using c 0) (fun q ↦ ⟨isOfFinOrder_ψf _, ?_⟩) N (by
     simpa [*, IsSelfAdjoint, AddChar.map_neg_eq_inv, inv_eq_conj] using
-      Weil.normNegOne (E := E).isUnit
+      Oscillator.normNegOne (E := E).isUnit
       |>.smul_bijective.sum_comp (psi₀ E ∘ γ)) (by simpa [*, mul_mem, mul_assoc, ← pow_add] using e)
   simpa [*, ← map_mul, ← coe_star_ringOfIntegers, smul_smul, sub_smul] using (isUnit_Ô.2 fun u ↦ by
     by_cases u = w <;> norm_num [t, star_injective.eq_iff' hw, *]
@@ -120,13 +120,13 @@ multiplier Δ_f, packaged with the fact that its cocycle is identically 1. -/
 def finAction : (stdLattice.finHeis E ι).MultiplierAction (latticeMeasure ..) stdLattice.finVac
   (Gf E ι) := {stdLattice.finProjAction.2 with cocycle g _ := stdLattice.mem_cocycleRadical g}
 
-open Matrix Measure U Heisenberg G WeilData ComplexConjugate IsVacuum
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type*}
+open Matrix Measure U Heisenberg G OscillatorData ComplexConjugate IsVacuum
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n : Type*}
   [Fintype n] {s : n → _} (g : G E s)
 
 /-- The multiplier Δ(g) = Δ_f(g_f) ∏_τ conj(det d_τ) for g in G, d_τ the block of g_τ on the
 negative coordinates. -/
-def weilMultiplier := (∏ w, realMultiplier (g.1 w)) * finMultiplier g.2
+def oscillatorMultiplier := (∏ w, realMultiplier (g.1 w)) * finMultiplier g.2
 
 set_option synthInstance.maxSize 999
 
@@ -157,26 +157,26 @@ with multiplier Δ and trivial cocycle: Δ(g)Δ(h)·conj Δ(gh) times the vacuum
 Known result: Adelic Weil representation of a unitary group and the invariant theta functional. -/
 @[simps Δ] def adelicAction : (adelicHeis E s).MultiplierAction vacuumMeasure vacuumFn (G E s) := by
   use ?_, fun g ↦ .of_semiconj ⟨by fun_prop, rfl⟩ (.prod ((realAction _).2 _) (finAction.2 _))
-    (mat_mulVec_adelicSum g · |>.symm) (by fun_prop), weilMultiplier,
+    (mat_mulVec_adelicSum g · |>.symm) (by fun_prop), oscillatorMultiplier,
     .mul (by fun_prop [realMultiplier]) finAction.4.snd', ?_, ?_, fun g h ↦ (by
-    simpa only [weilMultiplier, ← realMultiplier_blockU, ← map_mul, ← map_inv, smul_eq_mat_mulVec,
+    simpa only [oscillatorMultiplier, ← realMultiplier_blockU, ← map_mul, ← map_inv, smul_eq_mat_mulVec,
       ← map_add, OrthogonalSum.beta_equiv, realAction, (adelicSum E s).integral_eq_integral_prod,
       mat_mulVec_adelicSum, OrthogonalSum.vac_equiv, ← integral_prod_mul, mul_mul_mul_comm _ _
       (_ * _), mul_mul_mul_comm _ (realVac _), mul_mul_mul_comm _ (realMultiplier _)] using!
       Submonoid.mul_mem ⊥ ((realAction _).7 (blockU g.1) (blockU h.1)) (finAction.7 g.2 _)) <;>
-    simp [adelicHeis, mat, ↓form_mulVec_mulVec, weilMultiplier, realMultiplier,
+    simp [adelicHeis, mat, ↓form_mulVec_mulVec, oscillatorMultiplier, realMultiplier,
     finMultiplier_eq_one_of_mem, finMultiplier_inv, ← principalMinor_coe_inv]
 
 namespace Space
 
-variable {E : Type*} [Field E] [CMType E] [WeilData E] {n : Type _} [Fintype n] {s : n → ℤˣ}
+variable {E : Type*} [Field E] [CMType E] [OscillatorData E] {n : Type _} [Fintype n] {s : n → ℤˣ}
   (V : Space E n s) (ℓ ℓ' θ : Model (adelicHeis E s) →L[ℂ] ℂ)
 
 /-- The rational points of V: the additive subgroup of 𝔸^n of vectors x⁻¹y, y in E^n, with x the
 adelic frame of V. -/
 def ratVectors := V.vecAtPoint.toAddMonoidHom.range
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma mem_ratVectors_iff {y} : y ∈ V.ratVectors ↔ V.x *ᵥ y ∈ _root_.ratVectors E n :=
   exists_congr fun _ ↦ inv_smul_eq_iff (g := V.x)
 

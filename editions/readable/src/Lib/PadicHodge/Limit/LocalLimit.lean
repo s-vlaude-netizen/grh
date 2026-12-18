@@ -14,7 +14,7 @@ polynomials. -/
 
 attribute [-simp] map_eq_zero isUnit_map_iff
 open Matrix Polynomial MonoidAlgebra Finset Module Metric IsUltrametricDist Submodule Set
-  hodgeTateMaps TensorProduct Function LinearMap Amax Classical Filter
+  cyclotomicWeightMaps TensorProduct Function LinearMap Amax Classical Filter
 
 /-- Let tr r (r continuous, with `IsTraceNondeg`) be a uniform limit of combinations of traces of
 continuous representations unramified or crystalline at A, finitely many in all or all with jumps J.
@@ -70,9 +70,10 @@ lemma local_clauses_of_trace_limit {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E m I : 
     have ew {σ} g x : viaGroupRing α σ g x =
       (χ g ^ (-d : ℤ)).1 • decompRep σ.rep A g x := by simp [α]
     have K η o c : IsCrystalline .. ∧ IsCrystallineUpTo (2 * d) (viaGroupRing α (X η o)) := ⟨c,
-      c.tate_twist _ ew, fun γ u h ↦ by have := hd ⟨u -
+      c.cyclotomic_twist _ ew, fun γ u h ↦ by
+                                        have := hd ⟨u -
       d, by simp [← jump_twist_cyclotomicGp _ ew]; tauto, rfl⟩; omega⟩
-    choose C H using fun θ o ↦ K θ o (o.rec (.tate_twist (isCrystalline_of_trace_limit α hr hn (X :=
+    choose C H using fun θ o ↦ K θ o (o.rec (.cyclotomic_twist (isCrystalline_of_trace_limit α hr hn (X :=
       ρ) (K · · (hU ..).2 |>.2) hc (B T · · |>.exists.imp fun _ b y z ↦
       le_of_lt (by simpa [z] using! b y))) d (by simp [α, smul_smul, ← mul_pow])) (hU θ · |>.2)))
   use C t₀ none

@@ -15,7 +15,7 @@ rapid vector Φ has value τ(x)ω₀(u(x))ξ at every x in the mixed model. -/
 lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι → _} {ε' : ι' → _}
     {p : Type} [Fintype p] (h : MixedModel ε' ε p) {τ : _ → ℂ} (hτ : ContDiff ℝ ∞ τ)
     (hc : HasCompactSupport τ) {u : _ → _} (hu : ContDiff ℝ ∞ fun x ↦ (u x).1.1) {ξ}
-    (hξ : IsRapidDatum ξ) : ∃ Φ, IsRapidDatum Φ ∧ ∀ x, h.slice x Φ = τ x • realWeil (u x) ξ := by
+    (hξ : IsRapidDatum ξ) : ∃ Φ, IsRapidDatum Φ ∧ ∀ x, h.slice x Φ = τ x • realOscillator (u x) ξ := by
   set S := (u · |>.1.1)
   let k := ((-π * Complex.I) • h.K.toLpLin 2 ⊤).toContinuousLinearMap
   let d (x : EuclideanSpace ..) :=
@@ -39,7 +39,7 @@ lemma MixedModel.exists_section {ι ι'} [Fintype ι] [Fintype ι'] {ε : ι →
     have iF := hy.mono mF.of_uncurry_left.aestronglyMeasurable (by simp)
     .trans ?_ ((integral_comp_comm _ (iF.mono (by measurability) (by simp))).trans (congrArg
       (h.slice x <| · (.toLp 2 x)) (fourierInv_fourier_eq (by fun_prop) (iG y) iF))))]
-  simp [G, d, A, ← integral_smul, weilRep, Heisenberg.Rep.integrated_apply,
+  simp [G, d, A, ← integral_smul, oscillatorRep, Heisenberg.Rep.integrated_apply,
     (by simpa using h.slice_realHeisOp · 0 · 0),
     h.slice_vac, smul_smul, ← mulVec_mulVec, mul_assoc, Complex.exp_neg, mul_left_comm]
   rfl

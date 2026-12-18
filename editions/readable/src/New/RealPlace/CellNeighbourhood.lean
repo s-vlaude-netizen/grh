@@ -103,7 +103,7 @@ lemma openCellChart_jacobian {𝔰 : Shape} : ∃ e : _ ≃ₗ[ℝ] _, MeasurePr
     ($(((mulLeftLinearMap .. ∘ₗ mulRightLinearMap ..).toContinuousLinearMap.hasFDerivAt.comp _ hγ
     ).unique ((hasFDerivAt_id _).congr_of_eventuallyEq
     (.of_forall (@frameCols_pairingMatrix_sectionMatrix _)))) _ * _)))
-  all_goals simp [entrywise, @skewCoords.eq_1 𝔰.BesselIndex, inclMatrix, -re_sum, -im_sum, R,
+  all_goals simp [entrywise, @skewCoords.eq_1 𝔰.BasisIndex, inclMatrix, -re_sum, -im_sum, R,
     skewOfReal,
     sum_univ_castSucc, -Matrix.mul_sub, -Matrix.add_mul]; clear * -; simp [besselTangent,
     inclMatrix, mul_apply, -map_add] <;> first | (intros; simp [skewOfReal]; grind) |
@@ -116,7 +116,7 @@ lemma openCellChart_injOn {𝔰 : Shape} : (𝔰.openCell ×ˢ Set.univ).InjOn o
       Prod.ext_iff] using congr(skewCoords (𝔰.isotropicColsᴴ * $e))
   rintro ⟨Z, _, q, _, r⟩ ⟨hZ⟩ ⟨_, _, p, _, s⟩ ⟨⟩ e
   cases by simpa [openCellChart, realFramePairingMatrix_mul_invariant, realFramePairingMatrix_pairingMatrixSection,
-    Subgroup.mul_mem_sup, unipotentOf_mem_besselU0, *] using congr(realFramePairingMatrix $e)
+    Subgroup.mul_mem_sup, unipotentOf_mem_frameFixingUnipotent, *] using congr(realFramePairingMatrix $e)
   have c {x g} (e : openCellChart (Z, x) = g) := by
     simpa [coe_pairingMatrixSection, hZ.1, hZ, diagLast_sqrt_mul_inv] using congr($(eq_mul_of_mul_inv_eq
       e).1.1 * (𝔰.frameCols * Z⁻¹ * @diagLast 𝔰 (√(cornerDefect Z))⁻¹))

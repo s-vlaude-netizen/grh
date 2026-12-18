@@ -14,14 +14,14 @@ seal H.map
 attribute [local simp] Field.toIsField mem_offPoints_iff isOpenSub_offPoints ComesFromPoints
 
 variable {k} [Field k] {X X' d e R R'} {U : Subfunctor X} {g m} {ξ :
-  HodgeH (relFreeAb U) d} (a : EtaleChart e X) {z : X (.of k k)}
+  ExteriorCohomology (relFreeAb U) d} (a : EtaleChart e X) {z : X (.of k k)}
 
 /-- For a chart with ring R and e coordinates, and f ∈ R^d, the universal point gives an
 equivalence for Hodge coefficients from (h_{(R,R^e)}, locus where some f_i is a unit) to
 (Spec R, locus where f generates the unit ideal). -/
-lemma EtaleChart.isCohomEquiv_univPoint : ∃ μ : a.R ⟶ HodgeTest.sqZeroExt ⟨_, Fin e⟩,
+lemma EtaleChart.isCohomEquiv_univPoint : ∃ μ : a.R ⟶ FreeModulePair.sqZeroExt ⟨_, Fin e⟩,
   LeftInverse fst μ ∧ ∀ {d f S}, S = (@unimodular k _ d).preimage (pointMap ⟨f⟩) →
-  ∃ h, IsCohomEquiv hodgeCoeff (map (U' := someUnitLocus (c := ⟨_, _⟩) f) (𝟙 _) h ≫ map (U :=
+  ∃ h, IsCohomEquiv exteriorCoeff (map (U' := someUnitLocus (c := ⟨_, _⟩) f) (𝟙 _) h ≫ map (U :=
   S.whisker _) (pointMap ⟨μ⟩) le_rfl) := a.exists_univPoint.imp fun _ ⟨s, j⟩ ↦
   (forall_and.1 j).elim fun j _ ↦ ⟨s, @fun _ f _ e ↦ funext (s ∘' f) ▸ e ▸ ⟨fun _ _ ⟨i, h⟩ ↦
   projSpace.span_eq_top_of_isUnit i (isUnit_iff_isUnit_fst.2 h), Iff.mpr (IsCohomEquiv.comp_iff
@@ -44,20 +44,20 @@ lemma EtaleChart.symbolClass_eq_of_cutsOutLocus {f g : Fin d → a.R} {P x} (D :
 /-- Excision for Hodge cohomology: let u: X' → X be injective on points with open image, and let
 every field-valued point outside the image lie in an open subfunctor contained in U. Then u
 induces bijections Hdg^n(X, U) → Hdg^n(X', u⁻¹U) for all n. -/
-lemma hodge_excision {u : X' ⟶ X} [Mono u] (ho : IsOpenSub (.range u)) (H : ∀ K, IsField K.1 →
+lemma exteriorCohomology_excision {u : X' ⟶ X} [Mono u] (ho : IsOpenSub (.range u)) (H : ∀ K, IsField K.1 →
   ∀ x ∉ Subfunctor.range u K, ∃ O, IsOpenSub O ∧ x ∈ O K ∧ O ≤ U) {U'} (e : U' = U.preimage u) :
-  IsCohomEquiv hodgeCoeff (HodgeTest.sqZeroExt.whiskerLeft (map _ e.le)) := excision (U := U.whisker
-  _) ((restrictAlong _).map u) (hasZariskiDescent_hodgeCoeff (isLocallyEverything_of_open_cover
+  IsCohomEquiv exteriorCoeff (FreeModulePair.sqZeroExt.whiskerLeft (map _ e.le)) := excision (U := U.whisker
+  _) ((restrictAlong _).map u) (hasZariskiDescent_exteriorCoeff (isLocallyEverything_of_open_cover
   (byCases (by tauto) <| .imp (by tauto) ∘ H · · ·))) congr(.whisker $e _)
 
-@[local simp ←] lemma HodgeH.map_comp {N N' M} (α : M ⟶ N') β (x : @HodgeH k _ N d) :
+@[local simp ←] lemma ExteriorCohomology.map_comp {N N' M} (α : M ⟶ N') β (x : @ExteriorCohomology k _ N d) :
     x.map (α ≫ β) = (x.map β).map α := .symm (H.map_comp ..).symm
 
-@[simp] lemma HodgeH.map_zero {N} : ξ.map (N' := N) 0 = 0 := ((H.mapHom ..).flip ξ).map_zero
+@[simp] lemma ExteriorCohomology.map_zero {N} : ξ.map (N' := N) 0 = 0 := ((H.mapHom ..).flip ξ).map_zero
 
 /-- g ∈ R^d cuts out P at y ∈ X(R), y maps the complement V of that locus into U, and y^*ξ =
 m·[dg/g] in Hdg^d(Spec R, V). -/
-def IsLocalSymbol ξ y P g (m : k) := ∃ᵉ (D : CutsOutLocus X P y g) (h), HodgeH.map (map (pointMap
+def IsLocalSymbol ξ y P g (m : k) := ∃ᵉ (D : CutsOutLocus X P y g) (h), ExteriorCohomology.map (map (pointMap
   (A := R) y) (U := U) h) ξ = m • .map (map _ D.preimage_fieldLocus_not.le) (@symbolClass k _ d)
 
 lemma IsLocalSymbol.map {y P} (h : IsLocalSymbol ξ y P g m) φ :
@@ -67,13 +67,13 @@ lemma IsLocalSymbol.map {y P} (h : IsLocalSymbol ξ y P g m) φ :
 
 /-- Every z ∈ s lies in some chart on which d functions g generate the ideal of z and ξ ∈
 Hdg^d(X, U) restricts to n(z)·[dg/g]. -/
-def IsPointSum (s : Set _) (n : _ → k) (ξ : HodgeH (relFreeAb U) d) := ∀ z ∈ s, ∃ᵉ (a :
+def IsPointSum (s : Set _) (n : _ → k) (ξ : ExteriorCohomology (relFreeAb U) d) := ∀ z ∈ s, ∃ᵉ (a :
   EtaleChart d X) (g), z ∈ a.locus _ ∧ IsLocalSymbol ξ a.point (ComesFromPoints {z}) g (n z)
 
 /-- The class of a k-point z: the image in Hdg^d(X) of a chosen class in Hdg^d(X, X∖z) with
 local multiplicity 1 at z (`IsPointSum`), arbitrary if none exists. -/
 noncomputable def pointClass d (z : X _) :=
-  HodgeH.map (q := d) (π (offPoints {z})) (epsilon (IsPointSum {z} 1))
+  ExteriorCohomology.map (q := d) (π (offPoints {z})) (epsilon (IsPointSum {z} 1))
 variable [IsSepFunctor X]
 lemma exists_isOpenSub_le_offPoints (h : z ∈ U _) ⦃K⦄ (hK : IsField K.1) ⦃x⦄ (n :
   x ∉ U K) :
@@ -82,8 +82,8 @@ lemma exists_isOpenSub_le_offPoints (h : z ∈ U _) ⦃K⦄ (hK : IsField K.1) �
 cutting out z on a. Some ξ ∈ Hdg^e(X, X∖z) restricts to [dg/g] on a and satisfies `IsPointSum` for
 {z} with multiplicity 1. -/
 lemma EtaleChart.exists_isLocalSymbol {g} (h : CutsOutLocus X (ComesFromPoints {z})
-  a.point g) (w : z ∈ a.locus _) : ∃ ξ : HodgeH (relFreeAb (offPoints {z})) e, IsLocalSymbol ξ
-  a.point (ComesFromPoints {z}) g 1 ∧ IsPointSum {z} 1 ξ := ((hodge_excision a.isOpenSub
+  a.point g) (w : z ∈ a.locus _) : ∃ ξ : ExteriorCohomology (relFreeAb (offPoints {z})) e, IsLocalSymbol ξ
+  a.point (ComesFromPoints {z}) g 1 ∧ IsPointSum {z} 1 ξ := ((exteriorCohomology_excision a.isOpenSub
   (exists_isOpenSub_le_offPoints w) rfl e).2 _).imp fun _ l ↦ (⟨·, by rintro _ ⟨⟩; tauto⟩) ⟨h, _, l⟩
 lemma IsPointSum.map_eq_smul_pointClass {n ξ} (h : IsPointSum {z} n ξ) :
   .map (π (offPoints {z})) ξ = n z • pointClass d z := by
@@ -92,7 +92,8 @@ lemma IsPointSum.map_eq_smul_pointClass {n ξ} (h : IsPointSum {z} n ξ) :
   have ⟨c, E⟩ := a.exists_locus_eq_inf b; have ⟨⟨_, e₁⟩, _, e₂⟩ := E ▸ c.point_mem_locus
   obtain ⟨⟨D, _, h⟩, F, _, u⟩ := e₁ ▸ h.map _, e₂ ▸ h'.map _
   rw [c.symbolClass_eq_of_cutsOutLocus D F, ← u.trans (one_smul ..), ← map_smul] at h
-  simp [(hodge_excision c.isOpenSub (exists_isOpenSub_le_offPoints (by aesop)) rfl _).1 h,
+  simp [(exteriorCohomology_excision c.isOpenSub (exists_isOpenSub_le_offPoints (by
+                                                                       aesop)) rfl _).1 h,
     pointClass]
 /-- Let X be separated, s a finite set of k-points, U = X∖s. If ξ ∈ Hdg^d(X, U) has local
 multiplicity n(z) ∈ k at each z ∈ s (`IsPointSum`), its image in Hdg^d(X) is Σ_{z∈s} n(z)·cl(z). -/
@@ -101,12 +102,15 @@ lemma IsPointSum.map_eq_sum_pointClass {s : Finset _} {n} (h :
   induction' s using Finset.induction with z s hz ih generalizing U
   simp [(freeAb.hom_ext fun _ _ ↦ mk_eq_zero (e ▸ nofun) : π U = 0)]
   cases show U = offPoints {z} ⊓ offPoints s by aesop (add simp [offPoints, fieldLocus])
-  obtain ⟨x, y : HodgeH .., E : y.map (relFreeAb.map _ (by simp)) = _⟩ :=
-    ((hodge_excision (u := (offPoints s).ι) (by simp) (exists_isOpenSub_le_offPoints (z :=
+  obtain ⟨x, y : ExteriorCohomology .., E : y.map (relFreeAb.map _ (by
+                                                           simp)) = _⟩ :=
+    ((exteriorCohomology_excision (u := (offPoints s).ι) (by
+                                                simp) (exists_isOpenSub_le_offPoints (z :=
     z) (by simpa)) (by ext _ ⟨⟩; apply_rules [and_iff_left]) d).2 (ξ.map (map _
     le_rfl))).imp fun x E ↦ ((LongExactSeq.contravariant
     ((shortExact_triple ..).2.map_of_exact (restrictAlong _)) _).exact_f_g d (ξ - .map (map
-    (𝟙 _) (by simp)) x)).1 ((HodgeH.map _).sub_mem_ker_iff.2 (by simpa using! E.symm))
+    (𝟙 _) (by simp)) x)).1 ((ExteriorCohomology.map _).sub_mem_ker_iff.2 (by
+                                                                 simpa using! E.symm))
   have O {t A B l l' x y} t' (e : ξ = .map (map (𝟙 X) (U := A) l) x + .map (map (𝟙 X) (U := B)
       l') y) : B = offPoints t' → t = ↑(insert z s) \ t' → IsPointSum t n x := by
     rintro rfl rfl w o; peel 4 h w o.1

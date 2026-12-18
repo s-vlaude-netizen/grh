@@ -21,7 +21,7 @@ lemma exists_unitary_mulVec_eq ω {v : κ → ℂ} (h : star ω ⬝ᵥ ω = star
   isUnit_one (.of_ne_zero o) (.of_ne_zero (by aesop)) (by aesop)).imp fun _ ↦ replicateCol_inj.1
 
 attribute [local simp] wave skewAdjoint.mem_iff LeftInverse Matrix.mul_apply inclMatrix framePairingMatrix
-  dotProduct conj_mul' mem_floorGroup val_toBesselH_apply_coe mul_pow orbitPoint le_of_lt funext_iff
+  dotProduct conj_mul' mem_floorGroup val_toFrameStabilizer_apply_coe mul_pow orbitPoint le_of_lt funext_iff
   neg_add_eq_sub
 
 /-- The place ℂ. -/
@@ -119,7 +119,7 @@ lemma cartan_decomposition {σ} (h : σ ∈ GT 𝔰.ϱ) (e : realFramePairingMat
   have d := congr(diag $(σ.2) 𝔰.z)
   simp [floorGroup_apply h, neg_eq_iff_eq_neg, add_neg_eq_iff_eq_add] at d e
   refine (exists_unitary_mulVec_eq (√(‖c‖ ^ 2 - 1) • Pi.single 𝔰.k₀ 1) ?_).imp fun u f ↦
-    (exists_toBesselH_eq (unitriGroup_inf_floorGroup_last.le
+    (exists_toFrameStabilizer_eq (unitriGroup_inf_floorGroup_last.le
     (inv_mul_mem_of_orbitPoint_eq (mul_mem (embedH_mem_floorGroup u) cellChart_mem) h
     (by simpa [e, -splitPairingMatrix, -middlePairingMatrix, hc, floorGroup_apply h]
     using f)))).imp fun _ ↦ eq_mul_of_inv_mul_eq

@@ -32,4 +32,4 @@ lemma smul_mem_kisinAinf : x ∈ kisinAinf → FrobGroup.inr g • x ∈ L.kisin
   .imp (fun ⟨_, ⟨n, rfl⟩, s⟩ ↦ mem_saturateBy_of_smul (by simp [associated_smul_tau.pow_pow.dvd])
   ⟨n, rfl⟩ (le_saturateBy (frobGroup_smul_smul .. ▸ smul_mem_ainfLattice _ s))) fun h n _ e ↦ by
   simpa [smul_smul, ((FrobGroup.phi_mul_comm _).pow_left _).eq] using
-    smul_mem_hodgeFil (toGp g) (h n _ (conjForm_mem_forms hg e))
+    smul_mem_tAdicFil (toGp g) (h n _ (conjForm_mem_forms hg e))

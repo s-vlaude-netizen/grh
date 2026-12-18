@@ -54,7 +54,7 @@ def glOp := raiseOp ε a * lowerOp ε b
 
 /-- For signs ε, the complex-linear map from ι×ι matrices to operators on polynomials, u ↦
 Σ_{a,b} u_{ab} A_a B_b. -/
-def weilDeriv := ∑ a, ∑ b, (entryLinearMap ℂ ℂ a b).smulRight (glOp ε a b)
+def oscillatorDeriv := ∑ a, ∑ b, (entryLinearMap ℂ ℂ a b).smulRight (glOp ε a b)
 
 /-- With ζ = `holCoord` ε, for x in ℂ^ι the operator Σᵢ (conj(ζᵢ(x))·Xᵢ − ζᵢ(x)·∂/∂Xᵢ) on complex
 polynomials. -/

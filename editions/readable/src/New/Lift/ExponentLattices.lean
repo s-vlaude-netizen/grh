@@ -86,7 +86,7 @@ namespace Lift.RootTowerChart.JumpLattice
 μ(φ^{−a}x) ∈ t^{c(a,u)}B_dR^+ for all a
 and all forms μ of type u ∈ U at σ^{−a}i, the letter a steps before i (`Letter.stepBack`). -/
 def withExponents : Submodule Ainf L.Ambient := L.kisinLocAinf ⊓ L.letterPart i ⊓ ⟨⟨⟨{x | ∀ a,
-  ∀ u ∈ L.U (i.stepBack a), ∀ μ ∈ L.formsOfType (i.stepBack a) u, valueAt a μ x ∈ hodgeFil
+  ∀ u ∈ L.U (i.stepBack a), ∀ μ ∈ L.formsOfType (i.stepBack a) u, valueAt a μ x ∈ tAdicFil
   (c a u)}, by aesop⟩, by simp⟩, by simp_all [valueAt, frobGroup_smul_smul, smul_of_tower_mem]⟩
 
 /-- The S-module of x in `Lift.RootTowerChart.JumpLattice.kisinLoc` at the letter i with the standard
@@ -119,19 +119,19 @@ lemma gal_smul_mem_kisinLocAinf (hx : x ∈ kisinLocAinf) :
     mem_saturateBy_of_smul (associated_smul_of_dvd _ (by simp [frobE_dvd_iff,
     (@frobE_dvd_iff p _ k.chart).1])).dvd (by bound) ∘ (frobGroup_smul_smul ..).subst
 
-lemma mem_withExponents_of_mem_hodgeFil (h : x ∈ withExponents i c) (H : ∀ a,
+lemma mem_withExponents_of_mem_tAdicFil (h : x ∈ withExponents i c) (H : ∀ a,
   ∀ u ∈ L.U (i.stepBack a), c a u < c' a u → ∀ μ ∈ L.formsOfType (i.stepBack a) u,
-  valueAt a μ x ∈ hodgeFil (c' a u)) : x ∈ withExponents i c' := h.imp_right fun h a u v ↦
-  (lt_or_ge ..).elim (H a u v) (hodgeFil_anti · <| h a u v · ·)
+  valueAt a μ x ∈ tAdicFil (c' a u)) : x ∈ withExponents i c' := h.imp_right fun h a u v ↦
+  (lt_or_ge ..).elim (H a u v) (tAdicFil_anti · <| h a u v · ·)
 
 lemma mem_withExponents_of_le (h : x ∈ withExponents i c) (H : ∀ a, ∀ u ∈ L.U (i.stepBack a), c' a
-  u ≤ c a u := by grind) : x ∈ withExponents i c' := mem_withExponents_of_mem_hodgeFil h (by grind)
+  u ≤ c a u := by grind) : x ∈ withExponents i c' := mem_withExponents_of_mem_tAdicFil h (by grind)
 
-lemma valueAt_mem_hodgeFil_of_mem_ainfLattice (e : μ ∈ formsOfType (i.stepBack a) u) (hx :
+lemma valueAt_mem_tAdicFil_of_mem_ainfLattice (e : μ ∈ formsOfType (i.stepBack a) u) (hx :
   x ∈ ainfLattice) (hi : x ∈ letterPart i) :
-  valueAt a μ x ∈ hodgeFil (-u) := congr(μ $(mem_letterPart_iff_letterProj.1
+  valueAt a μ x ∈ tAdicFil (-u) := congr(μ $(mem_letterPart_iff_letterProj.1
   (phi_pow_smul_mem_letterPart_iff.1 (by simpa)))).subst (mem_span.1 (smul_mem_ainfLattice _ hx)
-  (((hodgeFil ..).restrictScalars _).comap (μ ∘ₗ L.letterProj _)) (fun _ ⟨k, h⟩ ↦ h ▸ e.2 k))
+  (((tAdicFil ..).restrictScalars _).comap (μ ∘ₗ L.letterProj _)) (fun _ ⟨k, h⟩ ↦ h ▸ e.2 k))
 
 /-- Let F: L → L' be an equivariant map of lattice data, the jump set of L' lying in that of L
 at every letter. Then F sends elements with exponents c at the letter i to elements with
@@ -147,7 +147,7 @@ x. -/
 lemma mem_withExponents_of_smul {r} (hr : ∀ a, ¬(k.frobE a).1 ∣ r) (hx : x ∈ kisinLocAinf) (H :
   r • x ∈ withExponents i c) :
   x ∈ withExponents i c := by simp_all [withExponents, mem_letterPart_iff_letterProj,
-  (by aesop : r ≠ 0), zpow_one (phiInvToBdR _ r) ▸ mul_mem_hodgeFil_iff_of_not_frobE_dvd (hr _) 1]
+  (by aesop : r ≠ 0), zpow_one (phiInvToBdR _ r) ▸ mul_mem_tAdicFil_iff_of_not_frobE_dvd (hr _) 1]
 
 /-- If x has exponents c at the letter i (`Lift.RootTowerChart.JumpLattice.withExponents`), then (φ^b
 E)^m·x, m an integer, has any exponents c' with c'(a,u) ≤ c(a,u) + m for a = b and c'(a,u) ≤ c(a,u)
@@ -156,9 +156,9 @@ lemma frobEUnit_zpow_mem_withExponents b m (hx : x ∈ withExponents i c) (H : �
   ∀ u ∈ L.U (i.stepBack a), c' a u ≤ c a u + if b = a then m else 0 := by clear * -; grind) :
   k.frobEUnit b ^ m • x ∈ withExponents i c' := hx.imp (.imp (mem_stabilizer_set.1 (zpow_mem
   (mem_stabilizer_set.2 fun _ ↦ frobE_smul_mem_kisinLocAinf_iff) m) x).2 (by simp_all
-  [mem_letterPart_iff_letterProj])) fun _ a u v _ _ ↦ hodgeFil_anti (H a u v) (by split <;> simp_all
-  [valueAt_frobEUnit_zpow_smul, add_comm, mul_mem_hodgeFil, frobE_zpow_mem_hodgeFil,
-  mul_mem_hodgeFil_iff_of_not_frobE_dvd, not_frobE_dvd_frobE_of_ne, eq_comm])
+  [mem_letterPart_iff_letterProj])) fun _ a u v _ _ ↦ tAdicFil_anti (H a u v) (by split <;> simp_all
+  [valueAt_frobEUnit_zpow_smul, add_comm, mul_mem_tAdicFil, frobE_zpow_mem_tAdicFil,
+  mul_mem_tAdicFil_iff_of_not_frobE_dvd, not_frobE_dvd_frobE_of_ne, eq_comm])
 
 lemma kisinLocAinf_le_fracSpan : L.kisinLocAinf ≤ L.fracSpan := fun _ ↦
   (saturateBy_induction · kisinAinf_le_fracSpan fun _ _ ↦ mem_saturateBy_of_smul dvd_rfl (by simp))
@@ -169,7 +169,7 @@ lemma valueAt_smul_sub (hx : x ∈ kisinLocAinf) (e : μ ∈ L.forms) : valueAt 
 
 lemma smul_sub_mem_withExponents (hx : x ∈ withExponents i c) (g : k.galMonoid) : g • x - x ∈
   withExponents i c := show _ ∧ _ by simp_all [withExponents, formsOfType, gal_smul_mem_letterPart,
-  ↓valueAt_smul_sub, sub_mem_iff_left, galMonoid_smul_mem_hodgeFil, gal_smul_mem_kisinLocAinf]
+  ↓valueAt_smul_sub, sub_mem_iff_left, galMonoid_smul_mem_tAdicFil, gal_smul_mem_kisinLocAinf]
 
 /-- For x in 𝒩 and g in Γ', gx − x is divisible by zτ in A_inf·𝒩, i.e. (gx − x)/(zτ) lies in
 A_inf·𝒩: the factor zτ can be split off. -/
@@ -240,16 +240,16 @@ lemma Hom.map_coordRetract (y : L.kisinLocAinf) (y' : L'.kisinLocAinf) (e : F.wi
 /-- If x has exponents c at i and μ is a form of type u at the letter a steps before i, then
 μ(φ^{−a}x) lies in every B_dR^+-submodule W containing t^{c_a(v)}B_dR^+ for all allowed
 jumps v ≤ u; u itself need not be allowed. -/
-lemma valueAt_mem_of_hodgeFil_le W (hx : x ∈ withExponents i c) (hμ : μ ∈ formsOfType (i.stepBack a)
-  u) (H : ∀ v ∈ L.U (i.stepBack a), v ≤ u → hodgeFil (c a v) ≤ W := by grind [hodgeFil_anti.imp]) :
+lemma valueAt_mem_of_tAdicFil_le W (hx : x ∈ withExponents i c) (hμ : μ ∈ formsOfType (i.stepBack a)
+  u) (H : ∀ v ∈ L.U (i.stepBack a), v ≤ u → tAdicFil (c a v) ≤ W := by grind [tAdicFil_anti.imp]) :
   valueAt a μ x ∈ W := by_contra fun e ↦ have ⟨_, _, f⟩ := kisinLocAinf_le_fracSpan hx.1.1
-  have F m := hodgeFil_anti (le_neg.1 (inf_le_right (b := -m)))
-    (valueAt_mem_hodgeFil_of_mem_ainfLattice (Int.leInductionDown hμ (fun v l
+  have F m := tAdicFil_anti (le_neg.1 (inf_le_right (b := -m)))
+    (valueAt_mem_tAdicFil_of_mem_ainfLattice (Int.leInductionDown hμ (fun v l
     f ↦ formsOfType_subset_pred_of_notMem (fun w ↦ e (H v w l (hx.2 a v w μ f))) f) _ inf_le_left) f
     (smul_mem _ _ hx.1.2))
-  have ⟨y, _⟩ := mem_hodgeFil.1 (F 0)
+  have ⟨y, _⟩ := mem_tAdicFil.1 (F 0)
   by simp_all [show y = 0 from eq_zero_of_forall_pow_dvd fun _ ↦
-    algebraMap_mem_hodgeFil_iff_xi_pow_dvd.1 (by simp_all)]
+    algebraMap_mem_tAdicFil_iff_xi_pow_dvd.1 (by simp_all)]
 
 /-- If x lies in 𝒩, g in Γ', and gx − x has exponents c at the letter i, then (gx − x)/(zτ) also
 has exponents c at i. -/

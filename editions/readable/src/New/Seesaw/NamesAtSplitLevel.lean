@@ -17,7 +17,7 @@ section
 
 open Matrix Finset Function MulAction GeneralLinearGroup SemilocalField Valued WithZero MatMul Fint
   Ring
-variable {E n n' : Type} [Field E] [CMType E] [WeilData E] {P S :
+variable {E n n' : Type} [Field E] [CMType E] [OscillatorData E] {P S :
   Finset (FinPlace E)} {N : ℕ} [Fact N.Prime] [Fintype n] [Fintype n'] (y : P → ZMod N)
 
 /-- P is disjoint from its conjugate, each w in P has norm N and uniformiser N, and the places
@@ -33,11 +33,11 @@ non-negative representative, and 0 at the other places. -/
 def residueOverN {E : Type} [Field E] [NumberField E] {P : Finset (FinPlace E)} {N : ℕ}
     (y : P → ZMod N) := adeleOfLocal P fun w ↦ (y w).val / N
 
-omit [WeilData E] [Fact N.Prime] in
+omit [OscillatorData E] [Fact N.Prime] in
 @[simp] lemma residueOverN_apply w : residueOverN y w = if h : w ∈ P then ((y ⟨w, h⟩).val / N :
   LocField w) else 0 := rfl
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma idem_mul_residueOverN : idem P * residueOverN y = residueOverN y := by aesop
 
 namespace IsSplitLevel
@@ -60,7 +60,7 @@ def residueEquiv (w : P) :=
 component to its residue field, identified with Z/N. -/
 def reduction := RingHom.pi fun w ↦ (Λ.residueEquiv w).toRingHom.comp (residueAt w)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma reduction_eq_iff {x c} : Λ.reduction x = c ↔ ∀ w, v ((x.1 w - (c w).val) /
   N) ≤ 1 := by simpa [funext_iff, reduction, Λ.v_natCast, div_le_iff₀, ← exp_add,
   ← lt_mul_exp_iff_le, ↓ZMod.natCast_zmod_val, -ZMod.natCast_val] using (forall_congr' fun w ↦
@@ -153,7 +153,7 @@ attribute [local simp] Units.smul_def smul_smul lastColDatum lastRowDatum fourie
 
 section
 
-omit [WeilData E]
+omit [OscillatorData E]
 
 /-- For u₀ = diag(1, …, 1, N⁻¹): u₀⁻¹Su₀ is integral with last row ≡ e₁ mod N exactly when S is
 integral with last column ≡ e₁ mod N; that is, 𝐞(u₀⁻¹Su₀) = 𝐛(S) for the two indicator
@@ -187,21 +187,21 @@ lemma mirabolic_fix_fourierOp (T : π →ₗ[ℂ] π) {g} (G : g ∈ mirabolic) 
     simp [inv_smul_eq_iff, -Units.smul_def, surjInv_eq,
       ← smul_smul]; simp_all [exists_GL_last_col_and_row.choose_spec], by simp [r, mul_assoc]⟩))
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma liftFn_comp_eq_sum_smul {ι} [Fintype ι] (r : _ → ι) (g : ι → ℂ) :
     L (liftFn (g <| r ·)) φ = ∑ y, g y • L (liftFn fun T ↦ ite (r T = y) 1 0) φ := by
   simpa [@eq_comm ι] using! (L.flip φ ∘ₗ liftFn ∘ₗ .funLeft ..).pi_apply_eq_sum_univ g
 
 include H
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma LiftLaw.eq_zero_of_smul_invariant (h : φ ∈ ramified π) w {f} (a : ∀ c : P → ZMod N,
   (∀ t y, y w = 0 →
   (c * t = y ↔ t = y)) → ∀ T, f (c • T) = f T) : L (liftFn f) φ = 0 := have ⟨x, e, ψ, b⟩ := h w
   by simp [← b, ← smul_eq_mul_diagonal, ← H.integral_equivariant (scalar _ x) 1 f ψ, a _ fun t y
     h ↦ by convert (x.isUnit.map reduction).mul_right_inj; ext v; by_cases v = w <;> aesop]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma LiftLaw.inclGL_lastColDatum k y : π'.ρ (inclGL k) (L (lastColDatum y) φ) =
   L (lastColDatum (reductionGL k • y)) φ := .trans (by simp [← smul_eq_mulVec, vecMul_transpose,
   IsUnit.smul_left_cancel, -val_map_apply]) (H.integral_equivariant 1 k ..)
@@ -324,20 +324,20 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul {X m s L Φ} (H : IsJointlyInvarian
 
 end
 
-open Matrix GeneralLinearGroup Fintype WeilData Finset Gf stdLattice Space ContinuousLinearMap
+open Matrix GeneralLinearGroup Fintype OscillatorData Finset Gf stdLattice Space ContinuousLinearMap
   SemilocalField NeZero
 
-variable {E n n' : Type} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype n']
+variable {E n n' : Type} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype n']
   {P S : Finset (FinPlace E)} {N : ℕ} [Fact N.Prime] {m : Type} [Fintype m]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[simp] lemma scalarFin_atPlace ν (w : FinPlace E) : ((scalarFin n ν).atPlace w).1 =
   diagonal fun _ ↦ ν.1 w := diagonal_map rfl
 
-lemma pairWeilFinite_scalarFin (a b : AutChar E) ν ν' : pairWeilFinite (stdSpace ..) (stdSpace ..) a
+lemma pairOscillatorFinite_scalarFin (a b : AutChar E) ν ν' : pairOscillatorFinite (stdSpace ..) (stdSpace ..) a
   b (scalarFin n ν, scalarFin n' ν') = pairChar (s := 1) (s' := 1) a b ((1, scalarFin n ν), 1,
-  scalarFin n' ν') • pairWeilFinite _ _ 1 1 (1, scalarFin _ (ν' / ν)) := by
-  ext; simp [pairWeil, G.onHom_scalarFin, ← map_one (scalarFin n), -map_one, -map_div]
+  scalarFin n' ν') • pairOscillatorFinite _ _ 1 1 (1, scalarFin _ (ν' / ν)) := by
+  ext; simp [pairOscillator, G.onHom_scalarFin, ← map_one (scalarFin n), -map_one, -map_div]
 
 variable (n n' P N m) in
 /-- The operator τ_N = ∑_y ϱ_f(−y/N as last column) ⊗ ϱ_f(−ȳ/N as last row) on finite data of
@@ -366,11 +366,11 @@ a matrix at the split place w, for each w in P. -/
 def embedGL : GL n (LocProd P) →* Gf E n :=
   (atSplits star_notMem).comp (.pi (map <| Pi.evalRingHom _ ·))
 
-omit [WeilData E] [Fact N.Prime] in
+omit [OscillatorData E] [Fact N.Prime] in
 @[simp] lemma atPlaces_embedGL : atPlaces P (embedGL g) =
   g := by ext : 3; apply congr($(atPlace_atSplits star_notMem ..) _ _)
 
-omit [WeilData E] [Fact N.Prime] in
+omit [OscillatorData E] [Fact N.Prime] in
 lemma embedGL_mem_supportedOn : embedGL g ∈ supportedOn n P :=
   atSplits_mem_supportedOn star_notMem _
 
@@ -378,7 +378,7 @@ include h
 
 section
 
-omit [WeilData E] [Fact N.Prime]
+omit [OscillatorData E] [Fact N.Prime]
 
 lemma disjoint_star : Set.IsConjDisjoint (E := E) P := by grind [star_notMem]
 
@@ -391,11 +391,11 @@ lemma mem_integralAbove_of_inclGL_eq {g : Gf E n} {a} (e : inclGL a = atPlaces P
 
 end
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma reduction_eq_iff_idem_mul_mem {x c u} (e : x.1 = evalPlaces P (N * u)) : reduction x = c ↔
   idem P * (u - residueOverN c) ∈ Ô E := by simp_all [reduction_eq_iff, sub_div]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- Assume `IsSplitLevel` P N, w ∈ P, and ν an integral norm-one finite adele equal to 1 off w, w̄.
 Then the scalar matrix ν comes, by `IsSplitLevel.embedGL`, from an integral unit scalar x of ∏_{P}
 E_v with x ≡ 1 at all v ≠ w. -/
@@ -415,7 +415,7 @@ def name [h : IsSplitLevel P N] := (by apply LinearMap.mk₂ ℂ fun F v ↦
   ⟨_, name_mem_finitePart P (F ∘ (vecToMat · |>.map (evalPlaces P))) v.2⟩ <;> simp [Pi.add_comp,
   Pi.smul_comp] : _ →ₗ[ℂ] finitePart (hom (stdSpace E n) (stdSpace E n')) →ₗ[ℂ] finitePart _)
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma liftFn_eq_residueDatum : h.liftFn f ∘ (vecToMat · |>.map (evalPlaces _)) = residueDatum _
     fun T ↦ f (of fun i j w ↦ residueEquiv w (T w i j)) := funext fun x ↦ .symm (dite_congr
   (by simp; tauto) (by congr!; exact congrArg _ (dite_eq_left _)) (by simp))
@@ -427,11 +427,11 @@ instance isSchwartzBruhat_liftFn : IsSchwartzBruhat P (h.liftFn f ∘ (vecToMat 
 /-- Let g, k be supported on P ∪ P̄ and f a function of residue matrices mod N. For every finite
 datum v, ω_{a,b}(g,k) sends the operator named by f applied to v to that named by S ↦
 f(k⁻¹Sg) applied to v, times explicit characters `IsSplitLevel.detCharAt` of g⁻¹ and k. -/
-lemma pairWeilFinite_name k v : pairWeilFinite _ _ a b (embedGL g,
+lemma pairOscillatorFinite_name k v : pairOscillatorFinite _ _ a b (embedGL g,
   h.embedGL k) (name (liftFn f) v) = ((detCharAt (b.spaceChar (card n')) (card n')
   g)⁻¹ * detCharAt (a.spaceChar (card n)) (card n) k) • h.name (liftFn f <| k⁻¹.1 * · * g.1) v := by
   nth_rw 2 3 [← atPlaces_embedGL g, ← atPlaces_embedGL k]
-  ext1; simp [name, pairWeil_name_on, h.disjoint_star,
+  ext1; simp [name, pairOscillator_name_on, h.disjoint_star,
     embedGL_mem_supportedOn, -coe_units_inv, -atPlaces_embedGL]
   congr; simp [-atPlaces_embedGL, field]
 
@@ -444,7 +444,7 @@ lemma detCharAt_inclGL (c : ∀ w ∈ P, CharUnramifiedAt a.baseChange.finPart w
   ext; simp_all [localChar, g.map_det, norm_locField_eq_q_zpow, CharUnramifiedAt, AutChar.spaceChar,
     charUnramifiedAt_upsilon ..]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- Let P satisfy `IsSplitLevel`, ι : ℂ → ℂ_N be a ring map, k ≤ k′. At g = diag(1, …, 1, N) on S
 (of any ranks), the N-adic size of ι(∏_{w∈P} χ_w(det g)·|det g|_w^(−k/2)) does not increase
 from k to k′. -/
@@ -454,13 +454,13 @@ lemma norm_detCharAt_diagN_anti {ι : ℂ →+* ℂ_[N]} {χ k k'} (e : k ≤ k'
   rw [← one_le_sq_iff₀ (by simp), ← norm_pow, ← map_pow]; norm_cast
   split <;> simp [norm_locField_eq_q_zpow, h.2, h.3, norm_p_eq_inv, NeZero.one_le]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- For any finite set S of places, the element diag(1, …, 1, N) at all places of P is the
 product of its part at P ∖ S and its part at P ∩ S. -/
 lemma diagN_eq_sdiff_mul S : h.diagN n P =
   diagN n (P \ S) * diagN n S := by simp_all [diagN, ← map_mul, Pi.mul_def]
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- Let P satisfy `IsSplitLevel` for a prime N. For a finite adele z there is b in (ℤ/N)^P such
 that, for every y in (ℤ/N)^P, z − y/N is integral at P exactly when Nz is integral at P and
 y = b. -/

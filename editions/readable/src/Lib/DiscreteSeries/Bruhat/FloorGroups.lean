@@ -14,25 +14,25 @@ variable {A : Type} [CommRing A] [StarRing A] {𝔰 : Shape} {T : 𝔰.Form A} (
 
 /-- The floor of a basis index: a for e_{a+1} and e*_{a+1}, ϱ for z, and ϱ+1 for the basis
 vectors of X₀. -/
-def floorOf : 𝔰.BesselIndex → ℕ | inl a | eStar a => a | inr (inl (inl _)) => 𝔰.n | _ => 𝔰.ϱ
+def floorOf : 𝔰.BasisIndex → ℕ | inl a | eStar a => a | inr (inl (inl _)) => 𝔰.n | _ => 𝔰.ϱ
 
 /-- The involution of the basis indices that exchanges e_a and e*_a and fixes the indices of the
 middle block. -/
-def oppositeIndex : 𝔰.BesselIndex → 𝔰.BesselIndex | inl a => eStar a | eStar a => inl a | i => i
+def oppositeIndex : 𝔰.BasisIndex → 𝔰.BasisIndex | inl a => eStar a | eStar a => inl a | i => i
 
 attribute [simp] floorOf.eq_1 floorOf.eq_2 floorOf.eq_3 floorOf.eq_4 oppositeIndex.eq_1
   oppositeIndex.eq_2 oppositeIndex.eq_3
 
 /-- For b ≤ ϱ and an isometry g, the vector g⁻¹f_{b+1}, where f = (e₁, …, e_ϱ, z) is the frame. -/
-def orbitPoint b (g : T.G) := g⁻¹.1.1 *ᵥ Pi.single (𝔰.besselFrame b) 1
+def orbitPoint b (g : T.G) := g⁻¹.1.1 *ᵥ Pi.single (𝔰.frameIndices b) 1
 
-@[grind .] lemma floorOf_level_cases : ∀ i : 𝔰.BesselIndex, (floorOf i = level i ∨
+@[grind .] lemma floorOf_level_cases : ∀ i : 𝔰.BasisIndex, (floorOf i = level i ∨
   level i + floorOf i = 2 * 𝔰.ϱ) ∧ floorOf i < 𝔰.ϱ ∨
   level i = 𝔰.ϱ ∧ 𝔰.ϱ ≤ floorOf i ∧ floorOf i ≤ 𝔰.n := by simp [level]; lia
 
 attribute [-simp] Fintype.sum_sum_type
 
-lemma oppositeIndex_spec : ∀ i : 𝔰.BesselIndex, oppositeIndex (oppositeIndex i) = i ∧
+lemma oppositeIndex_spec : ∀ i : 𝔰.BasisIndex, oppositeIndex (oppositeIndex i) = i ∧
   floorOf (oppositeIndex i) = floorOf i ∧ level (oppositeIndex i) + level i = 2 * 𝔰.ϱ :=
   by simp [level]; lia
 
@@ -81,7 +81,7 @@ def Shape.Form.unitriGroup := (agreeWithOneOn (fun i j ↦ level j ≤ level i �
 
 export Shape.Form (GT unipotentBelow unitriGroup)
 
-variable {l} {g s σ τ : T.G} {b : Fin 𝔰.n} {e v : 𝔰.BesselIndex → A} {P : ℕ → Prop} {p : ℕ → Aˣ}
+variable {l} {g s σ τ : T.G} {b : Fin 𝔰.n} {e v : 𝔰.BasisIndex → A} {P : ℕ → Prop} {p : ℕ → Aˣ}
   {j : ℕ}
 
 lemma mem_floorGroup : g ∈ GT l ↔ ∀ i j, floorOf j < l → g.1 i j = (1 : Matrix ..) i j := .rfl
@@ -97,32 +97,38 @@ lemma mem_unipotentBelow : g ∈ unipotentBelow l ↔ ∀ i j, ite (floorOf j < 
 lemma mem_unitriGroup : g ∈ unitriGroup l ↔ ∀ i j, level j ≤ level i → floorOf j ⊔ level j < l ∨
   𝔰.n < l → g.1 i j = (1 : Matrix ..) i j := forall₂_congr (by simp)
 
-lemma floorOf_besselFrame : floorOf (𝔰.besselFrame b) = b := b.lastCases (by simp) (by simp)
+lemma floorOf_frameIndices : floorOf (𝔰.frameIndices b) = b := b.lastCases (by
+                                                                             simp) (by simp)
 
-attribute [grind .] mem_floorGroup mem_unipotentBelow mem_unitriGroup floorOf_besselFrame
-  level_besselFrame floorGroup_apply
+attribute [grind .] mem_floorGroup mem_unipotentBelow mem_unitriGroup floorOf_frameIndices
+  level_frameIndices floorGroup_apply
 
-attribute [local grind .] mem_besselU one_apply_ne mem_inf oppositeIndex_spec IsConcreteLE.le_iff
+attribute [local grind .] mem_levelUnipotent one_apply_ne mem_inf oppositeIndex_spec IsConcreteLE.le_iff
   floorUnipotent Antitone
 
-lemma orbitPoint_eq_iff : orbitPoint b g = e ↔ g *ᵥ e = Pi.single (𝔰.besselFrame b) 1 :=
+lemma orbitPoint_eq_iff : orbitPoint b g = e ↔ g *ᵥ e = Pi.single (𝔰.frameIndices b) 1 :=
   inv_smul_eq_iff (g := g).trans comm
 
 lemma mem_unitriGroup_succ_iff (h : s ∈ GT b) : s ∈ unitriGroup (b + 1) ↔ orbitPoint b s = Pi.single
-  (𝔰.besselFrame b) 1 := by simp [↓orbitPoint_eq_iff, ← Matrix.one_apply]; grind [show ∀ j,
-  floorOf j ⊔ level j = b → j = 𝔰.besselFrame b by cases b using Fin.lastCases <;> simp <;> lia]
+  (𝔰.frameIndices b) 1 := by
+                            simp [↓orbitPoint_eq_iff, ← Matrix.one_apply]; grind [show ∀ j,
+  floorOf j ⊔ level j = b → j = 𝔰.frameIndices b by
+                                                   cases b using Fin.lastCases <;> simp <;> lia]
 
 lemma inv_mul_mem_of_orbitPoint_eq (h : σ ∈ GT b) (k : τ ∈ GT b) (e : orbitPoint b σ⁻¹ =
   orbitPoint b τ⁻¹) : σ⁻¹ * τ ∈ unitriGroup (b + 1) ⊓ GT
   b := by simpa [mem_unitriGroup_succ_iff, mul_mem, ↓orbitPoint_eq_iff, orbitPoint, *] using! e
 
-@[simp] lemma mem_unitriGroup_of_mem_besselU : g ∈ besselU → g ∈ unitriGroup l := by grind
+@[simp] lemma mem_unitriGroup_of_mem_levelUnipotent : g ∈ levelUnipotent → g ∈ unitriGroup l := by
+                                                                                     grind
 
 /-- For l ≥ ϱ, the block unitriangular group 𝒩_{<l} (`unipotentBelow`) equals the Bessel
 unipotent group 𝖴. -/
-lemma unipotentBelow_eq_besselU (h : 𝔰.ϱ ≤ l) : unipotentBelow l = T.besselU := by ext; grind
+lemma unipotentBelow_eq_levelUnipotent (h : 𝔰.ϱ ≤ l) : unipotentBelow l = T.levelUnipotent := by
+                                                                                   ext; grind
 
-lemma unipotentBelow_le_besselU : unipotentBelow l ≤ T.besselU := by grind
+lemma unipotentBelow_le_levelUnipotent : unipotentBelow l ≤ T.levelUnipotent := by
+                                                                     grind
 
 lemma unipotentBelow_le_unitriGroup : T.unipotentBelow j ≤ unitriGroup l := by grind
 
@@ -136,7 +142,8 @@ lemma floorGroup_eq_bot (h : 𝔰.ϱ + 2 ≤ l) : T.GT l = ⊥ :=
   bot_unique fun _ _ ↦ by ext; push_cast; grind
 
 /-- The top group Q_{ϱ+2} equals the Bessel unipotent group 𝖴. -/
-@[simp] lemma unitriGroup_top_eq_besselU : unitriGroup (𝔰.ϱ + 2) = T.besselU := by ext; grind
+@[simp] lemma unitriGroup_top_eq_levelUnipotent : unitriGroup (𝔰.ϱ + 2) = T.levelUnipotent := by
+                                                                                   ext; grind
 
 lemma unitriGroup_inf_floorGroup_last : unitriGroup (𝔰.top + 1) ⊓ GT 𝔰.top =
   T.GT 𝔰.n := by ext; grind
@@ -147,7 +154,8 @@ lemma eq_one_of_mem_floorGroup_inf (k : g ∈ GT l ⊓ unipotentBelow j) (h : j 
   g = 1 := by ext;push_cast;grind
 
 lemma floorUnipotent_superdiag_eq_zero (a : Fin _) : s ∈ floorUnipotent l → l ≠ a →
-  s.1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) = 0 := by grind
+  s.1 (𝔰.frameIndices a.castSucc) (𝔰.frameIndices a.succ) = 0 := by
+                                                                  grind
 
 lemma conj_mem_unipotentBelow (h : σ ∈ GT l) : g ∈ unipotentBelow l →
   σ * g * σ⁻¹ ∈ unipotentBelow l := conj_mem_unitriangular (d := σ⁻¹.1) fun _ ↦ by grind [inv_mem h]
@@ -157,9 +165,9 @@ lemma conj_mem_floorUnipotent (h : g ∈ floorUnipotent l) σ (k : σ ∈ GT (l 
   by simp_all [floorUnipotent, conj_mem_unipotentBelow, mul_mem, floorGroup_anti l.le_succ k]
 
 lemma superdiag_conj_eq (hn : g ∈ unipotentBelow l) (hs : s ∈ GT (l + 1)) :
-    (s * g * s⁻¹).1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) =
-  g.1 (𝔰.besselFrame a.castSucc) (𝔰.besselFrame a.succ) := by
-  by_cases a < l; simp [floorGroup_apply (l := l + 1), floorOf_besselFrame, le_of_lt, *, -coe_inv,
+    (s * g * s⁻¹).1 (𝔰.frameIndices a.castSucc) (𝔰.frameIndices a.succ) =
+  g.1 (𝔰.frameIndices a.castSucc) (𝔰.frameIndices a.succ) := by
+  by_cases a < l; simp [floorGroup_apply (l := l + 1), floorOf_frameIndices, le_of_lt, *, -coe_inv,
     -InvMemClass.coe_inv]; grind [conj_mem_unipotentBelow (floorGroup_anti l.le_succ hs) hn]
 
 section
@@ -173,7 +181,7 @@ omit [StarRing A]
   e (oppositeIndex i) ∧ (e ᵥ* T.splitPairingMatrix) i = e (oppositeIndex i) :=
   by simp [splitPairingMatrix, fromBlocks_mulVec, vecMul_fromBlocks]
 
-lemma inclMatrix_val_mulVec u (i : 𝔰.BesselIndex) : (inclMatrix A Subtype.val *ᵥ u) i = if h : l ≤
+lemma inclMatrix_val_mulVec u (i : 𝔰.BasisIndex) : (inclMatrix A Subtype.val *ᵥ u) i = if h : l ≤
   floorOf i then u ⟨i, h⟩ else 0 :=
   by split <;> simp [inclMatrix, mulVec_eq_sum, Subtype.coe_eq_iff, *]
 
@@ -186,8 +194,8 @@ lemma inclMatrix_mulVec_floor_block (hl : l ≤ 𝔰.ϱ) (h : s ∈ GT l) u : in
 
 /-- For 0 ≤ b ≤ ϱ, σ in H_b and s in Q_{b+1}, the vector σf_{b+1} has coordinate zero at e_a and
 e*_a for a ≤ b, and the coordinate of σs f_{b+1} at every other basis vector. -/
-lemma floorGroup_apply_besselFrame (h : σ ∈ GT b) (k : s ∈ unitriGroup (b + 1)) i :
-  σ.1 i (𝔰.besselFrame b) = ite (floorOf i < b) 0 ((σ * s).1 i (𝔰.besselFrame
+lemma floorGroup_apply_frameIndices (h : σ ∈ GT b) (k : s ∈ unitriGroup (b + 1)) i :
+  σ.1 i (𝔰.frameIndices b) = ite (floorOf i < b) 0 ((σ * s).1 i (𝔰.frameIndices
   b)) := by split; grind; exact congrFun₂ (mul_one σ.1.1) .. ▸ sum_congr _ _ fun j ↦ by
                              by_cases floorOf j < b; simp [mem_floorGroup.1 h, *]; all_goals grind
 
@@ -224,7 +232,7 @@ lemma framePairingMatrix_eq_form_orbitPoint : T.framePairingMatrix (σ * τ⁻¹
 lemma framePairingMatrix_floorSwap (c : Aˣ) : T.framePairingMatrix (floorSwap a c : T.G).1 a.castSucc a.castSucc =
   c := by simp
 
-lemma level_le_or_exists_dual (k : 𝔰.BesselIndex) : level k ≤ 𝔰.ϱ ∨ ∃ b, k = eStar b ∧ floorOf k =
+lemma level_le_or_exists_dual (k : 𝔰.BasisIndex) : level k ≤ 𝔰.ϱ ∨ ∃ b, k = eStar b ∧ floorOf k =
   b := by bound
 
 lemma unipotentBelow_mulVec_apply (hν : g ∈ unipotentBelow j) (hv : ∀ b : Fin _, b < j →
@@ -234,7 +242,7 @@ lemma unipotentBelow_mulVec_apply (hν : g ∈ unipotentBelow j) (hv : ∀ b : F
 /-- For s in Q_j and a < j (hyperbolic pairs indexed from 0), the row of s at e*_a equals that
 of the identity matrix in every column other than those of the e*_b with b < a. -/
 lemma unitriGroup_dual_row (hs : s ∈ unitriGroup j) (ha : a < j) k : (∀ b < a, k ≠ eStar b) →
-    s.1 (eStar a) k = (1 : Matrix 𝔰.BesselIndex ..) (eStar a) k := by
+    s.1 (eStar a) k = (1 : Matrix 𝔰.BasisIndex ..) (eStar a) k := by
   obtain _ := (mem_unitriGroup.1 (inv_mem hs) · (inl a)), congr($(U.form_mul_inv_eq s⁻¹) (inl a))
   simp_all [sum_sum_type]; grind [star_zero, star_one]
 

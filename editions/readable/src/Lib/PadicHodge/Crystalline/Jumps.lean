@@ -60,7 +60,7 @@ lemma crysCocycles.of_smul {a : ℤ_[p]} (ha : a ≠ 0) : a • c ∈ crysCocycl
   .imp' (algebraMap _ Bcris a.1⁻¹
   • ·) (by simp_all [↓tensorAction_smul, ← smul_sub, eq_inv_smul_iff₀, ← algebraMap_smul ℚ_[p] a])
 
-open LinearEquiv Filter Module Submodule LinearMap Finset Classical hodgeTateMaps Algebra
+open LinearEquiv Filter Module Submodule LinearMap Finset Classical cyclotomicWeightMaps Algebra
   RingHomClass Fintype Finite IsAlgebraic Matrix
 
 section
@@ -73,9 +73,9 @@ variable {p : ℕ} [ThePrime p] {Γ R T T' R' ι κ : Type _} [Group Γ] [CommRi
   {γ' : R' →ₐ[ℤ_[p]] ℂ_[p]} {φ : R' →+* R} {u : ℤ} {γ : R →ₐ[ℤ_[p]] ℂ_[p]}
 
 /-- For a φ-semilinear map i: T' → T equivariant near 1, the Q̄_p-linear map f ↦ f∘i between the
-spaces `hodgeTateMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
-def hodgeTateMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : _ →ₛₗ[φ] T) (hi : ∀ᶠ g in nearOne
-  Γ, ∀ x, i (σ g x) = ρ g (i x)) : hodgeTateMaps ρ γ u →ₗ[PadicAlgCl p] hodgeTateMaps σ γ' u :=
+spaces `cyclotomicWeightMaps` for u, of T at γ and T' at γ' = γ∘φ. -/
+def cyclotomicWeightMaps.pull [RingHomCompTriple φ (toRingHom γ) γ'] (i : _ →ₛₗ[φ] T) (hi : ∀ᶠ g in nearOne
+  Γ, ∀ x, i (σ g x) = ρ g (i x)) : cyclotomicWeightMaps ρ γ u →ₗ[PadicAlgCl p] cyclotomicWeightMaps σ γ' u :=
   ⟨⟨fun f ↦ ⟨f.1 ∘ₛₗ i, (i · |> f.2 |>.mp (hi.mp (by simp_all)))⟩, by tauto⟩, by tauto⟩
 
 /-- Extension of scalars: if f: T → T' is semilinear along φ: R → R', maps a basis to a basis
@@ -88,7 +88,8 @@ lemma jump_baseChange {φ} (f : T →ₛₗ[toRingHom φ] _) (b : Basis ι R T) 
   finrank_eq {pull f hf,
     (Equiv.ofBijective (comp · f) (.of_comp_left (by simpa only [evalOnBasis, ← hb] using!
     (evalOnBasis b').bijective) (evalOnBasis b).injective)).subtypeEquiv fun F ↦ ⟨(pull f hf ⟨F, ·⟩
-  |>.2), (mem_hodgeTateMaps_of_span b'.span_eq fun i ↦ · (b i) |>.mp (hf.mp (by aesop)))⟩ with}
+  |>.2), (mem_cyclotomicWeightMaps_of_span b'.span_eq fun i ↦ · (b i) |>.mp (hf.mp (by
+                                                                                aesop)))⟩ with}
 
 /-- If ρ'(g) = a(g)ρ(g) with scalars a(g) in R, and some nonzero y in C_p has γ(a(g))y =
 χ(g)^(−v)·g y near 1, then the multiplicity of the jump u+v of ρ' at γ equals that of u for
@@ -101,7 +102,7 @@ lemma jump_twist_of_period (a : Γ → R) {v y} (hy : y ≠ 0) (h : ∀ᶠ g in 
 
 variable [Module.Finite R T]
 
-lemma jump_eq_zero_iff : jump ρ γ u = 0 ↔ ∀ f ∈ hodgeTateMaps ρ γ u, f = 0 :=
+lemma jump_eq_zero_iff : jump ρ γ u = 0 ↔ ∀ f ∈ cyclotomicWeightMaps ρ γ u, f = 0 :=
   finrank_eq_zero.trans eq_bot_iff
 
 /-- For j with open image and T finitely generated over R, there is a natural number a such that
@@ -119,7 +120,7 @@ multiplicity of the jump u of T. -/
 lemma jump_eq_of_pairing [Module R T'] {σ} (h : IsPotCrys ρ) (b : T' ≃ₗ[R] T →ₗ[R] R) c (e :
   ∀ g x y, b (σ g x) (ρ g y) = (χ g ^ c).1 • b x y) : jump σ γ u = jump ρ γ (-u - c) := by
   let v := Free.chooseBasis R T; let w := v.dualBasis.map b.symm; choose P k H J using
-    h.exists_isHodgeTateFrame v γ
+    h.exists_isCyclotomicWeightFrame v γ
   simp [Multiset.count_map, sub_eq_iff_eq_add, neg_eq_iff_eq_neg,
     (hasJumps_of_rows w (unitOfInvertible
     P.1ᵀ) (-c + -k) (H.mono fun g H i l ↦ by simpa [↓mulVec_mulVec, ← Matrix.map_mul, e, w, ←
@@ -160,7 +161,7 @@ over R, γ_i∘φ = γ', f_i: T' → S_i φ-semilinear, equivariant near 1, with
 (γ_i(l(f_i e_a)))_{i,l} ℂ_p-independent, e a finite basis of T', l in the dual of S_i. Every
 jump of T' at γ' is a jump of some S_i at γ_i. -/
 lemma exists_jump_of_linearIndependent : jump σ γ' u ≠ 0 → ∃ i, jump (τ i) (δ i) u ≠ 0 := by
-  choose _ _ _ _ b hb _ using (h · |>.exists_isHodgeTateFrame (finBasis ..) _); have := of_basis e
+  choose _ _ _ _ b hb _ using (h · |>.exists_isCyclotomicWeightFrame (finBasis ..) _); have := of_basis e
   contrapose; simpa [jump_eq_zero_iff] using fun z _ m ↦ (span_eq_bot.2 (by aesop)).le
     ((mem_span_same_weight · m (top_le_span_pullback e f hi b ⟨⟩)) (pull _ (hf _) ⟨_,
     hb _ ·.2⟩ |>.2))
@@ -185,7 +186,7 @@ e_a))_{i,γ,l}, γ: R → C_p over Z_p, are C_p-linearly independent. -/
 lemma linearIndependent_emb_coords (hi : ∀ x, (∀ i, f i x = 0) → x = 0) :
   LinearIndependent ℂ_[p] fun a (l : Σ i : ι ×
   (R →ₐ[ℤ_[p]] ℂ_[p]), Fin (finrank R (S i.1))) ↦ l.1.2 ((finBasis ..).coord l.2 (f _ (e a))) := by
-  refine linearIndependent_iff'.2 (bot_unique (le_of_hodgeTate_stable le_top 0 _ _ ?_ ?_)) <;> intro
+  refine linearIndependent_iff'.2 (bot_unique (le_of_cyclotomicWeight_stable le_top 0 _ _ ?_ ?_)) <;> intro
     a h g
   ext; simpa [smul_sum] using congr(g • $h ⟨(_, (MulSemiringAction.toAlgHom _ _ g⁻¹).comp _), _⟩)
   intro n _ _ t
@@ -216,15 +217,16 @@ attribute [-simp] toRingHom_ofId
 crystalline: jump multiplicities over Z_p are Σ_γ jump_γ(u), and weight-u maps f with f(ζt)
 = w f(t) span a C_p-space of dimension at most Σ_{γ(ζ)=w} jump_γ(u). -/
 lemma IsPotCrys.sum_jump_eq_jump_overZp (h : IsPotCrys ρ) : (∀ u, ∑ γ, jump ρ γ u =
-  jump (overZp ρ) (ofId ..) u) ∧ ∀ ζ w u F, (∀ f ∈ F, f ∈ hodgeTateMaps (overZp ρ) (ofId ..) u ∧
+  jump (overZp ρ) (ofId ..) u) ∧ ∀ ζ w u F, (∀ f ∈ F, f ∈ cyclotomicWeightMaps (overZp ρ) (ofId ..) u ∧
   ∀ t, f (ζ • t) = w * f t) → finrank ℂ_[p] (span ℂ_[p] F) ≤ ∑ γ with γ ζ = w, jump ρ γ u := by
   let e := (finBasis ℤ_[p] R).smulTower (finBasis _ T); let := of_basis e
-  choose _ k _ J b hb _ using h.exists_isHodgeTateFrame (finBasis ..); let B :=
+  choose _ k _ J b hb _ using h.exists_isCyclotomicWeightFrame (finBasis ..); let B :=
     basisOfTopLeSpanOfCardEqFinrank _
     (top_le_span_pullback e (asSemilinear ![.id]) (linearIndependent_emb_coords (R :=
     R) ![_] e (by simp)) (b ·.2)) (by simp [(evalOnBasis e).finrank_eq])
   have M y :
-    B y ∈ hodgeTateMaps (overZp ρ) _ (k y.1.2 y.2) := by simpa [B, asSemilinear] using! hb _ _
+    B y ∈ cyclotomicWeightMaps (overZp ρ) _ (k y.1.2 y.2) := by
+                                                         simpa [B, asSemilinear] using! hb _ _
   use ?_, fun ζ w u _ H ↦ ((finrank_span_le_card (B '' {y | _ ∧ _})).trans' (finrank_mono (span_le.2
     fun f m ↦ B.mem_span_image.2 fun y hy ↦ ⟨by simpa [mul_comm w, by simpa using hy] using
     (B.ext_elem_iff.1 (ext fun t ↦ by simpa [B, asSemilinear, *] using congr($(B.sum_repr f) (ζ •

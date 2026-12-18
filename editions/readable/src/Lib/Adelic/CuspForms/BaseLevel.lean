@@ -45,7 +45,7 @@ variable (V κ)
 /-- The forms that, if w is split, are spherical at w with T_{w,j} f = t_j f for all j; all
 forms if w is not split. -/
 def eigenformsAt w (t : ℕ → ℂ) := ⨅ hw, sphericalAt (V.formTranslation κ) w ⊓ ⨅ j,
-  (heckeSplit (V.formTranslation κ) (w := w) hw j).eqLocus (t j • .id)
+  (splitDoubleCosetOperator (V.formTranslation κ) (w := w) hw j).eqLocus (t j • .id)
 
 /-- Isotypic spaces: for a system t of eigenvalues at all places, the space (possibly zero) of
 forms that are spherical eigenforms with eigenvalues t_w at almost all split w. -/
@@ -56,15 +56,15 @@ variable {V κ S a f v w t} (x : Isotypic V κ)
 
 /-- A chosen system of Hecke eigenvalues, one sequence for each finite place, whose isotypic
 space is x. -/
-abbrev Isotypic.heckeEigenvalues := x.2.choose
+abbrev Isotypic.doubleCosetEigenvalues := x.2.choose
 
 /-- The Hecke polynomial at w, of degree the rank n, formed from the chosen eigenvalues of the
 isotypic space x at w. -/
-abbrev Isotypic.heckePolyAt w := heckePoly w.q (card n) (x.heckeEigenvalues w)
+abbrev Isotypic.doubleCosetPolyAt w := doubleCosetPoly w.q (card n) (x.doubleCosetEigenvalues w)
 
 /-- A chosen representation Gal(Ω/E) → GL_n(Q̄_ℓ) attached to the Hecke polynomials of the
 isotypic space x; arbitrary if none exists. -/
-def Isotypic.galRep [Algebra E Ω] := epsilon (Attached (n := n) x.heckePolyAt)
+def Isotypic.galRep [Algebra E Ω] := epsilon (Attached (n := n) x.doubleCosetPolyAt)
 
 variable {x}
 
@@ -72,47 +72,50 @@ lemma commute_of_mem_localGroupAlgebra (ha : a ∈ localGroupAlgebra w) {y} (h :
   {w}) : Commute (V.formTranslation κ y) a := commute_of_mem_adjoin_of_forall_mem_commute ha
   fun | _, ⟨_, m, rfl⟩ => (commute_supportedOn_trivialOn m h).symm.map _
 
-lemma heckeFun_mem_localGroupAlgebra {G} [Group G] hw (θ : G →* _) {K s} :
-  heckeFun (((V.formTranslation κ).comp
+lemma convolutionAction_mem_localGroupAlgebra {G} [Group G] hw (θ : G →* _) {K s} :
+  convolutionAction (((V.formTranslation κ).comp
   (atSplit (w := w) hw)).comp θ) K (indicator s 1) ∈ localGroupAlgebra w := by
   apply finsum_induction <;> simp_all [indicator, localGroupAlgebra, ← range_atSplit] <;> bound
 
-lemma hasHeckePolyAt_of_mem_eigenformsAt (h : f ∈ eigenformsAt V κ w t) hw : HasHeckePolyAt f.1 w hw
-  (heckePoly w.q (card n) t) := by simp_all [hasHeckePolyAt_iff, eigenformsAt]; lia
+lemma hasDoubleCosetPolyAt_of_mem_eigenformsAt (h : f ∈ eigenformsAt V κ w t) hw : HasDoubleCosetPolyAt f.1 w hw
+  (doubleCosetPoly w.q (card n) t) := by
+                                   simp_all [hasDoubleCosetPolyAt_iff, eigenformsAt]; lia
 
 lemma Isotypic.mem_iff_eventually : f ∈ x.1 ↔ ∀ᶠ w in cofinite,
-  f ∈ eigenformsAt V κ w (x.heckeEigenvalues w) := by grind
+  f ∈ eigenformsAt V κ w (x.doubleCosetEigenvalues w) := by
+                                                      grind
 
 lemma Isotypic.map_mem (ha : a ∈ localGroupAlgebra v) (h : f ∈ x.1) : a f ∈ x.1 :=
   mem_iff_eventually.2 (by
   peel (mem_iff_eventually.1 h).and (eventually_notMem_star_notMem 1 {star v}); have C g (m :
     g ∈ supportedOn n {‹_›}) : _ = V.formTranslation κ g
     _ := congr($(commute_of_mem_localGroupAlgebra ha (by simp_all [eq_comm])) f).symm
-  simp_all [eigenformsAt, ← map_heckeSplit _ _ a, ← C])
+  simp_all [eigenformsAt, ← map_splitDoubleCosetOperator _ _ a, ← C])
 
 lemma Isotypic.isEigenform [StablyUnram E] (h : f ∈ x.1) (h0 : f ≠ 0) :
-  IsEigenform f.1 x.heckePolyAt := ⟨by simpa, (mem_iff_eventually.1 h).mono fun _ h ↦
-  (⟨isSplit_of_q_prime ·, hasHeckePolyAt_of_mem_eigenformsAt h _⟩)⟩
+  IsEigenform f.1 x.doubleCosetPolyAt := ⟨by
+                                       simpa, (mem_iff_eventually.1 h).mono fun _ h ↦
+  (⟨isSplit_of_q_prime ·, hasDoubleCosetPolyAt_of_mem_eigenformsAt h _⟩)⟩
 
 /-- A nonzero form of maximal level off S that is a spherical Hecke eigenform at every split w
 with w, w̄ not in S lies in some isotypic space. -/
 lemma exists_isotypic_of_isSphericalOff {P} (h : IsSphericalOff S f.1 P) : ∃ x : Isotypic V κ,
   f ∈ x.1 ∧ f ≠ 0 := by
-  choose! _ _ _ t _ using by simpa [IsSphericalOff, hasHeckePolyAt_iff, -mem_levelSpace] using h
+  choose! _ _ _ t _ using by simpa [IsSphericalOff, hasDoubleCosetPolyAt_iff, -mem_levelSpace] using h
   use ⟨.ofLinearComb {f | ∀ᶠ w in cofinite, f ∈ eigenformsAt V κ w (t w)} ⟨0, by simp⟩ fun _ a _ b _
     _ ↦ a.out.mp (.mono b (by bound)), t, by tauto⟩, (eventually_notMem_star_notMem 1 S).mono
     (by simp_all [eigenformsAt, -mem_levelSpace])
 
 lemma Isotypic.iSupIndep_val {s : Set (Isotypic V κ)} : iSupIndep (·.1.1 : s → _) :=
   let I := iSupIndep_iff_finsetSum_eq_zero_imp_eq_zero; (I _).2 fun s v h ↦ (I _).1 (.comp (.iInf _
-  fun w : Subtype _ ↦ .iInf _ (heckeSplit (V.formTranslation κ) w.2.1 · |>.eigenspaces_iSupIndep))
-    (f := (·.1.heckeEigenvalues ·.1)) fun x y e ↦
+  fun w : Subtype _ ↦ .iInf _ (splitDoubleCosetOperator (V.formTranslation κ) w.2.1 · |>.eigenspaces_iSupIndep))
+    (f := (·.1.doubleCosetEigenvalues ·.1)) fun x y e ↦
     x.ext (x.1.ext (ext fun _ ↦ (mem_iff_eventually.iff mem_iff_eventually).2 (eventually_congr
   ((s.eventually_all.2 (mem_iff_eventually.1 ∘ h ·)).mono fun w h ↦ congr(_ ∈ $(iInf_congr
     (congrFun e ⟨w, And.intro · h⟩ ▸ rfl)))))))) s v (by simp_all [eigenformsAt])
 
-lemma Isotypic.attached_galRep [Algebra E Ω] [Nonempty n] [V.IsStd] [WeilData E] (h : f ∈ x.1) (h0 :
-  f ≠ 0) : Attached x.heckePolyAt x.galRep :=
+lemma Isotypic.attached_galRep [Algebra E Ω] [Nonempty n] [V.IsStd] [OscillatorData E] (h : f ∈ x.1) (h0 :
+  f ≠ 0) : Attached x.doubleCosetPolyAt x.galRep :=
   epsilon_spec (sphericalCompat_std ofNonempty (‹V.IsStd›.eq_stdSpace ▸ f.2) (isEigenform h h0)).1
 
 end
@@ -175,7 +178,7 @@ def Eigensystem := {x : Isotypic .. | ∃ f ∈ x.1 ⊓ D.formsOfLevel L, f ≠ 
 /-- Neither w nor w̄ is in S, w ∤ ℓ, and, if w splits, each isotypic form in
 `BaseLevel.formsOfLevel` L is spherical at w with the chosen eigenvalues of its system. -/
 def IsOffLevel {ℓ} [ThePrime ℓ] w := w ∉ D.S ∧ star w ∉ D.S ∧ ↑ℓ ∉ w.1 ∧ ∀ x ∈ D.Eigensystem L,
-  x.1 ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
+  x.1 ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.doubleCosetEigenvalues w)
 
 lemma repOff_eq_of_mem_trivialOn k (h : k ∈ trivialOn n D.S) : D.repOff k = V.formTranslation κ k :=
   .symm (congrArg _ (k.ext (by simp_all [← supportedOn_compl])))

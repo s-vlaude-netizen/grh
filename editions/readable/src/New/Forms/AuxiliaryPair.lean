@@ -14,7 +14,7 @@ residue field at w. -/
 abbrev LevelPlaces.TwistGL {E} [Field E] [CMType E] (S : LevelPlaces E) n [Fintype n] :=
   ∀ i, GL n (ResField (S.placeAt (.inr i)))
 
-variable {E n n'} [Field E] [CMType E] [Fintype n] [Fintype n'] [WeilData E] (O : AuxPair E n n')
+variable {E n n'} [Field E] [CMType E] [Fintype n] [Fintype n'] [OscillatorData E] (O : AuxPair E n n')
 instance (S : LevelPlaces E) : Fintype (S.TwistGL n) := .ofFinite _
 /-- For A in the product of GL_n(k_w) over Q, a chosen element of K₀ reducing to A⁻¹ at the
 places in Q and to 1 at those in M. -/
@@ -36,7 +36,7 @@ lemma AuxPair.upsilon_eq_sum : ↑O.auxDatum = ∑ A,
   O.pairThetaKernel.ω ((1, (O.twistLift A).1), 1) (modDatum _ _ _ O.levelIndicator vacVector) := by
   simp_rw [← Prod.mk_one_one, ← (Kf ..).coe_one, auxDatum,
     liftFn_eq_residueDatum places_levelModulus, ← liftFn_eq_residueDatum
-    (places_levelModulus (c := 1)), pairWeil_modDatum_Kf, modDatum_vacVector, places_levelModulus,
+    (places_levelModulus (c := 1)), pairOscillator_modDatum_Kf, modDatum_vacVector, places_levelModulus,
     ← _root_.smul_apply, ← _root_.sum_apply, ← map_smul, ← map_sum]; congr 3 with x
   simp [O.hasWeight.hasWeight_rankTwist.apply_det_eq_prod O.apart.1 O.tame_eq_one, levelIndicator,
     LevelPlaces.twistLift, resDetDatum, submatrix_mul (e₂ := id), ← inv_apply', (congrFun
@@ -48,10 +48,10 @@ lemma AuxPair.upsilon_eq_sum : ↑O.auxDatum = ∑ A,
 /-- Let k, k' lie in K₀ for W, V, with k' reducing to diag(k, 1) at M, 1 at Q, times j in
 `auxLevel` (first block 1 at M). Then (k, k') multiplies Υ by ∏_M ψ_w(det k)⁻¹ ∏_Q ψ_w(det
 j₀₀)⁻¹. -/
-lemma AuxPair.pairWeil_upsilon k k' j (h : reduceFamily _ k' = firstBlockHom _ O.incl
+lemma AuxPair.pairOscillator_upsilon k k' j (h : reduceFamily _ k' = firstBlockHom _ O.incl
   (reduceFamily O.chosenPlace k) * j.1) : O.pairThetaKernel.ω (k, k') O.auxDatum.1 =
   ((∏ i, O.ψ _ (reduceFamily O.chosenPlace k i).1.det)⁻¹ * O.auxLevelChar j) • O.auxDatum := by
-  simp_rw [auxDatum, ← modDatum_vacVector, pairWeil_modDatum_Kf, modDatum_vacVector, ← map_inv _ k',
+  simp_rw [auxDatum, ← modDatum_vacVector, pairOscillator_modDatum_Kf, modDatum_vacVector, ← map_inv _ k',
     ← _root_.smul_apply, ← map_smul]
   erw [map_inv _ j⁻¹]; congr 3 with
   simp [inv_apply_eq_inv', submatrix_mul_of_mem_rangeParabolic _ (inv_mem (j.2 (.inr _) ⟨⟩)),
@@ -88,25 +88,25 @@ attribute [local simp] negCount
 /-- If the first weight is the number of negative signs of s, then (1, y), y in ∏_w U(n), acts
 on the Fock vector of `fockLetters` of F for sign c by substituting yᵀ (c = 1) or y⁻¹ (c =
 −1) in F. -/
-lemma realPairWeil_fockLetters (s : r → _) ord γ' (y : GInf E 1) c F :
-    realPairWeil (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
+lemma realPairOscillator_fockLetters (s : r → _) ord γ' (y : GInf E 1) c F :
+    realPairOscillator (n' := n) (s := s) (fun _ ↦ negCount s) γ' (1, y) (fockLetters s ord c F) =
   fockLetters s ord c (rowSubst (fun τ ↦ ite (c = 1) (y τ).1.1ᵀ (y τ)⁻¹.1.1) F) := by
-  simp [realPairWeil_polyVector, fockLetters, rowSubst, MvPolynomial.bind₁_bind₁, smul_sum]
+  simp [realPairOscillator_polyVector, fockLetters, rowSubst, MvPolynomial.bind₁_bind₁, smul_sum]
   congr!; convert sum_comm; aesop
 
 /-- In the real Weil representation of the auxiliary pair with weights r₋ and any γ', a real
 point y of U(V) sends the Fock vector of the harmonic polynomial P at conj(ξ) to that of P
 at conj(ρ(y)ξ), ρ = `conjWeylRep`. -/
-lemma AuxPair.realPairWeil_harmonicPoly {γ'} y ξ : realPairWeil (s := O.signs) (s' := 1) (fun _ ↦
+lemma AuxPair.realPairOscillator_harmonicPoly {γ'} y ξ : realPairOscillator (s := O.signs) (s' := 1) (fun _ ↦
   negCount O.signs) γ' (1, y) (O.harmonicPoly (star ξ))
   = O.harmonicPoly (star (conjWeylRep _ O.detExp y ξ)) := by
   erw [star_mulVec, highestWeightRep_map, ← mulVec_transpose]
   simp [harmonicPoly, conjTranspose_transpose, Function.comp_def,
     MixedCartanEmbedding.intertwines, -mulVec_mulVec]
   open Calc in rw [pi_eq_sum_univ' (_ *ᵥ _)]
-  simp [by simpa [realPairWeil_polyVector, polyVector_injective.eq_iff] using
-    realPairWeil_fockLetters O.signs O.ord γ' y, mulVec_sum, sum_prod_type, ← vec_single,
-    realPairWeil_polyVector, single_eq_single_vecMulVec_single, letterPoly, -mulVec_single]
+  simp [by simpa [realPairOscillator_polyVector, polyVector_injective.eq_iff] using
+    realPairOscillator_fockLetters O.signs O.ord γ' y, mulVec_sum, sum_prod_type, ← vec_single,
+    realPairOscillator_polyVector, single_eq_single_vecMulVec_single, letterPoly, -mulVec_single]
 
 /-- If l fits O and l' = `AuxPair.paramV`, then P_{v⁺} is a product over infinite places w of joint
 harmonics for (V, W) with weights r₋, −(⌊n/2⌋ + wt_w) and parameters l'_w, −l_w; the weight
@@ -131,22 +131,22 @@ lemma AuxPair.FitsParams.exists_isJointHarmonic {l} (h : O.FitsParams l) : ∃ �
     (by simp [subtype_card, Int.units_ne_iff_eq_neg, vacuumWeight, detExp, sum_Ico_reflect,
     diagramWeight_apply, ← Ico_succ_left_eq_Ioo, t.lowestKType_eq]; grind [sum_Ico_eq_sub])
 
-variable [WeilData E]
+variable [OscillatorData E]
 
 /-- If W ≠ 0 and l fits O, then P_{v⁺}, with v⁺ = `highestVector` for l' = `AuxPair.paramV`, is an
-edge e_l → e_{l'} for the real Weil representation `realPairWeil` of weights r₋ and ⌊n/2⌋ plus the
+edge e_l → e_{l'} for the real Weil representation `realPairOscillator` of weights r₋ and ⌊n/2⌋ plus the
 weight of μ (edge: `IsEdge`; e_l = `typeKernel` l). -/
 lemma AuxPair.FitsParams.isEdge [Nonempty r] {l} (h : O.FitsParams l) :
-    IsEdge (realPairWeil (fun _ ↦ negCount O.signs) ((card n / 2 : ℕ) + O.weight ·))
+    IsEdge (realPairOscillator (fun _ ↦ negCount O.signs) ((card n / 2 : ℕ) + O.weight ·))
   (typeKernel l O.signs) (typeKernel O.paramV 1) (O.harmonicPoly (highestVector _ O.paramV)) :=
   h.exists_isJointHarmonic.elim (by simp_all [isEdge_of_isJointHarmonic, Nonempty.map O.incl])
 
 /-- For x in the real group of V and k in the level of the auxiliary pair, ω(1, (x, k)) sends
 J(ξ) to χ(k) J(ρ(x)ξ), where J(ξ) is the datum `AuxPair.fockDatum` at the conjugate vector ξ̄, ρ =
 `conjWeylRep`, χ = `AuxPair.levelChar`. -/
-lemma AuxPair.pairWeil_fockDatum x k ξ : O.pairThetaKernel.ω (1, x, k.1) (O.fockDatum (star ξ)) =
+lemma AuxPair.pairOscillator_fockDatum x k ξ : O.pairThetaKernel.ω (1, x, k.1) (O.fockDatum (star ξ)) =
   O.levelChar k • O.fockDatum (star (conjWeylRep _ O.detExp x ξ)) := by erw
-  [pairWeil_integrated_all, realPairWeil_harmonicPoly, O.pairWeil_upsilon 1 ⟨k, _⟩] <;> aesop
+  [pairOscillator_integrated_all, realPairOscillator_harmonicPoly, O.pairOscillator_upsilon 1 ⟨k, _⟩] <;> aesop
 
 /-- For γ in U(I_n)(E), x in G_f and k in the level subgroup, the kernel `AuxPair.conjKernel` at (g,
 γxk) applied to χ(k)ρ(γ)v equals the kernel at (g, x) applied to v, where χ = `AuxPair.levelChar`
@@ -154,7 +154,7 @@ and ρ = `Space.weightRep`. -/
 lemma AuxPair.conjKernel_equivariant γ k v g x : O.conjKernel g (stdEmbFin γ * x * k.1) (O.levelChar
   k • (stdSpace ..).weightRep _ O.detExp γ v) = O.conjKernel g x v := congrArg star (.trans (by
   simpa [← pairTheta_mul, ↓Complex.inv_eq_conj (LevelPlaces.isOfFinOrder_level_char k).norm_eq_one,
-    map_inv, Prod.mul_def] using! congr(pairTheta _ _ O.a O.b $(O.pairWeil_fockDatum _ k⁻¹ _) (_, 1,
+    map_inv, Prod.mul_def] using! congr(pairTheta _ _ O.a O.b $(O.pairOscillator_fockDatum _ k⁻¹ _) (_, 1,
     _ * k)).symm) (O.pairThetaKernel.swap.theta_rat_mul _ ⟨_, rfl⟩ _))
 
 /-- For a form Ξ on V, the lift θΞ to W is dim V_λ' · [K₀ : level] times the complex conjugate
@@ -166,8 +166,8 @@ lemma AuxPair.theta_eq_smul_star_lift_swap Ξ : O.θ Ξ = (card (WeylIndex n O.�
   ext y; simp [Space.lift, ← integral_conj, -Fintype.card_pi]
   have H k g := levelSpace_smoothFormRep_apply Ξ.2 1 g k ▸ O.conjKernel_equivariant _ _ _ y g
   erw [← star_highestVector, Space.integral_mul_eq_classIntegral O.isHCParam_paramV O.levelGroup
-    ((O.pairThetaKernel.swap.isAutomorphic _ (by erw [pairWeil_integrated_fin O.W,
-    (exists_level_pairWeil _ _ O.auxDatum.2).choose_spec.choose_spec _ (one_mem _) · ·]) y).conj)
+    ((O.pairThetaKernel.swap.isAutomorphic _ (by erw [pairOscillator_integrated_fin O.W,
+    (exists_level_pairOscillator _ _ O.auxDatum.2).choose_spec.choose_spec _ (one_mem _) · ·]) y).conj)
     (O.conjKernel y) (by simpa [← pairTheta_mul]
-    using! congr(star <| pairTheta _ _ O.a O.b $(O.pairWeil_fockDatum · 1 _) ⟨_, 1, ·⟩)),
+    using! congr(star <| pairTheta _ _ O.a O.b $(O.pairOscillator_fockDatum · 1 _) ⟨_, 1, ·⟩)),
     classIntegral_eq_classSum (by simpa using! H)]; simp [field, θ, -Fintype.card_pi]

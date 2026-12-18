@@ -5,7 +5,7 @@ import New.Exchange.EqualRankValue
 
 
 open RingHom Fintype Modulus IsLinearMap
-variable {E} [Field E] [CMType E] [WeilData E] {n a b} [Fintype n] [Fintype a] [Fintype b] {s t t'}
+variable {E} [Field E] [CMType E] [OscillatorData E] {n a b} [Fintype n] [Fintype a] [Fintype b] {s t t'}
   (W : Space E n s) (V : Space E a t) (V' : Space E b t')
 
 /-- Exchange theorem: let rk W = n = rk V + rk V′, rk V = rk V′ + 2e, q_W = q_V + q_{V′} negative

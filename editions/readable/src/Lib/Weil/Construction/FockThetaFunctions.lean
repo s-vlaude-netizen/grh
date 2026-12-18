@@ -10,9 +10,9 @@ orthogonality. -/
 seal Finset.univ Finset.sum Finset.prod
 
 open AddSubgroup Complex ComplexConjugate Heisenberg IsAppellHumbert stdLattice NumberField Space
-  WeilData
+  OscillatorData
 
-variable {E n : Type} [Field E] [CMType E] [WeilData E] (γ : n → E)
+variable {E n : Type} [Field E] [CMType E] [OscillatorData E] (γ : n → E)
 
 /-- The archimedean image of γ in E^n in Fock's coordinates: the complex vector with entry √(2π
 Im τ(ȷ))·τ(γ_i) at (τ, i). -/

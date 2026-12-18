@@ -91,13 +91,13 @@ finite-dimensional I₁-invariants. If V_x contains a ξ-eigenvector of the U_t,
 B(w,·)) is an exponent for some w ∈ V_x with B(w,w) ≠ 0. -/
 lemma IsIwahoriEigen.exists_isExponent (hB : IsUnitary ρ.ρ B) {ξ y} (H : IsIwahoriEigen ρ ξ y) (hy : y ∈ cyclicSpan ρ.ρ x) :
     ∃ w ∈ cyclicSpan ρ.ρ x, B w w ≠ 0 ∧ IsExponent ρ ξ (B w) := by
-  obtain ⟨_, ⟨w, h, rfl⟩, z, e⟩ := exists_eigenvector_of_functional' (iwahoriHeckeHom ρ · |>.dualMap)
+  obtain ⟨_, ⟨w, h, rfl⟩, z, e⟩ := exists_eigenvector_of_functional' (iwahoriDoubleCosetHom ρ · |>.dualMap)
     (S := .map (B.domRestrict₁₂ ..) ((cyclicSpan _ x).submoduleOf _)) (fun | t, _, ⟨w, h, rfl⟩ => ⟨⟨_,
-          compactMean_mem_levelSpace _⟩, compactMean_mem_cyclicSpan (diagGL t)⁻¹ h, by ext; simp [hB.adjoint_eq_inv, hB.compactMean_adjoint, ← hB.compactMean_adjoint w, iwahoriHeckeHom]⟩) (fun _
-    _ l _ ↦ congr(l ∘ₗ $((Commute.all ..).map (iwahoriHeckeHom ρ)))) (.applyₗ ⟨y, H.2.1⟩) ((hB.1 _ H.1).ne' <|
+          compactMean_mem_levelSpace _⟩, compactMean_mem_cyclicSpan (diagGL t)⁻¹ h, by ext; simp [hB.adjoint_eq_inv, hB.compactMean_adjoint, ← hB.compactMean_adjoint w, iwahoriDoubleCosetHom]⟩) (fun _
+    _ l _ ↦ congr(l ∘ₗ $((Commute.all ..).map (iwahoriDoubleCosetHom ρ)))) (.applyₗ ⟨y, H.2.1⟩) ((hB.1 _ H.1).ne' <|
     · ⟨⟨y, H.2.1⟩, hy, rfl⟩) fun t l ↦ (l.congr_arg (Subtype.ext (H.2.2 _ t.2))).trans (l.2 ..)
   use w, h, (hB.1 w fun _ ↦ by simp_all).ne', fun _ a z ↦
-    by simpa [← hB.compactMean_adjoint, iwahoriHeckeHom] using congr($(e ⟨_, a⟩) ⟨_,
+    by simpa [← hB.compactMean_adjoint, iwahoriDoubleCosetHom] using congr($(e ⟨_, a⟩) ⟨_,
     compactMean_mem_levelSpace z⟩)
 
 include hϖ hx hτ hP hB in
@@ -108,14 +108,15 @@ non-increasing. -/
 lemma exists_sorted_of_type (h0 : x ≠ 0) : ∃ θ, (∃ l, IsExponent ρ (torusChar θ) l ∧ l x ≠ 0) ∧
   (∀ i ε, v ε.1 = 1 → θ i ε = τ (mulSingle i ε)) ∧ ∃ σ : Perm _, Antitone ((‖θ · ϖ |>.1‖) ∘ σ) ∧
   ∃ y ∈ cyclicSpan ρ.ρ x, IsIwahoriEigen ρ (torusChar (θ ∘ σ)) y := by
-  have ⟨s, ht, I⟩ := exists_iwahoriHeckeHom_injective ρ hϖ
-  have R t : (cyclicSpan _ x).submoduleOf _ ∈ (iwahoriHeckeHom ρ t).invtSubmodule := fun _ ↦
+  have ⟨s, ht, I⟩ := exists_iwahoriDoubleCosetHom_injective ρ hϖ
+  have R t : (cyclicSpan _ x).submoduleOf _ ∈ (iwahoriDoubleCosetHom ρ t).invtSubmodule := fun _ ↦
     compactMean_mem_cyclicSpan _
   have ⟨χ, y, ⟨Y, Q⟩, z, e⟩ := exists_eigencharacter (S := _ ⊓ ⨅ (i) (ε : Fˣ) (h : v ε.1 = 1),
-    (iwahoriHeckeHom ρ ⟨mulSingle i ε, by simp [dominantTorus, apply_ite, h]⟩).eigenspace
+    (iwahoriDoubleCosetHom ρ ⟨mulSingle i ε, by
+                                          simp [dominantTorus, apply_ite, h]⟩).eigenspace
     (τ (mulSingle i ε))) _ (fun t y h ↦
     ⟨R t h.1, by simp [← End.mul_apply, ← map_mul, mul_comm]; aesop⟩) (h0 congr($(@· ⟨x, hx⟩
-    ⟨self_mem_cyclicSpan, by aesop (add simp [iwahoriHeckeHom, apply_ite])⟩)))
+    ⟨self_mem_cyclicSpan, by aesop (add simp [iwahoriDoubleCosetHom, apply_ite])⟩)))
   have ⟨θ, c⟩ : ∃ θ, ∀ t, χ t = torusChar θ t :=
     ⟨torusChar.2 (AwayMap.lift ⟨s, _⟩ (dominantTorus.subtype.toLocalizationMap (Group.isUnit ·.1.1)
     (eventually_pow_mul_mem_dominantTorus ht · |>.exists.rec fun k ↦ (⟨⟨⟨_, ·⟩, _, k, rfl⟩,

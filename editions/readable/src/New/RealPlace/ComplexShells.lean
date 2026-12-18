@@ -15,23 +15,23 @@ variable {j s : ℕ} {𝔰 : Shape} {I : Type} [Fintype I] (F : C(𝔰.G₁, Euc
 
 /-- A pair (F₀, F) of a Bessel function and its cut satisfying `IsCutPair` b n, with numerical
 conditions: ρ a fixed power of b, |κ| = s + 3(ϱ+1) + 2, and lower bounds on ρ, s, |κ|, ϱ, b. -/
-structure IsCutBessel rep ρ s b F₀ n extends IsCutPair b n rep (·.rec F₀ F), RealPlaceSizes 𝔰 ρ s b
+structure IsCutEquivariant rep ρ s b F₀ n extends IsCutPair b n rep (·.rec F₀ F), RealPlaceSizes 𝔰 ρ s b
 
-namespace IsCutBessel
+namespace IsCutEquivariant
 
-variable {F} (hF : IsCutBessel F rep ρ s b F₀ n) (hj : j ≤ 𝔰.ϱ)
+variable {F} (hF : IsCutEquivariant F rep ρ s b F₀ n) (hj : j ≤ 𝔰.ϱ)
 
 /-- The number (vol U(k)/vol U(r))/(λ|I|)², with k, r the ranks of X₀ and the whole space, and λ
 = `RealPlaceSizes.invariantMeasureRatio` the ratio of 𝖬 to the Haar measure of G₁. -/
 def formConst := volU 𝔰.k / volU 𝔰.r / (hF.invariantMeasureRatio.toReal * card I) ^ 2
 
-lemma isCut_complexLevel : hF.complexLevel.IsCut F := have h := hF.isBesselFunction .cut
+lemma isCut_complexLevel : hF.complexLevel.IsCut F := have h := hF.isEquivariantFunction .cut
   ⟨⟨h.1, by simpa using h.2⟩,
-    (_root_.exists_norm_le_of_besselSize_le <| hF.rho_eq ▸ hF.inCut_of_ne_zero _ ·)⟩
+    (_root_.exists_norm_le_of_equivarianceSize_le <| hF.rho_eq ▸ hF.inCut_of_ne_zero _ ·)⟩
 
 lemma volumeExponent_eq : hF.complexLevel.volumeExponent =
   s := by simp [volumeExponent, hF.k_eq]
-/-- For F satisfying `IsCutBessel`, some L ≥ ρ makes p, q heads of length j for the gauge of size
+/-- For F satisfying `IsCutEquivariant`, some L ≥ ρ makes p, q heads of length j for the gauge of size
 L, and L^K ≤ R^{(K+6)(2j+1)}·𝗁(p)𝗁(q), 𝗁 = `headWeight` K j, for every R ≥ ρ bounding all
 |p₁⋯p_l|, |q₁⋯q_l|, l ≤ j. -/
 lemma exists_gauge_isHead j p q K : ∃ L, ∃ h : ρ ≤ L, (hF.gauge h).IsHead j p ∧ (hF.gauge h).IsHead
@@ -50,10 +50,10 @@ include hj
 variable [Nonempty I]
 /-- Let F be cut, j ≤ ϱ, p, q heads for L ≥ ρ, W Bessel, supported on points near at j, ‖W‖₂² ≤
 ε²|I|, ε ≥ 0, t ≥ 1, f ≤ `Level.formMajorant`, and f² ≤ (π^kρ^{24k}t^{−s})²`Gauge.selfNormProduct`
-if t > 1. Then `IsCutBessel.formConst`·κ_j∫ f d𝖬 ≤ ΘL^{10⁹(ϱ+1)⁴}ρ^{24k}t^{9.9·10⁶(ϱ+1)³−s}ε, with k
+if t > 1. Then `IsCutEquivariant.formConst`·κ_j∫ f d𝖬 ≤ ΘL^{10⁹(ϱ+1)⁴}ρ^{24k}t^{9.9·10⁶(ϱ+1)³−s}ε, with k
 = rank X₀, κ_j = `Level.headDensity`, Θ = `Shape.bandConst`. -/
 lemma formConst_mul_lintegral_le (hW : Place.IsBessel W 1)
-  (hε : ∫⁻ y, ‖W y‖ₑ ^ 2 ∂besselQuotMeasure ≤ .ofReal ε ^ 2 * card I) (ε0 : 0 ≤ ε) {hL : ρ ≤
+  (hε : ∫⁻ y, ‖W y‖ₑ ^ 2 ∂levelUnipotentQuotMeasure ≤ .ofReal ε ^ 2 * card I) (ε0 : 0 ≤ ε) {hL : ρ ≤
   L} (hp : (hF.gauge hL).IsHead j p) (hq : (hF.gauge hL).IsHead j q) (hs : ∀ {y}, W y ≠ 0 →
   hF.complexLevel.IsNear j y) {f} (ht : 1 ≤ t) (hf : f ≤ hF.complexLevel.formMajorant j p q F W)
   (h : ∀ {x}, 1 < t → f x ^ 2 ≤ .ofReal ((π * ρ ^ 24) ^ 𝔰.k / t ^ s) ^ 2 *
@@ -98,7 +98,7 @@ lemma formConst_mul_lintegral_le (hW : Place.IsBessel W 1)
     ⟨k, j, l, by simpa using (hasMatSize_box _ l).sub (hasMatSize_box _ j)⟩⟩)
     b d fun a h ↦ (Set.not_subset.1 (m ⟨a, h, measure_mono ·⟩)).elim fun c ⟨d, r⟩ ↦ ⟨.mk0 c
     (r <| by simp [·]; bound), d, by simp [RealPlaceSizes.gauge] at r ⊢; grw [← r, inv_inv]⟩)⟩
-/-- If F satisfies `IsCutBessel`, j ≤ ϱ and p, q are sequences in ℂ^×, the majorant 𝓘_j⁺
+/-- If F satisfies `IsCutEquivariant`, j ≤ ϱ and p, q are sequences in ℂ^×, the majorant 𝓘_j⁺
 (`Level.formMajorant`, both functions equal to F) has finite integral over G₁ for the measure 𝖬
 of the level. -/
 lemma lintegral_formMajorant_ne_top : ∫⁻ x, hF.complexLevel.formMajorant j p q F F x
@@ -107,7 +107,7 @@ lemma lintegral_formMajorant_ne_top : ∫⁻ x, hF.complexLevel.formMajorant j p
   zero_le_one a b hF.isCut_complexLevel.isNear_of_ne_zero le_rfl le_rfl (by simp)).not_gt
   (by simp [headDensity, formConst, prod_eq_zero_iff, toReal_ne_zero, ne_of_gt, invariantMeasureRatio_spec])
 /-- For a cut F, j ≤ ϱ, |ω| ≤ 1: if `Level.formModulus`² ≤ (π/|y|)^{2(k−1)}·`Gauge.selfNormProduct`
-at all positions in every gauge with head p, then |`IsCutBessel.formConst`·𝓘_j(p, q; ω)| ≤ Θ
+at all positions in every gauge with head p, then |`IsCutEquivariant.formConst`·𝓘_j(p, q; ω)| ≤ Θ
 b^{2000n⁹} ℓ_{k−n⁷}(1/|y|) 𝗁(p)𝗁(q), with ℓ = `dampedPower`, 𝗁 = `headWeight` n⁶ j, n = ϱ+1. -/
 lemma norm_floorForm_le
     (y : ℂˣ) {ω} (hω : ∀ x, ‖ω x‖ ≤ 1) (h : ∀ Γ : Gauge hF.complexLevel,

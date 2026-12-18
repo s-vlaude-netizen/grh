@@ -18,7 +18,7 @@ attribute [local simp ←] dotProduct_mulVec replicateCol_mulVec
 and weights of ν be below the number of positive signs of Z. For integrable terms, the theta
 integral with characters νυ^b has coefficient 0 at invertible T with ȷ⁻¹T not totally
 negative. -/
-lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData E] {a b m n}
+lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : OscillatorData E] {a b m n}
   [Fintype a] [Fintype b] [Fintype m] [Fintype n] {r ν} {X : Space E m r} {s} {Y : Space E n s} {t}
   {Z : Space E a t} {D : X.Splitting Z b} {μ ψ δ f g T} [AutChar.HasWeight ν μ ψ] i (hγ : ∀ τ,
   μ τ < negCount (-t)) (ht' : s i = 1) (ht : card b + negCount t = negCount s) (d : δ =
@@ -38,7 +38,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     (.of_ne_zero ((basisFun ℂ _).ne_zero i)) (by ext; simp_all [← replicateRow_vecMul, signMatrix])
   -- no invariant functional on the Fock space: enough negative lines can be rotated
   have K (l : PairFock E t s →L[ℂ] ℂ) (k : ∀ c ∈ maxCompactU s, c.1.1 * (u.1.1 * w) = u.1.1 * w →
-    ∀ v, l (realPairWeil μ 0 (1, mulSingle τ c) v) = l v) : l = 0 := hom_ext fun y ↦ by
+    ∀ v, l (realPairOscillator μ 0 (1, mulSingle τ c) v) = l v) : l = 0 := hom_ext fun y ↦ by
     let f := ((u.1.1 * w).vecMulLinear.prod (of fun i (j : {j // t j = -1}) ↦ y (τ, i,
       j)).vecMulLinear).prod (.funLeft ℂ ℂ (@Subtype.val _ (s · ≠ -1)))
     have : Nonempty {k // s k ≠ -1} := ⟨⟨i, by simp [ht']⟩⟩
@@ -64,8 +64,8 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     convert k (U.of IsHermInvolution.isUnit (1 + (conj η - 1) • vecMulVec (star r) r) ?_)
       (ext ?_) ?_ _
     any_goals simp [← Matrix.ext_iff, signMatrix_eq_posProj_sub, *] <;> grind
-    rw [realPairWeil_apply_apply, weilRep_heisOp, ← map_smul, ← realPairWeil_apply_apply,
-      ← vacVector, ← polyVector_one, realPairWeil_polyVector,
+    rw [realPairOscillator_apply_apply, oscillatorRep_heisOp, ← map_smul, ← realPairOscillator_apply_apply,
+      ← vacVector, ← polyVector_one, realPairOscillator_polyVector,
       Fintype.prod_eq_single τ, map_smul]; congr! 3
     · simp [principalMinor_eq_det, ← posProj.eq_1, *, eq_inv_of_mul_eq_one_right h0,
         eq_sub_of_add_eq hM]
@@ -81,7 +81,7 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
   have c : @IsCompact H _ C := (isCompact_maxCompact.smul _).preimage_val
   obtain ⟨⟨_, A, B⟩, _, _⟩ := exists_compact_superset c, c.compactSpace, c.isClosed
   have law (k : H) h := by simpa [← d, x', -coe_units_inv, (id k⁻¹.2 : k.1⁻¹.mat *
-    x' = _)] using D.sourceTerm_levi _ ν δ 1 1 k x' (pairWeil _ _ δ δ (g, h) f)
+    x' = _)] using D.sourceTerm_levi _ ν δ 1 1 k x' (pairOscillator _ _ δ δ (g, h) f)
   let κ := (haar (@.univ C))⁻¹ • haar (G := C)
   have : MeasurableConstSMul Cᵐᵒᵖ C := ⟨fun c ↦ measurable_mul_const c.unop⟩
   have : (haar (G := C)).IsMulRightInvariant := inferInstance
@@ -92,12 +92,12 @@ lemma centreCoeff_eq_zero_of_not_negative {E} [Field E] [CMType E] [H : WeilData
     (one_smul ..).substr (((haarMeasure_unique ..).congr (haarMeasure_unique _ ⟨⟨_, A.mul c⟩, _,
     subset_interior_mul_left ⟨_, B k.2, k, k.2, rfl⟩⟩)).2 congr($(by simp [Set.preimage,
     (measurableEmbedding_mulRight _).map_apply, ← QuotientGroup.preimage_image_mk_eq_mul]) • _)))
-    zero_ne_one fun k _ ↦ let T (c : C) := θ _ ∘L pairWeil Z Y ν δ (1, k * (c * U))
+    zero_ne_one fun k _ ↦ let T (c : C) := θ _ ∘L pairOscillator Z Y ν δ (1, k * (c * U))
     have e := strongIntegral_apply κ T fun _ ↦ integrable_of_compactSpace (by simp [T]; fun_prop)
-    by simpa [↓law, e, T, Splitting.thetaTerm] using ext_integrated _ (projOn_empty _ (pairWeil _ _
+    by simpa [↓law, e, T, Splitting.thetaTerm] using ext_integrated _ (projOn_empty _ (pairOscillator _ _
       ν δ (1, U⁻¹) _)) fun _ _ _ ↦ DFunLike.congr_fun (K (strongIntegral κ T ∘L (integrated _).flip
       _) fun c _ _ v ↦ let p := U * (mulSingle τ c, 1) * U⁻¹
-      by simpa [← pairWeil_integrated_right ν δ, e, T, p] using integral_mul_right_eq_self (T
+      by simpa [← pairOscillator_integrated_right ν δ, e, T, p] using integral_mul_right_eq_self (T
         · _) ⟨⟨p, matrix_ext_𝔸 (fun w ↦ Matrix.map_mul.trans (show (p.1 w).1.1 * atRealPlace x' w =
         atRealPlace _ w by by_cases w = τ <;> simp [p, U, *])) (Matrix.map_mul.trans (by
           simp [p, U]; apply Matrix.one_mul))⟩, _, ⟨by simpa, by simp⟩, rfl⟩) _)

@@ -69,7 +69,7 @@ lemma local_clauses_of_retract {ℓ} [ThePrime ℓ] [PadicIso ℓ] {E E' m m'} [
   exact .of_jointly_injective le_rfl (by tauto) _ (by tauto) I
   convert H t
   aesop
-  exacts [by rw! [jump, hodgeTateMaps, ← n]; exact (jump_baseChange (φ := 1) (ρ :=
+  exacts [by rw! [jump, cyclotomicWeightMaps, ← n]; exact (jump_baseChange (φ := 1) (ρ :=
     decompRep (r.comp φ) _) _ _ _
     (symm ∘' (Pi.basisFun ..).map_apply (toLin'OfInv q p)) o).symm, IsKilledBy.of_jointly_injective
     ‹_› _ (by tauto) I le_rfl (fun _ ↦ @H (hD.1 b) _ d) Q.map_id (by simp)]
@@ -117,7 +117,7 @@ y of A_inf⊗O has φ^n g·y ∈ O·y for all n ≥ 0, g ∈ G_p, and φ^k s·y 
 pairs (s, k). -/
 lemma exists_unramified_period [Free ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T) (h : ∃ e : ℕ,
   ↑p ∣ (1 - a) ^ e) : ∃ y : Ainf ⊗[ℤ_[p]] T, IsUnit y ∧ (∀ m : FrobGal, ∃ o, m • y = 1 ⊗ₜ o * y) ∧
-  ∀ s k, IsWeilPair s k → (ofAdd k, s) • y = y ∧ s • y = 1 ⊗ₜ a ^ k * y := let φ := (ofAdd 1, 1)
+  ∀ s k, IsFrobeniusPowerPair s k → (ofAdd k, s) • y = y ∧ s • y = 1 ⊗ₜ a ^ k * y := let φ := (ofAdd 1, 1)
   let d := DistribSMul.toLinearMap _ Ainf φ - .id
   let α := (1 : Ainf) ⊗ₜ a
   have ⟨⟨e, b, hb⟩, c⟩ := And.intro h (isAdicComplete_of_free (span {(p : Ainf)}))
@@ -151,9 +151,9 @@ the jumps of the trivial action, and X − ν(s) kills (s, k) for Weil pairs (j(
 
 Known result: Characters with finite image on inertia are potentially crystalline of weight 0. -/
 lemma isPotCrys_of_unramified_char [Algebra (PadicAlgCl p) T] [IsScalarTower ℤ_[p] (PadicAlgCl p) T]
-  (hj : IsOpenEmbedding 𝒥.toGp) (c : Continuous ν) (hI : ∀ᶠ g in 𝓝 1, IsWeilPair (toGp g) 0 →
+  (hj : IsOpenEmbedding 𝒥.toGp) (c : Continuous ν) (hI : ∀ᶠ g in 𝓝 1, IsFrobeniusPowerPair (toGp g) 0 →
   ν g = 1) {ρ : Γ →* End _ T} (e : ∀ g x, ρ g x = (ν g).1 • x) : IsPotCrys ρ ∧ jump ρ = jump
-  (1 : Γ →* End _ T) ∧ ∀ s k, IsWeilPair (toGp s) k → IsKilledBy ρ s k (X - C (ν s).1) := by
+  (1 : Γ →* End _ T) ∧ ∀ s k, IsFrobeniusPowerPair (toGp s) k → IsKilledBy ρ s k (X - C (ν s).1) := by
   have ⟨U, hU⟩ := NonarchimedeanGroup.is_nonarchimedean _ (mem_comap'.1 (nearOne_eq_nhds_one hj ▸
     hI.and (Metric.continuous_iff'.1 (Units.continuous_val.comp c) 1 1 one_pos)))
   have ⟨L, ⟨_, f, n, _⟩, _⟩ := IsLocalGalois.of_finite (U ⊓ ⟨_, 𝒥.2.1⟩)
@@ -173,7 +173,7 @@ lemma isPotCrys_of_unramified_char [Algebra (PadicAlgCl p) T] [IsScalarTower ℤ
     (by fun_prop) : IsClosed {g | Θ (toAlgHom ..) (toGp g⁻¹ • y) = ν g * Θ (toAlgHom ..) y}) _
     (Set.MapsTo.closure (by rintro _ ⟨⟨k, ⟨_, u, i, rfl⟩, hi⟩, rfl⟩; exact ⟨φ ^ k * i, by simp [↓W
     (toGp (φ ^ k * i))⁻¹ (f * k)
-    (by simpa [IsWeilPair, residueCard_padic, ↓n] using! (hφ.pow k).mul_iff.2 hi), Θ,
+    (by simpa [IsFrobeniusPowerPair, residueCard_padic, ↓n] using! (hφ.pow k).mul_iff.2 hi), Θ,
     b, (hU u _).1 (inv_mem hi), coe_eq]⟩) continuous_subtype_val (F hφ ⟨toGp g⁻¹, by simpa⟩)))⟩⟩
   let Φ := Algebra.TensorProduct.map (toAlgHom ℤ_[p] Ainf Bcris) ((toAlgHom _ _ T).comp O.1.val)
   have P (m : FrobGal) h g x y : tensorAction _ m (ρ g) (1 ⊗ₜ x * Φ y) =

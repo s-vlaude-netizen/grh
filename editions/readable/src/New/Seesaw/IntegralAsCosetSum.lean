@@ -64,7 +64,7 @@ J and finite (A ∩ B_f)-stable T ⊆ G_f/J, if mult ≠ 0 where f ≠ 0 and ∫
 f(ρt)dρ = [K₀:J]a(t_∞)b(t_f) for t_f ∈ T.
 
 Unfolded periods as finite sums with controlled denominators. -/
-lemma Grading.exists_integral_eq_sum_over_cut [WeilData E]
+lemma Grading.exists_integral_eq_sum_over_cut [OscillatorData E]
     A [k : IsLevel A] (a : _ → ℂ) : ∃ κ, ∀ {P y J T}
   [IsLevel J] (b : _ ⧸ J → ℂ), Y.IsGeneric P → V.IsAutomorphic y → let f :=
     P * y; Integrable f Y.ratBessel.qms → (∀ p : Y.besselFin, ↑p ∈ A → ∀ t, t ∈ T ↔ p • t ∈ T) →

@@ -101,7 +101,7 @@ abbrev LValueData.auxPair (X : LValueData E n) := AuxPair.mk _ 1 (stdSpace ..)
     (@chosenIndexEmb n (Fintype.card_pos_iff.1 X.one_lt_card.le)) 0 (Pi.single 1 <|
   X.jetDeg ·) 0 _ _ _ X.hasWeight X.unramified X.one_lt_card
 
-variable [WeilData E] (X : LValueData E n) (x : GInf E X.auxPair.signs) {D : Data P} (p :
+variable [OscillatorData E] (X : LValueData E n) (x : GInf E X.auxPair.signs) {D : Data P} (p :
   @Data.Pair P D)
 /-- The jets of the one-row weight of X, derivatives scaled by c, of the datum f moved by the
 finite points (g, h) of U(1) × U(n). -/
@@ -111,12 +111,13 @@ def LValueData.kernelValue c f g h :=
 attribute [local simp] Kernel.ω_ω LValueData.kernelValue AuxPair.κ detPow mixedWeight highestWeightRep
   rep_apply_apply
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma LValueData.isLiftWeight : IsLiftWeight Unit n X.auxPair.κ
   (-X.jetDeg ·) 0 := by simp_all [IsLiftWeight, FitsRanks, X.one_lt_card, le_of_lt, ne_of_gt]; rfl
 
 instance LValueData.a_hasWeight : X.auxPair.a.HasWeight X.auxPair.detExp 1 :=
-  (WeilData.hasWeight_upsilonU1_pow _).of_weight_eq (by simp [funext_iff])
+  (OscillatorData.hasWeight_upsilonU1_pow _).of_weight_eq (by
+                                                        simp [funext_iff])
 
 instance LValueData.b_hasWeight : X.auxPair.b.HasWeight (-X.jetDeg ·) X.ψ :=
   X.hasWeight.hasWeight_rankTwist.of_weight_eq (by simp)
@@ -125,13 +126,13 @@ auxiliary pair of X, with scale 1 and level all of U(1)(𝔸_f). -/
 abbrev LValueData.liftKernel :=
   thetaKernel X.isLiftWeight 1 X.a_hasWeight X.b_hasWeight ⊤
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 @[simp] lemma LValueData.conjWeylRep_eq_one :
   conjWeylRep X.auxPair.κ 0 x = 1 := by simp_all [conjWeylRep, schur_eq_one]
 /-- For fixed g in U(1), the function h ↦ `LValueData.kernelValue` of the datum Υ at (g, h), as an
 algebraic form on V = I_n; Υ = `AuxPair.auxDatum`. -/
 def LValueData.kernelForm (g : Gf E Unit) : X.auxPair.FormV :=
-  have t k := by ext1; simpa using! congr(X.kernelValue 1 $(X.auxPair.pairWeil_upsilon 1 ⟨k, _⟩ _
+  have t k := by ext1; simpa using! congr(X.kernelValue 1 $(X.auxPair.pairOscillator_upsilon 1 ⟨k, _⟩ _
                    (by aesop)) g _);
   ⟨⟨X.kernelValue 1 X.auxPair.auxDatum g, mem_smoothFunctions_of_eigen _ isOpen_levelOf t,
     fun γ h ↦ by simpa using! X.liftKernel.3 1 γ (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1⟩,
@@ -149,14 +150,15 @@ lemma LValueData.kernelForm_invariant : stdRatPoints.FixesLeft X.kernelForm ∧ 
   rightStab X.kernelForm := by
   constructor <;> rintro _ ⟨k, e⟩ g <;> simp only [kernelForm] <;> congr 2 with h : 1
   simpa [e, weightRep] using! X.liftKernel.3 k 1 (X.liftKernel.ω (g, h) X.auxPair.auxDatum) 1
-  have := congr(X.kernelValue 1 $(X.auxPair.pairWeil_upsilon k 1 1 (by simp_all)) g h); aesop
+  have := congr(X.kernelValue 1 $(X.auxPair.pairOscillator_upsilon k 1 1 (by
+                                                                       simp_all)) g h); aesop
 
 lemma LValueData.trivialLift_eq_stdClassSum_translate g : X.trivialLift = stdClassSum X.chosenLevel
   (X.kernelForm <| · * g) := by rw [stdClassSum, classSum_eq_relIndex_smul le_rfl g _
   fun _ ↦ X.kernelForm_invariant.elim apply_doubleCoset_out _] <;> simp [trivialLift,
   SetLike.ext_iff, mul_comm' g]
 section
-omit [WeilData E]
+omit [OscillatorData E]
 /-- The polynomial `toPoly` of a coordinate vector η is obtained from the polynomial that
 the auxiliary pair data of X attach to η by renaming each variable c to the variable with row index
 (c.1, c.2.1) and column 0. -/
@@ -173,12 +175,12 @@ lemma LValueData.harmonicPoly_eq_schurCoeffPoly η : X.auxPair.harmonicPoly η =
     ← mulVec_transpose] using! (schur_mulVec_highestWeightRepEval X.isLiftWeight.1 (z ⟨·, ·, ·⟩) 1 ▸
     X.toPoly_eq_rename_harmonicPoly η ▸ eval_toPoly .. :).trans (dotProduct_comm ..)
 end
-lemma LValueData.theta_pairWeil_fockDatum η y g h :
+lemma LValueData.theta_pairOscillator_fockDatum η y g h :
   θ _ (X.auxPair.pairThetaKernel.ω ((x, g), y, h) (X.auxPair.fockDatum η)) = pairingMatrixForm (star η)
   (conjWeylRep _ X.auxPair.detExp y⁻¹ (X.kernelForm g h)) := by
-  erw [pairWeil_integrated_all, pairingMatrixForm_apply, mulVec_mulVec, dotProduct_mulVec,
+  erw [pairOscillator_integrated_all, pairingMatrixForm_apply, mulVec_mulVec, dotProduct_mulVec,
     dotProduct_schurJet_mulVec]
-  simp [harmonicPoly_eq_schurCoeffPoly, realPairWeil_schurCoeffPoly X.isLiftWeight]
+  simp [harmonicPoly_eq_schurCoeffPoly, realPairOscillator_schurCoeffPoly X.isLiftWeight]
 
 /-- If all jet degrees vanish, every coordinate of `LValueData.kernelForm` at finite points g, h is
 the theta kernel `modKernel` with characters 1 and b, polynomial 1 and the datum
@@ -188,13 +190,13 @@ lemma LValueData.kernelForm_of_jetDeg_eq_zero g h (k : X.jetDeg = 0) i : X.kerne
   (X.levelModulus 2) (X.auxPair.resDetDatum fun i ↦ ·.map (levelResidueAt i)) 1 (1, g) (1, h) := by
   simp [kernelForm, mulVec_apply_eq_sum]
   erw [← LinearMap.sum_apply, ← map_sum, jet_jetSeries_eq_theta,
-    ← pairWeil_integrated_fin]; congr; simp [AuxPair.a]
+    ← pairOscillator_integrated_fin]; congr; simp [AuxPair.a]
   apply C_injective; simpa [nablaBasis_eq_one, schurDetExp, k, smul_eq_C_mul] using
     sum_schur_smul_nablaBasis X.isLiftWeight.1 ..
 
 lemma LValueData.theta_eq_inner_kernelForm y g' : X.auxPair.θ y (x, g') =
   inner ℂ (X.kernelForm g') y := by simp [inner, innerAt_eq_stdClassSum,
-  AuxPair.θ, conjKernel, pairTheta, X.theta_pairWeil_fockDatum, conj_pairingMatrixForm]
+  AuxPair.θ, conjKernel, pairTheta, X.theta_pairOscillator_fockDatum, conj_pairingMatrixForm]
 /-- Adjointness: for a form Ξ' and a finite point z of U(I₁), the inner product of
 `LValueData.trivialLift` with Ξ' is the class sum over U(I₁), at principal level at the places of M,
 of u ↦ (θΞ')(1, uz), θ the descent `AuxPair.θ`. -/
@@ -202,7 +204,7 @@ lemma LValueData.inner_trivialLift g y : inner ℂ X.trivialLift y = stdClassSum
   (X.auxPair.θ y ⟨1, · * g⟩) := by simpa [theta_eq_inner_kernelForm,
   trivialLift_eq_stdClassSum_translate _ g] using map_classSum (innerSLFlip ℂ y) _
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 /-- The hook constant of the weight κ of the auxiliary pair data of X, in rank |n| at every place,
 equals the product over infinite places τ of (dg τ)!. -/
 lemma LValueData.hookNumber_eq_prod_factorial : hookNumber X.auxPair.κ (rankAt n) = ∏ τ,

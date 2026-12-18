@@ -75,7 +75,7 @@ lemma exists_lifts_linkDiscSq_le [StablyUnram E] [Fintype τ]
     ⟨finAdeleMat ((sᴴ * S.ratPairingMatrix).fromRows
     (l * linkMatrix γ)) * (classBasis c).1, by simp [classCoord, ← Matrix.map_mul, *]⟩
   use e, ⟨_, _, _, of _, h₇, (hn.1 · <| inr ·), by ext; simp [*]⟩
-  obtain ⟨g : (S.latMiddle (𝔸f E)).splitPairingMatrix.submatrix 𝔰.besselFrame id * isotropicFramePair k =
+  obtain ⟨g : (S.latMiddle (𝔸f E)).splitPairingMatrix.submatrix 𝔰.frameIndices id * isotropicFramePair k =
     fromCols 0 (xRows ((S.latMiddle _).framePairingMatrix ↑k⁻¹))ᴴ, q, o⟩ := by
                                                                       simp [↓framePairingMatrix_inv,
     framePairingMatrix, ← ext_iff], congr($(classCoord_pairingMatrix c m u) * a.1.fromBlocks z 0 e.1),
@@ -131,7 +131,7 @@ attribute [-simp] fromBlocks_map
 variable {S : Filling E 𝔰} {c : S.Classes} {γ : S.G E} {m}
 
 lemma HasIntegralLifts.exists_isIntMatrix c' : HasIntegralLifts c γ
-  m → let k := S.termPosition c c' γ; let T := S.latMiddle (𝔸f E); ∃ n : Matrix 𝔰.BesselIndex
+  m → let k := S.termPosition c c' γ; let T := S.latMiddle (𝔸f E); ∃ n : Matrix 𝔰.BasisIndex
       τ _, IsIntMatrix (Ô E) n ∧ zFormPair T * linkMatrix k * n = finAdeleMat (zFormPair
       (S.ratMiddle E)) * m ∧ (isotropicFramePair k)ᴴ * T.splitPairingMatrix * n = 0 ∧ ∀ p, m.toRows₁ =
       fromRows p 0 → n.toRows₂.toRows₁ = S.classCoordX₀ c * p | ⟨_, _, _, w, a, i, e⟩ => ⟨_, i, by

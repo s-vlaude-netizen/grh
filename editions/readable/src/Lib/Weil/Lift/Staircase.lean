@@ -23,7 +23,7 @@ variable {E n n' : Type} [Field E] [CMType E] [Fintype n] {s : n → ℤˣ}
   (a' : 𝓞 E)
 /-- The additive character y ↦ ψ(tr(yu)) of matrices modulo 𝔪 attached to the matrix u, with ψ
 the chosen primitive additive character of O_E/𝔪. -/
-def traceChar [WeilData E] {𝔪 : Modulus E} (u : Matrix n _ 𝔪.ResRing) (y :
+def traceChar [OscillatorData E] {𝔪 : Modulus E} (u : Matrix n _ 𝔪.ResRing) (y :
   Matrix n' n 𝔪.ResRing) := 𝔪.primAddChar (y * u).trace
 
 section
@@ -35,10 +35,10 @@ variable {E n n' : Type} [Field E] [NumberField E] [IsCMField E] [Fintype n] {s 
 
 variable (s o u γ e) in
 /-- The subspace of Fock vectors v such that x ↦ ℓ(Ω(x,1)v)
-(Ω = `realPairWeil` γ e) is holomorphic of weight u for the
+(Ω = `realPairOscillator` γ e) is holomorphic of weight u for the
 order o, for every bounded linear functional ℓ. -/
 def holomorphicData : Set (PairFock E s s') := {v | ∀ ℓ : _ →L[ℂ] ℂ,
-  IsHolOfWeight s o u (ℓ <| realPairWeil γ e ⟨·, 1⟩ v)}
+  IsHolOfWeight s o u (ℓ <| realPairOscillator γ e ⟨·, 1⟩ v)}
 
 /-- For every adelic g, the function h ↦ F(g·(h,1)) on the archimedean group is holomorphic of
 weight u for the order o (`IsHolOfWeight`). -/
@@ -55,8 +55,8 @@ lemma prod_mem_holomorphicData (ho : IsPosFirstOrder s o) {P l' ν : _ → _} {l
   ∀ w a b, s a = s b → o a < o b → l w a < l w b) (h : ∀ w, (std (R := n') 1 s (γ w)
   (-e w)).IsJointHighest (l' w) (-l w) (P w) (ν w) (u w)) {Q} (q : Q = ∏ w, (P w).rename (w, ·)) :
   Q ≠ 0 ∧ polyVector _ Q ∈ holomorphicData s 1 o u γ e := ⟨by simp_all [IsJointHighest,
-  prod_eq_zero_iff, Prod.mk_right_injective], fun ℓ ↦ by simpa [q, realPairWeil, pairHomInf,
-  realWeil_piTensor, ← piTensor.map_smul_univ, ← prod_inv_distrib, ← piTensor_polyVector] using!
+  prod_eq_zero_iff, Prod.mk_right_injective], fun ℓ ↦ by simpa [q, realPairOscillator, pairHomInf,
+  realOscillator_piTensor, ← piTensor.map_smul_univ, ← prod_inv_distrib, ← piTensor_polyVector] using!
   (HCParam.IsKHighest.isHolOfWeight_coeffMap ho.1 (h · |>.2.1.imp_right fun k a b ↦ by
   obtain ⟨⟨⟩, ⟨⟩⟩ := units_eq_one_or (s a), units_eq_one_or (s b) <;> simp_all [↓k, IsPosFirstOrder,
     lt_asymm, swap_oscRows_E, pairSign, raiseOp, lowerOp, IsHarmonic, IsJointHighest]; aesop)
@@ -67,18 +67,18 @@ lemma prod_mem_holomorphicData (ho : IsPosFirstOrder s o) {P l' ν : _ → _} {l
 weight (κ, e′) of the definite second group with its Weil action. If f of the highest vector
 is holomorphic of weight u, so is every f(ξ̄). -/
 lemma mem_holomorphicData_of_highestVector {κ e' l ξ} (f : _ →ₗ[ℂ] _) (hl : ∀ w, (l w).Injective)
-  (law : ∀ y ξ, realPairWeil γ e (1, y) (f (star ξ)) = f (star (conjWeylRep (n := n') κ e' y ξ)))
+  (law : ∀ y ξ, realPairOscillator γ e (1, y) (f (star ξ)) = f (star (conjWeylRep (n := n') κ e' y ξ)))
   (h : f (highestVector κ l) ∈ holomorphicData s 1 o u γ e) : f ξ ∈ holomorphicData s 1 o u γ e :=
   (Finsupp.mem_span_range_iff_exists_finsupp.1 (Not.imp_symm Submodule.exists_le_ker_of_notMem
   fun ⟨φ, a, k⟩ ↦ a (highestVector_cyclic hl e' φ (star ξ) (.inr (Submodule.span_le.1 k ⟨·,
   rfl⟩))))).elim fun c q ℓ ↦ by simpa [eq_star_of_eq_star q, Finsupp.sum, ← law, rep_apply_apply,
-  star_highestVector] using (IsHolOfWeight.sum _ (h <| ℓ ∘L realPairWeil γ e ⟨1, ·⟩))
+  star_highestVector] using (IsHolOfWeight.sum _ (h <| ℓ ∘L realPairOscillator γ e ⟨1, ·⟩))
 
-lemma isAdelicHol_pairTheta {s' : n' → _} [WeilData E] {S T a b φ ψ v f k} [AutChar.HasWeight a γ φ]
+lemma isAdelicHol_pairTheta {s' : n' → _} [OscillatorData E] {S T a b φ ψ v f k} [AutChar.HasWeight a γ φ]
     (h : v ∈ holomorphicData s s' o u γ e) [AutChar.HasWeight b e ψ] :
   IsAdelicHol o u (pairTheta S T a b (integrated _ v f) ⟨·, k⟩) := (by
-  simpa [← pairWeil_integrated S T a b, rep_apply_apply] using! h <|
-    θ _ ∘L pairWeil _ _ a b ⟨·, k⟩ ∘L (integrated _).flip f)
+  simpa [← pairOscillator_integrated S T a b, rep_apply_apply] using! h <|
+    θ _ ∘L pairOscillator _ _ a b ⟨·, k⟩ ∘L (integrated _).flip f)
 
 open Matrix.Norms.L2Operator in
 /-- For an element u of the archimedean group, the maximum over infinite places of the operator
@@ -130,10 +130,10 @@ end
 
 variable {n n' E : Type} [Field E] [CMType E] {ι : Type*} [Fintype ι] {w : ι → FinPlace E}
   (f : (∀ _, Matrix n' n _) → ℂ) [Fintype n] [Fintype n'] {x y : n' × n → 𝔸f E} {𝔪 : Modulus E}
-      [WeilData E] {s : n → ℤˣ}
+      [OscillatorData E] {s : n → ℤˣ}
   {s' : n' → ℤˣ} (V : Space E n s) (V' : Space E n' s')
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma isSchwartzBruhat_residueDatum (hw : ∀ i j, star (w i) ≠ w j) :
   IsSchwartzBruhat (Set.range w) (residueDatum w f) := (exists_modulus_places_eq hw).rec fun _ ⟨h,
   _⟩ ↦ h ▸ liftFn_eq_residueDatum h f ▸ isSchwartzBruhat_liftFn ..
@@ -164,7 +164,7 @@ lemma exists_heis_vacElem_eq_sum_modDatum {g} (h : ideal 𝔪 = span {star g}) (
 
 variable {E n n' : Type}
 
-lemma mul_modKernel_mem_rapidOfLevel [Field E] [CMType E] [Fintype n] [Fintype n'] [WeilData E]
+lemma mul_modKernel_mem_rapidOfLevel [Field E] [CMType E] [Fintype n] [Fintype n'] [OscillatorData E]
   {s s'} {S : Space E n s} {T : Space E n' s'} {a b 𝔪 N F} (h𝔪 : 𝔪.ideal = .span {N}) {e ψ} [hb :
   AutChar.HasWeight b e ψ] (hF : F ∈ rapidOfLevel S N) Ψ Q h (hψ : ∀ w ∉ 𝔪.places,
   ψ w = 1 := by simp) : F * (modKernel S T a b 𝔪 Ψ Q · h) ∈ rapidOfLevel S N := by

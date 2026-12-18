@@ -10,7 +10,7 @@ open AddSubgroup Fin DoubleCoset ENNReal Finset Fintype LinearMap MatMul Matrix 
 attribute [-simp] Nat.cast_mul
 
 attribute [local simp] frameVolume_mul_left Filling.minorNorm Filling.basisScale prod_eq_zero_iff
-  Subgroup.mem_sup_left realFramePairingMatrix_mul_invariant div_pow mul_pow unipotentOf_mem_besselU0
+  Subgroup.mem_sup_left realFramePairingMatrix_mul_invariant div_pow mul_pow unipotentOf_mem_frameFixingUnipotent
 
 variable {E} [Field E] [CMType E] [StablyUnram E] {𝔰} {S : Filling E 𝔰} [S.IsAdmissible] {j :
   Fin (𝔰.ϱ + 2)} {c s c' γ} (hk : γ ∈ S.termsOver c s c') (h : S.HasLevel j γ)
@@ -28,25 +28,27 @@ lemma Filling.terms_of_class_spec δ (m : δ ∈ doubleCoset γ (S.classUnip₀ 
   i ∈ S.gIdele • colLattice (Ô E) (xRows ((S.latMiddle _).framePairingMatrix (S.termPosition c c' γ)))ᴴ := by
   obtain ⟨u, ⟨U, hu⟩, x, ⟨X, hx⟩, rfl⟩ := mem_doubleCoset.1 m
   refine ⟨(isStable_hasLevel j _ (inv_mem hu.1) _ hx.1 _).2 h, (framePairingMatrix_inv_mul_mul (inv_mem hu.1)
-    hx.1).trans (by simp_all [mem_besselU0_iff.1]), by simpa using termsOver.mul (.mul U.2 hk) X.2,
+    hx.1).trans (by simp_all [mem_frameFixingUnipotent_iff.1]), by
+                                                       simpa using termsOver.mul (.mul U.2 hk) X.2,
     fun i ↦ ⟨_, ⟨_, (star_mem_Ô <| (S.principalLevel_eq_unitaryLevel.le (x :=
     termPosition ..) U.2).2 (.inr (.inl i)) <| eStar ·), rfl⟩, ?_⟩⟩
   rw [frameMiddle, show frameImage _ = frameImage (S.termPosition c c u * S.termPosition c c' γ) by
     simp [↓frameImage_termPosition, coe_termPosition,
-      classCoord, ↓frameImage_mul_of_mem_besselU0 hx, ↓frameImage_mul]]
-  simp [funext_iff, mul_apply, mulVec_eq_sum, framePairingMatrix, splitPairingMatrix, apply_inr_of_mem_besselU
-    (hu.1.termPosition_mem_besselU c), show star S.gIdele = S.gIdele by ext; simp [gIdele],
+      classCoord, ↓frameImage_mul_of_mem_frameFixingUnipotent hx, ↓frameImage_mul]]
+  simp [funext_iff, mul_apply, mulVec_eq_sum, framePairingMatrix, splitPairingMatrix, apply_inr_of_mem_levelUnipotent
+    (hu.1.termPosition_mem_levelUnipotent c), show star S.gIdele = S.gIdele by
+                                                                        ext; simp [gIdele],
     ← Units.smul_def, mul_comm]
 
 set_option synthInstance.maxHeartbeats 200000 in
 seal Finset.univ Finset.sum Finset.prod in
 /-- Under `Filling.IsAdmissible`, if γ has level j and h_c⁻¹γh_c' ∈ K, the sum of
 `Filling.schurIntegral` over 𝖴⁰_c(g)γ𝖴⁰_c'(g) is at most
-ν·#`Filling.BesselCoord`·τ²·(b⁴g)^(−min(ϱ,j)kf)·(i/√D)^(k+1), τ = `Filling.tailScale`, i the index
+ν·#`Filling.EquivariantCoord`·τ²·(b⁴g)^(−min(ϱ,j)kf)·(i/√D)^(k+1), τ = `Filling.tailScale`, i the index
 `Filling.xRowsIndex` of h_c⁻¹γh_c', D = `Filling.minorNorm` j γ, ν = `Filling.unipCovolume`,
 f the number of infinite places. -/
 lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c) (S.classUnip₀ c'),
-  S.schurIntegral c c' δ ≤ .ofReal (S.unipCovolume * (card S.BesselCoord * S.tailScale ^ 2 *
+  S.schurIntegral c c' δ ≤ .ofReal (S.unipCovolume * (card S.EquivariantCoord * S.tailScale ^ 2 *
   (S.b ^ 4 * S.g)⁻¹ ^ (min 𝔰.ϱ j * 𝔰.k * numInfPlaces E) * (S.xRowsIndex j (S.termPosition c c'
   γ) / √(S.minorNorm j γ)) ^ (𝔰.k + 1))) := S.of_size_bounds fun g τ b t _ _ N ν o _ _ ↦ by
   have D v : _ = _ * Φ v (leadingMinor (S.frameProducts γ) j) :=
@@ -60,7 +62,7 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
   grw [lintegral_boxCutoff_le_of_average c volume this (by simp [s]) _ (fun u hu y ↦ by
     conv_lhs => rw [doubleCoset, ← smul_coe_set hu, smul_mul_assoc, smul_mul_assoc,
       ← Set.image_smul, tsum_image (S.schurWeight c' · _) (by simp)]
-    simp [schurWeight, ratToInf_mem_besselU0 hu.2, doubleCoset]) (ball 0 1) (by
+    simp [schurWeight, ratToInf_mem_frameFixingUnipotent hu.2, doubleCoset]) (ball 0 1) (by
     repeat refine (Measure.pi_ball _ _ one_pos).ge.trans' (one_le_prod'' fun _ ↦ ?_)
     simpa using! one_le_two.trans two_le_pi) fun u hu y hy ↦ ?_]; rotate_right
   set X := @ball _ (_) _ 1
@@ -97,11 +99,12 @@ lemma Filling.tsum_schurIntegral_le : ∑' δ : doubleCoset γ (S.classUnip₀ c
     pow_le_tailScale (by grw [finrank_range_le]; simp; lia)]
   swap; grw [X.indicator_le_self .., schurWeight, boxCutoff, Set.indicator_le_self .., W p hp]
   gcongr
-  cases mem_besselU0_iff_unipotentOf.1 (hu v)
-  grw [← hK v _ _ _ (((G p _).1.ratToInf v).besselU_mul (inv_mem (mul_mem (hu v)
-    (unipotentOf_mem_besselU0 _ : s (a - L q) v ∈ _))).1)] <;> simp [mul_assoc, s, *,
+  cases mem_frameFixingUnipotent_iff_unipotentOf.1 (hu v)
+  grw [← hK v _ _ _ (((G p _).1.ratToInf v).levelUnipotent_mul (inv_mem (mul_mem (hu v)
+    (unipotentOf_mem_frameFixingUnipotent _ : s (a - L q) v ∈ _))).1)] <;> simp [mul_assoc, s, *,
     frameX₀Part_unipotentOf_inv_mul, ← ext_iff]
-  simpa [↓mul_inclMatrix, ↓basisScale_besselFrame, L, W p hp, by simpa using congrFun₂ (M _ p.2),
+  simpa [↓mul_inclMatrix, ↓basisScale_frameIndices, L, W p hp, by
+                                                                 simpa using congrFun₂ (M _ p.2),
     mul_apply, mul_sum, R, *, add_left_comm (_ * _), add_mul, add_sub, e, ← castSucc_mk, sum_mul,
     inclMatrix, frameX₀Part, diagonal_apply, add_assoc, sub_eq_iff_eq_add'] using fun _ _ ↦
     sum_congr _ _ (by have := o.ne'; simp [*, field, ← Complex.ofReal_pow])
@@ -133,9 +136,9 @@ lemma Filling.tsum_amplitudeAbs_class_le (k : S.termDiscNorm γ ≤ S.N ^ numInf
   .ofReal (S.unipCovolume * S.classSize j (S.classGauge j c c' γ)) := of_size_bounds (by
   intros; let : MeasurableSpace (S.G E) := ⊤; have := h.minorNorm_pos
   grw [classSize, classGauge, max_eq_right k, ← show S.N ^ numInfPlaces E * S.tailScale ^ 8 /
-    (S.tailScale ^ 32) ^ min 𝔰.ϱ j * S.besselEnergy ≤ ite .. by
+    (S.tailScale ^ 32) ^ min 𝔰.ϱ j * S.equivarianceEnergy ≤ ite .. by
     grw [N_le, ← pow_mul, pow_le_tailScale (by lia), ← pow_succ']; split
-    grw [← IsAdmissible.besselEnergy_le, div_le_self]
+    grw [← IsAdmissible.equivarianceEnergy_le, div_le_self]
     any_goals gcongr
     repeat bound, ← ENNReal.pow_le_pow_left_iff, ← lintegral_count, sq_lintegral_le .of_discrete
     .of_discrete fun δ ↦ amplitudeAbs_sq_le, lintegral_count, lintegral_count,
@@ -145,5 +148,5 @@ lemma Filling.tsum_amplitudeAbs_class_le (k : S.termDiscNorm γ ≤ S.N ^ numInf
     (S.termPosition c c' γ)⁻¹ by simp [termPosition, mul_assoc], show S.minorNorm j γ⁻¹ =
     S.minorNorm j γ by simp [abs_norm_eq_prod_norm_sq, leadingMinor, ← conjTranspose_submatrix],
     ← ofReal_mul, ← ofReal_pow, mul_pow, mul_pow, sq_sqrt, ← sq_sqrt this.le, sqrt_sq, pow_mul
-    _ 4 2, pow_mul _ 4 8, tailScale_pow_four, IsAdmissible.card_besselCoord_le] <;> try positivity
-  congr! 1; push_cast [besselEnergy, columnDim, div_pow, inv_pow]; field)
+    _ 4 2, pow_mul _ 4 8, tailScale_pow_four, IsAdmissible.card_equivariantCoord_le] <;> try positivity
+  congr! 1; push_cast [equivarianceEnergy, columnDim, div_pow, inv_pow]; field)

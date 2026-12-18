@@ -211,7 +211,7 @@ lemma Parameters.N₁_mul_α_mem : P.N₁ s * (P.α s).1 ∈ Ô _ := by simp_all
 /-- `-1/√(-d)`, `P.α s` and a splitting character `υ` are Weil data for `E`. For `υ`: every root of
 unity is `δ/δ̄` for a unit `δ` of norm `1` over `K`; `i (ζ - 1)` is such a unit, and its conjugate
 is `ζ⁻¹` times it; take powers. -/
-instance Parameters.instWeilDataE : WeilData (P.E s) := by
+instance Parameters.instOscillatorDataE : OscillatorData (P.E s) := by
   have := (nonempty_splittingChar fun (y : P.E s) h ↦
     (exists_zeta_pow_eq h).choose_spec.2 ▸ let m := P.N₁ s / 4
     have N : norm P.K (P.zetaInt s ^ m * (P.zetaInt s - 1)).val = 1 := by erw [map_mul,

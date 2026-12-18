@@ -17,11 +17,11 @@ attribute [local simp] semichar Splitting.frameAt Splitting.finFrameVector omega
   mulVec_finVec finVec.eq_1 rep_apply_apply
 
 variable {E n n₀ p : Type} [Field E] [CMType E] [Fintype n] [Fintype n₀] [Fintype p] {s s₀}
-  {V : Space E n s} {V₀ : Space E n₀ s₀} [WeilData E] (D : V.Splitting V₀ p)
+  {V : Space E n s} {V₀ : Space E n₀ s₀} [OscillatorData E] (D : V.Splitting V₀ p)
 
 /-- The map f ↦ zero term along D of v ⊗ f, where v is the Fock vacuum moved by a chosen real
 element adapted to D: the finite part of the constant term. -/
-@[local simp] def zeroTermFin := D.zeroTerm ∘L V.integrated (realWeil
+@[local simp] def zeroTermFin := D.zeroTerm ∘L V.integrated (realOscillator
   (blockU (D.exists_isAdapted_and_frame_eq 1).choose.1) vacVector)
 
 unseal finitePart in
@@ -80,7 +80,7 @@ open Finset Fintype Grading Kronecker Matrix Space Splitting
 
 attribute [-simp] Unitary.mul_star_self_of_mem
 
-variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [WeilData E] [Fintype ι] [Fintype
+variable {E ι ι' ι'' X X' X'' X₀ q : Type} [Field E] [CMType E] [OscillatorData E] [Fintype ι] [Fintype
   ι'] [Fintype ι''] [Fintype X] [Fintype X'] [Fintype X''] [Fintype X₀] [Fintype q] {ε ε' ε'' s s'
   s''} {V : Space E ι ε} {V' : Space E ι' ε'} {V'' : Space E ι'' ε''} {N p} (Y : Grading V N X s)
   (Y' : Grading V' N X' s') {Y'' : Grading V'' N X₀ s''} {w : ι → ℤ} (Y'' : Grading V'' N X₀ s'')
@@ -95,7 +95,7 @@ structure GradeZeroPart (V : Space E ι ε) (V'' : Space E _ ε'') (wt : ι → 
   pairingMatrix_incl : inclᴴ * V.J * incl = V''.J
   grade_add a b : V.J a b ≠ 0 → wt a + wt b = 0
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma ratCoordMatrix_sum g : (V.sum V').ratCoordMatrix (.sum g) = fromBlocks
   (V.ratCoordMatrix g.1) 0 0 (V'.ratCoordMatrix g.2) := by simp [ratCoordMatrix_eq, sum, blockGL]
 
@@ -129,7 +129,7 @@ def stackedT := fromRows (V.formAdjoint V' (Y.stringMap Y')) (Y'.stringMap Y'')
 multiplied by α⁻¹. -/
 def stackedTFin := finCoord (V'.homAtPoint (flipSum V V'') (stackedT Y Y' Y''))
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma inclX_mul_stringMap_mul_inclX_inv g g' : V'.ratCoordMatrix (Y'.inclX g') * Y.stringMap Y' *
   V.ratCoordMatrix (Y.inclX g)⁻¹ = Y.stringMap Y' := by
   simp [← map_inv, stringMap, reindex_equiv Y.indexEquiv, reindex_equiv Y'.indexEquiv]
@@ -176,9 +176,9 @@ lemma ArrowPair.arrowTensor_finEval (Φ Ψ : finitePart _) : arrowTensor (D.finE
 /-- The constant term along `ArrowPair.splitting` intertwines the action of U(X) × U(X') × U(X₀)
 through V, V', V'' with the action of (g, g', D.embX k) for X, X', X'', both normalised by the
 splitting characters of a and b. -/
-lemma ArrowPair.zeroTerm_splitting_tripleWeil a b g g' k f :
-    D.splitting.zeroTerm (tripleWeil a b (Y.inclX g, Y'.inclX g', Y''.inclX k) f) =
-  tripleWeil a b (g, g', D.embX k) (D.splitting.zeroTerm f) := by
+lemma ArrowPair.zeroTerm_splitting_tripleOscillator a b g g' k f :
+    D.splitting.zeroTerm (tripleOscillator a b (Y.inclX g, Y'.inclX g', Y''.inclX k) f) =
+  tripleOscillator a b (g, g', D.embX k) (D.splitting.zeroTerm f) := by
   obtain ⟨j, rfl⟩ := D.string_spec.2.1 ▸ D.string_spec.1.tsub_odd odd_one; let w :=
     Y.gradeOf ⊕ᵥ Y''.gradeOf
   let x := G.sum ((Y.inclX g).neg, Y''.inclX k); have : ∀ i l, w i ≠ 0 ∨ w l ≠ 0 →
@@ -192,10 +192,10 @@ lemma ArrowPair.zeroTerm_splitting_tripleWeil a b g g' k f :
     w, ↓reindex_equiv Y'.indexEquiv, ↓@prod_sum_type X', ↓Fin.prod_univ_add, prod_ite, ite_eq_right,
     ← two_mul, apply_ite Matrix.det, det_ratCoordMatrix, ← Equiv.coe_prodComm, -inv_pow]) ?_
   rcases D.zeroPart.splitting.card_eq, card_congr Y'.indexEquiv, D.2, D.3
-  have R r := (removePlanes q (flipSum (stdSpace E X) (stdSpace E X''))).homTarget_zeroTerm_pairWeil
+  have R r := (removePlanes q (flipSum (stdSpace E X) (stdSpace E X''))).homTarget_zeroTerm_pairOscillator
     (stdSpace E X') 1 1 (.sum (1, r)) _ 1 ?_
     (.trans (congrArg _ ?_) ((coord_mul_frame_mul _).2.1 r.mat).2.1)
-  simp_all [x, w, pairWeil, inv_smul_eq_iff₀, splitting, zeroTerm_comp, tripleWeil, smul_smul,
+  simp_all [x, w, pairOscillator, inv_smul_eq_iff₀, splitting, zeroTerm_comp, tripleOscillator, smul_smul,
     det_embX, rankTwist, Odd, Even]
   congr 1; exact mod_cast congrArg _ (Additive.ofMul.injective (by simp; match_scalars <;> omega))
   iterate 2 simp [kAdelic, iAdelic, Space.ratMap, removePlanes, hypSum, sum,
@@ -209,19 +209,19 @@ lemma ArrowPair.zeroTerm_splitting_tripleWeil a b g g' k f :
 /-- The finite evaluation `ArrowPair.finEval` commutes with the finite points of U(X) × U(X') ×
 U(X₀). -/
 lemma ArrowPair.finEval_inclXFin a b {g g' k k' x} (hx : Y''.inclXFin k = x) (e : D.embX (1, k) =
-  (1, k')) Φ Φ' : D.finEval (arrowProduct (liftWeilFin a (Y.inclXFin g, Y'.inclXFin g') Φ).1
-  (liftWeilFin b (Y'.inclXFin g', x) Φ').1) = .map (liftWeilFin a (g, g'))
-  (liftWeilFin b (g', k')) (D.finEval (arrowProduct Φ Φ')) := by
-  erw [← hx, ← leftInverse_arrowTensor (.map _ _ _), arrowTensor_map_liftWeilFin,
-    arrowTensor_finEval, ← e, ← D.zeroTerm_splitting_tripleWeil,
-    (?_ : Function.Commute (tripleWeil ..) (integrated _ _))]
+  (1, k')) Φ Φ' : D.finEval (arrowProduct (liftOscillatorFin a (Y.inclXFin g, Y'.inclXFin g') Φ).1
+  (liftOscillatorFin b (Y'.inclXFin g', x) Φ').1) = .map (liftOscillatorFin a (g, g'))
+  (liftOscillatorFin b (g', k')) (D.finEval (arrowProduct Φ Φ')) := by
+  erw [← hx, ← leftInverse_arrowTensor (.map _ _ _), arrowTensor_map_liftOscillatorFin,
+    arrowTensor_finEval, ← e, ← D.zeroTerm_splitting_tripleOscillator,
+    (?_ : Function.Commute (tripleOscillator ..) (integrated _ _))]
   simp [finEval, zeroTermFin, finHeisOp, show finVec (stackedTFin Y Y' Y'') =
     V'.homAtPoint (flipSum V V'') (fromRows (V.formAdjoint V' (((0, 1) :
     𝔸 E) • Y.stringMap Y')) (((0, 1) : 𝔸 E) • Y'.stringMap Y'')) by ext <;> simp [finVec,
     stackedTFin, homAtPoint, matToVec, stackedT, formAdjoint,
-    Prod.fst_sum, Prod.snd_sum], homHeisOp_arrowProduct, ← arrowProduct_twistedPairWeil,
-    pairWeil_homHeisOp, inclX_mul_stringMap_mul_inclX_inv, -ratCoordMatrix_inclX, ← inclX_inr]
-  intro; simp [tripleWeil, omega_integrated, inclX_inr, G.onHom_eq, G.sum, G.neg, ← Pi.one_def,
+    Prod.fst_sum, Prod.snd_sum], homHeisOp_arrowProduct, ← arrowProduct_twistedPairOscillator,
+    pairOscillator_homHeisOp, inclX_mul_stringMap_mul_inclX_inv, -ratCoordMatrix_inclX, ← inclX_inr]
+  intro; simp [tripleOscillator, omega_integrated, inclX_inr, G.onHom_eq, G.sum, G.neg, ← Pi.one_def,
     MulEquiv.prodCongr]
 
 attribute [local simp ←] Function.Embedding.toFun_eq_coe

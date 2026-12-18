@@ -130,9 +130,9 @@ lemma mem_liftIdeal_of_derivation α β (g : k.galMonoid) (H : ↑f ∈ S.liftId
   H).rec fun t K ↦ (zTau_mul_E_dvd_smul_sub g t).rec fun v hv ↦ mem_liftIdeal_iff.2 ⟨α * v - β * t,
   fun c ↦ (K _ (constantAt_mem_locLetterPart c)).rec fun x ⟨⟨m, o⟩, q⟩ ↦ ⟨_,
   sub_mem (smul_mem _ α (frobEUnit_zpow_mem_withExponents 0 (-1) (smul_sub_mem_zTauUnit_smul_of_deep
-  (c := frobExponent 1 1 (stdExponent 0)) m (mem_withExponents_of_mem_hodgeFil
+  (c := frobExponent 1 1 (stdExponent 0)) m (mem_withExponents_of_mem_tAdicFil
   (smul_sub_mem_withExponents o g) (·.rec (fun u v _ _ e ↦ by simpa [valueAt_smul_sub m.1 e.1] using
-  (smul_sub_mem_hodgeFil_of_valueField g ![1] (valueAt_mem_valueField e.1 m) (o.2 0 u v _ e)
+  (smul_sub_mem_tAdicFil_of_valueField g ![1] (valueAt_mem_valueField e.1 m) (o.2 0 u v _ e)
   (by simp [dvd_of_mul_left_dvd (zTau_mul_E_dvd_smul_sub ..)])))
   (by simp)))))) (smul_mem _ β o), smul_left_cancel (k.zTauUnit * k.frobEUnit 0) (by
   linear_combination (norm := (simp [k.galMonoid.smul_def, q, frobGroup_smul_smul, mul_smul,

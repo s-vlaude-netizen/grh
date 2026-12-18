@@ -15,13 +15,13 @@ This file: L-function of a base-changed U(1) character: type, symmetry, non-vani
 noncomputable section
 
 
-open WeilData Finset Complex Real
+open OscillatorData Finset Complex Real
 variable {E} [Field E] [CMType E] {ψ} {m : (E →+* ℂ) → ℤ} {k}
-  (hk : ∀ w, m (Φ w) + m (star (Φ w)) = k) (H : IsHeckeOfType ψ fun w ↦ m (Φ w) - m (star (Φ w)))
+  (hk : ∀ w, m (Φ w) + m (star (Φ w)) = k) (H : IsIdeleClassCharOfType ψ fun w ↦ m (Φ w) - m (star (Φ w)))
 
 /-- For ψ a character of finite ideles of type m(Φ_w) − m(Φ̄_w), with m(Φ_w) + m(Φ̄_w) = k
 constant, the algebraic Hecke character ψ|·|^{k/2} of infinity type m. -/
-def IsHeckeOfType.toAlgebraic : AlgIdeleClassChar E :=
+def IsIdeleClassCharOfType.toAlgebraic : AlgIdeleClassChar E :=
   ⟨(ψ * .toHomUnits ⟨⟨(finIdeleAbs · |>.sqrt), by simp⟩, id (by
   simp [finIdeleAbs])⟩ ^ k, .ofAdd m), (_ ⊓ idelesUnitOff ∅).isOpen_mono (by aesop_cat (add simp
   [finIdeleAbs, ideleAbs_eq_prod_of_v_eq_one])) (H.1.and (isOpen_idelesUnitOff _)), fun x ↦ by
@@ -29,7 +29,7 @@ def IsHeckeOfType.toAlgebraic : AlgIdeleClassChar E :=
     sqrt_prod, ← prod_zpow, ← mul_inv, ← prod_mul_distrib]; congr! 1
   simp [← hk ‹_›, div_zpow, zpow_add₀, zpow_sub₀, field, ← mul_zpow, mul_conj', sq]⟩
 
-@[simp] lemma IsHeckeOfType.toAlgebraic_locIdele w x : ((H.toAlgebraic hk).1.1 (locIdele w x)).1 =
+@[simp] lemma IsIdeleClassCharOfType.toAlgebraic_locIdele w x : ((H.toAlgebraic hk).1.1 (locIdele w x)).1 =
   ψ (locIdele w x) * √w.q ^ (k * (Valued.v x.1).log) := by simp [toAlgebraic,
   norm_locField_eq_q_zpow, sqrt_eq_rpow, zpow_mul', ← rpow_zpow_comm]
 
@@ -37,18 +37,18 @@ variable {n e} (χ : IdeleClassChar E) (ν : AutChar E)
 
 /-- If the unitary Hecke character χ is z ↦ ∏_w (z_w/|z_w|)^{n_w} at infinity, its finite part
 has type n: open kernel, and inverse to ∏_w (Φ_w x/|Φ_w x|)^{n_w} on E^×. -/
-lemma IdeleClassChar.isHeckeOfType_finPart (h : ∀ z, χ.1 (.map (.inl ..) z) = ∏ w,
-  (z.1 w / ‖z.1 w‖) ^ n w) : IsHeckeOfType χ.finPart n := ⟨χ.finPart.ker.isOpen_of_mem_nhds
+lemma IdeleClassChar.isIdeleClassCharOfType_finPart (h : ∀ z, χ.1 (.map (.inl ..) z) = ∏ w,
+  (z.1 w / ‖z.1 w‖) ^ n w) : IsIdeleClassCharOfType χ.finPart n := ⟨χ.finPart.ker.isOpen_of_mem_nhds
   ((char_eventually_eq_one _ (χ.1.comp ⟨_, .units_map _ (.prodMk_right
   _)⟩).2).mono fun _ h ↦ by ext; congrm $h), fun x ↦ by simpa [h, Circle.ext_iff] using! χ.2 (.map
   (.inr ..) (principalIdele (K := E) x) * .map (.inl ..) (x.map (.pi _))) (by aesop)⟩
 
-lemma WeilData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) : CharUnramifiedAt
+lemma OscillatorData.charUnramifiedAt_upsilon [SplittingChar E] (v : FinPlace E) : CharUnramifiedAt
   υ.finPart v := by simp_all [CharUnramifiedAt, IdeleClassChar.finPart, upsilon_eq_atUnif_zpow v]
 
 /-- The partial Hecke L-function of the character x ↦ ν(x/x̄) of E, without the Euler factors at
 S ∪ S̄. -/
-def AutChar.L S := eulerProd (heckeCoeff ν.baseChange.finPart (.conjClosure S))
+def AutChar.L S := eulerProd (ideleClassCharCoeff ν.baseChange.finPart (.conjClosure S))
 
 namespace AutChar.HasWeight
 
@@ -60,13 +60,14 @@ lemma baseChange_apply_inf z : ν.baseChange.1 (.map (.inl ..) z) = ∏ w, (z.1 
 
 /-- If the character ν of U(1)(𝔸) has weight e and tame part ψ, then the restriction of x ↦
 ν(x/x̄) to the finite ideles of E is the finite part of a Hecke character of type 2e. -/
-lemma isHeckeOfType : IsHeckeOfType ν.baseChange.finPart (2 • e) :=
-  ν.baseChange.isHeckeOfType_finPart h.baseChange_apply_inf
+lemma isIdeleClassCharOfType : IsIdeleClassCharOfType ν.baseChange.finPart (2 • e) :=
+  ν.baseChange.isIdeleClassCharOfType_finPart h.baseChange_apply_inf
 
 /-- Let ν have weight e ≠ 0 and some tame part, and let S be finite. Then the L-function of x ↦
 ν(x/x̄) without the factors at S ∪ S̄ is non-zero at every real s ≥ 1. -/
 lemma L_ne_zero (hS : S.Finite) (he : e ≠ 0) {s} : 1 ≤ s → ν.L S s ≠ 0 :=
-  h.isHeckeOfType.eulerProd_ne_zero hS.cj ((h.isHeckeOfType.pow 2).ne_one (by grind))
+  h.isIdeleClassCharOfType.eulerProd_ne_zero hS.cj ((h.isIdeleClassCharOfType.pow 2).ne_one (by
+                                                                              grind))
 
 include a b
 
@@ -81,12 +82,12 @@ lemma atUnif_star : ν.baseChange.atUnif (star w) = (ν.baseChange.atUnif w)⁻�
     (congr($(congr(ν.1 $(Subtype.ext (Prod.ext (star_mul_star ..) (star_mul' ..)).symm)).trans
     (map_inv ..)).1) : (ν.baseChange.finPart (star _)).1 = ν⁻¹.baseChange.atUnif w)
 
-variable [WeilData E] (k j : ℤ)
+variable [OscillatorData E] (k j : ℤ)
 
 /-- For a character ν of U(1) of weight e, the algebraic Hecke character ν(x/x̄) υ(x)^{−k}
 |x|^{j−k/2}, of infinity type j + e − k on the CM type, j − e on its conjugate. -/
-def toAlgebraic := IsHeckeOfType.toAlgebraic (m := fun σ ↦ j + ite (σ = Φ (.mk σ)) (e (.mk σ) - k)
-  (-e (.mk σ))) (k := 2 * j - k) (by simp; lia) ((ν.baseChange * (υ ^ k)⁻¹).isHeckeOfType_finPart
+def toAlgebraic := IsIdeleClassCharOfType.toAlgebraic (m := fun σ ↦ j + ite (σ = Φ (.mk σ)) (e (.mk σ) - k)
+  (-e (.mk σ))) (k := 2 * j - k) (by simp; lia) ((ν.baseChange * (υ ^ k)⁻¹).isIdeleClassCharOfType_finPart
   fun z ↦ by cases k <;> simp [h.baseChange_apply_inf, field, upsilon_eq_prod_mul_of_v_eq 1,
   two_mul, zpow_add₀, zpow_sub₀, (z.isUnit.apply _).ne_zero, prod_pow])
 

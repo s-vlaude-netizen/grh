@@ -18,7 +18,7 @@ noncomputable section
 open ENNReal Fintype IntegralFrame G stdLattice MatMul Matrix MeasureTheory SemilocalField Space
   Splitting
 
-variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
+variable {E} [Field E] [CMType E] [OscillatorData E] {n n' r r'} [Fintype n] [Fintype n'] [Fintype r]
   [Fintype r'] {s s' t t'} {W : Space E n s} {W' : Space E n' s'} {V : Space E r t}
   {V' : Space E r' t'} (A : W'.Splitting W Unit) (X :
   V'.Splitting V Unit) [IsBaseAdapted A] [IsBaseAdapted X] (μ : NumberField.InfinitePlace E → ℤ)
@@ -26,7 +26,7 @@ variable {E} [Field E] [CMType E] [WeilData E] {n n' r r'} [Fintype n] [Fintype 
 real slice `lineTermReal` at t of v moved by the real part of k. -/
 def coneIntegrand β (σ : ℝ) v (p : maxCompact E t' × (_ → ℂ)ˣ) :=
     ((∏ x, (p.2.1 x / ‖p.2.1 x‖) ^ (2 * μ x)) * (ideleAbs (p.2.map (.inl ..)) ^ σ :)) • lineTermReal
-  A X β p.2 (realPairWeil ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
+  A X β p.2 (realPairOscillator ((card n' / 2 :) + (-μ) ·) 0 (1, p.1.1.1) v)
 
 open Real in
 /-- For adapted splittings A, X along isotropic lines, σ ≥ 1 and a rapid real datum v, the
@@ -43,7 +43,7 @@ lemma integrable_coneIntegrand β {σ} (h : 1 ≤ σ) {v} (hv : IsRapidDatum v) 
     .mul_prod (integrable_of_compactSpace _) integrable_prod_inv_one_add_log_sq⟩⟩
   simp [coneIntegrand]
   grw [enorm_toReal, weightedNorm_smul, (?_ : ‖_‖ₑ ≤ _ ^ _ * _), mul_right_comm, lineTermReal, H,
-    realPairWeil_apply_apply, weightedNorm_smul, weightedNorm_realWeil_le]
+    realPairOscillator_apply_apply, weightedNorm_smul, weightedNorm_realOscillator_le]
   simp [← toReal_le_toReal, mul_eq_top, toReal_add, ideleAbs]
   grw [abs_of_nonneg, ← finsetProd_rpow, pow_mul, ← Finset.prod_const, le_mul_inv_iff₀,
     ← Finset.prod_mul_distrib]
@@ -81,7 +81,7 @@ c∏∫_O ψ(x̄_i t)f_i(t)dt·(real slice) ⊗ Ψ, with c = `vacuumFactor`. -/
 lemma mixedTerm_localDatum [Fintype p] (h : ReadsAt S π) {D : (W'.hom V').Splitting _ p} {u} (hu :
   D.IsAdapted 1 u) {Φ U} (k : Φ ∈ schwartzBruhat U) x v {Ψ} (f : _ → _ → _) (H : ∀ y z, Φ (vecToMat
   ((D.frameAt 1 u).map (π ·.2) *ᵥ ((π ·.2) ∘ x ⊕ᵥ z ⊕ᵥ matToVec y))) = (∏ i, ite (z i ∈ O) (f i
-  (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.1ᴴ *ᵥ WeilData.scaleIdele E • x) (localDatum _ _ v Φ h) = (ite
+  (z i)) 0) * Ψ y) : D.mixedTerm (u⁻¹.1ᴴ *ᵥ OscillatorData.scaleIdele E • x) (localDatum _ _ v Φ h) = (ite
   (∀ i, idem S.conjClosureᶜ * (x i).2 ∈ Ô E) (vacuumFactor hu).1 0 * ∏ i, ∫ t in V.O, h.ψ (π (star
   (x i).2) * t) * f i t) • localDatum W T (hu.mixedModel.slice (fun p ↦ (x p.2).1 p.1) v) Ψ h := by
   rw [mixedTerm_integrated hu, projReal_of_mem_finitePart (name_mem_finitePart ..), ← map_smul,
@@ -118,12 +118,12 @@ end
 slice of v ⊗ Φ at κx vanishes unless y is integral; then, with c = `vacuumFactor`,
 it is c·(real slice of v) ⊗ (z ↦
 1_O(z)G(πy | z)). -/
-lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [WeilData E] {n a b m} [Fintype n]
+lemma ReadsAt.sourceTerm_localDatum {E} [Field E] [CMType E] [OscillatorData E] {n a b m} [Fintype n]
   [Fintype a] [Fintype b] [Fintype m] {s t r} {X : Space E m r} {W₁ : Space E n s} (D :
   X.Splitting W₁ b) (V : Space E a t) {F} [SemilocalField F] {S} {π : 𝔸f E →+* F} (h : ReadsAt S π)
   [IsBaseAdapted D] {G Φ U} (k : Φ ∈ schwartzBruhat U) x v : let y := x.map (RingHom.snd ..)
   (∀ w : Matrix .., w * (adaptedFrame h D).K = y.map π → Φ w = (adaptedFrame h D).stdDatum G w) →
-    D.sourceTerm V (WeilData.scaleIdele E • x) (localDatum X V v Φ h) = ite (IsIntMatrix (Ô E) y)
+    D.sourceTerm V (OscillatorData.scaleIdele E • x) (localDatum X V v Φ h) = ite (IsIntMatrix (Ô E) y)
     (vacuumFactor (isAdapted_homSource D V)).1 0 • localDatum _ V (realSlice D V x
     v) (fun z ↦ ite (IsIntMatrix O z) (G (fromCols (y.map π) z)) 0) h := by
   intro y e
@@ -158,7 +158,7 @@ lemma exists_idele_star_eq_unif : ∃ c, (∀ v, star v ∉ 𝔠.S → c.1 v = 1
     eq_comm, ϖ]) <;> simp [← _root_.evalAt_apply, star_locIdele, norm_locField_eq_q_zpow]
   simp +contextual (disch := aesop)
 
-variable {E n₀ a b m p : Type} [Field E] [CMType E] [WeilData E] [Fintype a] [Fintype m] {μ :
+variable {E n₀ a b m p : Type} [Field E] [CMType E] [OscillatorData E] [Fintype a] [Fintype m] {μ :
   NumberField.InfinitePlace E → ℤ} {𝔠 : SplitTameChar E μ} {r : m → ℤˣ} {X : Space E m r} {ρ M 𝒟}
   (h : IsEquivariantLift (b := b) 𝔠 X ρ M 𝒟) [Fintype p] [Fintype n₀] {s₀} {X₀ : Space E n₀ s₀}
   (H : X.Splitting X₀ p) (T : Matrix p p E)
@@ -198,7 +198,7 @@ lemma IsEquivariantLift.exists_linear_centreCoeff x : ∃ L : _ →ₗ[ℂ] ℂ,
     mul_left_comm (invDifferentIdele E).1.2, ← Prod.snd_mul]; simp_all [stdAddChar, -map_smul,
     ← H.centreCoeff_radicalCentre_mul (h.isAutFunction hΨ) (@idemAdele E _ _ 𝔠.S • N) (_ * _)])
 
-omit [WeilData E] in
+omit [OscillatorData E] in
 lemma IsEquivariantLift.comp_mul_mem_ker (g : GL m _) Ψ (a : Ψ ∈ M ⊓ 𝒟.ker) :
     (Ψ <| g.1 * ·) ∈ M ⊓ 𝒟.ker := (𝔠.exists_atPlaces_eq g).elim fun k ⟨i, e⟩ ↦
   e ▸ (h.law_on a.1 _ i).imp_right (funext fun x ↦ by convert · (x / k) <;> aesop)

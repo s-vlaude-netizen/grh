@@ -50,7 +50,7 @@ lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n
   let M L w := B * exp (P.c * (P.N₁ s * card (n' × n) + 1) ^ 2 +
     card (P.Φ s × n' × n) * log (2 * L + 2) + w)
   let F := jetSeries _ (c * P.jetScale s)
-    (pairWeil (stdSpace (P.E s) n) (stdSpace _ n') a b ((1, g), 1, h) f)
+    (pairOscillator (stdSpace (P.E s) n) (stdSpace _ n') a b ((1, g), 1, h) f)
   (∀ Q (L : ℕ) w {A}, 0 ≤ A → (∀ z R, ∑ i, ‖σ (z i)‖ ^ 2 ≤ exp u * (2 * L + 2) * R → ‖σ (eval z Q)‖
     ≤ A * exp (w + L * R)) → ‖σ (jet ℂ Q F)‖ ≤ M L w * A) ∧ ∀ (L : ℕ+) {κ e}, IsLiftWeight n n' κ eb
     e → ∀ ξ, √(highestWeightRepNormSq (σ ∘ (schurJet κ F *ᵥ ξ))) ≤ M L ((∑ τ, ∑ i ∈ range (card n),
@@ -65,7 +65,7 @@ lemma Parameters.norm_jet_le_of_isAdmissibleComb {s n n'} [Fintype n] [Fintype n
   simp [← exp_sum, ← exp_half, sum_prod_type, ← sum_div, ↓← sum_mul] at *
   grw (transparency := default) [mul_comm, exp_add, ← add_one_le_exp _⁻¹, i, m]; congr! 2; field
   simp_intro Q L w A hY H [↓hA, -card_prod, Finsupp.sum, ω_ϱ, mulVec_finVec, finHeisOp, smul_smul,
-    ↓pairWeil_apply, AutChar.HasWeight.norm_map_eq_one, funext_iff]
+    ↓pairOscillator_apply, AutChar.HasWeight.norm_map_eq_one, funext_iff]
   choose t _ _ Λ _ _ l₁ _ l₃ _ using
     exists_semilinear_isJetConjugate ((stdSpace (P.E s) n).hom (stdSpace _ n')) disjoint_bot_left υ
   grw [← hr.3 ⟨⟩ υ, Finsupp.sum, sum_mul, sum_mul, norm_sum_le, add_right_comm]; gcongr
@@ -114,13 +114,13 @@ lemma exists_isHCParam_of_hasGap {s : L → ℤˣ} {c : ℝ} {l : N → L → �
 /-- For characters a, b of weights e, e′ and rational γ ∈ U(I_L), γ′ ∈ U(I_N), left translating
 the finite arguments of the theta kernel by γ, γ′ multiplies it by ∏_τ Φ_τ(det
 γ′)^{−e_τ}Φ_τ(det γ)^{e′_τ} and substitutes (γ′⁻¹, γ) into the polynomial Q. -/
-lemma modKernel_embFin_mul [WeilData E]
+lemma modKernel_embFin_mul [OscillatorData E]
     {a b e e' ψ ψ'} (ha : a.HasWeight e ψ) (hb : b.HasWeight e' ψ') 𝔪 Ψ Q γ
   γ' g h : modKernelI (stdSpace ..) a b 𝔪 Ψ Q (1, (stdSpace E L).embFin γ * g)
   ((stdSpace E N).embFin γ' * h) = (∏ τ, Φ τ γ'.1.1.det ^ (-e τ) * Φ τ γ.1.1.det ^ e' τ) *
   modKernelI (stdSpace ..) a b 𝔪 Ψ (twoSidedSubst (γ'⁻¹.1.1.map <| Φ ·) (γ.1.1.map <| Φ ·) Q) (1, g)
   h := by erw [modKernelI, modKernel, pairTheta, ← (pairThetaKer ..).4 ⟨γ⁻¹, rfl⟩ ⟨γ'⁻¹, rfl⟩,
-  pairWeil_integrated_all, realPairWeil_polyVector, mul_one] <;> simp [↓stdSpace_ratEmbed_apply,
+  pairOscillator_integrated_all, realPairOscillator_polyVector, mul_one] <;> simp [↓stdSpace_ratEmbed_apply,
   embFin, modKernel, modDatum, pairTheta, ← map_det, ← mapMatrix_apply]
 
 lemma sum_mem_integralAbove γ g {p γ' g'} (h : (stdSpace E L).embFin γ * g ∈ integralAbove L p)
@@ -132,7 +132,7 @@ variable {E : Type} {r n} [Field E] [CMType E] [Fintype r]
   [Fintype n] {O : AuxPair E r n} (h : Gf E n) {Y : ∀ i,
   Matrix n r (ResField (O.placeAt (.inl i)))} (hY : ∀ i, (Y i).mulVec.Injective) (e : r ↪ n)
   (L N : Type) [Fintype L] [Fintype N] {E' r' n'} {m : Type} [Field E'] [CMType E'] [Fintype r']
-  [Fintype n'] [Fintype m] [WeilData E'] (O' : AuxPair E' r' n') (b)
+  [Fintype n'] [Fintype m] [OscillatorData E'] (O' : AuxPair E' r' n') (b)
 
 /-- For each d some c ≠ 0 serves all kernels θ of definite pairs with Q homogeneous of degree d, qg²
 ∈ 𝔪, Ψ integral off q: c·θ is p-integral for p ∤ q, Q and points integral at p; for q = 1, ranks ≤
@@ -150,7 +150,7 @@ lemma exists_modKernel_integral_bound {P} (D : Data P) d : ∃ c ≠ 0, ∀ {a b
   repeat constructor
   swap; introv ha hb hk hΨ hQ v; rw [← (?_ : _ = v)]
   use fun p _ _ hp hg hh ⟨_, k⟩ ↦ norm_jet_jetSeries_le_one ?_
-    (pairWeil_mem_standardData ha hb (smul_vacuumDatum_mem_standardData hk hΨ hp) hg hh) k
+    (pairOscillator_mem_standardData ha hb (smul_vacuumDatum_mem_standardData hk hΨ hp) hg hh) k
   rintro l n hd rfl σ M B hM hB; have := (norm_nonneg _).trans (hB 0 (by simp))
   grw [map_smul, map_smul, map_smul, smul_eq_mul, map_mul, norm_mul,
     (P.norm_jet_le_of_isAdmissibleComb (isAdmissibleComb_vacuumDatum M
@@ -162,7 +162,7 @@ lemma exists_modKernel_integral_bound {P} (D : Data P) d : ∃ c ≠ 0, ∀ {a b
   simp [mul_right_comm _ (M : ℝ), ← mul_assoc]
   grw [@card_eq_nat_card 𝔪.ResRing, 𝔪.card_resRing_le hk one_le, ← le_exp_of_log_le]
   simp [ne, log_mul]; norm_cast; grw [le_abs_self P.c, hd, l, n]; use D.le_of_hasLogBound
-  swap; simp [↓hQ, ne, ← pairWeil_integrated_fin, ← mul_assoc]; rfl
+  swap; simp [↓hQ, ne, ← pairOscillator_integrated_fin, ← mul_assoc]; rfl
   all_goals simp [ne]
 
 attribute [-simp] Sum.elim_inl Sum.elim_inr
@@ -189,7 +189,7 @@ lemma inner_pointForm φ v : inner ℂ (pointForm h hY e v) φ =
     -MonoidHom.coe_comp, weightRep_apply, (LevelPlaces.isOfFinOrder_level_char _).norm_eq_one]
 
 set_option backward.isDefEq.respectTransparency false in
-lemma theta_pointForm [WeilData E]
+lemma theta_pointForm [OscillatorData E]
     v g : O.θ (pointForm h hY e v) g = conj (modKernel O.W (stdSpace ..) O.a O.b
   (O.levelModulus 2) (fun T ↦ if ∀ i, T.map (levelResidueAt _) = Y i then ∏ i,
   O.ψ _ ((T.map (levelResidueAt (.inr i))).submatrix e _root_.id).det else 0)

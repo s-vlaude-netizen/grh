@@ -43,10 +43,11 @@ lemma IsStep.isNormRoot_of_one_side {μ} (hμ : IsStep E' μ) {B T} (e : B = pla
     fun _ _ a u _ ↦ by simpa [*, fun M ↦ (id rfl : Mᴴ.map (evalAt u) =
     (M.map (evalAt _))ᵀ.map (conjLoc (star_star u)))] using! congr(map $a (evalAt u))⟩
 
-lemma heckeSplit_comp_baseChangeGf hu hw (s : (⇑(locMap _ (.refl (u.below E)))).Surjective) {j x}
+lemma splitDoubleCosetOperator_comp_baseChangeGf hu hw (s : (⇑(locMap _ (.refl (u.below E)))).Surjective) {j x}
   (hx : x ∈ sphericalAt π u) (h : ∀ k ∈ supportedOn n (.below E ⁻¹' {u.below E} \ {u}), π k x = x) :
-  heckeSplit (π.comp baseChangeGf) (w :=
-  u.below E) hw j x = heckeSplit π (w := u) hu j x := heckeFun_comp _ (by simp)
+  splitDoubleCosetOperator (π.comp baseChangeGf) (w :=
+  u.below E) hw j x = splitDoubleCosetOperator π (w := u) hu j x := convolutionAction_comp _ (by
+                                                                          simp)
   ((mem_sphericalAt_iff _).1 hx) (by simp) (GL_map_surjective _ s) (by apply locMap_mem_Kw) (fun _ ↦
   by erw [← π.inv_apply_eq_iff, ← End.mul_apply, ← map_mul, h _ (mem_supportedOn.2 fun v _ _ ↦ ?_)]
      by_cases star v = u <;> [rw [← atPlace_star_eq_one_iff]; by_cases v = u] <;> aesop)
@@ -58,11 +59,11 @@ attribute [local grind =] star_star below_star below_comap atPlace_star_mem_iff 
 /-- For a step E'/E, σ ≠ 1 and a set S of split matched places (`IsMatched`), some set of
 matching pairs (`IsMatchingPairAbove`) contains the pair of level indicators and, for each w ∈ S, is
 stable under all (T_{w,j}, T_{u,j}) for some place u above w. -/
-lemma exists_hecke_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S} (h : ∀ w ∈ S, w.IsSplit ∧
+lemma exists_doubleCoset_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S} (h : ∀ w ∈ S, w.IsSplit ∧
   IsMatched E' μ w) : let B := localLevel n (placesAbove _ S); ∃ St : Set _, (indicator B 1 ∘
     baseChangeGf (E' := E'), indicator B 1) ∈ St ∧ (∀ x ∈ St, IsMatchingPairAbove σ μ S B x.1 x.2) ∧
-    ∀ w : S, ∃ u, .below E u = w.1 ∧ ∀ x ∈ St, ∀ hw hu j, (heckeSplit
-  leftTranslation (w := w) hw j x.1, heckeSplit leftTranslation (w := u) hu j x.2) ∈ St := by
+    ∀ w : S, ∃ u, .below E u = w.1 ∧ ∀ x ∈ St, ∀ hw hu j, (splitDoubleCosetOperator
+  leftTranslation (w := w) hw j x.1, splitDoubleCosetOperator leftTranslation (w := u) hu j x.2) ∈ St := by
   intro B
   obtain ⟨V, hV, -, b, c⟩ := exists_subset_bijOn (.below E ⁻¹' S) fun u : FinPlace E' ↦
     s(u.below E, (star u).below E)
@@ -102,14 +103,15 @@ lemma exists_hecke_stable_matching {μ} (hσ : σ ≠ 1) [hμ : IsStep E' μ] {S
   use u, rfl; rintro _ ⟨F, hF, rfl⟩ hw hu j
   have o a : atSplit hu a ∈ localLevel n A :=
     trivialOn_le_localLevel (supportedOn_le_trivialOn (by grind) (atSplit_mem_supportedOn hu a))
-  use heckeSplit leftTranslation hu j F, fun k hk ↦ ⟨(heckeSplit_comm_of_atPlace_mem hu j ?_ (by
-    grind [mem_localLevel])).symm.trans (congrArg _ ?_), ?_⟩, Prod.ext (heckeSplit_comp_baseChangeGf
+  use splitDoubleCosetOperator leftTranslation hu j F, fun k hk ↦ ⟨(splitDoubleCosetOperator_comm_of_atPlace_mem hu j ?_ (by
+    grind [mem_localLevel])).symm.trans (congrArg _ ?_), ?_⟩, Prod.ext (splitDoubleCosetOperator_comp_baseChangeGf
     hu hw (fun y ↦ ⟨_, congr(evalAt u $(finAdeleIncl_adeleNorm E _ (1 + singleAdele u
     (y - 1)))).trans (by erw [map_prod, Fintype.prod_eq_single 1, adeleMap_id] <;> simp +contextual
     [(h _ m).2.2])⟩) ?_ (fun k a ↦
-    (hF _ (trivialOn_le_localLevel (supportedOn_le_trivialOn (by grind) a))).1) ▸ map_heckeSplit _ _
-    (LinearMap.funLeft ℂ ℂ baseChangeGf) ?_) ?_ <;> simp +contextual [heckeSplit, *, by simpa using
-    hF, heckeGL, heckeFun_sum, ← mul_assoc, mem_localLevel, mem_Kf_iff, Finset.mul_sum]
+    (hF _ (trivialOn_le_localLevel (supportedOn_le_trivialOn (by grind) a))).1) ▸ map_splitDoubleCosetOperator _ _
+    (LinearMap.funLeft ℂ ℂ baseChangeGf) ?_) ?_ <;> simp +contextual [splitDoubleCosetOperator, *, by
+                                                                                        simpa using
+    hF, doubleCosetOperatorGL, convolutionAction_sum, ← mul_assoc, mem_localLevel, mem_Kf_iff, Finset.mul_sum]
 
 open NumberField ComplexEmbedding ComplexConjugate Finset Fin Equiv Function
 

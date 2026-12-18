@@ -10,28 +10,28 @@ Part of: Reduction theory: Mahler-Godement compactness, finite covolume, adelic 
 This file: Invariant functional small against the positive Eisenstein series vanishes, by one Hecke
 operator. Normal form, Siegel sets and uniform convergence of the Siegel Eisenstein series. -/
 
-open Finset Matrix Real Fintype ComplexOrder WeilData Space Splitting AutChar IdeleClassChar Lagrangian G
+open Finset Matrix Real Fintype ComplexOrder OscillatorData Space Splitting AutChar IdeleClassChar Lagrangian G
   Complex
 
 /-- Let S ≠ 0 be split, rk T > rk S, ∑_L|ev_L f| finite for each f (L Lagrangian). A continuous
 U(T)(𝔸)-invariant functional ℓ vanishes if, for each f, |ℓ(ω(g)f)| − ∑_L|ev_L ω(g)vac| is
 bounded above for g in U(S)(𝔸). -/
-lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData E] [Fintype n]
+lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [OscillatorData E] [Fintype n]
   [Fintype m] {S : Space E n s} {T : Space E m t} [Fintype p] [Nonempty n] (D : CompleteSplitting S
-  p) (hm : 2 * card p < card m) {ℓ : _ →L[ℂ] ℂ} (hℓ : ∀ h f, ℓ (splitWeil S T (1, h) f) = ℓ f) (hs :
+  p) (hm : 2 * card p < card m) {ℓ : _ →L[ℂ] ℂ} (hℓ : ∀ h f, ℓ (splitOscillator S T (1, h) f) = ℓ f) (hs :
   ∀ f, Summable (‖zeroTerm (S := S) T · f‖)) (hB : ∀ f,
-  BddAbove (.range fun g ↦ ‖ℓ (splitWeil S T (g, 1) f)‖ - ∑' L, ‖zeroTerm T L (splitWeil
+  BddAbove (.range fun g ↦ ‖ℓ (splitOscillator S T (g, 1) f)‖ - ∑' L, ‖zeroTerm T L (splitOscillator
   S T (g, 1) (vacElem _))‖)) {f} : ℓ f = 0 := ext_integrated _ (projOn_empty ..) fun P z _ ↦ by
   obtain ⟨⟨k, k0, hk⟩, hs, w, hw, hf⟩ := lt_iff_exists_add.1 hm, (hs · |>.hasSum.mul_left),
     ((frequently_prime_q.mono fun _ ↦ isSplit_of_q_prime).and_eventually (.all fun i ↦
     (z i).2.and (star_injective.tendsto_cofinite.eventually (z i).2))).exists
-  have K {f} hf {ℓ : _ →L[ℂ] ℂ} (hℓ : ∀ h f, ℓ (splitWeil S T (1, h) f) = ℓ f) := by
-    choose h _ H using hecke_transfer_of_equivariant (f :=
+  have K {f} hf {ℓ : _ →L[ℂ] ℂ} (hℓ : ∀ h f, ℓ (splitOscillator S T (1, h) f) = ℓ f) := by
+    choose h _ H using doubleCoset_transfer_of_equivariant (f :=
       f) (by simpa [D.card_eq]) ((hasWeight_upsilonU1_pow (card n / 2)).charUnramifiedAt rfl rfl)
       (HasWeight.one.charUnramifiedAt rfl rfl) hw hf (.pi fun g ↦
-      (ℓ ∘L splitWeil S T (g, 1)).1) (finRightRep ..) 1 fun x h ↦
-      funext fun g ↦ .trans (by simp [splitWeil, rep_apply_apply]) (hℓ h _)
-    simpa [(isSphericalWith_trivialHecke ..).2, ↓heckePolyOp_eq_sum hw h, frobValue,
+      (ℓ ∘L splitOscillator S T (g, 1)).1) (finRightRep ..) 1 fun x h ↦
+      funext fun g ↦ .trans (by simp [splitOscillator, rep_apply_apply]) (hℓ h _)
+    simpa [(isSphericalWith_trivialDoubleCosetPoly ..).2, ↓doubleCosetPolyOp_eq_sum hw h, frobValue,
       AutChar.spaceChar, ← pow_mul, atUnif, finPart,
       D.card_eq, mul_sum, ← mul_assoc, -Prod.forall, -map_inv] using (congr(‖$(H (-1)) ·‖))
   refine by_contra fun c ↦ (congr(‖$((hℓ ..).trans ((ℓ.map_smul ..).trans (div_mul_cancel₀ _
@@ -41,11 +41,11 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
     ite_eq_left] <;> simp [mem_integralBox, idem_mul_mem_Ô, star_eq_iff_star_eq]; simpa
       using! hf) hℓ
     g).trans_le (norm_sum_le_of_le _ fun _ _ ↦ norm_mul_le ..)) (hasSum_le (fun L ↦ (K (by simp)
-    (by simp [Lagrangian.zeroTerm, mixedValue_splitWeil]) g).trans_ge ?_) (hasSum_sum fun _ _ ↦
+    (by simp [Lagrangian.zeroTerm, mixedValue_splitOscillator]) g).trans_ge ?_) (hasSum_sum fun _ _ ↦
     hs ..) (hs ..)))) _))
   · have h : 1 < √w.q := by simp [lt_sqrt]
     have := q_binomial_submodule n (ResField w) ⊤ (-√w.q ^ k)
-    simp [heckePolyCoeff, w.q_eq_sqrt_sq, -mul_self_sqrt, sq, pow_add, ← div_div, ← div_pow, *,
+    simp [doubleCosetPolyCoeff, w.q_eq_sqrt_sq, -mul_self_sqrt, sq, pow_add, ← div_div, ← div_pow, *,
       D.card_eq, mul_assoc, ← mul_sum, card_ResField] at this ⊢
     norm_cast at *
     simp (disch := positivity) only [*, norm_of_nonneg, two_mul, add_right_comm,
@@ -54,7 +54,7 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
       linear_combination _ ^ (2 * j) * mul_add_mul_lt_mul_add_mul (pow_lt_pow_right₀ h k0)
         (hk ▸ one_lt_pow₀ h hm.ne_bot)) ⟨0, by simpa using card_pos.trans_eq D.card_eq⟩)
       <;> intros <;> positivity
-  simp [↓fun u ↦ (by rewrite [← Prod.mk_one_mul_mk_one, pairWeil_apply, G.onHom.map_mul,
+  simp [↓fun u ↦ (by rewrite [← Prod.mk_one_mul_mk_one, pairOscillator_apply, G.onHom.map_mul,
     ← rep_apply_apply, ← projOn_vacElem (S := {w}), ← name_boxIndicator, show G.onHom (_, 1) =
     _ from onHom_fin .., ω_name_on, map_smul, map_smul, map_smul, ← mul_inv_cancel_left _ (G.onHom
     (g, _)), ← rep_apply_apply] <;> (try erw [RingHom.map_mul, ← Circle.coe_inv_eq_conj, (omega_name
@@ -63,7 +63,7 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
     isMixedLaw_mixedTerm _ _ _ ((IsSchwartzBruhat.comp_mulVec _).comp_mulVec _),
     (name ..).pi_apply_eq_sum_univ, sum_unique, sliceDatum,
     eq_coe_norm_of_nonneg (MeasureTheory.integral_nonneg _)]) <;> simp [*, ite_nonneg, Pi.le_def] :
-    L.zeroTerm T (splitWeil S T (g * (1, atSplit hw u), 1) (vacElem _)) = _), ← coe_singleton,
+    L.zeroTerm T (splitOscillator S T (g * (1, atSplit hw u), 1) (vacElem _)) = _), ← coe_singleton,
     detOn_eq_prod, (charUnramifiedAt_upsilon _).apply_locFullIdele, (basicCosetRep_spec _).1.2,
     mul_pow, mul_assoc, ← mul_sum, atUnif, finPart, div_pow, det_kronecker', _root_.zpow_mul]
   field_simp; simp [← sum_mul, mul_div_right_comm]; norm_cast
@@ -72,7 +72,7 @@ lemma eq_zero_of_le_tsum_zeroTerm {E n m p} [Field E] [CMType E] {s t} [WeilData
 attribute [-simp] Matrix.coe_units_inv
 
 open ENNReal Set MonoidHom Int Classical Subsingleton
-variable {E n m p} [Field E] [CMType E] [WeilData E] [Fintype n] [Fintype m] [Fintype p] {s t}
+variable {E n m p} [Field E] [CMType E] [OscillatorData E] [Fintype n] [Fintype m] [Fintype p] {s t}
   {S : Space E n s} (T : Space E m t) (P : CompleteSplitting S p)
 
 attribute [local simp] radicalElt_mul_kAdelic levi_mul_kAdelic Matrix.mul_assoc _root_.zpow_add

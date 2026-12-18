@@ -100,7 +100,8 @@ def algFormEquiv K : levelSpace (algFormRep κ e) K ≃ₗ[ℂ] levelSpace (V.fo
 /-- For V standard and l twice the Harish-Chandra parameter of (κ, e), a form y of type e_l is
 spherical at w with Hecke polynomial p if and only if its algebraic form, as a function on
 G_f, is. -/
-lemma _root_.isSphericalWith_toAlgForm_iff [WeilData E] {y w p} {u : _ ≠ w} : IsSphericalWith
+lemma _root_.isSphericalWith_toAlgForm_iff [OscillatorData E] {y w p} {u : _ ≠ w} : IsSphericalWith
   (rightRegular ..) u p (V.toAlgForm h y).1 ↔ IsSphericalWith (V.formRep _) u p y := by
   simp [IsSphericalWith, ← (V.toAlgForm h).apply_eq_iff_eq, Subtype.ext_iff]; congr!
-  exact (map_heckePolyOp ((AlgForm ..).subtype ∘ₗ (V.toAlgForm h).1) _ (by simp)).symm
+  exact (map_doubleCosetPolyOp ((AlgForm ..).subtype ∘ₗ (V.toAlgForm h).1) _ (by
+                                                                           simp)).symm
